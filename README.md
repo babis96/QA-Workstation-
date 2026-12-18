@@ -1,38 +1,38 @@
 # QA Autopilot
 
-Αυτόματος έλεγχος ποιότητας για eShop και ιστοσελίδες, χωρίς χειροκίνητη δουλειά.
+Αυτόματος έλεγχος ποιότητας για eShop και ιστοσελίδες. Τρέχει μόνος του, κρατά ιστορικό και δημοσιεύει dashboard.
 
 ## Τι ελέγχει
-- **smoke**: αρχική χωρίς σφάλματα, σύνδεσμοι, εικόνες, αναζήτηση, προϊόν → καλάθι
-- **checkout**: φτάνει μέχρι τη φόρμα και ελέγχει τη δομή της (δεν υποβάλλει ποτέ παραγγελία)
-- **seo**: τίτλος, meta description, h1, canonical, lang, alt, robots.txt, sitemap.xml
-- **accessibility**: σοβαρές παραβιάσεις WCAG A/AA (axe-core)
-- **performance**: LCP, CLS, TTFB με ελαστικά όρια
-- **security**: κεφαλίδες ασφαλείας, http→https, mixed content (μόνο παθητικοί έλεγχοι)
-- **responsive**: καμία οριζόντια υπερχείλιση σε 375 / 768 / 1280px
-Τρέχουν σε desktop και σε κινητό (Pixel 7).
+- **smoke**: αρχική, σύνδεσμοι, εικόνες, αναζήτηση, προϊόν → καλάθι
+- **crawl**: ανίχνευση όλου του site (BFS, μέχρι `crawl.max` σελίδες) με έλεγχο κάθε σελίδας
+- **checkout**: φτάνει μέχρι τη φόρμα, δεν υποβάλλει ποτέ παραγγελία
+- **api**: endpoints που ορίζεις στο `sites.json` (μόνο GET/HEAD): status, χρόνος, πεδία JSON
+- **seo**, **accessibility** (axe-core), **performance** (LCP, CLS, TTFB), **security** (παθητικοί έλεγχοι), **responsive**
+Όλα σε desktop και σε κινητό (Pixel 7). Οι 401/403/429 μετράνε ως προειδοποίηση και όχι ως αποτυχία.
 
-## Ρύθμιση
-Όλα ορίζονται στο `sites.json`. Κάθε site έχει δικά του selectors και μπορεί να παραλείπει ομάδες τεστ:
-
+## Ρύθμιση (`sites.json`)
 ```json
 { "sites": [
   { "name": "myshop", "baseURL": "https://myshop.gr",
     "product": ".product-card a", "addToCart": "#add",
+    "crawl": { "max": 40 },
+    "api": [ { "path": "/api/products", "status": 200, "maxMs": 1500, "json": ["data"] } ],
     "skip": ["security"],
     "thresholds": { "lcp": 3000 } }
 ] }
 ```
 
-## Πού τρέχει
-- **GitHub Actions** (`.github/workflows/qa.yml`): σε κάθε push, κάθε βράδυ 03:00, και χειροκίνητα με επιλογή URL.
-- **Docker** (σε οποιοδήποτε PC ή VPS):
-  `docker build -t qa . && docker run --rm -v "$PWD/out:/app/playwright-report" -e SITE_URL=https://example.com qa`
-- **Τοπικά**: `npm install && npx playwright install chromium && npx playwright test`
+## Αποτελέσματα
+- **Dashboard** (GitHub Pages, από τον φάκελο `docs`): ποσοστό επιτυχίας, τάση ταχύτητας, αποτυχίες, επαναλαμβανόμενα προβλήματα. Το ιστορικό αποθηκεύεται στο `docs/history.json`.
+- **Issue** με ετικέτα `qa-autopilot`: ένα ανοιχτό, και οι επόμενες αποτυχίες προστίθενται ως σχόλια.
+- **Ειδοποιήσεις** (προαιρετικά, secrets στο repo): `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID`, ή `DISCORD_WEBHOOK`.
+- **Ανάλυση με Claude** (προαιρετικά): secret `ANTHROPIC_API_KEY`. Έχει κόστος API και στέλνει μόνο τα μηνύματα σφάλματος.
 
-## Αναφορά αποτυχιών
-Τρέχει το `triage.mjs`, που φτιάχνει `report.md` και το περίληψη στη σελίδα του run. Αν οριστεί το secret `ANTHROPIC_API_KEY`, το Claude διαχωρίζει πραγματικά bugs από ασταθή τεστ και γράφει έτοιμο bug report. Η αυτόματη ανάλυση έχει κόστος API και στέλνει στο Claude μόνο τα μηνύματα σφάλματος των τεστ.
-Οι αποτυχίες ανοίγουν **ένα** issue με την ετικέτα `qa-autopilot`, και οι επόμενες προστίθενται ως σχόλια.
+## Πού τρέχει
+- GitHub Actions: σε κάθε push, κάθε βράδυ 03:00, και χειροκίνητα με επιλογή URL.
+- Docker: `docker build -t qa . && docker run --rm -e SITE_URL=https://example.com qa`
+- Τοπικά: `npm install && npx playwright install chromium && npx playwright test`
 
 ## Σημαντικό
-Έλεγχε μόνο sites που ανήκουν σε εσένα ή σε πελάτη που σου έχει δώσει άδεια.
+- Έλεγχε μόνο sites που ανήκουν σε εσένα ή σε πελάτη που σου έχει δώσει άδεια.
+- Σε δημόσιο repo το dashboard και τα issues είναι ορατά σε όλους. Για πελάτες χρησιμοποίησε ιδιωτικό repo.

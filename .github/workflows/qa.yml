@@ -1,6 +1,7 @@
 name: qa
 on:
   push:
+    branches: [main]
   schedule:
     - cron: '0 3 * * *'
   workflow_dispatch:
@@ -9,8 +10,11 @@ on:
         description: URL προς έλεγχο (προαιρετικό)
         required: false
 permissions:
-  contents: read
+  contents: write
   issues: write
+concurrency:
+  group: qa
+  cancel-in-progress: false
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -30,6 +34,8 @@ jobs:
         if: always()
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - run: node dashboard.mjs
+        if: always()
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -38,6 +44,17 @@ jobs:
             playwright-report
             test-results
           retention-days: 14
+      - name: Δημοσίευση dashboard
+        if: always()
+        run: |
+          git config user.name "qa-autopilot[bot]"
+          git config user.email "qa-autopilot@users.noreply.github.com"
+          git add docs/history.json docs/index.html
+          if ! git diff --cached --quiet; then
+            git commit -m "dashboard [skip ci]"
+            git pull --rebase -q
+            git push
+          fi
       - name: Issue για τις αποτυχίες (ένα ανοιχτό, με σχόλια)
         if: steps.t.outcome == 'failure'
         env:
@@ -50,5 +67,15 @@ jobs:
           else
             gh issue create --label qa-autopilot --title "QA - αποτυχίες $(date +%F)" --body-file report.md
           fi
+      - name: Ειδοποίηση (προαιρετικά, με secrets)
+        if: steps.t.outcome == 'failure'
+        env:
+          TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DISCORD: ${{ secrets.DISCORD_WEBHOOK }}
+        run: |
+          MSG="QA: αποτυχίες στο ${{ github.repository }} - https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          if [ -n "$TG_TOKEN" ]; then curl -s "https://api.telegram.org/bot$TG_TOKEN/sendMessage" -d chat_id="$TG_CHAT" --data-urlencode text="$MSG" > /dev/null || true; fi
+          if [ -n "$DISCORD" ]; then curl -s -H 'Content-Type: application/json' -d "{\"content\":\"$MSG\"}" "$DISCORD" > /dev/null || true; fi
       - if: steps.t.outcome == 'failure'
         run: exit 1
