@@ -100,14 +100,15 @@ try {
 
     await page.goto(pathToFileURL(path.join(dir,'docs/index.html')).href);
     await page.locator('#manual-editor summary').click();
-    const fields = { title:'Wrong size in cart', steps:'Search T42, select M, add to cart', expected:'Cart shows size M', actual:'Cart shows size S', impact:'Buyer receives the wrong size' };
+    const fields = { title:'Wrong size in cart', context:'Cart page on Chromium', steps:'Search T42, select M, add to cart', expected:'Cart shows size M', actual:'Cart shows size S', impact:'Buyer receives the wrong size' };
     for (const [k,v] of Object.entries(fields)) await page.locator('[name="'+k+'"]').fill(v);
     await page.locator('[name="shot"]').setInputFiles({ name:'cart.png', mimeType:'image/png', buffer:capture });
     await page.locator('#manual-form button').click();
     await page.locator('.finding img').waitFor();
     await page.reload();
+    await page.locator('.finding img').evaluate(img => img.decode());
     assert.equal(await page.locator('.finding img').evaluate(img=>img.naturalWidth), 640);
-    await page.locator('#manual-editor summary').click();
+    if (!await page.locator('#notes-download').isVisible()) await page.locator('#manual-editor summary').click();
     const download = page.waitForEvent('download');
     await page.locator('#notes-download').click();
     await (await download).saveAs(path.join(dir,'manual-qa.json'));

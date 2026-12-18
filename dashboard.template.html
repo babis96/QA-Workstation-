@@ -31,6 +31,7 @@ textarea{min-height:3em}.finding{padding:12px 0;border-top:1px solid #aebebe}.fi
 <details class="nop" id="manual-editor" hidden><summary>Καταχώριση χειροκίνητου ευρήματος</summary>
 <form id="manual-form">
 <label>Τίτλος ευρήματος<input name="title" maxlength="180" required></label>
+<label>Σελίδα και συσκευή (προαιρετικό)<input name="context" maxlength="300" placeholder="π.χ. /cart · Chrome σε Android"></label>
 <label>Βήματα αναπαραγωγής<textarea name="steps" required></textarea></label>
 <label>Αναμενόμενο αποτέλεσμα<textarea name="expected" required></textarea></label>
 <label>Πραγματικό αποτέλεσμα<textarea name="actual" required></textarea></label>
@@ -59,7 +60,7 @@ function chart(vals, color, unit) {
 const bad = L.failed || 0;
 document.getElementById('badge').innerHTML = bad ? '<span class="bad">● ' + bad + ' αποτυχίες</span>' : (!total(L) || L.skipped || L.flaky || L.pending?.length || D.errors.length) ? '<span class="warn">● χρειάζεται έλεγχος κάλυψης</span>' : '<span class="ok">● επιτυχής εκτέλεση</span>';
 let h = '<div class="k">' +
-  '<div class="c"><b>' + rate(L) + '%</b><small>καθαρή επιτυχία επί εκτελεσμένων</small></div>' +
+  '<div class="c"><b>' + (total(L) ? rate(L) + '%' : '—') + '</b><small>καθαρή επιτυχία επί εκτελεσμένων</small></div>' +
   '<div class="c"><b class="ok">' + (L.passed || 0) + '</b><small>πέρασαν</small></div>' +
   '<div class="c"><b class="bad">' + bad + '</b><small>απέτυχαν</small></div>' +
   '<div class="c"><b class="warn">' + (L.flaky || 0) + '</b><small>ασταθή</small></div>' +
@@ -122,7 +123,7 @@ const top = Object.entries(cnt).filter(e => e[1] > 1).sort((a, b) => b[1] - a[1]
 if (top.length) h += '<h2>Επαναλαμβανόμενες αποτυχίες</h2><ul>' + top.map(([n, c]) => '<li>' + esc(n) + ' — ' + c + ' φορές στα ' + H.length + ' τρεξίματα</li>').join('') + '</ul>';
 if (!D.client && H.length > 1) h += '<h2>Τελευταία τρεξίματα</h2><ul>' + H.slice(-8).reverse().map(x => '<li>' + esc(x.t.slice(0, 16).replace('T', ' ')) + ' · ' + (x.failed ? '<span class="bad">' + x.failed + ' ✗</span>' : '<span class="ok">✓</span>') + ' · ' + rate(x) + '% <code>' + esc(x.sha || '') + '</code></li>').join('') + '</ul>';
 const labels = { expected: 'Αναμενόμενο αποτέλεσμα', unexpected: 'Αποτυχία', flaky: 'Ασταθές', skipped: 'Παράλειψη' };
-h += '<h2>Κάλυψη ανά σενάριο και συσκευή</h2><table><thead><tr><th>Περίπτωση</th><th>Αποτέλεσμα</th><th>Προσπάθειες</th></tr></thead><tbody>';
+h += '<h2>Παράρτημα · Κάλυψη ανά σενάριο και συσκευή</h2><table><thead><tr><th>Περίπτωση</th><th>Αποτέλεσμα</th><th>Προσπάθειες</th></tr></thead><tbody>';
 for (const c of D.coverage) h += '<tr><td>' + esc(c.name) + '</td><td>' + esc(labels[c.status] || c.status) + (c.reason ? '<br>' + esc(c.reason) : '') + '</td><td>' + c.attempts + '</td></tr>';
 document.getElementById('app').innerHTML = h + '</tbody></table>';
 if (typeof document.querySelector === 'function') {
@@ -138,12 +139,13 @@ if (typeof document.querySelector === 'function') {
   }
   function show() {
     list.innerHTML = bugs.length ? '<h2>Χειροκίνητα ευρήματα (' + bugs.length + ')</h2>' + bugs.map((b, i) =>
-      '<article class="finding"><h3>M-' + String(i+1).padStart(3, '0') + ' · ' + esc(b.title) + '</h3><dl>' +
+      '<article class="finding"><h3>M-' + String(i+1).padStart(3, '0') + ' · ' + esc(b.title) + '</h3>' + (b.context ? '<p><small>' + esc(b.context) + '</small></p>' : '') + '<dl>' +
       [['Επίπτωση',b.impact],['Βήματα αναπαραγωγής',b.steps],['Αναμενόμενο',b.expected],['Πραγματικό',b.actual]].map(([k,v]) => '<dt>' + k + '</dt><dd>' + esc(v) + '</dd>').join('') +
       '</dl>' + (b.image && /^data:image\/(png|jpeg);base64,[A-Za-z0-9+/]+=*$/.test(b.image) ? '<img alt="Screenshot ευρήματος M-' + (i+1) + '" src="' + b.image + '">' : '') + '</article>').join('') : '';
     if (bugs.length) document.querySelector('#badge').textContent = bugs.length + ' χειροκίνητα ευρήματα · ' + bad + ' αποτυχίες αυτοματισμού';
   }
   show();
+  if (!site) status.textContent = 'Για χειροκίνητα ευρήματα άνοιξε την αναφορά ενός site.';
   if (site && !D.manual?.length) {
     editor.hidden = false;
     const form = document.querySelector('#manual-form');
@@ -153,7 +155,7 @@ if (typeof document.querySelector === 'function') {
       button.disabled = true;
       try {
         const fields = new FormData(form);
-        const bug = {};
+        const bug = { context: String(fields.get('context') || '').trim() };
         for (const k of ['title','steps','expected','actual','impact']) {
           bug[k] = String(fields.get(k)).trim();
           if (!bug[k]) throw Error('Συμπλήρωσε όλα τα πεδία κειμένου.');
