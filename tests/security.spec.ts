@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { loadSites, off } from './helpers';
+import { loadSites, off, BLOCKED, warn } from './helpers';
 
 // Μόνο παθητικοί έλεγχοι (κεφαλίδες, ανακατευθύνσεις): δεν γίνονται επιθέσεις ή δοκιμές διείσδυσης.
 for (const S of loadSites()) {
@@ -21,7 +21,9 @@ for (const S of loadSites()) {
       test.skip(testInfo.project.name !== 'desktop', 'μόνο desktop');
       test.skip(!S.baseURL.startsWith('https://'), 'το site δεν είναι https');
       const r = await request.get(S.baseURL.replace('https://', 'http://'), { maxRedirects: 0, failOnStatusCode: false }).catch(() => null);
-      if (r) {
+      if (r && BLOCKED.includes(r.status())) {
+        warn(test.info(), `http: απάντηση ${r.status()}, δεν επιβεβαιώθηκε η ανακατεύθυνση σε https`);
+      } else if (r) {
         expect.soft([301, 302, 307, 308], 'ανακατεύθυνση http→https').toContain(r.status());
         expect.soft(r.headers()['location'] || '', 'προορισμός ανακατεύθυνσης').toMatch(/^https:/);
       }

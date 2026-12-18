@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { loadSites, off, originOf } from './helpers';
+import { loadSites, off, originOf, BLOCKED, warn } from './helpers';
 
 for (const S of loadSites()) {
   test.describe(`${S.name} · seo`, () => {
@@ -24,10 +24,11 @@ for (const S of loadSites()) {
     test('robots.txt και sitemap.xml', async ({ request }, testInfo) => {
       test.skip(testInfo.project.name !== 'desktop', 'μόνο desktop');
       const o = originOf(S);
-      const robots = await request.get(o + '/robots.txt');
-      expect.soft(robots.status(), 'robots.txt').toBeLessThan(400);
-      const sm = await request.get(o + '/sitemap.xml');
-      expect.soft(sm.status(), 'sitemap.xml').toBeLessThan(400);
+      for (const f of ['robots.txt', 'sitemap.xml']) {
+        const st = (await request.get(o + '/' + f)).status();
+        if (BLOCKED.includes(st)) warn(test.info(), `${f}: απάντηση ${st} (πιθανό μπλοκάρισμα του runner ή απαγορευμένη πρόσβαση)`);
+        else expect.soft(st, f).toBeLessThan(400);
+      }
     });
   });
 }

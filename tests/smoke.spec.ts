@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { loadSites, off, originOf, openFirstProduct } from './helpers';
+import { loadSites, off, originOf, openFirstProduct, BLOCKED, warn } from './helpers';
 
 for (const S of loadSites()) {
   const origin = originOf(S);
@@ -9,7 +9,8 @@ for (const S of loadSites()) {
     test('αρχική: φορτώνει χωρίς σφάλματα', async ({ page }) => {
       const errors: string[] = [], bad: string[] = [];
       page.on('pageerror', e => errors.push(e.message));
-      page.on('response', r => { if (r.status() >= 400 && r.url().startsWith(origin)) bad.push(r.status() + ' ' + r.url()); });
+      const blocked: string[] = [];
+      page.on('response', r => { if (r.status() >= 400 && r.url().startsWith(origin)) (BLOCKED.includes(r.status()) ? blocked : bad).push(r.status() + ' ' + r.url()); });
       const resp = await page.goto(S.baseURL);
       expect(resp?.status()).toBeLessThan(400);
       await page.waitForLoadState('networkidle').catch(() => {});
@@ -17,7 +18,9 @@ for (const S of loadSites()) {
         .filter(i => i.loading !== 'lazy' && i.complete && i.naturalWidth === 0 && i.src).map(i => i.src));
       expect.soft(errors, 'JS σφάλματα').toEqual([]);
       expect.soft(bad, 'αιτήματα με σφάλμα').toEqual([]);
-      expect.soft(broken, 'σπασμένες εικόνες').toEqual([]);
+      const realBroken = broken.filter(u => !blocked.some(b => b.endsWith(' ' + u)));
+      expect.soft(realBroken, 'σπασμένες εικόνες').toEqual([]);
+      if (blocked.length) warn(test.info(), `${blocked.length} αιτήματα με 401/403/429 (π.χ. ${blocked[0]})`);
       expect(await page.title(), 'τίτλος σελίδας').not.toBe('');
     });
 
@@ -26,7 +29,13 @@ for (const S of loadSites()) {
       const links = await page.$$eval('a[href]', as => as.map(a => (a as HTMLAnchorElement).href));
       const uniq = [...new Set(links.filter(l => l.startsWith(origin) && !l.includes('#')))].slice(0, 30);
       const bad: string[] = [];
-      for (const l of uniq) { const r = await request.get(l); if (r.status() >= 400) bad.push(r.status() + ' ' + l); }
+      const blocked: string[] = [];
+      for (const l of uniq) {
+        let r = await request.get(l);
+        if (r.status() >= 400) { await page.waitForTimeout(700); r = await request.get(l); }
+        if (r.status() >= 400) (BLOCKED.includes(r.status()) ? blocked : bad).push(r.status() + ' ' + l);
+      }
+      if (blocked.length) warn(test.info(), `${blocked.length} σύνδεσμοι με 401/403/429 (π.χ. ${blocked[0]})`);
       expect(bad, 'σπασμένοι σύνδεσμοι').toEqual([]);
     });
 

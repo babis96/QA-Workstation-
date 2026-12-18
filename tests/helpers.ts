@@ -38,3 +38,8 @@ export async function openFirstProduct(page: Page, S: Site): Promise<string | nu
   await page.waitForLoadState('domcontentloaded');
   return ((await page.locator('h1').first().textContent()) || '').trim().slice(0, 20);
 }
+
+export const BLOCKED = [401, 403, 429];
+export function warn(info: { annotations: { type: string; description?: string }[] }, msg: string) {
+  info.annotations.push({ type: 'προειδοποίηση', description: msg });
+}
