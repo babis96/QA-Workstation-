@@ -31,7 +31,7 @@
 ## Πού τρέχει
 - GitHub Actions: σε κάθε push, κάθε βράδυ 03:00, και χειροκίνητα με επιλογή URL.
 - Docker: `docker build -t qa . && docker run --rm -e SITE_URL=https://example.com qa`
-- Τοπικά: `npm install && npx playwright install chromium && npx playwright test`
+- Τοπικά: `npm install && npx playwright install chromium firefox webkit && npx playwright test`
 
 ## Σημαντικό
 - Έλεγχε μόνο sites που ανήκουν σε εσένα ή σε πελάτη που σου έχει δώσει άδεια.
@@ -106,3 +106,9 @@ npm run client-report -- results.json "όνομα όπως στο sites.json" de
 ```
 
 Το HTML και το PDF της παράδοσης περιλαμβάνουν τα χειροκίνητα και τα αυτόματα ευρήματα. Χρησιμοποίησε το αρχικό results.json, καθώς το αρχείο σημειώσεων συνδέεται με τον πελάτη και το αποτύπωμα της συγκεκριμένης εκτέλεσης.
+
+## Cross-browser checkout και πρόοδος eShop
+
+Η ίδια checkout.spec.ts εκτελείται σε Chromium desktop, Chromium με εξομοίωση Pixel 7, Firefox desktop και WebKit desktop. Τα πρόσθετα projects περιορίζονται στο checkout. Για τοπική επαλήθευση: `npx playwright install --with-deps chromium firefox webkit` και `node scripts/check-checkout.mjs` με διαθέσιμα pdftotext και pdfimages.
+
+Ο εσωτερικός δείκτης eShop μετρά ισόβαρα τα 14 ορόσημα του σχεδίου 001–013 και 015, συν την επαλήθευση cross-browser. Το 014 αφορά φόρμες CRM. Μερική παράδοση δεν λαμβάνει βαθμό. Η κατάσταση των οροσήμων αναθεωρείται στο dashboard.mjs όταν υπάρχει απόδειξη αποδοχής. Το ποσοστό επιτυχίας της κάθε εκτέλεσης υπολογίζεται ανεξάρτητα.

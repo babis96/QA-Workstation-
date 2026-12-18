@@ -28,7 +28,7 @@ jobs:
         with:
           node-version: 20
       - run: npm install
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium firefox webkit
       - id: t
         run: npx playwright test ${{ inputs.update_baselines && '--update-snapshots' || '' }}
         continue-on-error: true

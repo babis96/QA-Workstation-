@@ -11,7 +11,8 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const dir = fs.mkdtempSync(path.join(root, '.qa-fixture-'));
 let inject = false;
 const server = createServer((req, res) => {
-  const mode = inject ? req.url.slice(1) : 'healthy';
+  let mode = inject ? req.url.slice(1) : 'healthy';
+  if (mode === 'fx-currency') mode = /Firefox\//.test(req.headers['user-agent'] || '') ? 'wrong-currency' : 'healthy';
   res.setHeader('content-type', 'text/html; charset=utf-8');
   if (mode === 'blocked') return res.end('<title>Access denied</title><p>Verify you are human</p>');
   res.end(`<!doctype html><title>Fixture</title><main>
@@ -36,7 +37,7 @@ const server = createServer((req, res) => {
       el('cartVariant').textContent = fault === 'variant' ? 'S' : el('variant').value;
       el('cartQuantity').textContent = qty;
       el('subtotal').textContent = ((fault === 'subtotal' ? 1199 : 1200) * qty / 100).toFixed(2);
-      el('currency').textContent = 'EUR';
+      el('currency').textContent = fault === 'wrong-currency' ? 'USD' : 'EUR';
     }, 350);
     el('cart').onclick = () => { el('line').hidden = false; el('checkout').hidden = fault === 'entry'; };
     el('checkout').onclick = () => el('form').hidden = false;
@@ -55,7 +56,7 @@ try {
     fs.copyFileSync(path.join(root, file), path.join(dir, file));
   }
   const baseURL = 'http://127.0.0.1:' + server.address().port;
-  const ids = ['healthy', 'variant', 'subtotal', 'entry', 'empty', 'blocked', 'excluded'];
+  const ids = ['healthy', 'variant', 'subtotal', 'entry', 'empty', 'blocked', 'excluded', 'fx-currency'];
   const selectors = Object.fromEntries('search product variant quantity add cart sku cartVariant cartQuantity subtotal currency checkout form'.split(' ').map(k => [k, '#' + k]));
   for (const faults of [false, true]) {
     inject = faults;
@@ -65,12 +66,12 @@ try {
     fs.writeFileSync(path.join(dir, 'sites.json'), JSON.stringify({ sites: [{ name: 'Checkout Demo', baseURL, checkoutScope: scope }] }));
     assert.equal(await run([path.join(root, 'node_modules/@playwright/test/cli.js'), 'test', '--workers=2', '--retries=0']), faults ? 1 : 0);
     const { stats } = JSON.parse(fs.readFileSync(path.join(dir, 'results.json')));
-    assert.deepEqual([stats.expected, stats.unexpected, stats.skipped], faults ? [2,8,4] : [12,0,2]);
+    assert.deepEqual([stats.expected, stats.unexpected, stats.skipped], faults ? [7,17,8] : [28,0,4]);
     assert.equal(await run([path.join(root, 'dashboard.mjs')]), 0);
   }
   const history = JSON.parse(fs.readFileSync(path.join(dir, 'docs/history.json')));
-  assert.equal(history.at(-1).scopeChanges.filter(c => c.field === 'revision').length, 14);
-  assert.equal(new Set(history.at(-1).fails).size, 8);
+  assert.equal(history.at(-1).scopeChanges.filter(c => c.field === 'revision').length, 32);
+  assert.equal(new Set(history.at(-1).fails).size, 17);
   assert.equal(await run([path.join(root, 'scripts/client-report.mjs'), 'results.json', 'Checkout Demo', 'delivery']), 0);
   const pdfText = execFileSync('pdftotext', ['-layout',path.join(dir, 'delivery/report.pdf'),'-'], { encoding: 'utf8' });
   const browser = await chromium.launch();
@@ -79,6 +80,18 @@ try {
     for (const file of ['docs/index.html','delivery/index.html']) {
       await page.goto(pathToFileURL(path.join(dir, file)).href);
       const body = await page.locator('#app').innerText();
+      for (const [code, engines] of Object.entries({
+        'CART-VARIANT':'Chromium desktop, Chromium Pixel 7, Firefox, WebKit',
+        'CART-SUBTOTAL':'Chromium desktop, Chromium Pixel 7, Firefox, WebKit',
+        'CART-SKU':'Chromium desktop, Chromium Pixel 7, Firefox, WebKit',
+        'CHECKOUT-ENTRY':'Chromium desktop, Chromium Pixel 7, Firefox, WebKit',
+        'CART-CURRENCY':'Firefox',
+      })) {
+        assert.equal(await page.locator('[data-fault="'+code+'"] .engines').innerText(), engines);
+        const line = pdfText.split('\n').find(line => line.trimStart().startsWith(code) && line.includes('Firefox'));
+        assert.ok(line, 'missing PDF attribution for ' + code);
+        assert.equal(line.trim().replace(/\s+/g,' '), code + ' ' + engines);
+      }
       for (const label of ['CART-VARIANT','CART-SUBTOTAL','CHECKOUT-ENTRY','CART-SKU','BLOCKED','OUT-OF-SCOPE','T42','24.00','v2']) {
         assert.ok(body.includes(label), file + ': ' + label);
         assert.ok(pdfText.includes(label), 'PDF: ' + label);

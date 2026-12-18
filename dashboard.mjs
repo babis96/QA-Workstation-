@@ -85,7 +85,70 @@ if (process.env.QA_MANUAL_FILE) {
   }
   manual = notes.bugs;
 }
-const data = { runKey, manual, client, coverage, errors: (r.errors || []).map(e => strip(e.message || e.stack || '').slice(0, 500)), history: hist, failures, warns: [...new Set(warns)], repo: process.env.GITHUB_REPOSITORY || '' };
+// Delivery milestones, independently of any customer's test outcomes.
+const roadmap = [
+  [
+    "001 · Έκδοση ανάθεσης",
+    true
+  ],
+  [
+    "002 · Υποχρεωτικό checkout και εξαιρέσεις",
+    true
+  ],
+  [
+    "003 · Ελεγχόμενες βλάβες καλαθιού",
+    true
+  ],
+  [
+    "004 · Αναζήτηση έως φόρμα checkout",
+    true
+  ],
+  [
+    "005 · Ταυτότητα και μεταφορά ιστορικού",
+    false
+  ],
+  [
+    "006 · Πλήρης διαλογή και απόφαση QA",
+    false
+  ],
+  [
+    "007 · Πλήρης αξιολόγηση HTML και πολυσέλιδου PDF",
+    false
+  ],
+  [
+    "008 · Απομόνωση και διάρκεια διατήρησης τεκμηρίων",
+    false
+  ],
+  [
+    "009 · Διακοπή, ταυτόχρονη εκτέλεση και ανάκτηση",
+    false
+  ],
+  [
+    "010 · Μεταφορικά, φόροι και κουπόνια",
+    false
+  ],
+  [
+    "011 · Προσβασιμότητα κρίσιμων διαδρομών",
+    false
+  ],
+  [
+    "012 · Συγκρίσιμες μετρήσεις απόδοσης",
+    false
+  ],
+  [
+    "013 · Sandbox πληρωμή και παραγγελία",
+    false
+  ],
+  [
+    "015 · Πιλότος με πραγματικό πελάτη",
+    false
+  ],
+  [
+    "Cross-browser · checkout σε Chromium, Firefox και WebKit",
+    true
+  ]
+];
+const data = { roadmap: client ? undefined : roadmap, runKey, manual, client, coverage, errors: (r.errors || []).map(e => strip(e.message || e.stack || '').slice(0, 500)), history: hist, failures, warns: [...new Set(warns)], repo: process.env.GITHUB_REPOSITORY || '' };
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
 fs.writeFileSync('docs/index.html', fs.readFileSync('dashboard.template.html', 'utf8').split('__DATA__').join(json));
 if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `open_findings=${run.openFindings.length}\nnew_failures=${run.newFails.length}\nfixed=${run.fixed.length}\nfailed=${run.failed}\n`);
