@@ -112,3 +112,9 @@ npm run client-report -- results.json "όνομα όπως στο sites.json" de
 Η ίδια checkout.spec.ts εκτελείται σε Chromium desktop, Chromium με εξομοίωση Pixel 7, Firefox desktop και WebKit desktop. Τα πρόσθετα projects περιορίζονται στο checkout. Για τοπική επαλήθευση: `npx playwright install --with-deps chromium firefox webkit` και `node scripts/check-checkout.mjs` με διαθέσιμα pdftotext και pdfimages.
 
 Ο εσωτερικός δείκτης eShop μετρά ισόβαρα τα 14 ορόσημα του σχεδίου 001–013 και 015, συν την επαλήθευση cross-browser. Το 014 αφορά φόρμες CRM. Μερική παράδοση δεν λαμβάνει βαθμό. Η κατάσταση των οροσήμων αναθεωρείται στο dashboard.mjs όταν υπάρχει απόδειξη αποδοχής. Το ποσοστό επιτυχίας της κάθε εκτέλεσης υπολογίζεται ανεξάρτητα.
+
+## ΤΒ-010 · Σύγκριση τιμολόγησης UI και API
+
+Προαιρετικό `pricing` ανά site. Το `rule` περιγράφει το συμφωνημένο καθεστώς ΦΠΑ/αποστολής. Κάθε στοιχείο του `cases` δηλώνει id, sku, quantity, coupon, page, api και εγκεκριμένες τιμές `expected` σε ακέραια λεπτά EUR για subtotal, discount (θετικό ποσό), net, vat, shipping και total. Οι `selectors` με τα ίδια έξι ονόματα εντοπίζουν τα ορατά ποσά (δύο δεκαδικά, τελεία ή κόμμα, χωρίς διαχωριστικά χιλιάδων). Τα quantity, coupon και apply χειρίζονται τη φόρμα και το ready πρέπει να γίνεται ορατό μόλις εφαρμοστεί η νέα τιμολόγηση. Το GET API λαμβάνει sku, quantity και coupon και επιστρέφει currency=EUR και τα έξι ποσά σε λεπτά. Προσαρμόστε τα δεδομένα στο εγκεκριμένο προφίλ κάθε καταστήματος.
+
+Το scripts/check-pricing.mjs περιέχει πλήρες προφίλ οκτώ περιπτώσεων και εκτελεί δύο γύρους σε τέσσερα προφίλ browser. Ο ΦΠΑ 24% και οι υπόλοιποι κανόνες αποτελούν παραδοχές του fixture.

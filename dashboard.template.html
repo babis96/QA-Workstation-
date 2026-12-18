@@ -86,6 +86,31 @@ if (browsersByFault.size) {
   for (const {code,journey,affected} of browsersByFault.values()) h += '<tr data-fault="' + esc(code) + '"><td>' + esc(journey) + '</td><td>' + esc(code) + '</td><td class="engines">' + esc([...affected].sort((a,b) => a.localeCompare(b,'en')).join(', ')) + '</td></tr>';
   h += '</tbody></table>';
 }
+if (D.pricing?.length) {
+  const eur = cents => (cents / 100).toFixed(2).replace('.', ',') + ' €';
+  const fields = { subtotal:'Προ εκπτώσεων', discount:'Κουπόνι', net:'Καθαρή αξία', vat:'ΦΠΑ', shipping:'Μεταφορικά', total:'Πληρωτέο' };
+  const summaries = new Map(), differences = new Map();
+  for (const c of D.pricing) {
+    const key = JSON.stringify([c.site,c.id,c.rule,c.rows]);
+    const entry = summaries.get(key) || { ...c, browsers:[] };
+    entry.browsers.push(browserLabel(c.project));
+    summaries.set(key, entry);
+  }
+  h += '<h2>Τιμολόγηση καλαθιού · UI και API</h2>';
+  for (const rule of new Set(D.pricing.map(c => c.rule))) h += '<p>' + esc(rule) + '</p>';
+  h += '<table><thead><tr><th>Περίπτωση</th><th>Καλάθι</th><th>Εγκεκριμένο πληρωτέο</th><th>Έλεγχος ποσών</th></tr></thead><tbody>';
+  for (const c of summaries.values()) {
+    const diff = c.rows.filter(r => r.ui !== r.expected || r.api !== r.expected);
+    h += '<tr><td>' + esc(c.site + ' · ' + c.id) + '</td><td>' + esc(c.quantity + ' × ' + c.sku + (c.coupon ? ' · ' + c.coupon : '')) + '</td><td>' + eur(c.rows.find(r => r.field === 'total').expected) + '</td><td>' + (diff.length ? diff.length + ' αποκλίσεις' : 'Συμφωνία UI και API') + '</td></tr>';
+    for (const r of diff) differences.set(JSON.stringify([c.site,c.id,r.field,c.browsers]), { c,r });
+  }
+  h += '</tbody></table>';
+  if (differences.size) {
+    h += '<h2>Αποκλίσεις ανά ποσό</h2><table><thead><tr><th>Περίπτωση / πεδίο</th><th>Αναμενόμενο</th><th>UI</th><th>API</th></tr></thead><tbody>';
+    for (const { c,r } of differences.values()) h += '<tr><td>' + esc(c.id + ' · ' + fields[r.field]) + '</td><td>' + eur(r.expected) + '</td><td>' + eur(r.ui) + '</td><td>' + eur(r.api) + '</td></tr><tr><td colspan="4"><small>' + esc(c.site + ' · ' + c.browsers.join(' / ')) + '</small></td></tr>';
+    h += '</tbody></table>';
+  }
+}
 const journeys = D.coverage.filter(c => c.scope);
 if (journeys.length) {
   h += '<h2>Συμφωνημένη διαδρομή αγοράς</h2><ul>';

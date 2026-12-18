@@ -3,6 +3,7 @@ import { test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 
 export type Site = {
+  pricing?: import('./pricing.spec').PricingContract;
   checkoutScope?: import('./checkout-contract').CheckoutScope;
   name: string; baseURL: string;
   search?: string; searchTerm?: string; product?: string; addToCart?: string;

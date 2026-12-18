@@ -4,7 +4,7 @@ if (!fs.existsSync('results.json')) { console.log('δεν υπάρχει results
 const r = JSON.parse(fs.readFileSync('results.json', 'utf8'));
 const strip = s => String(s || '').replace(/\u001b\[[0-9;]*m/g, '');
 const failures = [], warns = [], perf = {}, crawl = {}, slow = {};
-const coverage = [];
+const coverage = [], pricing = [];
 const passed = new Set();
 const walk = (s, path) => {
   const p = s.title && !s.title.endsWith('.ts') ? s.title : path;
@@ -29,6 +29,7 @@ const walk = (s, path) => {
         const m = /LCP (\d+)ms, CLS ([\d.]+), TTFB (\d+)ms/.exec(a.description || '');
         if (m) perf[`${site} (${t.projectName})`] = { lcp: +m[1], cls: +m[2], ttfb: +m[3] };
       }
+      if (a.type === 'pricing') pricing.push({ ...JSON.parse(a.description), site, project:t.projectName });
       if (a.type === 'slow') { try { slow[site] = JSON.parse(a.description); } catch {} }
       if (a.type === 'crawl') { const m = /(\d+)/.exec(a.description || ''); if (m) crawl[site] = +m[1]; }
     }
@@ -125,7 +126,7 @@ const roadmap = [
   ],
   [
     "010 · Μεταφορικά, φόροι και κουπόνια",
-    false
+    true
   ],
   [
     "011 · Προσβασιμότητα κρίσιμων διαδρομών",
@@ -148,7 +149,7 @@ const roadmap = [
     true
   ]
 ];
-const data = { roadmap: client ? undefined : roadmap, runKey, manual, client, coverage, errors: (r.errors || []).map(e => strip(e.message || e.stack || '').slice(0, 500)), history: hist, failures, warns: [...new Set(warns)], repo: process.env.GITHUB_REPOSITORY || '' };
+const data = { pricing, roadmap: client ? undefined : roadmap, runKey, manual, client, coverage, errors: (r.errors || []).map(e => strip(e.message || e.stack || '').slice(0, 500)), history: hist, failures, warns: [...new Set(warns)], repo: process.env.GITHUB_REPOSITORY || '' };
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
 fs.writeFileSync('docs/index.html', fs.readFileSync('dashboard.template.html', 'utf8').split('__DATA__').join(json));
 if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `open_findings=${run.openFindings.length}\nnew_failures=${run.newFails.length}\nfixed=${run.fixed.length}\nfailed=${run.failed}\n`);

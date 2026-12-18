@@ -31,3 +31,11 @@ jobs:
           name: checkout-fault-report
           path: ${{ runner.temp }}/checkout-report
           if-no-files-found: error
+      - run: node scripts/check-pricing.mjs
+        env:
+          QA_PRICING_EXPORT: ${{ runner.temp }}/pricing-report
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pricing-ui-api-report
+          path: ${{ runner.temp }}/pricing-report
+          if-no-files-found: error

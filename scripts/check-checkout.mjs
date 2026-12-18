@@ -80,7 +80,7 @@ try {
     for (const file of ['docs/index.html','delivery/index.html']) {
       await page.goto(pathToFileURL(path.join(dir, file)).href);
       const body = await page.locator('#app').innerText();
-      if (file.startsWith('docs/')) assert.match(body, /33%\s*·\s*5 από 15/);
+      if (file.startsWith('docs/')) assert.match(body, /40%\s*·\s*6 από 15/);
       else assert.ok(!body.includes('Ολοκλήρωση σχεδίου eShop'));
       for (const [code, engines] of Object.entries({
         'CART-VARIANT':'Chromium desktop, Chromium Pixel 7, Firefox, WebKit',
