@@ -1,0 +1,27 @@
+import { test, expect } from '@playwright/test';
+import { loadSites, off, originOf, openFirstProduct } from './helpers';
+
+// Δεν υποβάλλει ποτέ παραγγελία: φτάνει μέχρι τη φόρμα και ελέγχει μόνο τη δομή της.
+for (const S of loadSites()) {
+  test.describe(`${S.name} · checkout`, () => {
+    test.skip(off(S, 'checkout'), 'απενεργοποιημένο στο sites.json');
+
+    test('καλάθι → φόρμα checkout', async ({ page }) => {
+      const title = await openFirstProduct(page, S);
+      test.skip(title === null, 'δεν βρέθηκε προϊόν');
+      const add = page.locator(S.addToCart!).first();
+      test.skip(await add.count() === 0, 'δεν βρέθηκε κουμπί προσθήκης');
+      await add.click();
+      await page.waitForTimeout(1500);
+      await page.goto(originOf(S) + S.cartPath!);
+      const co = page.locator(S.checkout!).first();
+      test.skip(await co.count() === 0, 'δεν βρέθηκε σύνδεσμος checkout');
+      await co.click();
+      await page.waitForLoadState('domcontentloaded');
+      const fields = await page.locator('form input:not([type=hidden]), form select').count();
+      expect(fields, 'πεδία φόρμας checkout').toBeGreaterThan(2);
+      const required = await page.locator('[required], [aria-required="true"]').count();
+      expect.soft(required, 'υποχρεωτικά πεδία στη φόρμα').toBeGreaterThan(0);
+    });
+  });
+}
