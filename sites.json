@@ -1,9 +1,13 @@
 {
-  "name": "practicesoftwaretesting.com",
-  "baseURL": "https://practicesoftwaretesting.com",
-  "search": "input[type=search], input[name=q], input[name=search], input[name=s]",
-  "searchTerm": "a",
-  "product": "a[href*='product'], a[href*='/p/'], .product a",
-  "addToCart": "button:has-text('Add to cart'), button:has-text('Add to basket'), button:has-text('Προσθήκη'), [name=add]",
-  "cartPath": "/cart"
+  "sites": [
+    {
+      "name": "practicesoftwaretesting.com",
+      "baseURL": "https://practicesoftwaretesting.com",
+      "search": "input[type=search], input[name=q], input[name=search], input[name=s]",
+      "searchTerm": "a",
+      "product": "a[href*='product'], a[href*='/p/'], .product a",
+      "addToCart": "button:has-text('Add to cart'), button:has-text('Add to basket'), button:has-text('Προσθήκη'), [name=add]",
+      "cartPath": "/cart"
+    }
+  ]
 }

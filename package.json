@@ -1,2 +1,12 @@
-{ "name": "qa-autopilot", "private": true,
-  "devDependencies": { "@playwright/test": "^1.49.0" } }
+{
+  "name": "qa-autopilot",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "triage": "node triage.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@playwright/test": "^1.49.0"
+  }
+}
