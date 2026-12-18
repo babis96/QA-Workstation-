@@ -2,7 +2,13 @@ import { test, expect } from '@playwright/test';
 import { loadSites, off, originOf, openFirstProduct, gotoGuarded, botBlocked, warn } from './helpers';
 
 // Δεν υποβάλλει ποτέ παραγγελία: φτάνει μέχρι τη φόρμα και ελέγχει μόνο τη δομή της.
+import { registerCheckout } from './checkout-contract';
+
 for (const S of loadSites()) {
+  if (S.checkoutScope && !process.env.SITE_URL) {
+    test.describe(S.name + ' · checkout', () => registerCheckout(S, S.checkoutScope!));
+    continue;
+  }
   test.describe(`${S.name} · checkout`, () => {
     test.skip(off(S, 'checkout'), 'απενεργοποιημένο στο sites.json');
 

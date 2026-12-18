@@ -31,7 +31,7 @@
 ## Πού τρέχει
 - GitHub Actions: σε κάθε push, κάθε βράδυ 03:00, και χειροκίνητα με επιλογή URL.
 - Docker: `docker build -t qa . && docker run --rm -e SITE_URL=https://example.com qa`
-- Τοπικά: `npm install && npx playwright install chromium && npx playwright test`
+- Τοπικά: `npm install && npx playwright install chromium firefox webkit && npx playwright test`
 
 ## Σημαντικό
 - Έλεγχε μόνο sites που ανήκουν σε εσένα ή σε πελάτη που σου έχει δώσει άδεια.
@@ -43,3 +43,78 @@
 - **Νέες αποτυχίες**: το dashboard ξεχωρίζει όσες είναι ΝΕΕΣ από το προηγούμενο τρέξιμο και δείχνει πόσες διορθώθηκαν. Οι ειδοποιήσεις στέλνονται μόνο για νέες.
 - **Αναφορά PDF**: `docs/report.pdf`, έτοιμο για αποστολή σε πελάτη (σύνδεσμος στο dashboard).
 - **Αυτόματο κλείσιμο issue** όταν περάσουν όλοι οι έλεγχοι.
+
+## Πρώτη παράδοση σε πελάτη
+
+Σε ιδιωτικό checkout, ρύθμισε ένα site στο `sites.json`, τις συμφωνημένες σελίδες και το τελευταίο επιτρεπόμενο βήμα checkout. Εκτέλεσε `npm test` και εξέτασε τα ευρήματα στο Playwright report. Για ανεξάρτητο HTML και PDF της ίδιας εκτέλεσης:
+
+```sh
+npm run client-report -- results.json "όνομα όπως στο sites.json" first-delivery
+```
+
+Ο φάκελος παράδοσης πρέπει να είναι νέος. Περιέχει μόνο index.html και report.pdf. Το εργαλείο ελέγχει το όνομα του site σε όλες τις περιπτώσεις και απορρίπτει κενά ή μικτά αποτελέσματα. Η εξαγωγή λειτουργεί τοπικά χωρίς GitHub Pages ή κοινό ιστορικό. Πριν παραδώσεις έλεγξε τα μηνύματα σφάλματος για προσωπικά στοιχεία. Η εξομοίωση κινητού, οι παραλείψεις και η κάλυψη μέχρι τη φόρμα checkout αναγράφονται στο συμφωνημένο πεδίο εργασίας. Για τον πρώτο έλεγχο συμφωνήστε URL, περιβάλλον, επιτρεπόμενες ενέργειες και τρόπο επανελέγχου.
+
+## Συμφωνημένη διαδρομή checkout (ΤΒ-001–005)
+
+Στο αντικείμενο του site στο `sites.json` πρόσθεσε `checkoutScope`. Παράδειγμα για δοκιμαστικό κατάστημα (προσάρμοσε τους selectors στο πραγματικό DOM):
+
+```json
+{
+  "checkoutScope": {
+    "clientId": "shop-01",
+    "environment": "staging",
+    "revision": "v1",
+    "journeys": [
+      {
+        "id": "guest-checkout",
+        "required": true,
+        "path": "/shop",
+        "sku": "T42",
+        "variant": "M",
+        "quantity": 2,
+        "subtotal": "24.00",
+        "currency": "EUR",
+        "approvedOn": "2026-12-18",
+        "selectors": {
+          "search": "#search",
+          "product": "#product",
+          "variant": "#variant",
+          "quantity": "#quantity",
+          "add": "#add",
+          "cart": "#cart",
+          "sku": "#sku",
+          "cartVariant": "#cartVariant",
+          "cartQuantity": "#cartQuantity",
+          "subtotal": "#subtotal",
+          "currency": "#currency",
+          "checkout": "#checkout",
+          "form": "#form"
+        }
+      }
+    ]
+  }
+}
+```
+Η διαδρομή αναζητά με Enter, επιλέγει παραλλαγή σε select και ποσότητα σε input, προσθέτει στο καλάθι και διαβάζει τις ορατές τιμές της συγκεκριμένης γραμμής. Το υποσύνολο δηλώνεται όπως πρέπει να εμφανίζεται στην οθόνη. Η δοκιμή σταματά στην ορατή φόρμα checkout. Για εξαίρεση δήλωσε required=false. Διατήρησε σταθερά clientId, environment και id και αύξησε το revision όταν αλλάζει η ανάθεση. Για εξατομικευμένο έλεγχο χρησιμοποίησε το προφίλ, χωρίς SITE_URL override.
+
+## Χειροκίνητα ευρήματα και PDF παράδοσης
+
+Άνοιξε το HTML μίας εκτέλεσης για ένα site και επίλεξε **Καταχώριση χειροκίνητου ευρήματος**. Συμπλήρωσε τίτλο, βήματα, αναμενόμενο, πραγματικό και επίπτωση. Το προαιρετικό screenshot αποθηκεύεται μέσα στην αναφορά. Τα ευρήματα μένουν στον συγκεκριμένο browser και στην ίδια εκτέλεση. Για άμεσο PDF χρησιμοποίησε **Εκτύπωση / PDF**. Για φορητή παράδοση κατέβασε τις σημειώσεις και εκτέλεσε:
+
+```sh
+npm run client-report -- results.json "όνομα όπως στο sites.json" delivery-with-review manual-qa.json
+```
+
+Το HTML και το PDF της παράδοσης περιλαμβάνουν τα χειροκίνητα και τα αυτόματα ευρήματα. Χρησιμοποίησε το αρχικό results.json, καθώς το αρχείο σημειώσεων συνδέεται με τον πελάτη και το αποτύπωμα της συγκεκριμένης εκτέλεσης.
+
+## Cross-browser checkout και πρόοδος eShop
+
+Η ίδια checkout.spec.ts εκτελείται σε Chromium desktop, Chromium με εξομοίωση Pixel 7, Firefox desktop και WebKit desktop. Τα πρόσθετα projects περιορίζονται στο checkout. Για τοπική επαλήθευση: `npx playwright install --with-deps chromium firefox webkit` και `node scripts/check-checkout.mjs` με διαθέσιμα pdftotext και pdfimages.
+
+Ο εσωτερικός δείκτης eShop μετρά ισόβαρα τα 14 ορόσημα του σχεδίου 001–013 και 015, συν την επαλήθευση cross-browser. Το 014 αφορά φόρμες CRM. Μερική παράδοση δεν λαμβάνει βαθμό. Η κατάσταση των οροσήμων αναθεωρείται στο dashboard.mjs όταν υπάρχει απόδειξη αποδοχής. Το ποσοστό επιτυχίας της κάθε εκτέλεσης υπολογίζεται ανεξάρτητα.
+
+## ΤΒ-010 · Σύγκριση τιμολόγησης UI και API
+
+Προαιρετικό `pricing` ανά site. Το `rule` περιγράφει το συμφωνημένο καθεστώς ΦΠΑ/αποστολής. Κάθε στοιχείο του `cases` δηλώνει id, sku, quantity, coupon, page, api και εγκεκριμένες τιμές `expected` σε ακέραια λεπτά EUR για subtotal, discount (θετικό ποσό), net, vat, shipping και total. Οι `selectors` με τα ίδια έξι ονόματα εντοπίζουν τα ορατά ποσά (δύο δεκαδικά, τελεία ή κόμμα, χωρίς διαχωριστικά χιλιάδων). Τα quantity, coupon και apply χειρίζονται τη φόρμα και το ready πρέπει να γίνεται ορατό μόλις εφαρμοστεί η νέα τιμολόγηση. Το GET API λαμβάνει sku, quantity και coupon και επιστρέφει currency=EUR και τα έξι ποσά σε λεπτά. Προσαρμόστε τα δεδομένα στο εγκεκριμένο προφίλ κάθε καταστήματος.
+
+Το scripts/check-pricing.mjs περιέχει πλήρες προφίλ οκτώ περιπτώσεων και εκτελεί δύο γύρους σε τέσσερα προφίλ browser. Ο ΦΠΑ 24% και οι υπόλοιποι κανόνες αποτελούν παραδοχές του fixture.

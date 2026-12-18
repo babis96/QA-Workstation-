@@ -1,15 +1,26 @@
 import fs from 'fs';
-if (!fs.existsSync('results.json')) { console.log('δεν υπάρχει results.json'); process.exit(0); }
+import { createHash } from 'node:crypto';
+if (!fs.existsSync('results.json')) { console.log('δεν υπάρχει results.json'); process.exit(1); }
 const r = JSON.parse(fs.readFileSync('results.json', 'utf8'));
 const strip = s => String(s || '').replace(/\u001b\[[0-9;]*m/g, '');
 const failures = [], warns = [], perf = {}, crawl = {}, slow = {};
+const coverage = [], pricing = [];
+const passed = new Set();
 const walk = (s, path) => {
   const p = s.title && !s.title.endsWith('.ts') ? s.title : path;
   for (const sp of s.specs || []) for (const t of sp.tests) {
     const last = t.results[t.results.length - 1] || {};
+    const annotation = (t.annotations || []).find(a => a.type === 'checkout-scope');
+    const scope = annotation && JSON.parse(annotation.description);
+    const identity = scope && JSON.stringify([scope.client, scope.environment, scope.origin, scope.id, scope.variant, t.projectName]);
+    const name = `${p} › ${sp.title} (${t.projectName})`;
+    const reason = (t.annotations || []).find(a => a.type === 'skip' || a.type === 'fixme')?.description;
+    coverage.push({ scope, identity, site: p.split(' · ')[0], project: t.projectName, name, status: t.status, reason, attempts: t.results.length });
+    if (t.status === 'expected' && last.status === 'passed') passed.add(identity || name);
     if (t.status === 'unexpected' || t.status === 'flaky') {
-      const msg = (last.errors || []).map(e => e.message).join(' | ') || last.error?.message;
-      failures.push({ name: `${p} › ${sp.title} (${t.projectName})`, status: t.status, error: strip(msg).slice(0, 300) });
+      const attempt = t.results.findLast(result => result.error || result.errors?.length) || last;
+      const msg = (attempt.errors || []).map(e => e.message).join(' | ') || attempt.error?.message;
+      failures.push({ identity, name, status: t.status, error: strip(msg).slice(0, 300) });
     }
     for (const a of t.annotations || []) {
       const site = p.split(' · ')[0];
@@ -18,6 +29,7 @@ const walk = (s, path) => {
         const m = /LCP (\d+)ms, CLS ([\d.]+), TTFB (\d+)ms/.exec(a.description || '');
         if (m) perf[`${site} (${t.projectName})`] = { lcp: +m[1], cls: +m[2], ttfb: +m[3] };
       }
+      if (a.type === 'pricing') pricing.push({ ...JSON.parse(a.description), site, project:t.projectName });
       if (a.type === 'slow') { try { slow[site] = JSON.parse(a.description); } catch {} }
       if (a.type === 'crawl') { const m = /(\d+)/.exec(a.description || ''); if (m) crawl[site] = +m[1]; }
     }
@@ -26,21 +38,120 @@ const walk = (s, path) => {
 };
 for (const s of r.suites || []) walk(s, '');
 
+const client = process.env.QA_REPORT_SITE;
+if (client && (!coverage.length || coverage.some(c => c.site !== client))) {
+  throw Error('Το αρχείο αποτελεσμάτων πρέπει να περιέχει αποκλειστικά το επιλεγμένο site.');
+}
 const st = r.stats || {};
-const run = { t: new Date().toISOString(), sha: (process.env.GITHUB_SHA || '').slice(0, 7),
+if (client && !Number.isFinite(Date.parse(st.startTime))) throw Error('Λείπει η ώρα της εκτέλεσης.');
+
+const run = { t: new Date(st.startTime ?? Date.now()).toISOString(), sha: (process.env.GITHUB_SHA || '').slice(0, 7),
   passed: st.expected || 0, failed: st.unexpected || 0, flaky: st.flaky || 0, skipped: st.skipped || 0,
-  warns: new Set(warns).size, perf, crawl, slow, fails: failures.map(f => f.name) };
+  warns: new Set(warns).size, perf, crawl, slow };
 let hist = [];
-try { hist = JSON.parse(fs.readFileSync('docs/history.json', 'utf8')); } catch {}
-const prevFails = hist.length ? (hist[hist.length - 1].fails || []) : [];
-const hard = failures.filter(f => f.status === 'unexpected').map(f => f.name);
+if (fs.existsSync('docs/history.json')) hist = JSON.parse(fs.readFileSync('docs/history.json', 'utf8'));
+const previous = hist.at(-1);
+run.scopes = [...new Map(coverage.filter(c => c.scope).map(c => [c.identity, c.scope])).entries()];
+const currentScopes = new Map(run.scopes);
+const previousScopes = new Map(previous?.scopes || []);
+run.scopeChanges = run.scopes.flatMap(([id, current]) => {
+  const prior = previousScopes.get(id);
+  return prior ? Object.keys(current).filter(k => current[k] !== prior[k]).map(k => ({ id, field: k, before: prior[k], after: current[k] })) : [];
+});
+if (previous?.scopes) {
+  for (const [id] of currentScopes) if (!previousScopes.has(id)) run.scopeChanges.push({ id, field: 'διαδρομή', before: 'εκτός ανάθεσης', after: 'προστέθηκε' });
+  for (const [id] of previousScopes) if (!currentScopes.has(id)) run.scopeChanges.push({ id, field: 'διαδρομή', before: 'εντός ανάθεσης', after: 'αφαιρέθηκε' });
+}
+const prevFails = previous?.openFindings ?? previous?.fails ?? [];
+const hard = failures.filter(f => f.status === 'unexpected').map(f => f.identity || f.name);
 run.newFails = hard.filter(n => !prevFails.includes(n));
-run.fixed = prevFails.filter(n => !failures.some(f => f.name === n));
+run.fails = hard;
+run.fixed = prevFails.filter(n => passed.has(n) && !failures.some(f => (f.identity || f.name) === n));
+run.pending = prevFails.filter(n => !run.fixed.includes(n) && !hard.includes(n));
+run.openFindings = [...new Set([...hard, ...run.pending])];
 hist = [...hist, run].slice(-200);
 fs.mkdirSync('docs', { recursive: true });
 fs.writeFileSync('docs/history.json', JSON.stringify(hist));
-const data = { history: hist, failures, warns: [...new Set(warns)], repo: process.env.GITHUB_REPOSITORY || '' };
+const runKey = createHash('sha256').update(fs.readFileSync('results.json')).digest('hex');
+let manual = [];
+if (process.env.QA_MANUAL_FILE) {
+  const notes = JSON.parse(fs.readFileSync(process.env.QA_MANUAL_FILE, 'utf8'));
+  if (!client || notes.version !== 1 || notes.site !== client || notes.run !== runKey || !Array.isArray(notes.bugs))
+    throw Error('Οι σημειώσεις ανήκουν σε διαφορετικό πελάτη ή εκτέλεση.');
+  for (const bug of notes.bugs) {
+    for (const key of ['title','steps','expected','actual','impact']) {
+      if (typeof bug[key] !== 'string' || !bug[key].trim()) throw Error('Ελλιπές εύρημα: ' + key);
+    }
+    if (bug.image && !/^data:image\/(png|jpeg);base64,[A-Za-z0-9+/]+=*$/.test(bug.image)) throw Error('Μη έγκυρη εικόνα');
+  }
+  manual = notes.bugs;
+}
+// Delivery milestones, independently of any customer's test outcomes.
+const roadmap = [
+  [
+    "001 · Έκδοση ανάθεσης",
+    true
+  ],
+  [
+    "002 · Υποχρεωτικό checkout και εξαιρέσεις",
+    true
+  ],
+  [
+    "003 · Ελεγχόμενες βλάβες καλαθιού",
+    true
+  ],
+  [
+    "004 · Αναζήτηση έως φόρμα checkout",
+    true
+  ],
+  [
+    "005 · Ταυτότητα και μεταφορά ιστορικού",
+    false
+  ],
+  [
+    "006 · Πλήρης διαλογή και απόφαση QA",
+    false
+  ],
+  [
+    "007 · Πλήρης αξιολόγηση HTML και πολυσέλιδου PDF",
+    false
+  ],
+  [
+    "008 · Απομόνωση και διάρκεια διατήρησης τεκμηρίων",
+    false
+  ],
+  [
+    "009 · Διακοπή, ταυτόχρονη εκτέλεση και ανάκτηση",
+    false
+  ],
+  [
+    "010 · Μεταφορικά, φόροι και κουπόνια",
+    true
+  ],
+  [
+    "011 · Προσβασιμότητα κρίσιμων διαδρομών",
+    false
+  ],
+  [
+    "012 · Συγκρίσιμες μετρήσεις απόδοσης",
+    false
+  ],
+  [
+    "013 · Sandbox πληρωμή και παραγγελία",
+    false
+  ],
+  [
+    "015 · Πιλότος με πραγματικό πελάτη",
+    false
+  ],
+  [
+    "Cross-browser · checkout σε Chromium, Firefox και WebKit",
+    true
+  ]
+];
+const data = { pricing, roadmap: client ? undefined : roadmap, runKey, manual, client, coverage, errors: (r.errors || []).map(e => strip(e.message || e.stack || '').slice(0, 500)), history: hist, failures, warns: [...new Set(warns)], repo: process.env.GITHUB_REPOSITORY || '' };
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
 fs.writeFileSync('docs/index.html', fs.readFileSync('dashboard.template.html', 'utf8').split('__DATA__').join(json));
-if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `new_failures=${run.newFails.length}\nfixed=${run.fixed.length}\nfailed=${run.failed}\n`);
+if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `open_findings=${run.openFindings.length}\nnew_failures=${run.newFails.length}\nfixed=${run.fixed.length}\nfailed=${run.failed}\n`);
 console.log('dashboard: docs/index.html,', hist.length, 'τρεξίματα, νέες αποτυχίες:', run.newFails.length, ', διορθώθηκαν:', run.fixed.length);
+

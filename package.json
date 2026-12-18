@@ -3,7 +3,8 @@
   "private": true,
   "scripts": {
     "test": "playwright test",
-    "triage": "node triage.mjs"
+    "triage": "node triage.mjs",
+    "client-report": "node scripts/client-report.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.0",

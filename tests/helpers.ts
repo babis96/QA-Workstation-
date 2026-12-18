@@ -3,9 +3,15 @@ import { test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 
 export type Site = {
+  pricing?: import('./pricing.spec').PricingContract;
+  checkoutScope?: import('./checkout-contract').CheckoutScope;
   name: string; baseURL: string;
   search?: string; searchTerm?: string; product?: string; addToCart?: string;
   cartPath?: string; checkout?: string;
+  pages?: { path: string; status?: number; heading?: string; title?: string;
+    finalPath?: string; canonical?: string; lang?: string;
+    visible?: string[]; absent?: string[]; enabled?: string[]; required?: string[];
+    links?: { selector: string; path: string }[] }[];
   skip?: string[];
   crawl?: { max?: number };
   visual?: { paths?: string[]; mask?: string[]; tolerance?: number };

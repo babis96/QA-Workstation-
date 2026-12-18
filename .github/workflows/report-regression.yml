@@ -1,0 +1,41 @@
+name: Client report regression
+on: [pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/verify-client-report.mjs
+      - run: npm install
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: node scripts/check-pages-fixture.mjs
+        env:
+          QA_DEMO_EXPORT: ${{ runner.temp }}/demo-delivery
+      - uses: actions/upload-artifact@v4
+        with:
+          name: demo-client-report
+          path: ${{ runner.temp }}/demo-delivery
+          if-no-files-found: error
+      - run: sudo apt-get install -y poppler-utils
+      - run: node scripts/check-checkout.mjs
+        env:
+          QA_CHECKOUT_EXPORT: ${{ runner.temp }}/checkout-report
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checkout-fault-report
+          path: ${{ runner.temp }}/checkout-report
+          if-no-files-found: error
+      - run: node scripts/check-pricing.mjs
+        env:
+          QA_PRICING_EXPORT: ${{ runner.temp }}/pricing-report
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pricing-ui-api-report
+          path: ${{ runner.temp }}/pricing-report
+          if-no-files-found: error
