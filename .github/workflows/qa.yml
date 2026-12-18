@@ -26,8 +26,10 @@ jobs:
         continue-on-error: true
         env:
           SITE_URL: ${{ inputs.site }}
-      - run: node report.mjs
+      - run: node triage.mjs
         if: always()
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -36,11 +38,17 @@ jobs:
             playwright-report
             test-results
           retention-days: 14
-      - name: Άνοιγμα issue αν υπάρχουν αποτυχίες
+      - name: Issue για τις αποτυχίες (ένα ανοιχτό, με σχόλια)
         if: steps.t.outcome == 'failure'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh issue create --title "QA - αποτυχίες $(date +%F)" --body-file report.md
+          gh label create qa-autopilot --force --color B60205 --description "Αυτόματη αναφορά QA"
+          N=$(gh issue list --label qa-autopilot --state open --json number -q '.[0].number')
+          if [ -n "$N" ]; then
+            gh issue comment "$N" --body-file report.md
+          else
+            gh issue create --label qa-autopilot --title "QA - αποτυχίες $(date +%F)" --body-file report.md
+          fi
       - if: steps.t.outcome == 'failure'
         run: exit 1
