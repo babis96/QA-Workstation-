@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { loadSites, off, originOf, openFirstProduct, BLOCKED, warn } from './helpers';
+import { loadSites, off, originOf, openFirstProduct, gotoGuarded, botBlocked, BLOCKED, warn } from './helpers';
 
 for (const S of loadSites()) {
   const origin = originOf(S);
@@ -51,13 +51,14 @@ for (const S of loadSites()) {
 
     test('προϊόν → καλάθι', async ({ page }) => {
       const title = await openFirstProduct(page, S);
+      if (await botBlocked(page)) { warn(test.info(), 'προϊόν: η σελίδα έδειξε έλεγχο ασφαλείας (bot protection)'); test.skip(true, 'bot protection'); }
       test.skip(title === null, 'δεν βρέθηκε προϊόν');
       await expect(page.locator('body'), 'τιμή στη σελίδα προϊόντος').toContainText(/[€$£]\s?\d|\d\s?[€$£]/);
       const add = page.locator(S.addToCart!).first();
       await expect(add, 'κουμπί προσθήκης').toBeVisible();
       await add.click();
       await page.waitForTimeout(1500);
-      await page.goto(origin + S.cartPath!);
+      await gotoGuarded(page, origin + S.cartPath!, 'καλάθι');
       if (title) await expect(page.locator('body'), 'το προϊόν στο καλάθι').toContainText(title);
     });
   });

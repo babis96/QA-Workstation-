@@ -40,6 +40,11 @@ jobs:
         if: always()
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: Φρεσκάρισμα ιστορικού από το main
+        if: always()
+        run: |
+          git fetch -q origin main
+          git checkout origin/main -- docs/history.json 2>/dev/null || true
       - id: dash
         run: node dashboard.mjs
         if: always()
@@ -56,6 +61,7 @@ jobs:
           retention-days: 14
       - name: Δημοσίευση dashboard, PDF και βάσεων εικόνας
         if: always()
+        continue-on-error: true
         run: |
           git config user.name "qa-autopilot[bot]"
           git config user.email "qa-autopilot@users.noreply.github.com"
@@ -64,7 +70,7 @@ jobs:
           git add tests/visual.spec.ts-snapshots 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "dashboard [skip ci]"
-            git pull --rebase -q
+            git pull --rebase -X theirs -q
             git push
           fi
       - name: Issue για τις αποτυχίες (ένα ανοιχτό, με σχόλια)

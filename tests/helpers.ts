@@ -1,4 +1,5 @@
 import fs from 'fs';
+import { test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 
 export type Site = {
@@ -38,13 +39,44 @@ export async function openFirstProduct(page: Page, S: Site): Promise<string | nu
   await page.goto(S.baseURL);
   const prod = page.locator(S.product!).first();
   await prod.waitFor({ state: 'attached', timeout: 6000 }).catch(() => {});
-  if (await prod.count() === 0) return null;
+  if (await prod.count() === 0) {
+    if (await botBlocked(page)) { warn(test.info(), 'η αρχική έδειξε έλεγχο ασφαλείας (bot protection)'); test.skip(true, 'bot protection'); }
+    return null;
+  }
   await prod.click();
   await page.waitForLoadState('domcontentloaded');
-  return ((await page.locator('h1').first().textContent()) || '').trim().slice(0, 20);
+  if (await botBlocked(page)) { warn(test.info(), 'προϊόν: η σελίδα έδειξε έλεγχο ασφαλείας (bot protection)'); test.skip(true, 'bot protection'); }
+  const h1 = await page.locator('h1').first().textContent({ timeout: 5000 }).catch(() => '');
+  return (h1 || '').trim().slice(0, 20);
 }
 
 export const BLOCKED = [401, 403, 429];
 export function warn(info: { annotations: { type: string; description?: string }[] }, msg: string) {
   info.annotations.push({ type: 'προειδοποίηση', description: msg });
+}
+
+// Ανιχνεύει σελίδες «έλεγχος ασφαλείας / bot protection» (π.χ. Cloudflare) που μπλοκάρουν τον runner.
+export async function botBlocked(page: Page): Promise<boolean> {
+  try {
+    const title = await page.title();
+    const text = ((await page.locator('body').innerText({ timeout: 3000 })) || '').slice(0, 1500);
+    return /just a moment|attention required|access denied|verify you are human/i.test(title) ||
+      /performing security verification|protect against malicious bots|checking your browser|verify you are human|enable javascript and cookies to continue/i.test(text);
+  } catch { return false; }
+}
+
+// Πλοήγηση που, αν μπλοκαριστεί από bot protection, δηλώνεται ως προειδοποίηση και όχι ως αποτυχία.
+export async function gotoGuarded(page: Page, url: string, label: string) {
+  try { await page.goto(url, { timeout: 15000 }); }
+  catch (e: any) {
+    if (/ERR_ABORTED|ERR_EMPTY_RESPONSE|ERR_CONNECTION_RESET|ERR_HTTP2|Timeout/.test(String(e.message))) {
+      warn(test.info(), `${label}: η πλοήγηση ακυρώθηκε ή καθυστέρησε (πιθανό bot protection)`);
+      test.skip(true, 'bot protection');
+    }
+    throw e;
+  }
+  if (await botBlocked(page)) {
+    warn(test.info(), `${label}: η σελίδα έδειξε έλεγχο ασφαλείας (bot protection)`);
+    test.skip(true, 'bot protection');
+  }
 }

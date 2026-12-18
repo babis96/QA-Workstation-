@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { loadSites, off, originOf, BLOCKED, warn } from './helpers';
+import { loadSites, off, originOf, BLOCKED, warn, botBlocked } from './helpers';
 
 const SKIP_EXT = /\.(pdf|zip|jpe?g|png|gif|webp|avif|svg|css|js|xml|mp4|ico)(\?|$)/i;
 
@@ -34,6 +34,7 @@ for (const S of loadSites()) {
         page.off('pageerror', onErr);
         page.off('response', onResp);
         if (BLOCKED.includes(status)) { blocked.push(`${status} ${url}`); continue; }
+        if (await botBlocked(page)) { blocked.push(`bot-protection ${url}`); continue; }
         if (status >= 400) { problems.push(`${status} ${url}`); continue; }
         if (!(await page.title()).trim()) problems.push(`χωρίς τίτλο: ${url}`);
         if (errors.length) problems.push(`JS σφάλμα (${errors[0].slice(0, 80)}): ${url}`);

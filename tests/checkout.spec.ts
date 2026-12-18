@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { loadSites, off, originOf, openFirstProduct } from './helpers';
+import { loadSites, off, originOf, openFirstProduct, gotoGuarded, botBlocked, warn } from './helpers';
 
 // Δεν υποβάλλει ποτέ παραγγελία: φτάνει μέχρι τη φόρμα και ελέγχει μόνο τη δομή της.
 for (const S of loadSites()) {
@@ -8,12 +8,13 @@ for (const S of loadSites()) {
 
     test('καλάθι → φόρμα checkout', async ({ page }) => {
       const title = await openFirstProduct(page, S);
+      if (await botBlocked(page)) { warn(test.info(), 'προϊόν: η σελίδα έδειξε έλεγχο ασφαλείας (bot protection)'); test.skip(true, 'bot protection'); }
       test.skip(title === null, 'δεν βρέθηκε προϊόν');
       const add = page.locator(S.addToCart!).first();
       test.skip(await add.count() === 0, 'δεν βρέθηκε κουμπί προσθήκης');
       await add.click();
       await page.waitForTimeout(1500);
-      await page.goto(originOf(S) + S.cartPath!);
+      await gotoGuarded(page, originOf(S) + S.cartPath!, 'καλάθι');
       const co = page.locator(S.checkout!).first();
       test.skip(await co.count() === 0, 'δεν βρέθηκε σύνδεσμος checkout');
       await co.click();
