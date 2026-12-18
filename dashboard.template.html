@@ -40,18 +40,20 @@ let h = '<div class="k">' +
   '<div class="c"><b class="warn">' + (L.flaky || 0) + '</b><small>ασταθή</small></div>' +
   '<div class="c"><b>' + (L.warns || 0) + '</b><small>προειδοποιήσεις</small></div></div>';
 const cr = Object.entries(L.crawl || {});
-if (cr.length) h += '<p><small>Ανίχνευση: ' + cr.map(([s, n]) => esc(s) + ' → ' + n + ' σελίδες').join(' · ') + '</small></p>';
+if (cr.length) h += '<p><small>Ανίχνευση: ' + cr.map(([s, n]) => esc(s) + ' → ' + n + (n === 1 ? ' σελίδα' : ' σελίδες')).join(' · ') + '</small></p>';
 h += '<h2>Ποσοστό επιτυχίας ανά τρέξιμο</h2>' + chart(H.map(rate), 'var(--ok)', '%');
 const key = Object.keys(L.perf || {})[0];
 if (key) {
   h += '<h2>Ταχύτητα (LCP) — ' + esc(key) + '</h2>' + chart(H.map(x => (x.perf && x.perf[key] ? x.perf[key].lcp : null)).filter(v => v !== null), 'var(--warn)', 'ms');
 }
+const sl = Object.entries(L.slow || {});
+if (sl.length) h += '<h2>Πιο αργές σελίδες</h2><ul>' + sl.flatMap(([s, a]) => a.map(p => '<li>' + p.ms + 'ms — <code>' + esc(p.url) + '</code></li>')).join('') + '</ul>';
 h += '<h2>Αποτυχίες τελευταίου τρεξίματος</h2>';
 h += D.failures.length ? '<ul>' + D.failures.map(f => '<li>' + (f.status === 'flaky' ? '⚠️' : '❌') + ' ' + esc(f.name) + '<br><code>' + esc(f.error) + '</code></li>').join('') + '</ul>' : '<p class="ok">Καμία.</p>';
 if (D.warns.length) h += '<h2>Προειδοποιήσεις</h2><ul>' + D.warns.map(w => '<li>' + esc(w) + '</li>').join('') + '</ul>';
 const cnt = {};
 H.forEach(x => (x.fails || []).forEach(n => cnt[n] = (cnt[n] || 0) + 1));
-const top = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 5);
+const top = Object.entries(cnt).filter(e => e[1] > 1).sort((a, b) => b[1] - a[1]).slice(0, 5);
 if (top.length) h += '<h2>Επαναλαμβανόμενες αποτυχίες</h2><ul>' + top.map(([n, c]) => '<li>' + esc(n) + ' — ' + c + ' φορές στα ' + H.length + ' τρεξίματα</li>').join('') + '</ul>';
 h += '<h2>Τελευταία τρεξίματα</h2><ul>' + H.slice(-8).reverse().map(x => '<li>' + esc(x.t.slice(0, 16).replace('T', ' ')) + ' · ' + (x.failed ? '<span class="bad">' + x.failed + ' ✗</span>' : '<span class="ok">✓</span>') + ' · ' + rate(x) + '% <code>' + esc(x.sha || '') + '</code></li>').join('') + '</ul>';
 document.getElementById('app').innerHTML = h;

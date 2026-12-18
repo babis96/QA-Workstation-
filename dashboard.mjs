@@ -2,7 +2,7 @@ import fs from 'fs';
 if (!fs.existsSync('results.json')) { console.log('δεν υπάρχει results.json'); process.exit(0); }
 const r = JSON.parse(fs.readFileSync('results.json', 'utf8'));
 const strip = s => String(s || '').replace(/\u001b\[[0-9;]*m/g, '');
-const failures = [], warns = [], perf = {}, crawl = {};
+const failures = [], warns = [], perf = {}, crawl = {}, slow = {};
 const walk = (s, path) => {
   const p = s.title && !s.title.endsWith('.ts') ? s.title : path;
   for (const sp of s.specs || []) for (const t of sp.tests) {
@@ -18,6 +18,7 @@ const walk = (s, path) => {
         const m = /LCP (\d+)ms, CLS ([\d.]+), TTFB (\d+)ms/.exec(a.description || '');
         if (m) perf[`${site} (${t.projectName})`] = { lcp: +m[1], cls: +m[2], ttfb: +m[3] };
       }
+      if (a.type === 'slow') { try { slow[site] = JSON.parse(a.description); } catch {} }
       if (a.type === 'crawl') { const m = /(\d+)/.exec(a.description || ''); if (m) crawl[site] = +m[1]; }
     }
   }
@@ -28,7 +29,7 @@ for (const s of r.suites || []) walk(s, '');
 const st = r.stats || {};
 const run = { t: new Date().toISOString(), sha: (process.env.GITHUB_SHA || '').slice(0, 7),
   passed: st.expected || 0, failed: st.unexpected || 0, flaky: st.flaky || 0, skipped: st.skipped || 0,
-  warns: new Set(warns).size, perf, crawl, fails: failures.map(f => f.name) };
+  warns: new Set(warns).size, perf, crawl, slow, fails: failures.map(f => f.name) };
 let hist = [];
 try { hist = JSON.parse(fs.readFileSync('docs/history.json', 'utf8')); } catch {}
 hist = [...hist, run].slice(-200);
