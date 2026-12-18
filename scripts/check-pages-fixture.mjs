@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { createServer } from 'node:http';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { spawn } from 'node:child_process';
+const root = fileURLToPath(new URL('../', import.meta.url));
+// Keep customer configuration and generated reports untouched.
+const dir = fs.mkdtempSync(path.join(root, '.qa-fixture-'));
+let destination = '/cart';
+const server = createServer((req, res) => {
+  res.setHeader('content-type', 'text/html; charset=utf-8');
+  res.end('<html lang="el"><title>Shop</title><link rel="canonical" href="/"><h1>Shop</h1><input required><button>Buy</button><a href="' + destination + '">Cart</a></html>');
+});
+async function run(args) {
+  const env = { ...process.env };
+  delete env.SITE_URL;
+  const proc = spawn(process.execPath, args, { cwd: dir, env, stdio: 'inherit' });
+  return new Promise((resolve, reject) => { proc.on('error', reject); proc.on('exit', resolve); });
+}
+try {
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  fs.mkdirSync(path.join(dir, 'tests'));
+  for (const file of ['tests/pages.spec.ts', 'tests/helpers.ts', 'playwright.config.ts', 'dashboard.template.html']) {
+    fs.copyFileSync(path.join(root, file), path.join(dir, file));
+  }
+  const pages = [{ path: '/', finalPath: '/', title: 'Shop', heading: 'Shop', lang: 'el', canonical: '/',
+    visible: ['h1'], absent: ['.error'], enabled: ['button'], required: ['input'], links: [{ selector: 'a', path: '/cart' }] }];
+  const baseURL = 'http://127.0.0.1:' + server.address().port;
+  fs.writeFileSync(path.join(dir, 'sites.json'), JSON.stringify({ sites: [{ name: 'Fixture', baseURL, pages }] }));
+  for (const faulty of [false, true]) {
+    destination = faulty ? '/wrong' : '/cart';
+    const code = await run([path.join(root, 'node_modules/@playwright/test/cli.js'), 'test', '--workers=2', '--retries=0']);
+    const report = JSON.parse(fs.readFileSync(path.join(dir, 'results.json')));
+    assert.equal(code, faulty ? 1 : 0);
+    assert.equal(report.stats.expected, faulty ? 20 : 22);
+    assert.equal(report.stats.unexpected, faulty ? 2 : 0);
+    assert.equal(await run([path.join(root, 'dashboard.mjs')]), 0);
+    const latest = JSON.parse(fs.readFileSync(path.join(dir, 'docs/history.json'))).at(-1);
+    assert.equal(latest.fails.length, faulty ? 2 : 0);
+    assert.ok(latest.fails.every(n => n.includes('προορισμός συνδέσμου')));
+  }
+  assert.equal(await run([path.join(root, 'report-pdf.mjs')]), 0);
+  assert.equal(fs.readFileSync(path.join(dir, 'docs/report.pdf')).subarray(0, 5).toString(), '%PDF-');
+} finally {
+  server.close();
+  fs.rmSync(dir, { recursive: true, force: true });
+}

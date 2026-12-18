@@ -48,9 +48,9 @@ jobs:
       - id: dash
         run: node dashboard.mjs
         if: always()
-      - run: node report-pdf.mjs
-        if: always()
-        continue-on-error: true
+      - id: pdf
+        run: node report-pdf.mjs
+        if: always() && steps.dash.outcome == 'success'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -60,7 +60,7 @@ jobs:
             test-results
           retention-days: 14
       - name: Δημοσίευση dashboard, PDF και βάσεων εικόνας
-        if: always()
+        if: always() && steps.pdf.outcome == 'success'
         continue-on-error: true
         run: |
           git config user.name "qa-autopilot[bot]"
@@ -105,3 +105,4 @@ jobs:
           if [ -n "$DISCORD" ]; then curl -s -H 'Content-Type: application/json' -d "{\"content\":\"$MSG\"}" "$DISCORD" > /dev/null || true; fi
       - if: steps.t.outcome == 'failure'
         run: exit 1
+

@@ -14,7 +14,7 @@ h1{font-size:22px;margin:0 0 12px}h2{font-size:16px;margin:22px 0 8px}
 ul{padding-left:18px;margin:4px 0}li{margin:3px 0}
 code{font-size:12px;color:var(--mut)}
 .nop a{color:var(--mut)}
-@media print{.nop{display:none}}
+table{border-collapse:collapse;width:100%}td,th{padding:5px;text-align:left;border-bottom:1px solid #999}tr{break-inside:avoid}h2{break-after:avoid}@media print{.nop{display:none}}
 </style>
 <h1>QA Autopilot <span id="badge"></span></h1>
 <p class="nop"><a href="report.pdf">📄 Αναφορά PDF</a></p>
@@ -27,7 +27,7 @@ const D = __DATA__;
 const H = D.history, L = H[H.length - 1] || {};
 const esc = s => String(s).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
 const total = x => (x.passed || 0) + (x.failed || 0) + (x.flaky || 0);
-const rate = x => total(x) ? Math.round(100 * ((x.passed || 0) + (x.flaky || 0)) / total(x)) : 0;
+const rate = x => total(x) ? Math.round(100 * (x.passed || 0) / total(x)) : 0;
 function chart(vals, color, unit) {
   if (vals.length < 2) return '<small>Χρειάζονται τουλάχιστον 2 τρεξίματα για γράφημα.</small>';
   const w = 300, h = 60, mx = Math.max(...vals, 1), mn = Math.min(...vals, 0);
@@ -35,13 +35,16 @@ function chart(vals, color, unit) {
   return '<svg viewBox="0 0 ' + w + ' ' + (h + 4) + '" width="100%" height="80"><polyline fill="none" stroke="' + color + '" stroke-width="2" points="' + pts.join(' ') + '"/></svg><small>τελευταία τιμή: ' + vals[vals.length - 1] + unit + ' · μέγιστο ' + mx + unit + '</small>';
 }
 const bad = L.failed || 0;
-document.getElementById('badge').innerHTML = bad ? '<span class="bad">● ' + bad + ' αποτυχίες</span>' : '<span class="ok">● όλα καλά</span>';
+document.getElementById('badge').innerHTML = bad ? '<span class="bad">● ' + bad + ' αποτυχίες</span>' : (!total(L) || L.skipped || L.flaky || L.pending?.length || D.errors.length) ? '<span class="warn">● χρειάζεται έλεγχος κάλυψης</span>' : '<span class="ok">● επιτυχής εκτέλεση</span>';
 let h = '<div class="k">' +
-  '<div class="c"><b>' + rate(L) + '%</b><small>επιτυχία</small></div>' +
+  '<div class="c"><b>' + rate(L) + '%</b><small>καθαρή επιτυχία επί εκτελεσμένων</small></div>' +
   '<div class="c"><b class="ok">' + (L.passed || 0) + '</b><small>πέρασαν</small></div>' +
   '<div class="c"><b class="bad">' + bad + '</b><small>απέτυχαν</small></div>' +
   '<div class="c"><b class="warn">' + (L.flaky || 0) + '</b><small>ασταθή</small></div>' +
   '<div class="c"><b>' + (L.warns || 0) + '</b><small>προειδοποιήσεις</small></div></div>';
+h = '<p>Εκτέλεση UTC · ' + esc(L.t) + ' · commit <code>' + esc(L.sha || 'τοπική εκτέλεση') + '</code></p>' + h;
+h += '<p>Εκτελέστηκαν ' + total(L) + ' από ' + (total(L) + L.skipped) + ' περιπτώσεις · Παραλείψεις ' + L.skipped + '</p>';
+if (D.errors.length) h += '<h2>Σφάλματα εκτέλεσης</h2><ul>' + D.errors.map(e => '<li>' + esc(e) + '</li>').join('') + '</ul>';
 const cr = Object.entries(L.crawl || {});
 if (cr.length) h += '<p><small>Ανίχνευση: ' + cr.map(([s, n]) => esc(s) + ' → ' + n + (n === 1 ? ' σελίδα' : ' σελίδες')).join(' · ') + '</small></p>';
 if ((L.newFails || []).length) h += '<p class="bad">🆕 Νέες αποτυχίες από το προηγούμενο τρέξιμο: ' + L.newFails.length + '</p>';
@@ -62,8 +65,13 @@ H.forEach(x => (x.fails || []).forEach(n => cnt[n] = (cnt[n] || 0) + 1));
 const top = Object.entries(cnt).filter(e => e[1] > 1).sort((a, b) => b[1] - a[1]).slice(0, 5);
 if (top.length) h += '<h2>Επαναλαμβανόμενες αποτυχίες</h2><ul>' + top.map(([n, c]) => '<li>' + esc(n) + ' — ' + c + ' φορές στα ' + H.length + ' τρεξίματα</li>').join('') + '</ul>';
 h += '<h2>Τελευταία τρεξίματα</h2><ul>' + H.slice(-8).reverse().map(x => '<li>' + esc(x.t.slice(0, 16).replace('T', ' ')) + ' · ' + (x.failed ? '<span class="bad">' + x.failed + ' ✗</span>' : '<span class="ok">✓</span>') + ' · ' + rate(x) + '% <code>' + esc(x.sha || '') + '</code></li>').join('') + '</ul>';
-document.getElementById('app').innerHTML = h;
+const labels = { expected: 'Αναμενόμενο αποτέλεσμα', unexpected: 'Αποτυχία', flaky: 'Ασταθές', skipped: 'Παράλειψη' };
+h += '<h2>Κάλυψη ανά σενάριο και συσκευή</h2><table><thead><tr><th>Περίπτωση</th><th>Αποτέλεσμα</th><th>Προσπάθειες</th></tr></thead><tbody>';
+for (const c of D.coverage) h += '<tr><td>' + esc(c.name) + '</td><td>' + esc(labels[c.status] || c.status) + (c.reason ? '<br>' + esc(c.reason) : '') + '</td><td>' + c.attempts + '</td></tr>';
+document.getElementById('app').innerHTML = h + '</tbody></table>';
+document.getElementById('app').dataset.ready = 'true';
 } catch (e) { document.getElementById('app').textContent = 'Σφάλμα dashboard: ' + e.message; }
 })();
 </script>
 </html>
+

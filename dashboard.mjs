@@ -3,12 +3,15 @@ if (!fs.existsSync('results.json')) { console.log('δεν υπάρχει results
 const r = JSON.parse(fs.readFileSync('results.json', 'utf8'));
 const strip = s => String(s || '').replace(/\u001b\[[0-9;]*m/g, '');
 const failures = [], warns = [], perf = {}, crawl = {}, slow = {};
+const coverage = [];
 const passed = new Set();
 const walk = (s, path) => {
   const p = s.title && !s.title.endsWith('.ts') ? s.title : path;
   for (const sp of s.specs || []) for (const t of sp.tests) {
     const last = t.results[t.results.length - 1] || {};
     const name = `${p} › ${sp.title} (${t.projectName})`;
+    const reason = (t.annotations || []).find(a => a.type === 'skip' || a.type === 'fixme')?.description;
+    coverage.push({ name, status: t.status, reason, attempts: t.results.length });
     if (t.status === 'expected' && last.status === 'passed') passed.add(name);
     if (t.status === 'unexpected' || t.status === 'flaky') {
       const attempt = t.results.findLast(result => result.error || result.errors?.length) || last;
@@ -47,8 +50,9 @@ run.openFindings = [...new Set([...hard, ...run.pending])];
 hist = [...hist, run].slice(-200);
 fs.mkdirSync('docs', { recursive: true });
 fs.writeFileSync('docs/history.json', JSON.stringify(hist));
-const data = { history: hist, failures, warns: [...new Set(warns)], repo: process.env.GITHUB_REPOSITORY || '' };
+const data = { coverage, errors: (r.errors || []).map(e => strip(e.message || e.stack || '').slice(0, 500)), history: hist, failures, warns: [...new Set(warns)], repo: process.env.GITHUB_REPOSITORY || '' };
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
 fs.writeFileSync('docs/index.html', fs.readFileSync('dashboard.template.html', 'utf8').split('__DATA__').join(json));
 if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `open_findings=${run.openFindings.length}\nnew_failures=${run.newFails.length}\nfixed=${run.fixed.length}\nfailed=${run.failed}\n`);
 console.log('dashboard: docs/index.html,', hist.length, 'τρεξίματα, νέες αποτυχίες:', run.newFails.length, ', διορθώθηκαν:', run.fixed.length);
+

@@ -7,7 +7,36 @@
       "searchTerm": "a",
       "product": "a[href*='product'], a[href*='/p/'], .product a",
       "addToCart": "button:has-text('Add to cart'), button:has-text('Add to basket'), button:has-text('Προσθήκη'), [name=add]",
-      "cartPath": "/cart"
+      "cartPath": "/cart",
+      "pages": [
+        {
+          "path": "/",
+          "finalPath": "/",
+          "visible": [
+            "a[href*='/product/'] >> nth=0"
+          ]
+        },
+        {
+          "path": "/contact",
+          "finalPath": "/contact",
+          "visible": [
+            "form"
+          ],
+          "enabled": [
+            "input[type=email]"
+          ]
+        },
+        {
+          "path": "/auth/login",
+          "finalPath": "/auth/login",
+          "visible": [
+            "input[type=password]"
+          ],
+          "enabled": [
+            "input[type=email]"
+          ]
+        }
+      ]
     }
   ]
 }
