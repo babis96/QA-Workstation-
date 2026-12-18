@@ -9,6 +9,10 @@ on:
       site:
         description: URL προς έλεγχο (προαιρετικό)
         required: false
+      update_baselines:
+        description: Έγκριση οπτικών αλλαγών (ενημέρωση βάσεων εικόνας)
+        type: boolean
+        default: false
 permissions:
   contents: write
   issues: write
@@ -26,16 +30,22 @@ jobs:
       - run: npm install
       - run: npx playwright install --with-deps chromium
       - id: t
-        run: npx playwright test
+        run: npx playwright test ${{ inputs.update_baselines && '--update-snapshots' || '' }}
         continue-on-error: true
         env:
           SITE_URL: ${{ inputs.site }}
+          QA_USER: ${{ secrets.QA_USER }}
+          QA_PASS: ${{ secrets.QA_PASS }}
       - run: node triage.mjs
         if: always()
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-      - run: node dashboard.mjs
+      - id: dash
+        run: node dashboard.mjs
         if: always()
+      - run: node report-pdf.mjs
+        if: always()
+        continue-on-error: true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -44,12 +54,14 @@ jobs:
             playwright-report
             test-results
           retention-days: 14
-      - name: Δημοσίευση dashboard
+      - name: Δημοσίευση dashboard, PDF και βάσεων εικόνας
         if: always()
         run: |
           git config user.name "qa-autopilot[bot]"
           git config user.email "qa-autopilot@users.noreply.github.com"
           git add docs/history.json docs/index.html
+          git add docs/report.pdf 2>/dev/null || true
+          git add tests/visual.spec.ts-snapshots 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "dashboard [skip ci]"
             git pull --rebase -q
@@ -67,14 +79,22 @@ jobs:
           else
             gh issue create --label qa-autopilot --title "QA - αποτυχίες $(date +%F)" --body-file report.md
           fi
-      - name: Ειδοποίηση (προαιρετικά, με secrets)
-        if: steps.t.outcome == 'failure'
+      - name: Κλείσιμο του issue όταν όλα περάσουν
+        if: steps.t.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          N=$(gh issue list --label qa-autopilot --state open --json number -q '.[0].number')
+          if [ -n "$N" ]; then gh issue close "$N" --comment "✅ Όλοι οι έλεγχοι πέρασαν στο τελευταίο τρέξιμο."; fi
+      - name: Ειδοποίηση για ΝΕΕΣ αποτυχίες (προαιρετικά, με secrets)
+        if: steps.t.outcome == 'failure' && steps.dash.outputs.new_failures != '0'
         env:
           TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
           DISCORD: ${{ secrets.DISCORD_WEBHOOK }}
+          NEW: ${{ steps.dash.outputs.new_failures }}
         run: |
-          MSG="QA: αποτυχίες στο ${{ github.repository }} - https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          MSG="QA: ${NEW:-?} νέες αποτυχίες στο ${{ github.repository }} - https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           if [ -n "$TG_TOKEN" ]; then curl -s "https://api.telegram.org/bot$TG_TOKEN/sendMessage" -d chat_id="$TG_CHAT" --data-urlencode text="$MSG" > /dev/null || true; fi
           if [ -n "$DISCORD" ]; then curl -s -H 'Content-Type: application/json' -d "{\"content\":\"$MSG\"}" "$DISCORD" > /dev/null || true; fi
       - if: steps.t.outcome == 'failure'
