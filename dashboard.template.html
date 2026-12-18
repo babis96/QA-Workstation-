@@ -42,29 +42,32 @@ let h = '<div class="k">' +
   '<div class="c"><b class="bad">' + bad + '</b><small>απέτυχαν</small></div>' +
   '<div class="c"><b class="warn">' + (L.flaky || 0) + '</b><small>ασταθή</small></div>' +
   '<div class="c"><b>' + (L.warns || 0) + '</b><small>προειδοποιήσεις</small></div></div>';
-h = '<p>Εκτέλεση UTC · ' + esc(L.t) + ' · commit <code>' + esc(L.sha || 'τοπική εκτέλεση') + '</code></p>' + h;
+h = (D.client ? '<h2>Αναφορά ελέγχου · ' + esc(D.client) + '</h2>' : '') + '<p>Εκτέλεση UTC · ' + esc(L.t) + ' · commit <code>' + esc(L.sha || 'μη διαθέσιμο') + '</code></p>' + h;
 h += '<p>Εκτελέστηκαν ' + total(L) + ' από ' + (total(L) + L.skipped) + ' περιπτώσεις · Παραλείψεις ' + L.skipped + '</p>';
 if (D.errors.length) h += '<h2>Σφάλματα εκτέλεσης</h2><ul>' + D.errors.map(e => '<li>' + esc(e) + '</li>').join('') + '</ul>';
+const projects = [...new Set(D.coverage.map(c => c.project))];
+h += '<p>Περιβάλλοντα δοκιμής · ' + projects.map(p => esc(p === 'mobile' ? 'Chromium · εξομοίωση Pixel 7' : p === 'desktop' ? 'Desktop Chromium' : p)).join(' / ') + '</p>';
 const cr = Object.entries(L.crawl || {});
 if (cr.length) h += '<p><small>Ανίχνευση: ' + cr.map(([s, n]) => esc(s) + ' → ' + n + (n === 1 ? ' σελίδα' : ' σελίδες')).join(' · ') + '</small></p>';
-if ((L.newFails || []).length) h += '<p class="bad">🆕 Νέες αποτυχίες από το προηγούμενο τρέξιμο: ' + L.newFails.length + '</p>';
+if (!D.client && (L.newFails || []).length) h += '<p class="bad">🆕 Νέες αποτυχίες από το προηγούμενο τρέξιμο: ' + L.newFails.length + '</p>';
 if (L.pending?.length) h += '<h3>Εκκρεμεί επιτυχής επανέλεγχος</h3><ul>' + L.pending.map(n => '<li>' + esc(n) + '</li>').join('') + '</ul>';
 if ((L.fixed || []).length) h += '<p class="ok">✅ Επιβεβαιωμένες διορθώσεις: ' + L.fixed.length + '</p>';
-h += '<h2>Ποσοστό επιτυχίας ανά τρέξιμο</h2>' + chart(H.map(rate), 'var(--ok)', '%');
-const key = Object.keys(L.perf || {})[0];
-if (key) {
+if (!D.client) h += '<h2>Ποσοστό επιτυχίας ανά τρέξιμο</h2>' + chart(H.map(rate), 'var(--ok)', '%');
+for (const key of Object.keys(L.perf || {})) {
   h += '<h2>Ταχύτητα (LCP) — ' + esc(key) + '</h2>' + chart(H.map(x => (x.perf && x.perf[key] ? x.perf[key].lcp : null)).filter(v => v !== null), 'var(--warn)', 'ms');
 }
 const sl = Object.entries(L.slow || {});
+for (const [device, m] of Object.entries(L.perf || {})) h += '<p>' + esc(device) + ' · LCP ' + esc(m.lcp) + ' ms · CLS ' + esc(m.cls) + ' · TTFB ' + esc(m.ttfb) + ' ms</p>';
 if (sl.length) h += '<h2>Πιο αργές σελίδες</h2><ul>' + sl.flatMap(([s, a]) => a.map(p => '<li>' + p.ms + 'ms — <code>' + esc(p.url) + '</code></li>')).join('') + '</ul>';
 h += '<h2>Αποτυχίες τελευταίου τρεξίματος</h2>';
-h += D.failures.length ? '<ul>' + D.failures.map(f => '<li>' + (f.status === 'flaky' ? '⚠️' : '❌') + ' ' + esc(f.name) + ((L.newFails || []).includes(f.name) ? ' <b class="bad">ΝΕΟ</b>' : '') + '<br><code>' + esc(f.error) + '</code></li>').join('') + '</ul>' : '<p class="ok">Καμία.</p>';
+h += D.failures.length ? '<ul>' + D.failures.map(f => '<li>' + (f.status === 'flaky' ? '⚠️' : '❌') + ' ' + esc(f.name) + (!D.client && (L.newFails || []).includes(f.name) ? ' <b class="bad">ΝΕΟ</b>' : '') + '<br><code>' + esc(f.error) + '</code></li>').join('') + '</ul>' : '<p class="ok">Καμία.</p>';
+if (D.client && D.failures.length) h += '<p>Επανέλεγχος: αναπαραγωγή κάθε αποτυχίας στην ίδια σελίδα και συσκευή, επιβεβαίωση του αντίκτυπου και επανάληψη μετά τη διόρθωση.</p>';
 if (D.warns.length) h += '<h2>Προειδοποιήσεις</h2><ul>' + D.warns.map(w => '<li>' + esc(w) + '</li>').join('') + '</ul>';
 const cnt = {};
 H.forEach(x => (x.fails || []).forEach(n => cnt[n] = (cnt[n] || 0) + 1));
 const top = Object.entries(cnt).filter(e => e[1] > 1).sort((a, b) => b[1] - a[1]).slice(0, 5);
 if (top.length) h += '<h2>Επαναλαμβανόμενες αποτυχίες</h2><ul>' + top.map(([n, c]) => '<li>' + esc(n) + ' — ' + c + ' φορές στα ' + H.length + ' τρεξίματα</li>').join('') + '</ul>';
-h += '<h2>Τελευταία τρεξίματα</h2><ul>' + H.slice(-8).reverse().map(x => '<li>' + esc(x.t.slice(0, 16).replace('T', ' ')) + ' · ' + (x.failed ? '<span class="bad">' + x.failed + ' ✗</span>' : '<span class="ok">✓</span>') + ' · ' + rate(x) + '% <code>' + esc(x.sha || '') + '</code></li>').join('') + '</ul>';
+if (!D.client) h += '<h2>Τελευταία τρεξίματα</h2><ul>' + H.slice(-8).reverse().map(x => '<li>' + esc(x.t.slice(0, 16).replace('T', ' ')) + ' · ' + (x.failed ? '<span class="bad">' + x.failed + ' ✗</span>' : '<span class="ok">✓</span>') + ' · ' + rate(x) + '% <code>' + esc(x.sha || '') + '</code></li>').join('') + '</ul>';
 const labels = { expected: 'Αναμενόμενο αποτέλεσμα', unexpected: 'Αποτυχία', flaky: 'Ασταθές', skipped: 'Παράλειψη' };
 h += '<h2>Κάλυψη ανά σενάριο και συσκευή</h2><table><thead><tr><th>Περίπτωση</th><th>Αποτέλεσμα</th><th>Προσπάθειες</th></tr></thead><tbody>';
 for (const c of D.coverage) h += '<tr><td>' + esc(c.name) + '</td><td>' + esc(labels[c.status] || c.status) + (c.reason ? '<br>' + esc(c.reason) : '') + '</td><td>' + c.attempts + '</td></tr>';

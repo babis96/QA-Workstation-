@@ -11,7 +11,7 @@ const walk = (s, path) => {
     const last = t.results[t.results.length - 1] || {};
     const name = `${p} › ${sp.title} (${t.projectName})`;
     const reason = (t.annotations || []).find(a => a.type === 'skip' || a.type === 'fixme')?.description;
-    coverage.push({ name, status: t.status, reason, attempts: t.results.length });
+    coverage.push({ site: p.split(' · ')[0], project: t.projectName, name, status: t.status, reason, attempts: t.results.length });
     if (t.status === 'expected' && last.status === 'passed') passed.add(name);
     if (t.status === 'unexpected' || t.status === 'flaky') {
       const attempt = t.results.findLast(result => result.error || result.errors?.length) || last;
@@ -33,8 +33,14 @@ const walk = (s, path) => {
 };
 for (const s of r.suites || []) walk(s, '');
 
+const client = process.env.QA_REPORT_SITE;
+if (client && (!coverage.length || coverage.some(c => c.site !== client))) {
+  throw Error('Το αρχείο αποτελεσμάτων πρέπει να περιέχει αποκλειστικά το επιλεγμένο site.');
+}
 const st = r.stats || {};
-const run = { t: new Date().toISOString(), sha: (process.env.GITHUB_SHA || '').slice(0, 7),
+if (client && !Number.isFinite(Date.parse(st.startTime))) throw Error('Λείπει η ώρα της εκτέλεσης.');
+
+const run = { t: new Date(st.startTime ?? Date.now()).toISOString(), sha: (process.env.GITHUB_SHA || '').slice(0, 7),
   passed: st.expected || 0, failed: st.unexpected || 0, flaky: st.flaky || 0, skipped: st.skipped || 0,
   warns: new Set(warns).size, perf, crawl, slow };
 let hist = [];
@@ -50,7 +56,7 @@ run.openFindings = [...new Set([...hard, ...run.pending])];
 hist = [...hist, run].slice(-200);
 fs.mkdirSync('docs', { recursive: true });
 fs.writeFileSync('docs/history.json', JSON.stringify(hist));
-const data = { coverage, errors: (r.errors || []).map(e => strip(e.message || e.stack || '').slice(0, 500)), history: hist, failures, warns: [...new Set(warns)], repo: process.env.GITHUB_REPOSITORY || '' };
+const data = { client, coverage, errors: (r.errors || []).map(e => strip(e.message || e.stack || '').slice(0, 500)), history: hist, failures, warns: [...new Set(warns)], repo: process.env.GITHUB_REPOSITORY || '' };
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
 fs.writeFileSync('docs/index.html', fs.readFileSync('dashboard.template.html', 'utf8').split('__DATA__').join(json));
 if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `open_findings=${run.openFindings.length}\nnew_failures=${run.newFails.length}\nfixed=${run.fixed.length}\nfailed=${run.failed}\n`);

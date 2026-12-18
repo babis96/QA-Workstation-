@@ -15,3 +15,10 @@ jobs:
       - run: npm install
       - run: npx playwright install --with-deps chromium
       - run: node scripts/check-pages-fixture.mjs
+        env:
+          QA_DEMO_EXPORT: ${{ runner.temp }}/demo-delivery
+      - uses: actions/upload-artifact@v4
+        with:
+          name: demo-client-report
+          path: ${{ runner.temp }}/demo-delivery
+          if-no-files-found: error

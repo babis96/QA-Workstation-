@@ -40,6 +40,13 @@ try {
     assert.equal(latest.fails.length, faulty ? 2 : 0);
     assert.ok(latest.fails.every(n => n.includes('προορισμός συνδέσμου')));
   }
+  const exporter = path.join(root, 'scripts/client-report.mjs');
+  assert.equal(await run([exporter, 'results.json', 'Other client', 'rejected']), 1);
+  assert.ok(!fs.existsSync(path.join(dir, 'rejected')));
+  assert.equal(await run([exporter, 'results.json', 'Fixture', 'delivery']), 0);
+  assert.equal(fs.readFileSync(path.join(dir, 'delivery/report.pdf')).subarray(0, 5).toString(), '%PDF-');
+  assert.deepEqual(fs.readdirSync(path.join(dir, 'delivery')).sort(), ['index.html', 'report.pdf']);
+  if (process.env.QA_DEMO_EXPORT) fs.cpSync(path.join(dir, 'delivery'), process.env.QA_DEMO_EXPORT, { recursive: true });
   assert.equal(await run([path.join(root, 'report-pdf.mjs')]), 0);
   assert.equal(fs.readFileSync(path.join(dir, 'docs/report.pdf')).subarray(0, 5).toString(), '%PDF-');
 } finally {
