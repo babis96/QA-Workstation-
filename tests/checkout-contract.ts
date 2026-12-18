@@ -17,6 +17,10 @@ export function registerCheckout(site: { name: string; baseURL: string }, scope:
     throw Error('Checkout scope needs client, environment, revision and journeys');
   for (const j of scope.journeys) {
     const url = new URL(j.path, site.baseURL);
+    const selectors = ['search','product','variant','quantity','add','cart','sku','cartVariant','cartQuantity','subtotal','currency','checkout','form'] as const;
+    if (typeof j.required !== 'boolean' || !j.sku?.trim() || !j.variant?.trim() || !j.subtotal?.trim() ||
+        !/^[A-Z]{3}$/.test(j.currency) || !/^\d{4}-\d{2}-\d{2}$/.test(j.approvedOn) ||
+        selectors.some(k => !j.selectors?.[k]?.trim())) throw Error('Incomplete checkout scope: ' + j.id);
     if (url.origin !== new URL(site.baseURL).origin || !j.id || !Number.isInteger(j.quantity) || j.quantity < 1)
       throw Error('Invalid checkout journey ' + j.id);
     const metadata = { client: scope.clientId, environment: scope.environment, revision: scope.revision,

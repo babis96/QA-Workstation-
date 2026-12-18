@@ -53,3 +53,46 @@ npm run client-report -- results.json "όνομα όπως στο sites.json" fi
 ```
 
 Ο φάκελος παράδοσης πρέπει να είναι νέος. Περιέχει μόνο index.html και report.pdf. Το εργαλείο ελέγχει το όνομα του site σε όλες τις περιπτώσεις και απορρίπτει κενά ή μικτά αποτελέσματα. Η εξαγωγή λειτουργεί τοπικά χωρίς GitHub Pages ή κοινό ιστορικό. Πριν παραδώσεις έλεγξε τα μηνύματα σφάλματος για προσωπικά στοιχεία. Η εξομοίωση κινητού, οι παραλείψεις και η κάλυψη μέχρι τη φόρμα checkout αναγράφονται στο συμφωνημένο πεδίο εργασίας. Για τον πρώτο έλεγχο συμφωνήστε URL, περιβάλλον, επιτρεπόμενες ενέργειες και τρόπο επανελέγχου.
+
+## Συμφωνημένη διαδρομή checkout (ΤΒ-001–005)
+
+Στο αντικείμενο του site στο `sites.json` πρόσθεσε `checkoutScope`. Παράδειγμα για δοκιμαστικό κατάστημα (προσάρμοσε τους selectors στο πραγματικό DOM):
+
+```json
+{
+  "checkoutScope": {
+    "clientId": "shop-01",
+    "environment": "staging",
+    "revision": "v1",
+    "journeys": [
+      {
+        "id": "guest-checkout",
+        "required": true,
+        "path": "/shop",
+        "sku": "T42",
+        "variant": "M",
+        "quantity": 2,
+        "subtotal": "24.00",
+        "currency": "EUR",
+        "approvedOn": "2026-12-18",
+        "selectors": {
+          "search": "#search",
+          "product": "#product",
+          "variant": "#variant",
+          "quantity": "#quantity",
+          "add": "#add",
+          "cart": "#cart",
+          "sku": "#sku",
+          "cartVariant": "#cartVariant",
+          "cartQuantity": "#cartQuantity",
+          "subtotal": "#subtotal",
+          "currency": "#currency",
+          "checkout": "#checkout",
+          "form": "#form"
+        }
+      }
+    ]
+  }
+}
+```
+Η διαδρομή αναζητά με Enter, επιλέγει παραλλαγή σε select και ποσότητα σε input, προσθέτει στο καλάθι και διαβάζει τις ορατές τιμές της συγκεκριμένης γραμμής. Το υποσύνολο δηλώνεται όπως πρέπει να εμφανίζεται στην οθόνη. Η δοκιμή σταματά στην ορατή φόρμα checkout. Για εξαίρεση δήλωσε required=false. Διατήρησε σταθερά clientId, environment και id και αύξησε το revision όταν αλλάζει η ανάθεση. Για εξατομικευμένο έλεγχο χρησιμοποίησε το προφίλ, χωρίς SITE_URL override.

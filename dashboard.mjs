@@ -50,11 +50,16 @@ let hist = [];
 if (fs.existsSync('docs/history.json')) hist = JSON.parse(fs.readFileSync('docs/history.json', 'utf8'));
 const previous = hist.at(-1);
 run.scopes = [...new Map(coverage.filter(c => c.scope).map(c => [c.identity, c.scope])).entries()];
+const currentScopes = new Map(run.scopes);
 const previousScopes = new Map(previous?.scopes || []);
 run.scopeChanges = run.scopes.flatMap(([id, current]) => {
   const prior = previousScopes.get(id);
   return prior ? Object.keys(current).filter(k => current[k] !== prior[k]).map(k => ({ id, field: k, before: prior[k], after: current[k] })) : [];
 });
+if (previous?.scopes) {
+  for (const [id] of currentScopes) if (!previousScopes.has(id)) run.scopeChanges.push({ id, field: 'διαδρομή', before: 'εκτός ανάθεσης', after: 'προστέθηκε' });
+  for (const [id] of previousScopes) if (!currentScopes.has(id)) run.scopeChanges.push({ id, field: 'διαδρομή', before: 'εντός ανάθεσης', after: 'αφαιρέθηκε' });
+}
 const prevFails = previous?.openFindings ?? previous?.fails ?? [];
 const hard = failures.filter(f => f.status === 'unexpected').map(f => f.identity || f.name);
 run.newFails = hard.filter(n => !prevFails.includes(n));

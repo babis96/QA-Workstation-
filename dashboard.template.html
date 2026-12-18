@@ -53,7 +53,18 @@ if (journeys.length) {
   for (const c of journeys) {
     const s = c.scope;
     const result = c.status === 'unexpected' ? 'Απέτυχε · απαιτείται αναπαραγωγή' : c.status === 'expected' ? 'Έφτασε στη φόρμα' : c.status === 'flaky' ? 'Ασταθής διαδρομή' : c.reason || 'Ακάλυπτη διαδρομή';
-    h += '<li><b>' + esc(s.id) + ' · ' + esc(c.project) + '</b> · ' + esc(result) + '<br>' +
+    const finding = D.failures.find(f => f.identity === c.identity);
+    const code = finding?.error.match(/\b(CART-(?:SKU|VARIANT|QUANTITY|SUBTOTAL|CURRENCY)|CHECKOUT-(?:ENTRY|FORM))\b/)?.[1];
+    const impact = {
+      'CART-SKU': 'Το συμφωνημένο προϊόν δεν επιβεβαιώθηκε στο καλάθι.',
+      'CART-VARIANT': 'Η παραλλαγή στο καλάθι διαφέρει από την επιλογή του αγοραστή.',
+      'CART-QUANTITY': 'Η ποσότητα στο καλάθι διαφέρει από τη ζητούμενη.',
+      'CART-SUBTOTAL': 'Το εμφανιζόμενο υποσύνολο διαφέρει από το εγκεκριμένο ποσό.',
+      'CART-CURRENCY': 'Το καλάθι εμφανίζει διαφορετικό νόμισμα.',
+      'CHECKOUT-ENTRY': 'Ο αγοραστής δεν μπόρεσε να προχωρήσει στη φόρμα από το καλάθι.',
+      'CHECKOUT-FORM': 'Η συμφωνημένη φόρμα δεν εμφανίστηκε.'
+    };
+    h += '<li><b>' + esc(s.id) + ' · ' + esc(c.project) + '</b> · ' + esc(result) + (code ? '<br>' + esc(code) + ' · ' + esc(impact[code]) : '') + '<br>' +
       esc([s.client, s.environment, s.origin + s.path, 'έκδοση ' + s.revision, 'SKU ' + s.sku, s.variant, '×' + s.quantity, s.subtotal + ' ' + s.currency, 'έγκριση ' + s.approvedOn].join(' · ')) + '</li>';
   }
   h += '</ul>';
