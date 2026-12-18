@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="el"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QA Autopilot</title>
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--mut:#6b7280;--ok:#16a34a;--bad:#dc2626;--warn:#d97706;--card:#f1f2f4}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1115;--fg:#e8e8e8;--mut:#9aa0aa;--card:#1a1d24}}
+body{font:15px/1.5 system-ui,sans-serif;margin:0 auto;padding:16px;background:var(--bg);color:var(--fg);max-width:900px;overflow-wrap:anywhere}
+h1{font-size:22px;margin:0 0 12px}h2{font-size:16px;margin:22px 0 8px}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.c{background:var(--card);border-radius:10px;padding:10px}.c b{font-size:22px;display:block}
+.c small,small{color:var(--mut)}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+ul{padding-left:18px;margin:4px 0}li{margin:3px 0}
+code{font-size:12px;color:var(--mut)}
+</style>
+<h1>QA Autopilot <span id="badge"></span></h1>
+<div id="app"></div>
+<script>
+const D = __DATA__;
+const H = D.history, L = H[H.length - 1] || {};
+const esc = s => String(s).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
+const total = x => (x.passed || 0) + (x.failed || 0) + (x.flaky || 0);
+const rate = x => total(x) ? Math.round(100 * ((x.passed || 0) + (x.flaky || 0)) / total(x)) : 0;
+function chart(vals, color, unit) {
+  if (vals.length < 2) return '<small>Χρειάζονται τουλάχιστον 2 τρεξίματα για γράφημα.</small>';
+  const w = 300, h = 60, mx = Math.max(...vals, 1), mn = Math.min(...vals, 0);
+  const pts = vals.map((v, i) => (i / (vals.length - 1) * w).toFixed(1) + ',' + (h - (v - mn) / ((mx - mn) || 1) * h).toFixed(1));
+  return '<svg viewBox="0 0 ' + w + ' ' + (h + 4) + '" width="100%" height="80"><polyline fill="none" stroke="' + color + '" stroke-width="2" points="' + pts.join(' ') + '"/></svg><small>τελευταία τιμή: ' + vals[vals.length - 1] + unit + ' · μέγιστο ' + mx + unit + '</small>';
+}
+const bad = L.failed || 0;
+document.getElementById('badge').innerHTML = bad ? '<span class="bad">● ' + bad + ' αποτυχίες</span>' : '<span class="ok">● όλα καλά</span>';
+let h = '<div class="k">' +
+  '<div class="c"><b>' + rate(L) + '%</b><small>επιτυχία</small></div>' +
+  '<div class="c"><b class="ok">' + (L.passed || 0) + '</b><small>πέρασαν</small></div>' +
+  '<div class="c"><b class="bad">' + bad + '</b><small>απέτυχαν</small></div>' +
+  '<div class="c"><b class="warn">' + (L.flaky || 0) + '</b><small>ασταθή</small></div>' +
+  '<div class="c"><b>' + (L.warns || 0) + '</b><small>προειδοποιήσεις</small></div></div>';
+const cr = Object.entries(L.crawl || {});
+if (cr.length) h += '<p><small>Ανίχνευση: ' + cr.map(([s, n]) => esc(s) + ' → ' + n + ' σελίδες').join(' · ') + '</small></p>';
+h += '<h2>Ποσοστό επιτυχίας ανά τρέξιμο</h2>' + chart(H.map(rate), 'var(--ok)', '%');
+const key = Object.keys(L.perf || {})[0];
+if (key) {
+  h += '<h2>Ταχύτητα (LCP) — ' + esc(key) + '</h2>' + chart(H.map(x => (x.perf && x.perf[key] ? x.perf[key].lcp : null)).filter(v => v !== null), 'var(--warn)', 'ms');
+}
+h += '<h2>Αποτυχίες τελευταίου τρεξίματος</h2>';
+h += D.failures.length ? '<ul>' + D.failures.map(f => '<li>' + (f.status === 'flaky' ? '⚠️' : '❌') + ' ' + esc(f.name) + '<br><code>' + esc(f.error) + '</code></li>').join('') + '</ul>' : '<p class="ok">Καμία.</p>';
+if (D.warns.length) h += '<h2>Προειδοποιήσεις</h2><ul>' + D.warns.map(w => '<li>' + esc(w) + '</li>').join('') + '</ul>';
+const cnt = {};
+H.forEach(x => (x.fails || []).forEach(n => cnt[n] = (cnt[n] || 0) + 1));
+const top = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 5);
+if (top.length) h += '<h2>Επαναλαμβανόμενες αποτυχίες</h2><ul>' + top.map(([n, c]) => '<li>' + esc(n) + ' — ' + c + ' φορές στα ' + H.length + ' τρεξίματα</li>').join('') + '</ul>';
+h += '<h2>Τελευταία τρεξίματα</h2><ul>' + H.slice(-8).reverse().map(x => '<li>' + esc(x.t.slice(0, 16).replace('T', ' ')) + ' · ' + (x.failed ? '<span class="bad">' + x.failed + ' ✗</span>' : '<span class="ok">✓</span>') + ' · ' + rate(x) + '% <code>' + esc(x.sha || '') + '</code></li>').join('') + '</ul>';
+document.getElementById('app').innerHTML = h;
+</script>
+</html>
