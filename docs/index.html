@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="el"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>QA Autopilot</title>
+<title>Αναφορά QA</title>
 <style>
 :root{--bg:#fff;--fg:#1a1a1a;--mut:#6b7280;--ok:#16a34a;--bad:#dc2626;--warn:#d97706;--card:#f1f2f4}
 @media(prefers-color-scheme:dark){:root{--bg:#0f1115;--fg:#e8e8e8;--mut:#9aa0aa;--card:#1a1d24}}
@@ -14,20 +14,43 @@ h1{font-size:22px;margin:0 0 12px}h2{font-size:16px;margin:22px 0 8px}
 ul{padding-left:18px;margin:4px 0}li{margin:3px 0}
 code{font-size:12px;color:var(--mut)}
 .nop a{color:var(--mut)}
-@media print{.nop{display:none}}
+table{border-collapse:collapse;width:100%}td,th{padding:5px;text-align:left;border-bottom:1px solid #999}tr{break-inside:avoid}h2{break-after:avoid}@media print{.nop{display:none}}
+
+:root{color-scheme:light;--bg:white;--fg:#172c35;--mut:#49646c;--ok:#11604a;--bad:#9d2922;--warn:#794500;--card:#edf4f3}
+body{max-width:980px;padding:clamp(16px,4vw,48px);font:16px/1.53 system-ui,sans-serif}
+header{border-top:6px solid #16615b;border-bottom:1px solid #becdce;padding:16px 0 18px}
+h1{font:600 clamp(26px,4vw,40px)/1.15 Georgia,serif}h2{font-size:20px;margin-top:27px;color:#164e4b}
+nav{display:flex;gap:12px;margin:12px 0}button,summary{cursor:pointer}button{background:#155852;color:white;border:0;border-radius:5px;padding:10px 14px;font:inherit}
+details.nop{padding:10px 0;border-bottom:1px solid #c8d3d4}summary{font-weight:650}
+form{display:grid;gap:10px;max-width:680px}label{display:grid;gap:4px}input,textarea{font:inherit;padding:8px;border:1px solid #83999d;border-radius:4px}
+textarea{min-height:3em}.finding{padding:12px 0;border-top:1px solid #aebebe}.finding h3{margin:0 0 6px}.finding p,.finding dd{white-space:pre-line;margin:3px 0 9px}.finding dt{font-weight:650}.finding img{display:block;max-width:100%;max-height:290px;object-fit:contain;object-position:left}
+@media print{body{padding:0;font-size:10pt}header{padding:7px 0}h1{font-size:23pt}h2{font-size:15pt}.finding img{max-height:68mm}.finding h3,dt{break-after:avoid}.finding dd{orphans:2}.k{grid-template-columns:repeat(5,1fr)}thead{display:table-header-group}}
 </style>
-<h1>QA Autopilot <span id="badge"></span></h1>
-<p class="nop"><a href="report.pdf">📄 Αναφορά PDF</a></p>
+<header><h1>Αναφορά ελέγχου ποιότητας</h1><span id="badge"></span></header>
+<nav class="nop"><button id="print" type="button" onclick="window.print()">Εκτύπωση / PDF</button></nav>
+<details class="nop" id="manual-editor" hidden><summary>Καταχώριση χειροκίνητου ευρήματος</summary>
+<form id="manual-form">
+<label>Τίτλος ευρήματος<input name="title" maxlength="180" required></label>
+<label>Σελίδα και συσκευή (προαιρετικό)<input name="context" maxlength="300" placeholder="π.χ. /cart · Chrome σε Android"></label>
+<label>Βήματα αναπαραγωγής<textarea name="steps" required></textarea></label>
+<label>Αναμενόμενο αποτέλεσμα<textarea name="expected" required></textarea></label>
+<label>Πραγματικό αποτέλεσμα<textarea name="actual" required></textarea></label>
+<label>Επίπτωση στον χρήστη<textarea name="impact" required></textarea></label>
+<label>Screenshot (PNG ή JPEG)<input type="file" name="shot" accept="image/png,image/jpeg"></label>
+<button>Αποθήκευση ευρήματος</button>
+</form>
+<button type="button" id="notes-download">Λήψη σημειώσεων για εξαγωγή πελάτη</button>
+<p role="status" id="manual-status"></p></details>
 <div id="app"></div>
 <script>window.onerror = function (m) { document.getElementById('app').textContent = 'Σφάλμα dashboard: ' + m; };</script>
 <script>
 (() => {
 try {
-const D = {"history":[{"t":"2026-12-18T05:11:26.879Z","sha":"4c8a267","passed":12,"failed":2,"flaky":0,"skipped":12,"warns":4,"perf":{"practicesoftwaretesting.com (desktop)":{"lcp":824,"cls":0,"ttfb":188},"practicesoftwaretesting.com (mobile)":{"lcp":748,"cls":0,"ttfb":176}},"crawl":{"practicesoftwaretesting.com":1},"fails":["practicesoftwaretesting.com · accessibility › αρχική: χωρίς σοβαρές παραβιάσεις WCAG A/AA (desktop)","practicesoftwaretesting.com · security › κεφαλίδες ασφαλείας (desktop)"]},{"t":"2026-12-18T05:21:58.160Z","sha":"59ebe66","passed":12,"failed":2,"flaky":0,"skipped":12,"warns":5,"perf":{"practicesoftwaretesting.com (desktop)":{"lcp":876,"cls":0.048,"ttfb":317},"practicesoftwaretesting.com (mobile)":{"lcp":788,"cls":0,"ttfb":305}},"crawl":{"practicesoftwaretesting.com":19},"fails":["practicesoftwaretesting.com · accessibility › αρχική: χωρίς σοβαρές παραβιάσεις WCAG A/AA (desktop)","practicesoftwaretesting.com · security › κεφαλίδες ασφαλείας (desktop)"]},{"t":"2026-12-18T05:29:29.105Z","sha":"8c7de24","passed":11,"failed":2,"flaky":1,"skipped":12,"warns":5,"perf":{"practicesoftwaretesting.com (desktop)":{"lcp":1216,"cls":0.048,"ttfb":519},"practicesoftwaretesting.com (mobile)":{"lcp":728,"cls":0.081,"ttfb":188}},"crawl":{"practicesoftwaretesting.com":19},"slow":{"practicesoftwaretesting.com":[{"url":"https://practicesoftwaretesting.com/category/other","ms":9742},{"url":"https://practicesoftwaretesting.com/category/power-tools","ms":8016},{"url":"https://practicesoftwaretesting.com/product/01MA3RBDGVAYNKD87WSD6AY0CA","ms":7954},{"url":"https://practicesoftwaretesting.com/product/01MA3RBDGRT5YXHCZ1AWTFNGK7","ms":7824},{"url":"https://practicesoftwaretesting.com/rentals","ms":7680}]},"fails":["practicesoftwaretesting.com · accessibility › αρχική: χωρίς σοβαρές παραβιάσεις WCAG A/AA (desktop)","practicesoftwaretesting.com · performance › αρχική: LCP, CLS, TTFB (desktop)","practicesoftwaretesting.com · security › κεφαλίδες ασφαλείας (desktop)"]},{"t":"2026-12-18T11:10:40.190Z","sha":"610e44a","passed":13,"failed":4,"flaky":1,"skipped":14,"warns":7,"perf":{"practicesoftwaretesting.com (desktop)":{"lcp":1328,"cls":0,"ttfb":505},"practicesoftwaretesting.com (mobile)":{"lcp":1056,"cls":0.081,"ttfb":487}},"crawl":{"practicesoftwaretesting.com":19},"slow":{"practicesoftwaretesting.com":[{"url":"https://practicesoftwaretesting.com/category/other","ms":2450},{"url":"https://practicesoftwaretesting.com/product/01MA4CYQEKVJANRXGY7JGB60XB","ms":1203},{"url":"https://practicesoftwaretesting.com","ms":772},{"url":"https://practicesoftwaretesting.com/auth/login","ms":436},{"url":"https://practicesoftwaretesting.com/product/01MA4CYQFJEGJT9S275NSGMQ16","ms":225}]},"fails":["practicesoftwaretesting.com · accessibility › αρχική: χωρίς σοβαρές παραβιάσεις WCAG A/AA (desktop)","practicesoftwaretesting.com · security › κεφαλίδες ασφαλείας (desktop)","practicesoftwaretesting.com · smoke › προϊόν → καλάθι (desktop)","practicesoftwaretesting.com · smoke › προϊόν → καλάθι (mobile)","practicesoftwaretesting.com · visual › στιγμιότυπο / (mobile)"]},{"t":"2026-12-18T11:33:47.035Z","sha":"588105b","passed":14,"failed":2,"flaky":0,"skipped":16,"warns":9,"perf":{"practicesoftwaretesting.com (desktop)":{"lcp":996,"cls":0.048,"ttfb":485},"practicesoftwaretesting.com (mobile)":{"lcp":1032,"cls":0.081,"ttfb":482}},"crawl":{"practicesoftwaretesting.com":19},"slow":{"practicesoftwaretesting.com":[{"url":"https://practicesoftwaretesting.com/product/01MA4CYQF35WE72D2JP6DFTBK9","ms":546},{"url":"https://practicesoftwaretesting.com","ms":386},{"url":"https://practicesoftwaretesting.com/category/hand-tools","ms":166},{"url":"https://practicesoftwaretesting.com/contact","ms":159},{"url":"https://practicesoftwaretesting.com/auth/login","ms":138}]},"fails":["practicesoftwaretesting.com · accessibility › αρχική: χωρίς σοβαρές παραβιάσεις WCAG A/AA (desktop)","practicesoftwaretesting.com · security › κεφαλίδες ασφαλείας (desktop)"],"newFails":[],"fixed":["practicesoftwaretesting.com · smoke › προϊόν → καλάθι (desktop)","practicesoftwaretesting.com · smoke › προϊόν → καλάθι (mobile)","practicesoftwaretesting.com · visual › στιγμιότυπο / (mobile)"]}],"failures":[{"name":"practicesoftwaretesting.com · accessibility › αρχική: χωρίς σοβαρές παραβιάσεις WCAG A/AA (desktop)","status":"unexpected","error":"Error: σοβαρές παραβιάσεις προσβασιμότητας\n\nexpect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 3\n\n- Array []\n+ Array [\n+   \"serious: list (3 στοιχεία) https://dequeuniversity.com/rules/axe/4.13/list?application=playwright\",\n+ ]\n\n  13 |       const serious = res.violat"},{"name":"practicesoftwaretesting.com · security › κεφαλίδες ασφαλείας (desktop)","status":"unexpected","error":"Error: HSTS\n\nexpect(received).toBeTruthy()\n\nReceived: undefined\n\n  16 |       const h = r.headers();\n  17 |       expect.soft(S.baseURL.startsWith('https://'), 'το site χρησιμοποιεί HTTPS').toBeTruthy();\n> 18 |       expect.soft(h['strict-transport-security'], 'HSTS').toBeTruthy();\n     |           "}],"warns":["practicesoftwaretesting.com · checkout › καλάθι: η σελίδα έδειξε έλεγχο ασφαλείας (bot protection)","practicesoftwaretesting.com · crawl › crawl: 17 σελίδες με 401/403/429 (π.χ. 403 https://practicesoftwaretesting.com/category/hand-tools)","practicesoftwaretesting.com · security › http: απάντηση 403, δεν επιβεβαιώθηκε η ανακατεύθυνση σε https","practicesoftwaretesting.com · seo › sitemap.xml: απάντηση 403 (πιθανό μπλοκάρισμα του runner ή απαγορευμένη πρόσβαση)","practicesoftwaretesting.com · smoke › 9 αιτήματα με 401/403/429 (π.χ. 403 https://practicesoftwaretesting.com/assets/img/products/pliers01.avif)","practicesoftwaretesting.com · smoke › 9 αιτήματα με 401/403/429 (π.χ. 403 https://practicesoftwaretesting.com/assets/img/products/pliers03.avif)","practicesoftwaretesting.com · smoke › καλάθι: η σελίδα έδειξε έλεγχο ασφαλείας (bot protection)","practicesoftwaretesting.com · visual › visual: δημιουργήθηκε νέα βάση για / (desktop)","practicesoftwaretesting.com · visual › visual: δημιουργήθηκε νέα βάση για / (mobile)"],"repo":"babis96/QA-Workstation-"};
+const D = {"pricing":[],"roadmap":[["001 · Έκδοση ανάθεσης",true],["002 · Υποχρεωτικό checkout και εξαιρέσεις",true],["003 · Ελεγχόμενες βλάβες καλαθιού",true],["004 · Αναζήτηση έως φόρμα checkout",true],["005 · Ταυτότητα και μεταφορά ιστορικού",false],["006 · Πλήρης διαλογή και απόφαση QA",false],["007 · Πλήρης αξιολόγηση HTML και πολυσέλιδου PDF",false],["008 · Απομόνωση και διάρκεια διατήρησης τεκμηρίων",false],["009 · Διακοπή, ταυτόχρονη εκτέλεση και ανάκτηση",false],["010 · Μεταφορικά, φόροι και κουπόνια",true],["011 · Προσβασιμότητα κρίσιμων διαδρομών",false],["012 · Συγκρίσιμες μετρήσεις απόδοσης",false],["013 · Sandbox πληρωμή και παραγγελία",false],["015 · Πιλότος με πραγματικό πελάτη",false],["Cross-browser · checkout σε Chromium, Firefox και WebKit",true]],"runKey":"656a8c5c35ad8e9c41e8e9844091883832126d14c68e931ec7bdebf2d626982f","manual":[],"coverage":[{"site":"practicesoftwaretesting.com","project":"desktop","name":"practicesoftwaretesting.com · accessibility › αρχική: χωρίς σοβαρές παραβιάσεις WCAG A/AA (desktop)","status":"unexpected","attempts":2},{"site":"practicesoftwaretesting.com","project":"mobile","name":"practicesoftwaretesting.com · accessibility › αρχική: χωρίς σοβαρές παραβιάσεις WCAG A/AA (mobile)","status":"expected","attempts":1},{"site":"practicesoftwaretesting.com","project":"desktop","name":"practicesoftwaretesting.com · checkout › καλάθι → φόρμα checkout (desktop)","status":"skipped","reason":"bot protection","attempts":1},{"site":"practicesoftwaretesting.com","project":"Firefox","name":"practicesoftwaretesting.com · checkout › καλάθι → φόρμα checkout (Firefox)","status":"skipped","reason":"bot protection","attempts":1},{"site":"practicesoftwaretesting.com","project":"WebKit","name":"practicesoftwaretesting.com · checkout › καλάθι → φόρμα checkout (WebKit)","status":"skipped","reason":"bot protection","attempts":1},{"site":"practicesoftwaretesting.com","project":"mobile","name":"practicesoftwaretesting.com · checkout › καλάθι → φόρμα checkout (mobile)","status":"skipped","reason":"bot protection","attempts":1},{"site":"practicesoftwaretesting.com","project":"desktop","name":"practicesoftwaretesting.com · crawl › ανίχνευση σελίδων (desktop)","status":"expected","attempts":1},{"site":"practicesoftwaretesting.com","project":"mobile","name":"practicesoftwaretesting.com · crawl › ανίχνευση σελίδων (mobile)","status":"skipped","reason":"μόνο desktop","attempts":1},{"site":"practicesoftwaretesting.com","project":"desktop","name":"practicesoftwaretesting.com · login › σύνδεση με έγκυρα στοιχεία (desktop)","status":"skipped","reason":"δεν ορίστηκε \"login\" στο sites.json","attempts":1},{"site":"practicesoftwaretesting.com","project":"mobile","name":"practicesoftwaretesting.com · login › σύνδεση με έγκυρα στοιχεία (mobile)","status":"skipped","reason":"δεν ορίστηκε \"login\" στο sites.json","attempts":1},{"site":"practicesoftwaretesting.com","project":"desktop","name":"practicesoftwaretesting.com · login › λάθος κωδικός δείχνει μήνυμα σφάλματος (desktop)","status":"skipped","reason":"δεν ορίστηκε \"login\" στο sites.json","attempts":1},{"site":"practicesoftwaretesting.com","project":"mobile","name":"practicesoftwaretesting.com · login › λάθος κωδικός δείχνει μήνυμα σφάλματος (mobile)","status":"skipped","reason":"δεν ορίστηκε \"login\" στο sites.json","attempts":1},{"site":"practicesoftwaretesting.com","project":"desktop","name":"practicesoftwaretesting.com · σελίδα / › αναμενόμενη απόκριση και ορατό περιεχόμενο (desktop)","status":"expected","attempts":1},{"site":"practicesoftwaretesting.com","project":"mobile","name":"practicesoftwaretesting.com · σελίδα / › αναμενόμενη απόκριση και ορατό περιεχόμενο (mobile)","status":"expected","attempts":1},{"site":"practicesoftwaretesting.com","project":"desktop","name":"practicesoftwaretesting.com · σελίδα / › τίτλος καρτέλας (desktop)","status":"expected","attempts":1},{"site":"practicesoftwaretesting.com","project":"mobile","name":"practicesoftwaretesting.com · σελίδα / › τίτλος καρτέλας (mobile)","status":"expected","attempts":1},{"site":"practicesoftwaretesting.com","project":"desktop","name":"practicesoftwaretesting.com · σελίδα / › τελικός προορισμός (desktop)","status":"expected","attempts":1},{"site":"practicesoftwaretesting.com","project":"mobile","name":"practicesoftwaretesting.com · σελίδα / › τελικός προορισμός (mobile)","status":"expected","attempts":1},{"site":"practicesoftwaretesting.com","project":"desktop","name":"practicesoftwaretesting.com · σελίδα / › ορατό στοιχείο a[href*='/product/'] >> nth=0 (desktop)","status":"expected","attempts":1},{"site":"practicesoftwaretesting.com","project":"mobile","name":"practicesoftwaretesting.com · σελίδα / › ορατό στοιχείο a[href*='/product/'] >> nth=0 (mobile)","status":"expected","attempts":1},{"site":"practicesoftwaretesting.com","project":"desktop","name":"practicesoftwaretesting.com · σελίδα /contact › αναμενόμενη απόκριση και ορατό περιεχόμενο (desktop)","status":"expected","attempts":1},{"site":"practicesoftwaretesting.com","project":"mobile","name":"practicesoftwaretesting.com · σελίδα /contact › αναμενόμενη απόκριση και ορατό περιεχόμενο (mobile)","status":"expected","attempts":1},{"site":"practicesoftwaretesting.com","project":"desktop","name":"practicesoftwaretesting.com · σελίδα /contact › τίτλος καρτέλας (desktop)","status":"expected","attempts":1},{"site":"practicesoftwaretesting.com","project":"mobile","name":"practicesoftwaretesting.com · σελίδα /contact › τίτλος καρτέλας (mobile)","status":"expected","attempts":1},{"site":"practicesoftwaretesting.com","project":"desktop","name":"practicesoftwaretesting.com · σελίδα /contact › τελικός προορισμός (desktop)","status":"expected","attempts":1},{"site":"practicesoftwaretesting.com","project":"mobile","name":"practicesoftwaretesting.com · σελίδα /contact › τελικός προορισμός (mobile)","status":"expected","attempts":1},{"site":"practicesoftwaretesting.com","project":"desktop","name":"practicesoftwaretesting.com · σελίδα /contact › ορατό στοιχείο form (desktop)","status":"expected","attempts":1},{"site":"practicesoftwaretesting.com","project":"mobile","name":"practicesoftwaretesting.com · σελίδα /contact › ορατό στοιχείο form (mobile)","status":"expected","attempts":1},{"site":"practicesoftwaretesting.com","project":"desktop","name":"practicesoftwaretesting.com · σελίδα /contact › διαθέσιμη ενέργεια input[type=email] (desktop)","status":"expected","attempts":1},{"site":"practicesoftwaretesting.com","project":"mobile","name":"practicesoftwaretesting.com · σελίδα /contact › διαθέσιμη ενέργεια input[type=email] (mobile)","status":"expected","attempts":1},{"site":"practicesoftwaretesting.com","project":"desktop","name":"practicesoftwaretesting.com · σελίδα /auth/login › αναμενόμενη απόκριση και ορατό περιεχόμενο (desktop)","status":"expected","attempts":1},{"site":"practicesoftwaretesting.com","project":"mobile","name":"practicesoftwaretesting.com · σελίδα /auth/login › αναμενόμενη απόκριση και ορατό περιεχόμενο (mobile)","status":"expected","attempts":1},{"site":"practicesoftwaretesting.com","project":"desktop","name":"practicesoftwaretesting.com · σελίδα /auth/login › τίτλος καρτέλας (desktop)","status":"expected","attempts":1},{"site":"practicesoftwaretesting.com","project":"mobile","name":"practicesoftwaretesting.com · σελίδα /auth/login › τίτλος καρτέλας (mobile)","status":"expected","attempts":1},{"site":"practicesoftwaretesting.com","project":"desktop","name":"practicesoftwaretesting.com · σελίδα /auth/login › τελικός προορισμός (desktop)","status":"expected","attempts":1},{"site":"practicesoftwaretesting.com","project":"mobile","name":"practicesoftwaretesting.com · σελίδα /auth/login › τελικός προορισμός (mobile)","status":"expected","attempts":1},{"site":"practicesoftwaretesting.com","project":"desktop","name":"practicesoftwaretesting.com · σελίδα /auth/login › ορατό στοιχείο input[type=password] (desktop)","status":"expected","attempts":1},{"site":"practicesoftwaretesting.com","project":"mobile","name":"practicesoftwaretesting.com · σελίδα /auth/login › ορατό στοιχείο input[type=password] (mobile)","status":"expected","attempts":1},{"site":"practicesoftwaretesting.com","project":"desktop","name":"practicesoftwaretesting.com · σελίδα /auth/login › διαθέσιμη ενέργεια input[type=email] (desktop)","status":"expected","attempts":1},{"site":"practicesoftwaretesting.com","project":"mobile","name":"practicesoftwaretesting.com · σελίδα /auth/login › διαθέσιμη ενέργεια input[type=email] (mobile)","status":"expected","attempts":1},{"site":"practicesoftwaretesting.com","project":"desktop","name":"practicesoftwaretesting.com · performance › αρχική: LCP, CLS, TTFB (διάμεσος) (desktop)","status":"expected","attempts":1},{"site":"practicesoftwaretesting.com","project":"mobile","name":"practicesoftwaretesting.com · performance › αρχική: LCP, CLS, TTFB (διάμεσος) (mobile)","status":"expected","attempts":1},{"site":"practicesoftwaretesting.com","project":"desktop","name":"practicesoftwaretesting.com · responsive › χωρίς οριζόντιο scroll σε 375 / 768 / 1280px (desktop)","status":"expected","attempts":1},{"site":"practicesoftwaretesting.com","project":"mobile","name":"practicesoftwaretesting.com · responsive › χωρίς οριζόντιο scroll σε 375 / 768 / 1280px (mobile)","status":"skipped","reason":"μόνο desktop","attempts":1},{"site":"practicesoftwaretesting.com","project":"desktop","name":"practicesoftwaretesting.com · security › κεφαλίδες ασφαλείας (desktop)","status":"unexpected","attempts":2},{"site":"practicesoftwaretesting.com","project":"mobile","name":"practicesoftwaretesting.com · security › κεφαλίδες ασφαλείας (mobile)","status":"skipped","reason":"μόνο desktop","attempts":1},{"site":"practicesoftwaretesting.com","project":"desktop","name":"practicesoftwaretesting.com · security › http → https και mixed content (desktop)","status":"expected","attempts":1},{"site":"practicesoftwaretesting.com","project":"mobile","name":"practicesoftwaretesting.com · security › http → https και mixed content (mobile)","status":"skipped","reason":"μόνο desktop","attempts":1},{"site":"practicesoftwaretesting.com","project":"desktop","name":"practicesoftwaretesting.com · seo › βασικά στοιχεία SEO στην αρχική (desktop)","status":"expected","attempts":1},{"site":"practicesoftwaretesting.com","project":"mobile","name":"practicesoftwaretesting.com · seo › βασικά στοιχεία SEO στην αρχική (mobile)","status":"skipped","reason":"μόνο desktop","attempts":1},{"site":"practicesoftwaretesting.com","project":"desktop","name":"practicesoftwaretesting.com · seo › robots.txt και sitemap.xml (desktop)","status":"expected","attempts":1},{"site":"practicesoftwaretesting.com","project":"mobile","name":"practicesoftwaretesting.com · seo › robots.txt και sitemap.xml (mobile)","status":"skipped","reason":"μόνο desktop","attempts":1},{"site":"practicesoftwaretesting.com","project":"desktop","name":"practicesoftwaretesting.com · smoke › αρχική: φορτώνει χωρίς σφάλματα (desktop)","status":"expected","attempts":1},{"site":"practicesoftwaretesting.com","project":"mobile","name":"practicesoftwaretesting.com · smoke › αρχική: φορτώνει χωρίς σφάλματα (mobile)","status":"expected","attempts":1},{"site":"practicesoftwaretesting.com","project":"desktop","name":"practicesoftwaretesting.com · smoke › εσωτερικοί σύνδεσμοι (desktop)","status":"expected","attempts":1},{"site":"practicesoftwaretesting.com","project":"mobile","name":"practicesoftwaretesting.com · smoke › εσωτερικοί σύνδεσμοι (mobile)","status":"expected","attempts":1},{"site":"practicesoftwaretesting.com","project":"desktop","name":"practicesoftwaretesting.com · smoke › αναζήτηση (desktop)","status":"skipped","reason":"δεν βρέθηκε πεδίο αναζήτησης","attempts":1},{"site":"practicesoftwaretesting.com","project":"mobile","name":"practicesoftwaretesting.com · smoke › αναζήτηση (mobile)","status":"skipped","reason":"δεν βρέθηκε πεδίο αναζήτησης","attempts":1},{"site":"practicesoftwaretesting.com","project":"desktop","name":"practicesoftwaretesting.com · smoke › προϊόν → καλάθι (desktop)","status":"skipped","reason":"bot protection","attempts":1},{"site":"practicesoftwaretesting.com","project":"mobile","name":"practicesoftwaretesting.com · smoke › προϊόν → καλάθι (mobile)","status":"skipped","reason":"bot protection","attempts":1},{"site":"practicesoftwaretesting.com","project":"desktop","name":"practicesoftwaretesting.com · visual › στιγμιότυπο / (desktop)","status":"expected","attempts":1},{"site":"practicesoftwaretesting.com","project":"mobile","name":"practicesoftwaretesting.com · visual › στιγμιότυπο / (mobile)","status":"expected","attempts":1}],"errors":[],"history":[{"t":"2026-12-18T05:11:26.879Z","sha":"4c8a267","passed":12,"failed":2,"flaky":0,"skipped":12,"warns":4,"perf":{"practicesoftwaretesting.com (desktop)":{"lcp":824,"cls":0,"ttfb":188},"practicesoftwaretesting.com (mobile)":{"lcp":748,"cls":0,"ttfb":176}},"crawl":{"practicesoftwaretesting.com":1},"fails":["practicesoftwaretesting.com · accessibility › αρχική: χωρίς σοβαρές παραβιάσεις WCAG A/AA (desktop)","practicesoftwaretesting.com · security › κεφαλίδες ασφαλείας (desktop)"]},{"t":"2026-12-18T05:21:58.160Z","sha":"59ebe66","passed":12,"failed":2,"flaky":0,"skipped":12,"warns":5,"perf":{"practicesoftwaretesting.com (desktop)":{"lcp":876,"cls":0.048,"ttfb":317},"practicesoftwaretesting.com (mobile)":{"lcp":788,"cls":0,"ttfb":305}},"crawl":{"practicesoftwaretesting.com":19},"fails":["practicesoftwaretesting.com · accessibility › αρχική: χωρίς σοβαρές παραβιάσεις WCAG A/AA (desktop)","practicesoftwaretesting.com · security › κεφαλίδες ασφαλείας (desktop)"]},{"t":"2026-12-18T05:29:29.105Z","sha":"8c7de24","passed":11,"failed":2,"flaky":1,"skipped":12,"warns":5,"perf":{"practicesoftwaretesting.com (desktop)":{"lcp":1216,"cls":0.048,"ttfb":519},"practicesoftwaretesting.com (mobile)":{"lcp":728,"cls":0.081,"ttfb":188}},"crawl":{"practicesoftwaretesting.com":19},"slow":{"practicesoftwaretesting.com":[{"url":"https://practicesoftwaretesting.com/category/other","ms":9742},{"url":"https://practicesoftwaretesting.com/category/power-tools","ms":8016},{"url":"https://practicesoftwaretesting.com/product/01MA3RBDGVAYNKD87WSD6AY0CA","ms":7954},{"url":"https://practicesoftwaretesting.com/product/01MA3RBDGRT5YXHCZ1AWTFNGK7","ms":7824},{"url":"https://practicesoftwaretesting.com/rentals","ms":7680}]},"fails":["practicesoftwaretesting.com · accessibility › αρχική: χωρίς σοβαρές παραβιάσεις WCAG A/AA (desktop)","practicesoftwaretesting.com · performance › αρχική: LCP, CLS, TTFB (desktop)","practicesoftwaretesting.com · security › κεφαλίδες ασφαλείας (desktop)"]},{"t":"2026-12-18T11:10:40.190Z","sha":"610e44a","passed":13,"failed":4,"flaky":1,"skipped":14,"warns":7,"perf":{"practicesoftwaretesting.com (desktop)":{"lcp":1328,"cls":0,"ttfb":505},"practicesoftwaretesting.com (mobile)":{"lcp":1056,"cls":0.081,"ttfb":487}},"crawl":{"practicesoftwaretesting.com":19},"slow":{"practicesoftwaretesting.com":[{"url":"https://practicesoftwaretesting.com/category/other","ms":2450},{"url":"https://practicesoftwaretesting.com/product/01MA4CYQEKVJANRXGY7JGB60XB","ms":1203},{"url":"https://practicesoftwaretesting.com","ms":772},{"url":"https://practicesoftwaretesting.com/auth/login","ms":436},{"url":"https://practicesoftwaretesting.com/product/01MA4CYQFJEGJT9S275NSGMQ16","ms":225}]},"fails":["practicesoftwaretesting.com · accessibility › αρχική: χωρίς σοβαρές παραβιάσεις WCAG A/AA (desktop)","practicesoftwaretesting.com · security › κεφαλίδες ασφαλείας (desktop)","practicesoftwaretesting.com · smoke › προϊόν → καλάθι (desktop)","practicesoftwaretesting.com · smoke › προϊόν → καλάθι (mobile)","practicesoftwaretesting.com · visual › στιγμιότυπο / (mobile)"]},{"t":"2026-12-18T11:33:47.035Z","sha":"588105b","passed":14,"failed":2,"flaky":0,"skipped":16,"warns":9,"perf":{"practicesoftwaretesting.com (desktop)":{"lcp":996,"cls":0.048,"ttfb":485},"practicesoftwaretesting.com (mobile)":{"lcp":1032,"cls":0.081,"ttfb":482}},"crawl":{"practicesoftwaretesting.com":19},"slow":{"practicesoftwaretesting.com":[{"url":"https://practicesoftwaretesting.com/product/01MA4CYQF35WE72D2JP6DFTBK9","ms":546},{"url":"https://practicesoftwaretesting.com","ms":386},{"url":"https://practicesoftwaretesting.com/category/hand-tools","ms":166},{"url":"https://practicesoftwaretesting.com/contact","ms":159},{"url":"https://practicesoftwaretesting.com/auth/login","ms":138}]},"fails":["practicesoftwaretesting.com · accessibility › αρχική: χωρίς σοβαρές παραβιάσεις WCAG A/AA (desktop)","practicesoftwaretesting.com · security › κεφαλίδες ασφαλείας (desktop)"],"newFails":[],"fixed":["practicesoftwaretesting.com · smoke › προϊόν → καλάθι (desktop)","practicesoftwaretesting.com · smoke › προϊόν → καλάθι (mobile)","practicesoftwaretesting.com · visual › στιγμιότυπο / (mobile)"]},{"t":"2026-12-18T22:47:29.040Z","sha":"97bab43","passed":42,"failed":2,"flaky":0,"skipped":18,"warns":7,"perf":{"practicesoftwaretesting.com (desktop)":{"lcp":572,"cls":0,"ttfb":157},"practicesoftwaretesting.com (mobile)":{"lcp":520,"cls":0,"ttfb":159}},"crawl":{"practicesoftwaretesting.com":19},"slow":{"practicesoftwaretesting.com":[{"url":"https://practicesoftwaretesting.com","ms":328},{"url":"https://practicesoftwaretesting.com/category/hand-tools","ms":136},{"url":"https://practicesoftwaretesting.com/","ms":95},{"url":"https://practicesoftwaretesting.com/category/power-tools","ms":89},{"url":"https://practicesoftwaretesting.com/auth/login","ms":85}]},"scopes":[],"scopeChanges":[],"newFails":[],"fails":["practicesoftwaretesting.com · accessibility › αρχική: χωρίς σοβαρές παραβιάσεις WCAG A/AA (desktop)","practicesoftwaretesting.com · security › κεφαλίδες ασφαλείας (desktop)"],"fixed":[],"pending":[],"openFindings":["practicesoftwaretesting.com · accessibility › αρχική: χωρίς σοβαρές παραβιάσεις WCAG A/AA (desktop)","practicesoftwaretesting.com · security › κεφαλίδες ασφαλείας (desktop)"]}],"failures":[{"name":"practicesoftwaretesting.com · accessibility › αρχική: χωρίς σοβαρές παραβιάσεις WCAG A/AA (desktop)","status":"unexpected","error":"Error: σοβαρές παραβιάσεις προσβασιμότητας\n\nexpect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 3\n\n- Array []\n+ Array [\n+   \"serious: list (5 στοιχεία) https://dequeuniversity.com/rules/axe/4.13/list?application=playwright\",\n+ ]\n\n  13 |       const serious = res.violat"},{"name":"practicesoftwaretesting.com · security › κεφαλίδες ασφαλείας (desktop)","status":"unexpected","error":"Error: HSTS\n\nexpect(received).toBeTruthy()\n\nReceived: undefined\n\n  16 |       const h = r.headers();\n  17 |       expect.soft(S.baseURL.startsWith('https://'), 'το site χρησιμοποιεί HTTPS').toBeTruthy();\n> 18 |       expect.soft(h['strict-transport-security'], 'HSTS').toBeTruthy();\n     |           "}],"warns":["practicesoftwaretesting.com · checkout › καλάθι: η σελίδα έδειξε έλεγχο ασφαλείας (bot protection)","practicesoftwaretesting.com · crawl › crawl: 17 σελίδες με 401/403/429 (π.χ. 403 https://practicesoftwaretesting.com/category/hand-tools)","practicesoftwaretesting.com · security › http: απάντηση 403, δεν επιβεβαιώθηκε η ανακατεύθυνση σε https","practicesoftwaretesting.com · seo › sitemap.xml: απάντηση 403 (πιθανό μπλοκάρισμα του runner ή απαγορευμένη πρόσβαση)","practicesoftwaretesting.com · smoke › 9 αιτήματα με 401/403/429 (π.χ. 403 https://practicesoftwaretesting.com/assets/img/products/hammer01.avif)","practicesoftwaretesting.com · smoke › 9 αιτήματα με 401/403/429 (π.χ. 403 https://practicesoftwaretesting.com/assets/img/products/pliers03.avif)","practicesoftwaretesting.com · smoke › καλάθι: η σελίδα έδειξε έλεγχο ασφαλείας (bot protection)"],"repo":"babis96/QA-Workstation-"};
 const H = D.history, L = H[H.length - 1] || {};
 const esc = s => String(s).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
 const total = x => (x.passed || 0) + (x.failed || 0) + (x.flaky || 0);
-const rate = x => total(x) ? Math.round(100 * ((x.passed || 0) + (x.flaky || 0)) / total(x)) : 0;
+const rate = x => total(x) ? Math.round(100 * (x.passed || 0) / total(x)) : 0;
 function chart(vals, color, unit) {
   if (vals.length < 2) return '<small>Χρειάζονται τουλάχιστον 2 τρεξίματα για γράφημα.</small>';
   const w = 300, h = 60, mx = Math.max(...vals, 1), mn = Math.min(...vals, 0);
@@ -35,34 +58,182 @@ function chart(vals, color, unit) {
   return '<svg viewBox="0 0 ' + w + ' ' + (h + 4) + '" width="100%" height="80"><polyline fill="none" stroke="' + color + '" stroke-width="2" points="' + pts.join(' ') + '"/></svg><small>τελευταία τιμή: ' + vals[vals.length - 1] + unit + ' · μέγιστο ' + mx + unit + '</small>';
 }
 const bad = L.failed || 0;
-document.getElementById('badge').innerHTML = bad ? '<span class="bad">● ' + bad + ' αποτυχίες</span>' : '<span class="ok">● όλα καλά</span>';
+document.getElementById('badge').innerHTML = bad ? '<span class="bad">● ' + bad + ' αποτυχίες</span>' : (!total(L) || L.skipped || L.flaky || L.pending?.length || D.errors.length) ? '<span class="warn">● χρειάζεται έλεγχος κάλυψης</span>' : '<span class="ok">● επιτυχής εκτέλεση</span>';
 let h = '<div class="k">' +
-  '<div class="c"><b>' + rate(L) + '%</b><small>επιτυχία</small></div>' +
+  '<div class="c"><b>' + (total(L) ? rate(L) + '%' : '—') + '</b><small>καθαρή επιτυχία επί εκτελεσμένων</small></div>' +
   '<div class="c"><b class="ok">' + (L.passed || 0) + '</b><small>πέρασαν</small></div>' +
   '<div class="c"><b class="bad">' + bad + '</b><small>απέτυχαν</small></div>' +
   '<div class="c"><b class="warn">' + (L.flaky || 0) + '</b><small>ασταθή</small></div>' +
   '<div class="c"><b>' + (L.warns || 0) + '</b><small>προειδοποιήσεις</small></div></div>';
+h = (D.client ? '<h2>Αναφορά ελέγχου · ' + esc(D.client) + '</h2>' : '') + '<p>Εκτέλεση UTC · ' + esc(L.t.slice(0,19).replace('T',' ')) + (L.sha ? ' · commit <code>' + esc(L.sha) + '</code>' : '') + '</p>' + h;
+h += '<p>Εκτελέστηκαν ' + total(L) + ' από ' + (total(L) + L.skipped) + ' περιπτώσεις · Παραλείψεις ' + L.skipped + '</p>';
+if (D.errors.length) h += '<h2>Σφάλματα εκτέλεσης</h2><ul>' + D.errors.map(e => '<li>' + esc(e) + '</li>').join('') + '</ul>';
+const browserLabel = p => ({ desktop:'Chromium desktop', mobile:'Chromium Pixel 7', Firefox:'Firefox', WebKit:'WebKit' }[p] || p);
+const projects = [...new Set(D.coverage.map(c => c.project))];
+h += '<p>Περιβάλλοντα δοκιμής · ' + projects.map(p => esc(p === 'mobile' ? 'Chromium · εξομοίωση Pixel 7' : p === 'desktop' ? 'Desktop Chromium' : p)).join(' / ') + '</p>';
+h += '<div id="manual-list"></div>';
+const browsersByFault = new Map();
+for (const c of D.coverage.filter(c => c.scope && c.status === 'unexpected')) {
+  const finding = D.failures.find(f => f.identity === c.identity);
+  const code = finding?.error.match(/\b(CART-[A-Z]+|CHECKOUT-[A-Z]+)\b/)?.[1] || c.scope.id;
+  const groupKey = JSON.stringify([c.scope.client,c.scope.environment,c.scope.origin,c.scope.id,c.scope.variant,code]);
+  const group = browsersByFault.get(groupKey) || { code, journey:c.scope.id, affected:new Set() };
+  group.affected.add(browserLabel(c.project));
+  browsersByFault.set(groupKey, group);
+}
+if (browsersByFault.size) {
+  h += '<h2>Checkout · Πού εμφανίστηκε κάθε αποτυχία</h2><table><thead><tr><th>Διαδρομή</th><th>Εύρημα</th><th>Browser / προφίλ με αποτυχία</th></tr></thead><tbody>';
+  for (const {code,journey,affected} of browsersByFault.values()) h += '<tr data-fault="' + esc(code) + '"><td>' + esc(journey) + '</td><td>' + esc(code) + '</td><td class="engines">' + esc([...affected].sort((a,b) => a.localeCompare(b,'en')).join(', ')) + '</td></tr>';
+  h += '</tbody></table>';
+}
+if (D.pricing?.length) {
+  const eur = cents => (cents / 100).toFixed(2).replace('.', ',') + ' €';
+  const fields = { subtotal:'Προ εκπτώσεων', discount:'Κουπόνι', net:'Καθαρή αξία', vat:'ΦΠΑ', shipping:'Μεταφορικά', total:'Πληρωτέο' };
+  const summaries = new Map(), differences = new Map();
+  for (const c of D.pricing) {
+    const key = JSON.stringify([c.site,c.id,c.rule,c.rows]);
+    const entry = summaries.get(key) || { ...c, browsers:[] };
+    entry.browsers.push(browserLabel(c.project));
+    summaries.set(key, entry);
+  }
+  h += '<h2>Τιμολόγηση καλαθιού · UI και API</h2>';
+  for (const rule of new Set(D.pricing.map(c => c.rule))) h += '<p>' + esc(rule) + '</p>';
+  h += '<table><thead><tr><th>Περίπτωση</th><th>Καλάθι</th><th>Μετά το κουπόνι</th><th>ΦΠΑ</th><th>Αποστολή</th><th>Πληρωτέο</th><th>Έλεγχος</th></tr></thead><tbody>';
+  for (const c of summaries.values()) {
+    const diff = c.rows.filter(r => r.ui !== r.expected || r.api !== r.expected);
+    h += '<tr><td>' + esc(c.site + ' · ' + c.id) + '</td><td>' + esc(c.quantity + ' × ' + c.sku + (c.coupon ? ' · ' + c.coupon : '')) + '</td><td>' + ['net','vat','shipping','total'].map(k => eur(c.rows.find(r => r.field === k).expected)).join('</td><td>') + '</td><td>' + (diff.length ? diff.length + ' αποκλίσεις' : 'Συμφωνία UI και API') + '</td></tr>';
+    for (const r of diff) differences.set(JSON.stringify([c.site,c.id,r.field,c.browsers]), { c,r });
+  }
+  h += '</tbody></table>';
+  if (differences.size) {
+    h += '<h2>Αποκλίσεις ανά ποσό</h2><table><thead><tr><th>Περίπτωση / πεδίο</th><th>Αναμενόμενο</th><th>UI</th><th>API</th></tr></thead><tbody>';
+    for (const { c,r } of differences.values()) h += '<tr><td>' + esc(c.id + ' · ' + fields[r.field]) + '</td><td>' + eur(r.expected) + '</td><td>' + eur(r.ui) + '</td><td>' + eur(r.api) + '</td></tr><tr><td colspan="4"><small>' + esc(c.site + ' · ' + c.browsers.join(' / ')) + '</small></td></tr>';
+    h += '</tbody></table>';
+  }
+}
+const journeys = D.coverage.filter(c => c.scope);
+if (journeys.length) {
+  h += '<h2>Συμφωνημένη διαδρομή αγοράς</h2><ul>';
+  const similar = new Map();
+  for (const c of journeys) {
+    const k = JSON.stringify([c.scope, c.status, c.reason, D.failures.find(f => f.identity === c.identity)?.error?.split('\n')[0]]);
+    const group = similar.get(k) || { ...c, devices: [] };
+    group.devices.push(browserLabel(c.project));
+    similar.set(k,group);
+  }
+  for (const c of similar.values()) {
+    const s = c.scope;
+    const result = c.status === 'unexpected' ? 'Απέτυχε · απαιτείται αναπαραγωγή' : c.status === 'expected' ? 'Έφτασε στη φόρμα' : c.status === 'flaky' ? 'Ασταθής διαδρομή' : c.reason || 'Ακάλυπτη διαδρομή';
+    const finding = D.failures.find(f => f.identity === c.identity);
+    const code = finding?.error.match(/\b(CART-(?:SKU|VARIANT|QUANTITY|SUBTOTAL|CURRENCY)|CHECKOUT-(?:ENTRY|FORM))\b/)?.[1];
+    const impact = {
+      'CART-SKU': 'Το συμφωνημένο προϊόν δεν επιβεβαιώθηκε στο καλάθι.',
+      'CART-VARIANT': 'Η παραλλαγή στο καλάθι διαφέρει από την επιλογή του αγοραστή.',
+      'CART-QUANTITY': 'Η ποσότητα στο καλάθι διαφέρει από τη ζητούμενη.',
+      'CART-SUBTOTAL': 'Το εμφανιζόμενο υποσύνολο διαφέρει από το εγκεκριμένο ποσό.',
+      'CART-CURRENCY': 'Το καλάθι εμφανίζει διαφορετικό νόμισμα.',
+      'CHECKOUT-ENTRY': 'Ο αγοραστής δεν μπόρεσε να προχωρήσει στη φόρμα από το καλάθι.',
+      'CHECKOUT-FORM': 'Η συμφωνημένη φόρμα δεν εμφανίστηκε.'
+    };
+    h += '<li><b>' + esc(s.id) + ' · ' + esc(c.devices.join(' / ')) + '</b> · ' + esc(result) + (code ? '<br>' + esc(code) + ' · ' + esc(impact[code]) : '') + '<br>' +
+      esc([s.client, s.environment, s.origin + s.path, 'έκδοση ' + s.revision, 'SKU ' + s.sku, s.variant, '×' + s.quantity, s.subtotal + ' ' + s.currency, 'έγκριση ' + s.approvedOn].join(' · ')) + '</li>';
+  }
+  h += '</ul>';
+}
+if (L.scopeChanges?.length) h += '<h2>Αλλαγές ανάθεσης</h2><ul>' + L.scopeChanges.map(v => '<li>' + esc(v.id) + ' · ' + esc(v.field) + ' · ' + esc(v.before) + ' → ' + esc(v.after) + '</li>').join('') + '</ul>';
+if (!D.client && D.roadmap) {
+  const done = D.roadmap.filter(x => x[1]).length;
+  h += '<section class="nop"><h2>Ολοκλήρωση σχεδίου eShop</h2><p><strong>' + Math.round(100*done/D.roadmap.length) + '%</strong> · ' + done + ' από ' + D.roadmap.length + ' ορόσημα με ολοκληρωμένη επαλήθευση</p><details><summary>Κριτήρια και εκκρεμότητες</summary><ul>' + D.roadmap.map(x => '<li>' + (x[1] ? 'Ολοκληρώθηκε' : 'Εκκρεμεί πλήρης επαλήθευση') + ' · ' + esc(x[0]) + '</li>').join('') + '</ul></details></section>';
+}
 const cr = Object.entries(L.crawl || {});
 if (cr.length) h += '<p><small>Ανίχνευση: ' + cr.map(([s, n]) => esc(s) + ' → ' + n + (n === 1 ? ' σελίδα' : ' σελίδες')).join(' · ') + '</small></p>';
-if ((L.newFails || []).length) h += '<p class="bad">🆕 Νέες αποτυχίες από το προηγούμενο τρέξιμο: ' + L.newFails.length + '</p>';
-if ((L.fixed || []).length) h += '<p class="ok">✅ Διορθώθηκαν από το προηγούμενο τρέξιμο: ' + L.fixed.length + '</p>';
-h += '<h2>Ποσοστό επιτυχίας ανά τρέξιμο</h2>' + chart(H.map(rate), 'var(--ok)', '%');
-const key = Object.keys(L.perf || {})[0];
-if (key) {
+if (!D.client && (L.newFails || []).length) h += '<p class="bad">🆕 Νέες αποτυχίες από το προηγούμενο τρέξιμο: ' + L.newFails.length + '</p>';
+if (L.pending?.length) h += '<h3>Εκκρεμεί επιτυχής επανέλεγχος</h3><ul>' + L.pending.map(n => '<li>' + esc(n) + '</li>').join('') + '</ul>';
+if ((L.fixed || []).length) h += '<p class="ok">✅ Επιβεβαιωμένες διορθώσεις: ' + L.fixed.length + '</p>';
+if (!D.client && H.length > 1) h += '<h2>Ποσοστό επιτυχίας ανά τρέξιμο</h2>' + chart(H.map(rate), 'var(--ok)', '%');
+for (const key of Object.keys(L.perf || {}).filter(key => H.filter(x => x.perf?.[key]).length > 1)) {
   h += '<h2>Ταχύτητα (LCP) — ' + esc(key) + '</h2>' + chart(H.map(x => (x.perf && x.perf[key] ? x.perf[key].lcp : null)).filter(v => v !== null), 'var(--warn)', 'ms');
 }
 const sl = Object.entries(L.slow || {});
+for (const [device, m] of Object.entries(L.perf || {})) h += '<p>' + esc(device) + ' · LCP ' + esc(m.lcp) + ' ms · CLS ' + esc(m.cls) + ' · TTFB ' + esc(m.ttfb) + ' ms</p>';
 if (sl.length) h += '<h2>Πιο αργές σελίδες</h2><ul>' + sl.flatMap(([s, a]) => a.map(p => '<li>' + p.ms + 'ms — <code>' + esc(p.url) + '</code></li>')).join('') + '</ul>';
-h += '<h2>Αποτυχίες τελευταίου τρεξίματος</h2>';
-h += D.failures.length ? '<ul>' + D.failures.map(f => '<li>' + (f.status === 'flaky' ? '⚠️' : '❌') + ' ' + esc(f.name) + ((L.newFails || []).includes(f.name) ? ' <b class="bad">ΝΕΟ</b>' : '') + '<br><code>' + esc(f.error) + '</code></li>').join('') + '</ul>' : '<p class="ok">Καμία.</p>';
+if (D.failures.length) h += '<h2>Ευρήματα αυτοματοποιημένων ελέγχων</h2>';
+h += D.failures.length ? '<ul>' + D.failures.map(f => '<li>' + (f.status === 'flaky' ? 'Ασταθές ·' : 'Αποτυχία ·') + ' ' + esc(f.name) + (!D.client && (L.newFails || []).includes(f.identity || f.name) ? ' <b class="bad">ΝΕΟ</b>' : '') + '<br><code>' + esc(f.error) + '</code></li>').join('') + '</ul>' : '';
+if (!D.client && D.failures.length) h += '<p>Επανέλεγχος: αναπαραγωγή κάθε αποτυχίας στην ίδια σελίδα και συσκευή, επιβεβαίωση του αντίκτυπου και επανάληψη μετά τη διόρθωση.</p>';
 if (D.warns.length) h += '<h2>Προειδοποιήσεις</h2><ul>' + D.warns.map(w => '<li>' + esc(w) + '</li>').join('') + '</ul>';
 const cnt = {};
 H.forEach(x => (x.fails || []).forEach(n => cnt[n] = (cnt[n] || 0) + 1));
 const top = Object.entries(cnt).filter(e => e[1] > 1).sort((a, b) => b[1] - a[1]).slice(0, 5);
 if (top.length) h += '<h2>Επαναλαμβανόμενες αποτυχίες</h2><ul>' + top.map(([n, c]) => '<li>' + esc(n) + ' — ' + c + ' φορές στα ' + H.length + ' τρεξίματα</li>').join('') + '</ul>';
-h += '<h2>Τελευταία τρεξίματα</h2><ul>' + H.slice(-8).reverse().map(x => '<li>' + esc(x.t.slice(0, 16).replace('T', ' ')) + ' · ' + (x.failed ? '<span class="bad">' + x.failed + ' ✗</span>' : '<span class="ok">✓</span>') + ' · ' + rate(x) + '% <code>' + esc(x.sha || '') + '</code></li>').join('') + '</ul>';
-document.getElementById('app').innerHTML = h;
+if (!D.client && H.length > 1) h += '<h2>Τελευταία τρεξίματα</h2><ul>' + H.slice(-8).reverse().map(x => '<li>' + esc(x.t.slice(0, 16).replace('T', ' ')) + ' · ' + (x.failed ? '<span class="bad">' + x.failed + ' ✗</span>' : '<span class="ok">✓</span>') + ' · ' + rate(x) + '% <code>' + esc(x.sha || '') + '</code></li>').join('') + '</ul>';
+const labels = { expected: 'Αναμενόμενο αποτέλεσμα', unexpected: 'Αποτυχία', flaky: 'Ασταθές', skipped: 'Παράλειψη' };
+h += '<h2>Παράρτημα · Κάλυψη ανά σενάριο και συσκευή</h2><table><thead><tr><th>Περίπτωση</th><th>Αποτέλεσμα</th><th>Προσπάθειες</th></tr></thead><tbody>';
+for (const c of D.coverage) h += '<tr><td>' + esc(c.name) + '</td><td>' + esc(labels[c.status] || c.status) + (c.reason ? '<br>' + esc(c.reason) : '') + '</td><td>' + c.attempts + '</td></tr>';
+document.getElementById('app').innerHTML = h + '</tbody></table>';
+if (typeof document.querySelector === 'function') {
+  const sites = [...new Set(D.coverage.map(c => c.site))];
+  const site = D.client || (sites.length === 1 && sites[0]);
+  const key = 'qa-manual-v1/' + D.runKey + '/' + site;
+  const list = document.querySelector('#manual-list');
+  const status = document.querySelector('#manual-status');
+  const editor = document.querySelector('#manual-editor');
+  let bugs = D.manual || [];
+  if (site && !bugs.length) {
+    try { bugs = JSON.parse(localStorage.getItem(key) || '[]'); } catch {}
+  }
+  function show() {
+    list.innerHTML = bugs.length ? '<h2>Χειροκίνητα ευρήματα (' + bugs.length + ')</h2>' + bugs.map((b, i) =>
+      '<article class="finding"><h3>M-' + String(i+1).padStart(3, '0') + ' · ' + esc(b.title) + '</h3>' + (b.context ? '<p><small>' + esc(b.context) + '</small></p>' : '') + '<dl>' +
+      [['Επίπτωση',b.impact],['Βήματα αναπαραγωγής',b.steps],['Αναμενόμενο',b.expected],['Πραγματικό',b.actual]].map(([k,v]) => '<dt>' + k + '</dt><dd>' + esc(v) + '</dd>').join('') +
+      '</dl>' + (b.image && /^data:image\/(png|jpeg);base64,[A-Za-z0-9+/]+=*$/.test(b.image) ? '<img alt="Screenshot ευρήματος M-' + (i+1) + '" src="' + b.image + '">' : '') + '</article>').join('') : '';
+    if (bugs.length) document.querySelector('#badge').textContent = bugs.length + ' χειροκίνητα ευρήματα · ' + bad + ' αποτυχίες αυτοματισμού';
+  }
+  show();
+  if (!site) status.textContent = 'Για χειροκίνητα ευρήματα άνοιξε την αναφορά ενός site.';
+  if (site && !D.manual?.length) {
+    editor.hidden = false;
+    const form = document.querySelector('#manual-form');
+    form.onsubmit = async event => {
+      event.preventDefault();
+      const button = form.querySelector('button');
+      button.disabled = true;
+      try {
+        const fields = new FormData(form);
+        const bug = { context: String(fields.get('context') || '').trim() };
+        for (const k of ['title','steps','expected','actual','impact']) {
+          bug[k] = String(fields.get(k)).trim();
+          if (!bug[k]) throw Error('Συμπλήρωσε όλα τα πεδία κειμένου.');
+        }
+        const file = fields.get('shot');
+        if (file.size) {
+          if (!['image/png','image/jpeg'].includes(file.type) || file.size > 12*1024*1024) throw Error('Επίλεξε PNG ή JPEG έως 12 MB.');
+          const bitmap = await createImageBitmap(file);
+          const scale = Math.min(1, 1500/Math.max(bitmap.width,bitmap.height));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(bitmap.width*scale));
+          canvas.height = Math.max(1, Math.round(bitmap.height*scale));
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = 'white'; ctx.fillRect(0,0,canvas.width,canvas.height);
+          ctx.drawImage(bitmap,0,0,canvas.width,canvas.height); bitmap.close();
+          bug.image = canvas.toDataURL('image/jpeg', 0.88);
+        }
+        bugs = [...bugs, bug];
+        try { localStorage.setItem(key,JSON.stringify(bugs)); status.textContent = 'Αποθηκεύτηκε σε αυτόν τον browser.'; }
+        catch { status.textContent = 'Η μνήμη του browser είναι πλήρης ή μη διαθέσιμη. Κατέβασε τις σημειώσεις πριν κλείσεις.'; }
+        show(); form.reset();
+      } catch (e) { status.textContent = e.message; }
+      finally { button.disabled = false; }
+    };
+    document.querySelector('#notes-download').onclick = () => {
+      const blob = new Blob([JSON.stringify({ version:1, site, run:D.runKey, bugs })], {type:'application/json'});
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'manual-qa.json';
+      a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    };
+  }
+}
+document.getElementById('app').dataset.ready = 'true';
 } catch (e) { document.getElementById('app').textContent = 'Σφάλμα dashboard: ' + e.message; }
 })();
 </script>
 </html>
+
