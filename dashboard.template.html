@@ -98,10 +98,10 @@ if (D.pricing?.length) {
   }
   h += '<h2>Τιμολόγηση καλαθιού · UI και API</h2>';
   for (const rule of new Set(D.pricing.map(c => c.rule))) h += '<p>' + esc(rule) + '</p>';
-  h += '<table><thead><tr><th>Περίπτωση</th><th>Καλάθι</th><th>Εγκεκριμένο πληρωτέο</th><th>Έλεγχος ποσών</th></tr></thead><tbody>';
+  h += '<table><thead><tr><th>Περίπτωση</th><th>Καλάθι</th><th>Μετά το κουπόνι</th><th>ΦΠΑ</th><th>Αποστολή</th><th>Πληρωτέο</th><th>Έλεγχος</th></tr></thead><tbody>';
   for (const c of summaries.values()) {
     const diff = c.rows.filter(r => r.ui !== r.expected || r.api !== r.expected);
-    h += '<tr><td>' + esc(c.site + ' · ' + c.id) + '</td><td>' + esc(c.quantity + ' × ' + c.sku + (c.coupon ? ' · ' + c.coupon : '')) + '</td><td>' + eur(c.rows.find(r => r.field === 'total').expected) + '</td><td>' + (diff.length ? diff.length + ' αποκλίσεις' : 'Συμφωνία UI και API') + '</td></tr>';
+    h += '<tr><td>' + esc(c.site + ' · ' + c.id) + '</td><td>' + esc(c.quantity + ' × ' + c.sku + (c.coupon ? ' · ' + c.coupon : '')) + '</td><td>' + ['net','vat','shipping','total'].map(k => eur(c.rows.find(r => r.field === k).expected)).join('</td><td>') + '</td><td>' + (diff.length ? diff.length + ' αποκλίσεις' : 'Συμφωνία UI και API') + '</td></tr>';
     for (const r of diff) differences.set(JSON.stringify([c.site,c.id,r.field,c.browsers]), { c,r });
   }
   h += '</tbody></table>';

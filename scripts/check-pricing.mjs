@@ -82,6 +82,12 @@ try {
     assert.equal(code,faulty ? 1 : 0);
     assert.deepEqual([stats.expected,stats.unexpected,stats.flaky,stats.skipped],faulty ? [20,12,0,0] : [32,0,0,0]);
     assert.equal(await run([path.join(root,'dashboard.mjs')]),0);
+    if (!faulty) {
+      assert.equal(await run([path.join(root,'scripts/client-report.mjs'),'results.json','Pricing Demo','baseline']),0);
+      const clean = execFileSync('pdftotext',['-layout',path.join(dir,'baseline/report.pdf'),'-'],{encoding:'utf8'}).replace(/\s+/g,' ');
+      for (const net of ['49,99 €','50,00 €','50,01 €']) assert.ok(clean.includes(net),net);
+      assert.ok(!clean.includes('Αποκλίσεις ανά ποσό'));
+    }
   }
   assert.equal(await run([path.join(root,'scripts/client-report.mjs'),'results.json','Pricing Demo','delivery']),0);
   const normalize = s => s.replace(/\s+/g,' ').trim();
@@ -105,6 +111,8 @@ try {
       }
     }
   } finally { await browser.close(); }
-  if (process.env.QA_PRICING_EXPORT) fs.cpSync(path.join(dir,'delivery'),process.env.QA_PRICING_EXPORT,{recursive:true});
+  if (process.env.QA_PRICING_EXPORT) {
+    for (const name of ['baseline','delivery']) fs.cpSync(path.join(dir,name),path.join(process.env.QA_PRICING_EXPORT,name),{recursive:true});
+  }
   console.log('TB-010 verified: clean 32/32, injected 20/32, six exact UI/API PDF rows.');
 } finally { server.close(); fs.rmSync(dir,{recursive:true,force:true}); }
