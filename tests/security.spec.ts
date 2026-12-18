@@ -6,9 +6,13 @@ for (const S of loadSites()) {
   test.describe(`${S.name} · security`, () => {
     test.skip(off(S, 'security'), 'απενεργοποιημένο στο sites.json');
 
-    test('κεφαλίδες ασφαλείας', async ({ request }, testInfo) => {
+    test('κεφαλίδες ασφαλείας', async ({ page }, testInfo) => {
       test.skip(testInfo.project.name !== 'desktop', 'μόνο desktop');
-      const r = await request.get(S.baseURL);
+      const r = (await page.goto(S.baseURL))!;
+      if (BLOCKED.includes(r.status())) {
+        warn(test.info(), `κεφαλίδες: η σελίδα απάντησε ${r.status()}, ο έλεγχος δεν είναι αξιόπιστος`);
+        test.skip(true, 'μπλοκαρίστηκε');
+      }
       const h = r.headers();
       expect.soft(S.baseURL.startsWith('https://'), 'το site χρησιμοποιεί HTTPS').toBeTruthy();
       expect.soft(h['strict-transport-security'], 'HSTS').toBeTruthy();
