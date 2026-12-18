@@ -80,6 +80,8 @@ try {
     for (const file of ['docs/index.html','delivery/index.html']) {
       await page.goto(pathToFileURL(path.join(dir, file)).href);
       const body = await page.locator('#app').innerText();
+      if (file.startsWith('docs/')) assert.match(body, /33%\s*·\s*5 από 15/);
+      else assert.ok(!body.includes('Ολοκλήρωση σχεδίου eShop'));
       for (const [code, engines] of Object.entries({
         'CART-VARIANT':'Chromium desktop, Chromium Pixel 7, Firefox, WebKit',
         'CART-SUBTOTAL':'Chromium desktop, Chromium Pixel 7, Firefox, WebKit',
@@ -88,9 +90,9 @@ try {
         'CART-CURRENCY':'Firefox',
       })) {
         assert.equal(await page.locator('[data-fault="'+code+'"] .engines').innerText(), engines);
-        const line = pdfText.split('\n').find(line => line.trimStart().startsWith(code) && line.includes('Firefox'));
+        const line = pdfText.split('\n').find(line => line.includes(code) && line.includes('Firefox'));
         assert.ok(line, 'missing PDF attribution for ' + code);
-        assert.equal(line.trim().replace(/\s+/g,' '), code + ' ' + engines);
+        assert.equal(line.slice(line.indexOf(code)).trim().replace(/\s+/g,' '), code + ' ' + engines);
       }
       for (const label of ['CART-VARIANT','CART-SUBTOTAL','CHECKOUT-ENTRY','CART-SKU','BLOCKED','OUT-OF-SCOPE','T42','24.00','v2']) {
         assert.ok(body.includes(label), file + ': ' + label);

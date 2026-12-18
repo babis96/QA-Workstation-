@@ -76,13 +76,14 @@ const browsersByFault = new Map();
 for (const c of D.coverage.filter(c => c.scope && c.status === 'unexpected')) {
   const finding = D.failures.find(f => f.identity === c.identity);
   const code = finding?.error.match(/\b(CART-[A-Z]+|CHECKOUT-[A-Z]+)\b/)?.[1] || c.scope.id;
-  const affected = browsersByFault.get(code) || new Set();
-  affected.add(browserLabel(c.project));
-  browsersByFault.set(code, affected);
+  const groupKey = JSON.stringify([c.scope.client,c.scope.environment,c.scope.origin,c.scope.id,c.scope.variant,code]);
+  const group = browsersByFault.get(groupKey) || { code, journey:c.scope.id, affected:new Set() };
+  group.affected.add(browserLabel(c.project));
+  browsersByFault.set(groupKey, group);
 }
 if (browsersByFault.size) {
-  h += '<h2>Checkout · Πού εμφανίστηκε κάθε αποτυχία</h2><table><thead><tr><th>Εύρημα</th><th>Browser / προφίλ με αποτυχία</th></tr></thead><tbody>';
-  for (const [code, affected] of browsersByFault) h += '<tr data-fault="' + esc(code) + '"><td>' + esc(code) + '</td><td class="engines">' + esc([...affected].sort((a,b) => a.localeCompare(b,'en')).join(', ')) + '</td></tr>';
+  h += '<h2>Checkout · Πού εμφανίστηκε κάθε αποτυχία</h2><table><thead><tr><th>Διαδρομή</th><th>Εύρημα</th><th>Browser / προφίλ με αποτυχία</th></tr></thead><tbody>';
+  for (const {code,journey,affected} of browsersByFault.values()) h += '<tr data-fault="' + esc(code) + '"><td>' + esc(journey) + '</td><td>' + esc(code) + '</td><td class="engines">' + esc([...affected].sort((a,b) => a.localeCompare(b,'en')).join(', ')) + '</td></tr>';
   h += '</tbody></table>';
 }
 const journeys = D.coverage.filter(c => c.scope);
