@@ -32,10 +32,15 @@ const run = { t: new Date().toISOString(), sha: (process.env.GITHUB_SHA || '').s
   warns: new Set(warns).size, perf, crawl, slow, fails: failures.map(f => f.name) };
 let hist = [];
 try { hist = JSON.parse(fs.readFileSync('docs/history.json', 'utf8')); } catch {}
+const prevFails = hist.length ? (hist[hist.length - 1].fails || []) : [];
+const hard = failures.filter(f => f.status === 'unexpected').map(f => f.name);
+run.newFails = hard.filter(n => !prevFails.includes(n));
+run.fixed = prevFails.filter(n => !failures.some(f => f.name === n));
 hist = [...hist, run].slice(-200);
 fs.mkdirSync('docs', { recursive: true });
 fs.writeFileSync('docs/history.json', JSON.stringify(hist));
 const data = { history: hist, failures, warns: [...new Set(warns)], repo: process.env.GITHUB_REPOSITORY || '' };
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
 fs.writeFileSync('docs/index.html', fs.readFileSync('dashboard.template.html', 'utf8').split('__DATA__').join(json));
-console.log('dashboard: docs/index.html,', hist.length, 'τρεξίματα στο ιστορικό');
+if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `new_failures=${run.newFails.length}\nfixed=${run.fixed.length}\nfailed=${run.failed}\n`);
+console.log('dashboard: docs/index.html,', hist.length, 'τρεξίματα, νέες αποτυχίες:', run.newFails.length, ', διορθώθηκαν:', run.fixed.length);
