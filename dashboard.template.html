@@ -16,7 +16,10 @@ code{font-size:12px;color:var(--mut)}
 </style>
 <h1>QA Autopilot <span id="badge"></span></h1>
 <div id="app"></div>
+<script>window.onerror = function (m) { document.getElementById('app').textContent = 'Σφάλμα dashboard: ' + m; };</script>
 <script>
+(() => {
+try {
 const D = __DATA__;
 const H = D.history, L = H[H.length - 1] || {};
 const esc = s => String(s).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -52,5 +55,7 @@ const top = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 5);
 if (top.length) h += '<h2>Επαναλαμβανόμενες αποτυχίες</h2><ul>' + top.map(([n, c]) => '<li>' + esc(n) + ' — ' + c + ' φορές στα ' + H.length + ' τρεξίματα</li>').join('') + '</ul>';
 h += '<h2>Τελευταία τρεξίματα</h2><ul>' + H.slice(-8).reverse().map(x => '<li>' + esc(x.t.slice(0, 16).replace('T', ' ')) + ' · ' + (x.failed ? '<span class="bad">' + x.failed + ' ✗</span>' : '<span class="ok">✓</span>') + ' · ' + rate(x) + '% <code>' + esc(x.sha || '') + '</code></li>').join('') + '</ul>';
 document.getElementById('app').innerHTML = h;
+} catch (e) { document.getElementById('app').textContent = 'Σφάλμα dashboard: ' + e.message; }
+})();
 </script>
 </html>
