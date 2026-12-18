@@ -6,6 +6,8 @@ export type Site = {
   search?: string; searchTerm?: string; product?: string; addToCart?: string;
   cartPath?: string; checkout?: string;
   skip?: string[];
+  crawl?: { max?: number };
+  api?: { path: string; method?: string; status?: number; maxMs?: number; json?: string[] }[];
   thresholds?: { lcp?: number; cls?: number; ttfb?: number };
 };
 
