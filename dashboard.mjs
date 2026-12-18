@@ -9,14 +9,17 @@ const walk = (s, path) => {
   const p = s.title && !s.title.endsWith('.ts') ? s.title : path;
   for (const sp of s.specs || []) for (const t of sp.tests) {
     const last = t.results[t.results.length - 1] || {};
+    const annotation = (t.annotations || []).find(a => a.type === 'checkout-scope');
+    const scope = annotation && JSON.parse(annotation.description);
+    const identity = scope && JSON.stringify([scope.client, scope.environment, scope.origin, scope.id, scope.variant, t.projectName]);
     const name = `${p} › ${sp.title} (${t.projectName})`;
     const reason = (t.annotations || []).find(a => a.type === 'skip' || a.type === 'fixme')?.description;
-    coverage.push({ site: p.split(' · ')[0], project: t.projectName, name, status: t.status, reason, attempts: t.results.length });
-    if (t.status === 'expected' && last.status === 'passed') passed.add(name);
+    coverage.push({ scope, identity, site: p.split(' · ')[0], project: t.projectName, name, status: t.status, reason, attempts: t.results.length });
+    if (t.status === 'expected' && last.status === 'passed') passed.add(identity || name);
     if (t.status === 'unexpected' || t.status === 'flaky') {
       const attempt = t.results.findLast(result => result.error || result.errors?.length) || last;
       const msg = (attempt.errors || []).map(e => e.message).join(' | ') || attempt.error?.message;
-      failures.push({ name, status: t.status, error: strip(msg).slice(0, 300) });
+      failures.push({ identity, name, status: t.status, error: strip(msg).slice(0, 300) });
     }
     for (const a of t.annotations || []) {
       const site = p.split(' · ')[0];
@@ -46,11 +49,17 @@ const run = { t: new Date(st.startTime ?? Date.now()).toISOString(), sha: (proce
 let hist = [];
 if (fs.existsSync('docs/history.json')) hist = JSON.parse(fs.readFileSync('docs/history.json', 'utf8'));
 const previous = hist.at(-1);
+run.scopes = [...new Map(coverage.filter(c => c.scope).map(c => [c.identity, c.scope])).entries()];
+const previousScopes = new Map(previous?.scopes || []);
+run.scopeChanges = run.scopes.flatMap(([id, current]) => {
+  const prior = previousScopes.get(id);
+  return prior ? Object.keys(current).filter(k => current[k] !== prior[k]).map(k => ({ id, field: k, before: prior[k], after: current[k] })) : [];
+});
 const prevFails = previous?.openFindings ?? previous?.fails ?? [];
-const hard = failures.filter(f => f.status === 'unexpected').map(f => f.name);
+const hard = failures.filter(f => f.status === 'unexpected').map(f => f.identity || f.name);
 run.newFails = hard.filter(n => !prevFails.includes(n));
 run.fails = hard;
-run.fixed = prevFails.filter(n => passed.has(n) && !failures.some(f => f.name === n));
+run.fixed = prevFails.filter(n => passed.has(n) && !failures.some(f => (f.identity || f.name) === n));
 run.pending = prevFails.filter(n => !run.fixed.includes(n) && !hard.includes(n));
 run.openFindings = [...new Set([...hard, ...run.pending])];
 hist = [...hist, run].slice(-200);

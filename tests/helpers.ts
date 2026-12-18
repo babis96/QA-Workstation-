@@ -3,6 +3,7 @@ import { test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 
 export type Site = {
+  checkoutScope?: import('./checkout-contract').CheckoutScope;
   name: string; baseURL: string;
   search?: string; searchTerm?: string; product?: string; addToCart?: string;
   cartPath?: string; checkout?: string;

@@ -22,3 +22,12 @@ jobs:
           name: demo-client-report
           path: ${{ runner.temp }}/demo-delivery
           if-no-files-found: error
+      - run: sudo apt-get install -y poppler-utils
+      - run: node scripts/check-checkout.mjs
+        env:
+          QA_CHECKOUT_EXPORT: ${{ runner.temp }}/checkout-report
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checkout-fault-report
+          path: ${{ runner.temp }}/checkout-report
+          if-no-files-found: error
