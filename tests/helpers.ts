@@ -7,6 +7,8 @@ export type Site = {
   cartPath?: string; checkout?: string;
   skip?: string[];
   crawl?: { max?: number };
+  visual?: { paths?: string[]; mask?: string[]; tolerance?: number };
+  login?: { path: string; user: string; pass: string; submit: string; success: string; error?: string; negative?: boolean };
   api?: { path: string; method?: string; status?: number; maxMs?: number; json?: string[] }[];
   thresholds?: { lcp?: number; cls?: number; ttfb?: number };
 };
@@ -35,6 +37,7 @@ export const originOf = (s: Site) => new URL(s.baseURL).origin;
 export async function openFirstProduct(page: Page, S: Site): Promise<string | null> {
   await page.goto(S.baseURL);
   const prod = page.locator(S.product!).first();
+  await prod.waitFor({ state: 'attached', timeout: 6000 }).catch(() => {});
   if (await prod.count() === 0) return null;
   await prod.click();
   await page.waitForLoadState('domcontentloaded');

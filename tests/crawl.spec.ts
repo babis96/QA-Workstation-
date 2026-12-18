@@ -27,9 +27,10 @@ for (const S of loadSites()) {
         let status = 0;
         try { status = (await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 20000 }))?.status() ?? 0; }
         catch { problems.push(`δεν φόρτωσε: ${url}`); page.off('pageerror', onErr); page.off('response', onResp); continue; }
+        const loadMs = Date.now() - t0;
         await page.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => {});
         await page.waitForSelector('a[href]', { timeout: 4000 }).catch(() => {});
-        times.push({ url, ms: Date.now() - t0 });
+        times.push({ url, ms: loadMs });
         page.off('pageerror', onErr);
         page.off('response', onResp);
         if (BLOCKED.includes(status)) { blocked.push(`${status} ${url}`); continue; }
