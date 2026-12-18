@@ -1,4 +1,5 @@
 import fs from 'fs';
+import { createHash } from 'node:crypto';
 if (!fs.existsSync('results.json')) { console.log('δεν υπάρχει results.json'); process.exit(1); }
 const r = JSON.parse(fs.readFileSync('results.json', 'utf8'));
 const strip = s => String(s || '').replace(/\u001b\[[0-9;]*m/g, '');
@@ -70,7 +71,21 @@ run.openFindings = [...new Set([...hard, ...run.pending])];
 hist = [...hist, run].slice(-200);
 fs.mkdirSync('docs', { recursive: true });
 fs.writeFileSync('docs/history.json', JSON.stringify(hist));
-const data = { client, coverage, errors: (r.errors || []).map(e => strip(e.message || e.stack || '').slice(0, 500)), history: hist, failures, warns: [...new Set(warns)], repo: process.env.GITHUB_REPOSITORY || '' };
+const runKey = createHash('sha256').update(fs.readFileSync('results.json')).digest('hex');
+let manual = [];
+if (process.env.QA_MANUAL_FILE) {
+  const notes = JSON.parse(fs.readFileSync(process.env.QA_MANUAL_FILE, 'utf8'));
+  if (!client || notes.version !== 1 || notes.site !== client || notes.run !== runKey || !Array.isArray(notes.bugs))
+    throw Error('Οι σημειώσεις ανήκουν σε διαφορετικό πελάτη ή εκτέλεση.');
+  for (const bug of notes.bugs) {
+    for (const key of ['title','steps','expected','actual','impact']) {
+      if (typeof bug[key] !== 'string' || !bug[key].trim()) throw Error('Ελλιπές εύρημα: ' + key);
+    }
+    if (bug.image && !/^data:image\/(png|jpeg);base64,[A-Za-z0-9+/]+=*$/.test(bug.image)) throw Error('Μη έγκυρη εικόνα');
+  }
+  manual = notes.bugs;
+}
+const data = { runKey, manual, client, coverage, errors: (r.errors || []).map(e => strip(e.message || e.stack || '').slice(0, 500)), history: hist, failures, warns: [...new Set(warns)], repo: process.env.GITHUB_REPOSITORY || '' };
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
 fs.writeFileSync('docs/index.html', fs.readFileSync('dashboard.template.html', 'utf8').split('__DATA__').join(json));
 if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `open_findings=${run.openFindings.length}\nnew_failures=${run.newFails.length}\nfixed=${run.fixed.length}\nfailed=${run.failed}\n`);

@@ -84,7 +84,45 @@ try {
         assert.ok(pdfText.includes(label), 'PDF: ' + label);
       }
     }
+    // Capture evidence in a real browser, enter the finding and export it through the same UI as a tester.
+    const evidence = await browser.newPage({ viewport: { width: 640, height: 320 } });
+    await evidence.goto(baseURL + '/variant');
+    await evidence.locator('#search').fill('T42');
+    await evidence.locator('#search').press('Enter');
+    await evidence.locator('#product').click();
+    await evidence.locator('#variant').selectOption('M');
+    await evidence.locator('#quantity').fill('2');
+    await evidence.locator('#add').click();
+    await evidence.locator('#cart').click();
+    assert.equal(await evidence.locator('#cartVariant').innerText(), 'S');
+    const capture = await evidence.screenshot();
+    await evidence.close();
+
+    await page.goto(pathToFileURL(path.join(dir,'docs/index.html')).href);
+    await page.locator('#manual-editor summary').click();
+    const fields = { title:'Wrong size in cart', steps:'Search T42, select M, add to cart', expected:'Cart shows size M', actual:'Cart shows size S', impact:'Buyer receives the wrong size' };
+    for (const [k,v] of Object.entries(fields)) await page.locator('[name="'+k+'"]').fill(v);
+    await page.locator('[name="shot"]').setInputFiles({ name:'cart.png', mimeType:'image/png', buffer:capture });
+    await page.locator('#manual-form button').click();
+    await page.locator('.finding img').waitFor();
+    await page.reload();
+    assert.equal(await page.locator('.finding img').evaluate(img=>img.naturalWidth), 640);
+    await page.locator('#manual-editor summary').click();
+    const download = page.waitForEvent('download');
+    await page.locator('#notes-download').click();
+    await (await download).saveAs(path.join(dir,'manual-qa.json'));
+    assert.equal(await run([path.join(root,'scripts/client-report.mjs'),'results.json','Checkout Demo','combined','manual-qa.json']),0);
+    const combined = path.join(dir,'combined/report.pdf');
+    const extracted = execFileSync('pdftotext',['-layout',combined,'-'],{encoding:'utf8'}).replace(/\s+/g,' ');
+    for (const v of [...Object.values(fields),'M-001','CART-VARIANT','CHECKOUT-ENTRY']) assert.ok(extracted.includes(v),v);
+    assert.ok(!extracted.includes('Αποθήκευση ευρήματος'));
+    assert.match(execFileSync('pdfimages',['-list',combined],{encoding:'utf8'}),/image\s+640\s+320\b/);
+    const imported = JSON.parse(fs.readFileSync(path.join(dir,'manual-qa.json')));
+    imported.run = 'wrong-run';
+    fs.writeFileSync(path.join(dir,'mismatch.json'),JSON.stringify(imported));
+    assert.equal(await run([path.join(root,'scripts/client-report.mjs'),'results.json','Checkout Demo','invalid','mismatch.json']),1);
+    console.log('Combined PDF verified: manual fields, automatic failures, 640x320 screenshot and run isolation.');
   } finally { await browser.close(); }
-  if (process.env.QA_CHECKOUT_EXPORT) fs.cpSync(path.join(dir,'delivery'), process.env.QA_CHECKOUT_EXPORT, { recursive: true });
+  if (process.env.QA_CHECKOUT_EXPORT) fs.cpSync(path.join(dir,'combined'), process.env.QA_CHECKOUT_EXPORT, { recursive: true });
   console.log('Checkout regression verified in both dashboards and extracted PDF text.');
 } finally { server.close(); fs.rmSync(dir, { recursive: true, force: true }); }

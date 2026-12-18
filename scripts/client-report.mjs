@@ -4,11 +4,13 @@ import os from 'node:os';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const [input, site, destination] = process.argv.slice(2);
+const [input, site, destination, notes] = process.argv.slice(2);
 if (!input || !site?.trim() || !destination) throw Error('Usage: npm run client-report -- results.json "Site name" new-folder');
 const root = fileURLToPath(new URL('../', import.meta.url));
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'qa-export-'));
 const env = { ...process.env, QA_REPORT_SITE: site };
+delete env.QA_MANUAL_FILE;
+if (notes) env.QA_MANUAL_FILE = path.resolve(notes);
 delete env.GITHUB_OUTPUT;
 delete env.GITHUB_SHA;
 let created = false;
