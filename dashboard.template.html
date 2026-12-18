@@ -45,7 +45,8 @@ let h = '<div class="k">' +
 const cr = Object.entries(L.crawl || {});
 if (cr.length) h += '<p><small>Ανίχνευση: ' + cr.map(([s, n]) => esc(s) + ' → ' + n + (n === 1 ? ' σελίδα' : ' σελίδες')).join(' · ') + '</small></p>';
 if ((L.newFails || []).length) h += '<p class="bad">🆕 Νέες αποτυχίες από το προηγούμενο τρέξιμο: ' + L.newFails.length + '</p>';
-if ((L.fixed || []).length) h += '<p class="ok">✅ Διορθώθηκαν από το προηγούμενο τρέξιμο: ' + L.fixed.length + '</p>';
+if (L.pending?.length) h += '<h3>Εκκρεμεί επιτυχής επανέλεγχος</h3><ul>' + L.pending.map(n => '<li>' + esc(n) + '</li>').join('') + '</ul>';
+if ((L.fixed || []).length) h += '<p class="ok">✅ Επιβεβαιωμένες διορθώσεις: ' + L.fixed.length + '</p>';
 h += '<h2>Ποσοστό επιτυχίας ανά τρέξιμο</h2>' + chart(H.map(rate), 'var(--ok)', '%');
 const key = Object.keys(L.perf || {})[0];
 if (key) {

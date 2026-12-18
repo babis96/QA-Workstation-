@@ -86,7 +86,7 @@ jobs:
             gh issue create --label qa-autopilot --title "QA - αποτυχίες $(date +%F)" --body-file report.md
           fi
       - name: Κλείσιμο του issue όταν όλα περάσουν
-        if: steps.t.outcome == 'success'
+        if: steps.t.outcome == 'success' && steps.dash.outputs.open_findings == '0' && steps.dash.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

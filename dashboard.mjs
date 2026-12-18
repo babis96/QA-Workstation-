@@ -1,15 +1,19 @@
 import fs from 'fs';
-if (!fs.existsSync('results.json')) { console.log('δεν υπάρχει results.json'); process.exit(0); }
+if (!fs.existsSync('results.json')) { console.log('δεν υπάρχει results.json'); process.exit(1); }
 const r = JSON.parse(fs.readFileSync('results.json', 'utf8'));
 const strip = s => String(s || '').replace(/\u001b\[[0-9;]*m/g, '');
 const failures = [], warns = [], perf = {}, crawl = {}, slow = {};
+const passed = new Set();
 const walk = (s, path) => {
   const p = s.title && !s.title.endsWith('.ts') ? s.title : path;
   for (const sp of s.specs || []) for (const t of sp.tests) {
     const last = t.results[t.results.length - 1] || {};
+    const name = `${p} › ${sp.title} (${t.projectName})`;
+    if (t.status === 'expected' && last.status === 'passed') passed.add(name);
     if (t.status === 'unexpected' || t.status === 'flaky') {
-      const msg = (last.errors || []).map(e => e.message).join(' | ') || last.error?.message;
-      failures.push({ name: `${p} › ${sp.title} (${t.projectName})`, status: t.status, error: strip(msg).slice(0, 300) });
+      const attempt = t.results.findLast(result => result.error || result.errors?.length) || last;
+      const msg = (attempt.errors || []).map(e => e.message).join(' | ') || attempt.error?.message;
+      failures.push({ name, status: t.status, error: strip(msg).slice(0, 300) });
     }
     for (const a of t.annotations || []) {
       const site = p.split(' · ')[0];
@@ -29,18 +33,22 @@ for (const s of r.suites || []) walk(s, '');
 const st = r.stats || {};
 const run = { t: new Date().toISOString(), sha: (process.env.GITHUB_SHA || '').slice(0, 7),
   passed: st.expected || 0, failed: st.unexpected || 0, flaky: st.flaky || 0, skipped: st.skipped || 0,
-  warns: new Set(warns).size, perf, crawl, slow, fails: failures.map(f => f.name) };
+  warns: new Set(warns).size, perf, crawl, slow };
 let hist = [];
-try { hist = JSON.parse(fs.readFileSync('docs/history.json', 'utf8')); } catch {}
-const prevFails = hist.length ? (hist[hist.length - 1].fails || []) : [];
+if (fs.existsSync('docs/history.json')) hist = JSON.parse(fs.readFileSync('docs/history.json', 'utf8'));
+const previous = hist.at(-1);
+const prevFails = previous?.openFindings ?? previous?.fails ?? [];
 const hard = failures.filter(f => f.status === 'unexpected').map(f => f.name);
 run.newFails = hard.filter(n => !prevFails.includes(n));
-run.fixed = prevFails.filter(n => !failures.some(f => f.name === n));
+run.fails = hard;
+run.fixed = prevFails.filter(n => passed.has(n) && !failures.some(f => f.name === n));
+run.pending = prevFails.filter(n => !run.fixed.includes(n) && !hard.includes(n));
+run.openFindings = [...new Set([...hard, ...run.pending])];
 hist = [...hist, run].slice(-200);
 fs.mkdirSync('docs', { recursive: true });
 fs.writeFileSync('docs/history.json', JSON.stringify(hist));
 const data = { history: hist, failures, warns: [...new Set(warns)], repo: process.env.GITHUB_REPOSITORY || '' };
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
 fs.writeFileSync('docs/index.html', fs.readFileSync('dashboard.template.html', 'utf8').split('__DATA__').join(json));
-if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `new_failures=${run.newFails.length}\nfixed=${run.fixed.length}\nfailed=${run.failed}\n`);
+if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `open_findings=${run.openFindings.length}\nnew_failures=${run.newFails.length}\nfixed=${run.fixed.length}\nfailed=${run.failed}\n`);
 console.log('dashboard: docs/index.html,', hist.length, 'τρεξίματα, νέες αποτυχίες:', run.newFails.length, ', διορθώθηκαν:', run.fixed.length);
