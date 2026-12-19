@@ -149,3 +149,8 @@ See [QA_WORKSTATION_ACCEPTANCE.md](design/QA_WORKSTATION_ACCEPTANCE.md) for the 
 ## Ανακάλυψη selectors σε ιδιωτικό repository
 
 `bash ~/qa-add.sh https://shop.gr` ξεκινά το workflow **discover**, που ανακαλύπτει μόνο του τα selectors (αναζήτηση, προϊόν, καλάθι, checkout), με ενεργό `apply` προσθέτει το site στο `sites.json` για το QA. Δεν πατά ποτέ «αγορά». Αν το site έχει bot protection, το δηλώνει και σταματά.
+
+
+## Επιπλέον έλεγχοι
+
+Suites `http`, `content`, `forms`, `privacy`, `a11y-pages`, `weight`, `nojs` (και opt-in `exposure`, `external`) για κεφαλίδες και ανακατευθύνσεις, 404/soft-404, robots και sitemap, TLS, placeholders και κωδικοποίηση, JSON-LD προϊόντος, φόρμες, trackers πριν από συναίνεση, προσβασιμότητα σε πολλές σελίδες και βάρος σελίδας. Οι προειδοποιήσεις δεν αποτυγχάνουν εκτός αν το suite μπει στο `strict`. Λεπτομέρειες και ρυθμίσεις: `design/QA_EXTRA_CHECKS.md`.

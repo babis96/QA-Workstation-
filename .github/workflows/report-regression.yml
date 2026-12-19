@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        gate: [report, checkout, pricing, journey, sandbox]
+        gate: [report, checkout, pricing, journey, sandbox, extra]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -32,6 +32,8 @@ jobs:
       - run: node scripts/check-pilot.mjs
         if: matrix.gate == 'report'
       - run: node scripts/check-engagement.mjs
+        if: matrix.gate == 'report'
+      - run: node scripts/check-rules.mjs
         if: matrix.gate == 'report'
       - run: npm install
       - run: npx playwright install --with-deps ${{ (matrix.gate == 'checkout' || matrix.gate == 'pricing') && 'chromium firefox webkit' || 'chromium' }}
@@ -73,3 +75,5 @@ jobs:
         if: matrix.gate == 'journey'
       - run: node scripts/check-sandbox.mjs
         if: matrix.gate == 'sandbox'
+      - run: node scripts/check-extra.mjs
+        if: matrix.gate == 'extra'
