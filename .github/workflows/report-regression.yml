@@ -27,6 +27,8 @@ jobs:
         if: matrix.gate == 'report'
       - run: node scripts/guard-public-demo.mjs
         if: matrix.gate == 'report'
+      - run: node scripts/check-public-policy.mjs
+        if: matrix.gate == 'report'
       - run: npm install
       - run: npx playwright install --with-deps ${{ (matrix.gate == 'checkout' || matrix.gate == 'pricing') && 'chromium firefox webkit' || 'chromium' }}
       - run: sudo apt-get install -y poppler-utils

@@ -131,3 +131,8 @@ Client exports are staged in a private directory on the destination filesystem, 
 ### Read-only API and loopback sandbox (TB-013/014)
 
 API contracts support expected status, headers, JSON field types and exact values, and latency. GET/HEAD only, approved origin only, no redirect following. `node scripts/check-sandbox.mjs` tests a real local HTTP service and Chromium with success, decline, cancellation, duplicate submit, order total/currency and CRM receipt. It deliberately injects wrong API types, duplicate orders, and a false CRM thank-you response. The sandbox contract is expressly restricted to approved `http://127.0.0.1` targets; no live payment or messages. A real external payment/CRM test provider and actual customer pilot are not certified by these fixtures.
+
+
+### Technical acceptance and release readiness
+
+See [QA_WORKSTATION_ACCEPTANCE.md](design/QA_WORKSTATION_ACCEPTANCE.md) for the verified technical gates and the exact GitHub Actions evidence. The eShop roadmap now distinguishes fixture-based technical certification (14/15 milestones) from a real customer pilot (TB-015). The local CRM and API extension is separately verified. Manual findings can link a failure from the same run; the exporter rejects unknown references. Validation-focus tests are limited to explicitly approved loopback fixtures, and product-level latency is tested separately from homepage performance. Real customer evidence belongs in a private environment, not this public demo workflow.

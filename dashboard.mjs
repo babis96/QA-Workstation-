@@ -125,23 +125,23 @@ const roadmap = [
   ],
   [
     "005 · Ταυτότητα και μεταφορά ιστορικού",
-    false
+    true
   ],
   [
     "006 · Πλήρης διαλογή και απόφαση QA",
-    false
+    true
   ],
   [
     "007 · Πλήρης αξιολόγηση HTML και πολυσέλιδου PDF",
-    false
+    true
   ],
   [
     "008 · Απομόνωση και διάρκεια διατήρησης τεκμηρίων",
-    false
+    true
   ],
   [
     "009 · Διακοπή, ταυτόχρονη εκτέλεση και ανάκτηση",
-    false
+    true
   ],
   [
     "010 · Μεταφορικά, φόροι και κουπόνια",
@@ -149,15 +149,15 @@ const roadmap = [
   ],
   [
     "011 · Προσβασιμότητα κρίσιμων διαδρομών",
-    false
+    true
   ],
   [
     "012 · Συγκρίσιμες μετρήσεις απόδοσης",
-    false
+    true
   ],
   [
-    "013 · Sandbox πληρωμή και παραγγελία",
-    false
+    "013 · Τοπικό sandbox πληρωμής και παραγγελίας",
+    true
   ],
   [
     "015 · Πιλότος με πραγματικό πελάτη",
@@ -168,7 +168,7 @@ const roadmap = [
     true
   ]
 ];
-const data = { schemaVersion: 2, pricing, roadmap: client ? undefined : roadmap, runKey, manual, client, coverage, errors: (r.errors || []).map(e => strip(e.message || e.stack || '').slice(0, 500)), history: hist, failures, warns: [...new Set(warns)], repo: process.env.GITHUB_REPOSITORY || '' };
+const data = { schemaVersion: 2, pricing, roadmap: client ? undefined : roadmap, roadmapEvidence: client ? undefined : {commit:'86898411ed69f3494ab2f3f213dedaa76eee570f', run:50445828075, crm:'Τοπικό sandbox CRM και read-only API: επαληθευμένα fixtures, όχι πραγματικός πάροχος'}, runKey, manual, client, coverage, errors: (r.errors || []).map(e => strip(e.message || e.stack || '').slice(0, 500)), history: hist, failures, warns: [...new Set(warns)], repo: process.env.GITHUB_REPOSITORY || '' };
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
 const html = fs.readFileSync('dashboard.template.html', 'utf8').split('__DATA__').join(json);
 for (const [file, body] of [['docs/index.html', html], ['docs/history.json', JSON.stringify(hist)]]) {

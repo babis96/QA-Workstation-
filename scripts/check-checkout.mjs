@@ -83,7 +83,7 @@ try {
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),file + ': mobile horizontal overflow');
       await page.setViewportSize({width:1280,height:720});
       const body = await page.locator('#app').innerText();
-      if (file.startsWith('docs/')) assert.match(body, /40%\s*·\s*6 από 15/);
+      if (file.startsWith('docs/')) { assert.match(body, /93%\s*·\s*14 από 15/); assert.ok(body.includes('regression 50445828075')); assert.ok(body.includes('Πιλότος με πραγματικό πελάτη')); }
       else assert.ok(!body.includes('Ολοκλήρωση σχεδίου eShop'));
       for (const [code, engines] of Object.entries({
         'CART-VARIANT':'Chromium desktop, Chromium Pixel 7, Firefox, WebKit',
