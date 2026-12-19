@@ -136,3 +136,7 @@ API contracts support expected status, headers, JSON field types and exact value
 ### Technical acceptance and release readiness
 
 See [QA_WORKSTATION_ACCEPTANCE.md](design/QA_WORKSTATION_ACCEPTANCE.md) for the verified technical gates and the exact GitHub Actions evidence. The eShop roadmap now distinguishes fixture-based technical certification (14/15 milestones) from a real customer pilot (TB-015). The local CRM and API extension is separately verified. Manual findings can link a failure from the same run; the exporter rejects unknown references. Validation-focus tests are limited to explicitly approved loopback fixtures, and product-level latency is tested separately from homepage performance. Real customer evidence belongs in a private environment, not this public demo workflow.
+
+## Πιλότος πελάτη (ΤΒ-015)
+
+Το `design/QA_PILOT_PROTOCOL.md` ορίζει συναίνεση, ροή και πύλη αποδοχής. Συμπλήρωσε το `pilot/pilot.json` (από το `pilot/pilot.template.json`) και τρέξε `node scripts/pilot-metrics.mjs pilot/pilot.json`. Το `node scripts/check-pilot.mjs` αποδεικνύει ότι η πύλη δεν περνά χωρίς πραγματικά στοιχεία. Δεν αλλάζει το 14/15 του dashboard.
