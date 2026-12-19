@@ -122,3 +122,8 @@ npm run client-report -- results.json "όνομα όπως στο sites.json" de
 - **Προσβασιμότητα διαδρομών (ΤΒ-011, `journey-a11y`)**: τα βασικά κουμπιά δεν καλύπτονται, η φόρμα checkout δουλεύει με πληκτρολόγιο με ορατό focus και τα πεδία έχουν όνομα. Δεν υποβάλλει ποτέ φόρμα.
 
 Το `scripts/check-journey-a11y.mjs` αποδεικνύει ότι οι έλεγχοι ΤΒ-011 και ΤΒ-012 πιάνουν ελεγχόμενες βλάβες (κάλυμμα μόνο στο κινητό, παγίδα πληκτρολογίου, έλλειψη focus και ετικετών, μόνιμη καθυστέρηση) και δεν αποτυγχάνουν από μία αργή φόρτωση. Τρέχει σε κάθε pull request και χειροκίνητα από Actions → Client report regression.
+
+
+### Deliveries and privacy (TB-005–009)
+
+Client exports are staged in a private directory on the destination filesystem, checked, and atomically published with `receipt.json` (SHA-256 of input and files). Existing packages are never overwritten by another exporter. If a process is killed, inspect and remove its `.qa-lock` and private `.qa-export-*` staging directory only after confirming the process ended. Use a uniquely named report per client/environment; mixed checkout scopes are rejected. Screenshot publication requires an explicit approval checkbox. Review/redact evidence before handing it to the client. The public workflow accepts only the existing demo shop, does not use customer credentials or paid AI, and must not be used for client data. Private customer runs are local or in a private repository; delete temporary reports and raw evidence according to the agreed retention policy. Paid triage is off unless explicitly enabled locally with `QA_ENABLE_PAID_TRIAGE=1`.

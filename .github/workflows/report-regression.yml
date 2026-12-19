@@ -14,6 +14,8 @@ jobs:
         with:
           node-version: 20
       - run: node scripts/verify-client-report.mjs
+      - run: node scripts/check-history.mjs
+      - run: node scripts/guard-public-demo.mjs
       - run: npm install
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: node scripts/check-pages-fixture.mjs

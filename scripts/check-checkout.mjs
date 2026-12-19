@@ -118,6 +118,7 @@ try {
     const fields = { title:'Wrong size in cart', context:'Cart page on Chromium', steps:'Search T42, select M, add to cart', expected:'Cart shows size M', actual:'Cart shows size S', impact:'Buyer receives the wrong size' };
     for (const [k,v] of Object.entries(fields)) await page.locator('[name="'+k+'"]').fill(v);
     await page.locator('[name="shot"]').setInputFiles({ name:'cart.png', mimeType:'image/png', buffer:capture });
+    await page.locator('[name="evidenceApproved"]').check();
     await page.locator('#manual-form button').click();
     await page.locator('.finding img').waitFor();
     await page.reload();

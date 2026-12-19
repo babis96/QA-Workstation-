@@ -36,7 +36,9 @@ textarea{min-height:3em}.finding{padding:12px 0;border-top:1px solid #aebebe}.fi
 <label>Αναμενόμενο αποτέλεσμα<textarea name="expected" required></textarea></label>
 <label>Πραγματικό αποτέλεσμα<textarea name="actual" required></textarea></label>
 <label>Επίπτωση στον χρήστη<textarea name="impact" required></textarea></label>
+<label>Απόφαση QA<select name="decision"><option value="confirmed">Επιβεβαιωμένο</option><option value="needs-retest">Χρειάζεται επανέλεγχο</option><option value="not-a-bug">Δεν είναι bug</option></select></label>
 <label>Screenshot (PNG ή JPEG)<input type="file" name="shot" accept="image/png,image/jpeg"></label>
+<label><input type="checkbox" name="evidenceApproved"> Εγκρίνω την κοινοποίηση του screenshot (χωρίς προσωπικά ή εμπιστευτικά δεδομένα).</label>
 <button>Αποθήκευση ευρήματος</button>
 </form>
 <button type="button" id="notes-download">Λήψη σημειώσεων για εξαγωγή πελάτη</button>
@@ -189,9 +191,9 @@ if (typeof document.querySelector === 'function') {
   function show() {
     list.innerHTML = bugs.length ? '<h2>Χειροκίνητα ευρήματα (' + bugs.length + ')</h2>' + bugs.map((b, i) =>
       '<article class="finding"><h3>M-' + String(i+1).padStart(3, '0') + ' · ' + esc(b.title) + '</h3>' + (b.context ? '<p><small>' + esc(b.context) + '</small></p>' : '') + '<dl>' +
-      [['Επίπτωση',b.impact],['Βήματα αναπαραγωγής',b.steps],['Αναμενόμενο',b.expected],['Πραγματικό',b.actual]].map(([k,v]) => '<dt>' + k + '</dt><dd>' + esc(v) + '</dd>').join('') +
-      '</dl>' + (b.image && /^data:image\/(png|jpeg);base64,[A-Za-z0-9+/]+=*$/.test(b.image) ? '<img alt="Screenshot ευρήματος M-' + (i+1) + '" src="' + b.image + '">' : '') + '</article>').join('') : '';
-    if (bugs.length) document.querySelector('#badge').textContent = bugs.length + ' χειροκίνητα ευρήματα · ' + bad + ' αποτυχίες αυτοματισμού';
+      [['Απόφαση QA',({confirmed:'Επιβεβαιωμένο','needs-retest':'Χρειάζεται επανέλεγχο','not-a-bug':'Δεν είναι bug'})[b.decision] || 'Παλαιά σημείωση — χωρίς απόφαση'],['Επίπτωση',b.impact],['Βήματα αναπαραγωγής',b.steps],['Αναμενόμενο',b.expected],['Πραγματικό',b.actual]].map(([k,v]) => '<dt>' + k + '</dt><dd>' + esc(v) + '</dd>').join('') +
+      '</dl>' + (b.evidenceApproved === true && b.image && /^data:image\/(png|jpeg);base64,[A-Za-z0-9+/]+=*$/.test(b.image) ? '<img alt="Screenshot ευρήματος M-' + (i+1) + '" src="' + b.image + '">' : '') + '</article>').join('') : '';
+    if (bugs.length) document.querySelector('#badge').textContent = bugs.filter(b => b.decision === 'confirmed').length + ' επιβεβαιωμένα χειροκίνητα ευρήματα · ' + bad + ' αποτυχίες αυτοματισμού';
   }
   show();
   if (!site) status.textContent = 'Για χειροκίνητα ευρήματα άνοιξε την αναφορά ενός site.';
@@ -204,13 +206,14 @@ if (typeof document.querySelector === 'function') {
       button.disabled = true;
       try {
         const fields = new FormData(form);
-        const bug = { context: String(fields.get('context') || '').trim() };
+        const bug = { context: String(fields.get('context') || '').trim(), decision: String(fields.get('decision')), evidenceApproved: fields.get('evidenceApproved') === 'on' };
         for (const k of ['title','steps','expected','actual','impact']) {
           bug[k] = String(fields.get(k)).trim();
           if (!bug[k]) throw Error('Συμπλήρωσε όλα τα πεδία κειμένου.');
         }
         const file = fields.get('shot');
         if (file.size) {
+          if (!bug.evidenceApproved) throw Error('Ενέκρινε ρητά την κοινοποίηση του screenshot ή αφαίρεσέ το.');
           if (!['image/png','image/jpeg'].includes(file.type) || file.size > 12*1024*1024) throw Error('Επίλεξε PNG ή JPEG έως 12 MB.');
           const bitmap = await createImageBitmap(file);
           const scale = Math.min(1, 1500/Math.max(bitmap.width,bitmap.height));

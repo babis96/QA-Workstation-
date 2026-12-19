@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 if (!fs.existsSync('results.json')) { console.log('δεν υπάρχει results.json'); process.exit(1); }
 const r = JSON.parse(fs.readFileSync('results.json', 'utf8'));
 const strip = s => String(s || '').replace(/\u001b\[[0-9;]*m/g, '');
+const runKey = createHash('sha256').update(fs.readFileSync('results.json')).digest('hex');
 const failures = [], warns = [], perf = {}, crawl = {}, slow = {};
 const coverage = [], pricing = [], performance = [];
 const passed = new Set();
@@ -20,7 +21,7 @@ const walk = (s, path) => {
     if (t.status === 'unexpected' || t.status === 'flaky') {
       const attempt = t.results.findLast(result => result.error || result.errors?.length) || last;
       const msg = (attempt.errors || []).map(e => e.message).join(' | ') || attempt.error?.message;
-      failures.push({ identity, name, status: t.status, error: strip(msg).slice(0, 300) });
+      failures.push({ identity, name, status: t.status, error: strip(msg) });
     }
     for (const a of t.annotations || []) {
       const site = p.split(' · ')[0];
@@ -48,14 +49,19 @@ const client = process.env.QA_REPORT_SITE;
 if (client && (!coverage.length || coverage.some(c => c.site !== client))) {
   throw Error('Το αρχείο αποτελεσμάτων πρέπει να περιέχει αποκλειστικά το επιλεγμένο site.');
 }
+if (client && new Set(coverage.filter(c => c.scope).map(c => JSON.stringify([c.scope.client,c.scope.environment,c.scope.origin]))).size > 1)
+  throw Error('Ανάμειξη πελατών ή περιβαλλόντων με ίδιο όνομα site.');
 const st = r.stats || {};
 if (client && !Number.isFinite(Date.parse(st.startTime))) throw Error('Λείπει η ώρα της εκτέλεσης.');
 
-const run = { t: new Date(st.startTime ?? Date.now()).toISOString(), sha: (process.env.GITHUB_SHA || '').slice(0, 7),
+const run = { schemaVersion: 2, runKey, t: new Date(st.startTime ?? Date.now()).toISOString(), sha: (process.env.GITHUB_SHA || '').slice(0, 7),
   passed: st.expected || 0, failed: st.unexpected || 0, flaky: st.flaky || 0, skipped: st.skipped || 0,
   warns: new Set(warns).size, perf, performance, crawl, slow };
 let hist = [];
 if (fs.existsSync('docs/history.json')) hist = JSON.parse(fs.readFileSync('docs/history.json', 'utf8'));
+const duplicateIndex = hist.findIndex(x => x.runKey === runKey);
+if (duplicateIndex >= 0 && duplicateIndex !== hist.length - 1) throw Error('Παλαιά εκτέλεση: δεν επιτρέπεται η αντικατάσταση νεότερου ιστορικού.');
+if (duplicateIndex >= 0) hist = hist.slice(0,duplicateIndex);
 const previous = hist.at(-1);
 for (const sample of performance) {
   const prior = (previous?.performance || []).find(p => p.key === sample.key);
@@ -82,8 +88,7 @@ run.pending = prevFails.filter(n => !run.fixed.includes(n) && !hard.includes(n))
 run.openFindings = [...new Set([...hard, ...run.pending])];
 hist = [...hist, run].slice(-200);
 fs.mkdirSync('docs', { recursive: true });
-fs.writeFileSync('docs/history.json', JSON.stringify(hist));
-const runKey = createHash('sha256').update(fs.readFileSync('results.json')).digest('hex');
+
 let manual = [];
 if (process.env.QA_MANUAL_FILE) {
   const notes = JSON.parse(fs.readFileSync(process.env.QA_MANUAL_FILE, 'utf8'));
@@ -93,6 +98,8 @@ if (process.env.QA_MANUAL_FILE) {
     for (const key of ['title','steps','expected','actual','impact']) {
       if (typeof bug[key] !== 'string' || !bug[key].trim()) throw Error('Ελλιπές εύρημα: ' + key);
     }
+    if (bug.decision && !['confirmed','needs-retest','not-a-bug'].includes(bug.decision)) throw Error('Μη έγκυρη απόφαση QA');
+    if (bug.image && bug.evidenceApproved !== true) throw Error('Screenshot χωρίς ρητή έγκριση κοινοποίησης');
     if (bug.image && !/^data:image\/(png|jpeg);base64,[A-Za-z0-9+/]+=*$/.test(bug.image)) throw Error('Μη έγκυρη εικόνα');
   }
   manual = notes.bugs;
@@ -160,9 +167,14 @@ const roadmap = [
     true
   ]
 ];
-const data = { pricing, roadmap: client ? undefined : roadmap, runKey, manual, client, coverage, errors: (r.errors || []).map(e => strip(e.message || e.stack || '').slice(0, 500)), history: hist, failures, warns: [...new Set(warns)], repo: process.env.GITHUB_REPOSITORY || '' };
+const data = { schemaVersion: 2, pricing, roadmap: client ? undefined : roadmap, runKey, manual, client, coverage, errors: (r.errors || []).map(e => strip(e.message || e.stack || '').slice(0, 500)), history: hist, failures, warns: [...new Set(warns)], repo: process.env.GITHUB_REPOSITORY || '' };
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
-fs.writeFileSync('docs/index.html', fs.readFileSync('dashboard.template.html', 'utf8').split('__DATA__').join(json));
+const html = fs.readFileSync('dashboard.template.html', 'utf8').split('__DATA__').join(json);
+for (const [file, body] of [['docs/index.html', html], ['docs/history.json', JSON.stringify(hist)]]) {
+  const temp = file + '.' + process.pid + '.tmp';
+  try { fs.writeFileSync(temp, body, { flag: 'wx' }); fs.renameSync(temp, file); }
+  finally { fs.rmSync(temp, { force: true }); }
+}
 if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `open_findings=${run.openFindings.length}\nnew_failures=${run.newFails.length}\nfixed=${run.fixed.length}\nfailed=${run.failed}\n`);
 console.log('dashboard: docs/index.html,', hist.length, 'τρεξίματα, νέες αποτυχίες:', run.newFails.length, ', διορθώθηκαν:', run.fixed.length);
 

@@ -45,7 +45,7 @@ try {
   assert.ok(!fs.existsSync(path.join(dir, 'rejected')));
   assert.equal(await run([exporter, 'results.json', 'Fixture', 'delivery']), 0);
   assert.equal(fs.readFileSync(path.join(dir, 'delivery/report.pdf')).subarray(0, 5).toString(), '%PDF-');
-  assert.deepEqual(fs.readdirSync(path.join(dir, 'delivery')).sort(), ['index.html', 'report.pdf']);
+  assert.deepEqual(fs.readdirSync(path.join(dir, 'delivery')).sort(), ['index.html', 'receipt.json', 'report.pdf']);
   if (process.env.QA_DEMO_EXPORT) fs.cpSync(path.join(dir, 'delivery'), process.env.QA_DEMO_EXPORT, { recursive: true });
   assert.equal(await run([path.join(root, 'report-pdf.mjs')]), 0);
   assert.equal(fs.readFileSync(path.join(dir, 'docs/report.pdf')).subarray(0, 5).toString(), '%PDF-');
