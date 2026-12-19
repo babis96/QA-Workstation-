@@ -6,6 +6,7 @@ export type Site = {
   pricing?: import('./pricing.spec').PricingContract;
   checkoutScope?: import('./checkout-contract').CheckoutScope;
   name: string; baseURL: string;
+  client?: string; environment?: string; performance?: { paths: string[] };
   search?: string; searchTerm?: string; product?: string; addToCart?: string;
   cartPath?: string; checkout?: string;
   pages?: { path: string; status?: number; heading?: string; title?: string;
@@ -17,7 +18,7 @@ export type Site = {
   visual?: { paths?: string[]; mask?: string[]; tolerance?: number };
   login?: { path: string; user: string; pass: string; submit: string; success: string; error?: string; negative?: boolean };
   api?: { path: string; method?: string; status?: number; maxMs?: number; json?: string[] }[];
-  thresholds?: { lcp?: number; cls?: number; ttfb?: number };
+  thresholds?: { lcp?: number; cls?: number; ttfb?: number; samples?: number };
 };
 
 const DEFAULTS = {

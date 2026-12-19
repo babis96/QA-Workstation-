@@ -151,11 +151,16 @@ if (!D.client && (L.newFails || []).length) h += '<p class="bad">🆕 Νέες �
 if (L.pending?.length) h += '<h3>Εκκρεμεί επιτυχής επανέλεγχος</h3><ul>' + L.pending.map(n => '<li>' + esc(n) + '</li>').join('') + '</ul>';
 if ((L.fixed || []).length) h += '<p class="ok">✅ Επιβεβαιωμένες διορθώσεις: ' + L.fixed.length + '</p>';
 if (!D.client && H.length > 1) h += '<h2>Ποσοστό επιτυχίας ανά τρέξιμο</h2>' + chart(H.map(rate), 'var(--ok)', '%');
-for (const key of Object.keys(L.perf || {}).filter(key => H.filter(x => x.perf?.[key]).length > 1)) {
+for (const key of Object.keys(L.performance?.length ? {} : L.perf || {}).filter(key => H.filter(x => x.perf?.[key]).length > 1)) {
   h += '<h2>Ταχύτητα (LCP) — ' + esc(key) + '</h2>' + chart(H.map(x => (x.perf && x.perf[key] ? x.perf[key].lcp : null)).filter(v => v !== null), 'var(--warn)', 'ms');
 }
 const sl = Object.entries(L.slow || {});
-for (const [device, m] of Object.entries(L.perf || {})) h += '<p>' + esc(device) + ' · LCP ' + esc(m.lcp) + ' ms · CLS ' + esc(m.cls) + ' · TTFB ' + esc(m.ttfb) + ' ms</p>';
+for (const sample of L.performance || []) {
+  const m = sample.medians;
+  const delta = sample.comparison?.delta;
+  h += '<p>' + esc(sample.site + ' · ' + sample.target + ' · ' + sample.project) + ' · διάμεσος ' + esc(sample.n) + ' μετρήσεων · LCP ' + esc(Math.round(m.lcp)) + ' ms · CLS ' + esc(m.cls.toFixed(3)) + ' · TTFB ' + esc(Math.round(m.ttfb)) + ' ms<br>' + esc(delta ? 'Διαφορά LCP ' + Math.round(delta.lcp) + ' ms · CLS ' + delta.cls.toFixed(3) + ' · TTFB ' + Math.round(delta.ttfb) + ' ms' : sample.comparison?.reason || '') + '</p>';
+}
+for (const [device, m] of Object.entries(L.performance?.length ? {} : L.perf || {})) h += '<p>' + esc(device) + ' · LCP ' + esc(m.lcp) + ' ms · CLS ' + esc(m.cls) + ' · TTFB ' + esc(m.ttfb) + ' ms</p>';
 if (sl.length) h += '<h2>Πιο αργές σελίδες</h2><ul>' + sl.flatMap(([s, a]) => a.map(p => '<li>' + p.ms + 'ms — <code>' + esc(p.url) + '</code></li>')).join('') + '</ul>';
 if (D.failures.length) h += '<h2>Ευρήματα αυτοματοποιημένων ελέγχων</h2>';
 h += D.failures.length ? '<ul>' + D.failures.map(f => '<li>' + (f.status === 'flaky' ? 'Ασταθές ·' : 'Αποτυχία ·') + ' ' + esc(f.name) + (!D.client && (L.newFails || []).includes(f.identity || f.name) ? ' <b class="bad">ΝΕΟ</b>' : '') + '<br><code>' + esc(f.error) + '</code></li>').join('') + '</ul>' : '';

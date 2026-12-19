@@ -30,8 +30,8 @@ const server = createServer((req, res) => {
     '<p>Τιμή: €12.00</p><button id="add" onclick="sessionStorage.setItem(\'c\',1)">Add to cart</button><a href="/cart">Καλάθι</a>'));
   if (p === '/cart') return respond(page('Καλάθι', '<a href="/checkout">Checkout</a>'));
   if (p === '/checkout') {
-    const field = n => mode.unlabeled ? '<input name="' + n + '" required' + (mode.trap && n === 'email' ? ' onblur="setTimeout(()=>this.focus(),0)"' : '') + '>'
-      : '<label for="' + n + '">' + n + '</label><input id="' + n + '" name="' + n + '" required' + (mode.trap && n === 'email' ? ' onblur="setTimeout(()=>this.focus(),0)"' : '') + '>';
+    const field = n => mode.unlabeled ? '<input name="' + n + '" required' + (mode.trap && n === 'email' ? ' onkeydown="if(event.key===\'Tab\')event.preventDefault()"' : '') + '>'
+      : '<label for="' + n + '">' + n + '</label><input id="' + n + '" name="' + n + '" required' + (mode.trap && n === 'email' ? ' onkeydown="if(event.key===\'Tab\')event.preventDefault()"' : '') + '>';
     return respond(page('Checkout', (mode.noring ? '<style>*:focus{outline:none!important;box-shadow:none!important}</style>' : '') +
       '<form>' + field('email') + field('name') + field('addr') + '<button type="button">Πληρωμή</button></form>'));
   }

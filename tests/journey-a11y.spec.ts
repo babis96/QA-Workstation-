@@ -60,19 +60,21 @@ for (const S of loadSites()) {
       let last = '', same = 0, trapped = '';
       for (let i = 0; i < 40 && !trapped; i++) {
         await page.keyboard.press('Tab');
+        // Observe focus after handlers and asynchronous focus restoration have settled.
+        await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
         const info = await page.evaluate(() => {
           const el = document.activeElement as HTMLElement | null;
           if (!el || el === document.body) return null;
           const cs = getComputedStyle(el);
-          const ring = cs.outlineStyle !== 'none' || cs.boxShadow !== 'none';
+          const ring = (cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0) || cs.boxShadow !== 'none';
           const name = el.getAttribute('name');
-          return { desc: el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (name ? '[name=' + name + ']' : ''), ring };
+          return { desc: el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (name ? '[name=' + name + ']' : ''), index: Array.from(document.querySelectorAll('*')).indexOf(el), ring };
         });
         if (!info) continue;
-        same = info.desc === last ? same + 1 : 0;
-        last = info.desc;
+        same = String(info.index) === last ? same + 1 : 0;
+        last = String(info.index);
         if (same >= 3) trapped = info.desc;
-        seen.add(info.desc);
+        seen.add(String(info.index));
         if (!info.ring) noRing.add(info.desc);
       }
       expect(trapped, 'παγίδα πληκτρολογίου (το Tab δεν προχωρά)').toBe('');

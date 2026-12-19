@@ -4,7 +4,7 @@ if (!fs.existsSync('results.json')) { console.log('δεν υπάρχει results
 const r = JSON.parse(fs.readFileSync('results.json', 'utf8'));
 const strip = s => String(s || '').replace(/\u001b\[[0-9;]*m/g, '');
 const failures = [], warns = [], perf = {}, crawl = {}, slow = {};
-const coverage = [], pricing = [];
+const coverage = [], pricing = [], performance = [];
 const passed = new Set();
 const walk = (s, path) => {
   const p = s.title && !s.title.endsWith('.ts') ? s.title : path;
@@ -29,6 +29,12 @@ const walk = (s, path) => {
         const m = /LCP (\d+)ms, CLS ([\d.]+), TTFB (\d+)ms/.exec(a.description || '');
         if (m) perf[`${site} (${t.projectName})`] = { lcp: +m[1], cls: +m[2], ttfb: +m[3] };
       }
+      if (a.type === 'performance-samples') {
+        const sample = JSON.parse(a.description);
+        const conditions = { site, client: sample.client, environment: sample.environment, origin: sample.origin, target: sample.target, browser: sample.browser, project: sample.project, config: sample.config, n: sample.n, thresholds: sample.thresholds };
+        const key = createHash('sha256').update(JSON.stringify(conditions)).digest('hex');
+        performance.push({ key, ...conditions, runs: sample.runs, medians: sample.medians, status: t.status });
+      }
       if (a.type === 'pricing') pricing.push({ ...JSON.parse(a.description), site, project:t.projectName });
       if (a.type === 'slow') { try { slow[site] = JSON.parse(a.description); } catch {} }
       if (a.type === 'crawl') { const m = /(\d+)/.exec(a.description || ''); if (m) crawl[site] = +m[1]; }
@@ -47,10 +53,15 @@ if (client && !Number.isFinite(Date.parse(st.startTime))) throw Error('Λείπ�
 
 const run = { t: new Date(st.startTime ?? Date.now()).toISOString(), sha: (process.env.GITHUB_SHA || '').slice(0, 7),
   passed: st.expected || 0, failed: st.unexpected || 0, flaky: st.flaky || 0, skipped: st.skipped || 0,
-  warns: new Set(warns).size, perf, crawl, slow };
+  warns: new Set(warns).size, perf, performance, crawl, slow };
 let hist = [];
 if (fs.existsSync('docs/history.json')) hist = JSON.parse(fs.readFileSync('docs/history.json', 'utf8'));
 const previous = hist.at(-1);
+for (const sample of performance) {
+  const prior = (previous?.performance || []).find(p => p.key === sample.key);
+  const changed = (previous?.performance || []).some(p => p.site === sample.site && p.target === sample.target && p.project === sample.project);
+  sample.comparison = prior && prior.status === 'expected' && sample.status === 'expected' ? { delta: Object.fromEntries(Object.keys(sample.medians).map(k => [k, sample.medians[k] - prior.medians[k]])) } : { reason: changed ? 'Άλλαξαν οι συνθήκες ή δεν υπάρχει έγκυρη επιτυχής μέτρηση' : 'Δεν υπάρχει συγκρίσιμη προηγούμενη μέτρηση' };
+}
 run.scopes = [...new Map(coverage.filter(c => c.scope).map(c => [c.identity, c.scope])).entries()];
 const currentScopes = new Map(run.scopes);
 const previousScopes = new Map(previous?.scopes || []);
