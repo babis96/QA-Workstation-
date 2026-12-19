@@ -7,6 +7,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
+import { findingEvidence } from './report-findings.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const dir = fs.mkdtempSync(path.join(root, '.qa-extra-'));
 let faulty = false, extPort = 0, mainPort = 0;
@@ -74,6 +75,15 @@ const run = () => new Promise((resolve, reject) => {
 });
 const codes = s => new Set(s.match(/\b(?:HTTP|CONTENT|SEO|FORM|PRIVACY|A11Y|WEIGHT|EXPOSURE|NOJS|EXTERNAL|TLS)(?:-[A-Za-z0-9]+)+\b/g) || []);
 
+const sample = { config: { metadata: { snippet: 'CONTENT-METADATA προειδοποίηση' } },
+  suites: [{ suites: [{ specs: [{ tests: [{ annotations: [
+    { type: 'note', description: 'CONTENT-NOTE' },
+    { type: 'προειδοποίηση', description: 'CONTENT-DUP-TITLE' },
+  ], results: [{ errors: [{ message: 'CONTENT-HEADING-SKIP', stack: 'CONTENT-STACK' }] }] }] }] }] }],
+};
+assert.deepEqual([...codes(findingEvidence(sample).text)], ['CONTENT-HEADING-SKIP', 'CONTENT-DUP-TITLE']);
+assert.deepEqual(findingEvidence({ config: sample.config, suites: [] }), { text: '', warned: false });
+
 try {
   await new Promise(r => ext.listen(0, '127.0.0.1', r)); extPort = ext.address().port;
   await new Promise(r => server.listen(0, '127.0.0.1', r)); mainPort = server.address().port;
@@ -89,8 +99,9 @@ try {
   for (const fault of [false, true]) {
     faulty = fault;
     const exit = await run();
-    const raw = fs.readFileSync(path.join(dir, 'results.json'), 'utf8'), r = JSON.parse(raw);
-    found[fault ? 'faulty' : 'clean'] = { exit, raw, stats: r.stats, codes: [...codes(raw)].sort(), warned: raw.includes('προειδοποίηση') };
+    const r = JSON.parse(fs.readFileSync(path.join(dir, 'results.json'), 'utf8'));
+    const { text, warned } = findingEvidence(r);
+    found[fault ? 'faulty' : 'clean'] = { exit, text, stats: r.stats, codes: [...codes(text)].sort(), warned };
   }
   const c = found.clean, f = found.faulty;
   assert.equal(c.exit, 0, 'καθαρό site: αναμενόταν επιτυχία'); assert.equal(c.stats.unexpected, 0);
@@ -103,7 +114,7 @@ try {
     'HTTP-SERVER-VERSION', 'HTTP-SITEMAP-DUPLICATES', 'HTTP-SITEMAP-ORIGIN', 'HTTP-SOFT-404', 'HTTP-X-POWERED-BY', 'NOJS-EMPTY', 'PRIVACY-NO-CONSENT-BANNER', 'PRIVACY-NO-POLICY-LINK',
     'PRIVACY-NO-TERMS-LINK', 'PRIVACY-TRACKER-BEFORE-CONSENT', 'PRIVACY-TRACKING-COOKIE-BEFORE-CONSENT', 'SEO-PRODUCT-PRICE', 'WEIGHT-IMAGE', 'WEIGHT-UNCOMPRESSED'];
   for (const code of REQUIRED) assert.ok(f.codes.includes(code), 'ελαττωματικό site: δεν βρέθηκε ' + code);
-  for (const code of ['EXPOSURE-FILE /.git/HEAD', 'EXPOSURE-FILE /.env']) assert.ok(f.raw.includes(code), 'δεν βρέθηκε ' + code);
-  for (const code of ['EXPOSURE-FILE /phpinfo.php', 'EXPOSURE-FILE /server-status', 'EXPOSURE-FILE /uploads/']) assert.ok(!f.raw.includes(code), 'ψεύτικο εύρημα (soft-404 SPA): ' + code);
+  for (const code of ['EXPOSURE-FILE /.git/HEAD', 'EXPOSURE-FILE /.env']) assert.ok(f.text.includes(code), 'δεν βρέθηκε ' + code);
+  for (const code of ['EXPOSURE-FILE /phpinfo.php', 'EXPOSURE-FILE /server-status', 'EXPOSURE-FILE /uploads/']) assert.ok(!f.text.includes(code), 'ψεύτικο εύρημα (soft-404 SPA): ' + code);
   console.log(`PASS · επιπλέον έλεγχοι: καθαρό site χωρίς ευρήματα (${c.stats.expected} έλεγχοι), ελαττωματικό με ${REQUIRED.length} κωδικούς και χωρίς ψεύτικα ευρήματα έκθεσης`);
 } finally { server.close(); ext.close(); fs.rmSync(dir, { recursive: true, force: true }); }

@@ -7,6 +7,7 @@ import {spawn} from 'node:child_process';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const dir=fs.mkdtempSync(path.join(root,'.qa-sandbox-'));
 let faulty=false;
+let catalogOverlap=false;
 let redirectHits = 0;
 const orders=new Map(),receipts=new Map();
 const send=(res,body,status=200)=>{res.statusCode=status;res.setHeader('content-type','application/json');res.end(JSON.stringify(body));};
@@ -14,8 +15,10 @@ const html=(res,body)=>{res.setHeader('content-type','text/html');res.end('<!doc
 const server=createServer(async (req,res)=>{
   const u=new URL(req.url,'http://fixture'),token=u.searchParams.get('token');
   if (u.pathname === '/api/page') {
-    res.setHeader('content-type', faulty ? 'application/json-seq' : 'application/vnd.shop+json; charset=utf-8');
-    return res.end(JSON.stringify({items: [{page: Number(u.searchParams.get('page'))}], next: null}));
+    const page = Number(u.searchParams.get('page'));
+    res.setHeader('content-type', faulty && page === 2 ? 'application/json-seq' : 'application/vnd.shop+json; charset=utf-8');
+    const skus = page === 1 ? ['T42', 'T43'] : [catalogOverlap ? 'T43' : 'T44'];
+    return res.end(JSON.stringify({items: skus.map(sku => ({page, sku})), next: page === 1 ? 2 : null}));
   }
   if (u.pathname === '/api/stock') {
     res.setHeader('x-stock-version', faulty ? 'v1' : 'v2');
@@ -58,22 +61,24 @@ try {
   fs.writeFileSync(path.join(dir,'sites.json'),JSON.stringify({sites:[{name:'Sandbox Demo',baseURL,api:[
     {path:'/api/product',headers:{'content-type':'application/json'},fields:[{path:'price',type:'number',equals:1200},{path:'sku',type:'string',equals:'T42'}]},
     {path:'/api/missing',status:404,json:['error']},
-    {path:'/api/page?page=2',fields:[{path:'items',type:'array'},{path:'items.0.page',equals:2},{path:'next',type:'null'}]},
+    {path:'/api/page?page=1',fields:[{path:'items',equals:[{page:1,sku:'T42'},{page:1,sku:'T43'}]},{path:'next',equals:2}]},
+    {path:'/api/page?page=2',fields:[{path:'items',type:'array',equals:[{page:2,sku:'T44'}]},{path:'items.0.page',equals:2},{path:'next',type:'null'}]},
     {path:'/api/stock',method:'HEAD',headers:{'X-Stock-Version':'v2'}},
     {path:'/api/empty',status:204},
     {path:'/api/moved',status:302,headers:{location:'/api/destination'}},
     {path:'/api/document',fields:[{path:'active',equals:false}]},
     {path:'/api/discontinued',status:404}],
     sandbox:{approved:true,payment:{path:'/payment',ledger:'/orders',amount:1200,currency:'EUR'},crm:{path:'/contact',ledger:'/receipts'}}}]}));
-  for (const fault of [false,true]) {
-    faulty=fault;
-    assert.equal(await run(),fault?1:0);
+  for (const mode of ['clean','faulty','catalog-overlap']) {
+    faulty=mode==='faulty';
+    catalogOverlap=mode==='catalog-overlap';
+    assert.equal(await run(),mode==='clean'?0:1);
     const r=JSON.parse(fs.readFileSync(path.join(dir,'results.json'),'utf8'));
-    assert.equal(r.stats.expected,fault?5:13);
+    assert.equal(r.stats.expected,faulty?6:catalogOverlap?13:14);
     assert.equal(r.stats.skipped,0);
     assert.equal(redirectHits,0,'API redirect was followed');
-    assert.equal(r.stats.unexpected,fault?8:0);
-    if(fault){
+    assert.equal(r.stats.unexpected,faulty?8:catalogOverlap?1:0);
+    if(faulty || catalogOverlap){
       const failures = new Map();
       function collect(suite) {
         for (const spec of suite.specs ?? []) {
@@ -84,7 +89,7 @@ try {
         for (const child of suite.suites ?? []) collect(child);
       }
       for (const suite of r.suites) collect(suite);
-      const reasons = {
+      const reasons = catalogOverlap ? {'GET /api/page?page=2': 'API-VALUE items'} : {
         'GET /api/product': 'API-TYPE price',
         'GET /api/page?page=2': 'API-CONTENT-TYPE',
         'HEAD /api/stock': 'API-HEADER X-Stock-Version',
@@ -94,8 +99,9 @@ try {
         'PAYMENT-duplicate': 'PAYMENT-ORDER-COUNT',
         'CRM-RECEIPT': 'CRM-RECEIPT-MISSING',
       };
+      if (catalogOverlap) assert.equal(failures.size, 1, 'overlap must fail only the catalog-content check');
       for (const [title, reason] of Object.entries(reasons)) assert.ok(failures.get(title)?.includes(reason), title + ' expected ' + reason);
     }
   }
-  console.log('PASS · API schema/value, payment approvals/declines/cancellation/idempotency and CRM receipt fault detection');
+  console.log('PASS · API catalog continuity, schema/value, payment approvals/declines/cancellation/idempotency and CRM receipt fault detection');
 } finally {server.close();fs.rmSync(dir,{recursive:true,force:true});}
