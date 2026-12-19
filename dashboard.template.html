@@ -14,7 +14,7 @@ h1{font-size:22px;margin:0 0 12px}h2{font-size:16px;margin:22px 0 8px}
 ul{padding-left:18px;margin:4px 0}li{margin:3px 0}
 code{font-size:12px;color:var(--mut);white-space:pre-wrap;overflow-wrap:anywhere}
 .nop a{color:var(--mut)}
-table{border-collapse:collapse;width:100%;table-layout:fixed;overflow-wrap:anywhere}td,th{padding:5px;text-align:left;border-bottom:1px solid #999}tr{break-inside:avoid}h2{break-after:avoid}@media print{.nop{display:none}}
+table{border-collapse:collapse;width:100%;table-layout:fixed;overflow-wrap:anywhere}td,th{padding:5px;text-align:left;border-bottom:1px solid #999}tr{break-inside:avoid}h2{break-after:avoid}.checkout-faults{table-layout:auto}.checkout-faults td:nth-child(n+2){white-space:nowrap}@media print{.nop{display:none}.checkout-faults{font-size:8pt}}
 
 :root{color-scheme:light;--bg:white;--fg:#172c35;--mut:#49646c;--ok:#11604a;--bad:#9d2922;--warn:#794500;--card:#edf4f3}
 body{max-width:980px;padding:clamp(16px,4vw,48px);font:16px/1.53 system-ui,sans-serif}
@@ -84,7 +84,7 @@ for (const c of D.coverage.filter(c => c.scope && c.status === 'unexpected')) {
   browsersByFault.set(groupKey, group);
 }
 if (browsersByFault.size) {
-  h += '<h2>Checkout · Πού εμφανίστηκε κάθε αποτυχία</h2><table><thead><tr><th>Διαδρομή</th><th>Εύρημα</th><th>Browser / προφίλ με αποτυχία</th></tr></thead><tbody>';
+  h += '<h2>Checkout · Πού εμφανίστηκε κάθε αποτυχία</h2><table class="checkout-faults"><thead><tr><th>Διαδρομή</th><th>Εύρημα</th><th>Browser / προφίλ με αποτυχία</th></tr></thead><tbody>';
   for (const {code,journey,affected} of browsersByFault.values()) h += '<tr data-fault="' + esc(code) + '"><td>' + esc(journey) + '</td><td>' + esc(code) + '</td><td class="engines">' + esc([...affected].sort((a,b) => a.localeCompare(b,'en')).join(', ')) + '</td></tr>';
   h += '</tbody></table>';
 }
