@@ -79,6 +79,9 @@ try {
     const page = await browser.newPage();
     for (const file of ['docs/index.html','delivery/index.html']) {
       await page.goto(pathToFileURL(path.join(dir, file)).href);
+      await page.setViewportSize({width:360,height:800});
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),file + ': mobile horizontal overflow');
+      await page.setViewportSize({width:1280,height:720});
       const body = await page.locator('#app').innerText();
       if (file.startsWith('docs/')) assert.match(body, /40%\s*·\s*6 από 15/);
       else assert.ok(!body.includes('Ολοκλήρωση σχεδίου eShop'));
