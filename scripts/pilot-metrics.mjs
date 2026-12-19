@@ -39,7 +39,7 @@ export function validate(p) {
   if (!isoOk(t.agreedAt ?? null) || !isoOk(t.deliveredAt ?? null)) e.push('timeline: άκυρη ημερομηνία');
   else if (t.agreedAt && t.deliveredAt && Date.parse(t.deliveredAt) < Date.parse(t.agreedAt)) e.push('timeline: η παράδοση προηγείται της ανάθεσης');
   if (p.retest != null) {
-    const f = p.findings.find(x => x.id === p.retest.findingId);
+    const f = p.findings.find(x => x?.id === p.retest.findingId);
     if (!f || f.state !== 'confirmed') e.push('retest: το εύρημα πρέπει να είναι επιβεβαιωμένο');
     if (!boolOrNull(p.retest.cleanRepeat)) e.push('retest.cleanRepeat: true, false ή null');
   }

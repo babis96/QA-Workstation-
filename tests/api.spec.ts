@@ -18,7 +18,7 @@ for (const S of loadSites()) {
         const t0 = Date.now();
         const r = await request.fetch(url.href, { method, maxRedirects:0, timeout:Math.min(30000,Math.max(5000,(c.maxMs ?? 2000)*3)) });
         const ms = Date.now() - t0;
-        if (BLOCKED.includes(r.status()) && !(c.status && BLOCKED.includes(c.status))) {
+        if (BLOCKED.includes(r.status()) && c.status === undefined) {
           warn(test.info(), `API ${c.path}: ${r.status()} (πιθανό μπλοκάρισμα)`);
           test.skip(true, 'μπλοκαρίστηκε');
         }
@@ -30,8 +30,9 @@ for (const S of loadSites()) {
         }
         if (method === 'HEAD') expect.soft((await r.body()).length, 'API-HEAD-BODY').toBe(0);
         if (c.json?.length || c.fields?.length) {
-          expect(headers['content-type'], 'API-CONTENT-TYPE').toMatch(/application\/(?:[\w.+-]+\+)?json\b/i);
-          const body = await r.json();
+          const mediaType = (headers['content-type'] ?? '').split(';')[0].trim();
+          expect(mediaType, 'API-CONTENT-TYPE').toMatch(/^application\/(?:[\w.+-]+\+)?json$/i);
+          const body = await r.json().catch(() => { throw Error('API-JSON-PARSE'); });
           for (const k of c.json ?? []) expect.soft(field(body,k), 'API-JSON ' + k).toBeDefined();
           for (const check of c.fields ?? []) {
             const value=field(body,check.path);

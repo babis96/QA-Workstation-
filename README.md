@@ -145,3 +145,7 @@ See [QA_WORKSTATION_ACCEPTANCE.md](design/QA_WORKSTATION_ACCEPTANCE.md) for the 
 ## Ανάθεση πελάτη
 
 `npm run new-engagement -- --client shop-01 --url https://staging.shop.gr --env staging` δημιουργεί ιδιωτικό φάκελο στο `clients/` (εκτός git). Το `npm run preflight -- clients/<φάκελος> --online` ελέγχει ετοιμότητα πριν το τρέξιμο, και η εκτέλεση γίνεται με `QA_SITES`. Οδηγός: `design/QA_ENGAGEMENT_RUNBOOK.md`.
+
+## Ανακάλυψη selectors σε ιδιωτικό repository
+
+`bash ~/qa-add.sh https://shop.gr` ξεκινά το workflow **discover**, που ανακαλύπτει μόνο του τα selectors (αναζήτηση, προϊόν, καλάθι, checkout), με ενεργό `apply` προσθέτει το site στο `sites.json` για το QA. Δεν πατά ποτέ «αγορά». Αν το site έχει bot protection, το δηλώνει και σταματά.

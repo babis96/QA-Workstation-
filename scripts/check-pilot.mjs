@@ -37,7 +37,8 @@ for (const [mut, name] of [
   [p => { p.findings[1].reproducedByDeveloper = true; }, 'αναπαραγωγή σε μη επιβεβαιωμένο'],
   [p => { p.timeline.deliveredAt = '2026-11-01T00:00:00Z'; }, 'παράδοση πριν την ανάθεση'],
   [p => { p.retest.findingId = 'F2'; }, 'επανέλεγχος σε μη επιβεβαιωμένο'],
+  [p => { p.findings.unshift(null); }, 'κενό εύρημα με επανέλεγχο'],
   [p => { p.findings.push({ ...p.findings[0] }); }, 'διπλότυπο id'],
 ]) { const p = base(); mut(p); assert.ok(compute(p).errors.length > 0, name); }
 
-console.log('PASS · πύλη ΤΒ-015: 1 θετικό σενάριο, 6 κριτήρια που αποτυγχάνουν ξεχωριστά, άγνωστα διατηρούνται, 5 άκυρες εισόδους');
+console.log('PASS · πύλη ΤΒ-015: 1 θετικό σενάριο, 6 κριτήρια που αποτυγχάνουν ξεχωριστά, άγνωστα διατηρούνται, 6 άκυρες εισόδους');

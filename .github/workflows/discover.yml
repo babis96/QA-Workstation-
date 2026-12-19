@@ -1,0 +1,51 @@
+name: discover
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Διεύθυνση του site (https://...)
+        required: true
+      apply:
+        description: Προσθήκη στο sites.json και εκκίνηση QA
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency:
+  group: discover
+  cancel-in-progress: false
+jobs:
+  discover:
+    if: github.event.repository.private
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npx playwright install --with-deps chromium
+      - name: Ανακάλυψη selectors
+        env:
+          SITE: ${{ inputs.url }}
+          APPLY: ${{ inputs.apply && '--apply' || '' }}
+        run: node scripts/discover-site.mjs "$SITE" $APPLY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: discovery
+          path: discovery
+          if-no-files-found: ignore
+      - name: Αποθήκευση στο repo (ξεκινά το πρώτο QA του site)
+        if: inputs.apply
+        env:
+          SITE: ${{ inputs.url }}
+        run: |
+          git config user.name "qa-autopilot[bot]"
+          git config user.email "qa-autopilot@users.noreply.github.com"
+          git add sites.json
+          if ! git diff --cached --quiet; then
+            git commit -m "sites: προσθήκη $SITE"
+            git pull --rebase -X theirs -q
+            git push
+          fi
