@@ -12,6 +12,11 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const dir = fs.mkdtempSync(path.join(root, '.qa-extra-'));
 let faulty = false, extPort = 0, mainPort = 0;
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
+// Έγκυρο PNG 700KB (μεγάλο tEXt chunk): ένα άκυρο αρχείο εικόνας διακόπτεται από τον browser και μετριέται λάθος.
+const CRC = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
+const crc32 = b => { let c = 0xffffffff; for (const x of b) c = CRC[(c ^ x) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+const chunk = (type, data) => { const t = Buffer.from(type), len = Buffer.alloc(4), crc = Buffer.alloc(4); len.writeUInt32BE(data.length); crc.writeUInt32BE(crc32(Buffer.concat([t, data]))); return Buffer.concat([len, t, data, crc]); };
+const BIG = Buffer.concat([PNG.subarray(0, 33), chunk('tEXt', Buffer.concat([Buffer.from('Comment\0'), Buffer.alloc(700 * 1024, 65)])), PNG.subarray(33)]);
 
 function doc(title, inner, { head = '', js = false } = {}) {
   const ld = faulty
@@ -31,7 +36,7 @@ const text = () => faulty
   ? 'Lorem ipsum dolor sit amet. Τιμή: undefined €. Ελληνικά: Î•Î»Î»Î·Î½Î¹ÎºÎ¬. Επικοινωνήστε μαζί μας για περισσότερες πληροφορίες σχετικά με τις προσφορές της εβδομάδας.'
   : 'Καλώς ήρθατε στο κατάστημά μας. Προσφορές της εβδομάδας με δωρεάν αποστολή σε όλη την Ελλάδα και εύκολες επιστροφές μέσα σε τριάντα ημέρες για κάθε παραγγελία.';
 const home = () => `<header>${nav()}</header><main><h1>Κατάστημα</h1><p>${text()}</p>${faulty ? '<h3>Μπλούζα</h3>' : '<h2>Προϊόντα</h2><h3>Μπλούζα</h3>'}
-<img src="/small.png" alt="Μπλούζα" width="10" height="10">${faulty ? '<img src="/big.jpg" alt="Banner" width="10" height="10">' : ''}
+<img src="/small.png" alt="Μπλούζα" width="10" height="10">${faulty ? '<img src="/big.png" alt="Banner" width="10" height="10">' : ''}
 <form role="search" action="/search" method="get"><label for="q">Αναζήτηση</label><input id="q" name="q" type="search"><button type="submit">Αναζήτηση</button></form>
 ${faulty ? '<form method="get" action="/login"><label for="u">Email</label><input id="u" name="user_email" type="text"><label for="p">Κωδικός</label><input id="p" name="p" type="password"><button type="submit">Σύνδεση</button></form>' : ''}</main>`;
 const about = () => `<main><h1>Σχετικά</h1><p>Είμαστε μια μικρή ομάδα με πάθος για την ποιότητα και την εξυπηρέτηση των πελατών μας εδώ και πολλά χρόνια.</p><img src="/small.png"${faulty ? '' : ' alt="Η ομάδα μας"'} width="10" height="10"></main>`;
@@ -55,7 +60,7 @@ const server = createServer((req, res) => {
   if (p === '/app.js') return send(200, faulty ? '//' + 'a'.repeat(30000) : 'window.qa=1;', 'text/javascript', faulty ? {} : { 'cache-control': 'public, max-age=31536000, immutable' });
   if (p === '/app.js.map') return faulty ? send(200, '{"version":3,"sources":[],"mappings":""}', 'application/json') : send(404, notFound);
   if (p === '/small.png') return send(200, PNG, 'image/png');
-  if (p === '/big.jpg') return send(200, Buffer.alloc(700 * 1024, 1), 'image/jpeg');
+  if (p === '/big.png') return send(200, BIG, 'image/png');
   if (p === '/robots.txt') return send(200, faulty ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nDisallow: /admin\nSitemap: ${origin}/sitemap.xml\n`, 'text/plain');
   if (p === '/sitemap.xml') return send(200, faulty ? `<urlset><url><loc>https://evil.example/x</loc></url><url><loc>${origin}/</loc></url><url><loc>${origin}/</loc></url></urlset>` : `<urlset><url><loc>${origin}/</loc></url><url><loc>${origin}/about</loc></url></urlset>`, 'application/xml');
   if (p === '/.well-known/security.txt' && !faulty) return send(200, 'Contact: mailto:security@shop.gr\n', 'text/plain');

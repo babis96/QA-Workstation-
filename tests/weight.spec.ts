@@ -20,13 +20,13 @@ for (const S of loadSites()) {
         const ctx = await browser.newContext(); const page = await ctx.newPage();
         const rows: { url: string; bytes: number; type: string; enc: string }[] = [], pending: Promise<void>[] = [];
         page.on('response', r => pending.push((async () => {
-          try { const s = await r.request().sizes(); const h = r.headers(); rows.push({ url: r.url(), bytes: s.responseBodySize + s.responseHeadersSize, type: (h['content-type'] || '').split(';')[0], enc: h['content-encoding'] || '' }); } catch {}
+          try { const s = await Promise.race([r.request().sizes(), new Promise<never>((_, rej) => setTimeout(() => rej(new Error('sizes timeout')), 5000))]); const h = r.headers(); rows.push({ url: r.url(), bytes: s.responseBodySize + s.responseHeadersSize, type: (h['content-type'] || '').split(';')[0], enc: h['content-encoding'] || '' }); } catch {}
         })()));
         try {
           const resp = await page.goto(origin + p, { waitUntil: 'domcontentloaded', timeout: 25000 }).catch(() => null);
           if (!resp || resp.status() >= 400) continue;
           await page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {}); // τρίτα scripts που κρεμούν δεν αποτυγχάνουν τον έλεγχο
-          await Promise.all(pending);
+          for (let seen = -1; seen !== pending.length;) { seen = pending.length; await Promise.all(pending); await page.waitForTimeout(400); } // περιμένει να ολοκληρωθούν και οι τελευταίες απαντήσεις
           const x = R.weightIssues({
             total: rows.reduce((a, r) => a + r.bytes, 0), requests: rows.length,
             images: rows.filter(r => r.type.startsWith('image/')),
