@@ -17,7 +17,8 @@ export type Site = {
   crawl?: { max?: number };
   visual?: { paths?: string[]; mask?: string[]; tolerance?: number };
   login?: { path: string; user: string; pass: string; submit: string; success: string; error?: string; negative?: boolean };
-  api?: { path: string; method?: string; status?: number; maxMs?: number; json?: string[] }[];
+  api?: { path: string; method?: string; status?: number; maxMs?: number; json?: string[]; headers?: Record<string,string>; fields?: {path:string;type?:'string'|'number'|'boolean'|'object'|'array'|'null';equals?:unknown}[] }[];
+  sandbox?: import('./sandbox.spec').SandboxContract;
   thresholds?: { lcp?: number; cls?: number; ttfb?: number; samples?: number };
 };
 
@@ -35,7 +36,7 @@ export function loadSites(): Site[] {
   const list: Site[] = (cfg.sites || [cfg]).map((s: Site) => ({ ...DEFAULTS, ...s }));
   if (new Set(list.map(s => s.name)).size !== list.length) throw Error('Each site must have a unique report name');
   if (process.env.SITE_URL) {
-    if (list.length !== 1 || list[0].checkoutScope || list[0].pricing || list[0].client || list[0].environment || list[0].login) throw Error('SITE_URL cannot override an approved client scope');
+    if (list.length !== 1 || list[0].checkoutScope || list[0].pricing || list[0].sandbox || list[0].client || list[0].environment || list[0].login) throw Error('SITE_URL cannot override an approved client scope');
     list[0] = { ...list[0], baseURL: process.env.SITE_URL, name: new URL(process.env.SITE_URL).host };
   }
   return list;

@@ -27,6 +27,7 @@ jobs:
           path: ${{ runner.temp }}/demo-delivery
           if-no-files-found: error
       - run: sudo apt-get install -y poppler-utils
+      - run: node scripts/check-delivery.mjs
       - run: node scripts/check-checkout.mjs
         env:
           QA_CHECKOUT_EXPORT: ${{ runner.temp }}/checkout-report
@@ -44,3 +45,5 @@ jobs:
           path: ${{ runner.temp }}/pricing-report
           if-no-files-found: error
       - run: node scripts/check-journey-a11y.mjs
+
+      - run: node scripts/check-sandbox.mjs
