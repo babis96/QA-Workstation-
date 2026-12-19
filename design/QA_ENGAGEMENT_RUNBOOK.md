@@ -30,10 +30,23 @@ npm run preflight -- clients/shop-01-staging --online
 
 ## 5. Εκτέλεση
 
-PowerShell: `$env:QA_SITES="clients/shop-01-staging/sites.json"; npx playwright test`
-Bash: `QA_SITES=clients/shop-01-staging/sites.json npx playwright test`
+Με εγκατεστημένα τα τοπικά εργαλεία, πρώτα επιβεβαίωσε χωρίς να εκτελέσεις διαδρομές ότι εμφανίζονται μόνο το συμφωνημένο checkout και τα προφίλ desktop και mobile. Ο πιλότος προϋποθέτει έγκριση και για τα δύο προφίλ και σταματά πριν από πληρωμή ή παραγγελία.
 
-Μετά: αναφορά με `npm run client-report` και καταγραφή των μετρικών στο `pilot.json`, με `npm run pilot -- clients/shop-01-staging/pilot.json`.
+```sh
+npm run pilot-run -- clients/shop-01-staging --list
+npm run pilot-run -- clients/shop-01-staging
+```
+
+Το δεύτερο βήμα σταματά σε σφάλμα ή προειδοποίηση του preflight. Κάθε εκτέλεση δημιουργεί νέο ιδιωτικό φάκελο `run-…` κάτω από την ανάθεση και τυπώνει τη διαδρομή του. Το `results.json`, το HTML του Playwright και τα αρχεία αποτυχιών μένουν εκεί. Μην εξάγεις αναφορά από φάκελο `list-…` ή από το `results.json` στη ρίζα του repo.
+
+Χρησιμοποίησε το ακριβές αποτέλεσμα του συγκεκριμένου run, το αντίστοιχο όνομα από το `sites.json`, και νέο φάκελο παράδοσης:
+
+```sh
+npm run client-report -- clients/shop-01-staging/run-XXXXXX/results.json "Όνομα καταστήματος" clients/shop-01-staging/run-XXXXXX/delivery
+npm run pilot -- clients/shop-01-staging/pilot.json
+```
+
+Αν υπάρχουν χειροκίνητες σημειώσεις, δώσε το ιδιωτικό αρχείο ως τέταρτο όρισμα στην εξαγωγή. Έλεγξε το PDF πριν το μοιραστείς. Για PASS στο TB-015, ο developer πρέπει να αναπαράγει το ίδιο εύρημα που πέρασε τον επανέλεγχο. Αν δεν βρεθεί πρόβλημα, παραδίδεις την καθαρή αναφορά χωρίς να πιστοποιείς κύκλο διόρθωσης.
 
 ## Όρια
 

@@ -69,12 +69,14 @@ export function compute(p) {
     developerReproduced: `${confirmed.filter(f => f.reproducedByDeveloper === true).length}/${confirmed.length}`,
     developerUnknown: confirmed.filter(f => f.reproducedByDeveloper === null).length,
   };
+  const sameFindingRetested = p.retest?.cleanRepeat === true &&
+    confirmed.some(f => f.id === p.retest.findingId && f.reproducedByDeveloper === true);
   const criteria = [
     ['Συναίνεση πελάτη και ιδιωτικό staging', p.consent?.customerConsented === true && p.consent?.privateStaging === true],
     ['Όλες οι συμφωνημένες διαδρομές ολοκληρώθηκαν', uncovered.length === 0],
     ['Ο developer του πελάτη αναπαρήγαγε επιβεβαιωμένο εύρημα', confirmed.some(f => f.reproducedByDeveloper === true)],
     ['Έγινε παράδοση αναφοράς', Boolean(t.deliveredAt)],
-    ['Καθαρός επανέλεγχος διορθωμένου ευρήματος', p.retest?.cleanRepeat === true],
+    ['Καθαρός επανέλεγχος του ίδιου ευρήματος που αναπαρήγαγε ο developer', sameFindingRetested],
     ['Ο ιδιοκτήτης εξήγησε τι έμεινε εκτός κάλυψης', p.ownerExplainedOutOfCoverage === true],
   ].map(([name, ok]) => ({ name, ok }));
   return { errors: [], metrics, criteria, passed: criteria.every(c => c.ok) };
@@ -91,6 +93,7 @@ export function render(r) {
     `Χρόνος έως παράδοση: ${m.hoursToDelivery} ώρες`,
     `Αναπαραγωγή από developer: ${m.developerReproduced}` + (m.developerUnknown ? ` · άγνωστο σε ${m.developerUnknown}` : ''),
     '', 'Πύλη ΤΒ-015:', ...r.criteria.map(c => `  [${c.ok ? 'x' : ' '}] ${c.name}`),
+    ...(m.findings === '0/0' ? ['Δεν παρατηρήθηκε κύκλος διόρθωσης: δεν καταγράφηκαν ευρήματα.'] : []),
     '', r.passed ? 'ΠΕΡΑΣΕ η πύλη του πιλότου.' : 'ΔΕΝ πέρασε η πύλη του πιλότου (εκκρεμούν κριτήρια).',
   ].join('\n');
 }

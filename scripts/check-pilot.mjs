@@ -1,6 +1,6 @@
 // Αποδεικνύει ότι η πύλη του ΤΒ-015 δεν περνά χωρίς πραγματικά στοιχεία πιλότου.
 import assert from 'node:assert/strict';
-import { compute, UNKNOWN } from './pilot-metrics.mjs';
+import { compute, render, UNKNOWN } from './pilot-metrics.mjs';
 
 const base = () => ({
   clientId: 'c1', environment: 'staging', revision: 'v1',
@@ -29,6 +29,18 @@ fails(p => { p.timeline.deliveredAt = null; }, 'χωρίς παράδοση');
 fails(p => { p.retest.cleanRepeat = null; }, 'άγνωστος επανέλεγχος');
 fails(p => { p.ownerExplainedOutOfCoverage = null; }, 'χωρίς εξήγηση κάλυψης');
 
+const mismatch = base();
+mismatch.findings[1] = { ...mismatch.findings[1], state: 'confirmed', reproducedByDeveloper: false };
+mismatch.retest.findingId = 'F2';
+assert.equal(compute(mismatch).passed, false, 'η αναπαραγωγή και ο επανέλεγχος αφορούν διαφορετικά ευρήματα');
+mismatch.findings[1].reproducedByDeveloper = true;
+assert.equal(compute(mismatch).passed, true, 'ο επανέλεγχος αφορά το ίδιο εύρημα που αναπαρήγαγε ο developer');
+const clean = base();
+clean.findings = [];
+clean.retest = null;
+assert.equal(compute(clean).passed, false, 'καθαρή παράδοση δεν πιστοποιεί κύκλο διόρθωσης');
+assert.match(render(compute(clean)), /Δεν παρατηρήθηκε κύκλος διόρθωσης/);
+
 x = fails(p => { p.findings.forEach(f => { f.triageMinutes = null; }); p.timeline.deliveredAt = null; }, 'άγνωστα');
 assert.equal(x.metrics.triageMedianMinutes, UNKNOWN); assert.equal(x.metrics.hoursToDelivery, UNKNOWN);
 
@@ -41,4 +53,4 @@ for (const [mut, name] of [
   [p => { p.findings.push({ ...p.findings[0] }); }, 'διπλότυπο id'],
 ]) { const p = base(); mut(p); assert.ok(compute(p).errors.length > 0, name); }
 
-console.log('PASS · πύλη ΤΒ-015: 1 θετικό σενάριο, 6 κριτήρια που αποτυγχάνουν ξεχωριστά, άγνωστα διατηρούνται, 6 άκυρες εισόδους');
+console.log('PASS · πύλη ΤΒ-015: 2 θετικά σενάρια, διαφορετικά ευρήματα απορρίπτονται, καθαρή παράδοση χωρίς ψευδές PASS, 6 ανεξάρτητα κριτήρια, 6 άκυρες είσοδοι');

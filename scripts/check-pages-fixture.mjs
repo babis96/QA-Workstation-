@@ -3,8 +3,9 @@ import fs from 'node:fs';
 import { createServer } from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { spawn } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 const root = fileURLToPath(new URL('../', import.meta.url));
+execFileSync(process.execPath, [path.join(root, 'scripts/check-pilot-run.mjs')], { cwd: root, stdio: 'inherit' });
 // Keep customer configuration and generated reports untouched.
 const dir = fs.mkdtempSync(path.join(root, '.qa-fixture-'));
 let destination = '/cart';
