@@ -8,7 +8,8 @@
     "new-engagement": "node scripts/new-engagement.mjs",
     "preflight": "node scripts/preflight.mjs",
     "pilot-run": "node scripts/pilot-run.mjs",
-    "pilot": "node scripts/pilot-metrics.mjs"
+    "pilot": "node scripts/pilot-metrics.mjs",
+    "discover": "node scripts/discover-site.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.0",

@@ -154,3 +154,6 @@ See [QA_WORKSTATION_ACCEPTANCE.md](design/QA_WORKSTATION_ACCEPTANCE.md) for the 
 ## Επιπλέον έλεγχοι
 
 Suites `http`, `content`, `forms`, `privacy`, `a11y-pages`, `weight`, `nojs` (και opt-in `exposure`, `external`) για κεφαλίδες και ανακατευθύνσεις, 404/soft-404, robots και sitemap, TLS, placeholders και κωδικοποίηση, JSON-LD προϊόντος, φόρμες, trackers πριν από συναίνεση, προσβασιμότητα σε πολλές σελίδες και βάρος σελίδας. Οι προειδοποιήσεις δεν αποτυγχάνουν εκτός αν το suite μπει στο `strict`. Λεπτομέρειες και ρυθμίσεις: `design/QA_EXTRA_CHECKS.md`.
+
+## Αυτόματη ανακάλυψη selectors (ιδιωτικά)
+Μέσα σε ανάθεση (ιδιωτικό repo ή τοπικά, με καταγεγραμμένη συναίνεση στο `pilot.json`): `node scripts/discover-site.mjs https://staging.shop.gr --engagement clients/<πελάτης>-<περιβάλλον>`. Ανοίγει το site μόνο για ανάγνωση (δεν πατά αγορά), βρίσκει αναζήτηση, προϊόν, προσθήκη, καλάθι και checkout, και γεμίζει **μόνο τα πεδία που είναι ακόμα TODO** στο `sites.json` της ανάθεσης. SKU, παραλλαγή, ποσά, ημερομηνία έγκρισης και τα υπόλοιπα selectors μένουν για ανθρώπινη επιβεβαίωση. Δεν αγγίζει ποτέ το δημόσιο `sites.json`. Χωρίς `--engagement` δουλεύει μόνο σε loopback (fixture).
