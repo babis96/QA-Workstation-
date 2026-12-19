@@ -1,5 +1,7 @@
 name: Client report regression
-on: [pull_request]
+on:
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -39,3 +41,4 @@ jobs:
           name: pricing-ui-api-report
           path: ${{ runner.temp }}/pricing-report
           if-no-files-found: error
+      - run: node scripts/check-journey-a11y.mjs
