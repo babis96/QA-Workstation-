@@ -140,3 +140,8 @@ See [QA_WORKSTATION_ACCEPTANCE.md](design/QA_WORKSTATION_ACCEPTANCE.md) for the 
 ## Πιλότος πελάτη (ΤΒ-015)
 
 Το `design/QA_PILOT_PROTOCOL.md` ορίζει συναίνεση, ροή και πύλη αποδοχής. Συμπλήρωσε το `pilot/pilot.json` (από το `pilot/pilot.template.json`) και τρέξε `node scripts/pilot-metrics.mjs pilot/pilot.json`. Το `node scripts/check-pilot.mjs` αποδεικνύει ότι η πύλη δεν περνά χωρίς πραγματικά στοιχεία. Δεν αλλάζει το 14/15 του dashboard.
+
+
+## Ανάθεση πελάτη
+
+`npm run new-engagement -- --client shop-01 --url https://staging.shop.gr --env staging` δημιουργεί ιδιωτικό φάκελο στο `clients/` (εκτός git). Το `npm run preflight -- clients/<φάκελος> --online` ελέγχει ετοιμότητα πριν το τρέξιμο, και η εκτέλεση γίνεται με `QA_SITES`. Οδηγός: `design/QA_ENGAGEMENT_RUNBOOK.md`.

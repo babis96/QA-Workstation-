@@ -33,7 +33,7 @@ const DEFAULTS = {
 };
 
 export function loadSites(): Site[] {
-  const cfg = JSON.parse(fs.readFileSync('sites.json', 'utf8'));
+  const cfg = JSON.parse(fs.readFileSync(process.env.QA_SITES || 'sites.json', 'utf8'));
   const list: Site[] = (cfg.sites || [cfg]).map((s: Site) => ({ ...DEFAULTS, ...s }));
   if (new Set(list.map(s => s.name)).size !== list.length) throw Error('Each site must have a unique report name');
   if (process.env.SITE_URL) {
