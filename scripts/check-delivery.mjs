@@ -24,6 +24,33 @@ try {
   assert.equal(await exportTo('blocked','unapproved.json'),1);
   assert.ok(!fs.existsSync(path.join(dir,'blocked')));
   assert.equal(await exportTo('missing-parent/delivery'),1);
+  // Kill a real exporter after its dashboard is generated but before the PDF child starts.
+  // The preload is test-only and does not change the production exporter.
+  const marker=path.join(dir,'before-pdf');
+  const preload=path.join(dir,'interrupt.cjs');
+  fs.writeFileSync(preload,`const cp=require('node:child_process');const fs=require('node:fs');const orig=cp.execFileSync;
+if(process.argv[1]?.endsWith('client-report.mjs'))cp.execFileSync=function(file,args,opts){
+ if(args?.[0]?.endsWith('report-pdf.mjs')){fs.writeFileSync(process.env.QA_INTERRUPT_MARKER,'before PDF');Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,60000);}
+ return orig.call(cp,file,args,opts);
+};require('node:module').syncBuiltinESMExports();`);
+  const abort=spawn(process.execPath,['--require',preload,path.join(root,'scripts/client-report.mjs'),'results.json','Greek Shop','interrupted','notes.json'],{cwd:dir,env:{...process.env,QA_INTERRUPT_MARKER:marker},stdio:'inherit'});
+  const stopped=new Promise((resolve,reject)=>{abort.on('error',reject);abort.on('exit',(code,signal)=>resolve({code,signal}));});
+  try {
+    for(let i=0;i<200 && !fs.existsSync(marker);i++)await new Promise(r=>setTimeout(r,25));
+    assert.ok(fs.existsSync(marker),'exporter did not reach PDF boundary');
+    abort.kill('SIGKILL');
+    assert.deepEqual(await stopped,{code:null,signal:'SIGKILL'});
+  } finally { if(abort.exitCode===null && abort.signalCode===null)abort.kill('SIGKILL'); }
+  assert.ok(!fs.existsSync(path.join(dir,'interrupted')),'interrupted export must not be delivered');
+  assert.ok(fs.existsSync(path.join(dir,'interrupted.qa-lock')),'stale lock must prevent unsafe retry');
+  assert.equal(await exportTo('interrupted'),1);
+  // Recover only our dedicated temporary fixture, after confirming the old process has stopped.
+  const abandoned=fs.readdirSync(dir).filter(n=>n.startsWith('.qa-export-'));
+  assert.equal(abandoned.length,1);
+  fs.rmSync(path.join(dir,abandoned[0]),{recursive:true});
+  fs.rmdirSync(path.join(dir,'interrupted.qa-lock'));
+  assert.equal(await exportTo('interrupted'),0);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(dir,'interrupted/receipt.json'))).run,sha(path.join(dir,'results.json')));
   const codes=await Promise.all([exportTo('delivery'),exportTo('delivery')]);
   assert.deepEqual(codes.sort(),[0,1]);
   const output=path.join(dir,'delivery');
@@ -45,5 +72,5 @@ try {
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'mobile horizontal overflow');
     assert.match(await page.locator('#app').innerText(),/Γραμμή αναπαραγωγής 085/);
   }finally{await browser.close();}
-  console.log('PASS · multipage Greek PDF, narrow HTML, screenshot approval, concurrent export, immutable receipt and failed storage');
+  console.log('PASS · multipage Greek PDF, narrow HTML, screenshot approval, interruption recovery, concurrent export, immutable receipt and failed storage');
 }finally{fs.rmSync(dir,{recursive:true,force:true});}

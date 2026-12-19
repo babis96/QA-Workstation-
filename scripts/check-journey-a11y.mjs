@@ -9,7 +9,7 @@ import { spawn } from 'node:child_process';
 // τρέχει τα τεστ σε τοπικό κατάστημα με ελεγχόμενες βλάβες και ελέγχει ότι πιάνονται (και μόνο αυτές).
 const root = fileURLToPath(new URL('../', import.meta.url));
 const dir = fs.mkdtempSync(path.join(root, '.qa-fixture-'));
-const mode = { overlay: false, trap: false, noring: false, unlabeled: false, delayFirst: 0, delayAll: 0 };
+const mode = { overlay: false, trap: false, noring: false, unlabeled: false, lostfocus: false, delayFirst: 0, delayAll: 0, delayProduct: 0 };
 let homeHits = 0;
 
 const page = (title, body, head = '') => '<!doctype html><html lang="el"><head><meta charset="utf-8">' +
@@ -20,20 +20,20 @@ const server = createServer((req, res) => {
   const p = new URL(req.url, 'http://x').pathname;
   const respond = html => {
     const send = () => { res.setHeader('content-type', 'text/html; charset=utf-8'); res.end(html); };
-    let wait = mode.delayAll;
+    let wait = p === '/product/1' ? Math.max(mode.delayAll,mode.delayProduct) : mode.delayAll;
     if (p === '/' && ++homeHits === 1) wait = Math.max(wait, mode.delayFirst);
     wait ? setTimeout(send, wait) : send();
   };
-  if (p === '/') return respond(page('Shop', '<input type="search" aria-label="Αναζήτηση"><a class="product" href="/product/1">Προϊόν 1</a>'));
+  if (p === '/') return respond(page('Shop', '<button id="menu">Μενού</button><input type="search" aria-label="Αναζήτηση"><a class="product" href="/product/1">Προϊόν 1</a>'));
   if (p === '/product/1') return respond(page('Προϊόν 1',
     (mode.overlay ? '<div id="ov" style="display:none;position:fixed;inset:0"></div><style>@media(max-width:600px){#ov{display:block!important}}</style>' : '') +
-    '<p>Τιμή: €12.00</p><button id="add" onclick="sessionStorage.setItem(\'c\',1)">Add to cart</button><a href="/cart">Καλάθι</a>'));
+    '<p>Τιμή: €12.00</p><select id="variant" aria-label="Παραλλαγή"><option>M</option><option>S</option></select><button id="add" onclick="sessionStorage.setItem(\'c\',1)">Add to cart</button><a href="/cart">Καλάθι</a>'));
   if (p === '/cart') return respond(page('Καλάθι', '<a href="/checkout">Checkout</a>'));
   if (p === '/checkout') {
     const field = n => mode.unlabeled ? '<input name="' + n + '" required' + (mode.trap && n === 'email' ? ' onkeydown="if(event.key===\'Tab\')event.preventDefault()"' : '') + '>'
       : '<label for="' + n + '">' + n + '</label><input id="' + n + '" name="' + n + '" required' + (mode.trap && n === 'email' ? ' onkeydown="if(event.key===\'Tab\')event.preventDefault()"' : '') + '>';
     return respond(page('Checkout', (mode.noring ? '<style>*:focus{outline:none!important;box-shadow:none!important}</style>' : '') +
-      '<form>' + field('email') + field('name') + field('addr') + '<button type="button">Πληρωμή</button></form>'));
+      '<form>' + field('email') + field('name') + field('addr') + '<button id="validate" type="button">Επικύρωση</button><p id="error" hidden>Συμπλήρωσε email</p></form><script>document.getElementById("validate").onclick=()=>{document.getElementById("error").hidden=false;' + (mode.lostfocus ? '' : 'document.querySelector("[name=email]").focus();') + '};</script>'));
   }
   res.statusCode = 404; res.end('nope');
 });
@@ -67,7 +67,7 @@ try {
   const baseURL = 'http://127.0.0.1:' + server.address().port;
   fs.writeFileSync(path.join(dir, 'sites.json'), JSON.stringify({ sites: [{ name: 'Fixture', baseURL,
     search: 'input[type=search]', product: 'a.product', addToCart: '#add', cartPath: '/cart',
-    checkout: "a[href='/checkout']", thresholds: { ttfb: 500 } }] }));
+    checkout: "a[href='/checkout']", journeyA11y:{menu:'#menu',variant:'#variant',validation:{approved:true,trigger:'#validate',field:'input[name=email]',error:'#error'}}, thresholds: { ttfb: 500 } }] }));
   const both = ['tests/journey-a11y.spec.ts', 'tests/performance.spec.ts'];
   const perf = ['tests/performance.spec.ts'];
 
@@ -88,9 +88,10 @@ try {
     ['trap', both, [['desktop', 'πληκτρολόγιο', 'παγίδα πληκτρολογίου']]],
     ['noring', both, [['desktop', 'πληκτρολόγιο', 'περίγραμμα focus']]],
     ['unlabeled', both, [['desktop', 'έχουν όνομα', 'input[name=email]'], ['mobile', 'έχουν όνομα', 'input[name=email]']]],
+    ['lostfocus', both, [['desktop','focus μετά','A11Y-FOCUS-ERROR'],['mobile','focus μετά','A11Y-FOCUS-ERROR']]],
   ];
   for (const [name, specs, expected] of faults) {
-    Object.assign(mode, { overlay: false, trap: false, noring: false, unlabeled: false, [name]: true });
+    Object.assign(mode, { overlay: false, trap: false, noring: false, unlabeled: false, lostfocus:false, [name]: true });
     assert.equal(await run(specs), 1, name);
     r = results();
     const bad = failing(r);
@@ -98,7 +99,7 @@ try {
     for (const [project, titlePart, errorPart] of expected)
       assert.ok(bad.some(x => x.project === project && x.title.includes(titlePart) && x.error.includes(errorPart)), name + ' ' + project);
   }
-  Object.assign(mode, { overlay: false, trap: false, noring: false, unlabeled: false });
+  Object.assign(mode, { overlay: false, trap: false, noring: false, unlabeled: false, lostfocus:false });
 
   // 3. ΤΒ-012: μία αργή πρώτη φόρτωση δεν αποτυγχάνει (διάμεσος), μόνιμη καθυστέρηση αποτυγχάνει.
   mode.delayFirst = 1500; homeHits = 0;
@@ -109,7 +110,20 @@ try {
   r = results();
   assert.deepEqual(failing(r).map(x => x.project).sort(), ['desktop', 'mobile']);
   assert.ok(failing(r).every(x => x.error.includes('TTFB')));
-  console.log('check-journey-a11y: OK');
+  // Page-specific latency must be attributed only to the slow page, never the healthy home page.
+  Object.assign(mode, { delayAll: 0, delayProduct: 1500 });
+  const configPath=path.join(dir,'sites.json');
+  const config=JSON.parse(fs.readFileSync(configPath,'utf8'));
+  config.sites[0].performance={paths:['/','/product/1']};
+  fs.writeFileSync(configPath,JSON.stringify(config));
+  assert.equal(await run(perf),1);
+  r=results();
+  assert.equal(r.length,4);
+  const measured=r.map(x=>({ ...x, sample:JSON.parse(x.annotations.find(a=>a.type==='performance-samples').description) }));
+  assert.ok(measured.every(x=>x.sample.n===3 && x.sample.runs.length===3));
+  assert.deepEqual(measured.filter(x=>x.status==='unexpected').map(x=>[x.project,x.sample.target]).sort(),[['desktop','/product/1'],['mobile','/product/1']]);
+  assert.ok(measured.filter(x=>x.sample.target==='/').every(x=>x.status==='expected'));
+  console.log('check-journey-a11y: OK; page-specific performance and samples verified');
 } finally {
   server.close();
   fs.rmSync(dir, { recursive: true, force: true });

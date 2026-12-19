@@ -118,6 +118,10 @@ try {
 
     await page.goto(pathToFileURL(path.join(dir,'docs/index.html')).href);
     await page.locator('#manual-editor summary').click();
+    const sourceOption = page.locator('[name="source"] option').filter({hasText:'variant (desktop)'});
+    assert.equal(await sourceOption.count(),1);
+    const linked = await sourceOption.getAttribute('value');
+    await page.locator('[name="source"]').selectOption(linked);
     const fields = { title:'Wrong size in cart', context:'Cart page on Chromium', steps:'Search T42, select M, add to cart', expected:'Cart shows size M', actual:'Cart shows size S', impact:'Buyer receives the wrong size' };
     for (const [k,v] of Object.entries(fields)) await page.locator('[name="'+k+'"]').fill(v);
     await page.locator('[name="shot"]').setInputFiles({ name:'cart.png', mimeType:'image/png', buffer:capture });
@@ -134,10 +138,14 @@ try {
     assert.equal(await run([path.join(root,'scripts/client-report.mjs'),'results.json','Checkout Demo','combined','manual-qa.json']),0);
     const combined = path.join(dir,'combined/report.pdf');
     const extracted = execFileSync('pdftotext',['-layout',combined,'-'],{encoding:'utf8'}).replace(/\s+/g,' ');
-    for (const v of [...Object.values(fields),'M-001','CART-VARIANT','CHECKOUT-ENTRY']) assert.ok(extracted.includes(v),v);
+    for (const v of [...Object.values(fields),'M-001','CART-VARIANT','CHECKOUT-ENTRY','Σχετική αποτυχία αυτοματισμού','variant (desktop)']) assert.ok(extracted.includes(v),v);
     assert.ok(!extracted.includes('Αποθήκευση ευρήματος'));
     assert.match(execFileSync('pdfimages',['-list',combined],{encoding:'utf8'}),/image\s+640\s+320\b/);
     const imported = JSON.parse(fs.readFileSync(path.join(dir,'manual-qa.json')));
+    assert.equal(imported.bugs[0].source,linked);
+    imported.bugs[0].source = 'unknown-source';
+    fs.writeFileSync(path.join(dir,'wrong-source.json'),JSON.stringify(imported));
+    assert.equal(await run([path.join(root,'scripts/client-report.mjs'),'results.json','Checkout Demo','invalid-source','wrong-source.json']),1);
     imported.run = 'wrong-run';
     fs.writeFileSync(path.join(dir,'mismatch.json'),JSON.stringify(imported));
     assert.equal(await run([path.join(root,'scripts/client-report.mjs'),'results.json','Checkout Demo','invalid','mismatch.json']),1);

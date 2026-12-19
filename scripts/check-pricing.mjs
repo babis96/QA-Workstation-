@@ -97,6 +97,8 @@ try {
     const page = await browser.newPage();
     for (const file of ['docs/index.html','delivery/index.html']) {
       await page.goto(pathToFileURL(path.join(dir,file)).href);
+      await page.setViewportSize({width:360,height:800});
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),file + ': mobile horizontal overflow');
       const text = normalize(await page.locator('#app').innerText());
       for (const row of [
         'coupon-4999 · ΦΠΑ 12,00 € 12,01 € 12,00 €',

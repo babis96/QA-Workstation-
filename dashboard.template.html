@@ -14,7 +14,7 @@ h1{font-size:22px;margin:0 0 12px}h2{font-size:16px;margin:22px 0 8px}
 ul{padding-left:18px;margin:4px 0}li{margin:3px 0}
 code{font-size:12px;color:var(--mut);white-space:pre-wrap;overflow-wrap:anywhere}
 .nop a{color:var(--mut)}
-table{border-collapse:collapse;width:100%;table-layout:fixed;overflow-wrap:anywhere}td,th{padding:5px;text-align:left;border-bottom:1px solid #999}tr{break-inside:avoid}h2{break-after:avoid}@media print{.nop{display:none}.checkout-faults{table-layout:auto;font-size:8pt}.checkout-faults td:nth-child(n+2){white-space:nowrap}}
+table{border-collapse:collapse;width:100%;table-layout:fixed;overflow-wrap:anywhere}td,th{padding:5px;text-align:left;border-bottom:1px solid #999}tr{break-inside:avoid}h2{break-after:avoid}@media print{.nop{display:none}.checkout-faults{table-layout:auto;font-size:8pt}.checkout-faults td:nth-child(n+2){white-space:nowrap}.pricing-differences{table-layout:auto}.pricing-differences td:not([colspan]){white-space:nowrap}}
 
 :root{color-scheme:light;--bg:white;--fg:#172c35;--mut:#49646c;--ok:#11604a;--bad:#9d2922;--warn:#794500;--card:#edf4f3}
 body{max-width:980px;padding:clamp(16px,4vw,48px);font:16px/1.53 system-ui,sans-serif}
@@ -30,6 +30,7 @@ textarea{min-height:3em}.finding{padding:12px 0;border-top:1px solid #aebebe}.fi
 <nav class="nop"><button id="print" type="button" onclick="window.print()">Εκτύπωση / PDF</button></nav>
 <details class="nop" id="manual-editor" hidden><summary>Καταχώριση χειροκίνητου ευρήματος</summary>
 <form id="manual-form">
+<label>Σύνδεση με αποτυχία αυτοματισμού (προαιρετικό)<select name="source"><option value="">Ανεξάρτητο χειροκίνητο εύρημα</option></select></label>
 <label>Τίτλος ευρήματος<input name="title" maxlength="180" required></label>
 <label>Σελίδα και συσκευή (προαιρετικό)<input name="context" maxlength="300" placeholder="π.χ. /cart · Chrome σε Android"></label>
 <label>Βήματα αναπαραγωγής<textarea name="steps" required></textarea></label>
@@ -108,7 +109,7 @@ if (D.pricing?.length) {
   }
   h += '</tbody></table>';
   if (differences.size) {
-    h += '<h2>Αποκλίσεις ανά ποσό</h2><table><thead><tr><th>Περίπτωση / πεδίο</th><th>Αναμενόμενο</th><th>UI</th><th>API</th></tr></thead><tbody>';
+    h += '<h2>Αποκλίσεις ανά ποσό</h2><table class="pricing-differences"><thead><tr><th>Περίπτωση / πεδίο</th><th>Αναμενόμενο</th><th>UI</th><th>API</th></tr></thead><tbody>';
     for (const { c,r } of differences.values()) h += '<tr><td>' + esc(c.id + ' · ' + fields[r.field]) + '</td><td>' + eur(r.expected) + '</td><td>' + eur(r.ui) + '</td><td>' + eur(r.api) + '</td></tr><tr><td colspan="4"><small>' + esc(c.site + ' · ' + c.browsers.join(' / ')) + '</small></td></tr>';
     h += '</tbody></table>';
   }
@@ -184,6 +185,7 @@ if (typeof document.querySelector === 'function') {
   const list = document.querySelector('#manual-list');
   const status = document.querySelector('#manual-status');
   const editor = document.querySelector('#manual-editor');
+  const failureLabel = source => D.failures.find(f => (f.identity || f.name) === source)?.name || '';
   let bugs = D.manual || [];
   if (site && !bugs.length) {
     try { bugs = JSON.parse(localStorage.getItem(key) || '[]'); } catch {}
@@ -191,7 +193,7 @@ if (typeof document.querySelector === 'function') {
   function show() {
     list.innerHTML = bugs.length ? '<h2>Χειροκίνητα ευρήματα (' + bugs.length + ')</h2>' + bugs.map((b, i) =>
       '<article class="finding"><h3>M-' + String(i+1).padStart(3, '0') + ' · ' + esc(b.title) + '</h3>' + (b.context ? '<p><small>' + esc(b.context) + '</small></p>' : '') + '<dl>' +
-      [['Απόφαση QA',({confirmed:'Επιβεβαιωμένο','needs-retest':'Χρειάζεται επανέλεγχο','not-a-bug':'Δεν είναι bug'})[b.decision] || 'Παλαιά σημείωση — χωρίς απόφαση'],['Επίπτωση',b.impact],['Βήματα αναπαραγωγής',b.steps],['Αναμενόμενο',b.expected],['Πραγματικό',b.actual]].map(([k,v]) => '<dt>' + k + '</dt><dd>' + esc(v) + '</dd>').join('') +
+      [['Απόφαση QA',({confirmed:'Επιβεβαιωμένο','needs-retest':'Χρειάζεται επανέλεγχο','not-a-bug':'Δεν είναι bug'})[b.decision] || 'Παλαιά σημείωση — χωρίς απόφαση'],...(b.source ? [['Σχετική αποτυχία αυτοματισμού',failureLabel(b.source) || 'Μη διαθέσιμη στην εκτέλεση']] : []),['Επίπτωση',b.impact],['Βήματα αναπαραγωγής',b.steps],['Αναμενόμενο',b.expected],['Πραγματικό',b.actual]].map(([k,v]) => '<dt>' + k + '</dt><dd>' + esc(v) + '</dd>').join('') +
       '</dl>' + (b.evidenceApproved === true && b.image && /^data:image\/(png|jpeg);base64,[A-Za-z0-9+/]+=*$/.test(b.image) ? '<img alt="Screenshot ευρήματος M-' + (i+1) + '" src="' + b.image + '">' : '') + '</article>').join('') : '';
     if (bugs.length) document.querySelector('#badge').textContent = bugs.filter(b => b.decision === 'confirmed').length + ' επιβεβαιωμένα χειροκίνητα ευρήματα · ' + bad + ' αποτυχίες αυτοματισμού';
   }
@@ -200,13 +202,15 @@ if (typeof document.querySelector === 'function') {
   if (site && !D.manual?.length) {
     editor.hidden = false;
     const form = document.querySelector('#manual-form');
+    const source = form.querySelector('[name="source"]');
+    for (const f of D.failures) { const opt = document.createElement('option'); opt.value = f.identity || f.name; opt.textContent = f.name; source.appendChild(opt); }
     form.onsubmit = async event => {
       event.preventDefault();
       const button = form.querySelector('button');
       button.disabled = true;
       try {
         const fields = new FormData(form);
-        const bug = { context: String(fields.get('context') || '').trim(), decision: String(fields.get('decision')), evidenceApproved: fields.get('evidenceApproved') === 'on' };
+        const bug = { source: String(fields.get('source') || ''), context: String(fields.get('context') || '').trim(), decision: String(fields.get('decision')), evidenceApproved: fields.get('evidenceApproved') === 'on' };
         for (const k of ['title','steps','expected','actual','impact']) {
           bug[k] = String(fields.get(k)).trim();
           if (!bug[k]) throw Error('Συμπλήρωσε όλα τα πεδία κειμένου.');

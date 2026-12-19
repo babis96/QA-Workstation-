@@ -47,8 +47,18 @@ for (const S of loadSites()) {
       for (const [label, sel] of [['αναζήτηση', S.search], ['προϊόν', S.product]] as [string, string][]) {
         const c = await coveredBy(page, sel); if (c) issues.push(`${label}: ${c}`);
       }
+      if(S.journeyA11y?.menu) {
+        await expect(page.locator(S.journeyA11y.menu).first(),'A11Y-MENU').toBeVisible();
+        const c=await coveredBy(page,S.journeyA11y.menu);if(c)issues.push('μενού: '+c);
+      }
       const title = await openFirstProduct(page, S);
-      if (title !== null) { const c = await coveredBy(page, S.addToCart!); if (c) issues.push(`κουμπί προσθήκης: ${c}`); }
+      if (title !== null) {
+        const c = await coveredBy(page, S.addToCart!); if (c) issues.push(`κουμπί προσθήκης: ${c}`);
+        if(S.journeyA11y?.variant) {
+          await expect(page.locator(S.journeyA11y.variant).first(),'A11Y-VARIANT').toBeVisible();
+          const c=await coveredBy(page,S.journeyA11y.variant);if(c)issues.push('παραλλαγή: '+c);
+        }
+      }
       expect(issues, 'στοιχεία που δεν μπορούν να πατηθούν').toEqual([]);
     });
 
@@ -82,6 +92,18 @@ for (const S of loadSites()) {
       expect([...noRing], 'στοιχεία χωρίς ορατό περίγραμμα focus').toEqual([]);
     });
 
+    if(S.journeyA11y?.validation) test('focus μετά από σφάλμα επικύρωσης',async({page})=>{
+      const v=S.journeyA11y!.validation!;
+      const origin=new URL(S.baseURL);
+      if(v.approved!==true || origin.protocol!=='http:' || origin.hostname!=='127.0.0.1') throw Error('A11Y validation only on approved loopback fixtures');
+      await page.route('**/*',r=>new URL(r.request().url()).origin===origin.origin && ['GET','HEAD'].includes(r.request().method())?r.continue():r.abort());
+      await toCheckout(page,S);
+      const trigger=page.locator(v.trigger);
+      expect(await trigger.evaluate(e=>e instanceof HTMLButtonElement && e.type==='button'),'A11Y-SAFE-VALIDATION').toBe(true);
+      await trigger.click();
+      await expect(page.locator(v.error),'A11Y-ERROR-VISIBLE').toBeVisible();
+      await expect(page.locator(v.field),'A11Y-FOCUS-ERROR').toBeFocused();
+    });
     test('τα πεδία της φόρμας checkout έχουν όνομα (ετικέτα)', async ({ page }) => {
       await toCheckout(page, S);
       const unnamed = await page.evaluate(() => {

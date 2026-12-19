@@ -98,6 +98,7 @@ if (process.env.QA_MANUAL_FILE) {
     for (const key of ['title','steps','expected','actual','impact']) {
       if (typeof bug[key] !== 'string' || !bug[key].trim()) throw Error('Ελλιπές εύρημα: ' + key);
     }
+    if (bug.source && (typeof bug.source !== 'string' || !failures.some(f => (f.identity || f.name) === bug.source))) throw Error('Η σχετική αποτυχία δεν ανήκει στην εκτέλεση.');
     if (bug.decision && !['confirmed','needs-retest','not-a-bug'].includes(bug.decision)) throw Error('Μη έγκυρη απόφαση QA');
     if (bug.image && bug.evidenceApproved !== true) throw Error('Screenshot χωρίς ρητή έγκριση κοινοποίησης');
     if (bug.image && !/^data:image\/(png|jpeg);base64,[A-Za-z0-9+/]+=*$/.test(bug.image)) throw Error('Μη έγκυρη εικόνα');
