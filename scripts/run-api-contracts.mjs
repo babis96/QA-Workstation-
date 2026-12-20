@@ -9,50 +9,81 @@ const require = createRequire(import.meta.url);
 const repoRoot = fileURLToPath(new URL('..', import.meta.url));
 const { validateContractResult } = require(path.join(repoRoot, 'lib', 'api-contract.cjs'));
 
-const manifestPath = path.join(repoRoot, 'qa.targets.example.json');
+function getArg(flag) {
+  const i = process.argv.indexOf(flag);
+  return i >= 0 && process.argv[i + 1] ? process.argv[i + 1] : null;
+}
+
+const configRel = getArg('--config') || 'qa.targets.example.json';
+const outRel = getArg('--out') || null;
+const manifestPath = path.resolve(repoRoot, configRel);
 const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
 
-// Self-test local server for deterministic CI verification
-const server = http.createServer((req, res) => {
-  if (req.url === '/health') {
-    res.writeHead(200, { 'content-type': 'application/json' });
-    res.end(JSON.stringify({ status: 'ok' }));
-    return;
-  }
-  res.writeHead(404, { 'content-type': 'application/json' });
-  res.end(JSON.stringify({ error: 'not_found' }));
-});
+const overrideUrl = process.env.QA_TARGET_URL || '';
+const isProdGuardWarning =
+  /prod|production/i.test(overrideUrl) && process.env.QA_ALLOW_LIVE_PROD !== '1';
 
-await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
-const addr = server.address();
-const baseUrl = `http://127.0.0.1:${addr.port}`;
+let server = null;
+let baseUrl = overrideUrl.replace(/\/+$/, '');
+
+if (!baseUrl) {
+  server = http.createServer((req, res) => {
+    if (req.url === '/health') {
+      res.writeHead(200, { 'content-type': 'application/json' });
+      res.end(JSON.stringify({ status: 'ok' }));
+      return;
+    }
+    res.writeHead(404, { 'content-type': 'application/json' });
+    res.end(JSON.stringify({ error: 'not_found' }));
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const addr = server.address();
+  baseUrl = `http://127.0.0.1:${addr.port}`;
+}
 
 try {
   const results = [];
   for (const check of manifest.checks || []) {
     const start = Date.now();
-    const res = await fetch(`${baseUrl}${check.path}`, { method: check.method || 'GET' });
+    const method = (check.method || 'GET').toUpperCase();
+    const headers = check.headers && typeof check.headers === 'object' ? { ...check.headers } : {};
+    const res = await fetch(`${baseUrl}${check.path}`, { method, headers });
     const latencyMs = Date.now() - start;
+
+    const respHeaders = {};
+    res.headers.forEach((v, k) => { respHeaders[k] = v; });
+
     let jsonBody = null;
     try {
       jsonBody = await res.json();
     } catch {
       jsonBody = null;
     }
+
     const verdict = validateContractResult(
       { ...check, maxLatencyMs: check.maxLatencyMs ?? manifest.maxLatencyMs },
-      { status: res.status, latencyMs, jsonBody }
+      { status: res.status, latencyMs, jsonBody, headers: respHeaders }
     );
     assert.equal(verdict.ok, true, `Contract failed for ${check.name}: ${verdict.errors.join(', ')}`);
-    results.push({ name: check.name, status: res.status, latencyMs, ok: true });
+    results.push({ name: check.name, method, status: res.status, latencyMs, ok: true });
   }
 
-  console.log(JSON.stringify({
+  const report = {
     gate: 'TB-040-api-contracts',
+    mode: overrideUrl ? 'live' : 'self-test',
     target: manifest.targetName,
+    prodGuardWarning: isProdGuardWarning,
     overallStatus: 'PASS',
     checks: results,
-  }, null, 2));
+  };
+
+  if (outRel) {
+    const outFull = path.resolve(repoRoot, outRel);
+    fs.mkdirSync(path.dirname(outFull), { recursive: true });
+    fs.writeFileSync(outFull, JSON.stringify(report, null, 2) + '\n', 'utf8');
+  }
+
+  console.log(JSON.stringify(report, null, 2));
 } finally {
-  server.close();
+  if (server) server.close();
 }
