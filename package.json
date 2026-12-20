@@ -9,7 +9,11 @@
     "preflight": "node scripts/preflight.mjs",
     "pilot-run": "node scripts/pilot-run.mjs",
     "pilot": "node scripts/pilot-metrics.mjs",
-    "discover": "node scripts/discover-site.mjs"
+    "discover": "node scripts/discover-site.mjs",
+    "check:ops:contracts": "node scripts/check-ops-lib-contracts.mjs",
+    "check:fault-injection": "node scripts/check-fault-injection.mjs",
+    "trust:snapshot": "node scripts/build-trust-snapshot.mjs",
+    "ops:pipeline": "node scripts/run-ops-pipeline.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.0",

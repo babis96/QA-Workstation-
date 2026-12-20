@@ -1,4 +1,4 @@
-name: Client report regression
+﻿name: Client report regression
 on:
   pull_request:
   workflow_dispatch:
@@ -36,6 +36,7 @@ jobs:
       - run: node scripts/check-rules.mjs
         if: matrix.gate == 'report'
       - run: node scripts/check-ops.mjs
+          node scripts/run-ops-pipeline.mjs
         if: matrix.gate == 'report'
       - run: node scripts/check-secrets.mjs
         if: matrix.gate == 'report'
@@ -81,3 +82,4 @@ jobs:
         if: matrix.gate == 'sandbox'
       - run: node scripts/check-extra.mjs
         if: matrix.gate == 'extra'
+
