@@ -1,0 +1,36 @@
+﻿name: QA Workstation Gates
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  qa-gates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run secret guard
+        run: node scripts/check-secrets.mjs
+
+      - name: Run unified ops pipeline
+        run: node scripts/run-ops-pipeline.mjs --out-dir artifacts/ci-latest
+
+      - name: Build evidence report
+        run: node scripts/build-evidence-report.mjs --summary artifacts/ci-latest/summary.json --out artifacts/ci-latest/client-evidence.md
+
+      - name: Upload pipeline artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-pipeline-artifacts
+          path: artifacts/ci-latest/
+          if-no-files-found: ignore
