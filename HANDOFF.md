@@ -29,6 +29,14 @@
 - Μοτίβο: `$WorkDir = $env:USERPROFILE\QA-Workstation-`, κλήση `git.exe` ρητά (όχι συνάρτηση με όνομα `git`, προκαλεί ατέρμονη αναδρομή), αλλαγές αρχείων με ακριβή αντικατάσταση κειμένου, έλεγχοι πριν το commit, push σε branch. Τα προειδοποιητικά LF/CRLF είναι αθώα.
 - Το CI τρέχει Node 20. Τοπικά αρκεί `node` για τους ελέγχους χωρίς browser.
 
+## Πώς δουλεύουμε με τον χρήστη (Android, Termux)
+
+- Σε αυτή τη συνομιλία τα scripts δίνονται ως κείμενο bash προς επικόλληση στο Termux (`cat > ~/qaNN.sh <<'END' … END` και `bash ~/qaNN.sh`). Scripts πάνω από περίπου 10 KB κόβονται στην επικόλληση, γι' αυτό σπάνε σε μικρότερα.
+- Στο Termux υπάρχουν μόνο `git`, `gh` και `python` (όχι `node`, όχι browser). Οι έλεγχοι Playwright τρέχουν στο CI ή στο sandbox του Claude, όπου και δοκιμάζονται τα scripts πριν σταλούν.
+- Το αποτέλεσμα επιστρέφει με screenshot ή με αρχείο από το `~/storage/downloads` (ανέβασμα με το «+»).
+- Ο Claude δεν έχει πρόσβαση στο repo: βλέπει μόνο ό,τι επικολλά ο χρήστης ή δημόσιες σελίδες που ανοίγουν με πλήρες URL (η προσωρινή αποθήκευση μπορεί να είναι παλιά).
+- Για εγγραφή σε αυτό το αρχείο από το Termux χρησιμοποιείται python (ίδια μορφή με το `scripts/handoff-add.mjs`).
+
 ## Έλεγχοι που τρέχουν χωρίς browser (γρήγορα, και τοπικά)
 
 `node scripts/check-rules.mjs` · `check-pilot.mjs` · `check-public-policy.mjs` · `check-engagement.mjs`. Ο `check-extra.mjs` και οι υπόλοιποι fixture έλεγχοι θέλουν Playwright και τρέχουν στο CI (workflow `report-regression.yml`, gates: report, checkout, pricing, journey, sandbox, extra).
@@ -41,13 +49,18 @@
 
 ## Εκκρεμότητες
 
-- Να γίνει Pull Request και συγχώνευση για το branch `qa-extra-fix` (διόρθωση ευμετάβλητου ελέγχου βάρους). Μέχρι τότε το gate `extra` στο `main` μπορεί να αποτυγχάνει τυχαία στο `WEIGHT-IMAGE`.
+- ✓ Το `qa-extra-fix` συγχωνεύτηκε στο `main` (`0e1055d`): το gate `extra` δεν πρέπει πια να αποτυγχάνει τυχαία στο `WEIGHT-IMAGE`. Αν αποτύχει ξανά, είναι νέο εύρημα.
 - Να ελεγχθούν τα ευρήματα των νέων suites στο δημόσιο demo site μόλις τρέξει το νυχτερινό workflow (πιθανώς πραγματικά ευρήματα).
 - ΤΒ-015: χρειάζεται πελάτης με συναίνεση και ιδιωτικό staging.
 
 ## Ιστορικό
 
 <!-- ΝΕΕΣ ΕΓΓΡΑΦΕΣ ΕΔΩ (νεότερη πρώτη) -->
+
+### 20/12/2026 · Συνομιλία Termux/Android: σταθεροποίηση ελέγχων, ιδιωτική ανακάλυψη selectors, συγχωνεύσεις (Claude)
+- Βάση: branch `qa-handoff`, commit `cf1eea1`. Αλλαγές αυτής της συνομιλίας που έχουν ήδη μπει στο `main`: βασικό σύστημα και dashboard (smoke, crawl, api, seo, accessibility, performance με διάμεσο 3 μετρήσεων, security, responsive, visual, login, journey-a11y, triage, PDF), αναγνώριση bot protection ως προειδοποίηση (`botBlocked`, `gotoGuarded` στο `tests/helpers.ts`), ιδιωτική ανακάλυψη selectors `scripts/discover-site.mjs --engagement` (`5775b68`), αφαίρεση της δημόσιας διαδρομής προσθήκης πελάτη (`a7adee4`), συγχωνεύσεις των `qa-confirmed-retests` (`a9b73ac`) και `qa-extra-fix` (`0e1055d`).
+- Προσοχή: μέχρι αυτή την εγγραφή τα scripts αυτής της συνομιλίας έκαναν push απευθείας στο `main`, γιατί δεν ήταν γνωστός ο κανόνας 2 (branch και PR). Δεν έσπασε κάτι, αλλά οι βαροί έλεγχοι (gates) δεν είχαν τρέξει πριν από αυτές τις αλλαγές. Από εδώ ακολουθείται ο κανόνας.
+- Η συνομιλία αυτή δουλεύει σε Android/Termux (bash), όχι PowerShell: βλέπε «Πώς δουλεύουμε με τον χρήστη (Android, Termux)».
 
 ### 19/12/2026 · Διόρθωση ευμετάβλητου ελέγχου βάρους (Claude)
 - Branch `qa-extra-fix`, commit `0e1055d`, εκκρεμεί PR. Αιτία: το fixture σέρβιρε άκυρο JPEG και ο Chromium διέκοπτε τη λήψη, άρα η εικόνα μετριόταν 3,8KB. Τώρα σερβίρεται έγκυρο PNG 700KB και το spec περιμένει όλες τις απαντήσεις. Το `check-extra` πέρασε 6/6 σε πραγματικό browser.
