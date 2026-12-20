@@ -1,0 +1,13 @@
+﻿{
+  "targetName": "example-service",
+  "maxLatencyMs": 1500,
+  "checks": [
+    {
+      "name": "health",
+      "method": "GET",
+      "path": "/health",
+      "expectedStatus": 200,
+      "requiredKeys": ["status"]
+    }
+  ]
+}
