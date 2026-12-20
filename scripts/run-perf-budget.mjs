@@ -1,0 +1,69 @@
+﻿import http from 'node:http';
+
+const targetUrl = process.env.QA_TARGET_URL || '';
+const totalRequests = Number(process.env.QA_PERF_REQUESTS || 20);
+const maxP95Ms = Number(process.env.QA_PERF_MAX_P95_MS || 500);
+const maxErrorRate = Number(process.env.QA_PERF_MAX_ERROR_RATE || 0.05);
+
+function percentile(sorted, p) {
+  if (!sorted.length) return 0;
+  const idx = Math.min(sorted.length - 1, Math.ceil((p / 100) * sorted.length) - 1);
+  return sorted[idx];
+}
+
+let server = null;
+let url = targetUrl;
+
+if (!url) {
+  server = http.createServer((req, res) => {
+    res.writeHead(200, { 'content-type': 'application/json' });
+    res.end(JSON.stringify({ ok: true }));
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const addr = server.address();
+  url = `http://127.0.0.1:${addr.port}/`;
+}
+
+try {
+  const latencies = [];
+  let errors = 0;
+
+  await Promise.all(
+    Array.from({ length: totalRequests }, async () => {
+      const start = Date.now();
+      try {
+        const res = await fetch(url);
+        if (!res.ok) errors += 1;
+      } catch {
+        errors += 1;
+      } finally {
+        latencies.push(Date.now() - start);
+      }
+    })
+  );
+
+  latencies.sort((a, b) => a - b);
+  const p50Ms = percentile(latencies, 50);
+  const p95Ms = percentile(latencies, 95);
+  const p99Ms = percentile(latencies, 99);
+  const errorRate = totalRequests > 0 ? errors / totalRequests : 0;
+
+  const passed = p95Ms <= maxP95Ms && errorRate <= maxErrorRate;
+  const report = {
+    gate: 'TB-043-perf-budget',
+    mode: targetUrl ? 'live' : 'self-test',
+    totalRequests,
+    errors,
+    errorRate: Number(errorRate.toFixed(4)),
+    p50Ms,
+    p95Ms,
+    p99Ms,
+    budgets: { maxP95Ms, maxErrorRate },
+    status: passed ? 'PASS' : 'FAIL',
+  };
+
+  console.log(JSON.stringify(report, null, 2));
+  if (!passed) process.exit(1);
+} finally {
+  if (server) server.close();
+}
