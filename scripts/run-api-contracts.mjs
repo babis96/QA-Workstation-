@@ -1,4 +1,4 @@
-﻿import http from 'node:http';
+import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -17,7 +17,7 @@ function getArg(flag) {
 const configRel = getArg('--config') || 'qa.targets.example.json';
 const outRel = getArg('--out') || null;
 const manifestPath = path.resolve(repoRoot, configRel);
-const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+const manifest = JSON.parse(String(fs.readFileSync(manifestPath, 'utf8').replace(/^\uFEFF/, "")));
 
 const overrideUrl = process.env.QA_TARGET_URL || '';
 const isProdGuardWarning =
