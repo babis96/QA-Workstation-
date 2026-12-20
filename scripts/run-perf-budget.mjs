@@ -1,7 +1,15 @@
 ﻿import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const repoRoot = fileURLToPath(new URL('..', import.meta.url));
+const outIdx = process.argv.indexOf('--out');
+const outRel = outIdx >= 0 && process.argv[outIdx + 1] ? process.argv[outIdx + 1] : null;
 
 const targetUrl = process.env.QA_TARGET_URL || '';
 const totalRequests = Number(process.env.QA_PERF_REQUESTS || 20);
+const concurrency = Math.max(1, Number(process.env.QA_PERF_CONCURRENCY || 5));
 const maxP95Ms = Number(process.env.QA_PERF_MAX_P95_MS || 500);
 const maxErrorRate = Number(process.env.QA_PERF_MAX_ERROR_RATE || 0.05);
 
@@ -27,9 +35,11 @@ if (!url) {
 try {
   const latencies = [];
   let errors = 0;
+  let nextIdx = 0;
 
-  await Promise.all(
-    Array.from({ length: totalRequests }, async () => {
+  async function worker() {
+    while (nextIdx < totalRequests) {
+      nextIdx += 1;
       const start = Date.now();
       try {
         const res = await fetch(url);
@@ -39,8 +49,10 @@ try {
       } finally {
         latencies.push(Date.now() - start);
       }
-    })
-  );
+    }
+  }
+
+  await Promise.all(Array.from({ length: Math.min(concurrency, totalRequests) }, worker));
 
   latencies.sort((a, b) => a - b);
   const p50Ms = percentile(latencies, 50);
@@ -53,6 +65,7 @@ try {
     gate: 'TB-043-perf-budget',
     mode: targetUrl ? 'live' : 'self-test',
     totalRequests,
+    concurrency,
     errors,
     errorRate: Number(errorRate.toFixed(4)),
     p50Ms,
@@ -61,6 +74,12 @@ try {
     budgets: { maxP95Ms, maxErrorRate },
     status: passed ? 'PASS' : 'FAIL',
   };
+
+  if (outRel) {
+    const outFull = path.resolve(repoRoot, outRel);
+    fs.mkdirSync(path.dirname(outFull), { recursive: true });
+    fs.writeFileSync(outFull, JSON.stringify(report, null, 2) + '\n', 'utf8');
+  }
 
   console.log(JSON.stringify(report, null, 2));
   if (!passed) process.exit(1);
