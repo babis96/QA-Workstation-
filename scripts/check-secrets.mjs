@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 const j = (...p) => p.join('');
 export const PATTERNS = [
-  ['Stripe live key', ],\b/ },
+  ['Stripe live key', /\b(?:sk|rk)_live_[0-9a-zA-Z]{16,}\b/],
   ['ιδιωτικό κλειδί', new RegExp(j('-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIV', 'ATE KEY-----'))],
   ['GitHub token', new RegExp(j('\\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,})\\b'))],
   ['Slack token ή webhook', new RegExp(j('xox[baprs]-[A-Za-z0-9-]{10,}|hooks\\.slack\\.com/serv', 'ices/T[A-Z0-9]+/B[A-Z0-9]+/[A-Za-z0-9]+'))],
@@ -16,7 +16,13 @@ export const PATTERNS = [
 ];
 export function scanText(name, text) {
   const hits = [];
-  text.split('\n').forEach((line, i) => { if (line.includes('qa-allow-secret')) return; for (const [label, re] of PATTERNS) if (re.test(line)) hits.push(`${name}:${i + 1} · ${label}`); });
+  text.split('\n').forEach((line, i) => {
+    if (line.includes('qa-allow-secret')) return;
+    for (const [label, re] of PATTERNS) {
+      const safeRe = re.global ? new RegExp(re.source, re.flags.replace('g', '')) : re;
+      if (safeRe.test(line)) hits.push(`${name}:${i + 1} · ${label}`);
+    }
+  });
   return hits;
 }
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split(/[\\/]/).pop())) {
