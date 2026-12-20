@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 const j = (...p) => p.join('');
 export const PATTERNS = [
-  { name: 'Stripe live key', regex: /\b(?:sk|rk)_live_[0-9a-zA-Z]{16,}\b/ },
+  ['Stripe live key', ],\b/ },
   ['ιδιωτικό κλειδί', new RegExp(j('-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIV', 'ATE KEY-----'))],
   ['GitHub token', new RegExp(j('\\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,})\\b'))],
   ['Slack token ή webhook', new RegExp(j('xox[baprs]-[A-Za-z0-9-]{10,}|hooks\\.slack\\.com/serv', 'ices/T[A-Z0-9]+/B[A-Z0-9]+/[A-Za-z0-9]+'))],
