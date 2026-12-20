@@ -35,6 +35,10 @@ jobs:
         if: matrix.gate == 'report'
       - run: node scripts/check-rules.mjs
         if: matrix.gate == 'report'
+      - run: node scripts/check-ops.mjs
+        if: matrix.gate == 'report'
+      - run: node scripts/check-secrets.mjs
+        if: matrix.gate == 'report'
       - run: npm install
       - run: npx playwright install --with-deps ${{ (matrix.gate == 'checkout' || matrix.gate == 'pricing') && 'chromium firefox webkit' || 'chromium' }}
       - run: sudo apt-get install -y poppler-utils
