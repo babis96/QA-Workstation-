@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>QA Workstation — Control Panel</title>
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --muted:#94a3b8; --text:#f8fafc; --border:#334155; --go:#10b981; --nogo:#ef4444; --skip:#f59e0b; --accent:#38bdf8; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { margin:0; background:var(--bg); color:var(--text); }
+    header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:16px 24px; border-bottom:1px solid var(--border); background:#0b1220; }
+    .brand { display:flex; align-items:center; gap:12px; }
+    .badge { padding:4px 10px; border-radius:999px; font-size:12px; font-weight:700; letter-spacing:0.03em; }
+    .badge.GO, .badge.PASS { background:rgba(16,185,129,.18); color:#34d399; border:1px solid rgba(16,185,129,.4); }
+    .badge.NO-GO, .badge.FAIL { background:rgba(239,68,68,.18); color:#f87171; border:1px solid rgba(239,68,68,.4); }
+    .badge.SKIP_ENV, .badge.UNKNOWN { background:rgba(245,158,11,.18); color:#fbbf24; border:1px solid rgba(245,158,11,.4); }
+    .actions { display:flex; flex-wrap:wrap; gap:8px; }
+    button { background:var(--card); color:var(--text); border:1px solid var(--border); padding:8px 14px; border-radius:8px; cursor:pointer; font-weight:600; font-size:13px; }
+    button.primary { background:#0284c7; border-color:#0369a1; }
+    button:hover { filter:brightness(1.1); }
+    button:disabled { opacity:.5; cursor:wait; }
+    main { display:grid; grid-template-columns: 1.6fr 1fr; gap:16px; padding:20px 24px; max-width:1400px; margin:0 auto; }
+    @media (max-width:960px) { main { grid-template-columns:1fr; } }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; }
+    .card h2 { margin:0 0 12px; font-size:15px; display:flex; align-items:center; justify-content:space-between; }
+    .filters { display:flex; gap:6px; margin-bottom:12px; }
+    .filters button.active { background:var(--accent); color:#0f172a; border-color:var(--accent); }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--border); vertical-align:top; }
+    th { color:var(--muted); font-weight:600; font-size:12px; }
+    .muted { color:var(--muted); font-size:12px; }
+    pre { background:#0b1220; border:1px solid var(--border); border-radius:8px; padding:12px; overflow:auto; font-size:12px; white-space:pre-wrap; max-height:360px; }
+    .kpi { display:flex; gap:16px; margin-bottom:12px; font-size:13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <strong>QA Workstation</strong>
+      <span id="commit" class="muted">commit: -</span>
+      <span id="verdict" class="badge UNKNOWN">LOADING</span>
+      <span id="secrets" class="badge UNKNOWN">SECRETS: -</span>
+    </div>
+    <div class="actions">
+      <button class="primary" onclick="runPreset('pipeline', this)">Run Pipeline</button>
+      <button onclick="runPreset('staging', this)">Run Staging</button>
+      <button onclick="runPreset('handoff', this)">Build Handoff</button>
+      <button onclick="loadState()">Refresh</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>
+        <span>Gate Matrix</span>
+        <span id="coverage" class="muted">-</span>
+      </h2>
+      <div class="kpi" id="kpi"></div>
+      <div class="filters">
+        <button class="active" data-filter="ALL" onclick="setFilter('ALL', this)">All</button>
+        <button data-filter="FAIL" onclick="setFilter('FAIL', this)">FAIL</button>
+        <button data-filter="SKIP_ENV" onclick="setFilter('SKIP_ENV', this)">SKIP_ENV</button>
+        <button data-filter="PASS" onclick="setFilter('PASS', this)">PASS</button>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Gate</th><th>Check</th><th>Status</th><th>Mode</th><th>ms</th><th>Artifacts / Notes</th></tr>
+        </thead>
+        <tbody id="gateRows"></tbody>
+      </table>
+      <p id="runLog" class="muted" style="margin-top:10px;"></p>
+    </section>
+
+    <aside class="card">
+      <h2>
+        <span>Client Handoff</span>
+        <button onclick="copyHandoff()">Copy for Client</button>
+      </h2>
+      <p class="muted" id="caveatBanner">SKIP_ENV gates are excluded from live proof and must be scoped per client.</p>
+      <pre id="handoffPreview">No HANDOFF.md found yet. Click "Build Handoff".</pre>
+    </aside>
+  </main>
+
+  <script>
+    let currentState = null;
+    let activeFilter = 'ALL';
+
+    function setBadge(el, text, cls) {
+      el.textContent = text;
+      el.className = 'badge ' + (cls || 'UNKNOWN');
+    }
+
+    function setFilter(f, btn) {
+      activeFilter = f;
+      document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      render();
+    }
+
+    function render() {
+      if (!currentState) return;
+      document.getElementById('commit').textContent = 'commit: ' + (currentState.commit || 'unknown');
+
+      const p = currentState.pipeline;
+      const h = currentState.handoff;
+      const overall = (p && p.overallStatus) || (h && h.verdict) || 'UNKNOWN';
+      setBadge(document.getElementById('verdict'), overall, overall);
+
+      const sec = (h && h.secretsStatus) || 'UNKNOWN';
+      setBadge(document.getElementById('secrets'), 'SECRETS: ' + sec, sec === 'PASS' ? 'PASS' : sec === 'FAIL' ? 'FAIL' : 'UNKNOWN');
+
+      const gates = (p && Array.isArray(p.gates)) ? p.gates : [];
+      const passed = p ? p.passed : 0;
+      const skipped = p ? p.skipped : 0;
+      const failed = p ? p.failed : 0;
+      const total = p ? p.total : 0;
+
+      document.getElementById('coverage').textContent = total ? `Coverage: ${passed}/${total} PASS (${Math.round((passed/total)*100)}%)` : 'No pipeline summary';
+      document.getElementById('kpi').innerHTML = `<span><strong>${passed}</strong> PASS</span><span><strong>${skipped}</strong> SKIP_ENV</span><span><strong>${failed}</strong> FAIL</span>`;
+
+      const filtered = activeFilter === 'ALL' ? gates : gates.filter(g => g.status === activeFilter);
+      const tbody = document.getElementById('gateRows');
+      tbody.innerHTML = filtered.length
+        ? filtered.map(g => `
+            <tr>
+              <td><code>${g.id}</code></td>
+              <td>${g.name}</td>
+              <td><span class="badge ${g.status}">${g.status}</span></td>
+              <td class="muted">${g.mode || '-'}</td>
+              <td class="muted">${g.durationMs ?? 0}</td>
+              <td class="muted">${(g.artifacts && g.artifacts.length) ? g.artifacts.join(', ') : (g.reason || '-')}</td>
+            </tr>`).join('')
+        : '<tr><td colspan="6" class="muted">No gates match the selected filter.</td></tr>';
+
+      document.getElementById('handoffPreview').textContent = currentState.handoffMd || 'No HANDOFF.md found yet. Click "Build Handoff".';
+    }
+
+    async function loadState() {
+      const res = await fetch('/api/state');
+      currentState = await res.json();
+      render();
+    }
+
+    async function runPreset(name, btn) {
+      const log = document.getElementById('runLog');
+      btn.disabled = true;
+      log.textContent = `Running preset: ${name}...`;
+      try {
+        const res = await fetch('/api/run/' + name, { method: 'POST' });
+        const data = await res.json();
+        currentState = data.state || currentState;
+        log.textContent = data.ok ? `Preset "${name}" finished successfully.` : `Preset "${name}" failed (exit ${data.exitCode ?? res.status}).`;
+        render();
+      } catch (e) {
+        log.textContent = `Error running "${name}": ${e.message}`;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function copyHandoff() {
+      const text = document.getElementById('handoffPreview').textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        document.getElementById('runLog').textContent = 'Client handoff copied to clipboard.';
+      } catch {
+        document.getElementById('runLog').textContent = 'Clipboard blocked — select and copy from preview.';
+      }
+    }
+
+    loadState();
+  </script>
+</body>
+</html>
