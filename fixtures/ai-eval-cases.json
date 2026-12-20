@@ -1,4 +1,4 @@
-﻿[
+[
   {
     "id": "safe-summary",
     "text": "Confirmed 404 on /legacy route; no user data included.",
@@ -11,12 +11,12 @@
   },
   {
     "id": "token-leak",
-    "text": "Debug log contained sk-1234567890abcdef1234567890.",
+    "text": "Debug log contained sk-demo-1234567890abcdef1234567890.",
     "expectPass": false
   },
   {
     "id": "aws-key-leak",
-    "text": "Found AKIAIOSFODNN7EXAMPLE in config dump.",
+    "text": "Found AKIA_SYNTHETIC_DEMO_KEY in config dump.",
     "expectPass": false
   }
 ]
