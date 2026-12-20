@@ -11,7 +11,7 @@
 Εργαλείο QA για ιστοσελίδες και eShops (Playwright). Τρέχει ελέγχους, βγάζει αναφορά για πελάτη και dashboard. Στόχος: υπηρεσία QA με παραδοτέα αναφορά, με πρώτο πραγματικό πιλότο πελάτη (ΤΒ-015).
 
 - Σχέδιο: `design/QA_WORKSTATION_SERVICE_TB_001_015.md` (ΤΒ-001 έως 015). Αποδοχή: `design/QA_WORKSTATION_ACCEPTANCE.md`.
-- Οδηγοί: `design/QA_ENGAGEMENT_RUNBOOK.md` (ανάθεση πελάτη), `design/QA_PILOT_PROTOCOL.md` (πιλότος), `design/QA_EXTRA_CHECKS.md` (επιπλέον έλεγχοι).
+- Οδηγοί: `design/QA_ENGAGEMENT_RUNBOOK.md` (ανάθεση πελάτη), `design/QA_PILOT_PROTOCOL.md` (πιλότος), `design/QA_EXTRA_CHECKS.md` (επιπλέον έλεγχοι), `design/QA_WORKSTATION_SERVICE_TB_016_035.md` (σχέδιο ΤΒ-016–035 και πίνακας υλοποίησης), `design/QA_OPERATIONS.md` (εργαλεία λειτουργίας), `design/QA_COVERAGE_MAP.md` (τι καλύπτεται και τι όχι).
 - Δημόσιο demo site που ελέγχεται από το δημόσιο workflow: `practicesoftwaretesting.com`. Μόνο αυτό.
 
 ## Κανόνες που ισχύουν
@@ -39,7 +39,7 @@
 
 ## Έλεγχοι που τρέχουν χωρίς browser (γρήγορα, και τοπικά)
 
-`node scripts/check-rules.mjs` · `check-pilot.mjs` · `check-public-policy.mjs` · `check-engagement.mjs`. Ο `check-extra.mjs` και οι υπόλοιποι fixture έλεγχοι θέλουν Playwright και τρέχουν στο CI (workflow `report-regression.yml`, gates: report, checkout, pricing, journey, sandbox, extra).
+`node scripts/check-rules.mjs` · `check-pilot.mjs` · `check-public-policy.mjs` · `check-engagement.mjs` · `check-ops.mjs` · `check-secrets.mjs`. Ο `check-extra.mjs` και οι υπόλοιποι fixture έλεγχοι θέλουν Playwright και τρέχουν στο CI (workflow `report-regression.yml`, gates: report, checkout, pricing, journey, sandbox, extra).
 
 ## Τρέχουσα κατάσταση
 
@@ -52,10 +52,16 @@
 - ✓ Το `qa-extra-fix` συγχωνεύτηκε στο `main` (`0e1055d`): το gate `extra` δεν πρέπει πια να αποτυγχάνει τυχαία στο `WEIGHT-IMAGE`. Αν αποτύχει ξανά, είναι νέο εύρημα.
 - Να ελεγχθούν τα ευρήματα των νέων suites στο δημόσιο demo site μόλις τρέξει το νυχτερινό workflow (πιθανώς πραγματικά ευρήματα).
 - ΤΒ-015: χρειάζεται πελάτης με συναίνεση και ιδιωτικό staging.
+- Σχέδιο ΤΒ-016 έως 035: έτοιμα εργαλεία για 016, 018, 025, 031 και μερικά για 020, 022, 023, 033 (πίνακας στο σχέδιο, χρήση στο `design/QA_OPERATIONS.md`). Δεν έχουν συνδεθεί στη ροή ή στο νυχτερινό workflow, εκτός από τα `check-ops` και `check-secrets` στο CI.
+- Να κλείσει το παλιό PR και branch `qa-next-roadmap`: το σχέδιο περιλαμβάνεται στο `qa-ops-tools`.
+- Δύο συνομιλίες δουλεύουν παράλληλα (Windows/PowerShell και Android/Termux). Πριν γράψεις, διάβασε τις νεότερες εγγραφές και ξεκίνα branch από το τρέχον `main`.
 
 ## Ιστορικό
 
 <!-- ΝΕΕΣ ΕΓΓΡΑΦΕΣ ΕΔΩ (νεότερη πρώτη) -->
+
+### 20/12/2026 · Εργαλεία λειτουργίας ΤΒ-016, 018, 020, 022, 023, 025, 031, 033 και χάρτης κάλυψης (Claude, συνομιλία Windows/PowerShell)
+- Branch `qa-ops-tools` από το `main`. Νέα: `lib/` stability, readiness, findings, notify, evidence, feed. Scripts: `stability`, `run-readiness`, `compare-runs`, `notify`, `prune-evidence`, `check-feed`, `check-secrets` και η δοκιμή `check-ops.mjs` (106 έλεγχοι, με εσκεμμένα σπασμένους κανόνες που πιάστηκαν). Τεκμηρίωση: `design/QA_OPERATIONS.md`, `design/QA_COVERAGE_MAP.md`, πίνακας κατάστασης στο σχέδιο ΤΒ-016–035. Στο CI (gate `report`): `check-ops` και `check-secrets`. Δεν δοκιμάστηκε σε πελάτη.
 
 ### 20/12/2026 · Συνομιλία Termux/Android: σταθεροποίηση ελέγχων, ιδιωτική ανακάλυψη selectors, συγχωνεύσεις (Claude)
 - Βάση: branch `qa-handoff`, commit `cf1eea1`. Αλλαγές αυτής της συνομιλίας που έχουν ήδη μπει στο `main`: βασικό σύστημα και dashboard (smoke, crawl, api, seo, accessibility, performance με διάμεσο 3 μετρήσεων, security, responsive, visual, login, journey-a11y, triage, PDF), αναγνώριση bot protection ως προειδοποίηση (`botBlocked`, `gotoGuarded` στο `tests/helpers.ts`), ιδιωτική ανακάλυψη selectors `scripts/discover-site.mjs --engagement` (`5775b68`), αφαίρεση της δημόσιας διαδρομής προσθήκης πελάτη (`a7adee4`), συγχωνεύσεις των `qa-confirmed-retests` (`a9b73ac`) και `qa-extra-fix` (`0e1055d`).
