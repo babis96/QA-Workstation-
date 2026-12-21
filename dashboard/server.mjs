@@ -117,6 +117,55 @@ const server = http.createServer((req, res) => {
     res.end(JSON.stringify({ history: hist }));
     return;
   }
+  const latestMatch = url.pathname.match(/^\/api\/clients\/([^/]+)\/latest$/);
+  if (latestMatch) {
+    const slug = latestMatch[1];
+    if (!validSlug(slug)) return json(res, 400, { error: 'invalid_slug' });
+    const report = loadReport(engDir, slug);
+    if (!report) return json(res, 404, { error: 'NO DATA / BLOCKED' });
+    return json(res, 200, {
+      slug,
+      contract: report.contract,
+      hasImage: !!report.image
+    });
+  }
+  const bugsMatch = url.pathname.match(/^\/api\/clients\/([^/]+)\/bugs$/);
+  if (bugsMatch) {
+    const slug = bugsMatch[1];
+    if (!validSlug(slug)) return json(res, 400, { error: 'invalid_slug' });
+    const report = loadReport(engDir, slug);
+    if (!report) return json(res, 404, { error: 'NO DATA / BLOCKED', bugs: [] });
+    const bugs = (report.contract.checks || [])
+      .filter(c => c.status === 'FAIL' || c.status === 'WARN' || c.severity === 'BLOCKER' || c.severity === 'CONDITION')
+      .map(c => ({
+        id: c.id || c.name || 'UNKNOWN',
+        status: c.status,
+        severity: c.severity || (c.status === 'FAIL' ? 'BLOCKER' : 'CONDITION'),
+        observation: c.observation || '',
+        retestCmd: '.\qa.ps1 retest -Client ' + slug
+      }));
+    return json(res, 200, { slug, bugs, total: bugs.length });
+  }
+  const exportMatch = url.pathname.match(/^\/api\/clients\/([^/]+)\/export$/);
+  if (exportMatch && req.method === 'POST') {
+    const slug = exportMatch[1];
+    if (!validSlug(slug)) return json(res, 400, { error: 'invalid_slug' });
+    const report = loadReport(engDir, slug);
+    if (!report) return json(res, 404, { error: 'NO DATA / BLOCKED' });
+    if (!report.contract.exportAllowed) {
+      return json(res, 409, {
+        error: 'EXPORT_BLOCKED',
+        blockers: report.contract.blockers || [],
+        policyDecision: report.contract.policyDecision
+      });
+    }
+    const html = renderReport(report);
+    res.writeHead(200, {
+      'content-type': 'text/html; charset=utf-8',
+      'content-disposition': 'attachment; filename="QA-Audit-Report-' + slug + '.html"'
+    });
+    return res.end(html);
+  }
   if (url.pathname === '/api/clients') {
     return json(res, 200, { clients: listClients() });
   }
