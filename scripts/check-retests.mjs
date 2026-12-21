@@ -47,3 +47,13 @@ for(const [rows,code] of [[[],2],[[{id:'X',browser:'chromium',status:'PASS'}],2]
  prior={...prior,rows,context};
 }
 console.log('PASS lifecycle, scope, pending retests, summary rejection and reopening');
+
+import {resolveClientSecret} from '../lib/client-secrets.cjs';
+for(const expiresAt of [1700000000000,new Date(1700000000000),'2023-11-14T22:13:20.000Z']){
+ const auditLog=[];
+ const config={clientId:'alpha',secretName:'fixture',store:{alpha:{fixture:{value:'private-sample',expiresAt}}},auditLog};
+ assert.ok(resolveClientSecret({...config,now:1699999999999}).ok);
+ assert.equal(resolveClientSecret({...config,now:1700000000000}).code,'SECRET_EXPIRED');
+ assert.equal(resolveClientSecret({...config,clientId:'beta',now:1699999999999}).code,'SECRET_UNAVAILABLE');
+ assert.ok(!JSON.stringify(auditLog).includes('private-sample'));
+}

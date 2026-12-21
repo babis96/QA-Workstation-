@@ -11,15 +11,15 @@ param(
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $false
 if ($Cancel) { exit 130 }
-$node = Get-Command node -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+$runtime = if ($env:OS -eq 'Windows_NT') { 'node.exe' } else { 'node' }
 $hub = Join-Path $PSScriptRoot 'scripts/qa-hub.mjs'
-if (-not $node -or -not (Test-Path -LiteralPath $hub)) {
-  [Console]::Error.WriteLine('Incomplete installation. Check Node.js and scripts/qa-hub.mjs.')
+if (-not [System.IO.File]::Exists($hub)) {
+  [Console]::Error.WriteLine("Incomplete installation. Missing $hub")
   exit 2
 }
 $argvHub = @($hub,$Command,$TimeoutSeconds.ToString())
 if ($Slug) { $argvHub += $Slug }
 if ($Value) { $argvHub += $Value }
 if ($Apply) { $argvHub += '--apply' }
-& $node.Source @argvHub
+try { & $runtime @argvHub } catch { [Console]::Error.WriteLine($_.Exception.Message); exit 2 }
 exit $LASTEXITCODE
