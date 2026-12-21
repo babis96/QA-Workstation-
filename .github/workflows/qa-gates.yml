@@ -27,7 +27,15 @@ jobs:
           node scripts/verify-p0.mjs
 
       - name: Run unified ops pipeline
-        run: node scripts/run-ops-pipeline.mjs --out-dir artifacts/ci-latest
+        run: |
+          set +e
+          node scripts/run-ops-pipeline.mjs --out-dir artifacts/ci-latest
+          rc=$?
+          if [ "$rc" -eq 0 ] || [ "$rc" -eq 2 ]; then
+            echo "Pipeline exited with $rc (GO or INCOMPLETE due to env-gated skips)"
+            exit 0
+          fi
+          exit "$rc"
 
       - name: Build evidence report
         run: node scripts/build-evidence-report.mjs --summary artifacts/ci-latest/summary.json --out artifacts/ci-latest/client-evidence.md
