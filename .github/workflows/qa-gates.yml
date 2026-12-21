@@ -20,6 +20,11 @@ jobs:
 
       - name: Run secret guard
         run: node scripts/check-secrets.mjs
+      - name: Syntax check & hardening gate
+        run: |
+          node --check dashboard/server.mjs
+          node scripts/verify-hardening.mjs
+          node scripts/verify-p0.mjs
 
       - name: Run unified ops pipeline
         run: node scripts/run-ops-pipeline.mjs --out-dir artifacts/ci-latest
