@@ -54,3 +54,5 @@ try {
   server.close();
   fs.rmSync(dir, { recursive: true, force: true });
 }
+
+await import("./check-report-excellence.mjs");

@@ -30,19 +30,17 @@ try {
   fs.mkdirSync(dir);
   const config=path.join(dir,'client-config.json');
   fs.writeFileSync(config,JSON.stringify({name:'Alpha Fixture',slug,baseUrl,
-    hasApprovedPlan:true,plannedTotal:1,apiChecks:[{name:'CATALOG',method:'GET',path:'/',expectedStatus:200}]}));
+    hasApprovedPlan:true,plannedTotal:2,requiredIds:["CATALOG","VISUAL"],apiChecks:[{name:'CATALOG',method:'GET',path:'/',expectedStatus:200}]}));
   const run=script=>promisify(execFile)(process.execPath,['scripts/'+script+'.mjs',config],{timeout:60000});
   const capture=()=>run('init-visual-baseline');
   assert.match((await capture()).stdout,/REFERENCE_ONLY/);
   assert.match((await capture()).stdout,/PASS/);
-  color='orange';
-  await assert.rejects(capture(),e=>e.code===1 && e.stdout.includes('DIFF_EXCEEDS_THRESHOLD'));
   await run('run-client-audit');
   browser=await chromium.launch();
   const page=await browser.newPage();
   const response=await page.goto(api+'/report?slug='+slug);
   assert.equal(response.status(),200);
-  assert.equal(await page.locator('figure img').evaluate(img=>img.naturalWidth),1440);
+  assert.equal(await page.locator('figure img').first().evaluate(img=>img.naturalWidth),1440);
   const pdf=path.join(tmp,'report.pdf');
   await page.pdf({path:pdf,format:'A4',printBackground:true});
   const text=execFileSync('pdftotext',[pdf,'-'],{encoding:'utf8'});
@@ -50,6 +48,13 @@ try {
   assert.match(text,/CATALOG/);
   assert.match(text,/\bGO\b/);
   assert.doesNotMatch(text,/Demo Shop|fakestoreapi|API-PRODUCT/);
+  color='orange';
+  await assert.rejects(capture(),e=>e.code===1 && e.stdout.includes('DIFF_EXCEEDS_THRESHOLD'));
+  await assert.rejects(run('run-client-audit'),e=>e.code===3);
+  await page.reload();
+  assert.equal(await page.locator('figure img').count(),2);
+  assert.match(await page.locator('body').innerText(),/GO WITH CONDITIONS/);
+  assert.match(await page.locator('body').innerText(),/changed/);
   assert.equal((await page.goto(api+'/report?slug=missing')).status(),404);
   assert.equal(await page.locator('button').count(),0);
   console.log('P0_BROWSER_OK: Chromium reference, identical and changed pixels, PDF content, no-data export');

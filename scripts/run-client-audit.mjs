@@ -1,3 +1,4 @@
+import {archiveRun, cleanPath, evidenceContext} from '../dashboard/report-evidence.mjs';
 import { randomUUID } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -10,6 +11,8 @@ if (!cfgPath || !fs.existsSync(cfgPath)) { console.error('Usage: node scripts/ru
 const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
 const outDir = path.join(path.dirname(cfgPath), 'reports');
 fs.mkdirSync(outDir, { recursive: true });
+let prior;
+try { prior=JSON.parse(fs.readFileSync(path.join(outDir,'client-summary.json'),'utf8')); } catch {}
 // An interrupted rerun must never leave the previous result marked as current.
 fs.writeFileSync(path.join(outDir,'client-summary.json'),JSON.stringify({rows:[],decision:'INCOMPLETE'}));
 fs.rmSync(path.join(outDir,'CLIENT_REPORT.md'),{force:true});
@@ -75,10 +78,35 @@ if (fs.existsSync(path.join(visual,'reference.json'))) {
   if (ref.slug===cfg.slug && ref.baseUrl===cfg.baseUrl &&
       ref.hash===digest(fs.readFileSync(path.join(visual,'desktop-home.png')))) referenceHash=ref.hash;
 }
+const routes = {'HEALTH':cfg.healthPath,'API-404':cfg.checks?.notFound,'API-PRODUCT':cfg.checks?.product,'API-LIST':cfg.checks?.list};
+for (const row of rows) {
+  const spec = cfg.apiChecks?.find(x=>(x.name || x.path)===row.id);
+  const route=spec?.path ?? routes[row.id];
+  if (typeof route==='string') row.path=cleanPath(route,cfg.baseUrl);
+  if (row.path) row.method='GET';
+  if (spec) {
+    row.expected='HTTP '+spec.expectedStatus;
+    for(const k of ['owner','effort','due','title','steps','impact','close']) if(spec[k]) row[k]=spec[k];
+  }
+}
+let visualComparison;
+const comparisonFile=path.join(visual,'comparison.json');
+if (referenceHash && fs.existsSync(comparisonFile)) {
+  const pair=JSON.parse(fs.readFileSync(comparisonFile));
+  const candidateFile=path.join(visual,'candidate.png');
+  if (pair.baseline.hash===referenceHash && pair.candidate.slug===cfg.slug &&
+      pair.candidate.baseUrl===cfg.baseUrl && fs.existsSync(candidateFile) &&
+      digest(fs.readFileSync(candidateFile))===pair.candidate.hash) {
+    visualComparison=pair;
+    const status=pair.comparison.status==='PASS'?'PASS':pair.comparison.canCompare?'WARN':'ERROR';
+    rows.push({id:'VISUAL',status,level:status==='PASS'?'HEALTHY':'CONDITION',
+      details:pair.comparison.status,impact:'Review the recorded page changes before replacing the reference.'});
+  }
+}
 const blockers = rows.filter(r => r.level === 'BLOCKER').length;
 const conditions = rows.filter(r => r.level === 'CONDITION').length;
 const summary = {slug:cfg.slug,client:cfg.name,baseUrl:cfg.baseUrl,runId:randomUUID(),
-  timestamp:new Date().toISOString(),rows,blockers,conditions,referenceHash,
+  timestamp:new Date().toISOString(),rows,blockers,conditions,referenceHash,visualComparison,context:evidenceContext(cfg,rows,prior),
   hasApprovedPlan:cfg.hasApprovedPlan===true,plannedTotal:cfg.plannedTotal,requiredIds:cfg.requiredIds};
 const contract = evaluateReportContract({...summary,clientName:cfg.name});
 const decision = summary.decision = contract.policyDecision;
@@ -89,6 +117,7 @@ if (!contract.exportAllowed) {
   console.error('Audit blocked:',contract.blockers.join(', '));
   process.exit(2);
 }
+archiveRun(outDir,summary);
 fs.writeFileSync(path.join(outDir, 'client-summary.json'), JSON.stringify(summary, null, 2) + '\n', 'utf8');
 const md = ['# Client Audit: ' + cfg.name, '', '- **Decision:** **' + decision + '**', '- **Blockers:** ' + blockers + ' | **Conditions:** ' + conditions, '', '|ID|Status|Impact|HTTP|ms|Details|','|---|---|---|---:|---:|---|',...rows.map(r => '|'+r.id+'|**'+r.status+'**|'+r.level+'|'+r.http+'|'+r.ms+'|'+r.details+'|')].join('\n');
 fs.writeFileSync(path.join(outDir, 'CLIENT_REPORT.md'), md + '\n', 'utf8');

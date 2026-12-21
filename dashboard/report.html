@@ -1,177 +1,74 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QA Audit Report</title>
+<title>{{title}} • QA audit</title>
 <style>
-  @page { size: A4 portrait; margin: 0; }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: "Noto Sans", "Segoe UI", Arial, sans-serif;
-    color: #243447;
-    background: #eef2f5;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-  .toolbar {
-    position: sticky; top: 0; z-index: 10;
-    display: flex; justify-content: space-between; align-items: center;
-    background: #14243b; color: #fff; padding: 10px 20px;
-    font-size: 13px;
-  }
-  .toolbar button {
-    background: #075f63; color: #fff; border: 0; border-radius: 6px;
-    padding: 7px 14px; font-weight: 600; cursor: pointer; margin-left: 8px;
-  }
-  .toolbar button.sec { background: #2c3e55; }
-  .sheet {
-    width: 210mm; min-height: 297mm; margin: 18px auto;
-    background: #fff; padding: 16mm 17mm 19mm 17mm;
-    position: relative; box-shadow: 0 6px 24px rgba(20,36,59,.12);
-    page-break-after: always; overflow: hidden;
-  }
-  .sheet:last-of-type { page-break-after: auto; }
-  @media print {
-    body { background: #fff; }
-    .toolbar { display: none; }
-    .sheet { margin: 0; box-shadow: none; }
-  }
-  .topbar {
-    display: flex; justify-content: space-between; align-items: center;
-    padding-bottom: 8px; border-bottom: 2px solid #075f63; margin-bottom: 18px;
-    font-size: 12px; font-weight: 700; letter-spacing: .04em; color: #14243b;
-  }
-  .topbar .right { color: #14243b; text-transform: uppercase; font-size: 11px; }
-  h1 {
-    margin: 0 0 6px; font-size: 34px; line-height: 1.12; color: #14243b;
-    letter-spacing: -.02em;
-  }
-  .meta { font-size: 13px; color: #475569; margin-bottom: 18px; }
-  .decision-band {
-    display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; align-items: center;
-    background: #e9f1f4; border-left: 5px solid #075f63; padding: 16px 18px;
-    margin-bottom: 18px;
-  }
-  .decision-band .headline { font-size: 19px; font-weight: 700; color: #14243b; line-height: 1.25; }
-  .decision-band .verdict { border-left: 1px solid #cbd5e1; padding-left: 18px; }
-  .decision-band .status { font-size: 18px; font-weight: 800; color: #854d0e; letter-spacing: .02em; }
-  .decision-band .approval { font-size: 12.5px; color: #475569; margin-top: 3px; }
-  .counts {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
-    padding: 12px 0; border-bottom: 1px solid #cbd5e1; text-align: center;
-  }
-  .counts .c { border-right: 1px solid #cbd5e1; }
-  .counts .c:last-child { border-right: 0; }
-  .counts .num { font-size: 34px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
-  .counts .lbl { font-size: 12px; font-weight: 700; letter-spacing: .06em; margin-top: 4px; }
-  .pass { color: #166534; }
-  .warn { color: #854d0e; }
-  .fail { color: #991b1b; }
-  .cov-note { font-size: 11.5px; color: #475569; margin: 8px 0 22px; }
-  .sec-title {
-    display: flex; align-items: baseline; gap: 10px;
-    font-size: 20px; font-weight: 800; color: #14243b; margin: 0 0 12px;
-  }
-  .sec-title .idx { color: #075f63; font-family: "Noto Sans Mono", monospace; }
-  .actions { border-top: 1px solid #cbd5e1; margin-bottom: 22px; }
-  .action-row {
-    display: grid; grid-template-columns: 1fr auto; gap: 16px;
-    padding: 11px 0; border-bottom: 1px solid #cbd5e1; align-items: start;
-  }
-  .action-row .t { font-size: 13.5px; font-weight: 700; color: #14243b; }
-  .action-row .d { font-size: 12.5px; color: #475569; margin-top: 2px; }
-  .action-row .r { font-size: 12px; color: #334155; font-weight: 600; white-space: nowrap; }
-  .scope-grid {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 18px;
-  }
-  .scope-box { border-left: 3px solid #cbd5e1; padding-left: 12px; }
-  .scope-box h4 { margin: 0 0 5px; font-size: 13px; color: #14243b; }
-  .scope-box p { margin: 0; font-size: 12.5px; line-height: 1.45; color: #334155; }
-  .next-band {
-    background: #d8eeec; padding: 12px 16px; display: flex; gap: 14px; align-items: center;
-    font-size: 13px; color: #14243b;
-  }
-  .next-band strong { color: #075f63; font-size: 14px; white-space: nowrap; padding-right: 14px; border-right: 1px solid #075f63; }
-  table { width: 100%; border-collapse: collapse; margin-bottom: 8px; font-size: 12px; }
-  th {
-    background: #dce6ec; color: #14243b; text-align: left; padding: 8px 9px;
-    font-weight: 700; border-bottom: 1px solid #94a3b8;
-  }
-  td { padding: 8px 9px; border-bottom: 1px solid #cbd5e1; vertical-align: top; }
-  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .mono { font-family: "Noto Sans Mono", monospace; font-size: 11.5px; }
-  .table-note { font-size: 11px; font-style: italic; color: #475569; margin: 4px 0 22px; }
-  .finding-head {
-    display: flex; justify-content: space-between; align-items: baseline;
-    margin-bottom: 8px;
-  }
-  .finding-meta { font-family: "Noto Sans Mono", monospace; font-size: 11.5px; font-weight: 700; color: #854d0e; }
-  .finding-block { padding: 10px 0 14px; border-bottom: 1px solid #cbd5e1; margin-bottom: 20px; }
-  .finding-block h5 { margin: 8px 0 2px; font-size: 12.5px; color: #14243b; }
-  .finding-block p { margin: 0; font-size: 12.5px; color: #334155; line-height: 1.45; }
-  .visual-grid { display: grid; grid-template-columns: 1.85fr 1fr; gap: 16px; align-items: start; }
-  .shot-frame { border: 1px solid #cbd5e1; background: #fff; height: 64mm; max-height: 64mm; width: 100%; overflow: hidden; display: block; }
-  .shot-frame img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
-  .shot-meta { border-left: 1px solid #cbd5e1; padding-left: 14px; font-size: 12.5px; color: #334155; line-height: 1.5; }
-  .shot-meta strong { color: #14243b; display: block; margin-bottom: 4px; }
-  .footer {
-    position: absolute; left: 17mm; right: 17mm; bottom: 10mm;
-    padding-top: 7px; border-top: 2px solid #075f63;
-    display: flex; justify-content: space-between;
-    font-size: 11px; color: #334155; font-variant-numeric: tabular-nums;
-  }
-</style>
-<style>
-.sheet { height:auto; overflow:visible; overflow-wrap:anywhere }
-tr, .action-row, figure { break-inside:avoid }
-thead { display:table-header-group }
-table { table-layout:fixed }
-td:last-child, th:last-child {width:34%}
-figure {margin:12px 0}
-figure img {max-width:100%;max-height:70mm}
-@media print {
- @page { margin:14mm 17mm }
- .sheet {width:auto; min-height:0; display:block; padding:0}
- .footer {position:static;margin-top:8mm}
-}
+@page{size:A4;margin:16mm 17mm 18mm;
+ @bottom-left{content:"QA WORKSTATION     /     CONFIDENTIAL";font:8pt Arial;color:#44566a}
+ @bottom-right{content:counter(page) "   /   " counter(pages);font:bold 9pt Arial;color:#14334a}}
+*{box-sizing:border-box}
+body{margin:0;color:#22374c;background:#e6edf0;font:10.7pt/1.44 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;print-color-adjust:exact}
+main{max-width:210mm;margin:auto}
+.sheet{padding:16mm 17mm;background:white;margin:18px auto;break-before:page}
+.sheet:first-child{break-before:auto}
+nav,header,.line,.status,.split{display:flex;align-items:center;justify-content:space-between;gap:14px}
+nav{background:#102941;color:white;padding:12px 5%}
+button{color:white;background:#096761;border:1px solid #98d7ce;padding:9px 16px;border-radius:4px;cursor:pointer}
+header{border-bottom:2px solid #0a706b;padding-bottom:10px;color:#0b605e;font-size:9pt;letter-spacing:1.2px;font-weight:bold;text-transform:uppercase}
+.brand{font-size:12pt;color:#112d46;letter-spacing:-.3px;text-transform:none}
+.brand:before{content:"";display:inline-block;width:11px;height:7px;border:solid #08756b;border-width:0 0 4px 4px;transform:rotate(-45deg);margin:0 9px 3px 1px}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3,strong{color:#102941}
+h1{font-size:30pt;line-height:1.08;letter-spacing:-1.3px;margin:21px 0 7px}
+h2{font-size:15pt;letter-spacing:-.45px;margin:21px 0 9px;break-after:avoid}
+h2 span{font-size:10pt;color:#096761;letter-spacing:1px;margin-right:10px}
+h3{font-size:11pt;margin-bottom:4px;break-after:avoid}
+small,.meta,figcaption{font-size:9.5pt;color:#495c70}
+.meta{margin-bottom:18px}
+.status{background:#edf4f6;padding:20px;border-left:4px solid #0a706b;align-items:flex-start}
+.status>div:first-child{flex:1}
+.status b{display:block;font-size:14pt;line-height:1.22;color:#122f47;margin-bottom:6px}
+.status>div:last-child{max-width:42%;text-align:right}
+.status .verdict{font-size:13pt;font-weight:bold}
+.good{color:#136339}.warn{color:#884306}.bad{color:#a12929}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0 12px}
+.stats div{text-align:center;border-right:1px solid #ccd7de;font-size:9pt;font-weight:bold;letter-spacing:1px}
+.stats div:last-child{border:0}
+.stats b{display:block;font-size:23pt;line-height:1.19}
+.cover{border-block:1px solid #c7d6de;padding:9px 0}
+.action{display:grid;grid-template-columns:1fr 26%;gap:12px;padding:16px 0;border-top:1px solid #cad6db;break-inside:avoid}
+.action aside{text-align:right;font-size:9.5pt}
+.action aside strong{display:block}
+a{color:#075f63;text-decoration:underline}
+.split{align-items:flex-start}
+.split>div{flex:1}
+.split>div+div{padding-left:16px;border-left:1px solid #cbd7dd}
+.callout{background:#e2f3ef;border-left:3px solid #077167;padding:13px 15px;margin-top:18px;break-inside:avoid}
+.callout strong{color:#075e59;margin-right:8px}
+footer{border-top:1px solid #08756b;margin-top:19px;padding-top:8px;color:#495c70;font-size:9pt}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:9.5pt}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #ccd8df;vertical-align:top}
+th{background:#e5edf1;color:#142e45}
+tr,figure,.ticket,.split{break-inside:avoid}
+.num{text-align:right}
+.note{font-size:9.5pt;margin-top:9px;color:#44566a}
+.ticket{padding:12px 0;border-top:1px solid #b9cdd5}
+.ticket p{margin:5px 0}
+.tag{color:#075f63;font-weight:bold;font-size:9pt;letter-spacing:.5px}
+figure img{display:block;max-width:100%;max-height:110mm;margin:10px auto}
+.action a{font-size:11.5pt;text-decoration-thickness:1px;text-underline-offset:3px}
+.action h3{margin-bottom:7px}
+.action aside{padding-top:2px}
+.sheet:first-child h2{margin-top:27px}
+.ticket .tag{margin-bottom:3px}
+@media print and (monochrome){.status,.callout{border:1px solid black}}
+section:target{outline:2px solid #08756b}
+@media print{body{background:white}nav{display:none}.sheet{margin:0;padding:0}main{max-width:none}}
+@media screen and (max-width:650px){.sheet{padding:16px}.split,.status,nav{display:block}.status>div:last-child{max-width:100%;text-align:left;margin-top:10px}.split>div+div{padding:10px 0;border:0}table{font-size:9pt}th,td{padding:5px 2px}.stats div{font-size:8pt;letter-spacing:0}}
 </style></head>
 <body>
-<div class="toolbar"><strong>QA Workstation</strong><div>
-<button id="save">Download HTML</button>
-<button onclick="window.print()">Print / Save PDF</button></div></div>
-<section class="sheet">
-<div class="topbar"><strong>✓ QA Workstation</strong><span>Release readiness</span></div>
-<h1>{{name}}<br>API &amp; website audit</h1>
-<div class="meta">{{url}} · Measured {{time}} · {{run}}</div>
-<div class="decision-band"><div class="headline">{{completed}} checks completed · {{pending}} unresolved<br>{{reason}}</div>
-<div class="verdict"><div class="status">{{decision}}</div><div class="approval">{{approval}}</div></div></div>
-<div class="counts">
-<div class="c"><div class="num pass">{{pass}}</div>PASS</div>
-<div class="c"><div class="num warn">{{warn}}</div>WARN</div>
-<div class="c"><div class="num fail">{{fail}}</div>FAIL</div></div>
-<div class="cov-note">{{coverage}}</div>
-<h2 class="sec-title">01 · Priority actions</h2>
-{{actions}}
-<h2 class="sec-title">02 · Scope and next steps</h2>
-<p>Recorded checks · {{scope}}</p>
-<p>Only the checks listed here are documented. Other workflows remain unverified.</p>
-<div class="next-band"><strong>Next step</strong> {{reason}}</div>
-<div class="footer">Confidential · {{id}} · {{run}}</div>
-</section>
-<section class="sheet">
-<div class="topbar"><strong>✓ QA Workstation</strong><span>Technical evidence</span></div>
-<h1>Findings &amp; evidence</h1>
-<h2 class="sec-title">03 · Check results</h2>
-<table><thead><tr><th>Check</th><th>Result</th><th>HTTP</th><th>Time (ms)</th><th>Observation</th></tr></thead>
-<tbody>{{matrix}}</tbody></table>
-<h2 class="sec-title">04 · Verification</h2>
-{{verification}}
-<h2 class="sec-title">05 · Visual evidence</h2>
-{{image}}
-<div class="footer">Confidential · {{id}} · {{run}}</div>
-</section>
+<nav><strong style="color:white">QA Workstation</strong><div><button id="save">Download HTML</button> <button onclick="window.print()">Print / Save PDF</button></div></nav>
+<main>{{pages}}</main>
 <script>
 document.querySelector('#save').onclick = () => {
   const a = document.createElement('a');
