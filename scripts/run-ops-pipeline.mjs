@@ -104,6 +104,8 @@ const summary = {
   timestamp: new Date().toISOString(),
   ...summarizeGates(results),
 };
+if (summary.failed > 0) summary.overallStatus = 'NO-GO';
+else if (summary.skipped > 0) summary.overallStatus = 'INCOMPLETE';
 
 fs.writeFileSync(path.join(outDir, 'summary.json'), JSON.stringify(summary, null, 2) + '\n', 'utf8');
 
