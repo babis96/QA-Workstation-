@@ -99,7 +99,7 @@ try {
     isLoopback,
     target: manifest.targetName,
     prodGuardWarning: isProdGuardWarning,
-    overallStatus: failed === 0 ? 'PASS' : 'FAIL',
+    overallStatus: results.length === 0 ? 'INCOMPLETE' : (failed === 0 ? 'PASS' : 'FAIL'),
     total: results.length,
     passed: results.length - failed,
     failed,
