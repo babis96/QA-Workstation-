@@ -12,25 +12,40 @@ assert.ok(fs.existsSync(a11yLibPath), 'Missing lib/a11y-consent.cjs');
 const a11yLib = require(a11yLibPath);
 assert.ok(a11yLib && typeof a11yLib === 'object', 'Invalid export in lib/a11y-consent.cjs');
 
-let axeAvailable = false;
-try {
-  await import('axe-core');
-  axeAvailable = true;
-} catch {
-  axeAvailable = false;
+const targetUrl = process.env.QA_TARGET_URL || '';
+if (!targetUrl) {
+  console.log(JSON.stringify({
+    gate: 'TB-042-a11y-audit',
+    standard: 'WCAG-2.2-AA',
+    a11yLibPresent: true,
+    targetUrlConfigured: false,
+    status: 'SKIP_ENV',
+    reason: 'QA_TARGET_URL not set (safe dry-run skip)',
+  }, null, 2));
+  process.exit(0);
 }
 
-const targetUrl = process.env.QA_TARGET_URL || '';
-const report = {
-  gate: 'TB-042-a11y-audit',
-  standard: 'WCAG-2.2-AA',
-  a11yLibPresent: true,
-  axeCoreAvailable: axeAvailable,
-  targetUrlConfigured: Boolean(targetUrl),
-  status: axeAvailable && targetUrl ? 'READY_TO_RUN' : 'SKIP_ENV',
-  reason: !axeAvailable
-    ? 'axe-core not installed in workspace (safe CI skip)'
-    : 'QA_TARGET_URL not set (safe dry-run skip)',
-};
+const { chromium } = await import('playwright');
+const { default: AxeBuilder } = await import('@axe-core/playwright');
 
-console.log(JSON.stringify(report, null, 2));
+const browser = await chromium.launch();
+try {
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  await page.goto(targetUrl, { waitUntil: 'domcontentloaded', timeout: 20000 });
+  const title = await page.title();
+  const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+  const report = {
+    gate: 'TB-042-a11y-audit',
+    standard: 'WCAG-2.2-AA',
+    url: targetUrl,
+    title,
+    passes: results.passes.length,
+    violationsCount: results.violations.length,
+    violations: results.violations.map(v => ({ id: v.id, impact: v.impact, nodes: v.nodes.length, help: v.help })),
+    status: results.violations.length === 0 ? 'PASS' : 'WARN',
+  };
+  console.log(JSON.stringify(report, null, 2));
+} finally {
+  await browser.close();
+}
