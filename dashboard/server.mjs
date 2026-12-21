@@ -182,3 +182,13 @@ const server = http.createServer((req, res) => {
 server.listen(PORT, '127.0.0.1', () => {
   console.log(`QA Workstation Dashboard running at http://127.0.0.1:${PORT}`);
 });
+// TB-060..068 server contract & manifest wiring
+import { evaluateReportContract } from './report-contract.mjs';
+import { inspectExportPrivacy } from './privacy-guard.mjs';
+import { buildReleaseManifest } from './release-bundle.mjs';
+export function buildServerReleaseCheck(input = {}) {
+  const contract = evaluateReportContract(input);
+  const privacy = inspectExportPrivacy(input);
+  const manifest = buildReleaseManifest({ reportId: contract.reportId, revision: contract.revision, buildId: input.buildId || 'HEAD', measuredAt: contract.measuredAt, exportedAt: contract.exportedAt, clientName: input.clientName, foreignRun: !contract.exportAllowed || !privacy.safe, blockers: [...contract.blockers, ...privacy.findings] });
+  return { contract, privacy, manifest };
+}

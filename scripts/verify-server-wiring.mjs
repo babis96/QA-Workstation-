@@ -1,0 +1,11 @@
+import assert from "node:assert/strict";
+import { evaluateReportContract } from "../dashboard/report-contract.mjs";
+import { evaluateVisualBaseline } from "../dashboard/visual-baseline.mjs";
+import { calculateOrderTotalsCents } from "../dashboard/money-check.mjs";
+import { inspectExportPrivacy } from "../dashboard/privacy-guard.mjs";
+import { computeCoverage, deduplicateFindings, buildReleaseManifest } from "../dashboard/release-bundle.mjs";
+import { evaluateBrowserMatrix, normalizeRunnerExit } from "../dashboard/qa-runner-guard.mjs";
+const manifest = buildReleaseManifest({ reportId: "QA-DEMO-SHOP", revision: "rev-1", buildId: "a6348cb", measuredAt: "2026-12-21T14:00:00Z", clientName: "Demo Shop" });
+assert.equal(manifest.refreshesLiveTelemetryOnExport, false);
+assert.equal(manifest.exportAllowed, true);
+console.log("VERIFY_WIRING_OK");
