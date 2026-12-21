@@ -18,6 +18,11 @@ if (cfg.healthPath) {
   if (!hp.ok) rows.push({ id: 'HEALTH', status: 'FAIL', level: 'BLOCKER', http: 0, ms: hp.ms, details: hp.err });
   else { const ok = hp.st >= 200 && hp.st < 300; rows.push({ id: 'HEALTH', status: ok ? 'PASS' : 'FAIL', level: ok ? 'HEALTHY' : 'BLOCKER', http: hp.st, ms: hp.ms, details: ok ? 'health-ok' : 'health-fail' }); }
 }
+cfg.checks = cfg.checks || {
+  product: (cfg.apiChecks && cfg.apiChecks[0] && cfg.apiChecks[0].path) || '/products/1',
+  list: '/products?limit=3',
+  notFound: '/products/999999'
+};
 const p1 = await hit(url(cfg.checks.product));
 if (!p1.ok) rows.push({ id: 'API-PRODUCT', status: 'FAIL', level: 'BLOCKER', http: 0, ms: p1.ms, details: p1.err });
 else { let ok = p1.st === 200; try { JSON.parse(p1.body); } catch { ok = false; } const miss = REQ.filter(k => !p1.h[k]); rows.push({ id: 'API-PRODUCT', status: !ok ? 'FAIL' : (miss.length ? 'WARN' : 'PASS'), level: !ok ? 'BLOCKER' : (miss.length ? 'CONDITION' : 'HEALTHY'), http: p1.st, ms: p1.ms, details: ok ? 'miss=' + (miss.join(',') || 'none') : 'bad-json' }); }

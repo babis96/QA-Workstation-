@@ -1,0 +1,11 @@
+import assert from "node:assert/strict";
+import { evaluateReportContract } from "../dashboard/report-contract.mjs";
+const d01 = evaluateReportContract({ slug: "demo-shop", clientName: "Demo Shop", hasApprovedPlan: false, checks: [{ id: "API-PRODUCT", status: "WARN", severity: "CONDITION" }, { id: "API-LIST", status: "PASS" }] });
+assert.equal(d01.policyDecision, "INCOMPLETE"); assert.equal(d01.acceptanceStatus, "Awaiting decision"); assert.equal(d01.exportAllowed, true);
+const d03 = evaluateReportContract({ slug: "demo-shop", clientName: "Demo Shop", checks: [] });
+assert.equal(d03.policyDecision, "INCOMPLETE"); assert.equal(d03.exportAllowed, false);
+const d10 = evaluateReportContract({ slug: "demo-shop", expectedSlug: "other-client", clientName: "Demo Shop", checks: [{ id: "API-LIST", status: "PASS" }] });
+assert.equal(d10.exportAllowed, false); assert.ok(d10.blockers.includes("CLIENT_RUN_MISMATCH"));
+const d04 = evaluateReportContract({ slug: "demo-shop", clientName: "Demo Shop", hasApprovedPlan: true, plannedTotal: 1, checks: [{ id: "CHK-1", status: "FAIL", severity: "BLOCKER" }] });
+assert.equal(d04.policyDecision, "NO-GO");
+console.log("VERIFY_REPORT_TB_OK");

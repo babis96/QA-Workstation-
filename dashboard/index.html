@@ -164,9 +164,9 @@
             <div style="color:var(--muted);font-size:13px;margin-top:4px;">${c.baseUrl} • Blockers: ${c.blockers ?? '-'} • Conditions: ${c.conditions ?? '-'}</div>
           </div>
           <div class="actions no-print">
-            <button onclick="runStream('/api/run/audit/${encodeURIComponent(c.slug)}')">Run Audit</button>
-            <button class="secondary" onclick="runStream('/api/run/baseline/${encodeURIComponent(c.slug)}')">Init Baseline</button>
-            <button class="secondary" onclick="window.print()">Print Report</button>
+            <button onclick="runStream('/api/run/audit/${encodeURIComponent(selected)}')">Run Audit</button>
+            <button class="secondary" onclick="runStream('/api/run/baseline/${encodeURIComponent(selected)}')">Init Baseline</button>
+            <button class="secondary" onclick="window.open('/report?slug=' + encodeURIComponent(selected), '_blank')">Print Report</button>
           </div>
         </div>
         <div class="grid2" style="margin-top:14px;">
