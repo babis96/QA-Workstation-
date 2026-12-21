@@ -1,0 +1,1 @@
+import fs from "fs";import path from "path";export const listScheduledClients=e=>fs.existsSync(e)?fs.readdirSync(e,{withFileTypes:true}).filter(d=>d.isDirectory()&&fs.existsSync(path.join(e,d.name,"client-config.json"))).map(d=>d.name):[];

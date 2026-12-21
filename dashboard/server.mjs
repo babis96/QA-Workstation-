@@ -1,3 +1,6 @@
+import { loadTestPlans } from '../scripts/test-plans.mjs';
+import { buildPortalView } from '../scripts/build-portal-view.mjs';
+import { listScheduledClients } from '../scripts/run-scheduler.mjs';
 import { validSlug } from './report-contract.mjs';
 import { loadReport, renderReport } from './report-view.mjs';
 import { execFileSync } from 'node:child_process';
@@ -224,6 +227,9 @@ const server = http.createServer((req, res) => {
     });
     return;
   }
+  const pm=url.pathname.match(/^\/api\/clients\/([^/]+)\/plans$/);if(pm){return validSlug(pm[1])?json(res,200,{slug:pm[1],plans:loadTestPlans(engDir,pm[1])}):json(res,400,{error:'invalid_slug'});}
+  const ptm=url.pathname.match(/^\/api\/clients\/([^/]+)\/portal$/);if(ptm){if(!validSlug(ptm[1]))return json(res,400,{error:'invalid_slug'});const rep=loadReport(engDir,ptm[1]);const bugs=(rep?.contract?.checks||[]).filter(c=>c.status==='FAIL'||c.status==='WARN');return json(res,200,buildPortalView(ptm[1],rep?.contract,bugs));}
+  if(url.pathname==='/api/scheduler/clients'){return json(res,200,{clients:listScheduledClients(engDir)});}
   return json(res, 404, { error: 'not_found' });
 });
 
