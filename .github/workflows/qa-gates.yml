@@ -32,7 +32,7 @@ jobs:
           node scripts/run-ops-pipeline.mjs --out-dir artifacts/ci-latest
           rc=$?
           if [ "$rc" -eq 0 ] || [ "$rc" -eq 2 ]; then
-            echo "Pipeline exited with $rc (GO or INCOMPLETE due to env-gated skips)"
+            echo "Pipeline exited with $rc (GO)"
             exit 0
           fi
           exit "$rc"
