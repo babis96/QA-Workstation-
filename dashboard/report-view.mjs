@@ -1,3 +1,4 @@
+import { inspectExportPrivacy } from './privacy-guard.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -30,24 +31,133 @@ export function loadReport(base, slug) {
             bytes.subarray(0,8).toString('hex') === '89504e470d0a1a0a') image = bytes;
       }
     }
-    return {contract,clientName,baseUrl,run:raw.runId || measuredAt,image};
+    const rows = raw.rows ?? raw.checks;
+    const context = raw.context ?? {};
+    if (!inspectExportPrivacy({text:JSON.stringify({rows,context,revision:contract.revision})}).safe) return null;
+    const checks = contract.checks.map((row,i)=>({...rows[i],...row}));
+    return {contract:{...contract,checks},clientName,baseUrl,run:raw.runId || measuredAt,image,context};
   } catch { return null; }
 }
 
-export function renderReport({contract:c,clientName,baseUrl,run,image}) {
-  const issues = c.checks.filter(row=>row.status !== 'PASS' || ['BLOCKER','CONDITION'].includes(row.severity));
-  const fields = {
-    name:clientName,url:baseUrl,time:c.measuredAt,run,id:c.reportId,
-    completed:c.completed,pending:c.counts.total-c.completed,reason:c.policyReason,
-    decision:c.policyDecision,approval:c.acceptanceStatus,coverage:c.coverageLabel,
-    scope:c.checks.map(r=>r.id).join(', '),...c.counts
+const e = escape;
+const heading = (number,label)=>`<h2><span>${number}</span>${e(label)}</h2>`;
+const tone = s => ['PASS','GO'].includes(s)?'good':['FAIL','NO-GO'].includes(s)?'bad':'warn';
+const text = (value,fallback='Not recorded')=>e(value ?? fallback);
+function observation(r) {
+  if (r.id==='API-PRODUCT' && r.observation.startsWith('miss=') && r.observation!=='miss=none')
+    return r.observation.slice(5).split(',').length+' headers absent';
+  if (/^items=\d+$/.test(r.observation)) return r.observation.slice(6)+' items returned';
+  if (r.observation==='404check') return 'Unknown ID response';
+  return r.observation || 'No detail recorded';
+}
+
+function finding(r) {
+  const exception = r.status !== 'PASS' || ['BLOCKER','CONDITION'].includes(r.severity);
+  const unknown = r.id==='API-404' && Number(r.http)===200 && !r.expected && r.observation==='404check';
+  if (!exception && !unknown) return null;
+  const headers = r.id==='API-PRODUCT' && r.observation.startsWith('miss=') && r.observation!=='miss=none';
+  const base = {
+    title:'Review '+r.id, owner:'QA owner', impact:'The effect on users has not been established.',
+    expected:'Confirm the agreed behavior for this check.',
+    steps:'Repeat the check under the same conditions and retain the evidence.',
+    close:'Record the expected and observed result on the corrected build.',
+    evidence:observation(r), kind:r.status==='FAIL'||r.severity==='BLOCKER'?'Blocker':r.status==='WARN'?'Warning':'Review'
   };
-  const markup = {
-    actions:issues.slice(0,3).map(r=>'<div class="action-row"><strong>'+escape(r.id)+'</strong><span>'+escape(r.observation || r.status)+'</span></div>').join('') || '<p>No recorded exceptions.</p>',
-    matrix:c.checks.map(r=>'<tr>'+[r.id,r.status,r.http,r.latencyMs,r.observation].map(v=>'<td>'+escape(v)+'</td>').join('')+'</tr>').join(''),
-    verification:issues.map(r=>'<p><b>'+escape(r.id)+'</b> · '+escape(r.severity || r.status)+' — Confirm the expected result and repeat this check on the target build.</p>').join('') || '<p>'+escape(c.policyReason)+'</p>',
-    image:image ? '<figure><img alt="Client reference capture" src="data:image/png;base64,'+image.toString('base64')+'"><figcaption>Reference only · '+image.readUInt32BE(16)+' × '+image.readUInt32BE(20)+' px</figcaption></figure>' : '<p>No verified reference attached to this run.</p>'
-  };
-  return fs.readFileSync(new URL('./report.html',import.meta.url),'utf8')
-    .replace(/\{\{(\w+)\}\}/g,(_,key)=>markup[key] ?? escape(fields[key]));
+  if (headers) Object.assign(base,{
+    title:'Review the product response headers',owner:'Platform owner',
+    impact:'The response lacks '+r.observation.slice(5).split(',').length+' checked headers. The effect depends on how clients consume this content.',
+    expected:'An agreed header policy for the actual response type.',
+    evidence:r.observation.slice(5).split(',').join(', ')+'.',
+    steps:'Repeat the product request. Record the content type and a redacted response header list.',
+    close:'Verify each applicable header or record an approved exception.'
+  });
+  if (unknown) Object.assign(base,{
+    kind:'Clarification',title:'Confirm the unknown-ID response',owner:'API owner',
+    impact:'Consumers may mistake a missing item for a valid product if they rely on status alone.',
+    expected:'The API contract must specify the status and response body for an unknown product.',
+    evidence:'HTTP 200 was recorded as PASS. The stored result does not include the response body.',
+    steps:'Request a confirmed absent ID. Compare the status and body with the published contract.',
+    close:'Record the agreed response and test it alongside a valid product ID.'
+  });
+  if (r.id==='SEO-META') Object.assign(base,{owner:'Website owner',title:'Review indexing requirements',close:'Verify each required metadata item on the public site.'});
+  return {...base,...Object.fromEntries(Object.keys(base).filter(k=>r[k]).map(k=>[k,r[k]])),row:r};
+}
+
+function matrix(checks) {
+  return `<table><colgroup><col style="width:24%"><col style="width:16%"><col style="width:12%"><col style="width:11%"><col></colgroup>
+  <thead><tr><th>Check</th><th>Result</th><th class="num">HTTP</th><th class="num">ms</th><th>Observation</th></tr></thead>
+  <tbody>${checks.map(r=>`<tr><td>${e(r.id)}</td><td class="${tone(r.status)}"><b>${e(r.status)}</b></td><td class="num">${e(r.http)}</td><td class="num">${e(r.latencyMs)}</td><td>${e(observation(r))}</td></tr>`).join('')}</tbody></table>`;
+}
+function ticket(f,i) {
+  const r=f.row;
+  return `<section class="ticket" id="finding-${i}"><div class="tag">${e(r.id)} · ${e(f.kind)} · ${e(f.owner)}</div>
+  <h3>${e(f.title)}</h3>
+  ${r.path?`<p><strong>Request</strong> ${text(r.method,'GET')} ${e(r.path)}</p>`:''}
+  <p><strong>Observed</strong> ${e(f.evidence)}</p>
+  <p><strong>Expected</strong> ${e(f.expected)}</p>
+  <p><strong>Retest</strong> ${e(f.steps)}</p>
+  <p><strong>Close when</strong> ${e(f.close)}</p>
+  <small>Due · ${text(r.due,'Unassigned')} &nbsp; / &nbsp; Effort · ${text(r.effort,'Not estimated')} &nbsp; / &nbsp; Impact · ${text(r.severity,'Review')||'Review'}</small></section>`;
+}
+const money=n=>Number.isSafeInteger(n)?(n/100).toFixed(2):'—';
+function supplemental(rows,context) {
+  const sections=[];
+  function table(title,fields,values) {
+    if(!values.length)return;
+    sections.push(`<h2>${e(title)}</h2><table><thead><tr>${fields.map(f=>'<th scope="col">'+e(f)+'</th>').join('')}</tr></thead>
+    <tbody>${values.map(row=>'<tr>'+row.map(v=>'<td>'+text(v,'—')+'</td>').join('')+'</tr>').join('')}</tbody></table>`);
+  }
+  table('Order reconciliation',['Check','Currency','Expected','UI','API','Order'],rows.filter(r=>r.money).map(r=>{
+    const m=r.money;
+    return [r.id,m.currency,money(m.expectedCents),money(m.uiCents),money(m.apiCents),money(m.orderCents)];
+  }));
+  table('Pricing rules',['Check','Qty','Coupon','VAT','Shipping','Threshold'],rows.filter(r=>r.money).map(({id,money:m})=>[id,m.quantity,m.coupon,money(m.vatCents),money(m.shippingCents),money(m.thresholdCents)]));
+  table('Browser coverage',['Flow','Browser','Device','Mode','Retries','Result'],rows.filter(r=>r.browser).map(r=>[r.flow||r.id,r.browser,r.device,r.simulatedMobile?'Emulated':r.mode,r.retries,r.status]));
+  table('Manual and accessibility evidence',['Check','Method','User task','Impact','Evidence'],rows.filter(r=>r.manual||r.accessibility).map(r=>[r.id,r.method,r.task,r.impact,r.evidence]));
+  table('Performance samples',['Check','Samples','Window','Median ms','p95 ms','Target ms'],rows.filter(r=>r.performance).map(({id,performance:p})=>[id,p.samples,p.window,p.medianMs,p.samples>=20?p.p95Ms:'Insufficient sample',p.targetMs]));
+  table('Retest register',['Issue','Previous build','Current build','State','Verifier','Evidence'],(context.retests||[]).map(r=>[r.id,r.previousBuild,context.build,r.state,r.reviewer,r.evidence]));
+  table('Recorded decisions',['Issue','Decision','Reviewer','Date','Expiry'],(context.approvals||[]).map(r=>[r.id,r.decision,r.reviewer,r.date,r.expiry]));
+  return sections.join('');
+}
+
+export function renderReport({contract:c,clientName,baseUrl,run,image,context={}}) {
+  const rows=c.checks;
+  const api=rows.every(r=>r.id.startsWith('API-'));
+  const findings=rows.map(finding).filter(Boolean).sort((a,b)=>Number(b.kind==='Blocker')-Number(a.kind==='Blocker'));
+  const {pass,warn,fail,total}=c.counts;
+  const measured=String(c.measuredAt).replace('T',' ').replace(/\.\d+Z$/,' UTC');
+  const verdict=c.policyDecision;
+  const summary=({GO:'The approved checks passed.', 'NO-GO':'Resolve release blockers first.',
+    'GO WITH CONDITIONS':'Review the open conditions.',INCOMPLETE:'Release readiness is unconfirmed.'})[verdict];
+  const shell=(label,content)=>`<article class="sheet"><header><span class="brand">QA Workstation</span><span>${e(label)}</span></header>
+    ${content}<footer>${e(c.reportId)} · ${e(c.revision)} &nbsp; / &nbsp; ${e(run)} &nbsp; / &nbsp; ${text(context.build,'Build not recorded')}</footer></article>`;
+  const actions=findings.slice(0,3).map((f,i)=>`<div class="action"><div><h3><a href="#finding-${i}">${e(f.title)}</a></h3>${e(f.impact)}</div>
+    <aside><strong>${e(f.owner)}</strong>${e(f.kind)}<br>${e(f.row.id)}</aside></div>`).join('');
+  const unknown=c.coverageLabel==='Planned coverage unknown';
+  let pages=shell('Release assessment',`
+    <h1>${e(clientName)}</h1><div class="meta">${api?'API audit':'Quality audit'} &nbsp; / &nbsp; ${e(baseUrl)} &nbsp; / &nbsp; ${e(measured)}</div>
+    <div class="status"><div><b>${summary}</b>${e(c.policyReason)}</div>
+    <div><div class="verdict ${tone(verdict)}">${verdict}</div><small>${e(c.acceptanceStatus)}</small></div></div>
+    <div class="stats">${[[pass,'PASS','good'],[warn,'WARN','warn'],[fail,'FAIL','bad'],[total-c.completed,'PENDING','']].map(([n,k,t])=>`<div class="${n?t:''}"><b>${n}</b>${k}</div>`).join('')}</div>
+    <div class="line cover"><strong>${c.completed} checks completed</strong><span>${e(c.coverageLabel)}</span></div>
+    ${heading('01','Priority actions')}
+    ${actions||'<p>No recorded exceptions.</p>'}
+    ${findings.length>3?'<p>Additional items in the register: '+(findings.length-3)+'</p>':''}
+    ${findings.length?'<p class="note">Roles are suggested unless assigned. Clarifications do not increase the warning count.</p>':''}
+    ${heading('02','Scope and limits')}
+    <div class="split"><div><h3>Recorded scope</h3>${e(context.scope || rows.slice(0,5).map(r=>r.id).join(', ')+(rows.length>5?' and '+(rows.length-5)+' more':''))}</div>
+    <div><h3>Outside the evidence</h3>${e(context.limits || (api?'Checkout, payment, mobile and browser behavior are not established by this API sample.':'Only the listed checks are documented.'))}</div></div>
+    <div class="callout"><strong>Next step</strong> ${unknown?'Agree the mandatory checks with the release owner and rerun the approved scope.':e(c.policyReason)}</div>`);
+  pages+=shell('Technical evidence',`<h1>Findings &amp; evidence</h1>
+    <div class="meta">${e(clientName)} &nbsp; / &nbsp; ${e(measured)}</div>
+    ${heading('03','Recorded results')}${matrix(rows)}
+    <p class="note">Times are individual observations. A single response cannot establish an SLA.</p>
+    ${heading('04','Verification register')}
+    ${findings.map(ticket).join('')||'<p>No exceptions recorded within the tested scope.</p>'}
+    ${!rows.some(r=>r.path)?'<p class="note">Exact request paths were not saved with this run. Record them during retest.</p>':''}
+    ${!image?'<p class="note">No verified visual reference was attached to this run.</p>':''}`);
+  const extra=supplemental(rows,context);
+  if(extra||image) pages+=shell('Supporting records',`<h1>Supporting records</h1>${extra}
+    ${image?`<figure><img alt="Reference capture for ${e(clientName)}" src="data:image/png;base64,${image.toString('base64')}"><figcaption>Reference only · ${image.readUInt32BE(16)} × ${image.readUInt32BE(20)} px</figcaption></figure>`:''}`);
+  return fs.readFileSync(new URL('./report.html',import.meta.url),'utf8').replace(/\{\{(title|pages)\}\}/g,(_,key)=>key==='pages'?pages:e(clientName));
 }
