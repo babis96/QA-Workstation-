@@ -114,6 +114,7 @@ try {
 
   console.log(JSON.stringify(report, null, 2));
   if (failed > 0) process.exit(1);
+  if (results.length === 0) process.exit(2);
 } finally {
   if (server) server.close();
 }
