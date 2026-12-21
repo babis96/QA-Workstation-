@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>QA Audit Executive Report</title>
+  <style>
+    :root {
+      --bg:#f1f5f9; --paper:#fff; --ink:#0f172a; --muted:#475569; --subtle:#94a3b8;
+      --border:#e2e8f0; --brand:#1e293b; --accent:#2563eb;
+      --go-bg:#ecfdf5; --go-ink:#065f46; --go-bd:#a7f3d0;
+      --warn-bg:#fffbeb; --warn-ink:#92400e; --warn-bd:#fde68a;
+      --fail-bg:#fef2f2; --fail-ink:#991b1b; --fail-bd:#fecaca;
+    }
+    * { box-sizing:border-box; font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+    body { margin:0; background:var(--bg); color:var(--ink); line-height:1.5; }
+    .toolbar {
+      position:sticky; top:0; z-index:20; display:flex; align-items:center; justify-content:space-between;
+      padding:12px 24px; background:#0f172a; color:#fff; border-bottom:1px solid #1e293b;
+    }
+    .toolbar button {
+      background:#10b981; color:#052e16; border:none; border-radius:8px; padding:8px 14px;
+      font-size:13px; font-weight:700; cursor:pointer;
+    }
+    .toolbar button.sec { background:#1e293b; color:#e2e8f0; border:1px solid #334155; margin-right:8px; }
+    .page { max-width:960px; margin:24px auto; background:var(--paper); border:1px solid var(--border); border-radius:16px; box-shadow:0 20px 50px rgba(15,23,42,.08); overflow:hidden; }
+    .hero { padding:34px 40px 26px; background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%); color:#fff; display:flex; justify-content:space-between; align-items:flex-start; gap:24px; flex-wrap:wrap; }
+    .eyebrow { font-size:11px; text-transform:uppercase; letter-spacing:.14em; color:#93c5fd; font-weight:700; margin-bottom:8px; }
+    .hero h1 { margin:0; font-size:28px; font-weight:800; }
+    .hero .meta { margin-top:8px; font-size:13px; color:#cbd5e1; display:flex; gap:14px; flex-wrap:wrap; }
+    .hero .meta a { color:#93c5fd; text-decoration:none; }
+    .decision-box { min-width:210px; padding:14px 18px; border-radius:12px; text-align:center; border:1px solid rgba(255,255,255,.2); }
+    .decision-box .lbl { font-size:11px; text-transform:uppercase; letter-spacing:.1em; opacity:.85; }
+    .decision-box .val { font-size:19px; font-weight:800; margin-top:4px; }
+    .decision-go { background:#065f46; border-color:#34d399; color:#ecfdf5; }
+    .decision-warn { background:#92400e; border-color:#fbbf24; color:#fffbeb; }
+    .decision-fail { background:#991b1b; border-color:#f87171; color:#fef2f2; }
+    .body { padding:28px 40px 36px; }
+    h2 { font-size:15px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; color:var(--brand); margin:24px 0 10px; padding-bottom:6px; border-bottom:2px solid var(--border); }
+    h2:first-child { margin-top:0; }
+    .exec-summary { padding:14px 18px; border-radius:12px; border:1px solid var(--border); background:#f8fafc; font-size:14px; }
+    .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:14px; }
+    .kpi { border:1px solid var(--border); border-radius:12px; padding:12px 14px; background:#fff; }
+    .kpi .k { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); font-weight:700; }
+    .kpi .v { font-size:22px; font-weight:800; margin-top:4px; }
+    .kpi .s { font-size:11px; color:var(--subtle); margin-top:2px; }
+    .finding { border:1px solid var(--border); border-left-width:5px; border-radius:12px; padding:14px 16px; margin-bottom:10px; page-break-inside:avoid; }
+    .finding.blocker { border-left-color:#dc2626; }
+    .finding.condition { border-left-color:#d97706; }
+    .finding.healthy { border-left-color:#059669; }
+    .finding-head { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; }
+    .finding p { margin:4px 0; font-size:13px; color:#334155; }
+    .finding pre { margin:8px 0 0; padding:10px 12px; border-radius:8px; background:#0f172a; color:#e2e8f0; font-size:11.5px; overflow-x:auto; font-family:ui-monospace,Consolas,monospace; }
+    .pill { display:inline-block; padding:2px 9px; border-radius:999px; font-size:11px; font-weight:700; border:1px solid transparent; }
+    .pill-go { background:var(--go-bg); color:var(--go-ink); border-color:var(--go-bd); }
+    .pill-warn { background:var(--warn-bg); color:var(--warn-ink); border-color:var(--warn-bd); }
+    .pill-fail { background:var(--fail-bg); color:var(--fail-ink); border-color:var(--fail-bd); }
+    table { width:100%; border-collapse:collapse; font-size:12.5px; margin-top:8px; }
+    th { text-align:left; padding:9px 10px; background:#f8fafc; border-bottom:2px solid var(--border); font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
+    td { padding:9px 10px; border-bottom:1px solid var(--border); vertical-align:top; }
+    .mono { font-family:ui-monospace,Consolas,monospace; font-size:12px; }
+    .evidence-box { border:1px dashed #cbd5e1; border-radius:12px; padding:16px; background:#f8fafc; text-align:center; color:var(--muted); font-size:13px; }
+    .evidence-box img { max-width:100%; max-height:360px; border-radius:8px; border:1px solid var(--border); }
+    .roadmap { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; page-break-inside:avoid; }
+    .road-card { border:1px solid var(--border); border-radius:12px; padding:12px 14px; background:#f8fafc; font-size:12.5px; }
+    .road-card .step { font-size:11px; font-weight:800; text-transform:uppercase; color:var(--accent); }
+    .road-card h3 { margin:4px 0 6px; font-size:13.5px; }
+    .road-card ul { margin:0; padding-left:16px; color:#334155; }
+    .signoff { margin-top:26px; padding-top:14px; border-top:2px solid var(--border); display:flex; justify-content:space-between; font-size:11.5px; color:var(--muted); }
+    @page { size:A4; margin:10mm; }
+    @media print {
+      body { background:#fff !important; }
+      .toolbar { display:none !important; }
+      .page { margin:0; border:none; border-radius:0; box-shadow:none; max-width:100%; }
+      * { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div style="font-size:13px;font-weight:600;">Client Deliverable — Ready for PDF Export</div>
+    <div>
+      <button class="sec" onclick="window.close()">Close</button>
+      <button onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </div>
+  <div class="page" id="root"><div style="padding:40px;color:#475569;">Loading client report...</div></div>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const slug = params.get('slug') || '';
+    const pillFor = s => s === 'PASS' ? 'pill-go' : s === 'FAIL' ? 'pill-fail' : 'pill-warn';
+    const dClass = d => d === 'GO' ? 'decision-go' : d === 'NO-GO' ? 'decision-fail' : 'decision-warn';
+
+    (async () => {
+      const r = await fetch('/api/clients');
+      const data = await r.json();
+      const c = (data.clients || []).find(x => x.slug === slug) || (data.clients || [])[0];
+      if (!c) {
+        document.getElementById('root').innerHTML = '<div style="padding:40px;">Client not found.</div>';
+        return;
+      }
+      const rows = c.rows || [];
+      const blockers = c.blockers ?? rows.filter(x => x.level === 'BLOCKER').length;
+      const conditions = c.conditions ?? rows.filter(x => x.level === 'CONDITION').length;
+      const avgMs = rows.length ? Math.round(rows.reduce((a, x) => a + (Number(x.ms) || 0), 0) / rows.length) : 0;
+      const score = Math.max(0, 100 - blockers * 30 - conditions * 18);
+      const dateStr = new Date().toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
+      const missingHeaders = rows.some(x => String(x.details || '').includes('miss='));
+
+      const summary = c.decision === 'GO'
+        ? 'All automated functional, API, latency, and security hardening checks passed without blockers or conditions. The target is ready for production release.'
+        : c.decision === 'NO-GO'
+        ? 'Release is BLOCKED due to critical failures detected on core endpoints. Resolve all blockers and re-run the QA audit before proceeding to production.'
+        : `Core endpoints are operational and responsive (avg ${avgMs} ms). However, ${conditions} hardening condition(s) were identified and should be scheduled for remediation.`;
+
+      const findings = [];
+      if (missingHeaders) {
+        findings.push(`
+          <div class="finding condition">
+            <div class="finding-head"><strong>Missing HTTP Security Headers</strong><span class="pill pill-warn">CONDITION</span></div>
+            <p><strong>Business Impact:</strong> Without CSP, HSTS, X-Content-Type-Options, X-Frame-Options, and Referrer-Policy, browsers lack explicit instructions to enforce HTTPS and prevent clickjacking/MIME-sniffing.</p>
+            <p><strong>Recommended Action:</strong> Apply the following headers at your reverse proxy or CDN layer:</p>
+            <pre>add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+add_header X-Content-Type-Options "nosniff" always;
+add_header X-Frame-Options "DENY" always;
+add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+add_header Content-Security-Policy "default-src 'self'" always;</pre>
+          </div>`);
+      }
+      if (!findings.length && c.decision === 'GO') {
+        findings.push(`
+          <div class="finding healthy">
+            <div class="finding-head"><strong>All Automated Checks Healthy</strong><span class="pill pill-go">PASS</span></div>
+            <p><strong>Summary:</strong> Endpoints responded cleanly with expected status codes, latency within budget, and no blockers detected.</p>
+          </div>`);
+      }
+
+      document.title = `QA Audit Report — ${c.name}`;
+      document.getElementById('root').innerHTML = `
+        <header class="hero">
+          <div>
+            <div class="eyebrow">Independent QA & Release Readiness Report</div>
+            <h1>${c.name}</h1>
+            <div class="meta">
+              <span><strong>Target:</strong> <a href="${c.baseUrl}" target="_blank" rel="noreferrer">${c.baseUrl}</a></span>
+              <span><strong>Date:</strong> ${dateStr}</span>
+            </div>
+          </div>
+          <div class="decision-box ${dClass(c.decision)}">
+            <div class="lbl">Release Decision</div>
+            <div class="val">${c.decision}</div>
+          </div>
+        </header>
+        <div class="body">
+          <h2>1. Executive Summary</h2>
+          <div class="exec-summary">${summary}</div>
+          <div class="kpis">
+            <div class="kpi"><div class="k">Health Score</div><div class="v">${score} / 100</div><div class="s">Weighted QA index</div></div>
+            <div class="kpi"><div class="k">Blockers</div><div class="v" style="color:${blockers>0?'#dc2626':'#059669'}">${blockers}</div><div class="s">Must fix before launch</div></div>
+            <div class="kpi"><div class="k">Conditions</div><div class="v" style="color:${conditions>0?'#d97706':'#059669'}">${conditions}</div><div class="s">Recommended hardening</div></div>
+            <div class="kpi"><div class="k">Avg Latency</div><div class="v">${avgMs} ms</div><div class="s">API response time</div></div>
+          </div>
+
+          <h2>2. Key Findings & Developer Guidance</h2>
+          ${findings.join('') || '<div class="exec-summary">Review the technical check matrix below for individual endpoint outcomes.</div>'}
+
+          <h2>3. Technical Check Matrix</h2>
+          <table>
+            <thead><tr><th>Check ID</th><th>Status</th><th>Severity</th><th>HTTP</th><th>Latency</th><th>Observation</th></tr></thead>
+            <tbody>
+              ${rows.map(r => `<tr><td class="mono"><strong>${r.id}</strong></td><td><span class="pill ${pillFor(r.status)}">${r.status}</span></td><td>${r.level}</td><td class="mono">${r.http}</td><td class="mono">${r.ms} ms</td><td>${r.details}</td></tr>`).join('') || '<tr><td colspan="6">No checks recorded yet.</td></tr>'}
+            </tbody>
+          </table>
+
+          <h2>4. Visual Evidence</h2>
+          <div class="evidence-box">
+            ${c.baselineUrl ? `<img src="${c.baselineUrl}?t=${Date.now()}" alt="Visual baseline" />` : 'No visual baseline screenshot attached yet. Click "Init Baseline" in the Dashboard to capture desktop evidence.'}
+          </div>
+
+          <h2>5. Remediation Roadmap</h2>
+          <div class="roadmap">
+            <div class="road-card"><div class="step">Now</div><h3>${blockers > 0 ? 'Resolve Blockers' : 'Hardening'}</h3><ul><li>${blockers > 0 ? 'Fix failing endpoints before release' : 'Add recommended security headers'}</li></ul></div>
+            <div class="road-card"><div class="step">Next</div><h3>Visual Baseline</h3><ul><li>Capture desktop screenshot evidence</li><li>Track diffs across releases</li></ul></div>
+            <div class="road-card"><div class="step">Ongoing</div><h3>Re-Audit</h3><ul><li>Re-run audit after deployment</li><li>Confirm GO decision</li></ul></div>
+          </div>
+
+          <div class="signoff">
+            <div><strong>QA Workstation v2</strong> • Automated Verification Suite</div>
+            <div>Generated: ${dateStr} • Confidential Client Deliverable</div>
+          </div>
+        </div>`;
+    })();
+  </script>
+</body>
+</html>
