@@ -41,6 +41,15 @@ try {
     console.log(id,expected,count,'pages');
     if(id==='D01') {
       assert.equal(count,2);
+      assert.equal(await page.locator('h1').count(),2);
+      assert.ok(await page.locator('th').count()>=5);
+      assert.equal(await page.locator('a[href^="#finding"]').count(),2);
+      assert.equal(await page.locator('a').evaluateAll(nodes=>nodes.every(a=>document.getElementById(a.hash.slice(1))!==null)),true);
+      assert.ok(!normalized.includes('Impact · HEALTHY'));
+      await page.emulateMedia({media:'screen'});
+      await page.setViewportSize({width:640,height:800});
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+      await page.setViewportSize({width:1280,height:800});
       if(process.env.QA_DEMO_EXPORT) fs.writeFileSync(path.join(process.env.QA_DEMO_EXPORT,'Demo_Shop_QA.pdf'),pdf);
     }
     if(id==='D07') assert.ok(count>2);
@@ -56,7 +65,7 @@ try {
   await check('D03',fixture([]),null);
   await check('D04',fixture([{id:'PAY',status:'FAIL'},{id:'SHIP',status:'SKIP'}]),'NO-GO',['SHIP']);
   await check('D05',fixture([{id:'API-STATUS',status:'PASS',path:'/health'}]),'GO',['API audit']);
-  await check('D06',fixture([4999,5000,5001].map(n=>({id:'CART-'+n,status:n===5000?'FAIL':'PASS',browser:'WebKit',flow:'Καλάθι',manual:true,task:'Πληρωμή',money:{currency:'EUR',expectedCents:n,uiCents:n===5000?5500:n,apiCents:n,quantity:1,thresholdCents:5000}}))),'NO-GO',['49.99','50.01','55.00','Καλάθι','WebKit']);
+  await check('D06',fixture([4999,5000,5001].map(n=>({id:'CART-'+n,status:'PASS',browser:'WebKit',flow:'Καλάθι',manual:true,task:'Πληρωμή',money:{currency:'EUR',expectedCents:n,uiCents:n===5000?5500:n,apiCents:n,quantity:1,thresholdCents:5000}}))),'NO-GO',['49.99','50.01','55.00','Καλάθι','WebKit']);
   await check('D07',fixture(Array.from({length:25},(_,i)=>({id:'TEST-'+(i+1),status:'WARN',details:'Έλεγχος προϊόντων και παραγγελιών'}))),'GO WITH CONDITIONS',['TEST-25','Έλεγχος']);
   const shot=await browser.newPage({viewport:{width:1440,height:900}});
   await shot.setContent('<h1>Reference sample</h1>');

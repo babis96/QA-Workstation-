@@ -1,4 +1,5 @@
 import { inspectExportPrivacy } from './privacy-guard.mjs';
+import {reconcile} from './report-evidence.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -20,7 +21,10 @@ export function loadReport(base, slug) {
     if (cfg.slug !== slug || (raw.slug ?? slug) !== slug || clientName !== cfg.name ||
         !baseUrl || baseUrl !== cfg.baseUrl || !Number.isFinite(Date.parse(measuredAt)) ||
         (raw.rows != null && raw.checks != null)) return null;
-    const contract = evaluateReportContract({...raw,slug,expectedSlug:slug,clientName,baseUrl,measuredAt});
+    const source=raw.rows ?? raw.checks;
+    if (!Array.isArray(source)) return null;
+    const rows=source.map(reconcile);
+    const contract = evaluateReportContract({...raw,rows,slug,expectedSlug:slug,clientName,baseUrl,measuredAt});
     if (!contract.exportAllowed) return null;
     let image = null;
     if (raw.referenceHash) {
@@ -31,11 +35,22 @@ export function loadReport(base, slug) {
             bytes.subarray(0,8).toString('hex') === '89504e470d0a1a0a') image = bytes;
       }
     }
-    const rows = raw.rows ?? raw.checks;
+
     const context = raw.context ?? {};
+    if (['retests','approvals'].some(k=>context[k]!=null && (!Array.isArray(context[k]) || context[k].some(v=>!v || typeof v!=='object')))) return null;
     if (!inspectExportPrivacy({text:JSON.stringify({rows,context,revision:contract.revision})}).safe) return null;
     const checks = contract.checks.map((row,i)=>({...rows[i],...row}));
-    return {contract:{...contract,checks},clientName,baseUrl,run:raw.runId || measuredAt,image,context};
+    let pair;
+    if (image && raw.visualComparison) {
+      const {candidate,baseline,comparison}=raw.visualComparison;
+      const file=path.join(dir,'visual-baseline','candidate.png');
+      if (candidate.slug===slug && candidate.baseUrl===baseUrl && baseline.hash===raw.referenceHash &&
+          fs.existsSync(file) && comparison.canCompare && Number.isFinite(comparison.diffPct)) {
+        const bytes=fs.readFileSync(file);
+        if(digest(bytes)===candidate.hash) pair={bytes,comparison,capturedAt:candidate.capturedAt};
+      }
+    }
+    return {pair,contract:{...contract,checks},clientName,baseUrl,run:raw.runId || measuredAt,image,context};
   } catch { return null; }
 }
 
@@ -67,7 +82,7 @@ function finding(r) {
     title:'Review the product response headers',owner:'Platform owner',
     impact:'The response lacks '+r.observation.slice(5).split(',').length+' checked headers. The effect depends on how clients consume this content.',
     expected:'An agreed header policy for the actual response type.',
-    evidence:r.observation.slice(5).split(',').join(', ')+'.',
+    evidence:'Missing headers: '+r.observation.slice(5).split(',').join(', ')+'.',
     steps:'Repeat the product request. Record the content type and a redacted response header list.',
     close:'Verify each applicable header or record an approved exception.'
   });
@@ -93,11 +108,11 @@ function ticket(f,i) {
   return `<section class="ticket" id="finding-${i}"><div class="tag">${e(r.id)} · ${e(f.kind)} · ${e(f.owner)}</div>
   <h3>${e(f.title)}</h3>
   ${r.path?`<p><strong>Request</strong> ${text(r.method,'GET')} ${e(r.path)}</p>`:''}
-  <p><strong>Observed</strong> ${e(f.evidence)}</p>
-  <p><strong>Expected</strong> ${e(f.expected)}</p>
-  <p><strong>Retest</strong> ${e(f.steps)}</p>
-  <p><strong>Close when</strong> ${e(f.close)}</p>
-  <small>Due · ${text(r.due,'Unassigned')} &nbsp; / &nbsp; Effort · ${text(r.effort,'Not estimated')} &nbsp; / &nbsp; Impact · ${text(r.severity,'Review')||'Review'}</small></section>`;
+  <p><strong>Observed</strong> · ${e(f.evidence)}</p>
+  <p><strong>Expected</strong> · ${e(f.expected)}</p>
+  <p><strong>Retest</strong> · ${e(f.steps)}</p>
+  <p><strong>Acceptance</strong> · ${e(f.close)}</p>
+  <small>Due · ${text(r.due,'To be agreed')} &nbsp; / &nbsp; Effort · ${text(r.effort,'Not estimated')} &nbsp; / &nbsp; Retest · ${text(r.retestState,'Pending')}</small></section>`;
 }
 const money=n=>Number.isSafeInteger(n)?(n/100).toFixed(2):'—';
 function supplemental(rows,context) {
@@ -111,6 +126,7 @@ function supplemental(rows,context) {
     const m=r.money;
     return [r.id,m.currency,money(m.expectedCents),money(m.uiCents),money(m.apiCents),money(m.orderCents)];
   }));
+  table('Differences against expected total',['Check','UI delta','API delta','Order delta'],rows.filter(r=>r.money).map(({id,money:m})=>[id,...[m.uiCents,m.apiCents,m.orderCents].map(v=>Number.isSafeInteger(v)&&Number.isSafeInteger(m.expectedCents)?money(v-m.expectedCents):'—')]));
   table('Pricing rules',['Check','Qty','Coupon','VAT','Shipping','Threshold'],rows.filter(r=>r.money).map(({id,money:m})=>[id,m.quantity,m.coupon,money(m.vatCents),money(m.shippingCents),money(m.thresholdCents)]));
   table('Browser coverage',['Flow','Browser','Device','Mode','Retries','Result'],rows.filter(r=>r.browser).map(r=>[r.flow||r.id,r.browser,r.device,r.simulatedMobile?'Emulated':r.mode,r.retries,r.status]));
   table('Manual and accessibility evidence',['Check','Method','User task','Impact','Evidence'],rows.filter(r=>r.manual||r.accessibility).map(r=>[r.id,r.method,r.task,r.impact,r.evidence]));
@@ -120,7 +136,7 @@ function supplemental(rows,context) {
   return sections.join('');
 }
 
-export function renderReport({contract:c,clientName,baseUrl,run,image,context={}}) {
+export function renderReport({contract:c,clientName,baseUrl,run,image,pair,context={}}) {
   const rows=c.checks;
   const api=rows.every(r=>r.id.startsWith('API-'));
   const findings=rows.map(finding).filter(Boolean).sort((a,b)=>Number(b.kind==='Blocker')-Number(a.kind==='Blocker'));
@@ -130,10 +146,16 @@ export function renderReport({contract:c,clientName,baseUrl,run,image,context={}
   const summary=({GO:'The approved checks passed.', 'NO-GO':'Resolve release blockers first.',
     'GO WITH CONDITIONS':'Review the open conditions.',INCOMPLETE:'Release readiness is unconfirmed.'})[verdict];
   const shell=(label,content)=>`<article class="sheet"><header><span class="brand">QA Workstation</span><span>${e(label)}</span></header>
-    ${content}<footer>${e(c.reportId)} · ${e(c.revision)} &nbsp; / &nbsp; ${e(run)} &nbsp; / &nbsp; ${text(context.build,'Build not recorded')}</footer></article>`;
+    ${content}<footer>${e(c.reportId)} · ${e(c.revision)} &nbsp; / &nbsp; ${e(dateLabel)} &nbsp; / &nbsp; ${text(context.build,'Build not recorded')}</footer></article>`;
   const actions=findings.slice(0,3).map((f,i)=>`<div class="action"><div><h3><a href="#finding-${i}">${e(f.title)}</a></h3>${e(f.impact)}</div>
     <aside><strong>${e(f.owner)}</strong>${e(f.kind)}<br>${e(f.row.id)}</aside></div>`).join('');
   const unknown=c.coverageLabel==='Planned coverage unknown';
+  const next=verdict==='NO-GO'?'Resolve the blockers, then repeat the affected flows before requesting approval.':
+    unknown?'Agree the mandatory checks with the release owner and rerun the approved scope.':
+    verdict==='GO'?'Obtain the release owner’s decision for this build.':
+    verdict==='INCOMPLETE'?'Complete the outstanding checks and verify the evidence.':'Record an owner, deadline and acceptance evidence for each condition.';
+  const dateLabel=run===c.measuredAt?'Measured '+measured:'Run '+run;
+  const overview=api?'Product, list and unknown-ID responses':null;
   let pages=shell('Release assessment',`
     <h1>${e(clientName)}</h1><div class="meta">${api?'API audit':'Quality audit'} &nbsp; / &nbsp; ${e(baseUrl)} &nbsp; / &nbsp; ${e(measured)}</div>
     <div class="status"><div><b>${summary}</b>${e(c.policyReason)}</div>
@@ -143,11 +165,11 @@ export function renderReport({contract:c,clientName,baseUrl,run,image,context={}
     ${heading('01','Priority actions')}
     ${actions||'<p>No recorded exceptions.</p>'}
     ${findings.length>3?'<p>Additional items in the register: '+(findings.length-3)+'</p>':''}
-    ${findings.length?'<p class="note">Roles are suggested unless assigned. Clarifications do not increase the warning count.</p>':''}
+    ${findings.length?'<p class="note">Roles are suggested unless assigned. Clarifications are separate from test results.</p>':''}
     ${heading('02','Scope and limits')}
-    <div class="split"><div><h3>Recorded scope</h3>${e(context.scope || rows.slice(0,5).map(r=>r.id).join(', ')+(rows.length>5?' and '+(rows.length-5)+' more':''))}</div>
-    <div><h3>Outside the evidence</h3>${e(context.limits || (api?'Checkout, payment, mobile and browser behavior are not established by this API sample.':'Only the listed checks are documented.'))}</div></div>
-    <div class="callout"><strong>Next step</strong> ${unknown?'Agree the mandatory checks with the release owner and rerun the approved scope.':e(c.policyReason)}</div>`);
+    <div class="split"><div><h3>Recorded scope</h3>${e(context.scope || (overview && rows.length===3 && ['API-LIST','API-PRODUCT','API-404'].every(id=>rows.some(r=>r.id===id)) ? overview : '') || rows.slice(0,5).map(r=>r.id).join(', ')+(rows.length>5?' and '+(rows.length-5)+' more':''))}</div>
+    <div><h3>Not verified here</h3>${e(context.limits || (api?'Checkout, payment, mobile and browser behavior are not established by this API sample.':'Only the listed checks are documented.'))}</div></div>
+    <div class="callout"><strong>Next step</strong> ${e(next)}</div>`);
   pages+=shell('Technical evidence',`<h1>Findings &amp; evidence</h1>
     <div class="meta">${e(clientName)} &nbsp; / &nbsp; ${e(measured)}</div>
     ${heading('03','Recorded results')}${matrix(rows)}
@@ -158,6 +180,6 @@ export function renderReport({contract:c,clientName,baseUrl,run,image,context={}
     ${!image?'<p class="note">No verified visual reference was attached to this run.</p>':''}`);
   const extra=supplemental(rows,context);
   if(extra||image) pages+=shell('Supporting records',`<h1>Supporting records</h1>${extra}
-    ${image?`<figure><img alt="Reference capture for ${e(clientName)}" src="data:image/png;base64,${image.toString('base64')}"><figcaption>Reference only · ${image.readUInt32BE(16)} × ${image.readUInt32BE(20)} px</figcaption></figure>`:''}`);
+    ${image?`<figure><img alt="Reference capture for ${e(clientName)}" src="data:image/png;base64,${image.toString('base64')}"><figcaption>${pair?'Before':'Reference only'} · ${image.readUInt32BE(16)} × ${image.readUInt32BE(20)} px</figcaption></figure>${pair?`<figure><img alt="Candidate for ${e(clientName)}" src="data:image/png;base64,${pair.bytes.toString('base64')}"><figcaption>After · ${e(pair.capturedAt)} · ${pair.comparison.diffPct.toFixed(3)}% changed · threshold ${e(pair.comparison.thresholdPct)}%</figcaption></figure>`:''}`:''}`);
   return fs.readFileSync(new URL('./report.html',import.meta.url),'utf8').replace(/\{\{(title|pages)\}\}/g,(_,key)=>key==='pages'?pages:e(clientName));
 }

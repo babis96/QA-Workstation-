@@ -161,7 +161,7 @@ const server = http.createServer((req, res) => {
         const target = path.join(engDir, slug);
         fs.mkdirSync(target, { recursive: true });
         if (fs.existsSync(path.join(target,'client-config.json'))) return json(res,409,{error:'client_exists'});
-        const cfg = { includeHygiene:input.includeHygiene===true,
+        const cfg = { scope:input.scope,limits:input.limits,build:input.build,includeHygiene:input.includeHygiene===true,
           requiredIds:input.requiredIds, plannedTotal:input.plannedTotal,
           hasApprovedPlan:input.hasApprovedPlan===true, checks:input.checks, apiChecks:input.apiChecks?.length || input.checks || input.healthPath ? input.apiChecks :
             [{name:'HOME',method:'GET',path:baseUrl,expectedStatus:200}], healthPath:input.healthPath,
