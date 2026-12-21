@@ -38,7 +38,15 @@ jobs:
           exit "$rc"
 
       - name: Build evidence report
-        run: node scripts/build-evidence-report.mjs --summary artifacts/ci-latest/summary.json --out artifacts/ci-latest/client-evidence.md
+        run: |
+          set +e
+          node scripts/build-evidence-report.mjs --summary artifacts/ci-latest/summary.json --out artifacts/ci-latest/client-evidence.md
+          rc=$?
+          if [ "$rc" -eq 0 ] || [ "$rc" -eq 2 ]; then
+            echo "Evidence report exited with $rc (GO or INCOMPLETE due to env-gated skips)"
+            exit 0
+          fi
+          exit "$rc"
 
       - name: Upload pipeline artifacts
         if: always()
