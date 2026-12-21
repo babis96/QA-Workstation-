@@ -29,6 +29,8 @@ const steps = [
   { id: 'TB-045', name: 'ai-eval-gate', script: 'scripts/run-ai-eval-gate.mjs', required: false, args: ['--out', path.join(outDir, 'ai-eval.json')] },
 ];
 
+import {revision} from '../lib/pipeline-proof.mjs';
+fs.rmSync(path.join(outDir,'summary.json'),{force:true});
 const results = [];
 
 for (const step of steps) {
@@ -66,7 +68,10 @@ for (const step of steps) {
       parsed = null;
     }
 
-    const isSkipEnv = parsed && parsed.status === 'SKIP_ENV';
+    const status = parsed?.status ?? parsed?.overallStatus;
+    const isSkipEnv = ['SKIP_ENV','READY_TO_RUN'].includes(status);
+    if ((status && !isSkipEnv && !['PASS','GO','OK'].includes(status)) ||
+        (isSkipEnv && step.required)) throw new Error('Unsuccessful gate');
     const artifacts = expectedArtifact && fs.existsSync(expectedArtifact)
       ? [path.relative(repoRoot, expectedArtifact).replace(/\\/g, '/')]
       : [];
@@ -94,6 +99,8 @@ for (const step of steps) {
 }
 
 const summary = {
+  revision: revision(),
+  scope: 'Technical verification only. Skipped capabilities are not certified.',
   timestamp: new Date().toISOString(),
   ...summarizeGates(results),
 };
@@ -117,4 +124,4 @@ const mdLines = [
 fs.writeFileSync(path.join(outDir, 'evidence.md'), mdLines.join('\n'), 'utf8');
 
 console.log(JSON.stringify(summary, null, 2));
-if (summary.overallStatus !== 'GO') process.exit(1);
+if (summary.overallStatus !== 'GO') process.exit(summary.overallStatus==='NO-GO'?1:2);

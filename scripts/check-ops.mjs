@@ -19,7 +19,7 @@ const cli = (script, args, opt = {}) => spawnSync(process.execPath, [path.join(r
 // Όταν ο server τρέχει μέσα σε αυτή τη διεργασία, το CLI πρέπει να ξεκινά ασύγχρονα (το spawnSync θα τον μπλόκαρε).
 const cliA = (script, args) => new Promise(res => { const p = spawn(process.execPath, [path.join(root, 'scripts', script), ...args], { cwd: root }); let out = ''; p.stdout.on('data', d => out += d); p.stderr.on('data', d => out += d); p.on('close', code => res({ status: code, stdout: out })); });
 // Αναφορά τύπου Playwright JSON
-const report = list => ({ suites: [...new Set(list.map(x => x.file))].map(f => ({ title: f, file: f, suites: [{ title: 'Site · suite', specs: list.filter(x => x.file === f).map(x => ({ title: x.title, file: f, tests: [{ projectName: x.project || 'desktop', status: x.status, results: x.msg ? [{ errors: [{ message: x.msg }] }] : [] }] })) }] })) });
+const report = list => ({ suites: [...new Set(list.map(x => x.file))].map(f => ({ title: f, file: f, suites: [{ title: 'Site · suite', specs: list.filter(x => x.file === f).map(x => ({ title: x.title, file: f, tests: [{ projectName: x.project || 'desktop', status: x.status, results: x.msg ? [{ errors: [{ message: x.msg }] }] : x.status==='expected' ? [{status:'passed'}] : [] }] })) }] })) });
 const t = (file, title, status, project, msg) => ({ file, title, status, project, msg });
 
 // ΤΒ-016 σταθερότητα
@@ -64,15 +64,15 @@ const t = (file, title, status, project, msg) => ({ file, title, status, project
   eq(cov.map(c => c.state), ['covered', 'missing'], 'κάλυψη');
   eq(F.coverage(report([t('pricing.spec.ts', 'a', 'skipped')]), ['pricing.spec.ts'])[0].state, 'uncovered', 'όλα παραλείφθηκαν');
   eq(F.verdict({ curr: f, cov }).verdict, 'no-go', 'κρίσιμο = no-go');
-  eq(F.verdict({ curr: f.filter(x => x.severity === 'high'), cov: [cov[0]] }).verdict, 'go-with-risk');
-  eq(F.verdict({ curr: f.filter(x => x.severity === 'medium'), cov: [cov[0]] }).verdict, 'go', 'γνωστό χαμηλής σοβαρότητας δεν αλλάζει την πρόταση');
-  eq(F.verdict({ curr: [], cov: [{ file: 'sandbox.spec.ts', state: 'missing' }] }).verdict, 'no-go', 'ακάλυπτο υποχρεωτικό = όχι go');
+  eq(F.verdict({ curr: f.filter(x => x.severity === 'high'), cov: [cov[0]] }).verdict, 'no-go');
+  eq(F.verdict({ curr: f.filter(x => x.severity === 'medium'), cov: [cov[0]] }).verdict, 'no-go', 'all unexpected failures block release');
+  eq(F.verdict({ curr: [], cov: [{ file: 'sandbox.spec.ts', state: 'missing' }] }).verdict, 'incomplete', 'ακάλυπτο υποχρεωτικό = όχι go');
   const cmp = F.compare(f.slice(1), f.slice(0, 2));
-  eq([cmp.new.length, cmp.recurring.length, cmp.fixed.length], [1, 1, 1], 'νέο, επανερχόμενο, διορθωμένο');
+  eq([cmp.new.length, cmp.recurring.length, cmp.fixed.length, cmp.pending.length], [1, 1, 0, 1], 'νέο, επανερχόμενο, διορθωμένο');
   const T0 = '2026-12-01T09:00:00Z';
   let r = F.updateState({ findings: {} }, f, T0); eq(r.events.map(e => e.type), ['new', 'new', 'new']);
   r = F.updateState(r.state, f, '2026-12-02T09:00:00Z'); eq(r.events.map(e => e.type), ['recurring', 'recurring', 'recurring']);
-  const id = f[0].id; r = F.updateState(r.state, f.slice(1), '2026-12-03T09:00:00Z'); eq(r.state.findings[id].status, 'fixed');
+  const id = f[0].id; r = F.updateState(r.state, f.slice(1), '2026-12-03T09:00:00Z', F.evidence(report(base.slice(0,2).map(x=>({...x,status:'expected',msg:null}))))); eq(r.state.findings[id].status, 'fixed');
   r = F.updateState(r.state, f, '2026-12-05T09:00:00Z'); eq([r.state.findings[id].status, r.state.findings[id].reopened, r.events.find(e => e.id === id).type], ['reopened', 1, 'reopened'], 'επανάνοιγμα του ίδιου ευρήματος');
   ok(!F.slaStatus(r.state.findings[id], Date.parse('2026-12-06T08:00:00Z')).overdue && F.slaStatus(r.state.findings[id], Date.parse('2026-12-06T10:00:00Z')).overdue, 'SLA 24ω από το επανάνοιγμα');
   ok(F.issueDraft(id, r.state.findings[id]).body.includes('qa-fingerprint:' + id), 'αποτύπωμα στο issue');

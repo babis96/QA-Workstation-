@@ -25,20 +25,26 @@ export function evidenceContext(cfg,rows,prior) {
   if (prior?.slug!==cfg.slug || prior?.baseUrl!==cfg.baseUrl || !prior?.runId ||
       !Array.isArray(prior.rows) || prior.client!==cfg.name) return context;
   const retests=[];
-  for(const old of prior.rows) {
+  // A missing check must survive more than one skipped run.
+  const carried=(prior.context?.retests||[]).filter(r=>r.state==='Not retested' && r.original);
+  const oldRows=new Map(prior.rows.map(r=>[r.id,r]));
+  for(const item of carried)oldRows.set(item.id,item.original);
+  for(const old of oldRows.values()) {
     const current=rows.find(r=>r.id===old.id);
     const previousIssue=prior.context?.retests?.find(r=>r.id===old.id);
     if (old.status==='PASS' && !previousIssue && current?.status==='PASS') continue;
     if (old.status==='PASS' && !previousIssue && !current) continue;
     const comparable=!!current && old.path===current.path && old.expected===current.expected &&
-      old.method===current.method && old.browser===current.browser;
+      old.method===current.method && old.browser===current.browser && old.device===current.device &&
+      old.scopeHash===current.scopeHash;
     let state='Not retested';
     if(comparable && ['FAIL','WARN','PASS'].includes(current.status)) {
       if(current.status==='PASS') state='Passed on retest';
       else if(old.status==='PASS') state=previousIssue?'Reopened':'New';
       else state='Still open';
     }
-    retests.push({id:old.id,state,previousBuild:prior.context?.build || prior.runId,
+    if(state==='Not retested' && old.status==='PASS' && previousIssue?.state==='Passed on retest')continue;
+    retests.push({id:old.id,state,...(state==='Not retested'?{original:old}:{}),previousBuild:prior.context?.build || prior.runId,
       evidence:comparable?current.id:'Scope changed'});
   }
   context.retests=retests;

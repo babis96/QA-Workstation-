@@ -8,11 +8,18 @@ import fs from 'node:fs';
 import path from 'node:path';
 const cfgPath = process.argv[2];
 if (!cfgPath || !fs.existsSync(cfgPath)) { console.error('Usage: node scripts/run-client-audit.mjs <client-config.json>'); process.exit(1); }
-const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
+const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8').replace(/^\uFEFF/,''));
 const outDir = path.join(path.dirname(cfgPath), 'reports');
 fs.mkdirSync(outDir, { recursive: true });
 let prior;
 try { prior=JSON.parse(fs.readFileSync(path.join(outDir,'client-summary.json'),'utf8')); } catch {}
+if(process.argv[3]){
+  const id=process.argv[3];
+  if(!/^[a-f0-9-]{36}$/.test(id))throw Error('Invalid run ID');
+  prior=JSON.parse(fs.readFileSync(path.join(outDir,'runs',id+'.json'),'utf8'));
+  if(prior.runId!==id || prior.slug!==cfg.slug || prior.baseUrl!==cfg.baseUrl || prior.client!==cfg.name)
+    throw Error('Run does not match the selected client');
+}
 // An interrupted rerun must never leave the previous result marked as current.
 fs.writeFileSync(path.join(outDir,'client-summary.json'),JSON.stringify({rows:[],decision:'INCOMPLETE'}));
 fs.rmSync(path.join(outDir,'CLIENT_REPORT.md'),{force:true});
@@ -82,7 +89,11 @@ const routes = {'HEALTH':cfg.healthPath,'API-404':cfg.checks?.notFound,'API-PROD
 for (const row of rows) {
   const spec = cfg.apiChecks?.find(x=>(x.name || x.path)===row.id);
   const route=spec?.path ?? routes[row.id];
-  if (typeof route==='string') row.path=cleanPath(route,cfg.baseUrl);
+  if (typeof route==='string') {
+    row.path=cleanPath(route,cfg.baseUrl);
+    row.scopeHash=digest(JSON.stringify([cfg.environment,cfg.scopeRevision,route,spec?.expectedStatus,
+      row.id==='API-404'?cfg.checks.expectedNotFoundStatus??404:null]));
+  }
   if (row.path) row.method='GET';
   if (spec) {
     row.expected='HTTP '+spec.expectedStatus;
