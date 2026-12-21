@@ -64,7 +64,7 @@ if (cfg.checks?.notFound) {
 const nf = await hit(url(cfg.checks.notFound));
 if (!nf.ok) rows.push({ id: 'API-404', status: 'FAIL', level: 'BLOCKER', http: 0, ms: nf.ms, details: nf.err });
 else {
-  const expected = cfg.checks.expectedNotFoundStatus ?? 404;
+  const expected = cfg.checks?.expectedNotFoundStatus ?? 404;
   const ok = nf.st === expected && (expected !== 200 || ['', 'null'].includes(nf.body.trim()));
   rows.push({id:'API-404',status:ok?'PASS':'WARN',level:ok?'HEALTHY':'CONDITION',
     http:nf.st,ms:nf.ms,details:'Expected '+expected+' for unknown ID'});
@@ -92,7 +92,7 @@ for (const row of rows) {
   if (typeof route==='string') {
     row.path=cleanPath(route,cfg.baseUrl);
     row.scopeHash=digest(JSON.stringify([cfg.environment,cfg.scopeRevision,route,spec?.expectedStatus,
-      row.id==='API-404'?cfg.checks.expectedNotFoundStatus??404:null]));
+      row.id==='API-404'?cfg.checks?.expectedNotFoundStatus??404:null]));
   }
   if (row.path) row.method='GET';
   if (spec) {
