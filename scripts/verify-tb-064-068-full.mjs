@@ -1,0 +1,16 @@
+import assert from "node:assert/strict";
+import { computeCoverage, deduplicateFindings, buildReleaseManifest } from "../dashboard/release-bundle.mjs";
+import { evaluateBrowserMatrix, normalizeRunnerExit } from "../dashboard/qa-runner-guard.mjs";
+const cov = computeCoverage(8, 12, 2);
+assert.equal(cov.ratioText, "8/10"); assert.equal(cov.coveragePct, 80);
+const noCov = computeCoverage(0, 0, 0);
+assert.equal(noCov.applicable, false);
+const dedup = deduplicateFindings([{ id: "BUG-1", browser: "chromium" }, { id: "BUG-1", browser: "firefox" }, { id: "BUG-1", browser: "webkit" }]);
+assert.equal(dedup.length, 1); assert.equal(dedup[0].occurrences, 3);
+const mBlocked = buildReleaseManifest({ reportId: "QA-DEMO", clientName: "yourdomain.com", foreignRun: true });
+assert.equal(mBlocked.exportAllowed, false); assert.equal(mBlocked.approval.status, "Awaiting decision"); assert.equal(mBlocked.approval.hasHumanSignoff, false);
+const matrix = evaluateBrowserMatrix([{ flow: "checkout", browser: "webkit", status: "FAIL" }, { flow: "checkout", browser: "chromium", status: "PASS" }]);
+assert.equal(matrix.isolatedFailure, true);
+assert.equal(normalizeRunnerExit({ locked: true }).exitCode, 2);
+assert.equal(normalizeRunnerExit({ timedOut: true }).exitCode, 124);
+console.log("VERIFY_TB_064_068_FULL_OK");
