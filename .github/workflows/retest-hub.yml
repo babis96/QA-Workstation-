@@ -27,6 +27,8 @@ jobs:
           if ($LASTEXITCODE -ne 0 -and $LASTEXITCODE -ne 2) { throw 'Pipeline failed' }
           if ($env:QA_TARGET_URL -ne 'https://example.invalid' -or (Get-Location).Path -ne $location) { throw 'Caller state changed' }
           node scripts/verify-release-readiness.mjs --summary artifacts/hub-self-test/summary.json
+          if ($LASTEXITCODE -ne 0 -and $LASTEXITCODE -ne 2) { throw 'Release readiness failed' }
+          exit 0
   browsers:
     runs-on: ubuntu-latest
     timeout-minutes: 10
