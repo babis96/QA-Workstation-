@@ -12,9 +12,10 @@ $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $false
 if ($Cancel) { exit 130 }
 $runtime = if ($env:OS -eq 'Windows_NT') { 'node.exe' } else { 'node' }
-$hub = Join-Path $PSScriptRoot 'scripts/qa-hub.mjs'
+$hub = [IO.Path]::Combine($PSScriptRoot, 'scripts', 'qa-hub.mjs')
 if (-not [System.IO.File]::Exists($hub)) {
   [Console]::Error.WriteLine("Incomplete installation. Missing $hub")
+  [Console]::Error.WriteLine([string]::Join(", ", [IO.Directory]::GetFileSystemEntries($PSScriptRoot)))
   exit 2
 }
 $argvHub = @($hub,$Command,$TimeoutSeconds.ToString())

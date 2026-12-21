@@ -28,7 +28,14 @@ async function check(code,...args){
 let status=200,hits=0;
 const server=http.createServer((req,res)=>{hits++; if(status){res.statusCode=status;res.end('ok')}});
 try{
- for(const name of ['qa.ps1','lib','dashboard','scripts'])fs.cpSync(path.join(root,name),path.join(dir,name),{recursive:true});
+ for(const name of ['qa.ps1','lib/gate-runner.mjs','scripts/qa-hub.mjs','scripts/run-client-audit.mjs',
+   'scripts/run-ops-pipeline.mjs','dashboard/decision-policy.mjs','dashboard/report-evidence.mjs',
+   'dashboard/report-view.mjs','dashboard/report-contract.mjs','dashboard/privacy-guard.mjs','dashboard/report.html']){
+   const file=path.join(dir,name);
+   fs.mkdirSync(path.dirname(file),{recursive:true});
+   fs.copyFileSync(path.join(root,name),file);
+   assert.ok(fs.statSync(file).size>0,file);
+ }
  server.listen(0,'127.0.0.1');await once(server,'listening');
  const url='http://127.0.0.1:'+server.address().port+'/';
  await check(0,'new','alpha',url);
@@ -52,7 +59,7 @@ try{
  assert.ok(fs.readFileSync(path.join(client,'reports/preview.html'),'utf8').includes('Passed on retest'));
  status=0;
  const pending=start('run','alpha','-TimeoutSeconds',ps?'6':'1');
- await once(server,'request');
+ await Promise.race([once(server,'request'),pending.then(r=>assert.fail('Run ended before request '+r.out))]);
  await check(2,'run','alpha');
  assert.equal((await pending).code,124);
  if(ps)await check(130,'verify','-Cancel');
