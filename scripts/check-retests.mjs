@@ -30,7 +30,10 @@ try{
  for(const patch of [{slug:'other'},{environment:'prod'},{errors:[{message:'timeout'}]},{scopeRevision:2}])
    run('expected',2,'pending-retest',patch);
  assert.equal(run('expected',0,'fixed').fixed[0].id,first);
- assert.equal(run('unexpected',1,'reopened').events[0].id,first);
+ const reopened=run('unexpected',1,'reopened');
+ assert.equal(reopened.events[0].id,first);
+ assert.equal(reopened.new.length,0);
+ assert.equal(reopened.reopened.length,1);
  assert.equal(JSON.parse(fs.readFileSync(state)).findings[first].reopened,1);
 }finally{fs.rmSync(tmp,{recursive:true,force:true})}
 const summary={timestamp:new Date().toISOString(),revision:'test',...summarizeGates(required.map(id=>({id,status:'PASS'})))};

@@ -78,7 +78,7 @@ const t = (file, title, status, project, msg) => ({ file, title, status, project
   ok(F.issueDraft(id, r.state.findings[id]).body.includes('qa-fingerprint:' + id), 'αποτύπωμα στο issue');
   // CLI end-to-end
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'qa-ops-')), w = (name, o) => { const p = path.join(dir, name); fs.writeFileSync(p, JSON.stringify(o)); return p; };
-  const prev = w('prev.json', report([t('seo.spec.ts', 'τίτλος', 'expected')])), bad = w('bad.json', report(base)), good = w('good.json', report([t('pricing.spec.ts', 'ok', 'expected')]));
+  const prev = w('prev.json', report([t('pricing.spec.ts', 'ok', 'expected')])), bad = w('bad.json', report(base)), good = w('good.json', report([t('pricing.spec.ts', 'ok', 'expected')]));
   eq(cli('compare-runs.mjs', [prev, bad, '--gate', '--required', 'pricing.spec.ts']).status, 1, 'CLI: no-go με --gate'); eq(cli('compare-runs.mjs', [prev, good, '--gate', '--required', 'pricing.spec.ts']).status, 0, 'CLI: go');
   const sp = path.join(dir, 'state.json'); cli('compare-runs.mjs', [prev, bad, '--state', sp, '--write-state']); ok(Object.keys(JSON.parse(fs.readFileSync(sp, 'utf8')).findings).length === 3, 'CLI: αποθήκευση κατάστασης');
   eq(cli('compare-runs.mjs', ['-', bad, '--json']).status, 0, 'CLI: χωρίς προηγούμενη');

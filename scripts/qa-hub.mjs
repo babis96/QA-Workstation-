@@ -24,7 +24,7 @@ function profile(c){
   const url=new URL(c.baseUrl);
   ensure(['https:','http:'].includes(url.protocol)&&!url.username&&!url.password&&!url.search&&!url.hash,'Invalid target');
   ensure(c.slug===slug && c.name && c.hasApprovedPlan===true &&
-    c.approvedTargets?.includes(c.baseUrl) && c.mode==='readonly','Confirm this profile and target first');
+    Array.isArray(c.approvedTargets) && c.approvedTargets.includes(c.baseUrl) && c.mode==='readonly','Confirm this profile and target first');
   ensure(!c.expiresAt || Date.parse(c.expiresAt)>Date.now(),'Expired approval');
   const ids=[],paths=[];
   const add=(id,p)=>{ids.push(id);paths.push(p)};
