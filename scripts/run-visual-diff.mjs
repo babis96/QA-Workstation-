@@ -1,4 +1,4 @@
-﻿import fs from 'node:fs';
+import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
@@ -12,7 +12,7 @@ assert.ok(fs.existsSync(visualLibPath), 'Missing lib/visual-baseline.cjs');
 const visualLib = require(visualLibPath);
 assert.ok(visualLib && typeof visualLib === 'object', 'Invalid export in lib/visual-baseline.cjs');
 
-const baselineDir = path.join(repoRoot, 'artifacts', 'visual-baselines');
+const baselineDir = process.env.QA_VISUAL_BASELINE_DIR ? path.resolve(process.env.QA_VISUAL_BASELINE_DIR) : path.join(repoRoot, 'artifacts', 'visual-baselines');
 const baselineDirExists = fs.existsSync(baselineDir);
 const threshold = Number(process.env.QA_VISUAL_MAX_DIFF_RATIO || 0.01);
 
