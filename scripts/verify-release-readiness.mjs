@@ -39,21 +39,12 @@ try {
 }
 
 const summaryFull = path.resolve(repoRoot, summaryRel);
-let pipelineSummary = null;
-if (fs.existsSync(summaryFull)) {
-  try {
-    pipelineSummary = JSON.parse(fs.readFileSync(summaryFull, 'utf8'));
-  } catch {
-    pipelineSummary = { overallStatus: 'NO-GO', parseError: true };
-  }
-}
-
-const pipelineStatus = pipelineSummary ? pipelineSummary.overallStatus : 'MISSING_SUMMARY';
-const readiness = missingFiles.length === 0 && secretsOk && pipelineStatus !== 'NO-GO'
-  ? 'GO'
-  : 'NO-GO';
-
+import {decision,read,digest} from '../lib/pipeline-proof.mjs';
+const pipelineSummary=read(summaryFull);
+const pipelineStatus=decision(pipelineSummary);
+const readiness=missingFiles.length || !secretsOk?'NO-GO':pipelineStatus;
 const report = {
+  summaryHash:digest(pipelineSummary),
   gate: 'TB-055-release-readiness',
   readiness,
   secretsOk,
@@ -77,4 +68,4 @@ if (outRel) {
 }
 
 console.log(JSON.stringify(report, null, 2));
-if (readiness !== 'GO') process.exit(1);
+if (readiness !== 'GO') process.exit(readiness==='INCOMPLETE'?2:1);

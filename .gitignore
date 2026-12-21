@@ -10,3 +10,9 @@ discovery/
 artifacts/
 
 engagements/test-store/
+
+# Private engagements stay local. Keep already tracked demo files.
+engagements/*
+!engagements/demo-shop/
+engagements/demo-shop/reports/runs/
+engagements/demo-shop/reports/preview.html

@@ -153,7 +153,7 @@ const server = http.createServer((req, res) => {
     req.on('data', c => body += c);
     req.on('end', () => {
       try {
-        const input = JSON.parse(body || '{}');
+        const input = JSON.parse((body || '{}').replace(/^\uFEFF/,''));
         const { slug, name, baseUrl } = input;
         if (!validSlug(slug) || typeof baseUrl !== 'string' || !/^https?:\/\//i.test(baseUrl)) return json(res, 400, { error: 'slug and baseUrl required' });
         const parsed = new URL(baseUrl);
@@ -161,7 +161,8 @@ const server = http.createServer((req, res) => {
         const target = path.join(engDir, slug);
         fs.mkdirSync(target, { recursive: true });
         if (fs.existsSync(path.join(target,'client-config.json'))) return json(res,409,{error:'client_exists'});
-        const cfg = { scope:input.scope,limits:input.limits,build:input.build,includeHygiene:input.includeHygiene===true,
+        const cfg = { mode:input.mode, environment:input.environment, scopeRevision:input.scopeRevision,
+          expiresAt:input.expiresAt, approvedTargets:input.approvedTargets, scope:input.scope,limits:input.limits,build:input.build,includeHygiene:input.includeHygiene===true,
           requiredIds:input.requiredIds, plannedTotal:input.plannedTotal,
           hasApprovedPlan:input.hasApprovedPlan===true, checks:input.checks, apiChecks:input.apiChecks?.length || input.checks || input.healthPath ? input.apiChecks :
             [{name:'HOME',method:'GET',path:baseUrl,expectedStatus:200}], healthPath:input.healthPath,

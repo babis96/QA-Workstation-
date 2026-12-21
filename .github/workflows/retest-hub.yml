@@ -1,0 +1,40 @@
+name: Verified retests and PowerShell
+on: [pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-retests.mjs
+      - run: node scripts/check-hub.mjs --powershell
+      - name: Verify isolation and technical pipeline
+        if: runner.os == 'Linux'
+        shell: pwsh
+        run: |
+          $env:QA_TARGET_URL = 'https://example.invalid'
+          $location = (Get-Location).Path
+          & ./qa.ps1 verify
+          if ($LASTEXITCODE -ne 0) { throw 'Pipeline failed' }
+          if ($env:QA_TARGET_URL -ne 'https://example.invalid' -or (Get-Location).Path -ne $location) { throw 'Caller state changed' }
+          node scripts/verify-release-readiness.mjs --summary artifacts/hub-self-test/summary.json
+  browsers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node scripts/check-webkit-lifecycle.mjs

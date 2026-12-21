@@ -31,17 +31,10 @@ try {
 }
 
 const summaryPath = path.join(repoRoot, 'artifacts/pipeline-latest/summary.json');
-const summary = fs.existsSync(summaryPath)
-  ? JSON.parse(fs.readFileSync(summaryPath, 'utf8'))
-  : { overallStatus: 'MISSING_SUMMARY', passed: 0, skipped: 0, failed: 0, total: 0, gates: [] };
-
-const readinessPath = path.join(repoRoot, 'artifacts/tb055-readiness.json');
-const readiness = fs.existsSync(readinessPath)
-  ? JSON.parse(fs.readFileSync(readinessPath, 'utf8'))
-  : { readiness: 'UNKNOWN', missingFiles: [] };
-
-const verdict = secretsStatus === 'FAIL' || summary.overallStatus === 'NO-GO' ? 'NO-GO' : 'GO';
-
+import {read,handoff} from '../lib/pipeline-proof.mjs';
+const summary=read(summaryPath);
+const readiness=read(path.join(repoRoot,'artifacts/tb055-readiness.json'));
+const verdict=handoff(summary,readiness,secretsStatus==='PASS');
 const payload = {
   generatedAt: new Date().toISOString(),
   commit: sha,
@@ -77,4 +70,4 @@ const md = [
 
 fs.writeFileSync(path.join(outDir, 'HANDOFF.md'), md, 'utf8');
 console.log(JSON.stringify(payload, null, 2));
-if (verdict !== 'GO') process.exit(1);
+if (verdict !== 'GO') process.exit(verdict==='INCOMPLETE'?2:1);
