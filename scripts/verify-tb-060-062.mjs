@@ -3,10 +3,10 @@ import { evaluateDecision } from '../dashboard/decision-policy.mjs';
 import { validateClientProfile } from '../dashboard/client-schema.mjs';
 import { buildImmutableSnapshot } from '../dashboard/snapshot-store.mjs';
 
-assert.equal(evaluateDecision({ checks: [{ status: 'PASS', severity: 'HEALTHY' }] }).code, 0);
-assert.equal(evaluateDecision({ checks: [{ status: 'FAIL', severity: 'BLOCKER' }] }).code, 1);
-assert.equal(evaluateDecision({ checks: [] }).code, 2);
-assert.equal(evaluateDecision({ checks: [{ status: 'WARN', severity: 'CONDITION' }] }).code, 3);
+assert.equal(evaluateDecision({ hasApprovedPlan:true, plannedTotal:1, checks: [{ status: 'PASS', severity: 'HEALTHY' }] }).code, 0);
+assert.equal(evaluateDecision({ hasApprovedPlan:true, plannedTotal:1, checks: [{ status: 'FAIL', severity: 'BLOCKER' }] }).code, 1);
+assert.equal(evaluateDecision({ hasApprovedPlan:true, plannedTotal:1, checks: [] }).code, 2);
+assert.equal(evaluateDecision({ hasApprovedPlan:true, plannedTotal:1, checks: [{ status: 'WARN', severity: 'CONDITION' }] }).code, 3);
 
 const vOk = validateClientProfile({ slug: 'demo-shop', name: 'Demo Shop', url: 'https://fakestoreapi.com' });
 assert.equal(vOk.ok, true);

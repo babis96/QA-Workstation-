@@ -52,7 +52,7 @@
         <h3 style="margin:0 0 10px;">New Client</h3>
         <input id="newSlug" placeholder="slug (π.χ. acme-shop)" />
         <input id="newName" placeholder="Name (π.χ. Acme Shop)" />
-        <input id="newUrl" placeholder="https://example.com" />
+        <input id="newUrl" placeholder="https://example.com" title="Checks this URL with GET (expected 200). Import JSON for custom checks." />
         <button style="width:100%;" onclick="createClient()">Create Client</button>
         <input type="file" id="importClientInput" accept=".json,application/json" style="display:none;" onchange="importClientFile(event)" />
         <button class="secondary" style="width:100%;margin-top:8px;" onclick="document.getElementById('importClientInput').click()">Import Client JSON</button>
@@ -72,6 +72,7 @@
     </section>
   </main>
   <script>
+    const esc = v => String(v ?? '—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
     let clients = [], selected = null;
     const logEl = document.getElementById('consoleLog');
     const appendLog = t => { logEl.textContent += (logEl.textContent === 'Ready.' ? '' : '\n') + t; logEl.scrollTop = logEl.scrollHeight; };
@@ -95,31 +96,7 @@
         const d = JSON.parse(e.data);
         appendLog('--- EXIT=' + d.exitCode + ' ---');
         es.close();
-        await async function importClientFile(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      try {
-        const raw = await file.text();
-        const cfg = JSON.parse(raw);
-        if (!cfg.slug || !cfg.baseUrl) return alert('Invalid JSON: missing slug or baseUrl.');
-        const r = await fetch('/api/run/intake', {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify(cfg)
-        });
-        const d = await r.json();
-        if (!r.ok) return alert(d.error || 'Import failed');
-        selected = cfg.slug;
         await refreshClients();
-        appendLog('Imported client from JSON: ' + cfg.slug + ' (' + cfg.baseUrl + ')');
-      } catch (err) {
-        alert('Could not parse JSON file: ' + err.message);
-      } finally {
-        event.target.value = '';
-      }
-    }
-
-    refreshClients();
       });
       es.onerror = () => { es.close(); appendLog('[Stream closed]'); };
     }
@@ -139,10 +116,10 @@
       el.innerHTML = clients.map(c => `
         <div class="client-item ${c.slug === selected ? 'active' : ''}" onclick="selected='${c.slug}';renderList();renderDetail();">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong>${c.name}</strong>
+            <strong>${esc(c.name)}</strong>
             <span class="badge ${badgeClass(c.decision)}">${c.decision}</span>
           </div>
-          <div style="font-size:11px;color:var(--muted);margin-top:4px;word-break:break-all;">${c.baseUrl}</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px;word-break:break-all;">${esc(c.baseUrl)}</div>
         </div>
       `).join('');
     }
@@ -153,20 +130,20 @@
       if (!c) { el.innerHTML = '<div style="color:var(--muted);">Επίλεξε πελάτη από αριστερά.</div>'; return; }
       const rows = (c.rows || []).map(r => `
         <tr>
-          <td>${r.id}</td>
-          <td><span class="badge ${r.status==='PASS'?'b-go':r.status==='FAIL'?'b-fail':'b-warn'}">${r.status}</span></td>
-          <td>${r.level}</td><td>${r.http}</td><td>${r.ms}ms</td><td>${r.details}</td>
+          <td>${esc(r.id)}</td>
+          <td><span class="badge ${r.status==='PASS'?'b-go':r.status==='FAIL'?'b-fail':'b-warn'}">${esc(r.status)}</span></td>
+          <td>${esc(r.level)}</td><td>${esc(r.http)}</td><td>${esc(r.ms)}ms</td><td>${esc(r.details)}</td>
         </tr>`).join('');
       el.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
           <div>
-            <h2 style="margin:0;">${c.name} <span class="badge ${badgeClass(c.decision)}">${c.decision}</span></h2>
-            <div style="color:var(--muted);font-size:13px;margin-top:4px;">${c.baseUrl} • Blockers: ${c.blockers ?? '-'} • Conditions: ${c.conditions ?? '-'}</div>
+            <h2 style="margin:0;">${esc(c.name)} <span class="badge ${badgeClass(c.decision)}">${c.decision}</span></h2>
+            <div style="color:var(--muted);font-size:13px;margin-top:4px;">${esc(c.baseUrl)} • Blockers: ${c.blockers ?? '-'} • Conditions: ${c.conditions ?? '-'}</div>
           </div>
           <div class="actions no-print">
             <button onclick="runStream('/api/run/audit/${encodeURIComponent(selected)}')">Run Audit</button>
-            <button class="secondary" onclick="runStream('/api/run/baseline/${encodeURIComponent(selected)}')">Init Baseline</button>
-            <button class="secondary" onclick="window.open('/report?slug=' + encodeURIComponent(selected), '_blank')">Print Report</button>
+            <button class="secondary" onclick="runStream('/api/run/baseline/${encodeURIComponent(selected)}')">Capture / Compare</button>
+            <button class="secondary" onclick="window.open('/report?slug=' + encodeURIComponent(selected), '_blank')" ${c.decision==='NO DATA / BLOCKED'?'disabled':''}>Print Report</button>
           </div>
         </div>
         <div class="grid2" style="margin-top:14px;">
@@ -186,38 +163,14 @@
       const name = document.getElementById('newName').value.trim();
       const baseUrl = document.getElementById('newUrl').value.trim();
       if (!slug || !baseUrl) return alert('Συμπλήρωσε slug και URL.');
-      const r = await fetch('/api/run/intake', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ slug, name, baseUrl }) });
+      const r = await fetch('/api/run/intake', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ slug, name, baseUrl, apiChecks:[{name:'HOME',method:'GET',path:baseUrl,expectedStatus:200}] }) });
       const d = await r.json();
       if (!r.ok) return alert(d.error || 'Error');
       selected = slug;
       document.getElementById('newSlug').value = '';
       document.getElementById('newName').value = '';
       document.getElementById('newUrl').value = '';
-      await async function importClientFile(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      try {
-        const raw = await file.text();
-        const cfg = JSON.parse(raw);
-        if (!cfg.slug || !cfg.baseUrl) return alert('Invalid JSON: missing slug or baseUrl.');
-        const r = await fetch('/api/run/intake', {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify(cfg)
-        });
-        const d = await r.json();
-        if (!r.ok) return alert(d.error || 'Import failed');
-        selected = cfg.slug;
-        await refreshClients();
-        appendLog('Imported client from JSON: ' + cfg.slug + ' (' + cfg.baseUrl + ')');
-      } catch (err) {
-        alert('Could not parse JSON file: ' + err.message);
-      } finally {
-        event.target.value = '';
-      }
-    }
-
-    refreshClients();
+      await refreshClients();
       appendLog('Created client: ' + slug);
     }
 
