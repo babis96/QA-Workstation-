@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -5,6 +6,7 @@ import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const repoRoot = path.resolve(__dirname, '..');
 const root = path.resolve(__dirname, '..');
 const engDir = path.join(root, 'engagements');
 const PORT = Number(process.env.QA_DASH_PORT || 4173);
@@ -68,6 +70,18 @@ function runCommandStream(res, cmd, args) {
 }
 
 const server = http.createServer((req, res) => {
+    const reqUrlObj = new URL(req.url || '/', 'http://127.0.0.1');
+    if (reqUrlObj.pathname.startsWith('/engagements/') || reqUrlObj.pathname.startsWith('/artifacts/')) {
+      const relPath = reqUrlObj.pathname.replace(/^\/+/, '');
+      const fullPath = path.resolve(repoRoot, relPath);
+      if (fullPath.startsWith(repoRoot + path.sep) && fs.existsSync(fullPath) && fs.statSync(fullPath).isFile()) {
+        const ext = path.extname(fullPath).toLowerCase();
+        const mime = ext === '.png' ? 'image/png' : ext === '.jpg' || ext === '.jpeg' ? 'image/jpeg' : ext === '.json' ? 'application/json' : 'application/octet-stream';
+        res.writeHead(200, { 'Content-Type': mime, 'Cache-Control': 'no-store' });
+        fs.createReadStream(fullPath).pipe(res);
+        return;
+      }
+    }
   const url = new URL(req.url || '/', `http://127.0.0.1:${PORT}`);
   if (url.pathname === '/' || url.pathname === '/index.html') {
     const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
@@ -79,6 +93,40 @@ const server = http.createServer((req, res) => {
     const html = fs.readFileSync(path.join(__dirname, 'report.html'), 'utf8');
     res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
     res.end(html);
+    return;
+  }
+  if (url.pathname === '/api/brand') {
+    const bp = path.join(path.resolve(__dirname, '..'), 'brand.json');
+    const brand = fs.existsSync(bp) ? JSON.parse(fs.readFileSync(bp, 'utf8')) : { name: 'QA Workstation', tagline: 'Independent Verification Suite', email: '', website: '', accent: '#2563eb', validityDays: 14 };
+    res.writeHead(200, { 'content-type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify(brand));
+    return;
+  }
+  if (url.pathname.startsWith('/api/hygiene/')) {
+    const slug = decodeURIComponent(url.pathname.replace('/api/hygiene/', ''));
+    const cfgPath = path.join(path.resolve(__dirname, '..'), 'engagements', slug, 'client-config.json');
+    if (!fs.existsSync(cfgPath)) {
+      res.writeHead(404, { 'content-type': 'application/json' });
+      res.end(JSON.stringify({ ok: false, error: 'client_not_found' }));
+      return;
+    }
+    const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
+    try {
+      const out = execFileSync(process.execPath, [path.join(path.resolve(__dirname, '..'), 'scripts', 'run-hygiene-check.mjs'), cfg.baseUrl], { encoding: 'utf8', timeout: 15000 });
+      res.writeHead(200, { 'content-type': 'application/json; charset=utf-8' });
+      res.end(out);
+    } catch (e) {
+      res.writeHead(200, { 'content-type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify({ ok: false, checks: [] }));
+    }
+    return;
+  }
+  if (url.pathname.startsWith('/api/history/')) {
+    const slug = decodeURIComponent(url.pathname.replace('/api/history/', ''));
+    const hp = path.join(path.resolve(__dirname, '..'), 'engagements', slug, 'history.json');
+    const hist = fs.existsSync(hp) ? JSON.parse(fs.readFileSync(hp, 'utf8')) : [];
+    res.writeHead(200, { 'content-type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify({ history: hist }));
     return;
   }
   if (url.pathname === '/api/clients') {
