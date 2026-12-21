@@ -78,6 +78,14 @@ function finding(r) {
     close:'Record the expected and observed result on the corrected build.',
     evidence:observation(r), kind:r.status==='FAIL'||r.severity==='BLOCKER'?'Blocker':r.status==='WARN'?'Warning':'Review'
   };
+  if (r.money && r.status==='FAIL') {
+    const m=r.money;
+    const mismatches=[['Cart',m.uiCents],['API',m.apiCents],['Order',m.orderCents]]
+      .filter(([,n])=>Number.isSafeInteger(n)&&n!==m.expectedCents);
+    if(mismatches.length) r={...r,impact:mismatches.map(([label,n])=>label+' '+m.currency+' '+money(n)).join(', ')+
+      ' vs expected '+m.currency+' '+money(m.expectedCents)+'.'+
+      (m.uiCents===m.expectedCents && m.orderCents===m.expectedCents?' Cart and order agree with the expected total.':'')};
+  }
   if (headers) Object.assign(base,{
     title:'Review the product response headers',owner:'Platform owner',
     impact:'The response lacks '+r.observation.slice(5).split(',').length+' checked headers. The effect depends on how clients consume this content.',
@@ -99,9 +107,10 @@ function finding(r) {
 }
 
 function matrix(checks) {
-  return `<table><colgroup><col style="width:24%"><col style="width:16%"><col style="width:12%"><col style="width:11%"><col></colgroup>
-  <thead><tr><th>Check</th><th>Result</th><th class="num">HTTP</th><th class="num">ms</th><th>Observation</th></tr></thead>
-  <tbody>${checks.map(r=>`<tr><td>${e(r.id)}</td><td class="${tone(r.status)}"><b>${e(r.status)}</b></td><td class="num">${e(r.http)}</td><td class="num">${e(r.latencyMs)}</td><td>${e(observation(r))}</td></tr>`).join('')}</tbody></table>`;
+  const timed=checks.some(r=>r.latencyMs!=='—');
+  return `<table><colgroup><col style="width:24%"><col style="width:16%"><col style="width:12%">${timed?'<col style="width:11%">':''}<col></colgroup>
+  <thead><tr><th>Check</th><th>Result</th><th class="num">HTTP</th>${timed?'<th class="num">ms</th>':''}<th>Observation</th></tr></thead>
+  <tbody>${checks.map(r=>`<tr><td>${e(r.id)}</td><td class="${tone(r.status)}"><b>${e(r.status)}</b></td><td class="num">${e(r.http)}</td>${timed?`<td class="num">${e(r.latencyMs)}</td>`:''}<td>${e(observation(r))}</td></tr>`).join('')}</tbody></table>`;
 }
 function ticket(f,i) {
   const r=f.row;
@@ -126,14 +135,15 @@ function supplemental(rows,context) {
     const m=r.money;
     return [r.id,m.currency,money(m.expectedCents),money(m.uiCents),money(m.apiCents),money(m.orderCents)];
   }));
-  table('Differences against expected total',['Check','UI delta','API delta','Order delta'],rows.filter(r=>r.money).map(({id,money:m})=>[id,...[m.uiCents,m.apiCents,m.orderCents].map(v=>Number.isSafeInteger(v)&&Number.isSafeInteger(m.expectedCents)?money(v-m.expectedCents):'—')]));
-  table('Pricing rules',['Check','Qty','Coupon','VAT','Shipping','Threshold'],rows.filter(r=>r.money).map(({id,money:m})=>[id,m.quantity,m.coupon,money(m.vatCents),money(m.shippingCents),money(m.thresholdCents)]));
+  table('Differences against expected total · exceptions only',['Check','UI delta','API delta','Order delta'],rows.filter(({money:m})=>m && [m.uiCents,m.apiCents,m.orderCents].some(n=>n!=null && n!==m.expectedCents)).map(({id,money:m})=>[id,...[m.uiCents,m.apiCents,m.orderCents].map(v=>Number.isSafeInteger(v)&&Number.isSafeInteger(m.expectedCents)?money(v-m.expectedCents):'—')]));
+  table('Pricing rules · cart values',['Check','Qty','Coupon','VAT','Shipping','Threshold'],rows.filter(r=>r.money).map(({id,money:m})=>[id,m.quantity,m.coupon,money(m.vatCents),money(m.shippingCents),money(m.thresholdCents)]));
+  const financial=sections.splice(0).join('');
   table('Browser coverage',['Flow','Browser','Device','Mode','Retries','Result'],rows.filter(r=>r.browser).map(r=>[r.flow||r.id,r.browser,r.device,r.simulatedMobile?'Emulated':r.mode,r.retries,r.status]));
-  table('Manual and accessibility evidence',['Check','Method','User task','Impact','Evidence'],rows.filter(r=>r.manual||r.accessibility).map(r=>[r.id,r.method,r.task,r.impact,r.evidence]));
+  table(rows.some(r=>r.manual)?'Manual and accessibility evidence':'Accessibility checks',['Check','Method','User task','Impact','Evidence'],rows.filter(r=>r.manual||r.accessibility).map(r=>[r.id,r.method,r.task,r.impact,r.evidence]));
   table('Performance samples',['Check','Samples','Window','Median ms','p95 ms','Target ms'],rows.filter(r=>r.performance).map(({id,performance:p})=>[id,p.samples,p.window,p.medianMs,p.samples>=20?p.p95Ms:'Insufficient sample',p.targetMs]));
   table('Retest register',['Issue','Previous build','Current build','State','Verifier','Evidence'],(context.retests||[]).map(r=>[r.id,r.previousBuild,context.build,r.state,r.reviewer,r.evidence]));
   table('Recorded decisions',['Issue','Decision','Reviewer','Date','Expiry'],(context.approvals||[]).map(r=>[r.id,r.decision,r.reviewer,r.date,r.expiry]));
-  return sections.join('');
+  return {financial,other:sections.join('')};
 }
 
 export function renderReport({contract:c,clientName,baseUrl,run,image,pair,context={}}) {
@@ -170,16 +180,21 @@ export function renderReport({contract:c,clientName,baseUrl,run,image,pair,conte
     <div class="split"><div><h3>Recorded scope</h3>${e(context.scope || (overview && rows.length===3 && ['API-LIST','API-PRODUCT','API-404'].every(id=>rows.some(r=>r.id===id)) ? overview : '') || rows.slice(0,5).map(r=>r.id).join(', ')+(rows.length>5?' and '+(rows.length-5)+' more':''))}</div>
     <div><h3>Not verified here</h3>${e(context.limits || (api?'Checkout, payment, mobile and browser behavior are not established by this API sample.':'Only the listed checks are documented.'))}</div></div>
     <div class="callout"><strong>Next step</strong> ${e(next)}</div>`);
-  pages+=shell('Technical evidence',`<h1>Findings &amp; evidence</h1>
+  const results=`<h1>Findings &amp; evidence</h1>
     <div class="meta">${e(clientName)} &nbsp; / &nbsp; ${e(measured)}</div>
     ${heading('03','Recorded results')}${matrix(rows)}
-    <p class="note">Times are individual observations. A single response cannot establish an SLA.</p>
-    ${heading('04','Verification register')}
+    ${rows.some(r=>r.latencyMs!=='—')?'<p class="note">Times are individual observations. A single response cannot establish an SLA.</p>':''}
+  `;
+  const register=`${heading('04','Verification register')}
     ${findings.map(ticket).join('')||'<p>No exceptions recorded within the tested scope.</p>'}
     ${!rows.some(r=>r.path)?'<p class="note">Exact request paths were not saved with this run. Record them during retest.</p>':''}
-    ${!image?'<p class="note">No verified visual reference was attached to this run.</p>':''}`);
-  const extra=supplemental(rows,context);
-  if(extra||image) pages+=shell('Supporting records',`<h1>Supporting records</h1>${extra}
-    ${image?`<figure><img alt="Reference capture for ${e(clientName)}" src="data:image/png;base64,${image.toString('base64')}"><figcaption>${pair?'Before':'Reference only'} · ${image.readUInt32BE(16)} × ${image.readUInt32BE(20)} px</figcaption></figure>${pair?`<figure><img alt="Candidate for ${e(clientName)}" src="data:image/png;base64,${pair.bytes.toString('base64')}"><figcaption>After · ${e(pair.capturedAt)} · ${pair.comparison.diffPct.toFixed(3)}% changed · threshold ${e(pair.comparison.thresholdPct)}%</figcaption></figure>`:''}`:''}`);
+    ${!image?'<p class="note">No verified visual reference was attached to this run.</p>':''}`;
+  const {financial,other}=supplemental(rows,context);
+  const visual=image?`<figure><img alt="Reference capture for ${e(clientName)}" src="data:image/png;base64,${image.toString('base64')}"><figcaption>${pair?'Before':'Reference only'} · ${image.readUInt32BE(16)} × ${image.readUInt32BE(20)} px</figcaption></figure>${pair?`<figure><img alt="Candidate for ${e(clientName)}" src="data:image/png;base64,${pair.bytes.toString('base64')}"><figcaption>After · ${e(pair.capturedAt)} · ${pair.comparison.diffPct.toFixed(3)}% changed · threshold ${e(pair.comparison.thresholdPct)}%</figcaption></figure>`:''}`:'';
+  const separate=rows.length>=12 && findings.length>0;
+  pages+=shell('Technical evidence',results+(separate?'':register));
+  if(separate) pages+=shell('Verification',`<h1>Review &amp; retest</h1>${register}${visual}`);
+  if(financial) pages+=shell('Financial evidence',`<h1>Pricing &amp; totals</h1><div class="finance">${financial}</div>`);
+  if(other||(!separate&&visual)) pages+=shell('Supporting records',`<h1>Supporting records</h1>${other}${separate?'':visual}`);
   return fs.readFileSync(new URL('./report.html',import.meta.url),'utf8').replace(/\{\{(title|pages)\}\}/g,(_,key)=>key==='pages'?pages:e(clientName));
 }

@@ -1,0 +1,29 @@
+name: Shop evidence
+on:
+  pull_request:
+    paths:
+      - 'scripts/shop-proof.mjs'
+      - '.github/workflows/shop-proof.yml'
+      - 'dashboard/report-view.mjs'
+      - 'dashboard/report.html'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: sudo apt-get install -y poppler-utils
+      - run: node scripts/shop-proof.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shop-proof
+          path: shop-proof/
+          retention-days: 7
+          if-no-files-found: error
