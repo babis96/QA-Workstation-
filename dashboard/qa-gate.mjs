@@ -10,6 +10,6 @@ const sampleChecks = mode === 'blocker'
       ? [{ id: 'API-1', status: 'PASS', severity: 'HEALTHY' }]
       : [{ id: 'API-1', status: 'WARN', severity: 'CONDITION' }];
 
-const res = evaluateDecision({ checks: sampleChecks, hasSummary: mode !== 'incomplete', toolError: false });
+const res = evaluateDecision({ hasApprovedPlan:true, plannedTotal:1, checks: sampleChecks, hasSummary: mode !== 'incomplete', toolError: false });
 console.log(JSON.stringify(res));
 process.exit(res.code);

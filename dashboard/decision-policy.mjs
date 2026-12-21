@@ -1,20 +1,21 @@
-export function evaluateDecision({ checks = [], hasSummary = true, toolError = false }) {
-  if (toolError || !hasSummary || !Array.isArray(checks) || checks.length === 0) {
-    return { code: 2, label: 'INCOMPLETE', approval: 'Automated approval blocked' };
-  }
-  const hasBlocker = checks.some(c =>
-    String(c?.severity || '').toUpperCase() === 'BLOCKER' ||
-    String(c?.status || '').toUpperCase() === 'FAIL'
-  );
-  if (hasBlocker) {
-    return { code: 1, label: 'NO-GO', approval: 'Release blocked' };
-  }
-  const hasCondition = checks.some(c =>
-    String(c?.severity || '').toUpperCase() === 'CONDITION' ||
-    String(c?.status || '').toUpperCase() === 'WARN'
-  );
-  if (hasCondition) {
-    return { code: 3, label: 'GO WITH CONDITIONS', approval: 'Client approval pending' };
-  }
-  return { code: 0, label: 'GO', approval: 'Within agreed scope' };
+export function evaluateDecision({ checks = [], hasSummary = true, toolError = false,
+  hasApprovedPlan = false, plannedTotal, requiredIds, invalid = false } = {}) {
+  const result = (code,label,reason) => ({code,label,reason,approval:'Awaiting decision'});
+  const pending = reason => result(2,'INCOMPLETE',reason);
+  if (!hasSummary || !Array.isArray(checks) || !checks.length || invalid)
+    return pending('Missing or invalid report data.');
+  if (checks.some(c => c?.status === 'FAIL' || c?.severity === 'BLOCKER'))
+    return result(1,'NO-GO','Resolve blockers and repeat the affected checks.');
+  if (toolError || checks.some(c => !['PASS','WARN','FAIL'].includes(c?.status)))
+    return pending('Resolve skipped, unknown or unfinished checks.');
+  if (hasApprovedPlan !== true || !Number.isSafeInteger(plannedTotal) || plannedTotal <= 0)
+    return pending('Confirm the required test plan before release.');
+  const ids = new Set(checks.map(c=>c.id));
+  if (ids.size !== checks.length || checks.length !== plannedTotal ||
+      (requiredIds != null && (!Array.isArray(requiredIds) || requiredIds.length !== plannedTotal ||
+       new Set(requiredIds).size !== plannedTotal || requiredIds.some(id=>!ids.has(id)))))
+    return pending('Results do not match the approved plan.');
+  if (checks.some(c => c.status === 'WARN' || c.severity === 'CONDITION'))
+    return result(3,'GO WITH CONDITIONS','Assign each condition and verify its resolution before approval.');
+  return result(0,'GO','All checks in the approved plan passed.');
 }

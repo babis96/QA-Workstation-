@@ -1,3 +1,8 @@
+import { randomUUID } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { evaluateReportContract } from '../dashboard/report-contract.mjs';
+import { digest } from '../dashboard/report-view.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 const cfgPath = process.argv[2];
@@ -5,11 +10,18 @@ if (!cfgPath || !fs.existsSync(cfgPath)) { console.error('Usage: node scripts/ru
 const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
 const outDir = path.join(path.dirname(cfgPath), 'reports');
 fs.mkdirSync(outDir, { recursive: true });
+// An interrupted rerun must never leave the previous result marked as current.
+fs.writeFileSync(path.join(outDir,'client-summary.json'),JSON.stringify({rows:[],decision:'INCOMPLETE'}));
+fs.rmSync(path.join(outDir,'CLIENT_REPORT.md'),{force:true});
 const REQ = ['content-security-policy','strict-transport-security','x-content-type-options','x-frame-options','referrer-policy'];
-const url = (p) => new URL(p, cfg.baseUrl).toString();
+const url = p => {
+  const target = new URL(p,cfg.baseUrl);
+  if (target.origin !== new URL(cfg.baseUrl).origin) throw new Error('Unexpected target');
+  return target.href;
+};
 async function hit(u) {
   const c = new AbortController(); const t = setTimeout(() => c.abort(), 12000); const s = Date.now();
-  try { const r = await fetch(u, { signal: c.signal, headers: { 'user-agent': 'QA-Workstation-ClientAudit/1.1' } }); const body = await r.text(); const h = {}; r.headers.forEach((v,k) => h[k.toLowerCase()] = v); return { ok: true, st: r.status, ms: Date.now() - s, h, body }; }
+  try { const r = await fetch(u, { signal: c.signal, redirect:'manual', headers: { 'user-agent': 'QA-Workstation-ClientAudit/1.1' } }); const body = await r.text(); const h = {}; r.headers.forEach((v,k) => h[k.toLowerCase()] = v); return { ok: true, st: r.status, ms: Date.now() - s, h, body }; }
   catch (e) { return { ok: false, st: 0, ms: Date.now() - s, h: {}, body: '', err: e.message }; } finally { clearTimeout(t); }
 }
 const rows = [];
@@ -18,26 +30,65 @@ if (cfg.healthPath) {
   if (!hp.ok) rows.push({ id: 'HEALTH', status: 'FAIL', level: 'BLOCKER', http: 0, ms: hp.ms, details: hp.err });
   else { const ok = hp.st >= 200 && hp.st < 300; rows.push({ id: 'HEALTH', status: ok ? 'PASS' : 'FAIL', level: ok ? 'HEALTHY' : 'BLOCKER', http: hp.st, ms: hp.ms, details: ok ? 'health-ok' : 'health-fail' }); }
 }
-cfg.checks = cfg.checks || {
-  product: (cfg.apiChecks && cfg.apiChecks[0] && cfg.apiChecks[0].path) || '/products/1',
-  list: '/products?limit=3',
-  notFound: '/products/999999'
-};
+for (const check of cfg.apiChecks || []) {
+  if (!check.path || (check.method || 'GET') !== 'GET' || !Number.isInteger(check.expectedStatus)) {
+    rows.push({id:check.name || 'API',status:'ERROR',details:'Expected GET path and numeric expectedStatus'});
+    continue;
+  }
+  const r = await hit(url(check.path));
+  const ok = r.st === check.expectedStatus && r.ok;
+  rows.push({id:check.name || check.path,status:ok?'PASS':'FAIL',level:ok?'HEALTHY':'BLOCKER',
+    http:r.st,ms:r.ms,details:'Expected HTTP '+check.expectedStatus});
+}
+if (cfg.checks?.product) {
 const p1 = await hit(url(cfg.checks.product));
 if (!p1.ok) rows.push({ id: 'API-PRODUCT', status: 'FAIL', level: 'BLOCKER', http: 0, ms: p1.ms, details: p1.err });
 else { let ok = p1.st === 200; try { JSON.parse(p1.body); } catch { ok = false; } const miss = REQ.filter(k => !p1.h[k]); rows.push({ id: 'API-PRODUCT', status: !ok ? 'FAIL' : (miss.length ? 'WARN' : 'PASS'), level: !ok ? 'BLOCKER' : (miss.length ? 'CONDITION' : 'HEALTHY'), http: p1.st, ms: p1.ms, details: ok ? 'miss=' + (miss.join(',') || 'none') : 'bad-json' }); }
-if (cfg.checks && cfg.checks.list) {
+}
+if (cfg.checks?.list) {
   const lst = await hit(url(cfg.checks.list));
   if (!lst.ok) rows.push({ id: 'API-LIST', status: 'FAIL', level: 'BLOCKER', http: 0, ms: lst.ms, details: lst.err });
   else { let arr = null; try { arr = JSON.parse(lst.body); } catch {} const ok = lst.st === 200 && Array.isArray(arr) && arr.length > 0; rows.push({ id: 'API-LIST', status: ok ? 'PASS' : 'FAIL', level: ok ? 'HEALTHY' : 'BLOCKER', http: lst.st, ms: lst.ms, details: ok ? 'items=' + arr.length : 'bad-list' }); }
 }
+if (cfg.checks?.notFound) {
 const nf = await hit(url(cfg.checks.notFound));
 if (!nf.ok) rows.push({ id: 'API-404', status: 'FAIL', level: 'BLOCKER', http: 0, ms: nf.ms, details: nf.err });
-else { const ok = nf.st === 404 || (nf.st === 200 && (nf.body.trim() === '' || nf.body.trim() === 'null')); rows.push({ id: 'API-404', status: ok ? 'PASS' : 'WARN', level: ok ? 'HEALTHY' : 'CONDITION', http: nf.st, ms: nf.ms, details: '404check' }); }
+else {
+  const expected = cfg.checks.expectedNotFoundStatus ?? 404;
+  const ok = nf.st === expected && (expected !== 200 || ['', 'null'].includes(nf.body.trim()));
+  rows.push({id:'API-404',status:ok?'PASS':'WARN',level:ok?'HEALTHY':'CONDITION',
+    http:nf.st,ms:nf.ms,details:'Expected '+expected+' for unknown ID'});
+}
+}
+if (cfg.includeHygiene === true) {
+  try {
+    const output = execFileSync(process.execPath,[fileURLToPath(new URL('./run-hygiene-check.mjs',import.meta.url)),cfg.baseUrl],{timeout:20000});
+    const hygiene = JSON.parse(output);
+    if (!hygiene.ok || !hygiene.checks?.length) throw new Error();
+    rows.push(...hygiene.checks);
+  } catch { rows.push({id:'HYGIENE',status:'ERROR',details:'Hygiene check unavailable'}); }
+}
+const visual = path.join(path.dirname(cfgPath),'visual-baseline');
+let referenceHash;
+if (fs.existsSync(path.join(visual,'reference.json'))) {
+  const ref = JSON.parse(fs.readFileSync(path.join(visual,'reference.json')));
+  if (ref.slug===cfg.slug && ref.baseUrl===cfg.baseUrl &&
+      ref.hash===digest(fs.readFileSync(path.join(visual,'desktop-home.png')))) referenceHash=ref.hash;
+}
 const blockers = rows.filter(r => r.level === 'BLOCKER').length;
 const conditions = rows.filter(r => r.level === 'CONDITION').length;
-const decision = blockers > 0 ? 'NO-GO' : (conditions > 0 ? 'GO WITH CONDITIONS' : 'GO');
-const summary = { client: cfg.name, baseUrl: cfg.baseUrl, decision, blockers, conditions, timestamp: new Date().toISOString(), rows };
+const summary = {slug:cfg.slug,client:cfg.name,baseUrl:cfg.baseUrl,runId:randomUUID(),
+  timestamp:new Date().toISOString(),rows,blockers,conditions,referenceHash,
+  hasApprovedPlan:cfg.hasApprovedPlan===true,plannedTotal:cfg.plannedTotal,requiredIds:cfg.requiredIds};
+const contract = evaluateReportContract({...summary,clientName:cfg.name});
+const decision = summary.decision = contract.policyDecision;
+process.exitCode = contract.exitCode;
+if (!contract.exportAllowed) {
+  fs.writeFileSync(path.join(outDir,'client-summary.json'),JSON.stringify({rows:[],decision:'INCOMPLETE'}));
+  fs.rmSync(path.join(outDir,'CLIENT_REPORT.md'),{force:true});
+  console.error('Audit blocked:',contract.blockers.join(', '));
+  process.exit(2);
+}
 fs.writeFileSync(path.join(outDir, 'client-summary.json'), JSON.stringify(summary, null, 2) + '\n', 'utf8');
 const md = ['# Client Audit: ' + cfg.name, '', '- **Decision:** **' + decision + '**', '- **Blockers:** ' + blockers + ' | **Conditions:** ' + conditions, '', '|ID|Status|Impact|HTTP|ms|Details|','|---|---|---|---:|---:|---|',...rows.map(r => '|'+r.id+'|**'+r.status+'**|'+r.level+'|'+r.http+'|'+r.ms+'|'+r.details+'|')].join('\n');
 fs.writeFileSync(path.join(outDir, 'CLIENT_REPORT.md'), md + '\n', 'utf8');

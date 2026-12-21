@@ -74,3 +74,5 @@ if(process.argv[1]?.endsWith('client-report.mjs'))cp.execFileSync=function(file,
   }finally{await browser.close();}
   console.log('PASS · multipage Greek PDF, narrow HTML, screenshot approval, interruption recovery, concurrent export, immutable receipt and failed storage');
 }finally{fs.rmSync(dir,{recursive:true,force:true});}
+
+await import("./check-p0-browser.mjs");

@@ -9,3 +9,4 @@ const manifest = buildReleaseManifest({ reportId: "QA-DEMO-SHOP", revision: "rev
 assert.equal(manifest.refreshesLiveTelemetryOnExport, false);
 assert.equal(manifest.exportAllowed, true);
 console.log("VERIFY_WIRING_OK");
+await import("./verify-p0.mjs");
