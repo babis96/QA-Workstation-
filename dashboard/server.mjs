@@ -142,7 +142,7 @@ const server = http.createServer((req, res) => {
         status: c.status,
         severity: c.severity || (c.status === 'FAIL' ? 'BLOCKER' : 'CONDITION'),
         observation: c.observation || '',
-        retestCmd: '.\qa.ps1 retest -Client ' + slug
+        retestCmd: '.\\qa.ps1 retest ' + slug + ' -RunId ' + (c.runId || '<RUN_ID>')
       }));
     return json(res, 200, { slug, bugs, total: bugs.length });
   }
