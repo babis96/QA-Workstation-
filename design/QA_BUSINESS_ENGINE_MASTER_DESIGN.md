@@ -2046,3 +2046,51 @@ Source and assertions inspected, not executed. Dependencies proposed.
 | QBE-067 | lib/assisted-triage.cjs::measureSuggestionErrorRate | none inspected | Exception-driven improvement backlog | UEA-030 |
 | RIE-001 | dashboard/report-view.mjs::renderReport; report-contract::evaluateReportContract | check-report-excellence: verdict and no overflow | Pinned baseline and remaining branch ambiguity | QBE-001 |
 158/200 cumulative.
+
+### Traceability tranche 9 — remaining 42 requirements
+NEW/UNVERIFIED: specified contract not established by reviewed executable evidence; not proof of absence. Existing adjacent components are identified in prior tranches and original roadmap. No direct assertion established for these contracts. Inventory, pilot, economics and release rows are validation/documentation gates rather than new code. Dependencies proposed, require DAG validation.
+| TB | Existing implementation/assertion | Required work | Dependency |
+|---|---|---|---|
+| QBE-001 | NEW/UNVERIFIED; none established | Inventory existing master design, branches and interfaces; map overlaps, never duplicate QA execution | none |
+| QBE-003 | NEW/UNVERIFIED; none established | Build local-first architecture and threat model | QBE-001 |
+| QBE-004 | NEW/UNVERIFIED; none established | Define tenant data model and migration strategy | QBE-003 |
+| QBE-005 | NEW/UNVERIFIED; none established | Implement zero-spend budget guard and capacity limits | QBE-003 |
+| QBE-009 | NEW/UNVERIFIED; none established | Canonical domain deduplication and redirect normalization | QBE-006 |
+| QBE-010 | NEW/UNVERIFIED; none established | Shopify/WooCommerce/PrestaShop detection with confidence | UEA-005 |
+| QBE-012 | NEW/UNVERIFIED; none established | Domain freshness, closed-store and duplicate rejection | QBE-009 |
+| QBE-014 | NEW/UNVERIFIED; none established | Separate archive-only analysis from authorized live QA | QBE-003 |
+| QBE-015 | NEW/UNVERIFIED; none established | Permission and robots policy gate for any live automated access | APQA-003 |
+| QBE-016 | NEW/UNVERIFIED; none established | Bounded public-page GET/HEAD adapter with stop on 401/403/429 | APQA-005 |
+| QBE-017 | NEW/UNVERIFIED; none established | Detect broken same-origin links and image failures from permitted pages | QBE-016 |
+| QBE-018 | NEW/UNVERIFIED; none established | Detect layout overflow and public-page accessibility signals | QBE-016 |
+| QBE-025 | NEW/UNVERIFIED; none established | GDPR data inventory, lawful basis, notices and retention | QBE-003 |
+| QBE-033 | NEW/UNVERIFIED; none established | Inbound free audit request form and consent capture | ECJA-003 |
+| QBE-044 | NEW/UNVERIFIED; none established | Business rule questionnaire for tax, shipping, coupons and rounding | APQA-017 |
+| QBE-046 | NEW/UNVERIFIED; none established | Generate versioned checkoutScope and pricing profiles | UEA-023 |
+| QBE-047 | NEW/UNVERIFIED; none established | Exception desk for unresolved selectors or missing permissions | UEA-030 |
+| QBE-059 | NEW/UNVERIFIED; none established | TB-015 actual consenting customer pilot; never fixture-certified | ECJA-016 |
+| QBE-066 | NEW/UNVERIFIED; none established | Capacity planning, time tracking and unit economics | QBE-005 |
+| QBE-068 | NEW/UNVERIFIED; none established | End-to-end local fake merchant, fake payment and fake inbox scenario | ECJA-006 |
+| QBE-070 | NEW/UNVERIFIED; none established | Crash recovery and backup/restore drills | QBE-004 |
+| QBE-071 | NEW/UNVERIFIED; none established | Measure pilot acquisition, delivery time and paid conversion | QBE-059 |
+| ECJA-001 | NEW/UNVERIFIED; none established | SKU contract | QBE-001 |
+| ECJA-002 | NEW/UNVERIFIED; none established | Platform qualification | UEA-035 |
+| ECJA-003 | NEW/UNVERIFIED; none established | Landing page | ECJA-001 |
+| ECJA-006 | NEW/UNVERIFIED; none established | Order and payment | QBE-036 |
+| ECJA-009 | NEW/UNVERIFIED; none established | Journey planner | UEA-015 |
+| ECJA-018 | NEW/UNVERIFIED; none established | Time accounting | QBE-066 |
+| ECJA-019 | NEW/UNVERIFIED; none established | Pilot | QBE-059 |
+| ECJA-020 | NEW/UNVERIFIED; none established | Commercial validation | ECJA-019 |
+| ECJA-021 | NEW/UNVERIFIED; none established | Release | ECJA-020 |
+| RIE-019 | NEW/UNVERIFIED; none established | Executive summary | RIE-004 |
+| RIE-020 | NEW/UNVERIFIED; none established | Action plan | RIE-013 |
+| RIE-023 | NEW/UNVERIFIED; none established | Localization | RIE-021 |
+| RIE-024 | NEW/UNVERIFIED; none established | Text generation | RIE-023 |
+| RIE-035 | NEW/UNVERIFIED; none established | Retest request | RIE-034 |
+| RIE-038 | NEW/UNVERIFIED; none established | Delivery idempotency | RIE-033 |
+| RIE-039 | NEW/UNVERIFIED; none established | Retention | QBE-025 |
+| RIE-040 | NEW/UNVERIFIED; none established | Benchmark | RIE-028 |
+| RIE-041 | NEW/UNVERIFIED; none established | Pilot validation | RIE-040 |
+| RIE-042 | NEW/UNVERIFIED; none established | Time economics | ECJA-018 |
+| RIE-043 | NEW/UNVERIFIED; none established | Release | RIE-041 |
+200/200 unique TB rows represented; this is a planning matrix, not a certified implementation matrix. Remaining work: exact 121-case assertion linkage, unresolved semantic differences, legacy unit equivalence, dependency DAG and runtime verification. No tests executed.
