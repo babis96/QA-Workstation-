@@ -24,6 +24,20 @@ delete env.GITHUB_OUTPUT;
 delete env.GITHUB_SHA;
 let stage;
 function exists(file) { try { fs.lstatSync(file); return true; } catch (e) { if (e.code === 'ENOENT') return false; throw e; } }
+// Explicit operator recovery: only after confirming the prior exporter has stopped.
+if(process.env.QBE_RECOVER_DELIVERY==='1'){
+ if(!publish||!exists(dest)||exists(pending))throw Error('invalid_recovery_state');
+ const store=storeModule.openStore(policy.storePath);
+ try{
+ const digest=delivery.requireApproval(store,policy.scope,dest);
+ const manifest=JSON.parse(fs.readFileSync(path.join(dest,'receipt.json'),'utf8'));
+ if(manifest.scopeDigest!==scopeDigest||JSON.stringify(manifest.scope)!==JSON.stringify(policy.scope))throw Error('delivery_scope_mismatch');
+ store.recordDelivery(policy.scope,digest,scopeDigest);
+ if(exists(lock))fs.rmdirSync(privatePath.assertPrivatePath(lock));
+ console.log(dest);
+ }finally{store.close();}
+ process.exit(0);
+}
 if (exists(dest)) throw Error('Ο φάκελος παράδοσης υπάρχει ήδη.');
 fs.mkdirSync(lock, { mode: 0o700 });
 try {
