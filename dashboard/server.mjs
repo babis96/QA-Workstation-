@@ -1,3 +1,4 @@
+import { recordManualQa } from '../scripts/record-manual-qa.mjs';
 import { loadTestPlans } from '../scripts/test-plans.mjs';
 import { buildPortalView } from '../scripts/build-portal-view.mjs';
 import { listScheduledClients } from '../scripts/run-scheduler.mjs';
@@ -168,6 +169,55 @@ const server = http.createServer((req, res) => {
       'content-disposition': 'attachment; filename="QA-Audit-Report-' + slug + '.html"'
     });
     return res.end(html);
+  }
+  // --- Phase 2: Test Plans & Manual QA ---
+  const planMatch = url.pathname.match(/^\/api\/clients\/([a-zA-Z0-9._-]+)\/plan$/);
+  if (planMatch) {
+    const slug = planMatch[1];
+    const planFile = path.join(process.cwd(), 'engagements', slug, 'test-plan.json');
+    if (req.method === 'GET') {
+      const data = fs.existsSync(planFile) ? JSON.parse(fs.readFileSync(planFile, 'utf8')) : { version: 0, checks: [] };
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify(data));
+      return;
+    }
+    if (req.method === 'PUT') {
+      let body = '';
+      req.on('data', (ch) => { body += ch; });
+      req.on('end', () => {
+        try {
+          const incoming = JSON.parse(body || '{}');
+          fs.mkdirSync(path.dirname(planFile), { recursive: true });
+          const prev = fs.existsSync(planFile) ? JSON.parse(fs.readFileSync(planFile, 'utf8')) : { version: 0 };
+          const next = { version: (prev.version || 0) + 1, updatedAt: new Date().toISOString(), checks: Array.isArray(incoming.checks) ? incoming.checks : [] };
+          fs.writeFileSync(planFile, JSON.stringify(next, null, 2), 'utf8');
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify(next));
+        } catch (e) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ ok: false, error: e.message }));
+        }
+      });
+      return;
+    }
+  }
+  const mqaMatch = url.pathname.match(/^\/api\/clients\/([a-zA-Z0-9._-]+)\/manual-qa$/);
+  if (mqaMatch && req.method === 'POST') {
+    const slug = mqaMatch[1];
+    let body = '';
+    req.on('data', (ch) => { body += ch; });
+    req.on('end', () => {
+      try {
+        const item = JSON.parse(body || '{}');
+        const saved = recordManualQa(path.join(process.cwd(), 'engagements'), slug, item);
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: true, entry: saved }));
+      } catch (e) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: false, error: e.message }));
+      }
+    });
+    return;
   }
   if (url.pathname === '/api/clients') {
     return json(res, 200, { clients: listClients() });
