@@ -5,33 +5,49 @@ import { fileURLToPath } from 'node:url';
 const repoRoot = fileURLToPath(new URL('..', import.meta.url));
 const specPath = path.join(repoRoot, 'templates', 'smoke.spec.mjs');
 const targetsPath = path.join(repoRoot, 'qa.targets.example.json');
-
-const hasSpec = fs.existsSync(specPath);
 const targetUrl = process.env.QA_TARGET_URL || '';
 
-let playwrightAvailable = false;
-try {
-  await import('playwright');
-  playwrightAvailable = true;
-} catch {
-  playwrightAvailable = false;
+if (!targetUrl) {
+  console.log(JSON.stringify({
+    gate: 'TB-041-playwright-smoke',
+    specPresent: fs.existsSync(specPath),
+    targetsTemplatePresent: fs.existsSync(targetsPath),
+    targetUrlConfigured: false,
+    status: 'SKIP_ENV',
+    reason: 'QA_TARGET_URL not set (safe dry-run skip)',
+  }, null, 2));
+  process.exit(0);
 }
 
-const report = {
-  gate: 'TB-041-playwright-smoke',
-  specPresent: hasSpec,
-  targetsTemplatePresent: fs.existsSync(targetsPath),
-  playwrightAvailable,
-  targetUrlConfigured: Boolean(targetUrl),
-  status: !hasSpec ? 'FAIL' : playwrightAvailable && targetUrl ? 'READY_TO_RUN' : 'SKIP_ENV',
-  reason: !hasSpec
-    ? 'missing templates/smoke.spec.mjs'
-    : !playwrightAvailable
-      ? 'playwright package not installed in workspace (safe CI skip)'
-      : !targetUrl
-        ? 'QA_TARGET_URL not set (safe dry-run skip)'
-        : 'ready',
-};
-
-console.log(JSON.stringify(report, null, 2));
-if (report.status === 'FAIL') process.exit(1);
+const { chromium } = await import('playwright');
+const consoleErrors = [];
+const pageErrors = [];
+const browser = await chromium.launch();
+try {
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  page.on('console', msg => { if (msg.type() === 'error') consoleErrors.push(msg.text()); });
+  page.on('pageerror', err => pageErrors.push(err.message));
+  const started = Date.now();
+  const res = await page.goto(targetUrl, { waitUntil: 'domcontentloaded', timeout: 20000 });
+  const durationMs = Date.now() - started;
+  const httpStatus = res ? res.status() : 0;
+  const title = await page.title();
+  const ok = httpStatus >= 200 && httpStatus < 400 && pageErrors.length === 0;
+  const report = {
+    gate: 'TB-041-playwright-smoke',
+    url: targetUrl,
+    httpStatus,
+    title,
+    durationMs,
+    consoleErrorsCount: consoleErrors.length,
+    pageErrorsCount: pageErrors.length,
+    consoleErrors: consoleErrors.slice(0, 5),
+    pageErrors: pageErrors.slice(0, 5),
+    status: ok ? (consoleErrors.length === 0 ? 'PASS' : 'WARN') : 'FAIL',
+  };
+  console.log(JSON.stringify(report, null, 2));
+  if (!ok) process.exit(1);
+} finally {
+  await browser.close();
+}
