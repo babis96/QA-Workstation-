@@ -16,8 +16,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api repos/${{ github.repository }}/actions/artifacts/17560720644/zip > /tmp/portfolio.zip
-          echo 'd1b55d42aea8a070657a50815df7ce27980e6b5f05378373df51e152c7c332c2  /tmp/portfolio.zip' | sha256sum -c -
+          gh api repos/${{ github.repository }}/actions/artifacts/17561751237/zip > /tmp/portfolio.zip
+          echo '7eb5e78e5698bd17ecaf615ab7337651acc72f72a7815e2c86b5a40d59361de7  /tmp/portfolio.zip' | sha256sum -c -
           unzip -q /tmp/portfolio.zip -d /tmp/certified
           python - <<'PY'
           import json,hashlib,pathlib
@@ -28,7 +28,7 @@ jobs:
           e=json.loads((p/'english/receipt.json').read_text())
           assert e['language']=='en'
           for n,h in e['files'].items(): assert hashlib.sha256((p/'english'/n).read_bytes()).hexdigest()==h
-          assert e['files']['report.pdf']=='13464067a2810ae122ea31c5dbddb2aff31cee957cd8611e95834884019b953f'
+          assert e['files']['report.pdf']=='65b74e477a22b3d287338fb544c3c347e8ebda5e710f6503bcc1916870236e17'
           PY
       - name: Render portfolio
         run: |
