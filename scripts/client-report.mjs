@@ -40,7 +40,7 @@ if(process.env.QBE_RECOVER_DELIVERY==='1'){
  const digest=delivery.requireApproval(store,policy.scope,dest);
  const manifest=JSON.parse(fs.readFileSync(path.join(dest,'receipt.json'),'utf8'));
  if(manifest.scopeDigest!==scopeDigest||JSON.stringify(manifest.scope)!==JSON.stringify(policy.scope))throw Error('delivery_scope_mismatch');
- store.recordDelivery(policy.scope,digest,scopeDigest);
+ store.recordDelivery(policy.scope,digest,scopeDigest,{requireIntent:true});
  if(exists(lock)){fs.unlinkSync(path.join(lock,'pid'));fs.rmdirSync(privatePath.assertPrivatePath(lock));}
  console.log(dest);
  }finally{store?.close();fs.rmdirSync(recoveryLock);}
@@ -57,8 +57,9 @@ try {
       const digest=delivery.requireApproval(store,policy.scope,pending);
       const manifest=JSON.parse(fs.readFileSync(path.join(pending,'receipt.json'),'utf8'));
       if(manifest.scopeDigest!==scopeDigest||JSON.stringify(manifest.scope)!==JSON.stringify(policy.scope))throw Error('delivery_scope_mismatch');
+      store.beginPublication(policy.scope,digest,scopeDigest);
       fs.renameSync(pending,dest);
-      try{store.recordDelivery(policy.scope,digest,scopeDigest);}
+      try{store.recordDelivery(policy.scope,digest,scopeDigest,{requireIntent:true});}
       catch(e){fs.renameSync(dest,pending);throw e;}
       console.log(dest);
     }finally{store.close();}
