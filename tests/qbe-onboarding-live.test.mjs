@@ -12,16 +12,16 @@ const {openStore}=createRequire(import.meta.url)('../lib/qbe-store.cjs');
 test('orchestrator persists actual fixture runner outcomes',async()=>{
  const dir=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'qbe-onboard-'));
  let hits=0;
- const server=http.createServer((req,res)=>{hits++;res.setHeader('content-type','text/html');res.end('<a href="/product/a">Product</a><input type="search"><button id="add">Add to cart</button><a href="/cart">Cart</a>');});
+ const server=http.createServer((req,res)=>{hits++;res.setHeader('content-type','text/html');res.end('<!doctype html><html lang="en"><title>Fixture</title><main><h1>Fixture shop</h1><a href="/product/a">Product</a><input type="search" aria-label="Search"><button id="add">Add to cart</button><a href="/cart">Cart</a></main></html>');});
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  const scope={tenantId:'tenant',orderId:'order',runId:'run'};
  const baseURL='http://127.0.0.1:'+server.address().port;
  const meta={clientId:'fixture',environment:'staging',revision:'1'};
  const storePath=path.join(dir,'store.sqlite'),policyPath=path.join(dir,'policy.json');
  try{
- fs.writeFileSync(path.join(dir,'sites.json'),JSON.stringify({sites:[{baseURL,checkoutScope:{...meta,journeys:[{id:'journey',required:true,sku:'fixture',variant:'default',subtotal:'99',currency:'EUR',approvedOn:'2026-01-01',quantity:1,businessRules:{taxRule:'included',shippingRule:'none',couponRule:'none',safeStop:'before payment',testAccountRequired:false,financialRules:{currency:'EUR',unitCents:9900,maxQuantity:1,shippingCents:350,freeShippingThresholdCents:10000,vatPercent:22,shippingBasis:'after-discount',taxMode:'exclusive-shipping-untaxed',discountPercents:[0,10]}},path:'/',selectors:Object.fromEntries(SELECTORS.map(k=>[k,'#fixture']))}]}}]}));
+ fs.writeFileSync(path.join(dir,'sites.json'),JSON.stringify({sites:[{baseURL,checkoutScope:{...meta,journeys:[{id:'journey',required:true,sku:'fixture',variant:'default',subtotal:'99',currency:'EUR',approvedOn:'2026-01-01',quantity:1,businessRules:{taxRule:'excluded',shippingRule:'fixed',couponRule:'percent',safeStop:'before payment',testAccountRequired:false,financialRules:{currency:'EUR',unitCents:9900,maxQuantity:1,shippingCents:350,freeShippingThresholdCents:10000,vatPercent:22,shippingBasis:'after-discount',taxMode:'exclusive-shipping-untaxed',discountPercents:[0,10]}},path:'/',selectors:Object.fromEntries(SELECTORS.map(k=>[k,'#fixture']))}]}}]}));
  fs.writeFileSync(path.join(dir,'pilot.json'),JSON.stringify({...meta,agreedJourneys:['journey'],consent:{customerConsented:true,privateStaging:true}}));
- fs.writeFileSync(policyPath,JSON.stringify({storePath,scope,request:{requests:30,bytes:1000000,costCents:0,freeVerified:true},limits:{requests:60,bytes:2000000,active:1}}));
+ fs.writeFileSync(policyPath,JSON.stringify({storePath,scope,request:{requests:30,bytes:1000000,costCents:0,freeVerified:true},limits:{requests:300,bytes:10000000,active:1}}));
  const intakePath=path.join(dir,'intake.json');
  fs.writeFileSync(intakePath,'{}');
  const invoke=()=>promisify(execFile)(process.execPath,['scripts/qbe-onboard-fixture.mjs',dir,intakePath],{env:{...process.env,QBE_LOCAL_POLICY:policyPath},timeout:100000});
@@ -33,11 +33,11 @@ test('orchestrator persists actual fixture runner outcomes',async()=>{
  const valid=JSON.parse(fs.readFileSync(intakePath,'utf8'));
  fs.writeFileSync(intakePath,JSON.stringify({...valid,quantity:2}));
  await assert.rejects(invoke(),/QBE_INTAKE_SCOPE_MISMATCH/);assert.equal(hits,0);
- fs.writeFileSync(intakePath,JSON.stringify({...valid,taxRule:'excluded'}));
+ fs.writeFileSync(intakePath,JSON.stringify({...valid,taxRule:'included'}));
  await assert.rejects(invoke(),/QBE_INTAKE_RULE_MISMATCH/);assert.equal(hits,0);
  fs.writeFileSync(intakePath,JSON.stringify(valid));
  await invoke();
- const execute=()=>promisify(execFile)(process.execPath,['scripts/qbe-execute-fixture.mjs',baseURL],{env:{...process.env,QBE_LOCAL_POLICY:policyPath},timeout:10000});
+ const execute=()=>promisify(execFile)(process.execPath,['scripts/qbe-execute-fixture.mjs',baseURL],{env:{...process.env,QBE_LOCAL_POLICY:policyPath},timeout:180000});
  const before=hits;
  await assert.rejects(execute(),/marketplace_scope_required/);
  fs.writeFileSync(policyPath,JSON.stringify({...policy,scope:{...nextScope,runId:'bypass'}}));
@@ -53,5 +53,22 @@ test('orchestrator persists actual fixture runner outcomes',async()=>{
  fs.writeFileSync(testScopePath,JSON.stringify({target:baseURL+'/',intakeScopeDigest:digest}));
  const sitesPath=path.join(dir,'sites.json');const altered=JSON.parse(fs.readFileSync(sitesPath,'utf8'));altered.sites[0].checkoutScope.journeys[0].businessRules.financialRules.shippingCents=351;fs.writeFileSync(sitesPath,JSON.stringify(altered));
  await assert.rejects(execute(),/marketplace_scope_digest_mismatch/);assert.equal(hits,before);
+ altered.sites[0].checkoutScope.journeys[0].businessRules.financialRules.shippingCents=350;
+ fs.writeFileSync(sitesPath,JSON.stringify(altered));
+ const result=JSON.parse((await execute()).stdout);
+ assert.equal(result.customerCertified,false);
+ assert.equal(result.financialEvidence.length,3);
+ for(const e of result.financialEvidence)assert.equal(e.specs.length,2);
+ const input=path.join(dir,'financial-results.json'),dest=path.join(dir,'financial-delivery');
+ fs.writeFileSync(input,JSON.stringify(result));
+ const exportReport=()=>promisify(execFile)(process.execPath,['scripts/client-report.mjs',input,'Synthetic financial',dest,'--lang=en'],{env:{...process.env,QBE_LOCAL_POLICY:policyPath,QBE_PUBLISH_APPROVED:'0'},timeout:120000});
+ await exportReport();
+ assert.equal(fs.existsSync(dest),false);
+ const pdf=path.join(dest+'.pending','report.pdf');
+ const extracted=(await promisify(execFile)('pdftotext',['-layout',pdf,'-'])).stdout;
+ assert.match(extracted,/124,28/);assert.match(extracted,/dynamic-1-0/);
+ const receipt=JSON.parse(fs.readFileSync(path.join(dest+'.pending','receipt.json'),'utf8'));
+ assert.deepEqual(receipt.scope,nextScope);
+ assert.equal(receipt.scopeDigest,result.scopeDigest);
  }finally{await new Promise(r=>server.close(r));fs.rmSync(dir,{recursive:true,force:true});}
 });
