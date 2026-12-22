@@ -2299,3 +2299,130 @@ Topological baseline (not final commercial priority):
 198. QBE-052
 199. UEA-025
 200. ECJA-007
+
+## ECJA executable assertion inventory — pinned main
+121 catalogue IDs, one row each. Existing means inspected assertion or named test, not executed or certified. Partial means exact ECJA contract not established. Unmapped means no direct assertion identified in this inspection; implement or inspect further, not proof of absence. Paths are tests/<name>.spec.ts unless explicit.
+| Case | Requirement | Existing evidence | Status |
+|---|---|---|---|
+| ECJA-T001 | Home loads and primary navigation visible | smoke — status <400; title nonempty; nav missing | PARTIAL / verify exact contract |
+| ECJA-T002 | Category links resolve | smoke — bad links=[]; category identity missing | PARTIAL / verify exact contract |
+| ECJA-T003 | Breadcrumb matches category | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T004 | Search known product | smoke — first product visible; known SKU identity missing | PARTIAL / verify exact contract |
+| ECJA-T005 | Search no results | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T006 | Search Unicode and whitespace | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T007 | Filter single facet | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T008 | Filter combination | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T009 | Clear filters | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T010 | Sort price ascending and descending | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T011 | Pagination or infinite scroll | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T012 | Back navigation preserves context | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T013 | Product title and price visible | smoke — body price regex; product title assertion missing | PARTIAL / verify exact contract |
+| ECJA-T014 | Primary image loads | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T015 | Gallery navigation | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T016 | Variant selection updates SKU | checkout — checkout suite adjacent; exact SKU assertion unverified | PARTIAL / verify exact contract |
+| ECJA-T017 | Unavailable variant cannot be purchased | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T018 | Quantity minimum | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T019 | Quantity maximum per approved rule | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T020 | Price and currency consistency | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T021 | Sale price and original price semantics | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T022 | Product availability consistency | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T023 | Product link canonical consistency | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T024 | Add-to-cart acknowledgement | smoke — add visible and title in body; acknowledgement not isolated | PARTIAL / verify exact contract |
+| ECJA-T025 | Add approved SKU | smoke — title in body; exact SKU/quantity missing | PARTIAL / verify exact contract |
+| ECJA-T026 | Add second SKU | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T027 | Change quantity | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T028 | Remove line | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T029 | Empty cart state | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T030 | Cart persistence in same session | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T031 | Variant identity retained | checkout — check-checkout fixture cartVariant=S; direct suite linkage pending | PARTIAL / verify exact contract |
+| ECJA-T032 | Subtotal equals line sum | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T033 | Currency consistent | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T034 | Duplicate clicks do not duplicate unintended quantities | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T035 | Cart error recovery | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T036 | Cart-to-checkout navigation | checkout — checkout fields >2; route identity missing | PARTIAL / verify exact contract |
+| ECJA-T037 | Guest checkout availability | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T038 | Approved account checkout if credentials provided | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T039 | Required fields visible | checkout — fields >2; required identity missing | PARTIAL / verify exact contract |
+| ECJA-T040 | Keyboard navigation | journey-a11y — seen.size>2; trapped empty; noRing empty | PARTIAL / verify exact contract |
+| ECJA-T041 | Shipping country selection | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T042 | Shipping method selection | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T043 | Billing and shipping distinction | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T044 | Order summary matches cart | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T045 | Payment methods visible | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T046 | Final submission boundary enforced | sandbox — isolated payment fixture only; production boundary missing | PARTIAL / verify exact contract |
+| ECJA-T047 | Back navigation retains permitted state | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T048 | Session expiry recovery | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T049 | Quantity multiplication | pricing — integer quote fields; exact multiplication case unverified | PARTIAL / verify exact contract |
+| ECJA-T050 | Coupon valid | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T051 | Coupon invalid | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T052 | Coupon expiry per approved fixture | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T053 | Coupon stacking per approved rule | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T054 | Discount allocation | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T055 | VAT inclusive/exclusive rule | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T056 | VAT rounding | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T057 | Shipping threshold below | pricing — check-pricing PDF contains 49,99 €; exact case binding pending | PARTIAL / verify exact contract |
+| ECJA-T058 | Shipping threshold equal | pricing — check-pricing PDF contains 50,00 €; exact case binding pending | PARTIAL / verify exact contract |
+| ECJA-T059 | Shipping threshold above | pricing — check-pricing PDF contains 50,01 €; exact case binding pending | PARTIAL / verify exact contract |
+| ECJA-T060 | Shipping method fee | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T061 | Currency minor units | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T062 | UI/API subtotal parity | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T063 | UI/API discount parity | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T064 | UI/API VAT parity | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T065 | UI/API shipping parity | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T066 | UI/API total parity | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T067 | Horizontal overflow | responsive — bad=[] at 375/768/1280; ECJA viewport mismatch | PARTIAL / verify exact contract |
+| ECJA-T068 | Primary CTA visible | journey-a11y — issues=[]; scoped primary CTA identity pending | PARTIAL / verify exact contract |
+| ECJA-T069 | Cookie overlay obstruction | journey-a11y — issues=[]; cookie-specific fixture missing | PARTIAL / verify exact contract |
+| ECJA-T070 | Sticky header obstruction | journey-a11y — issues=[]; sticky-specific fixture missing | PARTIAL / verify exact contract |
+| ECJA-T071 | Touch target dimensions | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T072 | Responsive menu | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T073 | Modal close control | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T074 | Product gallery viewport | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T075 | Cart layout | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T076 | Checkout field layout | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T077 | Visual baseline comparison only with approved baseline | visual — toHaveScreenshot; approved baseline provenance pending | PARTIAL / verify exact contract |
+| ECJA-T078 | Accessible name of buttons | accessibility — serious violations=[]; specific button rule unverified | PARTIAL / verify exact contract |
+| ECJA-T079 | Input labels | journey-a11y — unnamed=[] | PARTIAL / verify exact contract |
+| ECJA-T080 | Image alternative text | accessibility — serious violations=[]; exact alt rule unverified | PARTIAL / verify exact contract |
+| ECJA-T081 | Heading structure | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T082 | Contrast automated rule | accessibility — serious violations=[]; exact contrast rule unverified | PARTIAL / verify exact contract |
+| ECJA-T083 | Keyboard focus visible | journey-a11y — noRing=[] | PARTIAL / verify exact contract |
+| ECJA-T084 | Keyboard trap | journey-a11y — trapped empty | PARTIAL / verify exact contract |
+| ECJA-T085 | Dialog focus management | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T086 | Document language | pages — html lang equals configured value | PARTIAL / verify exact contract |
+| ECJA-T087 | Error identification on authorized fixture | journey-a11y — safe button, error visible, field focused | PARTIAL / verify exact contract |
+| ECJA-T088 | Same-origin broken links | smoke — bad links=[]; origin guard review pending | PARTIAL / verify exact contract |
+| ECJA-T089 | Failed images | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T090 | Unexpected HTTP 5xx | smoke — status <400 on home only | PARTIAL / verify exact contract |
+| ECJA-T091 | JavaScript uncaught errors | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T092 | Network failures | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T093 | Mixed content observation | security — mixed content test title; assertion unverified | PARTIAL / verify exact contract |
+| ECJA-T094 | TLS browser warning observation | http — TLS test title; browser warning assertion unverified | PARTIAL / verify exact contract |
+| ECJA-T095 | Canonical and metadata presence | pages — canonical href equals configured URL | PARTIAL / verify exact contract |
+| ECJA-T096 | LCP lab measurement | performance — LCP median test title; exact assertion unverified | PARTIAL / verify exact contract |
+| ECJA-T097 | CLS lab measurement | performance — CLS median test title; exact assertion unverified | PARTIAL / verify exact contract |
+| ECJA-T098 | TTFB lab measurement | performance — check-journey-a11y TTFB fault both projects | PARTIAL / verify exact contract |
+| ECJA-T099 | Repeated sample median | performance — check-journey-a11y annotation median 3 | PARTIAL / verify exact contract |
+| ECJA-T100 | Third-party failure attribution | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T101 | No claim of field INP from lab proxy | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T102 | Approved GET status | api — status equals configured status or 200 | PARTIAL / verify exact contract |
+| ECJA-T103 | Approved GET schema | api — JSON media type; schema assertion unverified | PARTIAL / verify exact contract |
+| ECJA-T104 | Approved GET latency | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T105 | No redirect to unapproved origin | sandbox — check-sandbox redirectHits=0 | PARTIAL / verify exact contract |
+| ECJA-T106 | Sandbox payment success | sandbox — status success; one order | PARTIAL / verify exact contract |
+| ECJA-T107 | Sandbox decline | sandbox — status outcome; zero orders if unpaid | PARTIAL / verify exact contract |
+| ECJA-T108 | Sandbox cancellation | sandbox — status outcome; zero orders if unpaid | PARTIAL / verify exact contract |
+| ECJA-T109 | Sandbox duplicate submission idempotency | sandbox — duplicate status success; one order | PARTIAL / verify exact contract |
+| ECJA-T110 | Sandbox order currency and total | sandbox — order amount and currency match | PARTIAL / verify exact contract |
+| ECJA-T111 | Sandbox CRM receipt | sandbox — receipts equal synthetic message | PARTIAL / verify exact contract |
+| ECJA-T112 | Scope expiry blocks execution | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T113 | Unauthorized origin blocked | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T114 | Private address SSRF blocked | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T115 | 429 stops requests | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T116 | 401/403 classified blocked | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T117 | Production order submission blocked | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T118 | Unapproved POST blocked | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T119 | Secrets absent from logs | No direct assertion identified | UNMAPPED / new or inspect |
+| ECJA-T120 | Cross-tenant evidence rejected | ../scripts/verify-p0.mjs — foreign slug excluded; full tenant isolation missing | PARTIAL / verify exact contract |
+| ECJA-T121 | Cancellation stops queued jobs | No direct assertion identified | UNMAPPED / new or inspect |
+48 partial mappings, 73 unmapped. No runtime tests executed.
