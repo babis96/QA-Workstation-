@@ -16,6 +16,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 -m compileall -q development/ai
+      - name: Verify promoted CP-002 against original acceptance
+        run: |
+          cmp development/onboarding/discover_selectors.py development/ai/candidates/CP-002.py.txt
+          tmp=$(mktemp -d)
+          cp development/onboarding/discover_selectors.py "$tmp/candidate.py"
+          cp development/ai/acceptance/CP-002.py "$tmp/acceptance.py"
+          python3 "$tmp/acceptance.py"
       - run: docker pull python:3.12-slim
       - run: python3 development/ai/engine.py
         env:
