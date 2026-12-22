@@ -1773,3 +1773,14 @@ Confirmed source issue: qa-gates.yml accepts exit 2 and logs `(GO)` although pip
 | feat/tb-050-pipeline-artifacts-and-headers / scripts/build-evidence-report.mjs | Main removes default GO and fallback reruns, delegates to pipeline-proof read/decision. Preserve fail-closed provenance. | RIE release |
 | same / scripts/run-ops-pipeline.mjs | Main adds revision, technical-only scope statement and explicit NO-GO/INCOMPLETE exit codes. CI label conflict remains 2T. | Gate A |
 54/88 reviewed; no tests executed. Repeated branch/path variants recorded separately without duplicating implementation requirements.
+
+### Pass 2Z — semantic review 55–60
+| Branch/path | Disposition | Acceptance linkage |
+|---|---|---|
+| feat/tb-051-ci-workflow-and-verify / .github/workflows/qa-gates.yml | Main adds syntax/hardening/P0 checks but misleading exit-2 GO label persists. | Gate A; verify-hardening and verify-p0 |
+| feat/tb-051-workflow-only / .gitignore | Old conflict markers removed in main; preserve private engagement exclusions. | QBE privacy |
+| same / scripts/init-visual-baseline.mjs | Main uses 1440x900, digest, reference metadata, exclusive initial PNG write and comparison; preserve, verify metadata atomicity and origin before navigation. | ECJA visual/RIE evidence; verify-visual-tb-063 candidate |
+| same / scripts/run-client-audit.mjs | Main adds archiveRun, evidenceContext, evaluateReportContract, explicit incomplete on interrupted rerun, same-origin and manual redirects. Reuse subject to APQA grant enforcement. | RIE retest/APQA scope |
+| feat/tb-052-unit-tests-and-verify / .github/workflows/qa-gates.yml | Old explicit node --test tests/*.test.mjs absent from visible main workflow. Candidate lost CI unit test invocation; trace other workflows before restoring. | Gate A |
+| same / tests/gates.test.mjs | Old actual node:test suite imports normalizeGateResult, summarizeGates, validateContractResult, evaluateSecurityHeaders; includes assertion GO with optional SKIP_ENV and NO-GO on FAIL. Main returned no differing nonblank lines on its side; verify whether empty or absent before claiming deletion. Recover useful assertions with revised INCOMPLETE contract, not obsolete GO assumption. | Gate A, ECJA API/security headers |
+60/88 reviewed. No tests run. Candidate lost unit suite requires verification.
