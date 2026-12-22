@@ -58,8 +58,6 @@ try {
       const manifest=JSON.parse(fs.readFileSync(path.join(pending,'receipt.json'),'utf8'));
       if(manifest.scopeDigest!==scopeDigest||JSON.stringify(manifest.scope)!==JSON.stringify(policy.scope))throw Error('delivery_scope_mismatch');
       fs.renameSync(pending,dest);
-      // Explicit local fault injection, never enabled for ordinary publication.
-      if(process.env.QBE_TEST_CRASH_AFTER_RENAME==='1'&&policy.scope.tenantId==='fixture'&&process.platform!=='win32')process.kill(process.pid,'SIGKILL');
       try{store.recordDelivery(policy.scope,digest,scopeDigest);}
       catch(e){fs.renameSync(dest,pending);throw e;}
       console.log(dest);
