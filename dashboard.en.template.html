@@ -30,24 +30,24 @@ textarea{min-height:3em}.finding{padding:12px 0;border-top:1px solid #aebebe}.fi
 </style>
 <header><h1>Quality assurance report</h1><span id="badge"></span></header>
 <nav class="nop"><button id="print" type="button" onclick="window.print()">Print / PDF</button></nav>
-<details class="nop" id="manual-editor" hidden><summary>Καταχώριση χειροκίνητου ευρήματος</summary>
+<details class="nop" id="manual-editor" hidden><summary>Record manual finding</summary>
 <form id="manual-form">
-<label>Σύνδεση με αποτυχία αυτοματισμού (προαιρετικό)<select name="source"><option value="">Ανεξάρτητο χειροκίνητο εύρημα</option></select></label>
-<label>Τίτλος ευρήματος<input name="title" maxlength="180" required></label>
-<label>Σελίδα και συσκευή (προαιρετικό)<input name="context" maxlength="300" placeholder="π.χ. /cart · Chrome σε Android"></label>
+<label>Link automated failure (optional)<select name="source"><option value="">Independent manual finding</option></select></label>
+<label>Finding title<input name="title" maxlength="180" required></label>
+<label>Page and device (optional)<input name="context" maxlength="300" placeholder="e.g. /cart · Chrome on Android"></label>
 <label>Reproduction steps<textarea name="steps" required></textarea></label>
 <label>Expected result<textarea name="expected" required></textarea></label>
 <label>Actual result<textarea name="actual" required></textarea></label>
-<label>Impact στον χρήστη<textarea name="impact" required></textarea></label>
+<label>User impact<textarea name="impact" required></textarea></label>
 <label>QA decision<select name="decision"><option value="confirmed">Confirmed</option><option value="needs-retest">Needs retest</option><option value="not-a-bug">Not a bug</option></select></label>
-<label>Screenshot (PNG ή JPEG)<input type="file" name="shot" accept="image/png,image/jpeg"></label>
-<label><input type="checkbox" name="evidenceApproved"> Εγκρίνω την κοινοποίηση του screenshot (χωρίς προσωπικά ή εμπιστευτικά δεδομένα).</label>
-<button>Αποθήκευση ευρήματος</button>
+<label>Screenshot (PNG or JPEG)<input type="file" name="shot" accept="image/png,image/jpeg"></label>
+<label><input type="checkbox" name="evidenceApproved"> I approve sharing this screenshot (no personal or confidential data).</label>
+<button>Save finding</button>
 </form>
-<button type="button" id="notes-download">Λήψη σημειώσεων για εξαγωγή πελάτη</button>
+<button type="button" id="notes-download">Download notes for client export</button>
 <p role="status" id="manual-status"></p></details>
 <div id="app"></div>
-<script>window.onerror = function (m) { document.getElementById('app').textContent = 'Σφάλμα dashboard: ' + m; };</script>
+<script>window.onerror = function (m) { document.getElementById('app').textContent = 'Dashboard error: ' + m; };</script>
 <script>
 (() => {
 try {
@@ -57,10 +57,10 @@ const esc = s => String(s).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';')
 const total = x => (x.passed || 0) + (x.failed || 0) + (x.flaky || 0);
 const rate = x => total(x) ? Math.round(100 * (x.passed || 0) / total(x)) : 0;
 function chart(vals, color, unit) {
-  if (vals.length < 2) return '<small>Χρειάζονται τουλάχιστον 2 τρεξίματα για γράφημα.</small>';
+  if (vals.length < 2) return '<small>At least two runs are needed for a chart.</small>';
   const w = 300, h = 60, mx = Math.max(...vals, 1), mn = Math.min(...vals, 0);
   const pts = vals.map((v, i) => (i / (vals.length - 1) * w).toFixed(1) + ',' + (h - (v - mn) / ((mx - mn) || 1) * h).toFixed(1));
-  return '<svg viewBox="0 0 ' + w + ' ' + (h + 4) + '" width="100%" height="80"><polyline fill="none" stroke="' + color + '" stroke-width="2" points="' + pts.join(' ') + '"/></svg><small>τελευταία τιμή: ' + vals[vals.length - 1] + unit + ' · μέγιστο ' + mx + unit + '</small>';
+  return '<svg viewBox="0 0 ' + w + ' ' + (h + 4) + '" width="100%" height="80"><polyline fill="none" stroke="' + color + '" stroke-width="2" points="' + pts.join(' ') + '"/></svg><small>latest value: ' + vals[vals.length - 1] + unit + ' · maximum ' + mx + unit + '</small>';
 }
 const bad = L.failed || 0;
 document.getElementById('badge').innerHTML = bad ? '<span class="bad">● ' + bad + ' failures</span>' : (!total(L) || L.skipped || L.flaky || L.pending?.length || D.errors.length) ? '<span class="warn">● coverage review needed</span>' : '<span class="ok">● successful run</span>';
@@ -174,25 +174,25 @@ if (L.scopeChanges?.length) h += '<h2>Scope changes</h2><ul>' + L.scopeChanges.m
 if (!D.client && D.roadmap) {
   const done = D.roadmap.filter(x => x[1]).length;
   const pending = D.roadmap.filter(x => !x[1]);
-  h += '<section class="nop"><h2>Ολοκλήρωση σχεδίου eShop</h2><p><strong>' + Math.round(100*done/D.roadmap.length) + '%</strong> · ' + done + ' of ' + D.roadmap.length + ' ορόσημα με ολοκληρωμένη επαλήθευση</p>' + (pending.length ? '<p>Εκκρεμεί: ' + pending.map(x => esc(x[0])).join(' · ') + '</p>' : '') + '<details><summary>Κριτήρια και εκκρεμότητες</summary><ul>' + D.roadmap.map(x => '<li>' + (x[1] ? 'Ολοκληρώθηκε' : 'Εκκρεμεί πλήρης επαλήθευση') + ' · ' + esc(x[0]) + '</li>').join('') + '</ul></details>' + (D.roadmapEvidence ? '<p><small>Τεχνική πιστοποίηση: <a href="https://github.com/babis96/QA-Workstation-/actions/runs/' + esc(D.roadmapEvidence.run) + '">regression ' + esc(D.roadmapEvidence.run) + '</a> · ' + esc(D.roadmapEvidence.commit.slice(0,7)) + '</small></p><p><small>' + esc(D.roadmapEvidence.crm) + '</small></p>' : '') + '</section>';
+  h += '<section class="nop"><h2>eCommerce roadmap completion</h2><p><strong>' + Math.round(100*done/D.roadmap.length) + '%</strong> · ' + done + ' of ' + D.roadmap.length + ' verified milestones</p>' + (pending.length ? '<p>Pending: ' + pending.map(x => esc(x[0])).join(' · ') + '</p>' : '') + '<details><summary>Criteria and outstanding items</summary><ul>' + D.roadmap.map(x => '<li>' + (x[1] ? 'Completed' : 'Full verification pending') + ' · ' + esc(x[0]) + '</li>').join('') + '</ul></details>' + (D.roadmapEvidence ? '<p><small>Technical verification: <a href="https://github.com/babis96/QA-Workstation-/actions/runs/' + esc(D.roadmapEvidence.run) + '">regression ' + esc(D.roadmapEvidence.run) + '</a> · ' + esc(D.roadmapEvidence.commit.slice(0,7)) + '</small></p><p><small>' + esc(D.roadmapEvidence.crm) + '</small></p>' : '') + '</section>';
 }
 const cr = Object.entries(L.crawl || {});
-if (cr.length) h += '<p><small>Ανίχνευση: ' + cr.map(([s, n]) => esc(s) + ' → ' + n + (n === 1 ? ' σελίδα' : ' σελίδες')).join(' · ') + '</small></p>';
-if (!D.client && (L.newFails || []).length) h += '<p class="bad">🆕 Νέες failures of το προηγούμενο τρέξιμο: ' + L.newFails.length + '</p>';
-if (L.pending?.length) h += '<h3>Εκκρεμεί επιτυχής επανέλεγχος</h3><ul>' + L.pending.map(n => '<li>' + esc(n) + '</li>').join('') + '</ul>';
-if ((L.fixed || []).length) h += '<p class="ok">✅ Επιβεβαιωμένες διορθώσεις: ' + L.fixed.length + '</p>';
-if (!D.client && H.length > 1) h += '<h2>Ποσοστό επιτυχίας ανά τρέξιμο</h2>' + chart(H.map(rate), 'var(--ok)', '%');
+if (cr.length) h += '<p><small>Discovery: ' + cr.map(([s, n]) => esc(s) + ' → ' + n + (n === 1 ? ' page' : ' pages')).join(' · ') + '</small></p>';
+if (!D.client && (L.newFails || []).length) h += '<p class="bad">🆕 New failures since previous run: ' + L.newFails.length + '</p>';
+if (L.pending?.length) h += '<h3>Successful retest pending</h3><ul>' + L.pending.map(n => '<li>' + esc(n) + '</li>').join('') + '</ul>';
+if ((L.fixed || []).length) h += '<p class="ok">✅ Verified fixes: ' + L.fixed.length + '</p>';
+if (!D.client && H.length > 1) h += '<h2>Pass rate by run</h2>' + chart(H.map(rate), 'var(--ok)', '%');
 for (const key of Object.keys(L.performance?.length ? {} : L.perf || {}).filter(key => H.filter(x => x.perf?.[key]).length > 1)) {
-  h += '<h2>Ταχύτητα (LCP) — ' + esc(key) + '</h2>' + chart(H.map(x => (x.perf && x.perf[key] ? x.perf[key].lcp : null)).filter(v => v !== null), 'var(--warn)', 'ms');
+  h += '<h2>Performance (LCP) — ' + esc(key) + '</h2>' + chart(H.map(x => (x.perf && x.perf[key] ? x.perf[key].lcp : null)).filter(v => v !== null), 'var(--warn)', 'ms');
 }
 const sl = Object.entries(L.slow || {});
 for (const sample of L.performance || []) {
   const m = sample.medians;
   const delta = sample.comparison?.delta;
-  h += '<p>' + esc(sample.site + ' · ' + sample.target + ' · ' + sample.project) + ' · διάμεσος ' + esc(sample.n) + ' μετρήσεων · LCP ' + esc(Math.round(m.lcp)) + ' ms · CLS ' + esc(m.cls.toFixed(3)) + ' · TTFB ' + esc(Math.round(m.ttfb)) + ' ms<br>' + esc(delta ? 'Διαφορά LCP ' + Math.round(delta.lcp) + ' ms · CLS ' + delta.cls.toFixed(3) + ' · TTFB ' + Math.round(delta.ttfb) + ' ms' : sample.comparison?.reason || '') + '</p>';
+  h += '<p>' + esc(sample.site + ' · ' + sample.target + ' · ' + sample.project) + ' · median ' + esc(sample.n) + ' measurements · LCP ' + esc(Math.round(m.lcp)) + ' ms · CLS ' + esc(m.cls.toFixed(3)) + ' · TTFB ' + esc(Math.round(m.ttfb)) + ' ms<br>' + esc(delta ? 'LCP difference ' + Math.round(delta.lcp) + ' ms · CLS ' + delta.cls.toFixed(3) + ' · TTFB ' + Math.round(delta.ttfb) + ' ms' : sample.comparison?.reason || '') + '</p>';
 }
 for (const [device, m] of Object.entries(L.performance?.length ? {} : L.perf || {})) h += '<p>' + esc(device) + ' · LCP ' + esc(m.lcp) + ' ms · CLS ' + esc(m.cls) + ' · TTFB ' + esc(m.ttfb) + ' ms</p>';
-if (sl.length) h += '<h2>Πιο αργές σελίδες</h2><ul>' + sl.flatMap(([s, a]) => a.map(p => '<li>' + p.ms + 'ms — <code>' + esc(p.url) + '</code></li>')).join('') + '</ul>';
+if (sl.length) h += '<h2>Slowest pages</h2><ul>' + sl.flatMap(([s, a]) => a.map(p => '<li>' + p.ms + 'ms — <code>' + esc(p.url) + '</code></li>')).join('') + '</ul>';
 if (D.failures.length) h += '<section class="technical-appendix"><h2>Appendix — Technical logs and automated findings</h2>';
 const logGroups=new Map();
 for(const f of D.failures){
@@ -200,15 +200,15 @@ for(const f of D.failures){
  const group=logGroups.get(key)||{error:f.error,items:[]};
  group.items.push(f);logGroups.set(key,group);
 }
-if(D.failures.length) h+='<ul>'+[...logGroups.values()].map(g=>'<li>'+g.items.map(f=>(f.status==='flaky'?'Flaky ·':'Failure ·')+' '+esc(f.name)+(!D.client&&(L.newFails||[]).includes(f.identity||f.name)?' <b class="bad">ΝΕΟ</b>':'')).join('<br>')+'<br><code>'+esc(g.error)+'</code></li>').join('')+'</ul>';
+if(D.failures.length) h+='<ul>'+[...logGroups.values()].map(g=>'<li>'+g.items.map(f=>(f.status==='flaky'?'Flaky ·':'Failure ·')+' '+esc(f.name)+(!D.client&&(L.newFails||[]).includes(f.identity||f.name)?' <b class="bad">NEW</b>':'')).join('<br>')+'<br><code>'+esc(g.error)+'</code></li>').join('')+'</ul>';
 if (D.failures.length) h += '</section>';
-if (!D.client && D.failures.length) h += '<p>Επανέλεγχος: αναπαραγωγή κάθε αποτυχίας στην ίδια σελίδα και συσκευή, επιβεβαίωση του αντίκτυπου και επανάληψη μετά τη διόρθωση.</p>';
+if (!D.client && D.failures.length) h += '<p>Retest: reproduce each failure on the same page and device, confirm impact and repeat after the fix.</p>';
 if (D.warns.length) h += '<h2>Warnings</h2><ul>' + D.warns.map(w => '<li>' + esc(w) + '</li>').join('') + '</ul>';
 const cnt = {};
 H.forEach(x => (x.fails || []).forEach(n => cnt[n] = (cnt[n] || 0) + 1));
 const top = Object.entries(cnt).filter(e => e[1] > 1).sort((a, b) => b[1] - a[1]).slice(0, 5);
-if (top.length) h += '<h2>Επαναλαμβανόμενες failures</h2><ul>' + top.map(([n, c]) => '<li>' + esc(n) + ' — ' + c + ' φορές στα ' + H.length + ' τρεξίματα</li>').join('') + '</ul>';
-if (!D.client && H.length > 1) h += '<h2>Τελευταία τρεξίματα</h2><ul>' + H.slice(-8).reverse().map(x => '<li>' + esc(x.t.slice(0, 16).replace('T', ' ')) + ' · ' + (x.failed ? '<span class="bad">' + x.failed + ' ✗</span>' : '<span class="ok">✓</span>') + ' · ' + rate(x) + '% <code>' + esc(x.sha || '') + '</code></li>').join('') + '</ul>';
+if (top.length) h += '<h2>Recurring failures</h2><ul>' + top.map(([n, c]) => '<li>' + esc(n) + ' — ' + c + ' times in ' + H.length + ' runs</li>').join('') + '</ul>';
+if (!D.client && H.length > 1) h += '<h2>Latest runs</h2><ul>' + H.slice(-8).reverse().map(x => '<li>' + esc(x.t.slice(0, 16).replace('T', ' ')) + ' · ' + (x.failed ? '<span class="bad">' + x.failed + ' ✗</span>' : '<span class="ok">✓</span>') + ' · ' + rate(x) + '% <code>' + esc(x.sha || '') + '</code></li>').join('') + '</ul>';
 const labels = { expected: 'Expected result', unexpected: 'Failure', flaky: 'Flaky', skipped: 'Skipped' };
 h += '<h2>Appendix — Coverage by scenario and device</h2><table><thead><tr><th>Case</th><th>Result</th><th>Attempts</th></tr></thead><tbody>';
 for (const c of D.coverage) h += '<tr><td>' + esc(c.name) + '</td><td>' + esc(labels[c.status] || c.status) + (c.reason ? '<br>' + esc(c.reason) : '') + '</td><td>' + c.attempts + '</td></tr>';
@@ -233,7 +233,7 @@ if (typeof document.querySelector === 'function') {
     if (bugs.length) document.querySelector('#badge').textContent = bugs.filter(b => b.decision === 'confirmed').length + ' confirmed manual findings · ' + bad + ' automated failures';
   }
   show();
-  if (!site) status.textContent = 'Για χειροκίνητα ευρήματα άνοιξε την αναφορά ενός site.';
+  if (!site) status.textContent = 'Open a single-site report to record manual findings.';
   if (site && !D.manual?.length) {
     editor.hidden = false;
     const form = document.querySelector('#manual-form');
@@ -248,12 +248,12 @@ if (typeof document.querySelector === 'function') {
         const bug = { source: String(fields.get('source') || ''), context: String(fields.get('context') || '').trim(), decision: String(fields.get('decision')), evidenceApproved: fields.get('evidenceApproved') === 'on' };
         for (const k of ['title','steps','expected','actual','impact']) {
           bug[k] = String(fields.get(k)).trim();
-          if (!bug[k]) throw Error('Συμπλήρωσε όλα τα πεδία κειμένου.');
+          if (!bug[k]) throw Error('Complete all text fields.');
         }
         const file = fields.get('shot');
         if (file.size) {
-          if (!bug.evidenceApproved) throw Error('Ενέκρινε ρητά την κοινοποίηση του screenshot ή αφαίρεσέ το.');
-          if (!['image/png','image/jpeg'].includes(file.type) || file.size > 12*1024*1024) throw Error('Επίλεξε PNG ή JPEG έως 12 MB.');
+          if (!bug.evidenceApproved) throw Error('Explicitly approve screenshot sharing or remove it.');
+          if (!['image/png','image/jpeg'].includes(file.type) || file.size > 12*1024*1024) throw Error('Choose PNG or JPEG up to 12 MB.');
           const bitmap = await createImageBitmap(file);
           const scale = Math.min(1, 1500/Math.max(bitmap.width,bitmap.height));
           const canvas = document.createElement('canvas');
@@ -265,8 +265,8 @@ if (typeof document.querySelector === 'function') {
           bug.image = canvas.toDataURL('image/jpeg', 0.88);
         }
         bugs = [...bugs, bug];
-        try { localStorage.setItem(key,JSON.stringify(bugs)); status.textContent = 'Αποθηκεύτηκε σε αυτόν τον browser.'; }
-        catch { status.textContent = 'Η μνήμη του browser είναι πλήρης ή μη διαθέσιμη. Κατέβασε τις σημειώσεις πριν κλείσεις.'; }
+        try { localStorage.setItem(key,JSON.stringify(bugs)); status.textContent = 'Saved in this browser.'; }
+        catch { status.textContent = 'Browser storage is full or unavailable. Download notes before closing.'; }
         show(); form.reset();
       } catch (e) { status.textContent = e.message; }
       finally { button.disabled = false; }
@@ -279,7 +279,7 @@ if (typeof document.querySelector === 'function') {
   }
 }
 document.getElementById('app').dataset.ready = 'true';
-} catch (e) { document.getElementById('app').textContent = 'Σφάλμα dashboard: ' + e.message; }
+} catch (e) { document.getElementById('app').textContent = 'Dashboard error: ' + e.message; }
 })();
 </script>
 </html>
