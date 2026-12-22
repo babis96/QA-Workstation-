@@ -1,0 +1,133 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QA Workstation — Private Store Setup</title>
+  <style>
+    :root {
+      --bg: #F3F6F6; --surface: #FFFFFF; --ink: #102941; --muted: #516579;
+      --border: #D5DFE2; --primary: #086A63; --primary-hover: #06554F;
+      --amber-bg: #FEF3C7; --red: #B91C1C; --red-bg: #FEE2E2;
+      --ok-bg: #E6F4F1; --radius: 12px; --shadow: 0 2px 10px rgba(16, 41, 65, 0.05);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); font-size: 16px; line-height: 1.5; }
+    :focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+    .topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; }
+    .brand-sub { color: var(--muted); font-weight: 400; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--ok-bg); color: var(--primary); }
+    .badge.paused { background: var(--red-bg); color: var(--red); }
+    .container { max-width: 1040px; margin: 28px auto; padding: 0 16px 48px; }
+    .stepper { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .step-pill { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: 14px; font-weight: 600; cursor: pointer; }
+    .step-pill[aria-current="step"] { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+    .step-pill.done { border-color: var(--primary); color: var(--primary); }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    @media (min-width: 960px) { .grid { grid-template-columns: 1.55fr 1fr; align-items: start; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
+    h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.2; letter-spacing: -0.02em; }
+    @media (min-width: 640px) { h1 { font-size: 32px; } }
+    .lead { margin: 0 0 24px; color: var(--muted); font-size: 16px; }
+    .field { margin-bottom: 18px; }
+    label.field-label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+    input[type="url"], input[type="text"], select { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 16px; color: var(--ink); background: #FFFFFF; }
+    .check-card, .radio-card { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 12px; cursor: pointer; background: #FFFFFF; }
+    .check-card:hover, .radio-card:hover { border-color: var(--primary); }
+    .check-card input, .radio-card input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--primary); flex-shrink: 0; }
+    .opt-title { font-weight: 600; display: block; }
+    .opt-desc { font-size: 14px; color: var(--muted); display: block; margin-top: 2px; }
+    .callout { padding: 14px 16px; border-radius: 10px; background: var(--amber-bg); color: #78350F; font-size: 14px; margin-bottom: 18px; }
+    .error-msg { color: var(--red); font-size: 14px; font-weight: 600; margin-top: 8px; display: none; }
+    .error-msg.visible { display: block; }
+    .summary-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 12px; }
+    .kv { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #EDF2F4; font-size: 15px; }
+    .kv:last-child { border-bottom: none; }
+    .kv strong { font-variant-numeric: tabular-nums; }
+    .kv.total { font-size: 17px; font-weight: 700; padding-top: 14px; border-top: 2px solid var(--border); border-bottom: none; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--border); }
+    .btn { min-height: 44px; padding: 0 20px; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; border: 1px solid var(--border); background: var(--surface); color: var(--ink); }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-danger { border-color: var(--red); color: var(--red); background: var(--surface); }
+    .step-panel { display: none; }
+    .step-panel.active { display: block; }
+    .status-toast { margin-top: 16px; padding: 12px 16px; border-radius: 8px; background: var(--ok-bg); color: var(--primary); font-size: 14px; font-weight: 600; display: none; }
+    .status-toast.visible { display: block; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span>QA Workstation</span><span class="brand-sub">/ Private store setup</span></div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <span id="store-ref" class="brand-sub" style="font-size:14px;">Northline / QA-0248</span>
+      <span id="status-badge" class="badge">Saved / Resume later</span>
+    </div>
+  </header>
+  <main class="container">
+    <nav class="stepper" aria-label="Onboarding steps">
+      <button type="button" class="step-pill" data-step="1" aria-current="step" onclick="goToStep(1)">01 Confirm store</button>
+      <button type="button" class="step-pill" data-step="2" onclick="goToStep(2)">02 Review details</button>
+      <button type="button" class="step-pill" data-step="3" onclick="goToStep(3)">03 Approve plan</button>
+    </nav>
+    <section id="step-1" class="step-panel active">
+      <div class="grid">
+        <div class="card">
+          <h1>Let’s confirm your store</h1>
+          <p class="lead">Check the address and choose what we can review. You can pause testing at any time.</p>
+          <div class="field"><label class="field-label" for="store-url">Store address</label><input id="store-url" type="url" value="https://staging.northline.example" oninput="persistState()" /></div>
+          <div class="field"><label class="field-label" for="store-env">Environment</label><select id="store-env" onchange="persistState()"><option value="staging">Staging / Test store</option><option value="production">Production (read-only recommended)</option></select></div>
+          <label class="check-card" for="perm-readonly"><input id="perm-readonly" type="checkbox" onchange="persistState()" /><span><span class="opt-title">I am authorised to allow a read-only review of this site.</span><span class="opt-desc">Up to 20 pages on this host. No sign-in, cart changes or live orders. Permission ends on 29 Dec 2026 at 18:00 CET.</span></span></label>
+          <div id="err-step-1" class="error-msg" role="alert">Please confirm you are authorised to allow a read-only review before continuing.</div>
+          <div class="actions"><button type="button" class="btn" onclick="saveForLater()">Save for later</button><button type="button" class="btn btn-primary" onclick="nextFromStep1()">Confirm &amp; review pages</button></div>
+        </div>
+        <aside class="card"><p class="summary-title">Your audit</p><div class="kv"><span>What happens first</span><strong>Map public pages</strong></div><div class="kv"><span>What happens next</span><strong>Review proposed tests</strong></div><div class="kv"><span>Your control</span><strong>Approve each permission</strong></div><div class="kv"><span>Payment details</span><strong>Never requested</strong></div></aside>
+      </div>
+    </section>
+    <section id="step-2" class="step-panel">
+      <div class="grid">
+        <div class="card">
+          <h1>One detail needs your input</h1>
+          <p class="lead">We found the products, sizes and cart. Please confirm how your shipping rule works.</p>
+          <div class="callout"><strong>Free delivery starts at €50.</strong> A €50 basket drops to <strong>€45</strong> after a 10% discount. Is delivery still free?</div>
+          <label class="radio-card"><input type="radio" name="shippingRule" value="after-discount" checked onchange="updatePricingPreview()" /><span><span class="opt-title">No, charge €4 delivery</span><span class="opt-desc">Use the total after discounts (€45 &lt; €50).</span></span></label>
+          <label class="radio-card"><input type="radio" name="shippingRule" value="before-discount" onchange="updatePricingPreview()" /><span><span class="opt-title">Yes, delivery is free</span><span class="opt-desc">Use the total before discounts (€50 &ge; €50).</span></span></label>
+          <label class="radio-card"><input type="radio" name="shippingRule" value="unknown" onchange="updatePricingPreview()" /><span><span class="opt-title">I’m not sure</span><span class="opt-desc">Mark this rule as pending until confirmed. Other checks continue.</span></span></label>
+          <div class="actions"><button type="button" class="btn" onclick="goToStep(1)">Back</button><div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="btn" onclick="askColleague()">Ask a colleague</button><button type="button" class="btn btn-primary" onclick="goToStep(3)">Review test plan</button></div></div>
+        </div>
+        <aside class="card"><p class="summary-title">Example / Expected checkout (EUR)</p><div class="kv"><span>Two T-shirts at €25</span><strong>€50.00</strong></div><div class="kv"><span>Discount / 10%</span><strong>- €5.00</strong></div><div class="kv"><span>Delivery</span><strong id="preview-delivery">+ €4.00</strong></div><div class="kv total"><span>Expected total</span><strong id="preview-total">€49.00</strong></div></aside>
+      </div>
+    </section>
+    <section id="step-3" class="step-panel">
+      <div class="grid">
+        <div class="card">
+          <h1>Ready for your approval</h1>
+          <p class="lead">You decide where testing stops. No order will be submitted.</p>
+          <label class="check-card" for="approve-scope"><input id="approve-scope" type="checkbox" onchange="persistState()" /><span><span class="opt-title">I approve this scope, including a temporary test cart.</span><span class="opt-desc">Testing stops before payment. Live orders and real charges are strictly excluded.</span></span></label>
+          <label class="check-card" for="approve-autostart"><input id="approve-autostart" type="checkbox" onchange="persistState()" /><span><span class="opt-title">Start the approved tests automatically after confirmation.</span><span class="opt-desc">Leave unchecked to wait for a manual start from your operator.</span></span></label>
+          <div id="err-step-3" class="error-msg" role="alert">Please approve the scope before confirming your choices.</div>
+          <div class="actions"><div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="btn" onclick="goToStep(2)">Edit details</button><button type="button" class="btn btn-danger" onclick="pauseOrRevoke()">Pause or revoke</button></div><button type="button" class="btn btn-primary" onclick="confirmChoices()">Confirm my choices</button></div>
+          <div id="toast" class="status-toast" role="status"></div>
+        </div>
+        <aside class="card"><p class="summary-title">Testing limits — Plan v1.0</p><div class="kv"><span>Shopping journey</span><strong>Product, size, cart</strong></div><div class="kv"><span>Stop point</span><strong>Before payment</strong></div><div class="kv"><span>Pricing rule</span><strong id="summary-rule">After discount</strong></div><div class="kv"><span>Excluded</span><strong>Live orders &amp; charges</strong></div><div class="kv"><span>Browsers</span><strong>Chromium, Firefox, WebKit</strong></div><div class="kv"><span>Evidence retention</span><strong>14 days after delivery</strong></div><div class="kv"><span>Approval expires</span><strong>29 Dec 2026 18:00 CET</strong></div></aside>
+      </div>
+    </section>
+  </main>
+  <script>
+    const STORAGE_KEY = 'qa_ws_onboarding_draft_v1';
+    function getState() { const r = document.querySelector('input[name="shippingRule"]:checked'); return { url: document.getElementById('store-url').value.trim(), env: document.getElementById('store-env').value, readOnlyAllowed: document.getElementById('perm-readonly').checked, shippingRule: r ? r.value : 'after-discount', scopeApproved: document.getElementById('approve-scope').checked, autoStart: document.getElementById('approve-autostart').checked, updatedAt: new Date().toISOString() }; }
+    function persistState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(getState())); } catch {} }
+    function loadState() { try { const raw = localStorage.getItem(STORAGE_KEY); if (!raw) return; const s = JSON.parse(raw); if (s.url) document.getElementById('store-url').value = s.url; if (s.env) document.getElementById('store-env').value = s.env; document.getElementById('perm-readonly').checked = Boolean(s.readOnlyAllowed); document.getElementById('approve-scope').checked = Boolean(s.scopeApproved); document.getElementById('approve-autostart').checked = Boolean(s.autoStart); if (s.shippingRule) { const r = document.querySelector('input[name="shippingRule"][value="' + s.shippingRule + '"]'); if (r) r.checked = true; } } catch {} updatePricingPreview(); }
+    function goToStep(n) { document.querySelectorAll('.step-panel').forEach((el) => el.classList.remove('active')); document.getElementById('step-' + n).classList.add('active'); document.querySelectorAll('.step-pill').forEach((btn) => { const x = Number(btn.getAttribute('data-step')); btn.removeAttribute('aria-current'); btn.classList.toggle('done', x < n); if (x === n) btn.setAttribute('aria-current', 'step'); }); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    function nextFromStep1() { const ok = document.getElementById('perm-readonly').checked; document.getElementById('err-step-1').classList.toggle('visible', !ok); if (!ok) return; persistState(); goToStep(2); }
+    function updatePricingPreview() { const rule = (document.querySelector('input[name="shippingRule"]:checked') || {}).value || 'after-discount'; const del = document.getElementById('preview-delivery'), tot = document.getElementById('preview-total'), sum = document.getElementById('summary-rule'); if (rule === 'before-discount') { del.textContent = '€0.00 (Free)'; tot.textContent = '€45.00'; sum.textContent = 'Before discount'; } else if (rule === 'unknown') { del.textContent = 'Pending'; tot.textContent = 'TBD'; sum.textContent = 'Pending confirmation'; } else { del.textContent = '+ €4.00'; tot.textContent = '€49.00'; sum.textContent = 'After discount'; } persistState(); }
+    function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('visible'); }
+    function saveForLater() { persistState(); const b = document.getElementById('status-badge'); b.className = 'badge'; b.textContent = 'Saved locally / Resume later'; }
+    function askColleague() { persistState(); showToast('Scoped question link prepared for colleague (read-only for shipping rule only).'); goToStep(3); }
+    function pauseOrRevoke() { const b = document.getElementById('status-badge'); b.className = 'badge paused'; b.textContent = 'Paused / Revoked'; showToast('Testing paused. No queued or new actions will run until re-approved.'); }
+    function confirmChoices() { const ok = document.getElementById('approve-scope').checked; document.getElementById('err-step-3').classList.toggle('visible', !ok); if (!ok) return; persistState(); const s = getState(), b = document.getElementById('status-badge'); b.className = 'badge'; b.textContent = s.autoStart ? 'Approved / Ready to run' : 'Approved / Awaiting manual start'; showToast(s.autoStart ? 'Plan v1.0 approved. Automated checks are authorized to start.' : 'Plan v1.0 approved. Waiting for manual operator start.'); }
+    loadState();
+  </script>
+</body>
+</html>
