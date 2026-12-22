@@ -9,7 +9,7 @@ import {promisify} from 'node:util';
 import {createRequire} from 'node:module';
 import {SELECTORS} from '../scripts/preflight.mjs';
 import delivery from '../lib/qbe-delivery.cjs';
-import {computeFixtureInvoice} from '../lib/onboarding/pricing-rules.mjs';
+import {computeFixtureInvoice,computeCheckoutTotal,generateShippingBoundaryCases} from '../lib/onboarding/pricing-rules.mjs';
 const {openStore}=createRequire(import.meta.url)('../lib/qbe-store.cjs');
 test('marketplace synthetic order from intake through approved PDF',{timeout:240000},async()=>{
  const dir=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'qbe-onboard-'));
@@ -59,8 +59,13 @@ test('marketplace synthetic order from intake through approved PDF',{timeout:240
  assert.equal(actual.results.length,8);assert.equal(actual.complete,true,JSON.stringify(actual));assert.equal(actual.customerCertified,false);
  const invoice=computeFixtureInvoice({unitCents:9900,quantity:1,discountPercent:0,vatPercent:0});
  assert.equal(invoice.totalCents,9900);
+ assert.deepEqual(generateShippingBoundaryCases().map(x=>[x.afterDiscountCents,x.expectedShippingCents,x.expectedTotalCents]),[[4999,400,5399],[5000,0,5000],[5001,0,5001]]);
+ const discounted=computeFixtureInvoice({unitCents:3000,quantity:2,discountPercent:20,vatPercent:24});
+ assert.equal(discounted.discountCents,1200);assert.equal(discounted.vatCents,1152);assert.equal(discounted.appliedShippingCents,400);assert.equal(discounted.totalCents,6352);
+ assert.equal(computeCheckoutTotal({subtotalCents:6000,discountPercent:20,shippingBasis:'before-discount'}).totalCents,4800);
+ assert.throws(()=>computeFixtureInvoice({unitCents:3000,quantity:0}),/invalid_fixture_invoice/);
  const input=path.join(dir,'results.json'),dest=path.join(dir,'delivery');
- fs.writeFileSync(input,JSON.stringify({stats:{startTime:new Date().toISOString(),expected:actual.results.length},suites:[{title:'Synthetic fixture shards (not customer certification)',specs:actual.results.map(r=>({title:r.id+' '+(r.coverage||'fixture'),tests:[{projectName:'fixture',status:r.status==='PASS'?'expected':'unexpected',results:[{status:r.status==='PASS'?'passed':'failed'}]}]}))}]}));
+ fs.writeFileSync(input,JSON.stringify({stats:{startTime:new Date().toISOString(),expected:actual.results.length},suites:[{title:'Synthetic fixture · shards (not customer certification)',specs:actual.results.map(r=>({title:r.id+' '+(r.coverage||'fixture'),tests:[{projectName:'fixture',status:r.status==='PASS'?'expected':'unexpected',results:[{status:r.status==='PASS'?'passed':'failed'}]}]}))}]}));
  const report=publish=>promisify(execFile)(process.execPath,['scripts/client-report.mjs',input,'Synthetic fixture',dest,'--lang=en'],{env:{...process.env,QBE_LOCAL_POLICY:policyPath,QBE_PUBLISH_APPROVED:publish?'1':'0'},timeout:60000});
  await report(false);assert.equal(fs.existsSync(dest),false);await assert.rejects(report(true));
  const digest=delivery.inspectPackage(dest+'.pending');
