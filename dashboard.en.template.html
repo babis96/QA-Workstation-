@@ -26,7 +26,7 @@ form{display:grid;gap:10px;max-width:680px}label{display:grid;gap:4px}input,text
 textarea{min-height:3em}.finding{padding:12px 0;border-top:1px solid #aebebe}.finding h3{margin:0 0 6px}.finding p,.finding dd{white-space:pre-line;margin:3px 0 9px}.finding dt{font-weight:650}.finding img{display:block;max-width:100%;max-height:290px;object-fit:contain;object-position:left}
 @media print{body{padding:0;font-size:10pt}header{padding:7px 0}h1{font-size:23pt}h2{font-size:15pt}.finding img{max-height:68mm}.finding h3,dt{break-after:avoid}.finding dd{orphans:2}.k{grid-template-columns:repeat(5,1fr)}thead{display:table-header-group}}
  .executive{border:1px solid #becdce;padding:14px;margin:16px 0;background:#f5f9f8}.executive h2{margin-top:0}.priority{font-weight:700;color:#164e4b}.demo-label{font-weight:700;color:#794500;border:1px solid #794500;padding:6px;margin:8px 0}.technical-appendix code{font-size:9pt;line-height:1.35}.technical-appendix li{margin-bottom:8px}@media print{.executive{break-inside:avoid}.technical-appendix{break-before:auto}.technical-appendix li{break-inside:auto}.finding img{break-inside:avoid}p,li{orphans:3;widows:3}}
-@media print{body{font-size:9.5pt;line-height:1.35}h2{margin:14px 0 5px}p{margin:5px 0}td,th{padding:4px} .executive{padding:9px;margin:9px 0}.technical-appendix li{margin-bottom:5px}.technical-appendix code{font-size:8pt;line-height:1.25} .finding{padding:7px 0}}
+@media print{body{font-size:9.5pt;line-height:1.35}h2{margin:14px 0 5px}p{margin:5px 0}td,th{padding:4px} .executive{padding:9px;margin:9px 0}.technical-appendix li{margin-bottom:5px}.technical-appendix code{font-size:8pt;line-height:1.25} .finding{padding:7px 0;break-inside:avoid-page}}
 </style>
 <header><h1>Quality assurance report</h1><span id="badge"></span></header>
 <nav class="nop"><button id="print" type="button" onclick="window.print()">Print / PDF</button></nav>
@@ -52,6 +52,7 @@ textarea{min-height:3em}.finding{padding:12px 0;border-top:1px solid #aebebe}.fi
 (() => {
 try {
 const D = __DATA__;
+const englishReason = value => String(value || '').replaceAll('φραγή πρόσβασης','access blocked').replaceAll('εκτός ανάθεσης','outside agreed scope');
 const H = D.history, L = H[H.length - 1] || {};
 const esc = s => String(s).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
 const total = x => (x.passed || 0) + (x.failed || 0) + (x.flaky || 0);
@@ -153,7 +154,7 @@ if (journeys.length) {
   }
   for (const c of similar.values()) {
     const s = c.scope;
-    const result = c.status === 'unexpected' ? 'Failed — reproduction required' : c.status === 'expected' ? 'Reached form' : c.status === 'flaky' ? 'Flaky journey' : c.reason || 'Uncovered journey';
+    const result = c.status === 'unexpected' ? 'Failed — reproduction required' : c.status === 'expected' ? 'Reached form' : c.status === 'flaky' ? 'Flaky journey' : englishReason(c.reason) || 'Uncovered journey';
     const finding = D.failures.find(f => f.identity === c.identity);
     const code = finding?.error.match(/\b(CART-(?:SKU|VARIANT|QUANTITY|SUBTOTAL|CURRENCY)|CHECKOUT-(?:ENTRY|FORM))\b/)?.[1];
     const impact = {
@@ -193,7 +194,7 @@ for (const sample of L.performance || []) {
 }
 for (const [device, m] of Object.entries(L.performance?.length ? {} : L.perf || {})) h += '<p>' + esc(device) + ' · LCP ' + esc(m.lcp) + ' ms · CLS ' + esc(m.cls) + ' · TTFB ' + esc(m.ttfb) + ' ms</p>';
 if (sl.length) h += '<h2>Slowest pages</h2><ul>' + sl.flatMap(([s, a]) => a.map(p => '<li>' + p.ms + 'ms — <code>' + esc(p.url) + '</code></li>')).join('') + '</ul>';
-if (D.failures.length) h += '<section class="technical-appendix"><h2>Appendix — Technical logs and automated findings</h2>';
+if (D.failures.length) h += '<section class="technical-appendix"><h2>Appendix — Technical logs and automated findings (original language)</h2>';
 const logGroups=new Map();
 for(const f of D.failures){
  const key=JSON.stringify([f.status,f.error]);
@@ -211,7 +212,7 @@ if (top.length) h += '<h2>Recurring failures</h2><ul>' + top.map(([n, c]) => '<l
 if (!D.client && H.length > 1) h += '<h2>Latest runs</h2><ul>' + H.slice(-8).reverse().map(x => '<li>' + esc(x.t.slice(0, 16).replace('T', ' ')) + ' · ' + (x.failed ? '<span class="bad">' + x.failed + ' ✗</span>' : '<span class="ok">✓</span>') + ' · ' + rate(x) + '% <code>' + esc(x.sha || '') + '</code></li>').join('') + '</ul>';
 const labels = { expected: 'Expected result', unexpected: 'Failure', flaky: 'Flaky', skipped: 'Skipped' };
 h += '<h2>Appendix — Coverage by scenario and device</h2><table><thead><tr><th>Case</th><th>Result</th><th>Attempts</th></tr></thead><tbody>';
-for (const c of D.coverage) h += '<tr><td>' + esc(c.name) + '</td><td>' + esc(labels[c.status] || c.status) + (c.reason ? '<br>' + esc(c.reason) : '') + '</td><td>' + c.attempts + '</td></tr>';
+for (const c of D.coverage) h += '<tr><td>' + esc(c.name) + '</td><td>' + esc(labels[c.status] || c.status) + (c.reason ? '<br>' + esc(englishReason(c.reason)) : '') + '</td><td>' + c.attempts + '</td></tr>';
 document.getElementById('app').innerHTML = h + '</tbody></table>';
 if (typeof document.querySelector === 'function') {
   const sites = [...new Set(D.coverage.map(c => c.site))];
