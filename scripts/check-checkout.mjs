@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict';
+import { scaffold } from './new-engagement.mjs';
+import { preflight } from './preflight.mjs';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import { createServer } from 'node:http';
 import path from 'node:path';
@@ -58,12 +61,26 @@ try {
   const baseURL = 'http://127.0.0.1:' + server.address().port;
   const ids = ['healthy', 'variant', 'subtotal', 'entry', 'empty', 'blocked', 'excluded', 'fx-currency'];
   const selectors = Object.fromEntries('search product variant quantity add cart sku cartVariant cartQuantity subtotal currency checkout form'.split(' ').map(k => [k, '#' + k]));
+  const engagement = scaffold({client:'synthetic-demo',env:'fixture',url:baseURL,dir:path.join(dir,'private')});
+  assert.ok((await preflight(engagement)).errors.length);
+  const pilotPath=path.join(engagement,'pilot.json');
+  const pilot=JSON.parse(fs.readFileSync(pilotPath));
+  pilot.consent={customerConsented:true,privateStaging:true};
+  pilot.agreedJourneys=ids.filter(id=>id!=='excluded');
   for (const faults of [false, true]) {
     inject = faults;
     const journeys = ids.map(id => ({ id, required: id !== 'excluded', path: '/' + id, sku: 'T42',
       variant: 'M', quantity: 2, subtotal: '24.00', currency: 'EUR', approvedOn: '2026-12-18', selectors }));
-    const scope = { clientId: 'demo-shop', environment: 'fixture', revision: faults ? 'v2' : 'v1', journeys };
-    fs.writeFileSync(path.join(dir, 'sites.json'), JSON.stringify({ sites: [{ name: 'Checkout Demo', baseURL, checkoutScope: scope }] }));
+    const scope = { clientId: 'synthetic-demo', environment: 'fixture', revision: faults ? 'v2' : 'v1', journeys };
+    const config=JSON.stringify({sites:[{name:'Checkout Demo',baseURL,checkoutScope:scope}]});
+    pilot.revision=scope.revision;
+    fs.writeFileSync(pilotPath,JSON.stringify(pilot));
+    fs.writeFileSync(path.join(engagement,'sites.json'),config);
+    const readiness=await preflight(engagement,{online:true});
+    assert.deepEqual(readiness.errors,[]);
+    assert.equal(readiness.warnings.length,1);
+    assert.match(readiness.warnings[0],/loopback/);
+    fs.copyFileSync(path.join(engagement,'sites.json'),path.join(dir,'sites.json'));
     assert.equal(await run([path.join(root, 'node_modules/@playwright/test/cli.js'), 'test', '--workers=2', '--retries=0']), faults ? 1 : 0);
     const { stats } = JSON.parse(fs.readFileSync(path.join(dir, 'results.json')));
     assert.deepEqual([stats.expected, stats.unexpected, stats.skipped], faults ? [7,17,8] : [28,0,4]);
@@ -151,6 +168,12 @@ try {
     assert.equal(await run([path.join(root,'scripts/client-report.mjs'),'results.json','Checkout Demo','invalid','mismatch.json']),1);
     console.log('Combined PDF verified: manual fields, automatic failures, 640x320 screenshot and run isolation.');
   } finally { await browser.close(); }
-  if (process.env.QA_CHECKOUT_EXPORT) fs.cpSync(path.join(dir,'combined'), process.env.QA_CHECKOUT_EXPORT, { recursive: true });
+  if (process.env.QA_CHECKOUT_EXPORT) {
+    const delivery=path.join(dir,'combined');
+    const receipt={synthetic:true,customerDelivery:false,operatorMinutes:null,files:{}};
+    for(const name of ['report.pdf','index.html']) receipt.files[name]=createHash('sha256').update(fs.readFileSync(path.join(delivery,name))).digest('hex');
+    fs.writeFileSync(path.join(delivery,'synthetic-receipt.json'),JSON.stringify(receipt,null,2));
+    fs.cpSync(delivery,process.env.QA_CHECKOUT_EXPORT,{recursive:true});
+  }
   console.log('Checkout regression verified in both dashboards and extracted PDF text.');
 } finally { server.close(); fs.rmSync(dir, { recursive: true, force: true }); }
