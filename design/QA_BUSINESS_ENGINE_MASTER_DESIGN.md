@@ -1884,3 +1884,35 @@ Source symbols inspected at pinned main. Bare module names refer to scripts/ exc
 | APQA-014 | prod-guard::evaluateProdRequest | none inspected | Shared traffic budget and single host concurrency | APQA-005 |
 | APQA-018 | permission-guard::evaluateAction | none inspected | NEW immutable consent revisions and revocation | APQA-003 |
 32/200 explicit rows cumulative.
+
+### Traceability tranche 3 — commercial capabilities (26 rows)
+NEW means planned business-layer development, not proof that no related code exists anywhere. No matching executable implementation or assertion established in reviewed evidence. Each requires positive/negative acceptance tests from its original TB; dependencies proposed. Growth tasks remain outside initial one-off critical path.
+| TB | Existing implementation/assertion | Required development | Dependency |
+|---|---|---|---|
+| QBE-002 | NEW / none verified | SKU terms, exclusions, refund and delivery contract | ECJA-001 |
+| QBE-006 | NEW / none verified | Common Crawl importer with provenance and license gate | QBE-014 |
+| QBE-007 | NEW / none verified | HTTP Archive adapter and hard query budget | QBE-005 |
+| QBE-008 | NEW / none verified | Opt-in directory importer and license evidence | QBE-025 |
+| QBE-011 | NEW / none verified | Country/language classifier with unknown state | QBE-010 |
+| QBE-013 | NEW / none verified | 1000-domain labelled benchmark | QBE-006 |
+| QBE-021 | NEW / none verified | Lead scoring with evidence and freshness | QBE-020 |
+| QBE-022 | NEW / none verified | Jurisdiction policy registry and legal review | QBE-025 |
+| QBE-023 | NEW / none verified | Purpose/channel consent ledger | QBE-025 |
+| QBE-024 | NEW / none verified | Suppression and withdrawal propagation | QBE-023 |
+| QBE-026 | NEW / none verified | Default-deny channel eligibility | QBE-022 |
+| QBE-027 | NEW / none verified | Manual call approval and opt-out verification | QBE-026 |
+| QBE-028 | NEW / none verified | Outreach restrictions and no tracking | QBE-026 |
+| QBE-029 | NEW / none verified | Policy expiry and negative fixtures | QBE-022 |
+| QBE-030 | NEW / none verified | Lead state and provenance | QBE-009 |
+| QBE-031 | NEW / none verified | Localized offer templates | QBE-002 |
+| QBE-032 | NEW / none verified | Evidence-linked draft approval | QBE-026 |
+| QBE-034 | NEW / none verified | Referral and newsletter permission | QBE-023 |
+| QBE-035 | NEW / none verified | Versioned quote | QBE-002 |
+| QBE-036 | NEW / none verified | Order lifecycle and refund state | QBE-035 |
+| QBE-037 | NEW / none verified | Payment adapter and bank-transfer fallback | QBE-036 |
+| QBE-038 | NEW / none verified | Signed webhook and replay protection | QBE-037 |
+| QBE-039 | NEW / none verified | Invoice metadata and accountant gate | QBE-036 |
+| QBE-060 | NEW / none verified | Renewal consent and cancellation | QBE-036 |
+| QBE-064 | NEW / none verified | Payment failure and pause | QBE-060 |
+| QBE-065 | NEW / none verified | Permitted retention/referral requests | QBE-026 |
+58/200 explicit rows cumulative.
