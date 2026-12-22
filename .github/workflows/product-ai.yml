@@ -1,0 +1,32 @@
+name: Product AI candidate
+on:
+  push:
+    branches: [development/continuous-product]
+    paths: ['.github/workflows/product-ai.yml', 'development/ai/heartbeat.txt']
+permissions:
+  contents: write
+concurrency:
+  group: product-ai-candidate
+  cancel-in-progress: false
+jobs:
+  candidate:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m compileall -q development/ai
+      - run: docker pull python:3.12-slim
+      - run: python3 development/ai/engine.py
+        env:
+          ATLAS_AI_LIVE: '1'
+      - if: always()
+        run: |
+          test "$GITHUB_REF" = refs/heads/development/continuous-product
+          git config user.name product-worker
+          git config user.email product-worker@users.noreply.github.com
+          git add development/ai/checkpoint.json development/ai/candidates
+          if ! git diff --cached --quiet; then
+            git commit -m 'CP: persist candidate receipts'
+            git push origin HEAD:refs/heads/development/continuous-product
+          fi
