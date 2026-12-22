@@ -27,7 +27,7 @@ try {
   stage = fs.mkdtempSync(path.join(path.dirname(dest), '.qa-export-'));
   fs.chmodSync(stage, 0o700);
   fs.copyFileSync(input, path.join(stage, 'results.json'));
-  fs.copyFileSync(path.join(root, 'dashboard.template.html'), path.join(stage, 'dashboard.template.html'));
+  fs.copyFileSync(path.join(root, language === 'en' ? 'dashboard.en.template.html' : 'dashboard.template.html'), path.join(stage, 'dashboard.template.html'));
   for (const script of ['dashboard.mjs', 'report-pdf.mjs']) {
     execFileSync(process.execPath, [path.join(root, script)], { cwd: stage, env, stdio: 'inherit', timeout: 120000 });
   }
