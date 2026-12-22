@@ -1,0 +1,33 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {execFile} from 'node:child_process';
+import {promisify} from 'node:util';
+import {createRequire} from 'node:module';
+import {fileURLToPath} from 'node:url';
+import {assertFixtureTarget} from '../lib/qbe-execution-gateway.mjs';
+import {preflight} from './preflight.mjs';
+const require=createRequire(import.meta.url);
+const {openStore}=require('../lib/qbe-store.cjs');
+const {assertPrivatePath}=require('../lib/qbe-private-path.cjs');
+const dir=assertPrivatePath(process.argv[2]);
+const cfg=JSON.parse(fs.readFileSync(path.join(dir,'sites.json'),'utf8'));
+if(cfg.sites?.length!==1)throw Error('QBE_SINGLE_SITE_REQUIRED');
+const target=assertFixtureTarget(cfg.sites[0].baseURL);
+const policy=JSON.parse(fs.readFileSync(process.env.QBE_LOCAL_POLICY,'utf8'));
+const store=openStore(policy.storePath);
+try{
+ const result=await preflight(dir,{online:true});
+ const exceptions=[];
+ if(result.errors.length)exceptions.push({code:'preflight_failed',count:result.errors.length});
+ if(result.warnings.length)exceptions.push({code:'preflight_review',count:result.warnings.length});
+ let discoveryPassed=false;
+ if(!result.errors.length){
+ try{
+ await promisify(execFile)(process.execPath,[fileURLToPath(new URL('./discover-site.mjs',import.meta.url)),target.href],{timeout:90000,maxBuffer:1048576});
+ discoveryPassed=true;
+ }catch{exceptions.push({code:'selector_discovery_failed'});}
+ }
+ const record={preflightPassed:result.errors.length===0,discoveryPassed,exceptions,state:'operator_review_required',liveAuthorized:false,executionAuthorized:false};
+ store.saveOnboardingResult(policy.scope,record);
+ console.log(JSON.stringify(record));
+}finally{store.close();}
