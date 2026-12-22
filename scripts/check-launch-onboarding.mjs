@@ -35,5 +35,18 @@ try {
  cfg.sites[0].checkoutScope.environment='production';p.environment='production';
  fs.writeFileSync(config,JSON.stringify(cfg));fs.writeFileSync(pilot,JSON.stringify(p));
  assert.ok((await preflight(dir)).errors.some(e=>e.includes('παραγωγής')));
+
+ // Exercise the actual template count expressions for zero, one and two confirmed findings.
+ const template=fs.readFileSync(new URL('../dashboard.en.template.html',import.meta.url),'utf8');
+ const summary=template.match(/\(D\.manual\|\|\[\]\)\.filter\(b=>b\.decision==='confirmed'\)\.length\+\(\(D\.manual\|\|\[\]\)\.filter\(b=>b\.decision==='confirmed'\)\.length===1\?' confirmed manual finding':' confirmed manual findings'\)/)?.[0];
+ const badge=template.match(/bugs\.filter\(b => b\.decision === 'confirmed'\)\.length \+ \(bugs\.filter\(b => b\.decision === 'confirmed'\)\.length === 1 \? ' confirmed manual finding · ' : ' confirmed manual findings · '\)/)?.[0];
+ assert.ok(summary && badge,'both report count expressions must exist');
+ for(const n of [0,1,2]){
+   const bugs=[...Array.from({length:n},()=>({decision:'confirmed'})),{decision:'rejected'}];
+   const expected=n+' confirmed manual finding'+(n===1?'':'s');
+   assert.equal(new Function('D','return '+summary)({manual:bugs}),expected);
+   assert.equal(new Function('bugs','return '+badge)(bugs),expected+' · ');
+ }
+ console.log('PASS English manual finding grammar: 0, 1, 2 confirmed; rejected excluded');
  console.log('PASS synthetic intake: no overwrite, TODO and consent rejection, online loopback warning, CI pilot denial, production rejection');
 } finally {await new Promise(resolve=>server.close(resolve));fs.rmSync(root,{recursive:true,force:true});}
