@@ -52,7 +52,7 @@ for(const shard of plan.plan.scheduled){
  if(financialPlan&&['financial','firefox','webkit'].includes(shard.id)){
  const lines=stdout.split('\n').filter(line=>/^\s*# QBE_FINANCIAL_EVIDENCE /.test(line));
  if(lines.length!==1)throw Error('missing_financial_evidence');
- const evidence=JSON.parse(lines[0].trimStart().slice('# QBE_FINANCIAL_EVIDENCE '.length));
+ const evidence=JSON.parse(lines[0].trimStart().slice('# QBE_FINANCIAL_EVIDENCE '.length).replace(/\\\\/g,'\\'));
  if(evidence.specs.length!==financialPlan.cases.length)throw Error('incomplete_financial_evidence');
  financialEvidence.push(evidence);
  }
