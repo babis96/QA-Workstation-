@@ -20,7 +20,8 @@
       1797983644.809416,
       1797983744.092564,
       1797983749.101603,
-      1797983814.195482
+      1797983814.195482,
+      1797983916.576587
     ]
   },
   "event_ledger": {
@@ -69,6 +70,15 @@
       "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
       "provider": "kilo",
       "status": "candidate-failed-isolated-qa",
+      "task": "CP-102"
+    },
+    "e44bd3332394768791c30b1d58e998726791d80c3fb4eb1478e0050e68fe5fce": {
+      "at": "2026-12-22T23:58:36.328396+00:00",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "previous_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "provider": "kilo",
+      "role": "repair",
+      "status": "finish-length",
       "task": "CP-102"
     }
   },
@@ -119,6 +129,15 @@
       "role": "repair",
       "status": "finish-length",
       "task": "CP-102"
+    },
+    {
+      "at": "2026-12-22T23:58:36.328396+00:00",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "previous_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "provider": "kilo",
+      "role": "repair",
+      "status": "finish-length",
+      "task": "CP-102"
     }
   ],
   "feedback": {
@@ -143,6 +162,13 @@
       }
     },
     "nvidia/nemotron-3.5-lightning:free": {
+      "attempts": 1,
+      "passed": 0,
+      "statuses": {
+        "finish-length": 1
+      }
+    },
+    "nvidia/nemotron-3.5-super-vl:free": {
       "attempts": 1,
       "passed": 0,
       "statuses": {
