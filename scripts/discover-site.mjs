@@ -92,7 +92,7 @@ try {
   if(flags.includes('--fixture-audit')){
     const {prepareFixtureEvidence}=createRequire(import.meta.url)('../lib/qbe-fixture-evidence.cjs');
     const result=prepareFixtureEvidence(await collectFixtureFindings(page,start.href),policy.scope);
-    store.put(policy.scope,{fixtureAudit:result});
+    store.putFixtureEvidence(policy.scope,result.evidence);
     console.log(JSON.stringify({fixtureFindingCount:result.evidence.length,clusterCount:result.clusters.length}));
   }
 
