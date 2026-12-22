@@ -9,7 +9,8 @@ import privatePath from '../lib/qbe-private-path.cjs';
 const target=assertFixtureTarget(process.argv[2]).href;
 const policy=JSON.parse(fs.readFileSync(privatePath.assertPrivatePath(process.env.QBE_LOCAL_POLICY),'utf8'));
 const scopeStore=storeModule.openStore(policy.storePath);
-let marketplaceOrder;
+import {planOrderFinancialCases} from '../lib/onboarding/order-financial-plan.mjs';
+let marketplaceOrder,financialRules=null,financialPlan=null;
 try{marketplaceOrder=scopeStore.hasMarketplaceIntake(policy.scope);}finally{scopeStore.close();}
 if(marketplaceOrder||policy.marketplaceIntakePath||policy.marketplaceSitesPath){
  if(!policy.marketplaceIntakePath||!policy.marketplaceSitesPath||!policy.testScopePath)throw Error('marketplace_scope_required');
@@ -20,7 +21,11 @@ if(marketplaceOrder||policy.marketplaceIntakePath||policy.marketplaceSitesPath){
  if(marketplace.reviewMarketplaceIntake(intake).state!=='operator_review_required'||cfg.sites?.length!==1||assertFixtureTarget(cfg.sites[0].baseURL).href!==target||execution.target!==target)throw Error('marketplace_scope_invalid');
  const digest=delivery.canonicalScopeDigest({intake,site:cfg.sites[0]});
  const bindingStore=storeModule.openStore(policy.storePath);
- try{const record=bindingStore.getOnboardingResult(policy.scope);if(!record?.preflightPassed||!record.discoveryPassed||record.intakeScopeDigest!==digest||execution.intakeScopeDigest!==digest)throw Error('marketplace_scope_digest_mismatch');}finally{bindingStore.close();}
+ try{const record=bindingStore.getOnboardingResult(policy.scope);if(!record?.preflightPassed||!record.discoveryPassed||record.intakeScopeDigest!==digest||execution.intakeScopeDigest!==digest)throw Error('marketplace_scope_digest_mismatch');
+ financialRules=cfg.sites[0].checkoutScope?.journeys?.[0]?.businessRules?.financialRules??null;
+ if(financialRules){financialPlan=planOrderFinancialCases(financialRules);if(!record.financialPlan||delivery.canonicalScopeDigest(record.financialPlan)!==delivery.canonicalScopeDigest(financialPlan))throw Error('financial_plan_digest_mismatch');}
+ else if(record.financialPlan)throw Error('financial_plan_digest_mismatch');
+ }finally{bindingStore.close();}
 }
 const plan=planFixtureExecution({orderId:policy.scope.orderId});
 const scripts={smoke:'run-playwright-smoke.mjs',api:'run-api-contracts.mjs',a11y:'run-a11y-audit.mjs',performance:'run-perf-budget.mjs'};
@@ -34,6 +39,8 @@ if(recurring){
 }
 const results=[];
 const childEnv={...process.env};delete childEnv.NODE_TEST_CONTEXT;
+delete childEnv.QBE_ORDER_FINANCIAL_RULES;
+if(financialRules)childEnv.QBE_ORDER_FINANCIAL_RULES=JSON.stringify(financialRules);
 const fixtureTests={financial:['../tests/qbe-financial-browser.test.mjs','chromium'],firefox:['../tests/qbe-financial-browser.test.mjs','firefox'],webkit:['../tests/qbe-financial-browser.test.mjs','webkit'],'payment-fixture':['../tests/qbe-payment-plan.test.mjs','planned payment fixture']};
 for(const shard of plan.plan.scheduled){
  if(Object.hasOwn(fixtureTests,shard.id)){
@@ -56,6 +63,6 @@ for(const shard of plan.plan.scheduled){
 }
 const complete=results.every(r=>r.status==='PASS')&&!plan.plan.partial;
 if(recurring)store.completeRecurring(policy.scope,complete?'PASS':'FAIL');
-console.log(JSON.stringify({mode:'fixture',liveAuthorized:false,results,uncovered:plan.plan.uncovered,customerCertified:false,complete:results.every(r=>r.status==='PASS')&&!plan.plan.partial}));
+console.log(JSON.stringify({mode:'fixture',liveAuthorized:false,results,uncovered:plan.plan.uncovered,customerCertified:false,financialPlan,complete:results.every(r=>r.status==='PASS')&&!plan.plan.partial}));
 
 }finally{store?.close();}
