@@ -1,3 +1,4 @@
+import {withReservedRunner} from '../lib/qbe-reserved-runner.mjs';
 import { assertFixtureTarget } from '../lib/qbe-execution-gateway.mjs';
 import http from 'node:http';
 import fs from 'node:fs';
@@ -51,6 +52,7 @@ if (!baseUrl) {
 const isLoopback = /^https?:\/\/(127\.0\.0\.1|localhost)(:|\/|$)/i.test(baseUrl);
 
 try {
+  const run=async ({fetch:request})=>{
   const results = [];
   let failed = 0;
 
@@ -89,7 +91,7 @@ try {
       const requestPath = typeof resolvedPath === 'string' && resolvedPath.length > 0 ? resolvedPath : check.path;
       const target = assertFixtureTarget(`${baseUrl}${requestPath}`);
       if (target.origin !== new URL(baseUrl).origin) throw Error('QBE_ORIGIN_MISMATCH');
-      const res = await fetch(target, { method, headers, signal: controller.signal, redirect: 'manual' });
+      const res = await request(target, { method, headers, signal: controller.signal, redirect: 'manual' });
       const latencyMs = Date.now() - start;
       const respHeaders = {};
       res.headers.forEach((v, k) => { respHeaders[k] = v; });
@@ -147,8 +149,11 @@ try {
   }
 
   console.log(JSON.stringify(report, null, 2));
-  if (failed > 0) process.exit(1);
-  if (executed === 0 || requiredSkipped > 0) process.exit(2);
+  if (failed > 0) process.exitCode=1;
+  else if (executed === 0 || requiredSkipped > 0) process.exitCode=2;
+  };
+  if(overrideUrl) await withReservedRunner(baseUrl,run);
+  else await run({fetch});
 } finally {
   if (server) server.close();
 }
