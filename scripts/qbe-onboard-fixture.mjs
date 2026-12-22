@@ -12,10 +12,16 @@ const {assertPrivatePath}=require('../lib/qbe-private-path.cjs');
 const {reviewMarketplaceIntake}=require('../lib/qbe-marketplace-intake.cjs');
 const dir=assertPrivatePath(process.argv[2]);
 const intakePath=process.argv[3];
-const intake=intakePath?reviewMarketplaceIntake(JSON.parse(fs.readFileSync(assertPrivatePath(intakePath),'utf8'))):null;
+const intakeData=intakePath?JSON.parse(fs.readFileSync(assertPrivatePath(intakePath),'utf8')):null;
+const intake=intakePath?reviewMarketplaceIntake(intakeData):null;
 const cfg=JSON.parse(fs.readFileSync(path.join(dir,'sites.json'),'utf8'));
 if(cfg.sites?.length!==1)throw Error('QBE_SINGLE_SITE_REQUIRED');
 const target=assertFixtureTarget(cfg.sites[0].baseURL);
+if(intake?.state==='operator_review_required'){
+ const journeys=cfg.sites[0].checkoutScope?.journeys;
+ const matches=Array.isArray(journeys)&&journeys.length===1&&new URL(intakeData.stagingUrl).href===target.href&&intakeData.allowedOrigins.includes(target.origin)&&journeys[0].sku===intakeData.sku&&journeys[0].variant===intakeData.variant&&journeys[0].quantity===intakeData.quantity&&journeys[0].currency===intakeData.currency&&String(journeys[0].subtotal)===intakeData.expectedSubtotal;
+ if(!matches)throw Error('QBE_INTAKE_SCOPE_MISMATCH');
+}
 const policy=JSON.parse(fs.readFileSync(process.env.QBE_LOCAL_POLICY,'utf8'));
 const store=openStore(policy.storePath);
 try{
