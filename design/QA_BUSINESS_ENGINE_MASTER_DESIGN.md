@@ -1995,3 +1995,38 @@ Pinned main source inspected; assertions not executed. Adjacent assertions do no
 | QBE-019 | dashboard/privacy-guard.mjs::inspectExportPrivacy | synthetic_pii fixture rejected (adjacent) | Evidence expiry and capture provenance | RIE-005 |
 | QBE-069 | dashboard/privacy-guard.mjs::inspectExportPrivacy | synthetic_pii rejected (partial) | SSRF and cross-tenant adversarial suite | UEA-003 |
 119/200 cumulative.
+
+### Traceability tranche 7 — remaining Universal Adapter requirements (29 rows)
+NEW/UNVERIFIED denotes the specified contract is not established by reviewed executable evidence; legacy discover-site firstMatch/bestProduct are adjacent only, not a universal adapter. No direct assertions established. UEA-001 is documentation/validation, UEA-038/039 measured gates. Dependencies proposed; rule extraction/registry must use candidate facts before merchant approval, not circular runtime calls.
+| TB | Existing implementation/assertion | Required work | Dependency |
+|---|---|---|---|
+| UEA-004 | NEW/UNVERIFIED; none established | SafeSnapshot collector | UEA-003 |
+| UEA-005 | NEW/UNVERIFIED; none established | Calibrated platform fingerprint classifier | UEA-004 |
+| UEA-006 | NEW/UNVERIFIED; none established | Locale and currency normalization | UEA-004 |
+| UEA-007 | NEW/UNVERIFIED; none established | Multilingual semantic role vocabulary | UEA-006 |
+| UEA-008 | NEW/UNVERIFIED; none established | Page role classifier | UEA-007 |
+| UEA-009 | NEW/UNVERIFIED; none established | Stable product identity across variants | UEA-008 |
+| UEA-010 | NEW/UNVERIFIED; none established | Provenance-aware store graph | UEA-009 |
+| UEA-013 | NEW/UNVERIFIED; none established | Confidence calibration against labelled fixtures | UEA-012 |
+| UEA-014 | NEW/UNVERIFIED; none established | Bounded observed-link discovery | UEA-003 |
+| UEA-015 | NEW/UNVERIFIED; none established | Risk-ranked journey planner | UEA-010 |
+| UEA-017 | NEW/UNVERIFIED; none established | Independent state oracle | UEA-016 |
+| UEA-018 | NEW/UNVERIFIED; none established | Versioned merchant rule registry | APQA-016 |
+| UEA-021 | NEW/UNVERIFIED; none established | Compile 121 cases to typed bindings | UEA-017 |
+| UEA-023 | NEW/UNVERIFIED; none established | Versioned candidate configuration projection | UEA-021 |
+| UEA-025 | NEW/UNVERIFIED; none established | Atomic approved revision activation | UEA-024 |
+| UEA-026 | NEW/UNVERIFIED; none established | Locator drift detector | UEA-012 |
+| UEA-027 | NEW/UNVERIFIED; none established | Bounded healing candidate ranking | UEA-026 |
+| UEA-028 | NEW/UNVERIFIED; none established | Healing validation without oracle changes | UEA-027 |
+| UEA-029 | NEW/UNVERIFIED; none established | Approved healing promotion and rollback | UEA-028 |
+| UEA-030 | NEW/UNVERIFIED; none established | Exception desk for ambiguous bindings | UEA-021 |
+| UEA-031 | NEW/UNVERIFIED; none established | Qualified Shopify adapter | UEA-012 |
+| UEA-032 | NEW/UNVERIFIED; none established | Qualified WooCommerce adapter | UEA-012 |
+| UEA-033 | NEW/UNVERIFIED; none established | Adapter extension interface and conformance suite | UEA-031 |
+| UEA-034 | NEW/UNVERIFIED; none established | Semantic binding provenance in evidence registry | RIE-005 |
+| UEA-035 | NEW/UNVERIFIED; none established | Labelled multi-store benchmark corpus | UEA-031 |
+| UEA-036 | NEW/UNVERIFIED; none established | Adapter drift and semantic fault injection | UEA-035 |
+| UEA-038 | NEW/UNVERIFIED; none established | Measured operator time study | UEA-035 |
+| UEA-039 | NEW/UNVERIFIED; none established | Adapter release gate | UEA-038 |
+| UEA-001 | NEW/UNVERIFIED; none established | Baseline inventory documented; symbol-level reconciliation remains partial | QBE-001 |
+148/200 cumulative; UEA 39/39 represented.
