@@ -1970,3 +1970,28 @@ NEW/UNVERIFIED means the production-specific contract requires new development o
 | APQA-024 | NEW/UNVERIFIED; none established | Measured operator economics | APQA-023 |
 | APQA-025 | NEW/UNVERIFIED; none established | Production release approval | APQA-024 |
 100/200 explicit rows cumulative; APQA 25/25 represented. No runtime tests executed.
+
+### Traceability tranche 6 — pricing, execution and report quality (19 rows)
+Pinned main source inspected; assertions not executed. Adjacent assertions do not prove direct function coverage.
+| TB | Existing symbol | Assertion | Gap/change | Dependency |
+|---|---|---|---|---|
+| UEA-019 | lib/onboarding/pricing-rules.mjs::computeCheckoutTotal,generateShippingBoundaryCases | check-pricing: 32 clean,12 faulty (adjacent; call linkage unverified) | Approved rule provenance and rounding | UEA-018 |
+| ECJA-010 | lib/gate-runner.mjs::execute | none inspected | Scoped runner and cancellation | UEA-016 |
+| UEA-016 | lib/gate-runner.mjs::execute (adjacent) | none inspected | Semantic browser action executor, not shell execution | UEA-012 |
+| UEA-037 | lib/gate-runner.mjs::fetchWithTimeout,execute | none inspected | Shared traffic and resource caps | UEA-003 |
+| QBE-052 | lib/browser-matrix.cjs::summarizeBrowserMatrix | none inspected | Three-engine reproducibility | ECJA-012 |
+| ECJA-012 | lib/browser-matrix.cjs::summarizeBrowserMatrix | none inspected | Cross-browser case coverage | UEA-022 |
+| RIE-006 | dashboard/privacy-guard.mjs::inspectExportPrivacy | check-report-excellence: synthetic_pii fixture null (adjacent) | Evidence-level redaction | RIE-005 |
+| RIE-012 | dashboard/report-view.mjs::finding | check-report-excellence: no Impact HEALTHY | Evidence-based business impact | RIE-010 |
+| RIE-013 | dashboard/report-view.mjs::ticket | none inspected | Developer fix guidance and acceptance | RIE-012 |
+| RIE-015 | dashboard/report-view.mjs::matrix | none inspected | Journey-specific visualization | RIE-004 |
+| RIE-017 | dashboard/report-view.mjs::supplemental | check-journey-a11y: TTFB fault desktop/mobile (adjacent) | Lab metric provenance | RIE-003 |
+| RIE-018 | dashboard/report-view.mjs::renderReport | check-journey-a11y: keyboard skip mobile and fault assertions (adjacent) | Node-level accessibility evidence | RIE-003 |
+| RIE-021 | dashboard/report-view.mjs::renderReport | check-report-excellence: no overflow, headings, links | Canonical template integration | RIE-002 |
+| RIE-022 | dashboard/report-view.mjs::renderReport | check-report-excellence D08 image width 1440 | Screenshot layout and redaction | RIE-005 |
+| RIE-025 | dashboard/report-view.mjs::loadReport,renderReport | check-report-excellence: expected verdict and anchor targets | Offline private HTML delivery | RIE-021 |
+| RIE-028 | dashboard/report-view.mjs::renderReport | check-report-excellence: expected words, verdict, anchor targets | Ledger-to-render semantic consistency | RIE-004 |
+| RIE-029 | dashboard/privacy-guard.mjs::inspectExportPrivacy | check-report-excellence: synthetic_pii rejected | Secret canaries and tenant leakage tests | RIE-006 |
+| QBE-019 | dashboard/privacy-guard.mjs::inspectExportPrivacy | synthetic_pii fixture rejected (adjacent) | Evidence expiry and capture provenance | RIE-005 |
+| QBE-069 | dashboard/privacy-guard.mjs::inspectExportPrivacy | synthetic_pii rejected (partial) | SSRF and cross-tenant adversarial suite | UEA-003 |
+119/200 cumulative.
