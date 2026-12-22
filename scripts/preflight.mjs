@@ -1,5 +1,26 @@
 // Έλεγχος ετοιμότητας ανάθεσης πελάτη πριν από οποιοδήποτε τρέξιμο. Δεν εκτελεί δοκιμές.
 import fs from 'node:fs';
+import {createRequire} from 'node:module';
+import {randomUUID} from 'node:crypto';
+import {assertFixtureTarget} from '../lib/qbe-execution-gateway.mjs';
+const require=createRequire(import.meta.url);
+export async function reservedPreflightHead(url) {
+  assertFixtureTarget(url);
+  const policyPath=process.env.QBE_LOCAL_POLICY;
+  if (!policyPath) throw Error('QBE_RESERVATION_POLICY_REQUIRED');
+  const policy=JSON.parse(fs.readFileSync(policyPath,'utf8'));
+  if (!path.isAbsolute(policy.storePath || '')) throw Error('QBE_ABSOLUTE_STORE_REQUIRED');
+  if (!Number.isSafeInteger(policy.request?.requests) || policy.request.requests < 1) throw Error('QBE_INVALID_REQUEST_BUDGET');
+  const {openStore}=require('../lib/qbe-store.cjs');
+  const {runReservedClient}=require('../lib/client-scheduler.cjs');
+  const store=openStore(policy.storePath);
+  try {
+    const outcome=await runReservedClient({store,scope:policy.scope,token:randomUUID(),request:policy.request,limits:policy.limits,execute:()=>fetch(url,{method:'HEAD',redirect:'manual',signal:AbortSignal.timeout(10000)})});
+    if(outcome.status!=='EXECUTED') throw Error('QBE_RESERVATION_DENIED');
+    return outcome.result;
+  } finally {store.close();}
+}
+
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -68,12 +89,12 @@ export async function preflight(dir, { online = false } = {}) {
   if (site.login && !process.env.QA_USER) warnings.push('ορίστηκε login αλλά λείπει το secret QA_USER');
   if (online && b.url) {
     try {
-      const r = await fetch(b.url, { method: 'HEAD', redirect: 'manual', signal: AbortSignal.timeout(10000) });
+      const r = await reservedPreflightHead(b.url);
       const loc = r.headers.get('location');
       if (r.status >= 300 && r.status < 400 && loc && new URL(loc, b.url).origin !== b.url.origin) warnings.push(`ανακατεύθυνση εκτός origin προς ${new URL(loc, b.url).origin}`);
       else if ([401, 403, 429].includes(r.status)) warnings.push(`το site απάντησε ${r.status}: πιθανή φραγή πρόσβασης ή bot protection`);
       else if (r.status >= 400) errors.push(`το site απάντησε ${r.status}`);
-    } catch (e) { errors.push('το site δεν είναι προσβάσιμο: ' + (e.cause?.code || e.name)); }
+    } catch (e) { errors.push('το site δεν είναι προσβάσιμο: ' + (e.cause?.code || e.message || e.name)); }
   }
   return { errors, warnings };
 }
