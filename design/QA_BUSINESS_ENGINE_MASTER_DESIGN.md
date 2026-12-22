@@ -1400,3 +1400,19 @@ Compare paths are not proof of unique code. No tests run.
 | feat/tb-057-local-control-panel | diverged | 1/105 | scripts/serve-control-panel.mjs, ui/index.html |
 | feat/tb-058-secrets-stripe-rules | diverged | 3/99 | scripts/check-secrets.mjs |
 Compare paths are not proof of unique code. No tests run.
+
+### Pass 2F — final pinned comparisons
+| Branch | Relation | Ahead/behind | Changed paths |
+|---|---|---|---|
+| fix/client-audit-newlines | diverged | 1/91 | scripts/run-client-audit.mjs |
+| fix/p0-api-empty-plan-and-retest-cmd | diverged | 6/50 | dashboard/server.mjs, scripts/import-openapi.mjs, scripts/run-api-contracts.mjs |
+| fix/p0-truth-and-contract | diverged | 5/82 | dashboard/decision-policy.mjs, dashboard/index.html, dashboard/qa-gate.mjs, dashboard/report-contract.mjs, dashboard/report-view.mjs, dashboard/report.html, dashboard/server.mjs, dashboard/visual-baseline.mjs, scripts/check-delivery.mjs, scripts/check-p0-browser.mjs, scripts/init-visual-baseline.mjs, scripts/run-client-audit.mjs, scripts/verify-p0.mjs, scripts/verify-server-wiring.mjs, scripts/verify-tb-060-062.mjs |
+| fix/pipeline-overall-status | diverged | 8/69 | .gitattributes, .github/workflows/qa-gate.yml, .github/workflows/qa-gates.yml, .github/workflows/retest-hub.yml, dashboard/index.html, dashboard/server.mjs, lib/api-contract.cjs, scripts/run-api-contracts.mjs, scripts/run-ops-pipeline.mjs |
+| fix/strip-json-bom | diverged | 1/101 | qa.targets.example.json, scripts/run-api-contracts.mjs |
+| qa/shop-live-proof | behind | 0/73 | — |
+| qa-confirmed-retests | behind | 0/190 | — |
+| qa-extra-fix | behind | 0/157 | — |
+| qa-ops-tools | diverged | 1/153 | .github/workflows/report-regression.yml, HANDOFF.md, README.md, design/QA_COVERAGE_MAP.md, design/QA_OPERATIONS.md, design/QA_WORKSTATION_SERVICE_TB_016_035.md, lib/evidence.cjs, lib/feed.cjs, lib/findings.cjs, lib/notify.cjs, lib/readiness.cjs, lib/stability.cjs, scripts/check-feed.mjs, scripts/check-ops.mjs, scripts/check-secrets.mjs, scripts/compare-runs.mjs, scripts/notify.mjs, scripts/prune-evidence.mjs, scripts/run-readiness.mjs, scripts/stability.mjs |
+| qa-service-completion | behind | 0/162 | — |
+| main | identical | 0/0 | baseline |
+All pinned branches accounted for if no unavailable rows. Compare paths are not proof of unique code. No tests run.
