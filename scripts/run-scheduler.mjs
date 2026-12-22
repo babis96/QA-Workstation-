@@ -66,13 +66,14 @@ export function runSchedulerOnce({
     const slot = new Date().toISOString().slice(0, 13);
     const { queued = [], deferred = [] } = planScheduledRuns(engagementsDir);
     const results = queued.map((c) => {
-      const idempotencyKey = crypto.createHash('sha256').update(`${c.slug}:${slot}:${c.planHash}`).digest('hex').slice(0, 16);
-      const tenantLock = path.join(engagementsDir, c.slug, '.qa-lock');
+      const slug = c.slug || c.id;
+      const idempotencyKey = crypto.createHash('sha256').update(`${slug}:${slot}:${c.planHash}`).digest('hex').slice(0, 16);
+      const tenantLock = path.join(engagementsDir, slug, '.qa-lock');
       if (!acquireLock(tenantLock)) {
-        return { slug: c.slug, idempotencyKey, status: 'SKIPPED_TENANT_LOCKED' };
+        return { slug: slug, idempotencyKey, status: 'SKIPPED_TENANT_LOCKED' };
       }
       try {
-        return { slug: c.slug, idempotencyKey, status: dryRun ? 'DRY_RUN_QUEUED' : 'QUEUED' };
+        return { slug: slug, idempotencyKey, status: dryRun ? 'DRY_RUN_QUEUED' : 'QUEUED' };
       } finally {
         releaseLock(tenantLock);
       }
