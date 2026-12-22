@@ -7,7 +7,18 @@ import fs from 'node:fs';
 import storeModule from '../lib/qbe-store.cjs';
 import privatePath from '../lib/qbe-private-path.cjs';
 const target=assertFixtureTarget(process.argv[2]).href;
-const policy=JSON.parse(fs.readFileSync(process.env.QBE_LOCAL_POLICY,'utf8'));
+const policy=JSON.parse(fs.readFileSync(privatePath.assertPrivatePath(process.env.QBE_LOCAL_POLICY),'utf8'));
+if(policy.marketplaceIntakePath||policy.marketplaceSitesPath){
+ if(!policy.marketplaceIntakePath||!policy.marketplaceSitesPath||!policy.testScopePath)throw Error('marketplace_scope_required');
+ const read=p=>JSON.parse(fs.readFileSync(privatePath.assertPrivatePath(p),'utf8'));
+ const intake=read(policy.marketplaceIntakePath),cfg=read(policy.marketplaceSitesPath),execution=read(policy.testScopePath);
+ const {default:delivery}=await import('../lib/qbe-delivery.cjs');
+ const {default:marketplace}=await import('../lib/qbe-marketplace-intake.cjs');
+ if(marketplace.reviewMarketplaceIntake(intake).state!=='operator_review_required'||cfg.sites?.length!==1||assertFixtureTarget(cfg.sites[0].baseURL).href!==target||execution.target!==target)throw Error('marketplace_scope_invalid');
+ const digest=delivery.canonicalScopeDigest({intake,site:cfg.sites[0]});
+ const bindingStore=storeModule.openStore(policy.storePath);
+ try{const record=bindingStore.getOnboardingResult(policy.scope);if(!record?.preflightPassed||!record.discoveryPassed||record.intakeScopeDigest!==digest||execution.intakeScopeDigest!==digest)throw Error('marketplace_scope_digest_mismatch');}finally{bindingStore.close();}
+}
 const plan=planFixtureExecution({orderId:policy.scope.orderId});
 const scripts={smoke:'run-playwright-smoke.mjs',api:'run-api-contracts.mjs',a11y:'run-a11y-audit.mjs',performance:'run-perf-budget.mjs'};
 const recurring=process.argv.includes('--recurring');
