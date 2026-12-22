@@ -12,7 +12,7 @@ const {openStore}=createRequire(import.meta.url)('../lib/qbe-store.cjs');
 test('orchestrator persists actual fixture runner outcomes',async()=>{
  const dir=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'qbe-onboard-'));
  let hits=0;
- const server=http.createServer((req,res)=>{hits++;res.setHeader('content-type','text/html');res.end('<!doctype html><html lang="en"><title>Fixture</title><main><h1>Fixture shop</h1><a href="/product/a">Product</a><input type="search" aria-label="Search"><button id="add">Add to cart</button><a href="/cart">Cart</a></main></html>');});
+ const server=http.createServer((req,res)=>{hits++;if(req.url==='/health'){res.setHeader('content-type','application/json');res.end(JSON.stringify({status:'ok'}));return;}res.setHeader('content-type','text/html');res.end('<!doctype html><html lang="en"><title>Fixture</title><main><h1>Fixture shop</h1><a href="/product/a">Product</a><input type="search" aria-label="Search"><button id="add">Add to cart</button><a href="/cart">Cart</a></main></html>');});
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  const scope={tenantId:'tenant',orderId:'order',runId:'run'};
  const baseURL='http://127.0.0.1:'+server.address().port;
