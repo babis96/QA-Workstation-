@@ -1,3 +1,4 @@
+import { assertFixtureTarget } from '../lib/qbe-execution-gateway.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -22,6 +23,12 @@ if (path.dirname(engagement) !== clients || fs.realpathSync(clients) !== clients
   process.exit(2);
 }
 const listing = flags.includes('--list');
+if (!listing) {
+  const cfg = JSON.parse(fs.readFileSync(path.join(engagement, 'sites.json'), 'utf8'));
+  if (!Array.isArray(cfg.sites) || cfg.sites.length !== 1) throw Error('QBE_INVALID_FIXTURE_SITES');
+  assertFixtureTarget(cfg.sites[0].baseURL);
+  throw Error('QBE_BROWSER_EXECUTION_BLOCKED_PENDING_EGRESS_GUARD');
+}
 const { errors, warnings } = await preflight(engagement, { online: !listing });
 for (const issue of [...errors, ...warnings]) console.error(issue);
 if (errors.length || warnings.length) process.exit(1);
