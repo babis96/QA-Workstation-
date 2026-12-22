@@ -58,7 +58,7 @@ test('orchestrator persists actual fixture runner outcomes',async()=>{
  fs.writeFileSync(sitesPath,JSON.stringify(altered));
  const result=JSON.parse((await execute()).stdout);
  assert.equal(result.customerCertified,false);
- assert.equal(result.financialEvidence.length,3);
+ assert.equal(result.financialEvidence.length,3,JSON.stringify(result.results));
  for(const e of result.financialEvidence)assert.equal(e.specs.length,2);
  const input=path.join(dir,'financial-results.json'),dest=path.join(dir,'financial-delivery');
  fs.writeFileSync(input,JSON.stringify(result));
