@@ -1,5 +1,11 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
+import {createRequire} from 'node:module';
+import {withReservedRunner} from '../lib/qbe-reserved-runner.mjs';
+const require=createRequire(import.meta.url);
+const {openStore}=require('../lib/qbe-store.cjs');
+const {inspectPackage}=require('../lib/qbe-delivery.cjs');
 import { createServer } from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -8,7 +14,14 @@ import { chromium } from '@playwright/test';
 import { pathToFileURL } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
 // Keep customer configuration and generated reports untouched.
-const dir = fs.mkdtempSync(path.join(root, '.qa-fixture-'));
+const dir = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'qa-fixture-'));
+const policyPath=path.join(dir,'policy.json');
+const scope={tenantId:'synthetic',orderId:'l02',runId:'checkout'};
+const storePath=path.join(dir,'store.sqlite');
+const testScopePath=path.join(dir,'scope.json');
+fs.writeFileSync(testScopePath,JSON.stringify({fixture:'l02-checkout'}));
+fs.writeFileSync(policyPath,JSON.stringify({storePath,scope,testScopePath,request:{requests:10,bytes:1000000,costCents:0,freeVerified:true},limits:{requests:1000,bytes:100000000,active:2}}));
+process.env.QBE_LOCAL_POLICY=policyPath;
 let inject = false;
 const server = createServer((req, res) => {
   let mode = inject ? req.url.slice(1) : 'healthy';
@@ -43,14 +56,16 @@ const server = createServer((req, res) => {
     el('checkout').onclick = () => el('form').hidden = false;
     </script>`);
 });
-async function run(args) {
-  const env = { ...process.env };
+async function run(args,extra={}) {
+  const env = { ...process.env,...extra };
   delete env.SITE_URL;
   const proc = spawn(process.execPath, args, { cwd: dir, env, stdio: 'inherit' });
   return new Promise((resolve, reject) => { proc.on('error', reject); proc.on('exit', resolve); });
 }
 try {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  fs.symlinkSync(path.join(root,'node_modules'),path.join(dir,'node_modules'),'dir');
+  fs.symlinkSync(path.join(root,'lib'),path.join(dir,'lib'),'dir');
   fs.mkdirSync(path.join(dir, 'tests'));
   for (const file of ['tests/checkout.spec.ts', 'tests/checkout-contract.ts', 'tests/helpers.ts', 'playwright.config.ts', 'dashboard.template.html']) {
     fs.copyFileSync(path.join(root, file), path.join(dir, file));
@@ -69,10 +84,19 @@ try {
     assert.deepEqual([stats.expected, stats.unexpected, stats.skipped], faults ? [7,17,8] : [28,0,4]);
     assert.equal(await run([path.join(root, 'dashboard.mjs')]), 0);
   }
+  async function deliver(args){
+    assert.equal(await run(args,{QBE_PUBLISH_APPROVED:'0'}),0);
+    const dest=path.join(dir,args[3]);
+    assert.equal(await run(args,{QBE_PUBLISH_APPROVED:'1'}),1);
+    const digest=inspectPackage(dest+'.pending');
+    const store=openStore(storePath);try{assert.equal(store.approveDelivery(scope,digest,'synthetic-l02'),true);}finally{store.close();}
+    assert.equal(await run(args,{QBE_PUBLISH_APPROVED:'1'}),0);
+    assert.equal(inspectPackage(dest),digest);
+  }
   const history = JSON.parse(fs.readFileSync(path.join(dir, 'docs/history.json')));
   assert.equal(history.at(-1).scopeChanges.filter(c => c.field === 'revision').length, 32);
   assert.equal(new Set(history.at(-1).fails).size, 17);
-  assert.equal(await run([path.join(root, 'scripts/client-report.mjs'), 'results.json', 'Checkout Demo', 'delivery']), 0);
+  await deliver([path.join(root, 'scripts/client-report.mjs'), 'results.json', 'Checkout Demo', 'delivery']);
   const pdfText = execFileSync('pdftotext', ['-layout',path.join(dir, 'delivery/report.pdf'),'-'], { encoding: 'utf8' });
   const browser = await chromium.launch();
   try {
@@ -103,7 +127,10 @@ try {
       }
     }
     // Capture evidence in a real browser, enter the finding and export it through the same UI as a tester.
-    const evidence = await browser.newPage({ viewport: { width: 640, height: 320 } });
+    const capture = await withReservedRunner(baseURL,async ({guard})=>{
+    const context=await browser.newContext({viewport:{width:640,height:320},serviceWorkers:'block'});
+    try{await guard(context);
+    const evidence=await context.newPage();
     await evidence.goto(baseURL + '/variant');
     await evidence.locator('#search').fill('T42');
     await evidence.locator('#search').press('Enter');
@@ -113,8 +140,9 @@ try {
     await evidence.locator('#add').click();
     await evidence.locator('#cart').click();
     assert.equal(await evidence.locator('#cartVariant').innerText(), 'S');
-    const capture = await evidence.screenshot();
-    await evidence.close();
+    return await evidence.screenshot();
+    }finally{await context.close();}
+    });
 
     await page.goto(pathToFileURL(path.join(dir,'docs/index.html')).href);
     await page.locator('#manual-editor summary').click();
@@ -135,7 +163,7 @@ try {
     const download = page.waitForEvent('download');
     await page.locator('#notes-download').click();
     await (await download).saveAs(path.join(dir,'manual-qa.json'));
-    assert.equal(await run([path.join(root,'scripts/client-report.mjs'),'results.json','Checkout Demo','combined','manual-qa.json']),0);
+    await deliver([path.join(root,'scripts/client-report.mjs'),'results.json','Checkout Demo','combined','manual-qa.json']);
     const combined = path.join(dir,'combined/report.pdf');
     const extracted = execFileSync('pdftotext',['-layout',combined,'-'],{encoding:'utf8'}).replace(/\s+/g,' ');
     for (const v of [...Object.values(fields),'M-001','CART-VARIANT','CHECKOUT-ENTRY','Σχετική αποτυχία αυτοματισμού','variant (desktop)']) assert.ok(extracted.includes(v),v);

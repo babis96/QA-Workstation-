@@ -45,3 +45,6 @@ jobs:
         run: |
           node scripts/check-launch-smoke.mjs
           node scripts/check-launch-onboarding.mjs
+
+      - name: L02 guarded checkout and private delivery
+        run: node scripts/check-checkout.mjs
