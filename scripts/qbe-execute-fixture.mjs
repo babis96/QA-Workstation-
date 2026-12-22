@@ -50,14 +50,14 @@ for(const shard of plan.plan.scheduled){
  const {stdout}=await promisify(execFile)(process.execPath,['--test','--test-reporter=tap','--test-name-pattern',pattern,fileURLToPath(new URL(file,import.meta.url))],{env:{...childEnv,QBE_SHARED_FIXTURE_POLICY:process.env.QBE_LOCAL_POLICY},timeout:shard.estimatedMinutes*60000,maxBuffer:1048576});
  const passed=Number(stdout.match(/^# pass (\d+)\s*$/m)?.[1]||0);
  if(financialPlan&&['financial','firefox','webkit'].includes(shard.id)){
- const lines=stdout.split('\n').filter(line=>line.startsWith('# QBE_FINANCIAL_EVIDENCE '));
+ const lines=stdout.split('\n').filter(line=>/^\s*# QBE_FINANCIAL_EVIDENCE /.test(line));
  if(lines.length!==1)throw Error('missing_financial_evidence');
- const evidence=JSON.parse(lines[0].slice('# QBE_FINANCIAL_EVIDENCE '.length));
+ const evidence=JSON.parse(lines[0].trimStart().slice('# QBE_FINANCIAL_EVIDENCE '.length));
  if(evidence.specs.length!==financialPlan.cases.length)throw Error('incomplete_financial_evidence');
  financialEvidence.push(evidence);
  }
  results.push({id:shard.id,status:passed>0?'PASS':'UNVERIFIED',coverage:'synthetic_self_test_only'});
- }catch{results.push({id:shard.id,status:'FAILED_OR_BLOCKED',coverage:'synthetic_self_test_only'});}
+ }catch(error){results.push({id:shard.id,status:'FAILED_OR_BLOCKED',coverage:'synthetic_self_test_only',diagnostic:error.message==='missing_financial_evidence'||error.message==='incomplete_financial_evidence'?error.message:'child_execution_failed'});}
  continue;
  }
  if(!Object.hasOwn(scripts,shard.id)){results.push({id:shard.id,status:'NOT_IMPLEMENTED'});continue;}
