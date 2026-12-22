@@ -72,8 +72,12 @@ try {
   stage = fs.mkdtempSync(path.join(path.dirname(dest), '.qa-export-'));
   fs.chmodSync(stage, 0o700);
   const sourceResults=JSON.parse(fs.readFileSync(input,'utf8'));
-  if(sourceResults.mode==='fixture'&&Array.isArray(sourceResults.financialEvidence)){
-    if(sourceResults.customerCertified!==false||sourceResults.scopeDigest!==scopeDigest)throw Error('financial_report_scope_mismatch');
+  if(sourceResults.mode==='fixture'&&sourceResults.financialPlan&&Array.isArray(sourceResults.financialEvidence)){
+    if(sourceResults.customerCertified!==false||sourceResults.scopeDigest!==scopeDigest||delivery.canonicalScopeDigest(sourceResults.scope)!==delivery.canonicalScopeDigest(policy.scope))throw Error('financial_report_scope_mismatch');
+    if(sourceResults.financialPlan){
+      const browsers=sourceResults.financialEvidence.map(e=>e.browser).sort();
+      if(JSON.stringify(browsers)!==JSON.stringify(['chromium','firefox','webkit'])||sourceResults.financialEvidence.some(e=>e.specs.length!==sourceResults.financialPlan.cases.length))throw Error('incomplete_financial_report_evidence');
+    }
     const specs=sourceResults.financialEvidence.flatMap(e=>e.specs);
     if(!specs.length)throw Error('missing_financial_report_evidence');
     fs.writeFileSync(path.join(stage,'results.json'),JSON.stringify({stats:{startTime:new Date().toISOString(),unexpected:specs.filter(s=>s.tests.some(t=>t.status==='unexpected')).length},suites:[{title:site+' · Synthetic financial fixture (not customer certification)',specs}]}));
