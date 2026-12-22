@@ -47,7 +47,7 @@ for(const shard of plan.plan.scheduled){
  if(Object.hasOwn(fixtureTests,shard.id)){
  const [file,pattern]=fixtureTests[shard.id];
  try{
- const {stdout}=await promisify(execFile)(process.execPath,['--test','--test-reporter=tap','--test-name-pattern',pattern,fileURLToPath(new URL(file,import.meta.url))],{env:{...childEnv,QBE_SHARED_FIXTURE_POLICY:process.env.QBE_LOCAL_POLICY},timeout:shard.estimatedMinutes*60000,maxBuffer:1048576});
+ const {stdout}=await promisify(execFile)(process.execPath,['--test','--test-reporter=tap','--test-name-pattern='+pattern,fileURLToPath(new URL(file,import.meta.url))],{env:{...childEnv,QBE_SHARED_FIXTURE_POLICY:process.env.QBE_LOCAL_POLICY},timeout:shard.estimatedMinutes*60000,maxBuffer:1048576});
  const passed=Number(stdout.match(/^# pass (\d+)\s*$/m)?.[1]||0);
  if(financialPlan&&['financial','firefox','webkit'].includes(shard.id)){
  const lines=stdout.split('\n').filter(line=>/^\s*# QBE_FINANCIAL_EVIDENCE /.test(line));
@@ -57,7 +57,7 @@ for(const shard of plan.plan.scheduled){
  financialEvidence.push(evidence);
  }
  results.push({id:shard.id,status:passed>0?'PASS':'UNVERIFIED',coverage:'synthetic_self_test_only'});
- }catch(error){results.push({id:shard.id,status:'FAILED_OR_BLOCKED',coverage:'synthetic_self_test_only',diagnostic:error.message==='missing_financial_evidence'||error.message==='incomplete_financial_evidence'?error.message:'child_execution_failed',childDiagnostic:typeof error.stdout==='string'?error.stdout.split('\n').filter(line=>/^\s*(?:not ok |error:|code:|failureType:|expected:|actual:|operator:)/.test(line)).map(line=>line.replace(/https?:\/\/[^\s]+/g,'[url]')).join('\n').slice(0,2000):undefined});}
+ }catch(error){results.push({id:shard.id,status:'FAILED_OR_BLOCKED',coverage:'synthetic_self_test_only',diagnostic:error.message==='missing_financial_evidence'||error.message==='incomplete_financial_evidence'?error.message:'child_execution_failed',childDiagnostic:error.stdout!=null?String(error.stdout).split('\n').filter(line=>/^\s*(?:not ok |error:|code:|failureType:|expected:|actual:|operator:)/.test(line)).map(line=>line.replace(/https?:\/\/[^\s]+/g,'[url]')).join('\n').slice(0,2000):undefined});}
  continue;
  }
  if(!Object.hasOwn(scripts,shard.id)){results.push({id:shard.id,status:'NOT_IMPLEMENTED'});continue;}
