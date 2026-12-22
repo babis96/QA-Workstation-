@@ -50,81 +50,25 @@
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand"><span>QA Workstation</span><span class="brand-sub">/ Operator workspace</span></div>
-    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-      <span class="brand-sub" style="font-size:14px;">Northline / QA-0248</span>
-      <span id="queue-badge" class="badge">Needs my decision</span>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="grid">
-      <section class="card">
-        <p class="eyebrow">Work queue / Northline / Checkout</p>
-        <h1>Which button adds the selected size?</h1>
-        <p class="lead">Two controls share the same name. Choose once to verify all dependent checkout checks.</p>
-
-        <p class="summary-title" style="margin-top:8px;">Product page / Black T-shirt / Size M</p>
-        <div class="options-grid">
-          <button type="button" id="opt-a" class="opt-card selected" onclick="selectOption('A')">
-            <div class="opt-head"><span class="opt-tag">A · Main product</span><span style="font-size:13px;font-weight:700;color:#086A63;">Suggested</span></div>
-            <p class="opt-item">Black T-shirt · M</p>
-            <p class="opt-meta">€25.00 · Matches selected SKU &amp; size</p>
-            <span class="mock-btn">Add to cart</span>
-          </button>
-
-          <button type="button" id="opt-b" class="opt-card" onclick="selectOption('B')">
-            <div class="opt-head"><span class="opt-tag">B · Suggested item</span></div>
-            <p class="opt-item">Black cap · One size</p>
-            <p class="opt-meta">€18.00 · Cross-sell module</p>
-            <span class="mock-btn">Add to cart</span>
-          </button>
-        </div>
-
-        <div class="suggested-box">
-          <strong>Suggested choice: A.</strong> Only A matches both the selected SKU and size. Verify in a clean cart.
-        </div>
-
-        <div class="actions">
-          <button type="button" class="btn" onclick="showStepDemo()">Show the step</button>
-          <button type="button" id="btn-verify" class="btn btn-primary" onclick="confirmAndVerify()">Select A &amp; verify</button>
-        </div>
-        <div id="toast" class="toast" role="status"></div>
-      </section>
-
-      <aside class="card">
-        <p class="summary-title">Decision impact</p>
-        <div class="kv"><span>Impact</span><strong>1 choice → 8 checks</strong></div>
-        <div class="kv"><span>Customer input</span><strong style="color:#086A63;">Complete</strong></div>
-        <div class="kv"><span>After selection</span><strong>Replay twice &amp; check SKU</strong></div>
-        <div class="kv"><span>If verification fails</span><strong>Demonstrate this step only</strong></div>
-        <div class="kv"><span>Customer request</span><strong>None required</strong></div>
-      </aside>
-    </div>
-  </main>
-
-  <script>
-    let selected = 'A';
-    function selectOption(choice) {
-      selected = choice;
-      document.getElementById('opt-a').classList.toggle('selected', choice === 'A');
-      document.getElementById('opt-b').classList.toggle('selected', choice === 'B');
-      document.getElementById('btn-verify').textContent = 'Select ' + choice + ' & verify';
-    }
-    function showStepDemo() {
-      const t = document.getElementById('toast');
-      t.textContent = 'Guided capture ready: demonstrate only the "Add to cart" click in an isolated browser session.';
-      t.classList.add('visible');
-    }
-    function confirmAndVerify() {
-      const badge = document.getElementById('queue-badge');
-      badge.className = 'badge ok';
-      badge.textContent = 'Verified (' + selected + ')';
-      const t = document.getElementById('toast');
-      t.textContent = 'Option ' + selected + ' selected. Queued 2 clean cart replays to verify SKU and size for all 8 dependent checks.';
-      t.classList.add('visible');
-    }
-  </script>
-</body>
-</html>
+<header class="topbar"><strong>QA Workstation / Operator workspace</strong><span>Private onboarding review</span></header>
+<main class="container"><section class="card"><h1>Needs my decision</h1><p class="lead">Load an onboarding result from the local orchestrator. Nothing is approved or executed by this page.</p>
+<label for="source">Private onboarding JSON</label><input id="source" type="file" accept=".json,application/json">
+<p id="status" role="status">No result loaded.</p><div id="queue"></div><p id="metrics"></p>
+<button class="btn" id="recheck" disabled>Compare updated onboarding result</button><input id="updated" type="file" accept=".json,application/json" hidden>
+</section></main>
+<script>
+let current=null, actions=0;
+const el=id=>document.getElementById(id);
+function render(data){
+ const q=data.exceptionQueue;
+ if(!Array.isArray(q)||q.some(x=>typeof x.code!=='string'||typeof x.action!=='string'||!Array.isArray(x.fields)))throw Error('Invalid onboarding queue');
+ el('queue').replaceChildren();
+ for(const item of q){const section=document.createElement('section');section.className='kv';const text=document.createElement('div');const title=document.createElement('strong');title.textContent=item.code;const p=document.createElement('p');p.textContent=item.action+(item.fields.length?' — '+item.fields.join(', '):'');text.append(title,p);section.append(text);el('queue').append(section);}
+ el('metrics').textContent=q.length+' unresolved groups · '+actions+' local review actions (not measured work time)';
+ el('recheck').disabled=false;
+}
+async function load(file,compare){try{const data=JSON.parse(await file.text());if(compare&&(!current?.draft?.scopeDigest||data.draft?.scopeDigest!==current.draft.scopeDigest))throw Error('Scope mismatch');render(data);current=data;if(compare){actions++;render(data);}el('status').textContent='Loaded review-only result; no execution authorized.';}catch(e){el('status').textContent=e.message;}}
+el('source').onchange=()=>{if(el('source').files[0]){actions=0;load(el('source').files[0],false);}};
+el('recheck').onclick=()=>el('updated').click();
+el('updated').onchange=()=>{if(el('updated').files[0])load(el('updated').files[0],true);};
+</script></body></html>
