@@ -1762,3 +1762,14 @@ Confirmed source issue: qa-gates.yml accepts exit 2 and logs `(GO)` although pip
 | feat/tb-045-ai-eval-gate / scripts/run-ai-eval-gate.mjs | Main externalizes fixtures and expands secret regex, adds JSON output. This is deterministic leak detection, not AI quality certification. | RIE privacy; secret canaries and malformed fixture tests |
 | feat/tb-046-evidence-report / scripts/build-evidence-report.mjs | Main consumes pipeline-proof read/decision instead of rerunning gates and mistaking exit zero for PASS. Preserves INCOMPLETE exit 2. Reuse summary provenance; validate Markdown escaping and tenant boundaries. | RIE coverage/release; pipeline proof fixtures |
 48/88 reviewed. No tests executed; source differences sampled, not complete behavioral equivalence. No code changes.
+
+### Pass 2Y — semantic review 49–54
+| Branch/path | Disposition | Acceptance linkage |
+|---|---|---|
+| feat/tb-047-unified-pipeline / lib/gate-report.cjs | Main summarizeGates introduces INCOMPLETE but exempts three skip IDs; pipeline later overrides any skip to INCOMPLETE. Unify decision semantics at canonical boundary, distinguish technical from merchant scope. | Gate A, RIE coverage; check-ops-lib-contracts candidate |
+| same / scripts/run-ops-pipeline.mjs | Main records artifacts, parses status, rejects required skip and READY_TO_RUN as success, removes stale summary. Verify stale individual artifacts, malformed output and exit-2 required step behavior. | Gate A; pipeline proof fixtures |
+| feat/tb-048-live-api-perf-artifacts / lib/api-contract.cjs | Same visible type/enum/timeout additions as pair 40. Reuse validateContractResult, not old version. | ECJA API |
+| same / scripts/run-api-contracts.mjs | Main adds timeout, mutation guard, bindings and required skip tracking; same unresolved parameter and scope risks as 2U/2W. | APQA API read |
+| feat/tb-050-pipeline-artifacts-and-headers / scripts/build-evidence-report.mjs | Main removes default GO and fallback reruns, delegates to pipeline-proof read/decision. Preserve fail-closed provenance. | RIE release |
+| same / scripts/run-ops-pipeline.mjs | Main adds revision, technical-only scope statement and explicit NO-GO/INCOMPLETE exit codes. CI label conflict remains 2T. | Gate A |
+54/88 reviewed; no tests executed. Repeated branch/path variants recorded separately without duplicating implementation requirements.
