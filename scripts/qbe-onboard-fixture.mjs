@@ -26,7 +26,7 @@ const policy=JSON.parse(fs.readFileSync(process.env.QBE_LOCAL_POLICY,'utf8'));
 const store=openStore(policy.storePath);
 try{
  if(intake?.state==='needs_intake'){
- const record={state:'needs_intake',intake,preflightPassed:false,discoveryPassed:false,selectors:{},exceptions:[{code:'marketplace_intake_incomplete'}],liveAuthorized:false,executionAuthorized:false};
+ const record={state:'operator_review_required',intake,preflightPassed:false,discoveryPassed:false,selectors:{},exceptions:[{code:'marketplace_intake_incomplete'}],liveAuthorized:false,executionAuthorized:false};
  store.saveOnboardingResult(policy.scope,record);
  console.log(JSON.stringify(record));
  }else{
