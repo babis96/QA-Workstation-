@@ -40,3 +40,8 @@ jobs:
 
       - name: L02 synthetic pilot acceptance gate (not customer certification)
         run: node scripts/check-pilot.mjs
+
+      - name: L02 guarded smoke and onboarding
+        run: |
+          node scripts/check-launch-smoke.mjs
+          node scripts/check-launch-onboarding.mjs
