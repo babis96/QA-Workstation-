@@ -1,3 +1,4 @@
+import { assertFixtureTarget, installFixtureBrowserGuard } from '../lib/qbe-execution-gateway.mjs';
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -15,6 +16,7 @@ if (!urlArg) die('Χρήση: node scripts/discover-site.mjs https://site.gr --e
 let start;
 try { start = new URL(urlArg); } catch { die('Μη έγκυρο URL: ' + urlArg); }
 if (!/^https?:$/.test(start.protocol) || start.username || start.password) die('Επιτρέπονται μόνο http/https χωρίς στοιχεία σύνδεσης');
+assertFixtureTarget(start.href);
 const origin = start.origin;
 const loopback = ['localhost', '127.0.0.1', '[::1]'].includes(start.hostname);
 
@@ -69,7 +71,9 @@ const q = t => t.replace(/'/g, "\\'");
 
 const browser = await chromium.launch();
 try {
-  const page = await (await browser.newContext()).newPage();
+  const context = await browser.newContext({ serviceWorkers: 'block' });
+  await installFixtureBrowserGuard(context, start.href);
+  const page = await context.newPage();
   page.setDefaultTimeout(8000);
   await page.goto(start.href, { waitUntil: 'domcontentloaded', timeout: 30000 });
   await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
