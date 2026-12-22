@@ -1332,3 +1332,20 @@ Main 227f9f8610aa82e4ac10daed8f6dc55bdff89e61. All 69 heads pinned before this c
 | feat/tb-053-client-onboarding-preset | diverged | 1/112 | config/qa.targets.staging.example.json, docs/CLIENT_ONBOARDING.md, scripts/run-staging-check.mjs |
 | fix/verified-retests-hub | behind | 0/68 | — |
 Remaining branches require batched compare and blob-level review. No implementation status promoted by this inventory.
+
+### Pass 2B — next pinned comparisons
+| Branch | Relation | Ahead/behind | Changed paths |
+|---|---|---|---|
+| chore/ci-consolidation-and-eol | diverged | 2/69 | .gitattributes, .github/workflows/qa-gate.yml, .github/workflows/qa-gates.yml, dashboard/index.html, dashboard/server.mjs |
+| chore/hardening-85-gate | diverged | 1/85 | .github/workflows/qa-gate.yml, scripts/verify-hardening.mjs |
+| feat/client-automation-scripts | diverged | 1/92 | scripts/init-visual-baseline.mjs, scripts/intake-client.mjs, scripts/run-client-audit.mjs |
+| feat/client-intake-import | diverged | 14/87 | .gitignore, brand.json, dashboard/client-schema.mjs, dashboard/decision-policy.mjs, dashboard/index.html, dashboard/money-check.mjs, dashboard/privacy-guard.mjs, dashboard/qa-gate.mjs, dashboard/qa-runner-guard.mjs, dashboard/release-bundle.mjs, dashboard/report-contract.mjs, dashboard/report.html, dashboard/server.mjs, dashboard/snapshot-store.mjs, dashboard/visual-baseline.mjs, docs/RELEASE_CLOSEOUT_TB_001_068.md, engagements/demo-shop/client-config.json, engagements/demo-shop/reports/CLIENT_REPORT.md, engagements/demo-shop/reports/client-summary.json, engagements/demo-shop/visual-baseline/desktop-home.png, scripts/run-client-audit.mjs, scripts/run-hygiene-check.mjs, scripts/verify-d01-d12.mjs, scripts/verify-money-tb-066.mjs, scripts/verify-report-tb-001-030.mjs, scripts/verify-server-wiring.mjs, scripts/verify-tb-060-062.mjs, scripts/verify-tb-064-068-full.mjs, scripts/verify-visual-tb-063.mjs |
+| feat/live-playwright-smoke-tb041 | behind | 0/56 | — |
+| feat/package-3-dashboard | diverged | 1/69 | dashboard/index.html, dashboard/server.mjs |
+| feat/package-4-api-qa | diverged | 3/69 | .gitattributes, .github/workflows/qa-gate.yml, .github/workflows/qa-gates.yml, dashboard/index.html, dashboard/server.mjs, lib/api-contract.cjs, scripts/run-api-contracts.mjs |
+| feat/package-5-scheduler-lock | diverged | 1/63 | lib/client-scheduler.cjs |
+| feat/package-6-portal-and-export | diverged | 1/61 | lib/client-portal.cjs |
+| feat/qa-dashboard-v2 | behind | 0/89 | — |
+| feat/qa-workstation-v2 | diverged | 1/89 | lib/gate-runner.mjs, qa.ps1, scripts/run-visual-diff.mjs |
+| feat/tb-017-tool-health | diverged | 2/151 | lib/account-readiness.cjs, lib/health.cjs, scripts/check-health.mjs |
+Main is the comparison baseline itself. Compare paths are not proof of unique code. No tests run.
