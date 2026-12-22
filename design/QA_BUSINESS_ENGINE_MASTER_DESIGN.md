@@ -1840,3 +1840,23 @@ Pinned main tree contains no tests/gates.test.mjs or other .test.mjs path in ret
 - .github/workflows/shop-proof.yml: none
 - package.json:     "check:ops:contracts": "node scripts/check-ops-lib-contracts.mjs",
 Old standalone suite absent from pinned main tree; equivalent assertions may survive in check-ops and other verification scripts. Restore only missing coverage with current decision contract, not obsolete optional-skip GO semantics. Full 200-TB function/assertion mapping remains incomplete.
+
+## Implementation Traceability Matrix — verified source tranche 1
+Pinned main 227f9f8610aa82e4ac10daed8f6dc55bdff89e61. Assertions inspected, not executed. Adjacent assertions do not establish direct coverage. All rows require implementation or validation; no PASS assigned.
+| TB | Existing symbol | Inspected assertion | Gap/change | Proposed dependency |
+|---|---|---|---|---|
+| RIE-002 | dashboard/report-contract.mjs::evaluateReportContract | verify-p0: FAIL row => NO-GO | Extend canonical tenant/order/scope schema | RIE-001 |
+| RIE-003 | dashboard/report-contract.mjs::normalizeRows | verify-p0: report excludes demo data | Legacy adapter with explicit provenance; direct normalization assertion missing | RIE-002 |
+| RIE-004 | dashboard/decision-policy.mjs::evaluateDecision | verify-tb-060-062: empty plan and missing ID => 2 | 121-case ledger with blocked/NA/inconclusive | RIE-002 |
+| RIE-005 | dashboard/report-evidence.mjs::archiveRun | verify-p0: beta baseline 404 (adjacent only) | Content-addressed registry and hash validation | RIE-002 |
+| RIE-014 | dashboard/report-evidence.mjs::reconcile | verify-p0: 5000 vs 5100 FAIL; null UI ERROR | Independent approved rule oracle and currency metadata | UEA-019 |
+| RIE-031 | dashboard/decision-policy.mjs::evaluateDecision | verify-tb-060-062: codes 0/1/2/3 | Separate human approval from technical verdict | RIE-004 |
+| RIE-034 | dashboard/report-evidence.mjs::archiveRun | No direct archive assertion inspected | Tenant-bound immutable history and recovery | RIE-005 |
+| RIE-036 | dashboard/report-evidence.mjs::evidenceContext | verify-p0: missing/different path not retested; matching PASS; foreign slug excluded | Bind full rule revision and browser/device scope | RIE-034 |
+| QBE-051 | dashboard/report-evidence.mjs::reconcile | verify-p0: mismatch FAIL and missing UI ERROR | Independent expected cents calculation | UEA-019 |
+| QBE-058 | dashboard/report-evidence.mjs::evidenceContext | verify-p0: matching PASS and foreign slug excluded | Retest authorization and comparable scope | RIE-036 |
+| QBE-072 | lib/pipeline-proof.mjs::decision,handoff | verify-tb-060-062 decision codes (adjacent only) | Separate commercial gate; direct pipeline-proof assertions pending | QBE-059 |
+| ECJA-011 | dashboard/report-evidence.mjs::reconcile | verify-p0: mismatch FAIL and missing UI ERROR | Approved financial oracle | UEA-019 |
+| ECJA-017 | dashboard/report-evidence.mjs::evidenceContext | verify-p0: missing retest and matching PASS | 30-day retest scope and receipt | RIE-036 |
+| RIE-027 | dashboard/visual-baseline.mjs::comparePixels,evaluateVisualBaseline | verify-p0: 50% pixel change; DIFF_UNCOMPUTED | PDF raster golden tests separate from merchant visual QA | RIE-026 |
+14/200 explicit rows in this matrix; remaining 186 pending. Legacy unit suite equivalence not established.
