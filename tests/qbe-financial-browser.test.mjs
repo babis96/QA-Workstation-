@@ -52,7 +52,7 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
  for(const field of ['shipping','total','vat'])assert.equal(Number(await page.locator('#'+field).textContent()),api[field]);
  }
  }finally{if(browser){await browser.close();browser=null;}}
- });
+ }});
  assert.equal(outcome.status,'EXECUTED');
  }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));store.close();fs.rmSync(dir,{recursive:true,force:true});}
  });
