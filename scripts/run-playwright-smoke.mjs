@@ -1,4 +1,5 @@
-﻿import fs from 'node:fs';
+import {withReservedRunner} from '../lib/qbe-reserved-runner.mjs';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -22,9 +23,11 @@ if (!targetUrl) {
 const { chromium } = await import('playwright');
 const consoleErrors = [];
 const pageErrors = [];
+await withReservedRunner(targetUrl, async ({guard})=>{
 const browser = await chromium.launch();
 try {
-  const context = await browser.newContext();
+  const context = await browser.newContext({serviceWorkers:'block'});
+  await guard(context);
   const page = await context.newPage();
   page.on('console', msg => { if (msg.type() === 'error') consoleErrors.push(msg.text()); });
   page.on('pageerror', err => pageErrors.push(err.message));
@@ -47,7 +50,9 @@ try {
     status: ok ? (consoleErrors.length === 0 ? 'PASS' : 'WARN') : 'FAIL',
   };
   console.log(JSON.stringify(report, null, 2));
-  if (!ok) process.exit(1);
+  if (!ok) process.exitCode=1;
 } finally {
   await browser.close();
 }
+
+});
