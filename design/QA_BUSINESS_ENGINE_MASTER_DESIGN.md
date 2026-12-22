@@ -1349,3 +1349,20 @@ Remaining branches require batched compare and blob-level review. No implementat
 | feat/qa-workstation-v2 | diverged | 1/89 | lib/gate-runner.mjs, qa.ps1, scripts/run-visual-diff.mjs |
 | feat/tb-017-tool-health | diverged | 2/151 | lib/account-readiness.cjs, lib/health.cjs, scripts/check-health.mjs |
 Main is the comparison baseline itself. Compare paths are not proof of unique code. No tests run.
+
+### Pass 2C — next pinned comparisons
+| Branch | Relation | Ahead/behind | Changed paths |
+|---|---|---|---|
+| feat/tb-019-client-schedule | diverged | 1/151 | lib/client-scheduler.cjs |
+| feat/tb-020-client-secrets | diverged | 1/151 | lib/client-secrets.cjs |
+| feat/tb-021-shard-budget | diverged | 1/149 | lib/shard-budget.cjs |
+| feat/tb-022-023-033-closure | diverged | 1/148 | lib/ops-closure.cjs |
+| feat/tb-026-visual-baseline | diverged | 1/149 | lib/visual-baseline.cjs |
+| feat/tb-027-a11y-consent | diverged | 1/149 | lib/a11y-consent.cjs |
+| feat/tb-028-browser-matrix | diverged | 1/149 | lib/browser-matrix.cjs |
+| feat/tb-029-analytics-guard | diverged | 1/149 | lib/analytics-guard.cjs |
+| feat/tb-030-transactional-mail | diverged | 1/149 | lib/mail-guard.cjs |
+| feat/tb-032-client-portal | diverged | 1/149 | lib/client-portal.cjs |
+| feat/tb-034-assisted-triage | diverged | 1/148 | lib/assisted-triage.cjs |
+| feat/tb-035-service-kpi | diverged | 1/149 | lib/service-kpi.cjs |
+Compare paths are not proof of unique code. No tests run.
