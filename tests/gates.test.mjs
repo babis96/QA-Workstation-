@@ -77,7 +77,6 @@ test('security-headers flags missing required headers and HTTPS HSTS warning', (
   assert.equal(passRes.warnings.length, 0);
 });
 
-
 test('API rejects absent response and invalid latency evidence', () => {
   const check = { maxLatencyMs: 100 };
   assert.deepEqual(validateContractResult(check, null).errors, ['missing_response']);
