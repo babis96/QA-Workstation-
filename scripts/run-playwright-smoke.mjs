@@ -1,3 +1,5 @@
+import evidence from '../lib/qbe-private-evidence.cjs';
+import privatePath from '../lib/qbe-private-path.cjs';
 import {withReservedRunner} from '../lib/qbe-reserved-runner.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -20,6 +22,8 @@ if (!targetUrl) {
   process.exit(0);
 }
 
+const screenshotPath = process.env.QBE_SCREENSHOT_PATH;
+if(screenshotPath) privatePath.assertPrivatePath(screenshotPath);
 const { chromium } = await import('playwright');
 const consoleErrors = [];
 const pageErrors = [];
@@ -36,6 +40,7 @@ try {
   const durationMs = Date.now() - started;
   const httpStatus = res ? res.status() : 0;
   const title = await page.title();
+  if(screenshotPath) await evidence.capturePrivateScreenshot(page,screenshotPath);
   const ok = httpStatus >= 200 && httpStatus < 400 && pageErrors.length === 0;
   const report = {
     gate: 'TB-041-playwright-smoke',
