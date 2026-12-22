@@ -1,0 +1,6 @@
+[
+  {
+    "id": "CP-002",
+    "spec": "Implement discover_selectors(elements): input list of dictionaries with selector string and role string. Return dictionary with keys search, product, cart, checkout, unknown. Each known role maps to a list of distinct nonempty selectors in input order; unknown contains distinct selectors for unrecognized roles. Reject malformed entries with ValueError. Pure Python, synthetic inputs only, no browser or network."
+  }
+]
