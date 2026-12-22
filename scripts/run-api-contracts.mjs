@@ -99,7 +99,7 @@ try {
     isLoopback,
     target: manifest.targetName,
     prodGuardWarning: isProdGuardWarning,
-    overallStatus: executed === 0 ? 'INCOMPLETE' : (failed === 0 ? 'PASS' : 'FAIL'),
+    overallStatus: failed > 0 ? 'FAIL' : ((executed === 0 || skipped > 0) ? 'INCOMPLETE' : 'PASS'),
     total: results.length,
     passed: executed - failed, skipped,
     failed,
@@ -114,7 +114,7 @@ try {
 
   console.log(JSON.stringify(report, null, 2));
   if (failed > 0) process.exit(1);
-  if (executed === 0) process.exit(2);
+  if (executed === 0 || skipped > 0) process.exit(2);
 } finally {
   if (server) server.close();
 }
