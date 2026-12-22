@@ -16,8 +16,9 @@ import {planOrderFinancialCases} from '../lib/onboarding/order-financial-plan.mj
 import {compareFinancialEvidence} from '../lib/onboarding/financial-evidence.mjs';
 import {installFixtureBrowserGuard} from '../lib/qbe-execution-gateway.mjs';
 for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
- test(name+' fixture financial UI/API boundaries', {timeout:180000},async()=>{
- const rules=process.env.QBE_ORDER_FINANCIAL_RULES?JSON.parse(process.env.QBE_ORDER_FINANCIAL_RULES):null;
+ for(const standaloneDynamic of (process.env.QBE_SHARED_FIXTURE_POLICY?[false]:[false,true])){
+ test(name+' fixture financial UI/API boundaries'+(standaloneDynamic?' dynamic order':'' ), {timeout:180000},async()=>{
+ const rules=process.env.QBE_ORDER_FINANCIAL_RULES?JSON.parse(process.env.QBE_ORDER_FINANCIAL_RULES):standaloneDynamic?{currency:'EUR',unitCents:9900,maxQuantity:1,shippingCents:350,freeShippingThresholdCents:10000,vatPercent:22,shippingBasis:'after-discount',taxMode:'exclusive-shipping-untaxed',discountPercents:[0,10]}:null;
  const dynamic=rules?planOrderFinancialCases(rules):null;
  const server=http.createServer((req,res)=>{
  const u=new URL(req.url,'http://127.0.0.1');
@@ -28,8 +29,8 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
  const shipping=basis<(rules?.freeShippingThresholdCents??5000)?(rules?.shippingCents??400):0;
  const total=net+shipping+vat;
  const fault=u.searchParams.get('fault');
- if(u.pathname==='/api'){res.setHeader('content-type','application/json');res.end(JSON.stringify({shipping,total:total+(['api','both'].includes(fault)?1:0),vat}));}
- else{res.setHeader('content-type','text/html');res.end('<output id="shipping">'+shipping+'</output><output id="total">'+(total+(['ui','both'].includes(fault)?1:0))+'</output><output id="vat">'+vat+'</output>');}
+ if(u.pathname==='/api'){res.setHeader('content-type','application/json');res.end(JSON.stringify({...(dynamic?{net}:{}),shipping,total:total+(['api','both'].includes(fault)?1:0),vat}));}
+ else{res.setHeader('content-type','text/html');res.end((dynamic?'<output id="net">'+net+'</output>':'')+'<output id="shipping">'+shipping+'</output><output id="total">'+(total+(['ui','both'].includes(fault)?1:0))+'</output><output id="vat">'+vat+'</output>');}
  });
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  const target='http://127.0.0.1:'+server.address().port;
@@ -52,7 +53,11 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
  await page.goto(target+'/'+query);
  const api=await page.evaluate(async q=>(await fetch('/api'+q)).json(),query);
  const ui=Object.fromEntries(await Promise.all(['shipping','total','vat'].map(async field=>[field,Number(await page.locator('#'+field).textContent())])));
- assert.deepEqual(compareFinancialEvidence({ui,api,expected:c.expected}),[]);
+ const findings=compareFinancialEvidence({ui,api,expected:c.expected});
+ const subtotal=rules.unitCents*c.quantity;const net=subtotal-Math.round(subtotal*c.discountPercent/100);
+ const rows=[{field:'net',expected:net,ui:Number(await page.locator('#net').textContent()),api:api.net},...Object.keys(c.expected).map(field=>({field,expected:c.expected[field],ui:ui[field],api:api[field]}))];
+ pricingSpecs.push({title:'Dynamic order '+c.quantity+' '+c.discountPercent,tests:[{projectName:name,status:findings.length?'unexpected':'expected',results:[{status:findings.length?'failed':'passed'}],annotations:[{type:'pricing',description:JSON.stringify({id:'dynamic-'+c.quantity+'-'+c.discountPercent,rule:'Synthetic order-specific financial rules',quantity:c.quantity,sku:'fixture',rows})}]}]});
+ assert.deepEqual(findings,[]);
  }
  }else{
  for(const c of generateShippingBoundaryCases()){
@@ -87,26 +92,29 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
  }finally{if(browser){await browser.close();browser=null;}}
  }});
  assert.equal(outcome.status,'EXECUTED');
- if(!policy&&!dynamic&&name==='chromium'){
+ if(!policy&&name==='chromium'){
  const input=path.join(dir,'results.json'),policyPath=path.join(dir,'report-policy.json'),testScopePath=path.join(dir,'scope.json');
- fs.writeFileSync(input,JSON.stringify({stats:{startTime:new Date().toISOString(),unexpected:pricingSpecs.length},suites:[{title:'Synthetic financial',specs:pricingSpecs}]}));
+ fs.writeFileSync(input,JSON.stringify({stats:{startTime:new Date().toISOString(),unexpected:dynamic?0:pricingSpecs.length},suites:[{title:'Synthetic financial',specs:pricingSpecs}]}));
  fs.writeFileSync(testScopePath,JSON.stringify({target,currency:'EUR'}));
  fs.writeFileSync(policyPath,JSON.stringify({scope:{tenantId:'fixture',orderId:'financial',runId:name},storePath:path.join(dir,'store.sqlite'),testScopePath}));
  for(const language of ['el','en']){
  const dest=path.join(dir,'report-'+language);
  execFileSync(process.execPath,['scripts/client-report.mjs',input,'Synthetic financial',dest,'--lang='+language],{env:{...process.env,QBE_LOCAL_POLICY:policyPath,QBE_PUBLISH_APPROVED:'0'},timeout:60000});
  const html=fs.readFileSync(path.join(dest+'.pending','index.html'),'utf8');
- assert.match(html,/injected-both/);assert.match(html,/5001/);
+ if(dynamic){assert.match(html,/dynamic-1-0/);assert.match(html,/12428/);}else{assert.match(html,/injected-both/);assert.match(html,/5001/);}
  const pdf=fs.readFileSync(path.join(dest+'.pending','report.pdf'));assert.equal(pdf.subarray(0,5).toString(),'%PDF-');
  const extracted=execFileSync('pdftotext',['-layout',path.join(dest+'.pending','report.pdf'),'-'],{encoding:'utf8'});
+ if(dynamic){assert.match(extracted,/dynamic-1-0/);assert.match(extracted,/124,28/);}else{
  assert.match(extracted,/injected-both/);
  assert.match(extracted,/50,00/);
  assert.match(extracted,/50,01/);
  assert.match(extracted,/Chromium/i);
- assert.match(extracted,language==='en'?/Differences by amount/:/Αποκλίσεις ανά ποσό/);
+ assert.match(extracted,language==='en'?/Differences by amount/:/Αποκλίσεις ανά ποσό/);}
+
 
  }
  }
  }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));store.close();fs.rmSync(dir,{recursive:true,force:true});}
  });
+}
 }
