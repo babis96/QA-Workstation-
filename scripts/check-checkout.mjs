@@ -85,12 +85,17 @@ try {
     assert.equal(await run([path.join(root, 'dashboard.mjs')]), 0);
   }
   async function deliver(args){
-    assert.equal(await run(args,{QBE_PUBLISH_APPROVED:'0'}),0);
+    // Each distinct immutable delivery has its own synthetic publication run.
+    const deliveryScope={...scope,runId:'checkout-'+args[3]};
+    const deliveryPolicyPath=path.join(dir,'policy-'+args[3]+'.json');
+    fs.writeFileSync(deliveryPolicyPath,JSON.stringify({...JSON.parse(fs.readFileSync(policyPath,'utf8')),scope:deliveryScope}));
+    const deliveryEnv={QBE_LOCAL_POLICY:deliveryPolicyPath};
+    assert.equal(await run(args,{...deliveryEnv,QBE_PUBLISH_APPROVED:'0'}),0);
     const dest=path.join(dir,args[3]);
-    assert.equal(await run(args,{QBE_PUBLISH_APPROVED:'1'}),1);
+    assert.equal(await run(args,{...deliveryEnv,QBE_PUBLISH_APPROVED:'1'}),1);
     const digest=inspectPackage(dest+'.pending');
-    const store=openStore(storePath);try{assert.equal(store.approveDelivery(scope,digest,'synthetic-l02'),true);}finally{store.close();}
-    assert.equal(await run(args,{QBE_PUBLISH_APPROVED:'1'}),0);
+    const store=openStore(storePath);try{assert.equal(store.approveDelivery(deliveryScope,digest,'synthetic-l02'),true);}finally{store.close();}
+    assert.equal(await run(args,{...deliveryEnv,QBE_PUBLISH_APPROVED:'1'}),0);
     assert.equal(inspectPackage(dest),digest);
   }
   const history = JSON.parse(fs.readFileSync(path.join(dir, 'docs/history.json')));
