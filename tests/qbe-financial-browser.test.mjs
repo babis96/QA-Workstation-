@@ -11,6 +11,7 @@ const {openStore}=require('../lib/qbe-store.cjs');
 const {runReservedClient}=require('../lib/client-scheduler.cjs');
 import {chromium,firefox,webkit} from 'playwright';
 import {generateShippingBoundaryCases,computeFixtureInvoice} from '../lib/onboarding/pricing-rules.mjs';
+import {compareFinancialEvidence} from '../lib/onboarding/financial-evidence.mjs';
 import {installFixtureBrowserGuard} from '../lib/qbe-execution-gateway.mjs';
 for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
  test(name+' fixture financial UI/API boundaries', {timeout:60000},async()=>{
@@ -21,8 +22,9 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
  const vat=Math.round(net*Number(u.searchParams.get('vat')||0)/100);
  const shipping=net<5000?400:0;
  const total=net+shipping+vat;
- if(u.pathname==='/api'){res.setHeader('content-type','application/json');res.end(JSON.stringify({shipping,total,vat}));}
- else{res.setHeader('content-type','text/html');res.end('<output id="shipping">'+shipping+'</output><output id="total">'+total+'</output><output id="vat">'+vat+'</output>');}
+ const fault=u.searchParams.get('fault');
+ if(u.pathname==='/api'){res.setHeader('content-type','application/json');res.end(JSON.stringify({shipping,total:total+(['api','both'].includes(fault)?1:0),vat}));}
+ else{res.setHeader('content-type','text/html');res.end('<output id="shipping">'+shipping+'</output><output id="total">'+(total+(['ui','both'].includes(fault)?1:0))+'</output><output id="vat">'+vat+'</output>');}
  });
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  const target='http://127.0.0.1:'+server.address().port;
@@ -52,6 +54,17 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
  const api=await page.evaluate(async q=>(await fetch('/api'+q)).json(),query);
  assert.deepEqual(api,{shipping:expected.appliedShippingCents,total:expected.totalCents,vat:expected.vatCents});
  for(const field of ['shipping','total','vat'])assert.equal(Number(await page.locator('#'+field).textContent()),api[field]);
+ }
+ if(!policy){
+ for(const fault of ['ui','api','both']){
+ const query='?subtotal=5000&fault='+fault;
+ await page.goto(target+'/'+query);
+ const api=await page.evaluate(async q=>(await fetch('/api'+q)).json(),query);
+ const ui=Object.fromEntries(await Promise.all(['shipping','total','vat'].map(async field=>[field,Number(await page.locator('#'+field).textContent())])));
+ const expected={shipping:0,total:5000,vat:0};
+ const findings=compareFinancialEvidence({ui,api,expected});
+ assert.deepEqual(findings.map(f=>[f.field,f.source,f.deltaCents]),fault==='both'?[['total','ui',1],['total','api',1]]:[[ 'total',fault,1]]);
+ }
  }
  }finally{if(browser){await browser.close();browser=null;}}
  }});
