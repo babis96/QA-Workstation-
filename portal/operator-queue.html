@@ -53,11 +53,12 @@
 <header class="topbar"><strong>QA Workstation / Operator workspace</strong><span>Private onboarding review</span></header>
 <main class="container"><section class="card"><h1>Needs my decision</h1><p class="lead">Load an onboarding result from the local orchestrator. Nothing is approved or executed by this page.</p>
 <label for="source">Private onboarding JSON</label><input id="source" type="file" accept=".json,application/json">
-<p id="status" role="status">No result loaded.</p><div id="queue"></div><p id="metrics"></p>
+<p id="status" role="status">Loading local onboarding queue…</p><div id="queue"></div><p id="metrics"></p>
 <button class="btn" id="recheck" disabled>Compare updated onboarding result</button><input id="updated" type="file" accept=".json,application/json" hidden>
 </section></main>
 <script>
 let current=null, actions=0;
+async function refresh(){try{const response=await fetch('/api/operator/onboarding',{cache:'no-store'});if(!response.ok)throw Error('Local onboarding unavailable: '+response.status);const data=await response.json();render(data);current=data;el('status').textContent='Loaded from local SQLite; no execution authorized.';}catch(e){el('status').textContent=e.message;}}
 const el=id=>document.getElementById(id);
 function render(data){
  const q=data.exceptionQueue;
@@ -71,4 +72,5 @@ async function load(file,compare){try{const data=JSON.parse(await file.text());i
 el('source').onchange=()=>{if(el('source').files[0]){actions=0;load(el('source').files[0],false);}};
 el('recheck').onclick=()=>el('updated').click();
 el('updated').onchange=()=>{if(el('updated').files[0])load(el('updated').files[0],true);};
+refresh();
 </script></body></html>
