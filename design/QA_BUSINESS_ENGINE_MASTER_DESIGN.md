@@ -1810,3 +1810,16 @@ Confirmed source issue: qa-gates.yml accepts exit 2 and logs `(GO)` although pip
 | 75 verify-p0 | Actual assertions: reconcile 5000 vs 5100 cents FAIL, missing UI amount ERROR; evidenceContext missing retest, matching pass, different path not retested, different tenant excluded. | ECJA financial/RIE retest |
 | 76 verify-tb-060-062 | Actual assertions evaluateDecision codes 0/1/3 and missing ID 2; immutable snapshot inputs now include IDs. | RIE coverage/Gate A |
 76/88 sampled. Tests identified, not executed.
+
+### Pass 2AC — semantic review 77–84
+| Pair | Disposition | Acceptance linkage |
+|---|---|---|
+| 77 qa-gates.yml | Branch contains more accurate GO or INCOMPLETE log; main regressed to GO. Recover distinction, not entire workflow. | Gate A |
+| 78 dashboard/index.html | Main control panel additions; minified differences unresolved. | QBE operator desk |
+| 79 server.mjs | Main retest command includes run ID; fallback reportId/placeholder must not be executable. | RIE retest |
+| 80 run-api-contracts | Main adds mutation policy and parameter resolution; preserve with previously recorded guards. | APQA API |
+| 81 run-ops-pipeline | Main distinguishes exit 2 from failure; required skip must remain noncommercial-ready. | Gate A |
+| 82 run-api-contracts | BOM stripping retained alongside timeout and binding changes. | ECJA API |
+| 83 report-regression.yml | Main adds pipeline invocation; YAML validity remains open. | Gate A |
+| 84 README | Greek text appears mojibake in main retrieval, clean in branch; verify raw bytes before repair. No executable feature established. | Documentation/localization |
+84/88 sampled. No tests run.
