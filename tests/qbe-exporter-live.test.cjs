@@ -30,6 +30,11 @@ test('real exporter produces PDF and requires approval before publication',{time
  const db=new DatabaseSync(storePath);
  try{db.exec('DELETE FROM delivery_receipts');}finally{db.close();}
  fs.mkdirSync(dest+'.qa-lock');
+ fs.writeFileSync(path.join(dest+'.qa-lock','pid'),String(process.pid));
+ assert.notEqual(run(true,true).status,0);
+ const dead=spawnSync(process.execPath,['-e','process.kill(process.pid,"SIGKILL")']);
+ assert.equal(dead.signal,'SIGKILL');
+ fs.writeFileSync(path.join(dest+'.qa-lock','pid'),String(dead.pid));
  assert.throws(()=>store.claimRetest(scope,digest,'retry',canonicalScopeDigest(config)),/retest_not_eligible/);
  fs.appendFileSync(path.join(dest,'report.pdf'),'tampered');
  assert.notEqual(run(true,true).status,0);
