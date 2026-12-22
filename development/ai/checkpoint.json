@@ -19,7 +19,8 @@
       1797983603.892568,
       1797983644.809416,
       1797983744.092564,
-      1797983749.101603
+      1797983749.101603,
+      1797983814.195482
     ]
   },
   "event_ledger": {
@@ -38,6 +39,15 @@
       "provider": "kilo",
       "status": "candidate-pass",
       "task": "CP-101"
+    },
+    "3450bc41e5149843dcd75a7db280cb00544d49dd762dc6344dcdccabe365f12d": {
+      "at": "2026-12-22T23:56:54.029011+00:00",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "previous_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "provider": "kilo",
+      "role": "repair",
+      "status": "finish-length",
+      "task": "CP-102"
     },
     "a0652a8809cb1975a6c5863ebe7588f3c45a19c8e28a252fa5ef90ee3444b268": {
       "at": "2026-12-22T23:53:23.577044+00:00",
@@ -100,12 +110,21 @@
       "provider": "kilo",
       "status": "candidate-failed-isolated-qa",
       "task": "CP-102"
+    },
+    {
+      "at": "2026-12-22T23:56:54.029011+00:00",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "previous_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "provider": "kilo",
+      "role": "repair",
+      "status": "finish-length",
+      "task": "CP-102"
     }
   ],
   "feedback": {
     "CP-002": "candidate-pass",
     "CP-101": "candidate-pass",
-    "CP-102": "candidate-failed-isolated-qa"
+    "CP-102": "finish-length"
   },
   "model_stats": {
     "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
@@ -121,6 +140,13 @@
       "statuses": {
         "candidate-failed-isolated-qa": 1,
         "candidate-pass": 2
+      }
+    },
+    "nvidia/nemotron-3.5-lightning:free": {
+      "attempts": 1,
+      "passed": 0,
+      "statuses": {
+        "finish-length": 1
       }
     }
   },
