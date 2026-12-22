@@ -69,6 +69,16 @@ async function bestProduct(page) {
 }
 const q = t => t.replace(/'/g, "\\'");
 
+const {openStore}=createRequire(import.meta.url)('../lib/qbe-store.cjs');
+const {runReservedClient}=createRequire(import.meta.url)('../lib/client-scheduler.cjs');
+const {randomUUID}=await import('node:crypto');
+const policyPath=process.env.QBE_LOCAL_POLICY;
+if(!policyPath) throw Error('QBE_RESERVATION_POLICY_REQUIRED');
+const policy=JSON.parse(fs.readFileSync(policyPath,'utf8'));
+if(!path.isAbsolute(policy.storePath || '')) throw Error('QBE_ABSOLUTE_STORE_REQUIRED');
+const store=openStore(policy.storePath);
+try {
+const outcome=await runReservedClient({store,scope:policy.scope,token:randomUUID(),request:policy.request,limits:policy.limits,execute:async()=>{
 const browser = await chromium.launch();
 try {
   const context = await browser.newContext({ serviceWorkers: 'block' });
@@ -77,7 +87,7 @@ try {
   page.setDefaultTimeout(8000);
   await page.goto(start.href, { waitUntil: 'domcontentloaded', timeout: 30000 });
   await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
-  if (await blocked(page)) die('Το site έδειξε έλεγχο ασφαλείας (bot protection): δεν μπορεί να γίνει αυτόματη ανακάλυψη.', 3);
+  if (await blocked(page)) throw Error('QBE_BOT_PROTECTION');
 
   const platform = await page.evaluate(() => {
     if (window.Shopify) return 'Shopify';
@@ -149,5 +159,9 @@ try {
     console.log(left.length ? '• Παραμένουν TODO (θέλουν ανθρώπινη επιβεβαίωση): ' + left.join(', ') : '• Δεν έμεινε TODO στους selectors.');
     console.log('Επόμενο: npm run preflight -- ' + path.relative(process.cwd(), path.dirname(engagement.file)) + ' --online');
   }
-  process.exit(cfg.product ? 0 : 1);
+  return cfg.product ? 0 : 1;
 } finally { await browser.close(); }
+}});
+if(outcome.status!=='EXECUTED') throw Error('QBE_RESERVATION_DENIED');
+process.exitCode=outcome.result;
+} finally {store.close();}
