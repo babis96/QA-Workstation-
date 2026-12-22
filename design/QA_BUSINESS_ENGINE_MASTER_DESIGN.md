@@ -1671,3 +1671,14 @@ No confirmed missing executable capability in these first six pairs. Line compar
 | feat/client-automation-scripts / scripts/init-visual-baseline.mjs | Main adds reference metadata/hash, tenant/origin validation, comparison and preservation of original reference; old overwrite capture superseded. | ECJA visual, RIE evidence; verify-visual-tb-063 candidate |
 | same / scripts/run-client-audit.mjs | Main adds origin restriction, manual redirects, explicit incomplete state before rerun, archive and contract validation, GET/status validation. Old permissive 404 heuristic superseded by approved contract. | APQA scope, RIE ledger; check-retests and API fixtures |
 12/88 reviewed cumulatively. One candidate missing CI orchestration, not a confirmed missing executable capability. No tests run; no source changes.
+
+### Pass 2Q — semantic review 13–18
+| Path (feat/client-intake-import) | Disposition | Acceptance linkage |
+|---|---|---|
+| .gitignore | Main adds private engagements exclusions; preserve. Ignore rules alone do not prevent tracked secret leaks. | QBE isolation; test git status and tracked files |
+| dashboard/decision-policy.mjs | evaluateDecision now requires approved plan, exact unique IDs/count, completed checks and no unresolved retests. Preserve; normalize input upstream and test unknown status. | RIE coverage/release; missing plan, duplicate ID, skipped retest fixtures |
+| dashboard/index.html | Main has plan/manual QA/manifest panel; older Greek document language is a localization reference, not a reason to revert. Full UI semantic parity not established from truncated diff. | RIE localization, QBE operator desk |
+| dashboard/qa-gate.mjs | Main passes approved-plan flag and plannedTotal to evaluateDecision; preserve updated contract. | RIE release; verify all exit modes |
+| dashboard/report-contract.mjs | Main normalizeRows, validSlug, inspectExportPrivacy and evaluateDecision replace permissive defaults; rejects duplicate/empty IDs, foreign runs, corrupt evidence. | RIE evidence/privacy/coverage; check-report-excellence candidate |
+| dashboard/report.html | Main uses A4 print margins, confidential footer, page numbering and improved typography; old template has duplicate lang attribute. Preserve main; render-based verification remains required. | RIE PDF layout and localization |
+18/88 reviewed; no confirmed missing executable feature in this batch. UI/template review limited to visible differences. No tests run.
