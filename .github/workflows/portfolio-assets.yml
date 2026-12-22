@@ -1,0 +1,50 @@
+name: Preserve certified portfolio
+on:
+  push:
+    branches: [launch/first-paid-pilot]
+    paths: ['.github/workflows/portfolio-assets.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  portfolio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retrieve exact certified artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/${{ github.repository }}/actions/artifacts/17556599438/zip > /tmp/portfolio.zip
+          echo 'f8fbfb3b4a3c8179344109766c71063019388bf76a2ed549ef53f2bdb0c55226  /tmp/portfolio.zip' | sha256sum -c -
+          unzip -q /tmp/portfolio.zip -d /tmp/certified
+          python - <<'PY'
+          import json,hashlib,pathlib
+          p=pathlib.Path('/tmp/certified')
+          r=json.loads((p/'synthetic-receipt.json').read_text())
+          assert r['synthetic'] is True and r['customerDelivery'] is False
+          for n,h in r['files'].items(): assert hashlib.sha256((p/n).read_bytes()).hexdigest()==h
+          PY
+      - name: Render portfolio
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y poppler-utils librsvg2-bin
+          mkdir -p portfolio/assets
+          cp /tmp/certified/report.pdf portfolio/assets/synthetic-report.pdf
+          cp /tmp/certified/synthetic-receipt.json portfolio/assets/
+          pdftoppm -f 1 -l 3 -r 120 -png portfolio/assets/synthetic-report.pdf portfolio/assets/report-page
+          rsvg-convert -w 1280 -h 769 portfolio/checkout-qa.svg > portfolio/assets/fiverr-cover.png
+          rsvg-convert -w 1000 -h 601 portfolio/checkout-qa.svg > portfolio/assets/upwork-cover.png
+          pdfinfo portfolio/assets/synthetic-report.pdf | grep -E '^Pages: +7$'
+          file portfolio/assets/*.png
+          sha256sum portfolio/assets/*.pdf portfolio/assets/*.png > portfolio/assets/SHA256SUMS
+      - name: Persist assets on launch branch only
+        run: |
+          test "$GITHUB_REF" = refs/heads/launch/first-paid-pilot
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add portfolio/assets
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'docs(portfolio): preserve certified synthetic PDF and PNG assets'
+          git push origin HEAD:refs/heads/launch/first-paid-pilot
