@@ -19,7 +19,7 @@ test('orchestrator persists actual fixture runner outcomes',async()=>{
  const meta={clientId:'fixture',environment:'staging',revision:'1'};
  const storePath=path.join(dir,'store.sqlite'),policyPath=path.join(dir,'policy.json');
  try{
- fs.writeFileSync(path.join(dir,'sites.json'),JSON.stringify({sites:[{baseURL,checkoutScope:{...meta,journeys:[{id:'journey',required:true,sku:'fixture',variant:'default',subtotal:'99',currency:'EUR',approvedOn:'2026-01-01',quantity:1,businessRules:{taxRule:'included',shippingRule:'none',couponRule:'none',safeStop:'before payment',testAccountRequired:false},path:'/',selectors:Object.fromEntries(SELECTORS.map(k=>[k,'#fixture']))}]}}]}));
+ fs.writeFileSync(path.join(dir,'sites.json'),JSON.stringify({sites:[{baseURL,checkoutScope:{...meta,journeys:[{id:'journey',required:true,sku:'fixture',variant:'default',subtotal:'99',currency:'EUR',approvedOn:'2026-01-01',quantity:1,businessRules:{taxRule:'included',shippingRule:'none',couponRule:'none',safeStop:'before payment',testAccountRequired:false,financialRules:{currency:'EUR',unitCents:9900,maxQuantity:1,shippingCents:350,freeShippingThresholdCents:10000,vatPercent:22,shippingBasis:'after-discount',taxMode:'exclusive-shipping-untaxed',discountPercents:[0,10]}},path:'/',selectors:Object.fromEntries(SELECTORS.map(k=>[k,'#fixture']))}]}}]}));
  fs.writeFileSync(path.join(dir,'pilot.json'),JSON.stringify({...meta,agreedJourneys:['journey'],consent:{customerConsented:true,privateStaging:true}}));
  fs.writeFileSync(policyPath,JSON.stringify({storePath,scope,request:{requests:30,bytes:1000000,costCents:0,freeVerified:true},limits:{requests:60,bytes:2000000,active:1}}));
  const intakePath=path.join(dir,'intake.json');
@@ -48,6 +48,10 @@ test('orchestrator persists actual fixture runner outcomes',async()=>{
  await assert.rejects(execute(),/marketplace_scope_digest_mismatch/);
  assert.equal(hits,before);
  const s=openStore(storePath);
- try{const r=s.getOnboardingResult(nextScope);assert.equal(r.intake.state,'operator_review_required');assert.match(r.intakeScopeDigest,/^[a-f0-9]{64}$/);assert.equal(r.preflightPassed,true);assert.equal(r.discoveryPassed,true);assert.equal(r.executionAuthorized,false);assert.equal(s.getOnboardingResult({...scope,tenantId:'other'}),null);}finally{s.close();}
+ try{const r=s.getOnboardingResult(nextScope);assert.equal(r.intake.state,'operator_review_required');assert.match(r.intakeScopeDigest,/^[a-f0-9]{64}$/);assert.equal(r.preflightPassed,true);assert.equal(r.discoveryPassed,true);assert.equal(r.executionAuthorized,false);assert.equal(r.financialPlan.cases.length,2);assert.deepEqual(r.financialPlan.cases[0].expected,{shipping:350,vat:2178,total:12428});assert.equal(s.getOnboardingResult({...scope,tenantId:'other'}),null);}finally{s.close();}
+ const verification=openStore(storePath);let digest;try{digest=verification.getOnboardingResult(nextScope).intakeScopeDigest;}finally{verification.close();}
+ fs.writeFileSync(testScopePath,JSON.stringify({target:baseURL+'/',intakeScopeDigest:digest}));
+ const sitesPath=path.join(dir,'sites.json');const altered=JSON.parse(fs.readFileSync(sitesPath,'utf8'));altered.sites[0].checkoutScope.journeys[0].businessRules.financialRules.shippingCents=351;fs.writeFileSync(sitesPath,JSON.stringify(altered));
+ await assert.rejects(execute(),/marketplace_scope_digest_mismatch/);assert.equal(hits,before);
  }finally{await new Promise(r=>server.close(r));fs.rmSync(dir,{recursive:true,force:true});}
 });
