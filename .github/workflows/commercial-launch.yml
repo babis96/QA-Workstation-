@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   synthetic:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -15,8 +15,14 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci
-      - run: npx playwright install --with-deps chromium firefox webkit
+      - name: Configure bounded APT downloads
+        run: |
+          printf 'Acquire::Retries "2";\nAcquire::http::Timeout "30";\nAcquire::https::Timeout "30";\n' | sudo tee /etc/apt/apt.conf.d/99-qa-timeouts >/dev/null
+      - name: Install Playwright browsers and dependencies
+        timeout-minutes: 8
+        run: npx playwright install --with-deps chromium firefox webkit
       - run: sudo apt-get install -y poppler-utils
+        timeout-minutes: 4
       - run: node scripts/check-launch-smoke.mjs
       - run: node scripts/check-pilot.mjs
       - run: node scripts/check-launch-onboarding.mjs
