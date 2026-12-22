@@ -1,0 +1,33 @@
+name: Commercial launch gates
+on:
+  push:
+    branches: [launch/first-paid-pilot]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: sudo apt-get install -y poppler-utils
+      - run: node scripts/check-launch-smoke.mjs
+      - run: node scripts/check-pilot.mjs
+      - name: Synthetic checkout, manual evidence and PDF
+        run: node scripts/check-checkout.mjs
+        env:
+          QA_CHECKOUT_EXPORT: ${{ runner.temp }}/synthetic-sample
+      - name: Verify sample exists
+        run: test -s "$RUNNER_TEMP/synthetic-sample/report.pdf" && test -s "$RUNNER_TEMP/synthetic-sample/index.html"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-qa-sample
+          path: ${{ runner.temp }}/synthetic-sample
+          if-no-files-found: error
+          retention-days: 7
