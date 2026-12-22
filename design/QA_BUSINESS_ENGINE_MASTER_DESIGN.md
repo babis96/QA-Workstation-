@@ -2426,3 +2426,27 @@ Topological baseline (not final commercial priority):
 | ECJA-T120 | Cross-tenant evidence rejected | ../scripts/verify-p0.mjs — foreign slug excluded; full tenant isolation missing | PARTIAL / verify exact contract |
 | ECJA-T121 | Cancellation stops queued jobs | No direct assertion identified | UNMAPPED / new or inspect |
 48 partial mappings, 73 unmapped. No runtime tests executed.
+
+## Legacy unit recovery contract
+Source: feat/tb-052-unit-tests-and-verify @ 72fc2ea71a8922cc203571072743bbb35d8bb710, tests/gates.test.mjs. Three node:test cases, 17 assertions (6 gate, 5 API, 6 security). Source inspected, not run. Existing check-ops and verify-tb-060-062 exercise adjacent verdict semantics, not direct equivalence; check-ops-lib-contracts only establishes module exports and selected other contracts.
+| Legacy assertion | Current source behavior | Required regression |
+|---|---|---|
+| GO with TB-041 SKIP_ENV | explicit optional allowlist | preserve only tool-readiness meaning; merchant coverage incomplete if required |
+| passed=1 | count normalized PASS | restore |
+| skipped=1 | count normalized SKIP_ENV | restore |
+| failed=0 | count normalized FAIL | restore |
+| NO-GO with TB-SEC FAIL | failed precedence | restore |
+| failed=1 | count normalized FAIL | restore |
+| API ok=true with mixed-case header | lowerMap and substring matching | restore; add exact media-type boundary |
+| API bad ok=false | errors.length | restore |
+| status_mismatch | status comparison | restore |
+| missing_key:status | own-property check | restore |
+| header_mismatch:x-frame-options | missing header | restore |
+| security empty ok=false | required headers missing | restore |
+| missing x-content-type-options | required list | restore |
+| missing x-frame-options | required list | restore |
+| missing_hsts | HTTPS warning | restore |
+| security complete ok=true | case-normalized required headers | restore |
+| warnings.length=0 | all optional headers present | restore |
+Additional gaps: API missing response throws; missing/nonfinite latency can evade threshold; expectedTypes/expectedEnums do not require absent keys unless requiredKeys also set. Security header presence alone does not establish valid values; CSP frame-ancestors alternative needs explicit policy. Gate unknown status normalizes FAIL; empty/all skipped incomplete; mandatory skip incomplete; optional skip never counts as merchant PASS. Add dedicated node:test CI invocation; no legacy test restored in this design-only commit.
+ECJA delta: T038 login.spec.ts asserts success locator visible with approved credentials, desktop only; account checkout continuation not asserted, staging only. T103 validateContractResult checks required keys/types/enums, missing key semantics incomplete; T104 latency threshold comparison exists, nonfinite/missing latency negative fixtures required. Exposure suite continues after 401/403/429 and probes guessed paths: explicitly exclude from ECJA production profile. Weight suite records response sizes and warnings, not direct ECJA network-failure assertions. These are source findings, not executed results.
