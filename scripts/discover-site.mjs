@@ -89,7 +89,12 @@ try {
   await page.goto(start.href, { waitUntil: 'domcontentloaded', timeout: 30000 });
   await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
   if (await blocked(page)) throw Error('QBE_BOT_PROTECTION');
-  if(flags.includes('--fixture-audit')) console.log(JSON.stringify({fixtureFindings:await collectFixtureFindings(page,start.href)}));
+  if(flags.includes('--fixture-audit')){
+    const {prepareFixtureEvidence}=createRequire(import.meta.url)('../lib/qbe-fixture-evidence.cjs');
+    const result=prepareFixtureEvidence(await collectFixtureFindings(page,start.href),policy.scope);
+    store.put(policy.scope,{fixtureAudit:result});
+    console.log(JSON.stringify({fixtureFindingCount:result.evidence.length,clusterCount:result.clusters.length}));
+  }
 
   const platform = await page.evaluate(() => {
     if (window.Shopify) return 'Shopify';
