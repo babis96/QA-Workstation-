@@ -1018,3 +1018,227 @@ No claim of implemented report quality. Validate existing regression unchanged, 
 | RIE-043 | Release | All gates, rollback and zero unauthorized disclosures; no claim before execution |
 ## Open constraints
 No actual PDF generated or rendered in this design cycle; no new tests executed. Full report branch inventory, font licensing/availability, tagged PDF support, private delivery channel, retention/legal terms and real customer validation unresolved. All thresholds and layout choices are proposed defaults, not measured results.
+
+# Unified implementation roadmap v0.6 — reconciliation pass 1
+Baseline 92253e486ad2c81217a3f564a2fff211e7d7bb70. All 200 original TBs mapped exactly once below; mapping is planning, not implementation certification. Main tree 227f9f8610aa82e4ac10daed8f6dc55bdff89e61 inspected; 69 branch names enumerated. Branch tree requests for eight slash-named refs rejected by connector; full branch diffs and source/test audit remain mandatory gate A. No code or charges.
+
+## Source findings and conflicts
+Main has two report generations: legacy dashboard.mjs/client-report.mjs and dashboard/report-contract.mjs, report-evidence.mjs, report-view.mjs, report.html, server.mjs. Do not build a third independent report pipeline. Canonical model adapter feeds existing views; select renderer after golden comparison. report-contract blob 8d1b0a611aad116b29a5c44563cf68dd21469ee1 validates identity, privacy, unique IDs, planned coverage, decision; currently PASS/WARN/FAIL counts and exportAllowed distinct from decision. Extend explicit ECJA statuses; never equate export with GO. report-evidence blob f3f2b1fbd88caf43256dcaa7b27c31d479894ea4 already has monetary reconciliation, archiveRun and comparable retests; reuse rather than new ledger from scratch, add tenant/rule/instance identity and immutable approval. Existing archiveRun means prior RIE fresh-stage history gap applies to legacy exporter only, not whole repository.
+prod-guard blob bc5996080522c4bdf13b3890b82f51d3b4bcf82c blocks writes and cart/checkout/order paths, uses 60/min default and identifying headers. Header does not guarantee analytics opt-out. permission-guard blob 0ea050c528a3637618f768c9a2776ca8eba22bfb checks active/revoked/expiry/origin/page/rate and write/cart/submit flags. Invalid expiry NaN, broad method flags, unknown action and network interception need adversarial verification. Preserve existing deny rules; P3/P4 separate future profile, never loosen legacy guard. APQA 5s navigation cap wins over 2s onboarding default for production. No live checkout submit regardless of flag.
+assisted-triage blob c58159623f26f1d7bb467331f187d7008d49a56e groups fingerprints, approval and external AI eligibility; reuse review pattern, no external AI for zero-spend SKU. package.json blob 40e6196807d9074e7edbd97d18951dce256adcd0 lists Playwright, axe and existing scripts; no paid dependency needed.
+QA_WORKSTATION_TB_059_068.md blob 196ea4abf37ef2c2bb3ad8f760f4f8566df119ca requires TB059–061 truth/merge first, then 062–065, then 066–068. Its historical runs 50700082863 and 50700082887 are not current QA. QA_REPORT_EXCELLENCE_TB.md blob a1f1790b3c816cc6b06304138947badad0893f58 REPORT-TB001–030 is mandatory reuse contract: truth before content before layout before delivery. VERIFIED_RETESTS.md blob 5f512522744719dcbecdb65fb5c0de94285b12c6 already documents qa.ps1 and compare-runs with client/environment scope, exit codes and branch review. Preserve those contracts. TB015 remains real staging customer gate; TB068 supervised trial not customer certification.
+Resolve coverage: 121 catalogue IDs, 78 conditional production candidates, 31 staging-only, 12 internal; never promise 121 live. Three independent decisions: tool readiness, merchant findings, customer approval. EUR99 gross not net. Manual bank transfer/invoice only after legal/tax eligibility; no mandatory Stripe or paid service. No bulk outreach until country/channel policy reviewed. One-off release does not depend on subscriptions or autonomous prospecting.
+
+## Branch inventory and review queue
+All branch names returned (69); grouped review, no blanket merges. Main and design/qa-business-engine baseline. Design branches design/qa-tb059-068-report-redesign, design/qa-workstation-master-tb, design/report-excellence-tb: compare contracts. Report branches feat/pdf-report-v6-1000-tier, feat/report-evidence-and-coverage, feat/qa-dashboard-v2, feat/package-3-dashboard, feat/package-6-portal-and-export, feat/tb-046-evidence-report, feat/tb-032-client-portal, fix/verified-retests-hub, qa-confirmed-retests: compare renderer, evidence and retest. Onboarding/security feat/client-automation-scripts, feat/client-intake-import, feat/tb-053-client-onboarding-preset, feat/tb-020-client-secrets, feat/tb-024-prod-readonly, feat/tb-058-secrets-stripe-rules, feat/tb-029-analytics-guard: compare permission and scope. Execution feat/package-4-api-qa, feat/package-5-scheduler-lock, feat/live-playwright-smoke-tb041, feat/tb-019-client-schedule, feat/tb-021-shard-budget, feat/tb-026-visual-baseline, feat/tb-027-a11y-consent, feat/tb-028-browser-matrix, feat/tb-037-fault-injection, feat/tb-040-api-contracts, feat/tb-041-playwright-smoke, feat/tb-042-a11y-audit, feat/tb-043-perf-budget, feat/tb-044-visual-diff, feat/tb-048-live-api-perf-artifacts, feat/tb-049-security-headers-and-ai-fixtures, qa/shop-live-proof: compare runner and fixtures. Remaining ops/CI/fix branches require same file-level diff and test provenance. For each branch resolve head SHA via branch collection, compare merge base/main, classify merged/superseded/unique/conflicting, record file and test, cherry-pick only proven unique changes in future implementation. No branch classified complete by name.
+
+## Critical path and gates
+A foundation: TB059–061 + REPORT-TB001–006 truth contracts, pin main and branch SHAs, source diff, run existing regressions, deny-by-default permission and zero-spend guard. Gate A: no false GO, no mixed tenant, no forbidden requests, exact baseline and rollback. B order/onboarding: fixed scope and terms, authority, preflight, manual payment option, approved rules, adapter for one platform first (WooCommerce or Shopify based on fixture readiness). Gate B: 20 synthetic orders, zero unauthorized activity, clear coverage before payment. C execution: reuse existing suites, compile 121 ledger, safe staging first; production P1/P2 only after separate policy gate; P3/P4/API optional later. Gate C: positive/negative fixtures, no false pass, all blocked reasons, independent oracle. D report/delivery: canonical model, existing report renderer, evidence, approval, private export, scoped retest. Gate D: golden PDF/HTML, all counts reconcile, zero leaks, retest comparable. E supervised pilot and release: TB066–068, TB015 actual consenting staging pilot, separate APQA pilot if production offered, 10 paid orders time/precision measurement. Gate E: real evidence, median <30 min target, p90 <=45, >=95% adjudicated precision; no unsupervised release until safety gates. F growth: discovery/outreach/subscriptions/self-healing expansion after commercial validation. Legal/tax review before any paid order, not deferred to F. No automatic outreach or charge.
+Critical path A -> B -> C -> D -> E. D template work parallel after A canonical schema; B and C fixture work parallel after policy contract. F not blocker for first manually acquired consenting customer. First sellable SKU may be narrow staging audit or explicitly accepted production read-only subset; no reduced scope silently substituted. P3/P4 and universal healing not necessary for first pilot. Each phase has owner, immutable inputs, regression and rollback; implementation branch separate from design, no main changes without approval.
+
+## Exact 200-TB reconciliation index
+Phase counts {"A":22,"B":45,"F":41,"C":30,"D":46,"E":16}. Status labels extend/shared/candidate/new/unverified/real gate are provisional implementation dispositions, not PASS. Shared means one implementation owner with multiple acceptance IDs; all original acceptance criteria retained. File paths in grouped mappings are candidate reuse anchors, not proof every function was read. Each row inherits phase gate and original TB acceptance; final file-level mapping required at A.
+| TB | Original deliverable | Phase | Reuse anchor / dependency | Disposition |
+|---|---|---|---|---|
+| QBE-001 | Inventory existing master design, branches and interfaces; map overlaps, never duplicate QA execution | A | TB059–061 / package.json / gate-runner | extend |
+| QBE-002 | Define SKU scope, exclusions, delivery promise and refund terms | B | TB059–061 / package.json / gate-runner | extend |
+| QBE-003 | Build local-first architecture and threat model | A | TB059–061 / package.json / gate-runner | extend |
+| QBE-004 | Define tenant data model and migration strategy | A | TB059–061 / package.json / gate-runner | extend |
+| QBE-005 | Implement zero-spend budget guard and capacity limits | A | TB059–061 / package.json / gate-runner | extend |
+| QBE-006 | Common Crawl index import with provenance and terms review | F | No discovery/outreach implementation verified | unverified/new |
+| QBE-007 | HTTP Archive technology dataset adapter with free-query budget guard | F | No discovery/outreach implementation verified | unverified/new |
+| QBE-008 | Opt-in merchant and agency directory import with license checks | F | No discovery/outreach implementation verified | unverified/new |
+| QBE-009 | Canonical domain deduplication and redirect normalization | F | No discovery/outreach implementation verified | unverified/new |
+| QBE-010 | Shopify/WooCommerce/PrestaShop detection with confidence | F | No discovery/outreach implementation verified | unverified/new |
+| QBE-011 | Country and language inference with unknown state | F | No discovery/outreach implementation verified | unverified/new |
+| QBE-012 | Domain freshness, closed-store and duplicate rejection | F | No discovery/outreach implementation verified | unverified/new |
+| QBE-013 | Offline benchmark of 1000 domains with 100 manually labelled examples | F | No discovery/outreach implementation verified | unverified/new |
+| QBE-014 | Separate archive-only analysis from authorized live QA | F | No discovery/outreach implementation verified | unverified/new |
+| QBE-015 | Permission and robots policy gate for any live automated access | F | No discovery/outreach implementation verified | unverified/new |
+| QBE-016 | Bounded public-page GET/HEAD adapter with stop on 401/403/429 | F | No discovery/outreach implementation verified | unverified/new |
+| QBE-017 | Detect broken same-origin links and image failures from permitted pages | F | No discovery/outreach implementation verified | unverified/new |
+| QBE-018 | Detect layout overflow and public-page accessibility signals | F | No discovery/outreach implementation verified | unverified/new |
+| QBE-019 | Capture reproducible evidence, redact identifiers and expire stale evidence | F | No discovery/outreach implementation verified | unverified/new |
+| QBE-020 | False-positive verification and duplicate finding clustering | F | No discovery/outreach implementation verified | unverified/new |
+| QBE-021 | Lead score based on verified issue, fit, freshness and delivery effort | F | No discovery/outreach implementation verified | unverified/new |
+| QBE-022 | Country policy registry with official legal source, date and reviewer | F | No discovery/outreach implementation verified | unverified/new |
+| QBE-023 | Consent ledger with purpose, channel, recipient and proof | F | No discovery/outreach implementation verified | unverified/new |
+| QBE-024 | Suppression list and withdrawal propagation | F | No discovery/outreach implementation verified | unverified/new |
+| QBE-025 | GDPR data inventory, lawful basis, notices and retention | F | No discovery/outreach implementation verified | unverified/new |
+| QBE-026 | Country/channel eligibility decision with default deny | F | No discovery/outreach implementation verified | unverified/new |
+| QBE-027 | Manual phone call workflow with national opt-out register checks | F | No discovery/outreach implementation verified | unverified/new |
+| QBE-028 | No tracking pixels, guessed addresses, scraped personal emails or unsolicited bulk messaging | F | No discovery/outreach implementation verified | unverified/new |
+| QBE-029 | Legal policy expiry and regression tests | F | No discovery/outreach implementation verified | unverified/new |
+| QBE-030 | Lead lifecycle and source provenance | F | No discovery/outreach implementation verified | unverified/new |
+| QBE-031 | Offer templates localized to Greek, English and Italian | F | No discovery/outreach implementation verified | unverified/new |
+| QBE-032 | Evidence-linked draft only; no automatic sending until eligibility and approval | F | No discovery/outreach implementation verified | unverified/new |
+| QBE-033 | Inbound free audit request form and consent capture | F | No discovery/outreach implementation verified | unverified/new |
+| QBE-034 | Agency referral workflow and permission-based newsletter | F | No discovery/outreach implementation verified | unverified/new |
+| QBE-035 | Quote generation with scope and price version | B | lib/onboarding/*; new-engagement; preflight; client-secrets | extend |
+| QBE-036 | Order state machine and cancellation/refund policy | B | lib/onboarding/*; new-engagement; preflight; client-secrets | extend |
+| QBE-037 | Hosted payment link adapter with manual bank-transfer fallback | B | lib/onboarding/*; new-engagement; preflight; client-secrets | extend |
+| QBE-038 | Signed webhook verification, replay protection and idempotency | B | lib/onboarding/*; new-engagement; preflight; client-secrets | extend |
+| QBE-039 | Invoice and tax metadata export; accountant approval gate | B | lib/onboarding/*; new-engagement; preflight; client-secrets | extend |
+| QBE-040 | Customer identity and domain authority verification | B | lib/onboarding/*; new-engagement; preflight; client-secrets | extend |
+| QBE-041 | Scope questionnaire and staging/production permissions | B | lib/onboarding/*; new-engagement; preflight; client-secrets | extend |
+| QBE-042 | Reuse existing new-engagement and preflight scripts | B | lib/onboarding/*; new-engagement; preflight; client-secrets | extend |
+| QBE-043 | Platform adapter selector discovery and confidence gate | B | lib/onboarding/*; new-engagement; preflight; client-secrets | extend |
+| QBE-044 | Business rule questionnaire for tax, shipping, coupons and rounding | B | lib/onboarding/*; new-engagement; preflight; client-secrets | extend |
+| QBE-045 | Secret references, least privilege and expiry | B | lib/onboarding/*; new-engagement; preflight; client-secrets | extend |
+| QBE-046 | Generate versioned checkoutScope and pricing profiles | B | lib/onboarding/*; new-engagement; preflight; client-secrets | extend |
+| QBE-047 | Exception desk for unresolved selectors or missing permissions | B | lib/onboarding/*; new-engagement; preflight; client-secrets | extend |
+| QBE-048 | Queue with per-tenant limits, retries and kill switch | C | Playwright; api-contract; prod-guard; money-check; evidence | extend |
+| QBE-049 | Reuse existing Playwright suites and API GET/HEAD contracts | C | Playwright; api-contract; prod-guard; money-check; evidence | extend |
+| QBE-050 | Risk-based test selection and coverage manifest | C | Playwright; api-contract; prod-guard; money-check; evidence | extend |
+| QBE-051 | Financial oracle using integer cents and approved rules | C | Playwright; api-contract; prod-guard; money-check; evidence | extend |
+| QBE-052 | Cross-browser matrix and reproducibility checks | C | Playwright; api-contract; prod-guard; money-check; evidence | extend |
+| QBE-053 | Sandbox-only payment and CRM tests unless separately authorized | C | Playwright; api-contract; prod-guard; money-check; evidence | extend |
+| QBE-054 | Evidence sanitization and finding confidence | C | Playwright; api-contract; prod-guard; money-check; evidence | extend |
+| QBE-055 | Reuse atomic client-report exporter and SHA-256 receipt | D | client-report; report-contract; report-evidence; compare-runs | extend |
+| QBE-056 | Human approval of findings and screenshot publication | D | client-report; report-contract; report-evidence; compare-runs | extend |
+| QBE-057 | Private delivery and receipt acknowledgement | D | client-report; report-contract; report-evidence; compare-runs | extend |
+| QBE-058 | Retest workflow with baseline comparison | D | client-report; report-contract; report-evidence; compare-runs | extend |
+| QBE-059 | TB-015 actual consenting customer pilot; never fixture-certified | E | QA_PILOT_PROTOCOL; check-pilot | real gate |
+| QBE-060 | Subscription consent, renewal terms and cancellation | F | client-scheduler; client-portal; notify (paths only) | candidate |
+| QBE-061 | Scheduled regression with approved scope and expiry | F | client-scheduler; client-portal; notify (paths only) | candidate |
+| QBE-062 | Change detection and baseline versioning | F | client-scheduler; client-portal; notify (paths only) | candidate |
+| QBE-063 | Alert deduplication and monthly summary | F | client-scheduler; client-portal; notify (paths only) | candidate |
+| QBE-064 | Payment failure and pause workflow | F | client-scheduler; client-portal; notify (paths only) | candidate |
+| QBE-065 | Client retention and referral requests only when permitted | F | client-scheduler; client-portal; notify (paths only) | candidate |
+| QBE-066 | Capacity planning, time tracking and unit economics | E | service-kpi; gate-runner; QA_WORKSTATION_TB_059_068 | extend |
+| QBE-067 | Self-improvement backlog based on recurring manual exceptions | F | service-kpi; gate-runner; QA_WORKSTATION_TB_059_068 | extend |
+| QBE-068 | End-to-end local fake merchant, fake payment and fake inbox scenario | E | service-kpi; gate-runner; QA_WORKSTATION_TB_059_068 | extend |
+| QBE-069 | Adversarial privacy, cross-tenant and SSRF tests | A | service-kpi; gate-runner; QA_WORKSTATION_TB_059_068 | extend |
+| QBE-070 | Crash recovery and backup/restore drills | A | service-kpi; gate-runner; QA_WORKSTATION_TB_059_068 | extend |
+| QBE-071 | Measure pilot acquisition, delivery time and paid conversion | E | service-kpi; gate-runner; QA_WORKSTATION_TB_059_068 | extend |
+| QBE-072 | Release gate and operator runbook | E | service-kpi; gate-runner; QA_WORKSTATION_TB_059_068 | extend |
+| ECJA-001 | SKU contract | B | QBE order/onboarding + permission-guard | shared |
+| ECJA-002 | Platform qualification | B | QBE order/onboarding + permission-guard | shared |
+| ECJA-003 | Landing page | B | QBE order/onboarding + permission-guard | shared |
+| ECJA-004 | Authority and consent | B | QBE order/onboarding + permission-guard | shared |
+| ECJA-005 | Preflight | B | QBE order/onboarding + permission-guard | shared |
+| ECJA-006 | Order and payment | B | QBE order/onboarding + permission-guard | shared |
+| ECJA-007 | Onboarding | B | QBE order/onboarding + permission-guard | shared |
+| ECJA-008 | Adapter architecture | B | UEA/APQA + existing Playwright | shared |
+| ECJA-009 | Journey planner | C | UEA/APQA + existing Playwright | shared |
+| ECJA-010 | Execution | C | UEA/APQA + existing Playwright | shared |
+| ECJA-011 | Financial oracle | C | UEA/APQA + existing Playwright | shared |
+| ECJA-012 | Cross-browser | C | UEA/APQA + existing Playwright | shared |
+| ECJA-013 | Evidence | C | UEA/APQA + existing Playwright | shared |
+| ECJA-014 | Review desk | D | RIE + report-contract/report-evidence | shared |
+| ECJA-015 | Report | D | RIE + report-contract/report-evidence | shared |
+| ECJA-016 | Delivery | D | RIE + report-contract/report-evidence | shared |
+| ECJA-017 | Retest | D | RIE + report-contract/report-evidence | shared |
+| ECJA-018 | Time accounting | E | QBE release/pilot gates | shared |
+| ECJA-019 | Pilot | E | QBE release/pilot gates | shared |
+| ECJA-020 | Commercial validation | E | QBE release/pilot gates | shared |
+| ECJA-021 | Release | A | QBE release/pilot gates | shared |
+| UEA-001 | Baseline inventory | A | permission-guard; prod-guard; TB059 | extend |
+| UEA-002 | Policy model | A | permission-guard; prod-guard; TB059 | extend |
+| UEA-003 | Network boundary | A | permission-guard; prod-guard; TB059 | extend |
+| UEA-004 | Snapshot collector | B | discover-site (legacy); semantic engine not verified | new/extend |
+| UEA-005 | Fingerprint classifier | B | discover-site (legacy); semantic engine not verified | new/extend |
+| UEA-006 | Locale engine | B | discover-site (legacy); semantic engine not verified | new/extend |
+| UEA-007 | Semantic vocabulary | B | discover-site (legacy); semantic engine not verified | new/extend |
+| UEA-008 | Page classifier | B | discover-site (legacy); semantic engine not verified | new/extend |
+| UEA-009 | Product identity | B | discover-site (legacy); semantic engine not verified | new/extend |
+| UEA-010 | Knowledge graph | B | discover-site (legacy); semantic engine not verified | new/extend |
+| UEA-011 | Locator generator | B | discover-site (legacy); semantic engine not verified | new/extend |
+| UEA-012 | Locator verifier | B | discover-site (legacy); semantic engine not verified | new/extend |
+| UEA-013 | Confidence calibration | B | discover-site (legacy); semantic engine not verified | new/extend |
+| UEA-014 | Read-only discovery | C | discover-site (legacy); semantic engine not verified | new/extend |
+| UEA-015 | Journey planner | C | discover-site (legacy); semantic engine not verified | new/extend |
+| UEA-016 | Action executor | C | discover-site (legacy); semantic engine not verified | new/extend |
+| UEA-017 | State oracle | C | discover-site (legacy); semantic engine not verified | new/extend |
+| UEA-018 | Rule registry | B | onboarding/pricing-rules; money-check; api-contract; preflight | extend |
+| UEA-019 | Money oracle | C | onboarding/pricing-rules; money-check; api-contract; preflight | extend |
+| UEA-020 | API contract mapper | C | onboarding/pricing-rules; money-check; api-contract; preflight | extend |
+| UEA-021 | Test compiler | C | onboarding/pricing-rules; money-check; api-contract; preflight | extend |
+| UEA-022 | Coverage planner | C | onboarding/pricing-rules; money-check; api-contract; preflight | extend |
+| UEA-023 | Config projection | B | onboarding/pricing-rules; money-check; api-contract; preflight | extend |
+| UEA-024 | Preflight integration | B | onboarding/pricing-rules; money-check; api-contract; preflight | extend |
+| UEA-025 | Atomic activation | B | onboarding/pricing-rules; money-check; api-contract; preflight | extend |
+| UEA-026 | Healing detector | F | No healing implementation verified | unverified/new |
+| UEA-027 | Healing candidate ranking | F | No healing implementation verified | unverified/new |
+| UEA-028 | Healing validation | F | No healing implementation verified | unverified/new |
+| UEA-029 | Healing promotion | F | No healing implementation verified | unverified/new |
+| UEA-030 | Exception desk | B | assisted-triage; evidence; adapter implementation unverified | extend |
+| UEA-031 | Adapter Shopify | B | assisted-triage; evidence; adapter implementation unverified | extend |
+| UEA-032 | Adapter WooCommerce | B | assisted-triage; evidence; adapter implementation unverified | extend |
+| UEA-033 | Adapter extension SDK | F | assisted-triage; evidence; adapter implementation unverified | extend |
+| UEA-034 | Evidence integration | C | assisted-triage; evidence; adapter implementation unverified | extend |
+| UEA-035 | Benchmark corpus | C | existing fixture and gate scripts; new benchmark | extend |
+| UEA-036 | Fault injection | C | existing fixture and gate scripts; new benchmark | extend |
+| UEA-037 | Resource budget | A | existing fixture and gate scripts; new benchmark | extend |
+| UEA-038 | Operator time study | E | existing fixture and gate scripts; new benchmark | extend |
+| UEA-039 | Release | E | existing fixture and gate scripts; new benchmark | extend |
+| APQA-001 | Policy separation | A | prod-guard; permission-guard | extend |
+| APQA-002 | Authority verification | B | prod-guard; permission-guard | extend |
+| APQA-003 | Scope manifest | B | prod-guard; permission-guard | extend |
+| APQA-004 | Prepayment eligibility | B | prod-guard; permission-guard | extend |
+| APQA-005 | Read-only egress | A | prod-guard; permission-guard | extend |
+| APQA-006 | Action classification | A | prod-guard; permission-guard | extend |
+| APQA-007 | Browser isolation | A | prod-guard; permission-guard | extend |
+| APQA-008 | Cart eligibility | C | prod-guard currently forbids cart/checkout writes/routes | new gated profile |
+| APQA-009 | Cart execution | C | prod-guard currently forbids cart/checkout writes/routes | new gated profile |
+| APQA-010 | Cart cleanup | C | prod-guard currently forbids cart/checkout writes/routes | new gated profile |
+| APQA-011 | Checkout eligibility | C | prod-guard currently forbids cart/checkout writes/routes | new gated profile |
+| APQA-012 | Checkout boundary | C | prod-guard currently forbids cart/checkout writes/routes | new gated profile |
+| APQA-013 | API read policy | C | prod-guard currently forbids cart/checkout writes/routes | new gated profile |
+| APQA-014 | Traffic governor | A | permission-guard; onboarding models; pricing-rules | extend |
+| APQA-015 | Privacy and telemetry | A | permission-guard; onboarding models; pricing-rules | extend |
+| APQA-016 | Rule extraction | B | permission-guard; onboarding models; pricing-rules | extend |
+| APQA-017 | Adaptive questionnaire | B | permission-guard; onboarding models; pricing-rules | extend |
+| APQA-018 | Consent revision | B | permission-guard; onboarding models; pricing-rules | extend |
+| APQA-019 | Coverage compiler | C | report-contract; RIE canonical ledger | shared |
+| APQA-020 | Report integration | D | report-contract; RIE canonical ledger | shared |
+| APQA-021 | Incident response | A | gate-runner; pilot protocol; service-kpi | extend/real gate |
+| APQA-022 | Synthetic benchmark | A | gate-runner; pilot protocol; service-kpi | extend/real gate |
+| APQA-023 | Real pilot | E | gate-runner; pilot protocol; service-kpi | extend/real gate |
+| APQA-024 | Economics | E | gate-runner; pilot protocol; service-kpi | extend/real gate |
+| APQA-025 | Release | E | gate-runner; pilot protocol; service-kpi | extend/real gate |
+| RIE-001 | Source baseline | A | TB059–068; REPORT-TB001–030; report-contract; privacy-guard | extend |
+| RIE-002 | Canonical report model | D | TB059–068; REPORT-TB001–030; report-contract; privacy-guard | extend |
+| RIE-003 | Legacy ingestion | D | TB059–068; REPORT-TB001–030; report-contract; privacy-guard | extend |
+| RIE-004 | Case ledger | D | TB059–068; REPORT-TB001–030; report-contract; privacy-guard | extend |
+| RIE-005 | Evidence registry | D | TB059–068; REPORT-TB001–030; report-contract; privacy-guard | extend |
+| RIE-006 | Redaction | D | TB059–068; REPORT-TB001–030; report-contract; privacy-guard | extend |
+| RIE-007 | Finding normalization | D | assisted-triage; findings; REPORT-TB007–016 | extend |
+| RIE-008 | Reproduction | D | assisted-triage; findings; REPORT-TB007–016 | extend |
+| RIE-009 | Deduplication | D | assisted-triage; findings; REPORT-TB007–016 | extend |
+| RIE-010 | Severity rubric | D | assisted-triage; findings; REPORT-TB007–016 | extend |
+| RIE-011 | Confidence rubric | D | assisted-triage; findings; REPORT-TB007–016 | extend |
+| RIE-012 | Business impact | D | assisted-triage; findings; REPORT-TB007–016 | extend |
+| RIE-013 | Developer advice | D | assisted-triage; findings; REPORT-TB007–016 | extend |
+| RIE-014 | Financial details | D | report-evidence; money-check; browser-matrix; REPORT-TB010–016 | extend |
+| RIE-015 | Journey visualization | D | report-evidence; money-check; browser-matrix; REPORT-TB010–016 | extend |
+| RIE-016 | Browser matrix | D | report-evidence; money-check; browser-matrix; REPORT-TB010–016 | extend |
+| RIE-017 | Performance | D | report-evidence; money-check; browser-matrix; REPORT-TB010–016 | extend |
+| RIE-018 | Accessibility | D | report-evidence; money-check; browser-matrix; REPORT-TB010–016 | extend |
+| RIE-019 | Executive summary | D | report-view; report.html; report-pdf; REPORT-TB017–023 | extend |
+| RIE-020 | Action plan | D | report-view; report.html; report-pdf; REPORT-TB017–023 | extend |
+| RIE-021 | Report template | D | report-view; report.html; report-pdf; REPORT-TB017–023 | extend |
+| RIE-022 | Screenshot layout | D | report-view; report.html; report-pdf; REPORT-TB017–023 | extend |
+| RIE-023 | Localization | D | report-view; report.html; report-pdf; REPORT-TB017–023 | extend |
+| RIE-024 | Text generation | D | report-view; report.html; report-pdf; REPORT-TB017–023 | extend |
+| RIE-025 | HTML delivery | D | report-view; report.html; report-pdf; REPORT-TB017–023 | extend |
+| RIE-026 | PDF rendering | D | report-view; report.html; report-pdf; REPORT-TB017–023 | extend |
+| RIE-027 | Visual QA | D | report-view; report.html; report-pdf; REPORT-TB017–023 | extend |
+| RIE-028 | Semantic QA | D | report-view; report.html; report-pdf; REPORT-TB017–023 | extend |
+| RIE-029 | Security QA | A | report-view; report.html; report-pdf; REPORT-TB017–023 | extend |
+| RIE-030 | Review desk | D | assisted-triage; client-report; report-contract | extend |
+| RIE-031 | Approval gate | D | assisted-triage; client-report; report-contract | extend |
+| RIE-032 | Atomic export | D | assisted-triage; client-report; report-contract | extend |
+| RIE-033 | Receipt v2 | D | assisted-triage; client-report; report-contract | extend |
+| RIE-034 | Persistent history | D | report-evidence archiveRun; compare-runs; VERIFIED_RETESTS | extend |
+| RIE-035 | Retest request | D | report-evidence archiveRun; compare-runs; VERIFIED_RETESTS | extend |
+| RIE-036 | Retest comparison | D | report-evidence archiveRun; compare-runs; VERIFIED_RETESTS | extend |
+| RIE-037 | Retest report | D | report-evidence archiveRun; compare-runs; VERIFIED_RETESTS | extend |
+| RIE-038 | Delivery idempotency | D | report-evidence archiveRun; compare-runs; VERIFIED_RETESTS | extend |
+| RIE-039 | Retention | A | REPORT-TB024–030; TB066–068; pilot protocol | extend/real gate |
+| RIE-040 | Benchmark | D | REPORT-TB024–030; TB066–068; pilot protocol | extend/real gate |
+| RIE-041 | Pilot validation | E | REPORT-TB024–030; TB066–068; pilot protocol | extend/real gate |
+| RIE-042 | Time economics | E | REPORT-TB024–030; TB066–068; pilot protocol | extend/real gate |
+| RIE-043 | Release | E | REPORT-TB024–030; TB066–068; pilot protocol | extend/real gate |
+## Remaining audit work
+Full source review of all 69 branches and all design documents not completed; eight tree lookups rejected. No current regression execution, no exact effort estimate, no commercial readiness percentage. Next pass must resolve branch heads via collection and inspect unique diffs, full design contracts and tests, then replace provisional mappings with verified file/function/test evidence. Do not claim exhaustive reconciliation yet.
