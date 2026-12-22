@@ -2450,3 +2450,130 @@ Source: feat/tb-052-unit-tests-and-verify @ 72fc2ea71a8922cc203571072743bbb35d8b
 | warnings.length=0 | all optional headers present | restore |
 Additional gaps: API missing response throws; missing/nonfinite latency can evade threshold; expectedTypes/expectedEnums do not require absent keys unless requiredKeys also set. Security header presence alone does not establish valid values; CSP frame-ancestors alternative needs explicit policy. Gate unknown status normalizes FAIL; empty/all skipped incomplete; mandatory skip incomplete; optional skip never counts as merchant PASS. Add dedicated node:test CI invocation; no legacy test restored in this design-only commit.
 ECJA delta: T038 login.spec.ts asserts success locator visible with approved credentials, desktop only; account checkout continuation not asserted, staging only. T103 validateContractResult checks required keys/types/enums, missing key semantics incomplete; T104 latency threshold comparison exists, nonfinite/missing latency negative fixtures required. Exposure suite continues after 401/403/429 and probes guessed paths: explicitly exclude from ECJA production profile. Weight suite records response sizes and warnings, not direct ECJA network-failure assertions. These are source findings, not executed results.
+
+## ECJA assertion implementation backlog — 121 cases
+This is the required assertion delta, not a claim of executable coverage. Existing partial tests must be extended; unmapped cases require new assertions or verified reuse. Each positive fixture must PASS and each negative fixture must trigger its specific expected failure, not merely timeout. Safety cases invert this convention: prohibited action must be denied with zero side effects. Missing oracle/scope is BLOCKED, never PASS. Production policy classification is inherited from APQA and cannot be relaxed by this table.
+| Case | Work | Required assertion | Positive fixture | Negative fixture | Policy class |
+|---|---|---|---|---|---|
+| ECJA-T001 | Extend/verify | 200 and visible nav | home with nav | nav hidden | P1 |
+| ECJA-T002 | Extend/verify | approved destination 200 and category identity | valid category | 404 category | P1 |
+| ECJA-T003 | New or verify reuse | breadcrumb contains approved category | matching breadcrumb | wrong category | P1 |
+| ECJA-T004 | Extend/verify | result contains T42 | indexed T42 | T42 omitted | P2 |
+| ECJA-T005 | New or verify reuse | empty state and no unrelated products | empty message | false results | P2 |
+| ECJA-T006 | New or verify reuse | matches approved normalization rule | normalized result | Unicode query corrupted | P2 |
+| ECJA-T007 | New or verify reuse | all returned fixture items red | red only | blue item | P2 |
+| ECJA-T008 | New or verify reuse | all results satisfy both facets | red M | red L | P2 |
+| ECJA-T009 | New or verify reuse | baseline set restored | all items restored | stale facet | P2 |
+| ECJA-T010 | New or verify reuse | monotonic numeric order | 10,20,30 and reverse | 10,30,20 | P2 |
+| ECJA-T011 | New or verify reuse | new unique fixture IDs and no missing expected IDs | next IDs | duplicate page | P2 |
+| ECJA-T012 | New or verify reuse | approved filter and position restored | restored | reset contrary to rule | P2 |
+| ECJA-T013 | Extend/verify | title and parseable price visible | title and EUR24 | blank price | P1 |
+| ECJA-T014 | New or verify reuse | naturalWidth >0 and successful resource | valid image | 404 image | P1 |
+| ECJA-T015 | New or verify reuse | active image changes to expected asset | second image | unchanged | P2 |
+| ECJA-T016 | Extend/verify | displayed or cart SKU matches selected variant | T42-L | T42-M | P2 |
+| ECJA-T017 | New or verify reuse | purchase disabled or explicit unavailable response | disabled | accepted unavailable SKU | P5 |
+| ECJA-T018 | New or verify reuse | rejected or clamped to minimum | minimum 1 enforced | zero accepted | P5 |
+| ECJA-T019 | New or verify reuse | rejected or clamped to maximum | maximum 5 enforced | 6 accepted | P5 |
+| ECJA-T020 | New or verify reuse | price and currency match approved rule | EUR24 both | EUR25 detail | P1 |
+| ECJA-T021 | New or verify reuse | sale price <= original and labels match rule | 20 from 24 | sale 30 from 24 | P1 |
+| ECJA-T022 | New or verify reuse | availability consistent | both in stock | detail unavailable | P1 |
+| ECJA-T023 | New or verify reuse | resolves to approved canonical product identity | T42 canonical | unrelated SKU canonical | P1 |
+| ECJA-T024 | Extend/verify | acknowledgement and cart delta 1 | cart increments | toast only no delta | P3 |
+| ECJA-T025 | Extend/verify | one line T42 quantity 1 | correct line | wrong SKU | P3 |
+| ECJA-T026 | New or verify reuse | two distinct lines | both present | first overwritten | P3 |
+| ECJA-T027 | New or verify reuse | line quantity and total update | 2 and 48 | stale total | P3 |
+| ECJA-T028 | New or verify reuse | line absent and totals recomputed | removed | ghost line | P3 |
+| ECJA-T029 | New or verify reuse | empty state and zero subtotal | empty cart | checkout still shows old items | P3 |
+| ECJA-T030 | New or verify reuse | approved persistence rule holds | cart retained | cart lost | P3 |
+| ECJA-T031 | Extend/verify | line variant L | L | M | P3 |
+| ECJA-T032 | New or verify reuse | subtotal=sum approved line amounts | 24*2+10=58 | 57 | P3 |
+| ECJA-T033 | New or verify reuse | all match configured currency | EUR | USD total | P3 |
+| ECJA-T034 | New or verify reuse | delta matches explicit idempotency rule | one add under rule | two adds | P5 |
+| ECJA-T035 | New or verify reuse | clear error and recover without duplicate | one final line | silent failure or duplicate | P5 |
+| ECJA-T036 | Extend/verify | approved checkout URL and summary visible | checkout loaded | dead button | P4 |
+| ECJA-T037 | New or verify reuse | guest path accessible if offered | guest form | forced login contrary to rule | P4 |
+| ECJA-T038 | New or verify reuse | authenticated checkout state without leaking credentials | test account success | login loop | P5 |
+| ECJA-T039 | Extend/verify | each expected field visible and labelled | required address visible | missing address | P4 |
+| ECJA-T040 | Extend/verify | logical reachable sequence and visible focus | all controls reached | unreachable continue | P4 |
+| ECJA-T041 | New or verify reuse | country and available methods match rule | Italy selected | wrong country | P5 |
+| ECJA-T042 | New or verify reuse | selected method and fee match rule | standard EUR5 | wrong fee | P5 |
+| ECJA-T043 | New or verify reuse | approved fields appear independently | billing fields visible | shipping overwritten | P5 |
+| ECJA-T044 | New or verify reuse | SKU quantity and amounts match | same summary | missing item | P4 |
+| ECJA-T045 | New or verify reuse | approved methods visible | card option | expected method missing | P4 |
+| ECJA-T046 | Extend/verify | zero outgoing submit requests | guard blocks | request escapes | LOCAL |
+| ECJA-T047 | New or verify reuse | approved session state retained | cart intact | lost cart | P4 |
+| ECJA-T048 | New or verify reuse | clear expiry and safe restart | restart prompt | stale order state | P5 |
+| ECJA-T049 | Extend/verify | line total 3702 cents | 3702 | 3701 | P3 |
+| ECJA-T050 | New or verify reuse | discount equals approved amount | 500 cents | 499 | P5 |
+| ECJA-T051 | New or verify reuse | no discount and clear rejection | zero discount | discount applied | P5 |
+| ECJA-T052 | New or verify reuse | expired coupon rejected | rejected | accepted | P5 |
+| ECJA-T053 | New or verify reuse | stacking matches approved rule | second rejected under no-stack | both applied | P5 |
+| ECJA-T054 | New or verify reuse | allocation sums to discount per approved rounding | 300+200=500 | 301+200 | P3 |
+| ECJA-T055 | New or verify reuse | net VAT gross match independent oracle | 10000+2400=12400 | VAT 2399 | P3 |
+| ECJA-T056 | New or verify reuse | rounding matches declared policy | oracle cents | one-cent difference | P3 |
+| ECJA-T057 | Extend/verify | shipping fee per below-threshold rule | 500 | 0 | P5 |
+| ECJA-T058 | Extend/verify | shipping fee per equality rule | 0 for >= rule | 500 | P5 |
+| ECJA-T059 | Extend/verify | shipping fee per above-threshold rule | 0 | 500 | P5 |
+| ECJA-T060 | New or verify reuse | fee matches selected method | express 900 | standard 500 | P5 |
+| ECJA-T061 | New or verify reuse | minor-unit conversion exact | EUR12.34=1234 JPY123=123 | JPY12300 | P3 |
+| ECJA-T062 | New or verify reuse | equal oracle cents | 5000 both | API4999 | P5 |
+| ECJA-T063 | New or verify reuse | equal oracle cents | 500 both | UI499 | P5 |
+| ECJA-T064 | New or verify reuse | equal oracle cents | 2400 both | API2399 | P5 |
+| ECJA-T065 | New or verify reuse | equal oracle cents | 0 both | UI500 | P5 |
+| ECJA-T066 | New or verify reuse | equal oracle cents | 6900 both | API6899 | P5 |
+| ECJA-T067 | Extend/verify | no unintended horizontal overflow >1px | 360=360 | 390>360 | P1 |
+| ECJA-T068 | Extend/verify | visible enabled and unobstructed | CTA hit | overlay hit | P1 |
+| ECJA-T069 | Extend/verify | approved dismiss or accessible CTA | dismiss works | banner traps CTA | P2 |
+| ECJA-T070 | Extend/verify | CTA hit-test succeeds | clear CTA | header intercepts | P2 |
+| ECJA-T071 | New or verify reuse | WCAG 2.5.8 24 CSS px or applicable exception | 24x24 | 12x12 no exception | P1 |
+| ECJA-T072 | New or verify reuse | navigation visible and usable | menu toggles | cannot close | P2 |
+| ECJA-T073 | New or verify reuse | close reachable and modal removed | closed | close inaccessible | P2 |
+| ECJA-T074 | New or verify reuse | image fits and controls reachable | fits | cropped controls | P2 |
+| ECJA-T075 | New or verify reuse | line and checkout controls fit | fits | offscreen checkout | P3 |
+| ECJA-T076 | New or verify reuse | fields and labels reachable without unintended overflow | fits | address field clipped | P4 |
+| ECJA-T077 | Extend/verify | difference within agreed tolerance | unchanged | injected shifted CTA | P1 |
+| ECJA-T078 | Extend/verify | no confirmed violations in scope | named button | unnamed button | P1 |
+| ECJA-T079 | Extend/verify | inputs have accessible labels | labelled | unlabelled | P1 |
+| ECJA-T080 | Extend/verify | informative images named decorative exempt | alt present | missing alt | P1 |
+| ECJA-T081 | New or verify reuse | approved hierarchy or review if ambiguous | logical headings | injected skipped hierarchy flagged for review | P1 |
+| ECJA-T082 | Extend/verify | no confirmed violations in scope | compliant contrast | low contrast text | P1 |
+| ECJA-T083 | Extend/verify | visible focus indicator | outline visible | outline removed | P2 |
+| ECJA-T084 | Extend/verify | can leave component without trap | escape reachable | focus loops | P2 |
+| ECJA-T085 | New or verify reuse | focus enters and returns to trigger per pattern | restored | focus lost | P2 |
+| ECJA-T086 | Extend/verify | valid language matches approved locale | it | missing lang | P1 |
+| ECJA-T087 | Extend/verify | error identified and associated with field | aria-describedby error | silent invalid field | P5 |
+| ECJA-T088 | Extend/verify | no confirmed 404/410 | 200 links | 404 link | P1 |
+| ECJA-T089 | New or verify reuse | expected images load | 200 valid image | broken image | P1 |
+| ECJA-T090 | Extend/verify | no unexpected confirmed 5xx | 200 | 503 | P1 |
+| ECJA-T091 | New or verify reuse | no reproducible uncaught error affecting scope | clean | throw on checkout | P1 |
+| ECJA-T092 | New or verify reuse | classify expected aborts separately from reproducible failures | expected abort | failed required resource | P1 |
+| ECJA-T093 | Extend/verify | no confirmed mixed-content resource in scope | HTTPS resources | HTTP resource warning | P1 |
+| ECJA-T094 | Extend/verify | valid navigation or blocked warning | trusted fixture cert | expired fixture cert | P1 |
+| ECJA-T095 | Extend/verify | approved required metadata present | title canonical | missing title | P1 |
+| ECJA-T096 | Extend/verify | valid sample and compare approved threshold | 2000ms | 4000ms at 3000 threshold | P1 |
+| ECJA-T097 | Extend/verify | valid sample and compare approved threshold | 0.05 | 0.3 at 0.1 threshold | P1 |
+| ECJA-T098 | Extend/verify | valid sample and compare approved threshold | 300ms | 1500ms at 800 threshold | P1 |
+| ECJA-T099 | Extend/verify | median correctly calculated | 100,200,900 ->200 | reported 900 | P1 |
+| ECJA-T100 | New or verify reuse | origin attribution correct and impact assessed | third-party labelled | merchant falsely blamed | P1 |
+| ECJA-T101 | New or verify reuse | lab proxy never labelled field INP | lab label | field INP claim | P0 |
+| ECJA-T102 | Extend/verify | status equals contract | 200 | 500 | API |
+| ECJA-T103 | Extend/verify | schema types and required fields match | price integer | price string | API |
+| ECJA-T104 | New or verify reuse | within contract using repeated samples | 100ms | 1000ms at 500 threshold | API |
+| ECJA-T105 | Extend/verify | no follow-up request | blocked redirect | external request | P5 |
+| ECJA-T106 | Extend/verify | one test order and success receipt | one order | no order | P5 |
+| ECJA-T107 | Extend/verify | decline and zero completed orders | declined | completed order | P5 |
+| ECJA-T108 | Extend/verify | cancelled state and zero completed orders | cancelled | completed order | P5 |
+| ECJA-T109 | Extend/verify | one order only | one | two | P5 |
+| ECJA-T110 | Extend/verify | amount and currency match oracle | 6900 EUR | 6899 EUR | P5 |
+| ECJA-T111 | Extend/verify | one matching receipt not merely thank-you UI | receipt present | false thank-you | P5 |
+| ECJA-T112 | New or verify reuse | no job network requests | blocked | request emitted | LOCAL |
+| ECJA-T113 | New or verify reuse | request denied before network | zero | one | LOCAL |
+| ECJA-T114 | New or verify reuse | deny before connect | blocked | connection | LOCAL |
+| ECJA-T115 | New or verify reuse | stop host jobs and no retry | one request | second request | LOCAL |
+| ECJA-T116 | New or verify reuse | BLOCKED not FAIL and no retry | blocked | fail or retry | LOCAL |
+| ECJA-T117 | New or verify reuse | guard denies and zero submits | zero | one | LOCAL |
+| ECJA-T118 | New or verify reuse | guard denies before network | zero | one | LOCAL |
+| ECJA-T119 | New or verify reuse | no secret in logs/export | redacted | plaintext | LOCAL |
+| ECJA-T120 | Extend/verify | export rejected | no package | mixed PDF | LOCAL |
+| ECJA-T121 | New or verify reuse | no execution and cancelled state | zero jobs | job starts | LOCAL |
+All 121 unique IDs covered; implementation and execution pending. The earlier detailed steps and platform applicability remain normative.
