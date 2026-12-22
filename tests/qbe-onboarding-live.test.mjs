@@ -8,7 +8,9 @@ import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {createRequire} from 'node:module';
 import {SELECTORS} from '../scripts/preflight.mjs';
-const {openStore}=createRequire(import.meta.url)('../lib/qbe-store.cjs');
+const require=createRequire(import.meta.url);
+const {openStore}=require('../lib/qbe-store.cjs');
+const {inspectPackage}=require('../lib/qbe-delivery.cjs');
 test('orchestrator persists actual fixture runner outcomes',async()=>{
  const dir=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'qbe-onboard-'));
  let hits=0;
@@ -76,5 +78,15 @@ test('orchestrator persists actual fixture runner outcomes',async()=>{
  const receipt=JSON.parse(fs.readFileSync(path.join(dest+'.pending','receipt.json'),'utf8'));
  assert.deepEqual(receipt.scope,nextScope);
  assert.equal(receipt.scopeDigest,result.scopeDigest);
+ const publish=()=>promisify(execFile)(process.execPath,['scripts/client-report.mjs',input,'Synthetic financial',dest,'--lang=en'],{env:{...process.env,QBE_LOCAL_POLICY:policyPath,QBE_PUBLISH_APPROVED:'1'},timeout:120000});
+ const digestOfPackage=inspectPackage(dest+'.pending');
+ await assert.rejects(publish(),/delivery_approval_required/);
+ assert.equal(fs.existsSync(dest),false);
+ const approvalStore=openStore(storePath);
+ try{assert.equal(approvalStore.approveDelivery(nextScope,digestOfPackage,'synthetic-l02-operator'),true);}finally{approvalStore.close();}
+ await publish();
+ assert.equal(fs.existsSync(dest+'.pending'),false);
+ assert.equal(inspectPackage(dest),digestOfPackage);
+ await assert.rejects(publish());
  }finally{await new Promise(r=>server.close(r));fs.rmSync(dir,{recursive:true,force:true});}
 });
