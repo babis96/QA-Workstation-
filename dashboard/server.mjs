@@ -86,7 +86,7 @@ const server = http.createServer((req, res) => {
     res.end(html);
     return;
   }
-  if (url.pathname === '/api/brand') {
+  if (url.pathname === '/portal/onboarding.html') {
     const bp = path.join(path.resolve(__dirname, '..'), 'brand.json');
     const brand = fs.existsSync(bp) ? JSON.parse(fs.readFileSync(bp, 'utf8')) : { name: 'QA Workstation', tagline: 'Independent Verification Suite', email: '', website: '', accent: '#2563eb', validityDays: 14 };
     res.writeHead(200, { 'content-type': 'application/json; charset=utf-8' });
