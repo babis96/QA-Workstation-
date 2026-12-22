@@ -26,3 +26,24 @@ test('private delivery requires persistent scoped approval and intact files',()=
  assert.throws(()=>requireApproval(store,scope,pkg),/checksum_mismatch/);
  }finally{store.close();fs.rmSync(dir,{recursive:true,force:true});}
 });
+
+test('delivery receipt gates a single scope-bound retest across reopen',()=>{
+ const dir=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'qbe-retest-'));
+ let store=openStore(path.join(dir,'store.sqlite'));
+ const scope={tenantId:'tenant',orderId:'order',runId:'run'};
+ const digest='a'.repeat(64);
+ const {canonicalScopeDigest}=require('../lib/qbe-delivery.cjs');
+ const original=canonicalScopeDigest({urls:['/cart'],currency:'EUR'});
+ assert.equal(original,canonicalScopeDigest({currency:'EUR',urls:['/cart']}));
+ try{
+ assert.throws(()=>store.recordDelivery(scope,digest,original),/approval_required/);
+ store.approveDelivery(scope,digest,'operator');
+ assert.throws(()=>store.claimRetest(scope,digest,'retry',original),/retest_not_eligible/);
+ assert.equal(store.recordDelivery(scope,digest,original),true);
+ assert.equal(store.recordDelivery(scope,digest,original),false);
+ assert.throws(()=>store.claimRetest(scope,digest,'retry','b'.repeat(64)),/retest_not_eligible/);
+ assert.equal(store.claimRetest(scope,digest,'retry',original),true);
+ store.close();store=openStore(path.join(dir,'store.sqlite'));
+ assert.equal(store.claimRetest(scope,digest,'retry2',original),false);
+ }finally{store.close();fs.rmSync(dir,{recursive:true,force:true});}
+});
