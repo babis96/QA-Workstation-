@@ -37,7 +37,7 @@ if(recurring){
  if(config.target!==target)throw Error('recurring_target_mismatch');
  if(!store.claimRecurring(policy.scope,config))throw Error('recurring_claim_denied');
 }
-const results=[];
+const results=[],financialEvidence=[];
 const childEnv={...process.env};delete childEnv.NODE_TEST_CONTEXT;
 delete childEnv.QBE_ORDER_FINANCIAL_RULES;
 if(financialRules)childEnv.QBE_ORDER_FINANCIAL_RULES=JSON.stringify(financialRules);
@@ -48,6 +48,13 @@ for(const shard of plan.plan.scheduled){
  try{
  const {stdout}=await promisify(execFile)(process.execPath,['--test','--test-reporter=tap','--test-name-pattern',pattern,fileURLToPath(new URL(file,import.meta.url))],{env:{...childEnv,QBE_SHARED_FIXTURE_POLICY:process.env.QBE_LOCAL_POLICY},timeout:shard.estimatedMinutes*60000,maxBuffer:1048576});
  const passed=Number(stdout.match(/^# pass (\d+)\s*$/m)?.[1]||0);
+ if(financialPlan&&['financial','firefox','webkit'].includes(shard.id)){
+ const lines=stdout.split('\n').filter(line=>line.startsWith('# QBE_FINANCIAL_EVIDENCE '));
+ if(lines.length!==1)throw Error('missing_financial_evidence');
+ const evidence=JSON.parse(lines[0].slice('# QBE_FINANCIAL_EVIDENCE '.length));
+ if(evidence.specs.length!==financialPlan.cases.length)throw Error('incomplete_financial_evidence');
+ financialEvidence.push(evidence);
+ }
  results.push({id:shard.id,status:passed>0?'PASS':'UNVERIFIED',coverage:'synthetic_self_test_only'});
  }catch{results.push({id:shard.id,status:'FAILED_OR_BLOCKED',coverage:'synthetic_self_test_only'});}
  continue;
@@ -63,6 +70,6 @@ for(const shard of plan.plan.scheduled){
 }
 const complete=results.every(r=>r.status==='PASS')&&!plan.plan.partial;
 if(recurring)store.completeRecurring(policy.scope,complete?'PASS':'FAIL');
-console.log(JSON.stringify({mode:'fixture',liveAuthorized:false,results,uncovered:plan.plan.uncovered,customerCertified:false,financialPlan,complete:results.every(r=>r.status==='PASS')&&!plan.plan.partial}));
+console.log(JSON.stringify({mode:'fixture',liveAuthorized:false,results,uncovered:plan.plan.uncovered,customerCertified:false,financialPlan,financialEvidence,complete:results.every(r=>r.status==='PASS')&&!plan.plan.partial}));
 
 }finally{store?.close();}
