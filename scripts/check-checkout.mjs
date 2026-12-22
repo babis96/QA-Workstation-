@@ -158,6 +158,13 @@ try {
     for (const v of [...Object.values(fields),'M-001','CART-VARIANT','CHECKOUT-ENTRY','Σχετική αποτυχία αυτοματισμού','variant (desktop)']) assert.ok(extracted.includes(v),v);
     assert.ok(!extracted.includes('Αποθήκευση ευρήματος'));
     assert.match(execFileSync('pdfimages',['-list',combined],{encoding:'utf8'}),/image\s+640\s+320\b/);
+    assert.equal(await run([path.join(root,'scripts/client-report.mjs'),'results.json','Checkout Demo','combined-en','manual-qa.json','--lang=en']),0);
+    const english = path.join(dir,'combined-en/report.pdf');
+    const enText = execFileSync('pdftotext',['-layout',english,'-'],{encoding:'utf8'}).replace(/\s+/g,' ');
+    for(const v of [...Object.values(fields),'Executive summary','Fix priorities','SYNTHETIC DEMO','Related automated failure','CART-VARIANT','CHECKOUT-ENTRY','Coverage by scenario and device']) assert.ok(enText.includes(v),v);
+    assert.match(execFileSync('pdfimages',['-list',english],{encoding:'utf8'}),/image\s+640\s+320\b/);
+    assert.equal(JSON.parse(fs.readFileSync(path.join(dir,'combined-en/receipt.json'))).language,'en');
+    assert.equal(await run([path.join(root,'scripts/client-report.mjs'),'results.json','Checkout Demo','invalid-lang','--lang=xx']),1);
     const imported = JSON.parse(fs.readFileSync(path.join(dir,'manual-qa.json')));
     assert.equal(imported.bugs[0].source,linked);
     imported.bugs[0].source = 'unknown-source';
@@ -174,6 +181,7 @@ try {
     for(const name of ['report.pdf','index.html']) receipt.files[name]=createHash('sha256').update(fs.readFileSync(path.join(delivery,name))).digest('hex');
     fs.writeFileSync(path.join(delivery,'synthetic-receipt.json'),JSON.stringify(receipt,null,2));
     fs.cpSync(delivery,process.env.QA_CHECKOUT_EXPORT,{recursive:true});
+    fs.cpSync(path.join(dir,'combined-en'),path.join(process.env.QA_CHECKOUT_EXPORT,'english'),{recursive:true});
   }
   console.log('Checkout regression verified in both dashboards and extracted PDF text.');
 } finally { server.close(); fs.rmSync(dir, { recursive: true, force: true }); }
