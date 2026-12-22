@@ -13,7 +13,7 @@ test('real exporter produces PDF and requires approval before publication',{time
  fs.writeFileSync(testScopePath,JSON.stringify(config));
  fs.writeFileSync(policyPath,JSON.stringify({scope,testScopePath,storePath}));
  fs.writeFileSync(input,JSON.stringify({stats:{startTime:new Date().toISOString(),expected:1},suites:[{title:'Synthetic',specs:[{title:'checkout',tests:[{projectName:'chromium',status:'expected',results:[{status:'passed'}]}]}]}]}));
- const run=publish=>spawnSync(process.execPath,['scripts/client-report.mjs',input,'Synthetic',dest],{encoding:'utf8',timeout:60000,env:{...process.env,QBE_LOCAL_POLICY:policyPath,QBE_PUBLISH_APPROVED:publish?'1':'0'}});
+ const run=(publish,recover=false)=>spawnSync(process.execPath,['scripts/client-report.mjs',input,'Synthetic',dest],{encoding:'utf8',timeout:60000,env:{...process.env,QBE_LOCAL_POLICY:policyPath,QBE_PUBLISH_APPROVED:publish?'1':'0',QBE_RECOVER_DELIVERY:recover?'1':'0'}});
  const store=openStore(storePath);
  try{
  const staged=run(false);assert.equal(staged.status,0,staged.stderr);
@@ -25,6 +25,18 @@ test('real exporter produces PDF and requires approval before publication',{time
  fs.writeFileSync(path.join(pending,'report.pdf'),pdf);
  const published=run(true);assert.equal(published.status,0,published.stderr);
  assert.equal(inspectPackage(dest),digest);assert.equal(fs.existsSync(pending),false);
+ // Inject the exact durable state left by a crash after rename and before receipt.
+ const {DatabaseSync}=require('node:sqlite');
+ const db=new DatabaseSync(storePath);
+ try{db.exec('DELETE FROM delivery_receipts');}finally{db.close();}
+ fs.mkdirSync(dest+'.qa-lock');
+ assert.throws(()=>store.claimRetest(scope,digest,'retry',canonicalScopeDigest(config)),/retest_not_eligible/);
+ fs.appendFileSync(path.join(dest,'report.pdf'),'tampered');
+ assert.notEqual(run(true,true).status,0);
+ fs.writeFileSync(path.join(dest,'report.pdf'),pdf);
+ const recovered=run(true,true);assert.equal(recovered.status,0,recovered.stderr);
+ assert.equal(fs.existsSync(dest+'.qa-lock'),false);
+ assert.equal(run(true,true).status,0);
  assert.equal(store.claimRetest(scope,digest,'retry',canonicalScopeDigest(config)),true);
  assert.equal(store.claimRetest(scope,digest,'retry2',canonicalScopeDigest(config)),false);
  }finally{store.close();fs.rmSync(dir,{recursive:true,force:true});}
