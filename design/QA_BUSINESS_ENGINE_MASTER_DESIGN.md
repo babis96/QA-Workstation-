@@ -1707,3 +1707,14 @@ Do not restore duplicate workflow until indirect pipeline coverage is traced. No
 | same / scripts/verify-tb-060-062.mjs | Actual assertions cover evaluateDecision GO/NO-GO/INCOMPLETE/conditional with approved plan, missing ID rejection, buildImmutableSnapshot with explicit check ID. Main supersedes old permissive fixtures. | RIE coverage/decision and immutable evidence; existing assertions identified, not run |
 | feat/package-3-dashboard / dashboard/index.html | Main adds manual QA, plan and portal control panel. Large minified line comparison insufficient to certify all old UI behavior; retain main pending targeted UI regression. | QBE operator desk, RIE review |
 24/88 reviewed, no confirmed missing executable capability in this batch. No tests run.
+
+### Pass 2T — indirect CI trace
+run-ops-pipeline.mjs has 11 explicit steps; none names the seven legacy verification scripts. Inspected selected downstream entrypoints:
+- check-ops: no literal target reference
+- check-ops-lib-contracts: no literal target reference
+- check-fault-injection: no literal target reference
+- verify-hardening: no literal target reference
+- verify-p0: no literal target reference
+- verify-client-report: no literal target reference
+- check-extra: no literal target reference
+Confirmed source issue: qa-gates.yml accepts exit 2 and logs `(GO)` although pipeline defines exit 2 as INCOMPLETE. Correct label and separate technical CI success from commercial readiness in future Gate A. report-regression.yml has suspicious extra indented `node scripts/run-ops-pipeline.mjs` following a scalar run; validate YAML and actual execution before relying on it. No execution performed. Indirect transitive coverage not fully proven; do not mark seven scripts as absent or covered until remaining call graph checked.
