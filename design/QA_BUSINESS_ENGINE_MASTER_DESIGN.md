@@ -1784,3 +1784,16 @@ Confirmed source issue: qa-gates.yml accepts exit 2 and logs `(GO)` although pip
 | feat/tb-052-unit-tests-and-verify / .github/workflows/qa-gates.yml | Old explicit node --test tests/*.test.mjs absent from visible main workflow. Candidate lost CI unit test invocation; trace other workflows before restoring. | Gate A |
 | same / tests/gates.test.mjs | Old actual node:test suite imports normalizeGateResult, summarizeGates, validateContractResult, evaluateSecurityHeaders; includes assertion GO with optional SKIP_ENV and NO-GO on FAIL. Main returned no differing nonblank lines on its side; verify whether empty or absent before claiming deletion. Recover useful assertions with revised INCOMPLETE contract, not obsolete GO assumption. | Gate A, ECJA API/security headers |
 60/88 reviewed. No tests run. Candidate lost unit suite requires verification.
+
+### Pass 2AA — semantic review 61–68
+| Pair | Disposition | Acceptance linkage |
+|---|---|---|
+| 61 verify-release-readiness.mjs | Main uses pipeline-proof read/decision/digest; missing summary no longer implicitly GO. | Gate A; verify-release-readiness, missing/stale summary |
+| 62 build-client-handoff.mjs | Main delegates to handoff(summary,readiness,secretsStatus==='PASS'); preserves INCOMPLETE. | RIE delivery; mismatched summary hash and secret failure fixtures |
+| 63 run-client-audit.mjs | Main adds BOM handling, prior run identity and archive; supersedes old newline fix subject to regression. | RIE retest; check-retests |
+| 64 dashboard/server.mjs | Main adds plan/manual/portal routes; previously recorded traversal/tenant concerns apply. | QBE isolation; verify-server-wiring |
+| 65 import-openapi.mjs | openApiToChecks exists in both; differing long line truncated, semantic disposition unresolved; inspect full function before reuse. | ECJA API; parameter and response schema fixtures |
+| 66 run-api-contracts.mjs | Main adds parameter bindings and mutation guard; verify empty and all-skipped plan remain INCOMPLETE, not PASS. | APQA API; check-ops-lib-contracts candidate |
+| 67 decision-policy.mjs | evaluateDecision adds unresolved retest and blank-ID checks; retain. | RIE coverage; verify-tb-060-062 |
+| 68 dashboard/index.html | Main adds control plane, English language; old Greek UI is localization reference. Minified diff incomplete. | QBE operator desk/RIE localization |
+68/88 sampled comparisons. No execution; pairs 65/68 need deeper review. No code changes.
