@@ -1,3 +1,4 @@
+import { assertFixtureTarget } from '../lib/qbe-execution-gateway.mjs';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -26,6 +27,7 @@ const isProdGuardWarning =
 let server = null;
 let baseUrl = overrideUrl.replace(/\/+$/, '');
 
+if (baseUrl) assertFixtureTarget(baseUrl);
 if (!baseUrl) {
   server = http.createServer((req, res) => {
     if (req.url === '/health') {
@@ -85,7 +87,9 @@ try {
     let responseData;
     try {
       const requestPath = typeof resolvedPath === 'string' && resolvedPath.length > 0 ? resolvedPath : check.path;
-      const res = await fetch(`${baseUrl}${requestPath}`, { method, headers, signal: controller.signal });
+      const target = assertFixtureTarget(`${baseUrl}${requestPath}`);
+      if (target.origin !== new URL(baseUrl).origin) throw Error('QBE_ORIGIN_MISMATCH');
+      const res = await fetch(target, { method, headers, signal: controller.signal, redirect: 'manual' });
       const latencyMs = Date.now() - start;
       const respHeaders = {};
       res.headers.forEach((v, k) => { respHeaders[k] = v; });
