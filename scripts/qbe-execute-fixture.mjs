@@ -71,6 +71,6 @@ for(const shard of plan.plan.scheduled){
 }
 const complete=results.every(r=>r.status==='PASS')&&!plan.plan.partial;
 if(recurring)store.completeRecurring(policy.scope,complete?'PASS':'FAIL');
-console.log(JSON.stringify({mode:'fixture',liveAuthorized:false,results,uncovered:plan.plan.uncovered,customerCertified:false,financialPlan,financialEvidence,scopeDigest,complete:results.every(r=>r.status==='PASS')&&!plan.plan.partial}));
+console.log(JSON.stringify({mode:'fixture',scope:policy.scope,liveAuthorized:false,results,uncovered:plan.plan.uncovered,customerCertified:false,financialPlan,financialEvidence,scopeDigest,complete:results.every(r=>r.status==='PASS')&&!plan.plan.partial}));
 
 }finally{store?.close();}
