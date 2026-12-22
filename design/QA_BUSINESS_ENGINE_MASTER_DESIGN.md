@@ -1860,3 +1860,27 @@ Pinned main 227f9f8610aa82e4ac10daed8f6dc55bdff89e61. Assertions inspected, not 
 | ECJA-017 | dashboard/report-evidence.mjs::evidenceContext | verify-p0: missing retest and matching PASS | 30-day retest scope and receipt | RIE-036 |
 | RIE-027 | dashboard/visual-baseline.mjs::comparePixels,evaluateVisualBaseline | verify-p0: 50% pixel change; DIFF_UNCOMPUTED | PDF raster golden tests separate from merchant visual QA | RIE-026 |
 14/200 explicit rows in this matrix; remaining 186 pending. Legacy unit suite equivalence not established.
+
+### Traceability tranche 2 — authority, onboarding and adapter (18 rows)
+Source symbols inspected at pinned main. Bare module names refer to scripts/ except permission-guard (lib/onboarding/) and prod-guard (lib/). No direct assertions inspected for these rows; do not infer coverage. Dependencies proposed, not implementation claims.
+| TB | Existing symbol | Existing assertion | Gap/change | Dependency |
+|---|---|---|---|---|
+| QBE-040 | permission-guard::evaluateAction (adjacent) | none inspected | NEW domain authority challenge and delegation | APQA-002 |
+| QBE-041 | preflight::preflight | none inspected | Extend staging questionnaire; separate production grant | APQA-003 |
+| QBE-042 | new-engagement::scaffold; preflight::preflight | none inspected | Reuse private scaffold; test false consent defaults | QBE-041 |
+| QBE-043 | discover-site::firstMatch,bestProduct | none inspected | Replace first-match with verified unique semantic bindings | UEA-011 |
+| ECJA-004 | permission-guard::evaluateAction | none inspected | NEW authority proof and explicit consent revision | APQA-002 |
+| ECJA-005 | preflight::checkBaseUrl,preflight | none inspected | Scope-aware preflight before payment | APQA-004 |
+| ECJA-007 | new-engagement::scaffold | none inspected | Automated questionnaire and atomic activation | UEA-025 |
+| ECJA-008 | discover-site::firstMatch,bestProduct | none inspected | NEW universal adapter interface; preserve legacy staging | UEA-031 |
+| UEA-002 | permission-guard::evaluateAction | none inspected | Versioned grant with deny unknown actions | APQA-003 |
+| UEA-003 | prod-guard::evaluateProdRequest | none inspected | NEW interception/DNS/redirect enforcement | UEA-002 |
+| UEA-011 | discover-site::firstMatch | none inspected | NEW ranked scoped locator generation | UEA-007 |
+| UEA-012 | discover-site::firstMatch (adjacent) | none inspected | NEW uniqueness and hit-test verification | UEA-011 |
+| UEA-024 | preflight::preflight | none inspected | Profile-specific required selectors; no production relaxation | UEA-023 |
+| APQA-001 | prod-guard::evaluateProdRequest; preflight::preflight | none inspected | Separate production read-only policy from staging | UEA-002 |
+| APQA-005 | prod-guard::evaluateProdRequest | none inspected | Enforce exact origin and network interception | UEA-003 |
+| APQA-006 | permission-guard::evaluateAction | none inspected | Explicit action taxonomy and deny unknown | APQA-003 |
+| APQA-014 | prod-guard::evaluateProdRequest | none inspected | Shared traffic budget and single host concurrency | APQA-005 |
+| APQA-018 | permission-guard::evaluateAction | none inspected | NEW immutable consent revisions and revocation | APQA-003 |
+32/200 explicit rows cumulative.
