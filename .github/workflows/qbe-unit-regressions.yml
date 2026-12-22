@@ -28,6 +28,12 @@ jobs:
       - run: npm ci
       - name: Bound dependency downloads
         run: printf 'Acquire::Retries "2";\nAcquire::http::Timeout "30";\nAcquire::https::Timeout "30";\n' | sudo tee /etc/apt/apt.conf.d/99-qa-timeouts
+      - name: Install PDF verification dependency
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends poppler-utils
+          pdftotext -v
+        timeout-minutes: 4
       - run: npx playwright install --with-deps chromium firefox webkit
         timeout-minutes: 8
       - run: node --test tests/*.test.mjs tests/qbe-*.test.cjs
