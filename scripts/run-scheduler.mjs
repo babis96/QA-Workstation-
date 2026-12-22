@@ -4,7 +4,7 @@ import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { scheduleClients } = require('../lib/client-scheduler.cjs');
+const { scheduleClients, runReservedClient } = require('../lib/client-scheduler.cjs');
 
 export const listScheduledClients = (engagementsDir) =>
   fs.existsSync(engagementsDir)
@@ -51,6 +51,11 @@ export function planScheduledRuns(engagementsDir, { now = new Date() } = {}) {
   return scheduleClients(clients, { now });
 }
 
+// QBE execution entry: callers must provide trusted, operator-approved policy.
+export async function executeScheduledQbe({store,scope,token,request,limits,execute}) {
+  return runReservedClient({store,scope,token,request,limits,execute});
+}
+
 export function runSchedulerOnce({
   engagementsDir = path.join(process.cwd(), 'engagements'),
   logFile = path.join(process.cwd(), 'artifacts', 'scheduler-runs.jsonl'),
@@ -73,7 +78,7 @@ export function runSchedulerOnce({
         return { slug: slug, idempotencyKey, status: 'SKIPPED_TENANT_LOCKED' };
       }
       try {
-        return { slug: slug, idempotencyKey, status: dryRun ? 'DRY_RUN_QUEUED' : 'QUEUED' };
+        return { slug: slug, idempotencyKey, status: dryRun ? 'DRY_RUN_QUEUED' : 'BLOCKED_REQUIRES_RESERVED_EXECUTOR' };
       } finally {
         releaseLock(tenantLock);
       }
