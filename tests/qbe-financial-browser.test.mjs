@@ -4,6 +4,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import {randomUUID} from 'node:crypto';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
 const {openStore}=require('../lib/qbe-store.cjs');
@@ -26,11 +27,12 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  const target='http://127.0.0.1:'+server.address().port;
  const dir=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'qbe-finance-'));
- const store=openStore(path.join(dir,'store.sqlite'));
- const request={requests:20,bytes:100000,costCents:0,freeVerified:true};
+ const policy=process.env.QBE_SHARED_FIXTURE_POLICY?JSON.parse(fs.readFileSync(process.env.QBE_SHARED_FIXTURE_POLICY,'utf8')):null;
+ const store=openStore(policy?.storePath??path.join(dir,'store.sqlite'));
+ const request=policy?.request??{requests:20,bytes:100000,costCents:0,freeVerified:true};
  let browser;
  try{
- const outcome=await runReservedClient({store,scope:{tenantId:'fixture',orderId:'financial',runId:name},token:name,request,limits:{requests:20,bytes:100000,active:1},execute:async()=>{
+ const outcome=await runReservedClient({store,scope:policy?.scope??{tenantId:'fixture',orderId:'financial',runId:name},token:randomUUID(),request,limits:policy?.limits??{requests:20,bytes:100000,active:1},execute:async()=>{
  try{
  browser=await engine.launch();
  const context=await browser.newContext({serviceWorkers:'block'});
