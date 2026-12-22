@@ -1,0 +1,20 @@
+name: Onboarding browser QA
+on:
+  push:
+    branches: [development/continuous-product]
+    paths: ['development/onboarding/**', '.github/workflows/onboarding-browser.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: node --test development/onboarding/browser-inventory.test.mjs
