@@ -9,13 +9,14 @@ const policy=JSON.parse(fs.readFileSync(process.env.QBE_LOCAL_POLICY,'utf8'));
 const plan=planFixtureExecution({orderId:policy.scope.orderId});
 const scripts={smoke:'run-playwright-smoke.mjs',api:'run-api-contracts.mjs',a11y:'run-a11y-audit.mjs',performance:'run-perf-budget.mjs'};
 const results=[];
+const childEnv={...process.env};delete childEnv.NODE_TEST_CONTEXT;
 const fixtureTests={financial:['../tests/qbe-financial-browser.test.mjs','chromium'],firefox:['../tests/qbe-financial-browser.test.mjs','firefox'],webkit:['../tests/qbe-financial-browser.test.mjs','webkit'],'payment-fixture':['../tests/qbe-payment-plan.test.mjs','planned payment fixture']};
 for(const shard of plan.plan.scheduled){
  if(Object.hasOwn(fixtureTests,shard.id)){
  const [file,pattern]=fixtureTests[shard.id];
  try{
- const {stdout}=await promisify(execFile)(process.execPath,['--test','--test-reporter=tap','--test-name-pattern',pattern,fileURLToPath(new URL(file,import.meta.url))],{env:{...process.env,NODE_TEST_CONTEXT:'',QBE_SHARED_FIXTURE_POLICY:process.env.QBE_LOCAL_POLICY},timeout:shard.estimatedMinutes*60000,maxBuffer:1048576});
- const passed=Number(stdout.match(/^# pass (\d+)$/m)?.[1]||0);
+ const {stdout}=await promisify(execFile)(process.execPath,['--test','--test-reporter=tap','--test-name-pattern',pattern,fileURLToPath(new URL(file,import.meta.url))],{env:{...childEnv,QBE_SHARED_FIXTURE_POLICY:process.env.QBE_LOCAL_POLICY},timeout:shard.estimatedMinutes*60000,maxBuffer:1048576});
+ const passed=Number(stdout.match(/^# pass (\d+)\s*$/m)?.[1]||0);
  results.push({id:shard.id,status:passed>0?'PASS':'UNVERIFIED',coverage:'synthetic_self_test_only'});
  }catch{results.push({id:shard.id,status:'FAILED_OR_BLOCKED',coverage:'synthetic_self_test_only'});}
  continue;
