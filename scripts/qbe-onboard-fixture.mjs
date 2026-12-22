@@ -26,6 +26,7 @@ if(intake?.state==='operator_review_required'){
  if(!matches)throw Error('QBE_INTAKE_SCOPE_MISMATCH');
  const rules=journeys[0].businessRules;
  if(!rules||['taxRule','shippingRule','couponRule','safeStop','testAccountRequired'].some(k=>rules[k]!==intakeData[k]))throw Error('QBE_INTAKE_RULE_MISMATCH');
+ if(Boolean(rules.financialRules)!==Boolean(intakeData.financialRules)||rules.financialRules&&canonicalScopeDigest(rules.financialRules)!==canonicalScopeDigest(intakeData.financialRules))throw Error('QBE_FINANCIAL_RULE_MISMATCH');
  if(rules.financialRules){
  const f=rules.financialRules;
  if(f.currency!==intakeData.currency||f.maxQuantity!==intakeData.quantity||f.unitCents*intakeData.quantity!==Math.round(Number(intakeData.expectedSubtotal)*100))throw Error('QBE_FINANCIAL_SCOPE_MISMATCH');
