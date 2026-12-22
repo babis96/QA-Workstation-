@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QA report</title>
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--mut:#6b7280;--ok:#16a34a;--bad:#dc2626;--warn:#d97706;--card:#f1f2f4}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1115;--fg:#e8e8e8;--mut:#9aa0aa;--card:#1a1d24}}
+body{font:15px/1.5 system-ui,sans-serif;margin:0 auto;padding:16px;background:var(--bg);color:var(--fg);max-width:900px;overflow-wrap:anywhere}
+h1{font-size:22px;margin:0 0 12px}h2{font-size:16px;margin:22px 0 8px}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.c{background:var(--card);border-radius:10px;padding:10px}.c b{font-size:22px;display:block}
+.c small,small{color:var(--mut)}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+ul{padding-left:18px;margin:4px 0}li{margin:3px 0}
+code{font-size:12px;color:var(--mut);white-space:pre-wrap;overflow-wrap:anywhere}
+.nop a{color:var(--mut)}
+table{border-collapse:collapse;width:100%;table-layout:fixed;overflow-wrap:anywhere}td,th{padding:5px;text-align:left;border-bottom:1px solid #999}tr{break-inside:avoid}h2{break-after:avoid}@media print{.nop{display:none}.checkout-faults{table-layout:auto;font-size:8pt}.checkout-faults td:nth-child(n+2){white-space:nowrap}.pricing-differences{table-layout:auto}.pricing-differences td:not([colspan]){white-space:nowrap}}
+
+:root{color-scheme:light;--bg:white;--fg:#172c35;--mut:#49646c;--ok:#11604a;--bad:#9d2922;--warn:#794500;--card:#edf4f3}
+body{max-width:980px;padding:clamp(16px,4vw,48px);font:16px/1.53 system-ui,sans-serif}
+header{border-top:6px solid #16615b;border-bottom:1px solid #becdce;padding:16px 0 18px}
+h1{font:600 clamp(26px,4vw,40px)/1.15 Georgia,serif}h2{font-size:20px;margin-top:27px;color:#164e4b}
+nav{display:flex;gap:12px;margin:12px 0}button,summary{cursor:pointer}button{background:#155852;color:white;border:0;border-radius:5px;padding:10px 14px;font:inherit}
+details.nop{padding:10px 0;border-bottom:1px solid #c8d3d4}summary{font-weight:650}
+form{display:grid;gap:10px;max-width:680px}label{display:grid;gap:4px}input,textarea,select{min-width:0;max-width:100%;font:inherit;padding:8px;border:1px solid #83999d;border-radius:4px}
+textarea{min-height:3em}.finding{padding:12px 0;border-top:1px solid #aebebe}.finding h3{margin:0 0 6px}.finding p,.finding dd{white-space:pre-line;margin:3px 0 9px}.finding dt{font-weight:650}.finding img{display:block;max-width:100%;max-height:290px;object-fit:contain;object-position:left}
+@media print{body{padding:0;font-size:10pt}header{padding:7px 0}h1{font-size:23pt}h2{font-size:15pt}.finding img{max-height:68mm}.finding h3,dt{break-after:avoid}.finding dd{orphans:2}.k{grid-template-columns:repeat(5,1fr)}thead{display:table-header-group}}
+ .executive{border:1px solid #becdce;padding:14px;margin:16px 0;background:#f5f9f8}.executive h2{margin-top:0}.priority{font-weight:700;color:#164e4b}.demo-label{font-weight:700;color:#794500;border:1px solid #794500;padding:6px;margin:8px 0}.technical-appendix code{font-size:9pt;line-height:1.35}.technical-appendix li{margin-bottom:8px}@media print{.executive{break-inside:avoid}.technical-appendix{break-before:auto}.technical-appendix li{break-inside:auto}.finding img{break-inside:avoid}p,li{orphans:3;widows:3}}
+@media print{body{font-size:9.5pt;line-height:1.35}h2{margin:14px 0 5px}p{margin:5px 0}td,th{padding:4px} .executive{padding:9px;margin:9px 0}.technical-appendix li{margin-bottom:5px}.technical-appendix code{font-size:8pt;line-height:1.25} .finding{padding:7px 0;break-inside:avoid-page}}
+</style>
+<header><h1>Quality assurance report</h1><span id="badge"></span></header>
+<nav class="nop"><button id="print" type="button" onclick="window.print()">Print / PDF</button></nav>
+<details class="nop" id="manual-editor" hidden><summary>Record manual finding</summary>
+<form id="manual-form">
+<label>Link automated failure (optional)<select name="source"><option value="">Independent manual finding</option></select></label>
+<label>Finding title<input name="title" maxlength="180" required></label>
+<label>Page and device (optional)<input name="context" maxlength="300" placeholder="e.g. /cart · Chrome on Android"></label>
+<label>Reproduction steps<textarea name="steps" required></textarea></label>
+<label>Expected result<textarea name="expected" required></textarea></label>
+<label>Actual result<textarea name="actual" required></textarea></label>
+<label>User impact<textarea name="impact" required></textarea></label>
+<label>QA decision<select name="decision"><option value="confirmed">Confirmed</option><option value="needs-retest">Needs retest</option><option value="not-a-bug">Not a bug</option></select></label>
+<label>Screenshot (PNG or JPEG)<input type="file" name="shot" accept="image/png,image/jpeg"></label>
+<label><input type="checkbox" name="evidenceApproved"> I approve sharing this screenshot (no personal or confidential data).</label>
+<button>Save finding</button>
+</form>
+<button type="button" id="notes-download">Download notes for client export</button>
+<p role="status" id="manual-status"></p></details>
+<div id="app"></div>
+<script>window.onerror = function (m) { document.getElementById('app').textContent = 'Dashboard error: ' + m; };</script>
+<script>
+(() => {
+try {
+const D = __DATA__;
+const englishReason = value => String(value || '').replaceAll('φραγή πρόσβασης','access blocked').replaceAll('εκτός ανάθεσης','outside agreed scope');
+const H = D.history, L = H[H.length - 1] || {};
+const esc = s => String(s).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
+const total = x => (x.passed || 0) + (x.failed || 0) + (x.flaky || 0);
+const rate = x => total(x) ? Math.round(100 * (x.passed || 0) / total(x)) : 0;
+function chart(vals, color, unit) {
+  if (vals.length < 2) return '<small>At least two runs are needed for a chart.</small>';
+  const w = 300, h = 60, mx = Math.max(...vals, 1), mn = Math.min(...vals, 0);
+  const pts = vals.map((v, i) => (i / (vals.length - 1) * w).toFixed(1) + ',' + (h - (v - mn) / ((mx - mn) || 1) * h).toFixed(1));
+  return '<svg viewBox="0 0 ' + w + ' ' + (h + 4) + '" width="100%" height="80"><polyline fill="none" stroke="' + color + '" stroke-width="2" points="' + pts.join(' ') + '"/></svg><small>latest value: ' + vals[vals.length - 1] + unit + ' · maximum ' + mx + unit + '</small>';
+}
+const bad = L.failed || 0;
+document.getElementById('badge').innerHTML = bad ? '<span class="bad">● ' + bad + (bad === 1 ? ' failure</span>' : ' failures</span>') : (!total(L) || L.skipped || L.flaky || L.pending?.length || D.errors.length) ? '<span class="warn">● coverage review needed</span>' : '<span class="ok">● successful run</span>';
+let h = '<div class="k">' +
+  '<div class="c"><b>' + (total(L) ? rate(L) + '%' : '—') + '</b><small>pass rate of executed tests</small></div>' +
+  '<div class="c"><b class="ok">' + (L.passed || 0) + '</b><small>passed</small></div>' +
+  '<div class="c"><b class="bad">' + bad + '</b><small>failed</small></div>' +
+  '<div class="c"><b class="warn">' + (L.flaky || 0) + '</b><small>flaky</small></div>' +
+  '<div class="c"><b>' + (L.warns || 0) + '</b><small>warnings</small></div></div>';
+h = (D.client ? '<h2>QA report · ' + esc(D.client) + '</h2>' : '') + '<p>Run UTC · ' + esc(L.t.slice(0,19).replace('T',' ')) + (L.sha ? ' · commit <code>' + esc(L.sha) + '</code>' : '') + '</p>' + h;
+h += '<p>Executed ' + total(L) + ' of ' + (total(L) + L.skipped) + ' cases · Skipped ' + L.skipped + '</p>';
+if (D.errors.length) h += '<h2>Execution errors</h2><ul>' + D.errors.map(e => '<li>' + esc(e) + '</li>').join('') + '</ul>';
+const browserLabel = p => ({ desktop:'Chromium desktop', mobile:'Chromium Pixel 7', Firefox:'Firefox', WebKit:'WebKit' }[p] || p);
+const projects = [...new Set(D.coverage.map(c => c.project))];
+h += '<p>Test environments · ' + projects.map(p => esc(p === 'mobile' ? 'Chromium · emulation Pixel 7' : p === 'desktop' ? 'Desktop Chromium' : p)).join(' / ') + '</p>';
+if (D.coverage.length && D.coverage.every(c=>c.scope?.environment==='fixture' && /^http:\/\/(127\.0\.0\.1|localhost)(:|\/|$)/.test(c.scope.origin))) {
+  document.querySelector('header').insertAdjacentHTML('beforeend','<p class="demo-label">SYNTHETIC DEMO · Synthetic sample — not a real customer</p>');
+}
+if (D.client) {
+ const groups=new Map();
+ const rules={
+ 'CART-SKU':['P1','Risk of incorrect or empty cart','Verify product transfer to cart.'],
+ 'CART-VARIANT':['P1','Risk of incorrect variant','Verify selection persistence.'],
+ 'CART-QUANTITY':['P1','Risk of incorrect quantity','Verify quantity updates.'],
+ 'CART-SUBTOTAL':['P1','Risk of incorrect displayed price','Compare calculation with approved price.'],
+ 'CART-CURRENCY':['P1','Risk of incorrect currency','Verify currency settings.'],
+ 'CHECKOUT-ENTRY':['P1','Potential checkout blocker','Verify navigation from cart.'],
+ 'CHECKOUT-FORM':['P1','Potential checkout blocker','Verify form visibility.']};
+ for(const f of D.failures){
+   const code=f.error.match(/\b(CART-[A-Z]+|CHECKOUT-[A-Z]+)\b/)?.[1];
+   const cov=D.coverage.find(c=>(c.identity||c.name)===(f.identity||f.name));
+   const key=code?JSON.stringify([code,cov?.scope?.id,cov?.scope?.variant]):f.name;
+   const g=groups.get(key)||{code:code||f.name,journey:cov?.scope?.id||'—',count:0,profiles:new Set(),rule:rules[code]||['Needs review','Business impact is unconfirmed.','Reproduce the recorded scenario on the listed browser/profile; compare the observed behavior with the expected result. Detailed steps require recorded evidence.']};
+   g.count++;g.profiles.add(browserLabel(cov?.project||'—'));groups.set(key,g);
+ }
+ h+='<section class="executive"><h2>Executive summary</h2><p>'+bad+(bad===1?' automated failure · ':' automated failures · ')+groups.size+(groups.size===1?' issue group to investigate · ':' issue groups to investigate · ')+(D.manual||[]).filter(b=>b.decision==='confirmed').length+((D.manual||[]).filter(b=>b.decision==='confirmed').length===1?' confirmed manual finding':' confirmed manual findings')+'.</p><p>Groups are not verified unique root causes. Priorities are provisional pending human review. Revenue loss is not estimated without data.</p><p>Coverage is limited to recorded scenarios; real payment and full store functionality are not certified.</p></section>';
+ if(groups.size){h+='<h2>Fix priorities</h2><table><thead><tr><th>Issue / journey</th><th>Potential impact</th><th>Recommended action</th></tr></thead><tbody>';
+ for(const g of [...groups.values()].sort((a,b)=>a.rule[0].localeCompare(b.rule[0])||b.count-a.count)) h+='<tr><td><span class="priority">'+esc(g.rule[0])+'</span> · '+esc(g.code)+'<br>'+esc(g.journey)+' · '+g.count+(g.count===1?' case<br><small>':' cases<br><small>')+esc([...g.profiles].join(' / '))+'</small></td><td>'+esc(g.rule[1])+'</td><td>'+esc(g.rule[2])+'</td></tr>';
+ h+='</tbody></table>';}
+}
+h += '<div id="manual-list"></div>';
+const browsersByFault = new Map();
+for (const c of D.coverage.filter(c => c.scope && c.status === 'unexpected')) {
+  const finding = D.failures.find(f => f.identity === c.identity);
+  const code = finding?.error.match(/\b(CART-[A-Z]+|CHECKOUT-[A-Z]+)\b/)?.[1] || c.scope.id;
+  const groupKey = JSON.stringify([c.scope.client,c.scope.environment,c.scope.origin,c.scope.id,c.scope.variant,code]);
+  const group = browsersByFault.get(groupKey) || { code, journey:c.scope.id, affected:new Set() };
+  group.affected.add(browserLabel(c.project));
+  browsersByFault.set(groupKey, group);
+}
+if (browsersByFault.size) {
+  h += '<h2>Checkout failures by browser</h2><table class="checkout-faults"><thead><tr><th>Journey</th><th>Finding</th><th>Failing browser / profile</th></tr></thead><tbody>';
+  for (const {code,journey,affected} of browsersByFault.values()) h += '<tr data-fault="' + esc(code) + '"><td>' + esc(journey) + '</td><td>' + esc(code) + '</td><td class="engines">' + esc([...affected].sort((a,b) => a.localeCompare(b,'en')).join(', ')) + '</td></tr>';
+  h += '</tbody></table>';
+}
+if (D.pricing?.length) {
+  const eur = cents => (cents / 100).toFixed(2).replace('.', ',') + ' €';
+  const fields = { subtotal:'Before discounts', discount:'Coupon', net:'Net amount', vat:'VAT', shipping:'Shipping', total:'Total due' };
+  const summaries = new Map(), differences = new Map();
+  for (const c of D.pricing) {
+    const key = JSON.stringify([c.site,c.id,c.rule,c.rows]);
+    const entry = summaries.get(key) || { ...c, browsers:[] };
+    entry.browsers.push(browserLabel(c.project));
+    summaries.set(key, entry);
+  }
+  h += '<h2>Cart pricing — UI and API</h2>';
+  for (const rule of new Set(D.pricing.map(c => c.rule))) h += '<p>' + esc(rule) + '</p>';
+  h += '<table><thead><tr><th>Case</th><th>Cart</th><th>After coupon</th><th>VAT</th><th>Shipping</th><th>Total due</th><th>Check</th></tr></thead><tbody>';
+  for (const c of summaries.values()) {
+    const diff = c.rows.filter(r => r.ui !== r.expected || r.api !== r.expected);
+    h += '<tr><td>' + esc(c.site + ' · ' + c.id) + '</td><td>' + esc(c.quantity + ' × ' + c.sku + (c.coupon ? ' · ' + c.coupon : '')) + '</td><td>' + ['net','vat','shipping','total'].map(k => eur(c.rows.find(r => r.field === k).expected)).join('</td><td>') + '</td><td>' + (diff.length ? diff.length + ' differences' : 'UI and API agree') + '</td></tr>';
+    for (const r of diff) differences.set(JSON.stringify([c.site,c.id,r.field,c.browsers]), { c,r });
+  }
+  h += '</tbody></table>';
+  if (differences.size) {
+    h += '<h2>Differences by amount</h2><table class="pricing-differences"><thead><tr><th>Case / field</th><th>Expected</th><th>UI</th><th>API</th></tr></thead><tbody>';
+    for (const { c,r } of differences.values()) h += '<tr><td>' + esc(c.id + ' · ' + fields[r.field]) + '</td><td>' + eur(r.expected) + '</td><td>' + eur(r.ui) + '</td><td>' + eur(r.api) + '</td></tr><tr><td colspan="4"><small>' + esc(c.site + ' · ' + c.browsers.join(' / ')) + '</small></td></tr>';
+    h += '</tbody></table>';
+  }
+}
+const journeys = D.coverage.filter(c => c.scope);
+if (journeys.length) {
+  h += '<h2>Agreed purchase journey</h2><ul>';
+  const similar = new Map();
+  for (const c of journeys) {
+    const k = JSON.stringify([c.scope, c.status, c.reason, D.failures.find(f => f.identity === c.identity)?.error?.split('\n')[0]]);
+    const group = similar.get(k) || { ...c, devices: [] };
+    group.devices.push(browserLabel(c.project));
+    similar.set(k,group);
+  }
+  for (const c of similar.values()) {
+    const s = c.scope;
+    const result = c.status === 'unexpected' ? 'Failed — reproduction required' : c.status === 'expected' ? 'Reached form' : c.status === 'flaky' ? 'Flaky journey' : englishReason(c.reason) || 'Uncovered journey';
+    const finding = D.failures.find(f => f.identity === c.identity);
+    const code = finding?.error.match(/\b(CART-(?:SKU|VARIANT|QUANTITY|SUBTOTAL|CURRENCY)|CHECKOUT-(?:ENTRY|FORM))\b/)?.[1];
+    const impact = {
+      'CART-SKU': 'Agreed product was not confirmed in cart.',
+      'CART-VARIANT': 'Cart variant differs from buyer selection.',
+      'CART-QUANTITY': 'Cart quantity differs from requested quantity.',
+      'CART-SUBTOTAL': 'Displayed subtotal differs from approved amount.',
+      'CART-CURRENCY': 'Cart displays a different currency.',
+      'CHECKOUT-ENTRY': 'Buyer could not proceed from cart to form.',
+      'CHECKOUT-FORM': 'Agreed form was not displayed.'
+    };
+    h += '<li><b>' + esc(s.id) + ' · ' + esc(c.devices.join(' / ')) + '</b> · ' + esc(result) + (code ? '<br>' + esc(code) + ' · ' + esc(impact[code]) : '') + '<br>' +
+      esc([s.client, s.environment, s.origin + s.path, 'revision ' + s.revision, 'SKU ' + s.sku, s.variant, '×' + s.quantity, s.subtotal + ' ' + s.currency, 'approval ' + s.approvedOn].join(' · ')) + '</li>';
+  }
+  h += '</ul>';
+}
+if (L.scopeChanges?.length) h += '<h2>Scope changes</h2><ul>' + L.scopeChanges.map(v => '<li>' + esc(v.id) + ' · ' + esc(v.field) + ' · ' + esc(v.before) + ' → ' + esc(v.after) + '</li>').join('') + '</ul>';
+if (!D.client && D.roadmap) {
+  const done = D.roadmap.filter(x => x[1]).length;
+  const pending = D.roadmap.filter(x => !x[1]);
+  h += '<section class="nop"><h2>eCommerce roadmap completion</h2><p><strong>' + Math.round(100*done/D.roadmap.length) + '%</strong> · ' + done + ' of ' + D.roadmap.length + ' verified milestones</p>' + (pending.length ? '<p>Pending: ' + pending.map(x => esc(x[0])).join(' · ') + '</p>' : '') + '<details><summary>Criteria and outstanding items</summary><ul>' + D.roadmap.map(x => '<li>' + (x[1] ? 'Completed' : 'Full verification pending') + ' · ' + esc(x[0]) + '</li>').join('') + '</ul></details>' + (D.roadmapEvidence ? '<p><small>Technical verification: <a href="https://github.com/babis96/QA-Workstation-/actions/runs/' + esc(D.roadmapEvidence.run) + '">regression ' + esc(D.roadmapEvidence.run) + '</a> · ' + esc(D.roadmapEvidence.commit.slice(0,7)) + '</small></p><p><small>' + esc(D.roadmapEvidence.crm) + '</small></p>' : '') + '</section>';
+}
+const cr = Object.entries(L.crawl || {});
+if (cr.length) h += '<p><small>Discovery: ' + cr.map(([s, n]) => esc(s) + ' → ' + n + (n === 1 ? ' page' : ' pages')).join(' · ') + '</small></p>';
+if (!D.client && (L.newFails || []).length) h += '<p class="bad">🆕 New failures since previous run: ' + L.newFails.length + '</p>';
+if (L.pending?.length) h += '<h3>Successful retest pending</h3><ul>' + L.pending.map(n => '<li>' + esc(n) + '</li>').join('') + '</ul>';
+if ((L.fixed || []).length) h += '<p class="ok">✅ Verified fixes: ' + L.fixed.length + '</p>';
+if (!D.client && H.length > 1) h += '<h2>Pass rate by run</h2>' + chart(H.map(rate), 'var(--ok)', '%');
+for (const key of Object.keys(L.performance?.length ? {} : L.perf || {}).filter(key => H.filter(x => x.perf?.[key]).length > 1)) {
+  h += '<h2>Performance (LCP) — ' + esc(key) + '</h2>' + chart(H.map(x => (x.perf && x.perf[key] ? x.perf[key].lcp : null)).filter(v => v !== null), 'var(--warn)', 'ms');
+}
+const sl = Object.entries(L.slow || {});
+for (const sample of L.performance || []) {
+  const m = sample.medians;
+  const delta = sample.comparison?.delta;
+  h += '<p>' + esc(sample.site + ' · ' + sample.target + ' · ' + sample.project) + ' · median ' + esc(sample.n) + ' measurements · LCP ' + esc(Math.round(m.lcp)) + ' ms · CLS ' + esc(m.cls.toFixed(3)) + ' · TTFB ' + esc(Math.round(m.ttfb)) + ' ms<br>' + esc(delta ? 'LCP difference ' + Math.round(delta.lcp) + ' ms · CLS ' + delta.cls.toFixed(3) + ' · TTFB ' + Math.round(delta.ttfb) + ' ms' : sample.comparison?.reason || '') + '</p>';
+}
+for (const [device, m] of Object.entries(L.performance?.length ? {} : L.perf || {})) h += '<p>' + esc(device) + ' · LCP ' + esc(m.lcp) + ' ms · CLS ' + esc(m.cls) + ' · TTFB ' + esc(m.ttfb) + ' ms</p>';
+if (sl.length) h += '<h2>Slowest pages</h2><ul>' + sl.flatMap(([s, a]) => a.map(p => '<li>' + p.ms + 'ms — <code>' + esc(p.url) + '</code></li>')).join('') + '</ul>';
+if (D.failures.length) h += '<section class="technical-appendix"><h2>Appendix — Technical logs and automated findings (original language)</h2>';
+const logGroups=new Map();
+for(const f of D.failures){
+ const key=JSON.stringify([f.status,f.error]);
+ const group=logGroups.get(key)||{error:f.error,items:[]};
+ group.items.push(f);logGroups.set(key,group);
+}
+if(D.failures.length) h+='<ul>'+[...logGroups.values()].map(g=>'<li>'+g.items.map(f=>(f.status==='flaky'?'Flaky ·':'Failure ·')+' '+esc(f.name)+(!D.client&&(L.newFails||[]).includes(f.identity||f.name)?' <b class="bad">NEW</b>':'')).join('<br>')+'<br><code>'+esc(g.error)+'</code></li>').join('')+'</ul>';
+if (D.failures.length) h += '</section>';
+if (!D.client && D.failures.length) h += '<p>Retest: reproduce each failure on the same page and device, confirm impact and repeat after the fix.</p>';
+if (D.warns.length) h += '<h2>Warnings</h2><ul>' + D.warns.map(w => '<li>' + esc(w) + '</li>').join('') + '</ul>';
+const cnt = {};
+H.forEach(x => (x.fails || []).forEach(n => cnt[n] = (cnt[n] || 0) + 1));
+const top = Object.entries(cnt).filter(e => e[1] > 1).sort((a, b) => b[1] - a[1]).slice(0, 5);
+if (top.length) h += '<h2>Recurring failures</h2><ul>' + top.map(([n, c]) => '<li>' + esc(n) + ' — ' + c + ' times in ' + H.length + ' runs</li>').join('') + '</ul>';
+if (!D.client && H.length > 1) h += '<h2>Latest runs</h2><ul>' + H.slice(-8).reverse().map(x => '<li>' + esc(x.t.slice(0, 16).replace('T', ' ')) + ' · ' + (x.failed ? '<span class="bad">' + x.failed + ' ✗</span>' : '<span class="ok">✓</span>') + ' · ' + rate(x) + '% <code>' + esc(x.sha || '') + '</code></li>').join('') + '</ul>';
+const labels = { expected: 'Expected result', unexpected: 'Failure', flaky: 'Flaky', skipped: 'Skipped' };
+h += '<h2>Appendix — Coverage by scenario and device</h2><table><thead><tr><th>Case</th><th>Result</th><th>Attempts</th></tr></thead><tbody>';
+for (const c of D.coverage) h += '<tr><td>' + esc(c.name) + '</td><td>' + esc(labels[c.status] || c.status) + (c.reason ? '<br>' + esc(englishReason(c.reason)) : '') + '</td><td>' + c.attempts + '</td></tr>';
+document.getElementById('app').innerHTML = h + '</tbody></table>';
+if (typeof document.querySelector === 'function') {
+  const sites = [...new Set(D.coverage.map(c => c.site))];
+  const site = D.client || (sites.length === 1 && sites[0]);
+  const key = 'qa-manual-v1/' + D.runKey + '/' + site;
+  const list = document.querySelector('#manual-list');
+  const status = document.querySelector('#manual-status');
+  const editor = document.querySelector('#manual-editor');
+  const failureLabel = source => D.failures.find(f => (f.identity || f.name) === source)?.name || '';
+  let bugs = D.manual || [];
+  if (site && !bugs.length) {
+    try { bugs = JSON.parse(localStorage.getItem(key) || '[]'); } catch {}
+  }
+  function show() {
+    list.innerHTML = bugs.length ? '<h2>Manual findings (' + bugs.length + ')</h2>' + bugs.map((b, i) =>
+      '<article class="finding"><h3>M-' + String(i+1).padStart(3, '0') + ' · ' + esc(b.title) + '</h3>' + (b.context ? '<p><small>' + esc(b.context) + '</small></p>' : '') + '<dl>' +
+      [['QA decision',({confirmed:'Confirmed','needs-retest':'Needs retest','not-a-bug':'Not a bug'})[b.decision] || 'Legacy note — no decision'],...(b.source ? [['Related automated failure',failureLabel(b.source) || 'Unavailable in run']] : []),['Impact',b.impact],['Reproduction steps',b.steps],['Expected',b.expected],['Actual',b.actual]].map(([k,v]) => '<dt>' + k + '</dt><dd>' + esc(v) + '</dd>').join('') +
+      '</dl>' + (b.evidenceApproved === true && b.image && /^data:image\/(png|jpeg);base64,[A-Za-z0-9+/]+=*$/.test(b.image) ? '<img alt="Finding screenshot M-' + (i+1) + '" src="' + b.image + '">' : '') + '</article>').join('') : '';
+    if (bugs.length) document.querySelector('#badge').textContent = bugs.filter(b => b.decision === 'confirmed').length + (bugs.filter(b => b.decision === 'confirmed').length === 1 ? ' confirmed manual finding · ' : ' confirmed manual findings · ') + bad + (bad === 1 ? ' automated failure' : ' automated failures');
+  }
+  show();
+  if (!site) status.textContent = 'Open a single-site report to record manual findings.';
+  if (site && !D.manual?.length) {
+    editor.hidden = false;
+    const form = document.querySelector('#manual-form');
+    const source = form.querySelector('[name="source"]');
+    for (const f of D.failures) { const opt = document.createElement('option'); opt.value = f.identity || f.name; opt.textContent = f.name; source.appendChild(opt); }
+    form.onsubmit = async event => {
+      event.preventDefault();
+      const button = form.querySelector('button');
+      button.disabled = true;
+      try {
+        const fields = new FormData(form);
+        const bug = { source: String(fields.get('source') || ''), context: String(fields.get('context') || '').trim(), decision: String(fields.get('decision')), evidenceApproved: fields.get('evidenceApproved') === 'on' };
+        for (const k of ['title','steps','expected','actual','impact']) {
+          bug[k] = String(fields.get(k)).trim();
+          if (!bug[k]) throw Error('Complete all text fields.');
+        }
+        const file = fields.get('shot');
+        if (file.size) {
+          if (!bug.evidenceApproved) throw Error('Explicitly approve screenshot sharing or remove it.');
+          if (!['image/png','image/jpeg'].includes(file.type) || file.size > 12*1024*1024) throw Error('Choose PNG or JPEG up to 12 MB.');
+          const bitmap = await createImageBitmap(file);
+          const scale = Math.min(1, 1500/Math.max(bitmap.width,bitmap.height));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(bitmap.width*scale));
+          canvas.height = Math.max(1, Math.round(bitmap.height*scale));
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = 'white'; ctx.fillRect(0,0,canvas.width,canvas.height);
+          ctx.drawImage(bitmap,0,0,canvas.width,canvas.height); bitmap.close();
+          bug.image = canvas.toDataURL('image/jpeg', 0.88);
+        }
+        bugs = [...bugs, bug];
+        try { localStorage.setItem(key,JSON.stringify(bugs)); status.textContent = 'Saved in this browser.'; }
+        catch { status.textContent = 'Browser storage is full or unavailable. Download notes before closing.'; }
+        show(); form.reset();
+      } catch (e) { status.textContent = e.message; }
+      finally { button.disabled = false; }
+    };
+    document.querySelector('#notes-download').onclick = () => {
+      const blob = new Blob([JSON.stringify({ version:1, site, run:D.runKey, bugs })], {type:'application/json'});
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'manual-qa.json';
+      a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    };
+  }
+}
+document.getElementById('app').dataset.ready = 'true';
+} catch (e) { document.getElementById('app').textContent = 'Dashboard error: ' + e.message; }
+})();
+</script>
+</html>
+
