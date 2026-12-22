@@ -82,7 +82,7 @@ const outcome=await runReservedClient({store,scope:policy.scope,token:randomUUID
 const browser = await chromium.launch();
 try {
   const context = await browser.newContext({ serviceWorkers: 'block' });
-  await installFixtureBrowserGuard(context, start.href);
+  await installFixtureBrowserGuard(context, start.href, policy.request);
   const page = await context.newPage();
   page.setDefaultTimeout(8000);
   await page.goto(start.href, { waitUntil: 'domcontentloaded', timeout: 30000 });
