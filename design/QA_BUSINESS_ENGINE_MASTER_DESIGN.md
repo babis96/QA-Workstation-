@@ -1545,3 +1545,21 @@ Preserve TB001–035 and independent API TB036–040 and whole-service TB041. TB
 | feat/tb-041-playwright-smoke | scripts/run-playwright-smoke.mjs | 6a62e6b6b640214c284599e087130326655fe00c | 6119d44d315c1f6f9f56eb4012a6bdf2c429d56c | different content |
 | feat/tb-041-playwright-smoke | templates/smoke.spec.mjs | 361ca2f9e8d5dcb4321f60e9647a898fe6365ace | 361ca2f9e8d5dcb4321f60e9647a898fe6365ace | identical |
 | feat/tb-042-a11y-audit | scripts/run-a11y-audit.mjs | 9f6c71252131f5b0c259b776c39c77b32246ec29 | 5386af7339f7a7ce489f8e99caf6dc9989555aa5 | different content |
+
+### Pass 2K — blob comparison
+| Branch | Path | Branch blob | Main blob | Disposition |
+|---|---|---|---|---|
+| feat/tb-043-perf-budget | scripts/run-perf-budget.mjs | 9dad2e471461d3a00cccd25d7fa895d184a63adc | e7d0ea02f178b211ca1366b29e3a3f905951fad4 | different content |
+| feat/tb-044-visual-diff | scripts/run-visual-diff.mjs | 203bd23c27964f9317819427cea64e291f72e383 | 5603f6d009d23e3364f43c4b135f7bb316c1ee48 | different content |
+| feat/tb-045-ai-eval-gate | scripts/run-ai-eval-gate.mjs | 1423d31998265e29a06fa3cdef6d1d9c87bd84cc | 9afa58e667cbfee01c2f52b5af1605b0f1cccca1 | different content |
+| feat/tb-046-evidence-report | scripts/build-evidence-report.mjs | edb32e8f991130350276a74c32ff25f9306cdb97 | 9c6e53b8be9ad26e5a66bcbd762feb24d7dbd538 | different content |
+| feat/tb-047-unified-pipeline | lib/gate-report.cjs | 249dac45af593ef6b8cd70ac1c4586bebe83e73d | e4a40a9dd58405f28400782b4a615a668b1f0b3a | different content |
+| feat/tb-047-unified-pipeline | scripts/run-ops-pipeline.mjs | fcb6ee04ceecc87e6b76cde3977bc53caa7cc3f1 | 9cfa731cf43da54b1a21d263503aacdc64351d0e | different content |
+| feat/tb-048-live-api-perf-artifacts | lib/api-contract.cjs | a79d6bafaa053497b9e021baa6ffe2513f41097a | 9d610d17171f61dd6be665219146c33972d4c634 | different content |
+| feat/tb-048-live-api-perf-artifacts | scripts/run-api-contracts.mjs | c9e4c401248992c75cc8c9f0aa553ecd83669a96 | 01ba889ddb891ebc9cc2180c94c1837bbb6c6c63 | different content |
+| feat/tb-048-live-api-perf-artifacts | scripts/run-perf-budget.mjs | e7d0ea02f178b211ca1366b29e3a3f905951fad4 | e7d0ea02f178b211ca1366b29e3a3f905951fad4 | identical |
+| feat/tb-049-security-headers-and-ai-fixtures | fixtures/ai-eval-cases.json | 86de7fe36c6ee0e96e447a5106fed014e71f329a | 86de7fe36c6ee0e96e447a5106fed014e71f329a | identical |
+| feat/tb-049-security-headers-and-ai-fixtures | lib/security-headers.cjs | 2b74b2dc5ca3597065f4a37c7060ff2f36607809 | 2b74b2dc5ca3597065f4a37c7060ff2f36607809 | identical |
+| feat/tb-049-security-headers-and-ai-fixtures | scripts/run-ai-eval-gate.mjs | 9afa58e667cbfee01c2f52b5af1605b0f1cccca1 | 9afa58e667cbfee01c2f52b5af1605b0f1cccca1 | identical |
+| feat/tb-050-pipeline-artifacts-and-headers | scripts/build-evidence-report.mjs | cee97910d957c9f0a51fbc15c82fa9be81f6ff51 | 9c6e53b8be9ad26e5a66bcbd762feb24d7dbd538 | different content |
+| feat/tb-050-pipeline-artifacts-and-headers | scripts/run-ops-pipeline.mjs | c48db348680e51ea8645ea70c396fd22bbeac0a4 | 9cfa731cf43da54b1a21d263503aacdc64351d0e | different content |
