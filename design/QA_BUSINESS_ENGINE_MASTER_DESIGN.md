@@ -1580,3 +1580,57 @@ Preserve TB001–035 and independent API TB036–040 and whole-service TB041. TB
 | feat/tb-057-local-control-panel | scripts/serve-control-panel.mjs | 5b283a165fe4456262c30386bc20e597d0faec6e | 5b283a165fe4456262c30386bc20e597d0faec6e | identical |
 | feat/tb-057-local-control-panel | ui/index.html | 8c95b7aa8222ae153b2d4871cd3424bf14979dc7 | 8c95b7aa8222ae153b2d4871cd3424bf14979dc7 | identical |
 | feat/tb-058-secrets-stripe-rules | scripts/check-secrets.mjs | 44bdaeef191fafe804e3ea89cabd976108fdf519 | 44bdaeef191fafe804e3ea89cabd976108fdf519 | identical |
+
+### Pass 2M — blob comparison
+| Branch | Path | Branch blob | Main blob | Disposition |
+|---|---|---|---|---|
+| fix/client-audit-newlines | scripts/run-client-audit.mjs | e5b29d5edb667c9c7a42ca611995a71488e1bf3d | 13a3db06fec8198fe4d0ba6179c5fc699e2240bc | different content |
+| fix/p0-api-empty-plan-and-retest-cmd | dashboard/server.mjs | 02b635623c458bbb72e70f6fffd58e05f06f9386 | 5f0818c914897eae925b20daf889b06d83ad21e0 | different content |
+| fix/p0-api-empty-plan-and-retest-cmd | scripts/import-openapi.mjs | d68ba6bb8a7f5d0402bfab9e50de4d266e1da0ca | edad70d3a6d0691b42720d2d9bc7226e207655ea | different content |
+| fix/p0-api-empty-plan-and-retest-cmd | scripts/run-api-contracts.mjs | 37dede9fcd6a6a202148b3a573f024b122745da2 | 01ba889ddb891ebc9cc2180c94c1837bbb6c6c63 | different content |
+| fix/p0-truth-and-contract | dashboard/decision-policy.mjs | cadae628b65818acf14a8a0141f0badceb252e46 | ea1e4eff9b29aaf0688d3eba8312afc2cd763ad1 | different content |
+| fix/p0-truth-and-contract | dashboard/index.html | fb2e8ce0d43a3f843a300dd5756ba5a6a0cffbe7 | d4c88a7af93b266b6884d82dac7562f61645657d | different content |
+| fix/p0-truth-and-contract | dashboard/qa-gate.mjs | f17effc918a5cf90bfbc887d403886c40bbb0924 | f17effc918a5cf90bfbc887d403886c40bbb0924 | identical |
+| fix/p0-truth-and-contract | dashboard/report-contract.mjs | 08d5e6a24195abece58f1f74205c07714d286ccf | 8d1b0a611aad116b29a5c44563cf68dd21469ee1 | different content |
+| fix/p0-truth-and-contract | dashboard/report-view.mjs | 6470b55ef569fb560a460a8dede50096aa1aee3f | a0cf9f6a38adfc4268731ea6a349b297992fb056 | different content |
+| fix/p0-truth-and-contract | dashboard/report.html | 86577e8ee581dd22fa8c9a28f37744f41ab3d2c9 | 005b858853b2f7db3b5e3b6b05f1f6f6d086aa82 | different content |
+| fix/p0-truth-and-contract | dashboard/server.mjs | 8c6ef70f9a0045cc1fb654abef7c03e782c44953 | 5f0818c914897eae925b20daf889b06d83ad21e0 | different content |
+| fix/p0-truth-and-contract | dashboard/visual-baseline.mjs | 1bf59d09b64a89f8fcf03818fbad9565e2ae81de | 1bf59d09b64a89f8fcf03818fbad9565e2ae81de | identical |
+| fix/p0-truth-and-contract | scripts/check-delivery.mjs | 00e7224a70b96f8a81e0c490bdb8e2e691b67f69 | 00e7224a70b96f8a81e0c490bdb8e2e691b67f69 | identical |
+| fix/p0-truth-and-contract | scripts/check-p0-browser.mjs | a85416d99b6f4fa8d3a3a82f43d96033ed9f3c23 | 11c4003b285ca76922a053274f815e3134f1c5c6 | different content |
+| fix/p0-truth-and-contract | scripts/init-visual-baseline.mjs | af90b73739e01c8c53142213e2191851abb16c7c | af90b73739e01c8c53142213e2191851abb16c7c | identical |
+| fix/p0-truth-and-contract | scripts/run-client-audit.mjs | 602872aa0a70f70d59bad116ccc5d1e2f6a86d4d | 13a3db06fec8198fe4d0ba6179c5fc699e2240bc | different content |
+| fix/p0-truth-and-contract | scripts/verify-p0.mjs | 0d7d7e1bf81208580a26538c82a1e495235abe5c | 77718d163f4e4b840a9ee3b29352b0a985e201cd | different content |
+| fix/p0-truth-and-contract | scripts/verify-server-wiring.mjs | 7d00dc91c1241e45d55a6227d77e955bfb00b709 | 7d00dc91c1241e45d55a6227d77e955bfb00b709 | identical |
+| fix/p0-truth-and-contract | scripts/verify-tb-060-062.mjs | 12992221c717b89d60fd8213e2299bbbdd2d0846 | a4771d5bff2411ebabd5b303ad8b7ca3a66fedac | different content |
+| fix/pipeline-overall-status | .gitattributes | eb143e5370a2461f96f4610df1f6e30828c5639f | eb143e5370a2461f96f4610df1f6e30828c5639f | identical |
+| fix/pipeline-overall-status | .github/workflows/qa-gate.yml | absent | absent | identical |
+| fix/pipeline-overall-status | .github/workflows/qa-gates.yml | e1218f393bde64949244a5f049118bb2d2c032b9 | a5d6e64c5273475bd3d0e14101037365e12b3cb8 | different content |
+| fix/pipeline-overall-status | .github/workflows/retest-hub.yml | 864df516814bd1a73debb06c5cf02890e37fee76 | 864df516814bd1a73debb06c5cf02890e37fee76 | identical |
+| fix/pipeline-overall-status | dashboard/index.html | 1ca8c5862d661c13c97c0e2bef70fbc9d3243c62 | d4c88a7af93b266b6884d82dac7562f61645657d | different content |
+| fix/pipeline-overall-status | dashboard/server.mjs | 57d963ac91dfef6c6f24d9c1229e81e75214e36c | 5f0818c914897eae925b20daf889b06d83ad21e0 | different content |
+| fix/pipeline-overall-status | lib/api-contract.cjs | 9d610d17171f61dd6be665219146c33972d4c634 | 9d610d17171f61dd6be665219146c33972d4c634 | identical |
+| fix/pipeline-overall-status | scripts/run-api-contracts.mjs | 9ad1082f36cbbfb43f0275cbfe58c1c7a51a20da | 01ba889ddb891ebc9cc2180c94c1837bbb6c6c63 | different content |
+| fix/pipeline-overall-status | scripts/run-ops-pipeline.mjs | 36b6986172c3b656dddc5c24dc05443e3c9642ec | 9cfa731cf43da54b1a21d263503aacdc64351d0e | different content |
+| fix/strip-json-bom | qa.targets.example.json | 49b3847f1ea71f6c51118d6fbea9e9c79c9759b8 | 49b3847f1ea71f6c51118d6fbea9e9c79c9759b8 | identical |
+| fix/strip-json-bom | scripts/run-api-contracts.mjs | ae60e225a906650fe80ee5850a23e95671e4bc87 | 01ba889ddb891ebc9cc2180c94c1837bbb6c6c63 | different content |
+| qa-ops-tools | .github/workflows/report-regression.yml | 81810a2da7a79124d0e0b8836d3a2b617dee1489 | 137ec755fc3be1accf791831bf58b01dfc27ff68 | different content |
+| qa-ops-tools | HANDOFF.md | 316a16c8d27d300636a142499247cb4d76435395 | 316a16c8d27d300636a142499247cb4d76435395 | identical |
+| qa-ops-tools | README.md | 4ff249db569a3c58f258c49d8d38f1f7dbd1a58e | f4fd399a8fd63c3a880d4ebec43dc1eceace9de4 | different content |
+| qa-ops-tools | design/QA_COVERAGE_MAP.md | 3dd79936cc1b15e57791417583a30ad293183739 | 3dd79936cc1b15e57791417583a30ad293183739 | identical |
+| qa-ops-tools | design/QA_OPERATIONS.md | bdc9a3580c7e2ffe329615ab412d86cf4e1ddf8f | bdc9a3580c7e2ffe329615ab412d86cf4e1ddf8f | identical |
+| qa-ops-tools | design/QA_WORKSTATION_SERVICE_TB_016_035.md | 214fc8b4b775da485c7e17d4eebb2054a8772e24 | 214fc8b4b775da485c7e17d4eebb2054a8772e24 | identical |
+| qa-ops-tools | lib/evidence.cjs | 52be882e849f5c94a7303ac2ceecd153ad2cd34f | 52be882e849f5c94a7303ac2ceecd153ad2cd34f | identical |
+| qa-ops-tools | lib/feed.cjs | 3d7a9c27b3191066e1a398801dc8ea270f8f3258 | 3d7a9c27b3191066e1a398801dc8ea270f8f3258 | identical |
+| qa-ops-tools | lib/findings.cjs | 298cc1c584a70f61ba90b7b5b47865d3a34d989d | 2ed1469c13d4256c45ef2442fb15b1bfb544cc91 | different content |
+| qa-ops-tools | lib/notify.cjs | 56c2f45061a75a61461ab3f52d91cb79d82010c7 | 56c2f45061a75a61461ab3f52d91cb79d82010c7 | identical |
+| qa-ops-tools | lib/readiness.cjs | 951875a8eae47af0735099a1bd29a5e16581078a | 951875a8eae47af0735099a1bd29a5e16581078a | identical |
+| qa-ops-tools | lib/stability.cjs | c5cdaa1dd7e5649b1ccbe9b18a1f9cbd49cf295e | c5cdaa1dd7e5649b1ccbe9b18a1f9cbd49cf295e | identical |
+| qa-ops-tools | scripts/check-feed.mjs | 0e8757e056c5e954c567d02591609b7dca999350 | 0e8757e056c5e954c567d02591609b7dca999350 | identical |
+| qa-ops-tools | scripts/check-ops.mjs | 91ac1f4ba78718d71f6c253ea6bbedec65fba5ea | 7c08b4e2cbf2a9ba75d7db9407ad12bbf74e2ef5 | different content |
+| qa-ops-tools | scripts/check-secrets.mjs | a19ded21e7f19e8328a3cebe6f10ea0d67a8f737 | 44bdaeef191fafe804e3ea89cabd976108fdf519 | different content |
+| qa-ops-tools | scripts/compare-runs.mjs | 842a91d1d02d5bb3b4234aed504e47b255d0d919 | 781ce4e422a9fea5a60dfd5ecac7196aa74396a1 | different content |
+| qa-ops-tools | scripts/notify.mjs | d942cc8b6c906847be99c56a1427c55392f75549 | d942cc8b6c906847be99c56a1427c55392f75549 | identical |
+| qa-ops-tools | scripts/prune-evidence.mjs | 8f3c5b05924f07a575091a1dc395b976df977bdd | 8f3c5b05924f07a575091a1dc395b976df977bdd | identical |
+| qa-ops-tools | scripts/run-readiness.mjs | a0ab29710d7cefdde085f53a712d691e3c01d87c | a0ab29710d7cefdde085f53a712d691e3c01d87c | identical |
+| qa-ops-tools | scripts/stability.mjs | 933eb23917aec99fe1f49adf17e681458aa2fb3f | 933eb23917aec99fe1f49adf17e681458aa2fb3f | identical |
