@@ -29,6 +29,7 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
  let browser;
  try{
  const outcome=await runReservedClient({store,scope:{tenantId:'fixture',orderId:'financial',runId:name},token:name,request,limits:{requests:20,bytes:100000,active:1},execute:async()=>{
+ try{
  browser=await engine.launch();
  const context=await browser.newContext({serviceWorkers:'block'});
  await installFixtureBrowserGuard(context,target,request,()=>store.isExecutionStopped());
@@ -40,6 +41,7 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
  assert.equal(Number(await page.locator('#total').textContent()),c.expectedTotalCents);
  assert.deepEqual(api,{shipping:c.expectedShippingCents,total:c.expectedTotalCents});
  }
+ }finally{if(browser){await browser.close();browser=null;}}
  });
  assert.equal(outcome.status,'EXECUTED');
  }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));store.close();fs.rmSync(dir,{recursive:true,force:true});}
