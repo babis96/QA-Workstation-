@@ -1242,3 +1242,93 @@ Phase counts {"A":22,"B":45,"F":41,"C":30,"D":46,"E":16}. Status labels extend/s
 | RIE-043 | Release | E | REPORT-TB024–030; TB066–068; pilot protocol | extend/real gate |
 ## Remaining audit work
 Full source review of all 69 branches and all design documents not completed; eight tree lookups rejected. No current regression execution, no exact effort estimate, no commercial readiness percentage. Next pass must resolve branch heads via collection and inspect unique diffs, full design contracts and tests, then replace provisional mappings with verified file/function/test evidence. Do not claim exhaustive reconciliation yet.
+
+## Reconciliation pass 2A — immutable branch inventory
+Main 227f9f8610aa82e4ac10daed8f6dc55bdff89e61. All 69 heads pinned before this commit. Compare results are merge-base changes, not necessarily unique versus main. No regression execution.
+
+| Branch | HEAD |
+|---|---|
+| chore/ci-consolidation-and-eol | 9924bf1f14b2242aa6adc114cc3c55e6dd79e199 |
+| chore/hardening-85-gate | d95ae937f7b56c891a37919ffb57fe8c7e34f0f5 |
+| design/qa-business-engine | d4ff09b82057a9254237be8f419f54352cafcf69 |
+| design/qa-tb059-068-report-redesign | 5552584c78d1d20c87168b3131e384f8769fa82f |
+| design/qa-workstation-master-tb | 19ac212a2cece107f438ae648a5516330ebb91bf |
+| design/report-excellence-tb | 9acc9e4d5cf36ff9ea2e0d3313a445fa43e2fbf3 |
+| feat/client-automation-scripts | 70bdd601358322f13a15d766907b7dbdaf2d3a55 |
+| feat/client-intake-import | 7f3126d2d94d45c61cb3ad804975beda925773f7 |
+| feat/live-playwright-smoke-tb041 | 6765b2b476f075c78dedd9f571d8ca9ef60f71cf |
+| feat/package-3-dashboard | f06dfabe6a719efabbe67bd76392b402036b21c2 |
+| feat/package-4-api-qa | d9a06eb45c568034f26f77fe41cb2a5fb6dce327 |
+| feat/package-5-scheduler-lock | 45b0dc050b9d9dfd6089164f9163358d40248ddc |
+| feat/package-6-portal-and-export | c73b3be235f50d23e2849f959d2a605dd92aea4b |
+| feat/pdf-report-v6-1000-tier | b095bd1d8f3cb7ff66923ed5c82c4b552397364f |
+| feat/qa-dashboard-v2 | 47b9738ae4034c57c7396b4c39823f31bfd8c7a8 |
+| feat/qa-workstation-v2 | e9612642714fe7d06d8c3af6c5df88e9c40e953e |
+| feat/report-evidence-and-coverage | c56a1abd80688905119232876f9f0ae782f9ea41 |
+| feat/tb-017-tool-health | cebeeb2db267c7fc00507a3f9fe82367dd755d65 |
+| feat/tb-019-client-schedule | a6e5e2f03642227eae99c81571dd6071c8ea99bb |
+| feat/tb-020-client-secrets | 1ef0fb1338e34ee0f7c930a5c228b15829aa4a88 |
+| feat/tb-021-shard-budget | 569d67dc042ac45bd3f34a7810d788e0d2497549 |
+| feat/tb-022-023-033-closure | 00127e658818ebafaf8e8e7c5f06a77b04d208d9 |
+| feat/tb-024-prod-readonly | 19e0e72e5bc0b75f751434e0dd00d6a44c3afb3b |
+| feat/tb-026-visual-baseline | 5e68a93392bb1ed28b976e3523bc88d8a7a0e421 |
+| feat/tb-027-a11y-consent | 46d0c4e1a7883f62d4a7f60c9ec31f560249b68a |
+| feat/tb-028-browser-matrix | 07d2deb09fb801455c483d2474b3ab9b32fe09e4 |
+| feat/tb-029-analytics-guard | 822c6b2145c3c108e1e5c44c8e06f3fbe8dec032 |
+| feat/tb-030-transactional-mail | 2df442e37f3f3e37cbced8097a63452470352a63 |
+| feat/tb-032-client-portal | 29339d77ef1b4cf1d96479530122859ea6676fa5 |
+| feat/tb-034-assisted-triage | 48d271fe8df7ace2da826e1d2de85f638c55c920 |
+| feat/tb-035-service-kpi | ebaa23e7b3ca875b43a9deedb449213076e51ef6 |
+| feat/tb-036-check-ops-integration | 8fcb858b375a89fdbde8b52c59807084d4c8119c |
+| feat/tb-036-ci-wiring | aab1facd914a919e9216a6c6bd1b1972f49d955d |
+| feat/tb-037-039-final-bundle | bf32b62dc88b9b9872d041d4ce3c4723421f3a73 |
+| feat/tb-037-fault-injection | 2d53126f7d133421036623e02f89a46d2bbd1f34 |
+| feat/tb-038-039-ci-wiring | bc6f3d32061200f797f090ee1ac38264e1dbac20 |
+| feat/tb-039-docs-hygiene | ab7d337d014cf48d78b8e7975331823449586223 |
+| feat/tb-040-api-contracts | 3752b778e0ee50d8ca29893a3ad1b2f80701cb91 |
+| feat/tb-041-playwright-smoke | b6a05675fd6ac5b78208465bdb4bb53b822aa305 |
+| feat/tb-042-a11y-audit | 554f93ab85e1928ad13f2ddd87dbde923289bb4a |
+| feat/tb-043-perf-budget | a98f52a9615e8aa5d065826e8df4a982492a86b2 |
+| feat/tb-044-visual-diff | 4fc32481a6013b8f8e46b9defef4178683541dca |
+| feat/tb-045-ai-eval-gate | 5f90ad6a36190ef48bf9eed66c19f888a286666a |
+| feat/tb-046-evidence-report | 906ef95985b9f4d2bb3e4a81528130276d2d784d |
+| feat/tb-047-unified-pipeline | a7bded9e117f38e8514f17abfdcd68327bbc3e94 |
+| feat/tb-048-live-api-perf-artifacts | dd4a9c2b6e676083647811c6f043564c999bec76 |
+| feat/tb-049-security-headers-and-ai-fixtures | 25ee6f53b57ecdfb06f7a9f82a5a044675134a13 |
+| feat/tb-050-pipeline-artifacts-and-headers | 2ddcdc3921c546730215582281e6553ee2816062 |
+| feat/tb-051-ci-workflow-and-verify | 0b07d483f1980165688490b1b047c88183674ef5 |
+| feat/tb-051-workflow-only | 5f81c5994af253d5ccab34e398bae942dae8ae35 |
+| feat/tb-052-unit-tests-and-verify | 72fc2ea71a8922cc203571072743bbb35d8bb710 |
+| feat/tb-053-client-onboarding-preset | 277cd0dd70a5aba60b57b254ee2101bc848f1d32 |
+| feat/tb-054-final-audit-and-cleanup | 0309f530c5ce51d44547a90e5a574757909759b9 |
+| feat/tb-055-post-merge-verify-and-summary | a65e796743c715738a77f392282ac515667deb78 |
+| feat/tb-056-client-handoff-package | 76db73e83fce67a3ba484a6e53104f864125c8cd |
+| feat/tb-057-local-control-panel | 24af2bd7a52bdbe458d53ee278fa57bfea4a4d6e |
+| feat/tb-058-secrets-stripe-rules | a562fd9729e65b3ee594712d6d62527b0a4d90d7 |
+| fix/client-audit-newlines | 50e32d36469b4de33063efe2c5a3d4c07601323e |
+| fix/p0-api-empty-plan-and-retest-cmd | b2c10c8d219d573a80b2430dd37f44a6f5e33749 |
+| fix/p0-truth-and-contract | 4bcb59d18c304e81068dea111d59bc1e46cb32e1 |
+| fix/pipeline-overall-status | ec5d2fe5877f3ef8a1bf2f2112c320e9e6cd57e1 |
+| fix/strip-json-bom | 74f0aa3f76c681211286552ea4dee498b63cc0af |
+| fix/verified-retests-hub | 56e414eb733bfcf2e286db08912009f366f6eebb |
+| main | 227f9f8610aa82e4ac10daed8f6dc55bdff89e61 |
+| qa/shop-live-proof | e6bbb1a71202e4fe06b0dab24eb237624e443e39 |
+| qa-confirmed-retests | fb86244e107da2e5f870e504613edb972efa060f |
+| qa-extra-fix | 0e1055dcc7adbd670254de0a916be8656c6e7ebd |
+| qa-ops-tools | fe3175404020b2deff3f63cba5f50aa754fb66a1 |
+| qa-service-completion | 33f6bc1f8edf561dbcba3d833c03a54e2b27776e |
+
+### Priority comparisons
+| Branch | Relation | Ahead/behind | Changed paths |
+|---|---|---|---|
+| design/qa-business-engine | ahead | 7/0 | design/QA_BUSINESS_ENGINE_MASTER_DESIGN.md |
+| design/qa-tb059-068-report-redesign | diverged | 3/87 | design/QA_REPORT_PREVIEW.svg, design/QA_REPORT_REDESIGN.md, design/QA_WORKSTATION_TB_059_068.md |
+| design/qa-workstation-master-tb | diverged | 1/153 | design/QA_WORKSTATION_MASTER_TB.md |
+| design/report-excellence-tb | diverged | 1/87 | design/QA_REPORT_EXCELLENCE_TB.md |
+| feat/pdf-report-v6-1000-tier | diverged | 2/58 | scripts/run-a11y-audit.mjs, scripts/run-client-audit.mjs |
+| feat/report-evidence-and-coverage | diverged | 2/80 | dashboard/report-evidence.mjs, dashboard/report-view.mjs, dashboard/report.html, dashboard/server.mjs, scripts/check-p0-browser.mjs, scripts/check-pages-fixture.mjs, scripts/check-report-excellence.mjs, scripts/run-client-audit.mjs, scripts/verify-p0.mjs |
+| feat/tb-024-prod-readonly | diverged | 1/149 | lib/prod-guard.cjs |
+| feat/tb-047-unified-pipeline | diverged | 1/117 | lib/gate-report.cjs, scripts/run-ops-pipeline.mjs |
+| feat/tb-053-client-onboarding-preset | diverged | 1/112 | config/qa.targets.staging.example.json, docs/CLIENT_ONBOARDING.md, scripts/run-staging-check.mjs |
+| fix/verified-retests-hub | behind | 0/68 | — |
+Remaining branches require batched compare and blob-level review. No implementation status promoted by this inventory.
