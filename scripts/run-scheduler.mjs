@@ -66,7 +66,7 @@ export function runSchedulerOnce({
     const slot = new Date().toISOString().slice(0, 13);
     const { queued = [], deferred = [] } = planScheduledRuns(engagementsDir);
     const results = queued.map((c) => {
-      const slug = c.slug || c.id;
+      const slug = c.slug || c.clientId || c.id;
       const idempotencyKey = crypto.createHash('sha256').update(`${slug}:${slot}:${c.planHash}`).digest('hex').slice(0, 16);
       const tenantLock = path.join(engagementsDir, slug, '.qa-lock');
       if (!acquireLock(tenantLock)) {
