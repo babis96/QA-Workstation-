@@ -1416,3 +1416,28 @@ Compare paths are not proof of unique code. No tests run.
 | qa-service-completion | behind | 0/162 | — |
 | main | identical | 0/0 | baseline |
 All pinned branches accounted for if no unavailable rows. Compare paths are not proof of unique code. No tests run.
+
+### Pass 2G — priority blob comparison against pinned main
+| Branch | Path | Branch blob | Main blob | Disposition |
+|---|---|---|---|---|
+| design/qa-tb059-068-report-redesign | design/QA_REPORT_PREVIEW.svg | 29a4bbd924453e9a3cfc90c9553af9ea3591923f | 29a4bbd924453e9a3cfc90c9553af9ea3591923f | identical |
+| design/qa-tb059-068-report-redesign | design/QA_REPORT_REDESIGN.md | a04ff32952e92a5ef10b24906cdbf27953807ce6 | a04ff32952e92a5ef10b24906cdbf27953807ce6 | identical |
+| design/qa-tb059-068-report-redesign | design/QA_WORKSTATION_TB_059_068.md | 196ea4abf37ef2c2bb3ad8f760f4f8566df119ca | 196ea4abf37ef2c2bb3ad8f760f4f8566df119ca | identical |
+| design/qa-workstation-master-tb | design/QA_WORKSTATION_MASTER_TB.md | def73f6d212fbc103ea9f9cc78260c4f2790aa20 | absent | branch-only path |
+| design/report-excellence-tb | design/QA_REPORT_EXCELLENCE_TB.md | a1f1790b3c816cc6b06304138947badad0893f58 | a1f1790b3c816cc6b06304138947badad0893f58 | identical |
+| feat/pdf-report-v6-1000-tier | scripts/run-a11y-audit.mjs | 5386af7339f7a7ce489f8e99caf6dc9989555aa5 | 5386af7339f7a7ce489f8e99caf6dc9989555aa5 | identical |
+| feat/pdf-report-v6-1000-tier | scripts/run-client-audit.mjs | 13a3db06fec8198fe4d0ba6179c5fc699e2240bc | 13a3db06fec8198fe4d0ba6179c5fc699e2240bc | identical |
+| feat/report-evidence-and-coverage | dashboard/report-evidence.mjs | 9b07e71206eaa763f8ca68076afa8f137fb07304 | f3f2b1fbd88caf43256dcaa7b27c31d479894ea4 | different content |
+| feat/report-evidence-and-coverage | dashboard/report-view.mjs | dbb7c39417d79da72fbc3b03d0c702b995af6b60 | a0cf9f6a38adfc4268731ea6a349b297992fb056 | different content |
+| feat/report-evidence-and-coverage | dashboard/report.html | b6599a02ed847f7272cf5acd2464213844e71521 | 005b858853b2f7db3b5e3b6b05f1f6f6d086aa82 | different content |
+| feat/report-evidence-and-coverage | dashboard/server.mjs | 81be2f6c4abdbfb8e45ec3c83688602abf0a963e | 5f0818c914897eae925b20daf889b06d83ad21e0 | different content |
+| feat/report-evidence-and-coverage | scripts/check-p0-browser.mjs | 11c4003b285ca76922a053274f815e3134f1c5c6 | 11c4003b285ca76922a053274f815e3134f1c5c6 | identical |
+| feat/report-evidence-and-coverage | scripts/check-pages-fixture.mjs | efa82f548cf135f7c6a9cc464b017ffd0bce7e1e | efa82f548cf135f7c6a9cc464b017ffd0bce7e1e | identical |
+| feat/report-evidence-and-coverage | scripts/check-report-excellence.mjs | 9a0b40d5addcfeb7ac30568110b391ba0dcb76af | 9a0b40d5addcfeb7ac30568110b391ba0dcb76af | identical |
+| feat/report-evidence-and-coverage | scripts/run-client-audit.mjs | 793c63941e0fed8b467229d01c10d31bcb334a0b | 13a3db06fec8198fe4d0ba6179c5fc699e2240bc | different content |
+| feat/report-evidence-and-coverage | scripts/verify-p0.mjs | 77718d163f4e4b840a9ee3b29352b0a985e201cd | 77718d163f4e4b840a9ee3b29352b0a985e201cd | identical |
+| feat/tb-024-prod-readonly | lib/prod-guard.cjs | bc5996080522c4bdf13b3890b82f51d3b4bcf82c | bc5996080522c4bdf13b3890b82f51d3b4bcf82c | identical |
+| feat/tb-053-client-onboarding-preset | config/qa.targets.staging.example.json | 5b2354988662f9aaec20f9771c5d3607bb500824 | 5b2354988662f9aaec20f9771c5d3607bb500824 | identical |
+| feat/tb-053-client-onboarding-preset | docs/CLIENT_ONBOARDING.md | 1db1c51c4b2cb202e8c040944218e6ebc77df150 | 1db1c51c4b2cb202e8c040944218e6ebc77df150 | identical |
+| feat/tb-053-client-onboarding-preset | scripts/run-staging-check.mjs | 2a40379f30ddb1477d1d1643e11bbf0717a6843c | 2a40379f30ddb1477d1d1643e11bbf0717a6843c | identical |
+Identical content requires no import. Different content requires semantic diff; branch-only path requires review. No tests run.
