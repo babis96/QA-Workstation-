@@ -7,7 +7,11 @@ import delivery from '../lib/qbe-delivery.cjs';
 import storeModule from '../lib/qbe-store.cjs';
 import privatePath from '../lib/qbe-private-path.cjs';
 
-const [input, site, destination, notes] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const langArgs = args.filter(a => a.startsWith('--lang='));
+const language = langArgs[0]?.slice(7) ?? process.env.QA_REPORT_LANG ?? 'el';
+if (langArgs.length > 1 || !['el','en'].includes(language)) throw Error('Report language must be el or en');
+const [input, site, destination, notes] = args.filter(a => !a.startsWith('--lang='));
 if (!input || !site?.trim() || !destination) throw Error('Usage: npm run client-report -- results.json "Site name" new-folder');
 privatePath.assertPrivatePath(path.resolve(destination));
 const policy=JSON.parse(fs.readFileSync(privatePath.assertPrivatePath(process.env.QBE_LOCAL_POLICY),'utf8'));
@@ -17,7 +21,7 @@ const dest = privatePath.assertPrivatePath(path.resolve(destination));
 const lock = dest + '.qa-lock';
 const pending=privatePath.assertPrivatePath(dest+'.pending');
 const publish=process.env.QBE_PUBLISH_APPROVED==='1';
-const env = { ...process.env, QA_REPORT_SITE: site };
+const env = { ...process.env, QA_REPORT_SITE: site, QA_REPORT_LANG: language };
 delete env.QA_MANUAL_FILE;
 if (notes) env.QA_MANUAL_FILE = path.resolve(notes);
 delete env.GITHUB_OUTPUT;
@@ -68,7 +72,7 @@ try {
   stage = fs.mkdtempSync(path.join(path.dirname(dest), '.qa-export-'));
   fs.chmodSync(stage, 0o700);
   fs.copyFileSync(input, path.join(stage, 'results.json'));
-  fs.copyFileSync(path.join(root, 'dashboard.template.html'), path.join(stage, 'dashboard.template.html'));
+  fs.copyFileSync(path.join(root, language === 'en' ? 'dashboard.en.template.html' : 'dashboard.template.html'), path.join(stage, 'dashboard.template.html'));
   for (const script of ['dashboard.mjs', 'report-pdf.mjs']) {
     execFileSync(process.execPath, [path.join(root, script)], { cwd: stage, env, stdio: 'inherit', timeout: 120000 });
   }
@@ -85,7 +89,7 @@ try {
     const fd = fs.openSync(target,'r+'); try { fs.fsyncSync(fd); } finally { fs.closeSync(fd); }
     files[file] = sha(target);
   }
-  fs.writeFileSync(path.join(output,'receipt.json'), JSON.stringify({ version:1, scope:policy.scope, scopeDigest, site, run:sha(path.join(stage,'results.json')), files },null,2), {mode:0o600,flag:'wx'});
+  fs.writeFileSync(path.join(output,'receipt.json'), JSON.stringify({ version:1, scope:policy.scope, scopeDigest, site, language, run:sha(path.join(stage,'results.json')), files },null,2), {mode:0o600,flag:'wx'});
   if (exists(dest)) throw Error('Ο φάκελος παράδοσης υπάρχει ήδη.');
   // Same-filesystem directory rename publishes the completed package in one operation.
   fs.renameSync(output,pending);
