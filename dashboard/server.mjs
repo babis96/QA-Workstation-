@@ -1,6 +1,7 @@
 ﻿import crypto from 'node:crypto';
 import { recordManualQa } from '../scripts/record-manual-qa.mjs';
 import { loadTestPlans } from '../scripts/test-plans.mjs';
+import {readOperatorQueue} from './onboarding-view.mjs';
 import { buildPortalView } from '../scripts/build-portal-view.mjs';
 import { listScheduledClients } from '../scripts/run-scheduler.mjs';
 import { validSlug } from './report-contract.mjs';
@@ -85,6 +86,11 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
     res.end(html);
     return;
+  }
+  if(url.pathname==='/api/operator/onboarding'&&req.method==='GET'){
+    res.setHeader('Cache-Control','no-store');
+    if(!['127.0.0.1','::1','::ffff:127.0.0.1'].includes(req.socket.remoteAddress)||!/^127\\.0\\.0\\.1(?::\\d+)?$/.test(req.headers.host||'')||req.headers['sec-fetch-site']==='cross-site')return json(res,403,{error:'local_operator_only'});
+    try{const result=readOperatorQueue(process.env.QBE_LOCAL_POLICY);return json(res,result?200:404,result??{error:'no_onboarding'});}catch{return json(res,503,{error:'operator_policy_unavailable'});}
   }
   if (url.pathname === '/portal/onboarding.html' || url.pathname === '/portal/operator-queue.html') { const f=path.join(process.cwd(),url.pathname.slice(1)); if(fs.existsSync(f)){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});return res.end(fs.readFileSync(f));} res.writeHead(404);return res.end('Not found'); }
   if (url.pathname === '/api/brand') {
