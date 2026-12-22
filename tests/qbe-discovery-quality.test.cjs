@@ -1,0 +1,20 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const {archiveCandidate,freshness}=require('../lib/qbe-discovery-quality.cjs');
+const {deduplicateDomains}=require('../lib/qbe-domain-intelligence.cjs');
+test('1000 synthetic domains, 100 labelled locale cases',()=>{
+ const suffixes=['gr','it','de','fr','uk'];
+ const countries=['GR','IT','DE','FR','GB'];
+ const urls=Array.from({length:1000},(_,i)=>'https://fixture-'+i+'.'+suffixes[i%5]);
+ const start=performance.now();
+ const results=urls.map(url=>archiveCandidate(url,'2025-01-01','2026-01-01'));
+ assert.equal(deduplicateDomains([...urls,...urls]).length,1000);
+ let correct=0;
+ for(let i=0;i<100;i++)if(results[i].countryHint===countries[i%5])correct++;
+ assert.equal(correct,100);
+ assert.ok(results.every(r=>r.status==='stale'&&r.storeOpen===null&&!r.liveAuthorized&&!r.contactAuthorized));
+ console.log(JSON.stringify({syntheticDomains:1000,labelled:100,correct,elapsedMs:performance.now()-start}));
+ assert.throws(()=>freshness('2025-02-30','2026-01-01'));
+ assert.throws(()=>freshness('2027-01-01','2026-01-01'));
+ assert.equal(archiveCandidate('https://example.org','2025-01-01','2025-01-02','<html lang="el">').languageHint,'el');
+});
