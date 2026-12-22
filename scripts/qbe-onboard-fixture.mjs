@@ -21,13 +21,19 @@ try{
  if(result.errors.length)exceptions.push({code:'preflight_failed',count:result.errors.length});
  if(result.warnings.length)exceptions.push({code:'preflight_review',count:result.warnings.length});
  let discoveryPassed=false;
+ let selectors={};
  if(!result.errors.length){
  try{
- await promisify(execFile)(process.execPath,[fileURLToPath(new URL('./discover-site.mjs',import.meta.url)),target.href],{timeout:90000,maxBuffer:1048576});
+ const {stdout}=await promisify(execFile)(process.execPath,[fileURLToPath(new URL('./discover-site.mjs',import.meta.url)),target.href,'--qbe-json'],{timeout:90000,maxBuffer:1048576});
+ const report=JSON.parse(stdout);
+ if(report.kind!=='qbe-selector-discovery-v1')throw Error('invalid_discovery_report');
+ selectors=report.selectors;
+ for(const field of report.missing)exceptions.push({code:'selector_missing',field});
+ exceptions.push({code:'selector_review_required'});
  discoveryPassed=true;
  }catch{exceptions.push({code:'selector_discovery_failed'});}
  }
- const record={preflightPassed:result.errors.length===0,discoveryPassed,exceptions,state:'operator_review_required',liveAuthorized:false,executionAuthorized:false};
+ const record={preflightPassed:result.errors.length===0,discoveryPassed,selectors,exceptions,state:'operator_review_required',liveAuthorized:false,executionAuthorized:false};
  store.saveOnboardingResult(policy.scope,record);
  console.log(JSON.stringify(record));
 }finally{store.close();}
