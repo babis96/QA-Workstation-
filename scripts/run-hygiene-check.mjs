@@ -1,3 +1,4 @@
+import { assertFixtureTarget } from '../lib/qbe-execution-gateway.mjs';
 import tls from 'node:tls';
 
 const target = process.argv[2] || '';
@@ -6,7 +7,7 @@ if (!target) {
   process.exit(1);
 }
 
-const u = new URL(target);
+const u = assertFixtureTarget(target);
 
 function checkSsl(hostname, port = 443) {
   return new Promise((resolve) => {
@@ -34,7 +35,7 @@ function checkSsl(hostname, port = 443) {
 async function checkSeo() {
   const start = Date.now();
   try {
-    const res = await fetch(u.origin, { signal: AbortSignal.timeout(7000) });
+    const res = await fetch(u.origin, { redirect: 'manual', signal: AbortSignal.timeout(7000) });
     const html = await res.text();
     const ms = Date.now() - start;
     const hasTitle = /<title[^>]*>[^<]+<\/title>/i.test(html);
@@ -43,8 +44,8 @@ async function checkSeo() {
     if (!hasTitle) missing.push('title');
     if (!hasDesc) missing.push('meta-description');
     const [robots, sitemap] = await Promise.all([
-      fetch(`${u.origin}/robots.txt`, { signal: AbortSignal.timeout(4000) }).then(r => r.ok).catch(() => false),
-      fetch(`${u.origin}/sitemap.xml`, { signal: AbortSignal.timeout(4000) }).then(r => r.ok).catch(() => false)
+      fetch(`${u.origin}/robots.txt`, { redirect: 'manual', signal: AbortSignal.timeout(4000) }).then(r => r.ok).catch(() => false),
+      fetch(`${u.origin}/sitemap.xml`, { redirect: 'manual', signal: AbortSignal.timeout(4000) }).then(r => r.ok).catch(() => false)
     ]);
     if (!robots) missing.push('robots.txt');
     if (!sitemap) missing.push('sitemap.xml');
