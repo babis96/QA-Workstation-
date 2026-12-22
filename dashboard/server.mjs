@@ -1,4 +1,4 @@
-import crypto from 'node:crypto';
+﻿import crypto from 'node:crypto';
 import { recordManualQa } from '../scripts/record-manual-qa.mjs';
 import { loadTestPlans } from '../scripts/test-plans.mjs';
 import { buildPortalView } from '../scripts/build-portal-view.mjs';
@@ -86,6 +86,7 @@ const server = http.createServer((req, res) => {
     res.end(html);
     return;
   }
+  if (url.pathname === '/portal/onboarding.html' || url.pathname === '/portal/operator-queue.html') { const f=path.join(process.cwd(),url.pathname.slice(1)); if(fs.existsSync(f)){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});return res.end(fs.readFileSync(f));} res.writeHead(404);return res.end('Not found'); }
   if (url.pathname === '/api/brand') {
     const bp = path.join(path.resolve(__dirname, '..'), 'brand.json');
     const brand = fs.existsSync(bp) ? JSON.parse(fs.readFileSync(bp, 'utf8')) : { name: 'QA Workstation', tagline: 'Independent Verification Suite', email: '', website: '', accent: '#2563eb', validityDays: 14 };
