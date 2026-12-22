@@ -9,6 +9,7 @@ import privatePath from '../lib/qbe-private-path.cjs';
 
 const [input, site, destination, notes] = process.argv.slice(2);
 if (!input || !site?.trim() || !destination) throw Error('Usage: npm run client-report -- results.json "Site name" new-folder');
+privatePath.assertPrivatePath(path.resolve(destination));
 const policy=JSON.parse(fs.readFileSync(privatePath.assertPrivatePath(process.env.QBE_LOCAL_POLICY),'utf8'));
 const scopeDigest=delivery.canonicalScopeDigest(JSON.parse(fs.readFileSync(privatePath.assertPrivatePath(policy.testScopePath),'utf8')));
 const root = fileURLToPath(new URL('../', import.meta.url));
