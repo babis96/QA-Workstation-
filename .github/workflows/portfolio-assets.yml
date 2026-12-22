@@ -16,8 +16,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api repos/${{ github.repository }}/actions/artifacts/17556599438/zip > /tmp/portfolio.zip
-          echo 'f8fbfb3b4a3c8179344109766c71063019388bf76a2ed549ef53f2bdb0c55226  /tmp/portfolio.zip' | sha256sum -c -
+          gh api repos/${{ github.repository }}/actions/artifacts/17560720644/zip > /tmp/portfolio.zip
+          echo 'd1b55d42aea8a070657a50815df7ce27980e6b5f05378373df51e152c7c332c2  /tmp/portfolio.zip' | sha256sum -c -
           unzip -q /tmp/portfolio.zip -d /tmp/certified
           python - <<'PY'
           import json,hashlib,pathlib
@@ -25,6 +25,10 @@ jobs:
           r=json.loads((p/'synthetic-receipt.json').read_text())
           assert r['synthetic'] is True and r['customerDelivery'] is False
           for n,h in r['files'].items(): assert hashlib.sha256((p/n).read_bytes()).hexdigest()==h
+          e=json.loads((p/'english/receipt.json').read_text())
+          assert e['language']=='en'
+          for n,h in e['files'].items(): assert hashlib.sha256((p/'english'/n).read_bytes()).hexdigest()==h
+          assert e['files']['report.pdf']=='13464067a2810ae122ea31c5dbddb2aff31cee957cd8611e95834884019b953f'
           PY
       - name: Render portfolio
         run: |
@@ -34,6 +38,9 @@ jobs:
           cp /tmp/certified/report.pdf portfolio/assets/synthetic-report.pdf
           cp /tmp/certified/synthetic-receipt.json portfolio/assets/
           pdftoppm -f 1 -l 3 -r 120 -png portfolio/assets/synthetic-report.pdf portfolio/assets/report-page
+          cp /tmp/certified/english/report.pdf portfolio/assets/synthetic-report-en.pdf
+          cp /tmp/certified/english/receipt.json portfolio/assets/receipt-en.json
+          pdftoppm -f 1 -l 3 -r 120 -png portfolio/assets/synthetic-report-en.pdf portfolio/assets/report-en-page
           rsvg-convert -w 1280 -h 769 portfolio/checkout-qa.svg > portfolio/assets/fiverr-cover.png
           python - <<'PY'
           import pathlib
