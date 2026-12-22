@@ -1945,3 +1945,28 @@ Pinned source inspected; assertions not executed. Adjacent evidence is explicitl
 | UEA-022 | lib/findings.cjs::coverage | check-ops: all skipped uncovered | Case-level risk and scope compiler | UEA-021 |
 | APQA-019 | lib/findings.cjs::coverage | check-ops: missing/uncovered | Separate production and synthetic coverage | APQA-006 |
 81/200 explicit rows cumulative.
+
+### Traceability tranche 5 — remaining production-specific requirements (19 rows)
+NEW/UNVERIFIED means the production-specific contract requires new development or validation; related legacy guards do not establish coverage. No direct assertion for these contracts established in inspected evidence. APQA-023/024/025 are real validation/release gates, not code-only tasks. Dependencies proposed.
+| TB | Existing implementation/assertion | Required work | Dependency |
+|---|---|---|---|
+| APQA-002 | NEW/UNVERIFIED; none established | Authority challenge and delegation | APQA-001 |
+| APQA-003 | NEW/UNVERIFIED; none established | Immutable scope manifest | APQA-002 |
+| APQA-004 | NEW/UNVERIFIED; none established | Prepayment coverage eligibility | APQA-003 |
+| APQA-007 | NEW/UNVERIFIED; none established | Isolated browser context and egress | APQA-005 |
+| APQA-008 | NEW/UNVERIFIED; none established | Cart side-effect eligibility | APQA-003 |
+| APQA-009 | NEW/UNVERIFIED; none established | Bounded cart mutation executor | APQA-008 |
+| APQA-010 | NEW/UNVERIFIED; none established | Own-cart cleanup and uncertainty handling | APQA-009 |
+| APQA-011 | NEW/UNVERIFIED; none established | Checkout side-effect eligibility | APQA-003 |
+| APQA-012 | NEW/UNVERIFIED; none established | Checkout observation boundary without submission | APQA-011 |
+| APQA-013 | NEW/UNVERIFIED; none established | Exact approved API read manifest and response privacy | APQA-005 |
+| APQA-015 | NEW/UNVERIFIED; none established | Production telemetry minimization and redaction | APQA-007 |
+| APQA-016 | NEW/UNVERIFIED; none established | Candidate rule extraction without inferred truth | UEA-018 |
+| APQA-017 | NEW/UNVERIFIED; none established | Adaptive merchant questionnaire | APQA-016 |
+| APQA-020 | NEW/UNVERIFIED; none established | Production versus fixture report separation | APQA-019 |
+| APQA-021 | NEW/UNVERIFIED; none established | Incident stop and notification workflow | APQA-014 |
+| APQA-022 | NEW/UNVERIFIED; none established | Synthetic side-effect benchmark | APQA-021 |
+| APQA-023 | NEW/UNVERIFIED; none established | Actual authorized production pilot | APQA-022 |
+| APQA-024 | NEW/UNVERIFIED; none established | Measured operator economics | APQA-023 |
+| APQA-025 | NEW/UNVERIFIED; none established | Production release approval | APQA-024 |
+100/200 explicit rows cumulative; APQA 25/25 represented. No runtime tests executed.
