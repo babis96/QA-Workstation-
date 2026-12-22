@@ -79,3 +79,10 @@ Baseline: a63d51162b5e4120578cfe2ba711329bd05e159c. Release decision: **NO GO**.
 
 ## Release gates
 G0 partial; G1 synthetic only; G2 default deny implemented, legal review pending; G3 full 20-order gate unverified; G4–G7 require real authorized customers and measured results. No paid services, outreach or production execution authorized.
+
+
+## Cross-branch evidence inventory — 2026-12-22
+
+72 branches enumerated. Design sources: QA_WORKSTATION_MASTER_TB.md on design/qa-workstation-master-tb; service TB 001–035, stabilization TB 059–068, REPORT-TB 001–030 and QA_BUSINESS_ENGINE_MASTER_DESIGN.md on integration/qa-unified-20261222. The latter contains the 200-ID reconciliation (QBE, ECJA, UEA, APQA, RIE); its dependency index is not runtime acceptance. Per-ID acceptance outside this QBE audit remains unverified. Historical eShop acceptance 14/15; TB-015 blocked on actual customer. Integrated CI 51178780637 at d12df1cc8bcc82ca1b4a0adcb9abf68b15d599bb: 116/116, zero skipped; financial evidence and PDF test 62 passed. This strengthens QBE-048–058 fixture evidence without promoting external readiness.
+
+Launch branch source: [L02 protocol](https://github.com/babis96/QA-Workstation-/blob/launch/first-paid-pilot/design/QA_L02_OPERATOR_REHEARSAL.md), [launch contract](https://github.com/babis96/QA-Workstation-/blob/launch/first-paid-pilot/design/QA_COMMERCIAL_LAUNCH.md). Existing [CI 51147782673](https://github.com/babis96/QA-Workstation-/actions/runs/51147782673) at db82f4a4f819f0f9caca6d3d158deffdce06cddf passed smoke, pilot negative gates, onboarding/preflight, checkout (28 pass/4 excluded clean; 17 detected faults/7 pass/8 skipped fault run), manual evidence, PDF/HTML extraction and synthetic artifact 17584414407. These are separate branch evidence, not proof of integration parity. No fresh run performed in this audit. L02 remains pending actual timed operator rehearsal, visual review, private delivery receipt/hash and simulated retest communication. Active time and direct cost unknown, not zero. L04 publication requires owner approval; L05–06 require actual customer. Do not equate fixture tests with commercial acceptance.
