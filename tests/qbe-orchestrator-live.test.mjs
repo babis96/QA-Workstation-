@@ -26,12 +26,15 @@ test('eight shards execute and shared network budget cannot be reused',{timeout:
  writeFileSync(policy,JSON.stringify({testScopePath,storePath:join(dir,'store.sqlite'),scope:{tenantId:'fixture',orderId:'order',runId:'run'},request:{requests:20,bytes:1000000,costCents:0,freeVerified:true},limits:{requests:140,bytes:7000000,active:1}}));
  const run=async(recurring=false)=>JSON.parse((await promisify(execFile)(process.execPath,['scripts/qbe-execute-fixture.mjs','http://127.0.0.1:'+server.address().port,...(recurring?['--recurring']:[])],{env:{...process.env,QBE_LOCAL_POLICY:policy,QA_PERF_MAX_P95_MS:'10000'},timeout:80000,maxBuffer:1048576})).stdout);
  try{
- const first=await run(true);
+ const tick=async()=>JSON.parse((await promisify(execFile)(process.execPath,['scripts/qbe-scheduler-tick.mjs'],{env:{...process.env,QBE_LOCAL_POLICY:policy,QA_PERF_MAX_P95_MS:'10000'},timeout:90000,maxBuffer:1048576})).stdout);
+ const scheduled=await tick();assert.equal(scheduled.status,'EXECUTED');
+ const first=scheduled.report;
  assert.equal(first.results.length,8);
  assert.deepEqual(first.results.map(r=>r.status),Array(8).fill('PASS'));
  assert.equal(first.customerCertified,false);
  assert.equal(first.complete,true);
  const before=hits;
+ assert.equal((await tick()).status,'IDLE');
  await assert.rejects(run(true));
  assert.equal(hits,before);
  const second=await run();
