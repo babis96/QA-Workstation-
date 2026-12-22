@@ -37,7 +37,7 @@ try {
     const target = path.join(output,file);
     fs.copyFileSync(source,target,fs.constants.COPYFILE_EXCL);
     fs.chmodSync(target,0o600);
-    const fd = fs.openSync(target,'r'); try { fs.fsyncSync(fd); } finally { fs.closeSync(fd); }
+    const fd = fs.openSync(target,'r+'); try { fs.fsyncSync(fd); } finally { fs.closeSync(fd); }
     files[file] = sha(target);
   }
   fs.writeFileSync(path.join(output,'receipt.json'), JSON.stringify({ version:1, site, run:sha(path.join(stage,'results.json')), files },null,2), {mode:0o600,flag:'wx'});
