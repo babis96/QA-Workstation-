@@ -1718,3 +1718,14 @@ run-ops-pipeline.mjs has 11 explicit steps; none names the seven legacy verifica
 - verify-client-report: no literal target reference
 - check-extra: no literal target reference
 Confirmed source issue: qa-gates.yml accepts exit 2 and logs `(GO)` although pipeline defines exit 2 as INCOMPLETE. Correct label and separate technical CI success from commercial readiness in future Gate A. report-regression.yml has suspicious extra indented `node scripts/run-ops-pipeline.mjs` following a scalar run; validate YAML and actual execution before relying on it. No execution performed. Indirect transitive coverage not fully proven; do not mark seven scripts as absent or covered until remaining call graph checked.
+
+### Pass 2U — semantic review 25–30
+| Branch/path | Disposition | Acceptance linkage |
+|---|---|---|
+| feat/package-3-dashboard / dashboard/server.mjs | Main binds retest to run ID and adds plan/manual/portal routes. Plan route regex permits dot segments and uses cwd engagements instead of configured root; verify traversal, tenant isolation, request size, atomic writes and authorization before reuse. | QBE isolation, RIE review/retest; verify-server-wiring candidate |
+| feat/package-4-api-qa / .github/workflows/qa-gates.yml | Older strict exit handling differs from main accepting 2; retain incomplete as distinct status, fix misleading GO log already recorded 2T. | Gate A |
+| same / dashboard/index.html | Main adds control panel; minified UI diff partial, targeted browser regression needed. | QBE operator desk |
+| same / dashboard/server.mjs | Same visible route changes as pair 25; same security acceptance requirements, no separate implementation. | QBE isolation/RIE retest |
+| same / scripts/run-api-contracts.mjs | Main adds mutation policy, parameter bindings and required/optional skip accounting. Redundant second guard tests original unresolved path even after substitution, potentially skips successfully bound paths. Test resolved parameter, missing parameter, required skip, prohibited writes, redirect and exact origin. Do not restore older unguarded fetch. | ECJA API, APQA approved read; run-api-contracts.mjs and check-ops-lib-contracts.mjs candidate |
+| feat/qa-workstation-v2 / lib/gate-runner.mjs | Main combines caller abort and timeout and adds execute(command,args,{cwd,env,deadline,signal}) with process-tree cancellation and exit 124/130. Test already-aborted, timeout with caller signal, child spawn error and cancellation race on Windows/Linux. | QBE runner, APQA limits; verify-hardening candidate |
+30/88 reviewed. No tests run; findings are source-review candidates, not demonstrated exploits or runtime failures.
