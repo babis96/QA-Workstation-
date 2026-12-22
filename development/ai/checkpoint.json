@@ -1,10 +1,29 @@
 {
+  "accepted": {
+    "CP-002": {
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "provider": "kilo",
+      "qa": "isolated-pass",
+      "repaired_from_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "sha256": "4885e5c7cf514dab1a00e1b7780d1edece51feb9a54b3972b3d1631c51e69994"
+    }
+  },
   "calls": {
     "kilo": [
-      1797983603.892568
+      1797983603.892568,
+      1797983644.809416
     ]
   },
   "event_ledger": {
+    "04db5866d7d1ec4eb37213724677262093911417f31811a2eba9cc7b9e65b1a4": {
+      "at": "2026-12-22T23:54:04.441812+00:00",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "previous_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "provider": "kilo",
+      "role": "repair",
+      "status": "candidate-pass",
+      "task": "CP-002"
+    },
     "a0652a8809cb1975a6c5863ebe7588f3c45a19c8e28a252fa5ef90ee3444b268": {
       "at": "2026-12-22T23:53:23.577044+00:00",
       "candidate_sha256": "ee5d754585486f339a66f211d3deb79a2ec0df58aa280d494f9c1b8a40bf0b73",
@@ -28,10 +47,19 @@
       "provider": "kilo",
       "status": "candidate-failed-isolated-qa",
       "task": "CP-002"
+    },
+    {
+      "at": "2026-12-22T23:54:04.441812+00:00",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "previous_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "provider": "kilo",
+      "role": "repair",
+      "status": "candidate-pass",
+      "task": "CP-002"
     }
   ],
   "feedback": {
-    "CP-002": "candidate-failed-isolated-qa"
+    "CP-002": "candidate-pass"
   },
   "model_stats": {
     "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
@@ -40,16 +68,14 @@
       "statuses": {
         "candidate-failed-isolated-qa": 1
       }
+    },
+    "nvidia/nemotron-3-ultra-550b-a55b:free": {
+      "attempts": 1,
+      "passed": 1,
+      "statuses": {
+        "candidate-pass": 1
+      }
     }
   },
-  "repairs": {
-    "CP-002": {
-      "candidate_sha256": "ee5d754585486f339a66f211d3deb79a2ec0df58aa280d494f9c1b8a40bf0b73",
-      "checks": [
-        "Tests.test_invalid"
-      ],
-      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-      "source": "def discover_selectors(elements):\n    \"\"\"Discover selectors grouped by role.\n\n    Args:\n        elements: list of dicts, each with 'selector' (str) and 'role' (str).\n\n    Returns:\n        dict with keys 'search','product','cart','checkout','unknown', each mapping to a list of distinct nonempty selectors in input order.\n\n    Raises:\n        ValueError: if any element is malformed.\n    \"\"\"\n    known_roles = {'search', 'product', 'cart', 'checkout'}\n\n    # Initialise result containers\n    result = {role: [] for role in known_roles}\n    result['unknown'] = []\n\n    # Track seen selectors to ensure distinctness while preserving order\n    seen = {role: set() for role in known_roles}\n    seen_unknown = set()\n\n    for idx, elem in enumerate(elements):\n        # Validate structure\n        if not isinstance(elem, dict):\n            raise ValueError(f\"Element at index {idx} is not a dictionary\")\n        if 'selector' not in elem or 'role' not in elem:\n            raise ValueError(f\"Element at index {idx} missing 'selector' or 'role'\")\n        selector = elem['selector']\n        role = elem['role']\n\n        if not isinstance(selector, str) or not isinstance(role, str):\n            raise ValueError(f\"Element at index {idx} has non-string 'selector' or 'role'\")\n        if selector.strip() == '':\n            raise ValueError(f\"Element at index {idx} has empty selector\")\n        if role.strip() == '':\n            raise ValueError(f\"Element at index {idx} has empty role\")\n\n        # Collect selectors\n        if role in known_roles:\n            if selector not in seen[role]:\n                seen[role].add(selector)\n                result[role].append(selector)\n        else:\n            if selector not in seen_unknown:\n                seen_unknown.add(selector)\n                result['unknown'].append(selector)\n\n    return result\n"
-    }
-  }
+  "repairs": {}
 }
