@@ -1383,3 +1383,20 @@ Compare paths are not proof of unique code. No tests run.
 | feat/tb-044-visual-diff | diverged | 1/124 | scripts/run-visual-diff.mjs |
 | feat/tb-045-ai-eval-gate | diverged | 1/124 | scripts/run-ai-eval-gate.mjs |
 Compare paths are not proof of unique code. No tests run.
+
+### Pass 2E — next pinned comparisons
+| Branch | Relation | Ahead/behind | Changed paths |
+|---|---|---|---|
+| feat/tb-046-evidence-report | diverged | 1/122 | scripts/build-evidence-report.mjs |
+| feat/tb-048-live-api-perf-artifacts | diverged | 1/115 | lib/api-contract.cjs, scripts/run-api-contracts.mjs, scripts/run-perf-budget.mjs |
+| feat/tb-049-security-headers-and-ai-fixtures | diverged | 2/115 | fixtures/ai-eval-cases.json, lib/security-headers.cjs, scripts/run-ai-eval-gate.mjs |
+| feat/tb-050-pipeline-artifacts-and-headers | diverged | 2/109 | scripts/build-evidence-report.mjs, scripts/run-ops-pipeline.mjs |
+| feat/tb-051-ci-workflow-and-verify | diverged | 2/103 | .github/workflows/qa-gates.yml |
+| feat/tb-051-workflow-only | diverged | 5/92 | .gitignore, scripts/init-visual-baseline.mjs, scripts/intake-client.mjs, scripts/run-client-audit.mjs |
+| feat/tb-052-unit-tests-and-verify | diverged | 2/103 | .github/workflows/qa-gates.yml, tests/gates.test.mjs |
+| feat/tb-054-final-audit-and-cleanup | diverged | 1/112 | docs/RELEASE_GATES.md |
+| feat/tb-055-post-merge-verify-and-summary | diverged | 1/112 | scripts/verify-release-readiness.mjs |
+| feat/tb-056-client-handoff-package | diverged | 1/112 | scripts/build-client-handoff.mjs |
+| feat/tb-057-local-control-panel | diverged | 1/105 | scripts/serve-control-panel.mjs, ui/index.html |
+| feat/tb-058-secrets-stripe-rules | diverged | 3/99 | scripts/check-secrets.mjs |
+Compare paths are not proof of unique code. No tests run.
