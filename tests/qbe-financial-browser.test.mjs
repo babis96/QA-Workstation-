@@ -12,16 +12,20 @@ const {openStore}=require('../lib/qbe-store.cjs');
 const {runReservedClient}=require('../lib/client-scheduler.cjs');
 import {chromium,firefox,webkit} from 'playwright';
 import {generateShippingBoundaryCases,computeFixtureInvoice} from '../lib/onboarding/pricing-rules.mjs';
+import {planOrderFinancialCases} from '../lib/onboarding/order-financial-plan.mjs';
 import {compareFinancialEvidence} from '../lib/onboarding/financial-evidence.mjs';
 import {installFixtureBrowserGuard} from '../lib/qbe-execution-gateway.mjs';
 for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
  test(name+' fixture financial UI/API boundaries', {timeout:180000},async()=>{
+ const rules=process.env.QBE_ORDER_FINANCIAL_RULES?JSON.parse(process.env.QBE_ORDER_FINANCIAL_RULES):null;
+ const dynamic=rules?planOrderFinancialCases(rules):null;
  const server=http.createServer((req,res)=>{
  const u=new URL(req.url,'http://127.0.0.1');
  const subtotal=Number(u.searchParams.get('subtotal'))*Number(u.searchParams.get('qty')||1);
  const net=subtotal-Math.round(subtotal*Number(u.searchParams.get('coupon')||0)/100);
  const vat=Math.round(net*Number(u.searchParams.get('vat')||0)/100);
- const shipping=net<5000?400:0;
+ const basis=rules?.shippingBasis==='before-discount'?subtotal:net;
+ const shipping=basis<(rules?.freeShippingThresholdCents??5000)?(rules?.shippingCents??400):0;
  const total=net+shipping+vat;
  const fault=u.searchParams.get('fault');
  if(u.pathname==='/api'){res.setHeader('content-type','application/json');res.end(JSON.stringify({shipping,total:total+(['api','both'].includes(fault)?1:0),vat}));}
@@ -42,6 +46,15 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
  const context=await browser.newContext({serviceWorkers:'block'});
  await installFixtureBrowserGuard(context,target,request,()=>store.isExecutionStopped());
  const page=await context.newPage();
+ if(dynamic){
+ for(const c of dynamic.cases){
+ const query='?subtotal='+rules.unitCents+'&qty='+c.quantity+'&coupon='+c.discountPercent+'&vat='+rules.vatPercent;
+ await page.goto(target+'/'+query);
+ const api=await page.evaluate(async q=>(await fetch('/api'+q)).json(),query);
+ const ui=Object.fromEntries(await Promise.all(['shipping','total','vat'].map(async field=>[field,Number(await page.locator('#'+field).textContent())])));
+ assert.deepEqual(compareFinancialEvidence({ui,api,expected:c.expected}),[]);
+ }
+ }else{
  for(const c of generateShippingBoundaryCases()){
  await page.goto(target+'/?subtotal='+c.afterDiscountCents);
  const api=await page.evaluate(async n=>(await fetch('/api?subtotal='+n)).json(),c.afterDiscountCents);
@@ -57,7 +70,8 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
  assert.deepEqual(api,{shipping:expected.appliedShippingCents,total:expected.totalCents,vat:expected.vatCents});
  for(const field of ['shipping','total','vat'])assert.equal(Number(await page.locator('#'+field).textContent()),api[field]);
  }
- if(!policy){
+ }
+ if(!policy&&!dynamic){
  for(const fault of ['ui','api','both']){
  const query='?subtotal=5000&fault='+fault;
  await page.goto(target+'/'+query);
@@ -73,7 +87,7 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
  }finally{if(browser){await browser.close();browser=null;}}
  }});
  assert.equal(outcome.status,'EXECUTED');
- if(!policy&&name==='chromium'){
+ if(!policy&&!dynamic&&name==='chromium'){
  const input=path.join(dir,'results.json'),policyPath=path.join(dir,'report-policy.json'),testScopePath=path.join(dir,'scope.json');
  fs.writeFileSync(input,JSON.stringify({stats:{startTime:new Date().toISOString(),unexpected:pricingSpecs.length},suites:[{title:'Synthetic financial',specs:pricingSpecs}]}));
  fs.writeFileSync(testScopePath,JSON.stringify({target,currency:'EUR'}));
