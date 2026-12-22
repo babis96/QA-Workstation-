@@ -92,6 +92,7 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
  }finally{if(browser){await browser.close();browser=null;}}
  }});
  assert.equal(outcome.status,'EXECUTED');
+ if(policy&&dynamic)console.log('QBE_FINANCIAL_EVIDENCE '+JSON.stringify({browser:name,specs:pricingSpecs,uncovered:dynamic.uncovered}));
  if(!policy&&name==='chromium'){
  const input=path.join(dir,'results.json'),policyPath=path.join(dir,'report-policy.json'),testScopePath=path.join(dir,'scope.json');
  fs.writeFileSync(input,JSON.stringify({stats:{startTime:new Date().toISOString(),unexpected:dynamic?0:pricingSpecs.length},suites:[{title:'Synthetic financial',specs:pricingSpecs}]}));
