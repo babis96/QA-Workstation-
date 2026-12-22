@@ -8,7 +8,10 @@ import storeModule from '../lib/qbe-store.cjs';
 import privatePath from '../lib/qbe-private-path.cjs';
 const target=assertFixtureTarget(process.argv[2]).href;
 const policy=JSON.parse(fs.readFileSync(privatePath.assertPrivatePath(process.env.QBE_LOCAL_POLICY),'utf8'));
-if(policy.marketplaceIntakePath||policy.marketplaceSitesPath){
+const scopeStore=storeModule.openStore(policy.storePath);
+let storedOnboarding;
+try{storedOnboarding=scopeStore.getOnboardingResult(policy.scope);}finally{scopeStore.close();}
+if(storedOnboarding?.intake||policy.marketplaceIntakePath||policy.marketplaceSitesPath){
  if(!policy.marketplaceIntakePath||!policy.marketplaceSitesPath||!policy.testScopePath)throw Error('marketplace_scope_required');
  const read=p=>JSON.parse(fs.readFileSync(privatePath.assertPrivatePath(p),'utf8'));
  const intake=read(policy.marketplaceIntakePath),cfg=read(policy.marketplaceSitesPath),execution=read(policy.testScopePath);
