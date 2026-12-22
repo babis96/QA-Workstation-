@@ -1729,3 +1729,14 @@ Confirmed source issue: qa-gates.yml accepts exit 2 and logs `(GO)` although pip
 | same / scripts/run-api-contracts.mjs | Main adds mutation policy, parameter bindings and required/optional skip accounting. Redundant second guard tests original unresolved path even after substitution, potentially skips successfully bound paths. Test resolved parameter, missing parameter, required skip, prohibited writes, redirect and exact origin. Do not restore older unguarded fetch. | ECJA API, APQA approved read; run-api-contracts.mjs and check-ops-lib-contracts.mjs candidate |
 | feat/qa-workstation-v2 / lib/gate-runner.mjs | Main combines caller abort and timeout and adds execute(command,args,{cwd,env,deadline,signal}) with process-tree cancellation and exit 124/130. Test already-aborted, timeout with caller signal, child spawn error and cancellation race on Windows/Linux. | QBE runner, APQA limits; verify-hardening candidate |
 30/88 reviewed. No tests run; findings are source-review candidates, not demonstrated exploits or runtime failures.
+
+### Pass 2V — semantic review 31–36
+| Branch/path | Disposition | Acceptance linkage |
+|---|---|---|
+| feat/qa-workstation-v2 / qa.ps1 | Main delegates to qa-hub.mjs, adds preview/retest, explicit Apply, timeout and cancel; removes automatic clipboard. Preserve. | QBE operator workflow; check-hub.mjs candidate; exit propagation and dry-run |
+| feat/tb-019-client-schedule / lib/client-scheduler.cjs | Main adds getLockPath/acquireClientLock/releaseClientLock. Check-then-write without exclusive creation creates race candidate; stale replacement and release lack ownership proof in visible code. Require concurrent acquisition and stale-owner release fixtures. | QBE recurring scheduler, Gate A; check-ops-lib-contracts candidate |
+| feat/tb-020-client-secrets / lib/client-secrets.cjs | Main adds toEpochMs and numeric/Date expiry handling; preserve. Invalid supplied clock falls back to wall time; test invalid expiry and deterministic boundary. | QBE secrets, APQA authorization; check-secrets candidate |
+| feat/tb-032-client-portal / lib/client-portal.cjs | Main adds exportBugsForTracker and secret pattern checks. Missing bug.clientId is accepted in visible filter; require explicit tenant binding or proven trusted input. Regex is not sufficient privacy proof. | RIE delivery, QBE portal; cross-tenant and secret canaries |
+| feat/tb-036-ci-wiring / .github/workflows/report-regression.yml | Old check-ops-lib-contracts replaced by run-ops-pipeline, which explicitly includes that check; actual YAML validity remains open (2T). | Gate A |
+| feat/tb-038-039-ci-wiring / package.json | Main updates axe dependency and adds playwright; retain current dependency set subject to lockfile and runtime verification. | ECJA accessibility/browser; check-journey-a11y candidate |
+36/88 reviewed. Source review only; no tests executed. No confirmed branch-only executable capability in this batch.
