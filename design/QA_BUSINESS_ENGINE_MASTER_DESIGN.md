@@ -2030,3 +2030,19 @@ NEW/UNVERIFIED denotes the specified contract is not established by reviewed exe
 | UEA-039 | NEW/UNVERIFIED; none established | Adapter release gate | UEA-038 |
 | UEA-001 | NEW/UNVERIFIED; none established | Baseline inventory documented; symbol-level reconciliation remains partial | QBE-001 |
 148/200 cumulative; UEA 39/39 represented.
+
+### Traceability tranche 8 — sandbox, delivery and review (10 rows)
+Source and assertions inspected, not executed. Dependencies proposed.
+| TB | Existing symbol | Assertion | Gap/change | Dependency |
+|---|---|---|---|---|
+| QBE-045 | lib/client-secrets.cjs::resolveClientSecret | none inspected | Expiry and least privilege fixtures | QBE-004 |
+| QBE-049 | scripts/check-checkout.mjs::run | clean 28 pass/4 skip; faults 7 pass/17 fail/8 skip | Map actual cases to 121 IDs; API scope | UEA-021 |
+| QBE-053 | scripts/check-sandbox.mjs (top-level fixture) | 14 clean expected; redirectHits=0; faulty 8 unexpected | Separate approved sandbox grants | APQA-003 |
+| QBE-056 | lib/assisted-triage.cjs::proposeTriage | check-ops-lib-contracts: proposal not applied | Explicit screenshot and finding approval | RIE-031 |
+| QBE-057 | lib/client-portal.cjs::authorizePortalAccess | none inspected | Private delivery receipt acknowledgement | RIE-033 |
+| ECJA-014 | lib/assisted-triage.cjs::proposeTriage | proposal not applied | Bounded review desk | UEA-030 |
+| ECJA-016 | lib/client-portal.cjs::authorizePortalAccess | none inspected | Idempotent private delivery | RIE-038 |
+| RIE-030 | lib/assisted-triage.cjs::proposeTriage | proposal not applied; external AI ineligible | Review queue and human approval | RIE-031 |
+| QBE-067 | lib/assisted-triage.cjs::measureSuggestionErrorRate | none inspected | Exception-driven improvement backlog | UEA-030 |
+| RIE-001 | dashboard/report-view.mjs::renderReport; report-contract::evaluateReportContract | check-report-excellence: verdict and no overflow | Pinned baseline and remaining branch ambiguity | QBE-001 |
+158/200 cumulative.
