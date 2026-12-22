@@ -4,6 +4,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import {execFileSync} from 'node:child_process';
 import {randomUUID} from 'node:crypto';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
@@ -14,7 +15,7 @@ import {generateShippingBoundaryCases,computeFixtureInvoice} from '../lib/onboar
 import {compareFinancialEvidence} from '../lib/onboarding/financial-evidence.mjs';
 import {installFixtureBrowserGuard} from '../lib/qbe-execution-gateway.mjs';
 for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
- test(name+' fixture financial UI/API boundaries', {timeout:60000},async()=>{
+ test(name+' fixture financial UI/API boundaries', {timeout:180000},async()=>{
  const server=http.createServer((req,res)=>{
  const u=new URL(req.url,'http://127.0.0.1');
  const subtotal=Number(u.searchParams.get('subtotal'))*Number(u.searchParams.get('qty')||1);
@@ -32,6 +33,7 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
  const policy=process.env.QBE_SHARED_FIXTURE_POLICY?JSON.parse(fs.readFileSync(process.env.QBE_SHARED_FIXTURE_POLICY,'utf8')):null;
  const store=openStore(policy?.storePath??path.join(dir,'store.sqlite'));
  const request=policy?.request??{requests:20,bytes:100000,costCents:0,freeVerified:true};
+ const pricingSpecs=[];
  let browser;
  try{
  const outcome=await runReservedClient({store,scope:policy?.scope??{tenantId:'fixture',orderId:'financial',runId:name},token:randomUUID(),request,limits:policy?.limits??{requests:20,bytes:100000,active:1},execute:async()=>{
@@ -63,12 +65,27 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
  const ui=Object.fromEntries(await Promise.all(['shipping','total','vat'].map(async field=>[field,Number(await page.locator('#'+field).textContent())])));
  const expected={shipping:0,total:5000,vat:0};
  const findings=compareFinancialEvidence({ui,api,expected});
+ const rows=[{field:'net',expected:5000,ui:5000,api:5000},...Object.keys(expected).map(field=>({field,expected:expected[field],ui:ui[field],api:api[field]}))];
+ pricingSpecs.push({title:'Injected '+fault,tests:[{projectName:name,status:'unexpected',results:[{status:'failed',error:{message:'Synthetic amount mismatch'}}],annotations:[{type:'pricing',description:JSON.stringify({id:'injected-'+fault,rule:'Synthetic fixture: intentional amount discrepancy',quantity:1,sku:'fixture',rows})}]}]});
  assert.deepEqual(findings.map(f=>[f.field,f.source,f.deltaCents]),fault==='both'?[['total','ui',1],['total','api',1]]:[[ 'total',fault,1]]);
  }
  }
  }finally{if(browser){await browser.close();browser=null;}}
  }});
  assert.equal(outcome.status,'EXECUTED');
+ if(!policy&&name==='chromium'){
+ const input=path.join(dir,'results.json'),policyPath=path.join(dir,'report-policy.json'),testScopePath=path.join(dir,'scope.json');
+ fs.writeFileSync(input,JSON.stringify({stats:{startTime:new Date().toISOString(),unexpected:pricingSpecs.length},suites:[{title:'Synthetic financial',specs:pricingSpecs}]}));
+ fs.writeFileSync(testScopePath,JSON.stringify({target,currency:'EUR'}));
+ fs.writeFileSync(policyPath,JSON.stringify({scope:{tenantId:'fixture',orderId:'financial',runId:name},storePath:path.join(dir,'store.sqlite'),testScopePath}));
+ for(const language of ['el','en']){
+ const dest=path.join(dir,'report-'+language);
+ execFileSync(process.execPath,['scripts/client-report.mjs',input,'Synthetic financial',dest,'--lang='+language],{env:{...process.env,QBE_LOCAL_POLICY:policyPath,QBE_PUBLISH_APPROVED:'0'},timeout:60000});
+ const html=fs.readFileSync(path.join(dest+'.pending','index.html'),'utf8');
+ assert.match(html,/injected-both/);assert.match(html,/5001/);
+ const pdf=fs.readFileSync(path.join(dest+'.pending','report.pdf'));assert.equal(pdf.subarray(0,5).toString(),'%PDF-');
+ }
+ }
  }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));store.close();fs.rmSync(dir,{recursive:true,force:true});}
  });
 }
