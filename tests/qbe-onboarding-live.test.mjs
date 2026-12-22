@@ -37,6 +37,16 @@ test('orchestrator persists actual fixture runner outcomes',async()=>{
  await assert.rejects(invoke(),/QBE_INTAKE_RULE_MISMATCH/);assert.equal(hits,0);
  fs.writeFileSync(intakePath,JSON.stringify(valid));
  await invoke();
+ const execute=()=>promisify(execFile)(process.execPath,['scripts/qbe-execute-fixture.mjs',baseURL],{env:{...process.env,QBE_LOCAL_POLICY:policyPath},timeout:10000});
+ const before=hits;
+ await assert.rejects(execute(),/marketplace_scope_required/);
+ fs.writeFileSync(policyPath,JSON.stringify({...policy,scope:{...nextScope,runId:'bypass'}}));
+ await assert.rejects(execute(),/marketplace_scope_required/);
+ const testScopePath=path.join(dir,'execution.json');
+ fs.writeFileSync(testScopePath,JSON.stringify({target:baseURL+'/',intakeScopeDigest:'0'.repeat(64)}));
+ fs.writeFileSync(policyPath,JSON.stringify({...policy,scope:nextScope,testScopePath,marketplaceIntakePath:intakePath,marketplaceSitesPath:path.join(dir,'sites.json')}));
+ await assert.rejects(execute(),/marketplace_scope_digest_mismatch/);
+ assert.equal(hits,before);
  const s=openStore(storePath);
  try{const r=s.getOnboardingResult(nextScope);assert.equal(r.intake.state,'operator_review_required');assert.match(r.intakeScopeDigest,/^[a-f0-9]{64}$/);assert.equal(r.preflightPassed,true);assert.equal(r.discoveryPassed,true);assert.equal(r.executionAuthorized,false);assert.equal(s.getOnboardingResult({...scope,tenantId:'other'}),null);}finally{s.close();}
  }finally{await new Promise(r=>server.close(r));fs.rmSync(dir,{recursive:true,force:true});}
