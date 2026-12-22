@@ -3,13 +3,19 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import delivery from '../lib/qbe-delivery.cjs';
+import storeModule from '../lib/qbe-store.cjs';
 import privatePath from '../lib/qbe-private-path.cjs';
 
 const [input, site, destination, notes] = process.argv.slice(2);
 if (!input || !site?.trim() || !destination) throw Error('Usage: npm run client-report -- results.json "Site name" new-folder');
+const policy=JSON.parse(fs.readFileSync(privatePath.assertPrivatePath(process.env.QBE_LOCAL_POLICY),'utf8'));
+const scopeDigest=delivery.canonicalScopeDigest(JSON.parse(fs.readFileSync(privatePath.assertPrivatePath(policy.testScopePath),'utf8')));
 const root = fileURLToPath(new URL('../', import.meta.url));
 const dest = privatePath.assertPrivatePath(path.resolve(destination));
 const lock = dest + '.qa-lock';
+const pending=privatePath.assertPrivatePath(dest+'.pending');
+const publish=process.env.QBE_PUBLISH_APPROVED==='1';
 const env = { ...process.env, QA_REPORT_SITE: site };
 delete env.QA_MANUAL_FILE;
 if (notes) env.QA_MANUAL_FILE = path.resolve(notes);
@@ -21,6 +27,19 @@ if (exists(dest)) throw Error('Ο φάκελος παράδοσης υπάρχε
 fs.mkdirSync(lock, { mode: 0o700 });
 try {
   if (exists(dest)) throw Error('Ο φάκελος παράδοσης υπάρχει ήδη.');
+  if(publish){
+    const store=storeModule.openStore(policy.storePath);
+    try{
+      const digest=delivery.requireApproval(store,policy.scope,pending);
+      const manifest=JSON.parse(fs.readFileSync(path.join(pending,'receipt.json'),'utf8'));
+      if(manifest.scopeDigest!==scopeDigest||JSON.stringify(manifest.scope)!==JSON.stringify(policy.scope))throw Error('delivery_scope_mismatch');
+      fs.renameSync(pending,dest);
+      try{store.recordDelivery(policy.scope,digest,scopeDigest);}
+      catch(e){fs.renameSync(dest,pending);throw e;}
+      console.log(dest);
+    }finally{store.close();}
+  }else{
+  if(exists(pending))throw Error('pending_delivery_exists');
   stage = fs.mkdtempSync(path.join(path.dirname(dest), '.qa-export-'));
   fs.chmodSync(stage, 0o700);
   fs.copyFileSync(input, path.join(stage, 'results.json'));
@@ -41,11 +60,12 @@ try {
     const fd = fs.openSync(target,'r+'); try { fs.fsyncSync(fd); } finally { fs.closeSync(fd); }
     files[file] = sha(target);
   }
-  fs.writeFileSync(path.join(output,'receipt.json'), JSON.stringify({ version:1, site, run:sha(path.join(stage,'results.json')), files },null,2), {mode:0o600,flag:'wx'});
+  fs.writeFileSync(path.join(output,'receipt.json'), JSON.stringify({ version:1, scope:policy.scope, scopeDigest, site, run:sha(path.join(stage,'results.json')), files },null,2), {mode:0o600,flag:'wx'});
   if (exists(dest)) throw Error('Ο φάκελος παράδοσης υπάρχει ήδη.');
   // Same-filesystem directory rename publishes the completed package in one operation.
-  fs.renameSync(output,dest);
-  console.log(dest);
+  fs.renameSync(output,pending);
+  console.log(JSON.stringify({state:'approval_required',path:pending,digest:delivery.inspectPackage(pending)}));
+  }
 } finally {
   if (stage) fs.rmSync(stage,{recursive:true,force:true});
   fs.rmdirSync(lock);
