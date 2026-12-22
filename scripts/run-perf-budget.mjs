@@ -1,4 +1,5 @@
-﻿import http from 'node:http';
+import {withReservedRunner} from '../lib/qbe-reserved-runner.mjs';
+import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -33,6 +34,7 @@ if (!url) {
 }
 
 try {
+  const run=async ({fetch:request})=>{
   const latencies = [];
   let errors = 0;
   let nextIdx = 0;
@@ -42,7 +44,7 @@ try {
       nextIdx += 1;
       const start = Date.now();
       try {
-        const res = await fetch(url);
+        const res = await request(url,{redirect:'manual',signal:AbortSignal.timeout(10000)});
         if (!res.ok) errors += 1;
       } catch {
         errors += 1;
@@ -82,7 +84,10 @@ try {
   }
 
   console.log(JSON.stringify(report, null, 2));
-  if (!passed) process.exit(1);
+  if (!passed) process.exitCode=1;
+  };
+  if(targetUrl) await withReservedRunner(url,run,{minimumRequests:totalRequests});
+  else await run({fetch});
 } finally {
   if (server) server.close();
 }
