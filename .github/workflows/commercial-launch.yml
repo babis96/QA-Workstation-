@@ -26,6 +26,13 @@ jobs:
           QA_CHECKOUT_EXPORT: ${{ runner.temp }}/synthetic-sample
       - name: Verify sample exists
         run: test -s "$RUNNER_TEMP/synthetic-sample/report.pdf" && test -s "$RUNNER_TEMP/synthetic-sample/index.html"
+      - name: Verify commercial report content
+        run: |
+          pdftotext "$RUNNER_TEMP/synthetic-sample/report.pdf" "$RUNNER_TEMP/report.txt"
+          grep -F 'Executive summary' "$RUNNER_TEMP/report.txt"
+          grep -F 'SYNTHETIC DEMO' "$RUNNER_TEMP/report.txt"
+          grep -F 'Προτεραιότητες διορθώσεων' "$RUNNER_TEMP/report.txt"
+          grep -F 'Τεχνικά logs' "$RUNNER_TEMP/report.txt"
       - uses: actions/upload-artifact@v4
         with:
           name: synthetic-qa-sample
