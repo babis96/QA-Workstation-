@@ -22,3 +22,10 @@ Evidence baseline: commit `86898411ed69f3494ab2f3f213dedaa76eee570f`, [GitHub Ac
 The dashboard's eShop roadmap has 15 milestones (including cross-browser and excluding the separately tracked CRM extension). With all technical gates certified this means 14/15 = 93%, not commercial readiness or a 100% guarantee that a client's site is defect-free. Keep PR #4 open until review. No external payment, form submission, paid API, or main-branch change is authorized by this record.
 
 The public regression uses standard `ubuntu-latest` runners. A failing matrix job does not cancel other gates. Re-run the regression after any relevant change; the linked evidence is specific to its commit.
+
+
+## Integrated business-engine checkpoint — 2026-12-22
+
+Evidence: commit `d12df1cc8bcc82ca1b4a0adcb9abf68b15d599bb`, [CI 51178780637](https://github.com/babis96/QA-Workstation-/actions/runs/51178780637), 116 passed, 0 failed, 0 skipped. Test 62 verifies three financial evidence payloads with two cases each, rejects missing financial report evidence, generates a pending PDF and checks extracted 124,28 and dynamic-1-0 plus scope receipt. TAP escaping repair restores evidence transfer. This is additional fixture evidence, not a rerun of all five historical gates or a customer acceptance.
+
+Next commercial gate: TB-015 remains open. Follow [QA_PILOT_PROTOCOL.md](QA_PILOT_PROTOCOL.md): obtain written consent and approved private staging, agree journeys and safe stop, execute privately, review/redact report, obtain developer reproduction, retest and owner coverage acknowledgement. Do not mark the pilot passed from synthetic evidence. The historical eShop milestone count remains 14/15; 116/116 is a separate regression metric.
