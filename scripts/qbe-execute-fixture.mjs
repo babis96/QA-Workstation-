@@ -10,7 +10,7 @@ const target=assertFixtureTarget(process.argv[2]).href;
 const policy=JSON.parse(fs.readFileSync(privatePath.assertPrivatePath(process.env.QBE_LOCAL_POLICY),'utf8'));
 const scopeStore=storeModule.openStore(policy.storePath);
 import {planOrderFinancialCases} from '../lib/onboarding/order-financial-plan.mjs';
-let marketplaceOrder,financialRules=null,financialPlan=null;
+let marketplaceOrder,financialRules=null,financialPlan=null,scopeDigest=null;
 try{marketplaceOrder=scopeStore.hasMarketplaceIntake(policy.scope);}finally{scopeStore.close();}
 if(marketplaceOrder||policy.marketplaceIntakePath||policy.marketplaceSitesPath){
  if(!policy.marketplaceIntakePath||!policy.marketplaceSitesPath||!policy.testScopePath)throw Error('marketplace_scope_required');
@@ -19,6 +19,7 @@ if(marketplaceOrder||policy.marketplaceIntakePath||policy.marketplaceSitesPath){
  const {default:delivery}=await import('../lib/qbe-delivery.cjs');
  const {default:marketplace}=await import('../lib/qbe-marketplace-intake.cjs');
  if(marketplace.reviewMarketplaceIntake(intake).state!=='operator_review_required'||cfg.sites?.length!==1||assertFixtureTarget(cfg.sites[0].baseURL).href!==target||execution.target!==target)throw Error('marketplace_scope_invalid');
+ scopeDigest=delivery.canonicalScopeDigest(execution);
  const digest=delivery.canonicalScopeDigest({intake,site:cfg.sites[0]});
  const bindingStore=storeModule.openStore(policy.storePath);
  try{const record=bindingStore.getOnboardingResult(policy.scope);if(!record?.preflightPassed||!record.discoveryPassed||record.intakeScopeDigest!==digest||execution.intakeScopeDigest!==digest)throw Error('marketplace_scope_digest_mismatch');
@@ -70,6 +71,6 @@ for(const shard of plan.plan.scheduled){
 }
 const complete=results.every(r=>r.status==='PASS')&&!plan.plan.partial;
 if(recurring)store.completeRecurring(policy.scope,complete?'PASS':'FAIL');
-console.log(JSON.stringify({mode:'fixture',liveAuthorized:false,results,uncovered:plan.plan.uncovered,customerCertified:false,financialPlan,financialEvidence,complete:results.every(r=>r.status==='PASS')&&!plan.plan.partial}));
+console.log(JSON.stringify({mode:'fixture',liveAuthorized:false,results,uncovered:plan.plan.uncovered,customerCertified:false,financialPlan,financialEvidence,scopeDigest,complete:results.every(r=>r.status==='PASS')&&!plan.plan.partial}));
 
 }finally{store?.close();}
