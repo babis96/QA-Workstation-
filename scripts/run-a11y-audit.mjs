@@ -1,4 +1,5 @@
-﻿import fs from 'node:fs';
+import {withReservedRunner} from '../lib/qbe-reserved-runner.mjs';
+import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
@@ -28,9 +29,11 @@ if (!targetUrl) {
 const { chromium } = await import('playwright');
 const { default: AxeBuilder } = await import('@axe-core/playwright');
 
+await withReservedRunner(targetUrl, async ({guard})=>{
 const browser = await chromium.launch();
 try {
-  const context = await browser.newContext();
+  const context = await browser.newContext({serviceWorkers:'block'});
+  await guard(context);
   const page = await context.newPage();
   await page.goto(targetUrl, { waitUntil: 'domcontentloaded', timeout: 20000 });
   const title = await page.title();
@@ -49,3 +52,5 @@ try {
 } finally {
   await browser.close();
 }
+
+});
