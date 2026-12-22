@@ -1,0 +1,18 @@
+name: QA Business Engine unit regressions
+on:
+  push:
+    branches: [implementation/qa-business-engine]
+  pull_request:
+    branches: [main, implementation/qa-business-engine]
+permissions:
+  contents: read
+jobs:
+  unit-regressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/gates.test.mjs
