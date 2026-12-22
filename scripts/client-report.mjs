@@ -71,7 +71,13 @@ try {
   if(exists(pending))throw Error('pending_delivery_exists');
   stage = fs.mkdtempSync(path.join(path.dirname(dest), '.qa-export-'));
   fs.chmodSync(stage, 0o700);
-  fs.copyFileSync(input, path.join(stage, 'results.json'));
+  const sourceResults=JSON.parse(fs.readFileSync(input,'utf8'));
+  if(sourceResults.mode==='fixture'&&Array.isArray(sourceResults.financialEvidence)){
+    if(sourceResults.customerCertified!==false||sourceResults.scopeDigest!==scopeDigest)throw Error('financial_report_scope_mismatch');
+    const specs=sourceResults.financialEvidence.flatMap(e=>e.specs);
+    if(!specs.length)throw Error('missing_financial_report_evidence');
+    fs.writeFileSync(path.join(stage,'results.json'),JSON.stringify({stats:{startTime:new Date().toISOString(),unexpected:specs.filter(s=>s.tests.some(t=>t.status==='unexpected')).length},suites:[{title:site+' · Synthetic financial fixture (not customer certification)',specs}]}));
+  }else fs.copyFileSync(input, path.join(stage, 'results.json'));
   fs.copyFileSync(path.join(root, language === 'en' ? 'dashboard.en.template.html' : 'dashboard.template.html'), path.join(stage, 'dashboard.template.html'));
   for (const script of ['dashboard.mjs', 'report-pdf.mjs']) {
     execFileSync(process.execPath, [path.join(root, script)], { cwd: stage, env, stdio: 'inherit', timeout: 120000 });
