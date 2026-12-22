@@ -29,7 +29,7 @@ test('orchestrator persists actual fixture runner outcomes',async()=>{
  assert.equal(blocked.state,'operator_review_required');assert.equal(blocked.intake.state,'needs_intake');
  const nextScope={...scope,runId:'completed-intake'};
  const policy=JSON.parse(fs.readFileSync(policyPath,'utf8'));fs.writeFileSync(policyPath,JSON.stringify({...policy,scope:nextScope}));assert.equal(hits,0);
- fs.writeFileSync(intakePath,JSON.stringify({stagingUrl:baseURL,allowedOrigins:[baseURL],authorizationReference:'fixture',authorizationExpiry:'2027-01-01',sku:'fixture',variant:'default',quantity:1,expectedSubtotal:'99',currency:'EUR',taxRule:'included',shippingRule:'none',couponRule:'none',safeStop:'before payment',testAccountRequired:false}));
+ fs.writeFileSync(intakePath,JSON.stringify({stagingUrl:baseURL,allowedOrigins:[baseURL],authorizationReference:'fixture',authorizationExpiry:'2027-01-01',sku:'fixture',variant:'default',quantity:1,expectedSubtotal:'99',currency:'EUR',taxRule:'excluded',shippingRule:'fixed',couponRule:'percent',safeStop:'before payment',testAccountRequired:false}));
  const valid=JSON.parse(fs.readFileSync(intakePath,'utf8'));
  valid.financialRules=JSON.parse(fs.readFileSync(path.join(dir,'sites.json'),'utf8')).sites[0].checkoutScope.journeys[0].businessRules.financialRules;
  fs.writeFileSync(intakePath,JSON.stringify({...valid,sku:'other'}));
