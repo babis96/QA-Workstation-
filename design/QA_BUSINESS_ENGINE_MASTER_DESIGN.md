@@ -1740,3 +1740,14 @@ Confirmed source issue: qa-gates.yml accepts exit 2 and logs `(GO)` although pip
 | feat/tb-036-ci-wiring / .github/workflows/report-regression.yml | Old check-ops-lib-contracts replaced by run-ops-pipeline, which explicitly includes that check; actual YAML validity remains open (2T). | Gate A |
 | feat/tb-038-039-ci-wiring / package.json | Main updates axe dependency and adds playwright; retain current dependency set subject to lockfile and runtime verification. | ECJA accessibility/browser; check-journey-a11y candidate |
 36/88 reviewed. Source review only; no tests executed. No confirmed branch-only executable capability in this batch.
+
+### Pass 2W — semantic review 37–42
+| Branch/path | Disposition | Acceptance linkage |
+|---|---|---|
+| feat/tb-038-039-ci-wiring / scripts/run-ops-pipeline.mjs | Main expands five steps to eleven, requires fault injection and trust snapshot, emits revision and structured summary. Preserve; enforce required skip as noncommercial-ready and bounded child execution. | QBE Gate A; check-fault-injection, check-ops-lib-contracts |
+| feat/tb-039-docs-hygiene / package.json | Same dependency changes as pair 36; retain main. | ECJA browser/a11y |
+| same / scripts/run-ops-pipeline.mjs | Same visible evolution as pair 37; no duplicate implementation. | Gate A |
+| feat/tb-040-api-contracts / lib/api-contract.cjs | Main extends validateContractResult with detectType, timeout/network errors, expectedTypes, expectedEnums and stack trace checks. Verify absent required fields, null/array, enum and malformed JSON; no full schema claim. | ECJA API, APQA approved read; check-ops-lib-contracts candidate |
+| same / qa.targets.example.json | No differing nonblank trimmed lines; formatting/order/encoding difference possible. No semantic difference established by this comparison. | API fixture contract; parse and compare canonical JSON before disposition |
+| same / scripts/run-api-contracts.mjs | Main retains local fixture mode and adds configurable target, timeout, manifest, bindings and mutation policy. Production hostname regex is not authority verification; require explicit scope and egress enforcement before commercial use. Duplicate parameter guard recorded 2U. | APQA scope, ECJA API; local self-test and negative permission fixtures |
+42/88 reviewed. No tests run; no source changes. Candidate reuse is not TB completion.
