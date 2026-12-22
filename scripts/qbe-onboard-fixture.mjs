@@ -10,7 +10,8 @@ const require=createRequire(import.meta.url);
 const {openStore}=require('../lib/qbe-store.cjs');
 const {assertPrivatePath}=require('../lib/qbe-private-path.cjs');
 const {canonicalScopeDigest}=require('../lib/qbe-delivery.cjs');
-let intakeScopeDigest=null;
+import {planOrderFinancialCases} from '../lib/onboarding/order-financial-plan.mjs';
+let intakeScopeDigest=null,financialPlan=null;
 const {reviewMarketplaceIntake}=require('../lib/qbe-marketplace-intake.cjs');
 const dir=assertPrivatePath(process.argv[2]);
 const intakePath=process.argv[3];
@@ -25,6 +26,11 @@ if(intake?.state==='operator_review_required'){
  if(!matches)throw Error('QBE_INTAKE_SCOPE_MISMATCH');
  const rules=journeys[0].businessRules;
  if(!rules||['taxRule','shippingRule','couponRule','safeStop','testAccountRequired'].some(k=>rules[k]!==intakeData[k]))throw Error('QBE_INTAKE_RULE_MISMATCH');
+ if(rules.financialRules){
+ const f=rules.financialRules;
+ if(f.currency!==intakeData.currency||f.maxQuantity!==intakeData.quantity||f.unitCents*intakeData.quantity!==Math.round(Number(intakeData.expectedSubtotal)*100))throw Error('QBE_FINANCIAL_SCOPE_MISMATCH');
+ financialPlan=planOrderFinancialCases(f);
+ }
  intakeScopeDigest=canonicalScopeDigest({intake:intakeData,site:cfg.sites[0]});
 }
 const policy=JSON.parse(fs.readFileSync(process.env.QBE_LOCAL_POLICY,'utf8'));
@@ -52,7 +58,7 @@ try{
  discoveryPassed=true;
  }catch{exceptions.push({code:'selector_discovery_failed'});}
  }
- const record={...(intake?{intake,intakeScopeDigest}:{}),preflightPassed:result.errors.length===0,discoveryPassed,selectors,exceptions,state:'operator_review_required',liveAuthorized:false,executionAuthorized:false};
+ const record={...(intake?{intake,intakeScopeDigest,...(financialPlan?{financialPlan}:{})}:{}),preflightPassed:result.errors.length===0,discoveryPassed,selectors,exceptions,state:'operator_review_required',liveAuthorized:false,executionAuthorized:false};
  store.saveOnboardingResult(policy.scope,record);
  console.log(JSON.stringify(record));
  }
