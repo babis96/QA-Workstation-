@@ -1751,3 +1751,14 @@ Confirmed source issue: qa-gates.yml accepts exit 2 and logs `(GO)` although pip
 | same / qa.targets.example.json | No differing nonblank trimmed lines; formatting/order/encoding difference possible. No semantic difference established by this comparison. | API fixture contract; parse and compare canonical JSON before disposition |
 | same / scripts/run-api-contracts.mjs | Main retains local fixture mode and adds configurable target, timeout, manifest, bindings and mutation policy. Production hostname regex is not authority verification; require explicit scope and egress enforcement before commercial use. Duplicate parameter guard recorded 2U. | APQA scope, ECJA API; local self-test and negative permission fixtures |
 42/88 reviewed. No tests run; no source changes. Candidate reuse is not TB completion.
+
+### Pass 2X — semantic review 43–48
+| Branch/path | Disposition | Acceptance linkage |
+|---|---|---|
+| feat/tb-041-playwright-smoke / scripts/run-playwright-smoke.mjs | Main replaces readiness stub with Chromium navigation, HTTP status, page errors and console collection. Console errors collected but not included in visible ok predicate; distinguish informational evidence from failure. Scope enforcement and browser matrix still required. | ECJA technical/browser; check-p0-browser candidate |
+| feat/tb-042-a11y-audit / scripts/run-a11y-audit.mjs | Main executes AxeBuilder with wcag2a/wcag2aa tags, reports counts and WARN. Extend node-level evidence and manual keyboard checks; no compliance certification. | ECJA accessibility; check-journey-a11y candidate |
+| feat/tb-043-perf-budget / scripts/run-perf-budget.mjs | Main adds worker concurrency and JSON output. Default concurrency 5 conflicts with APQA single concurrent host policy; production use must be disabled until scoped limits and input validation proven. | APQA traffic, ECJA performance; verify bounded concurrency and invalid numeric input |
+| feat/tb-044-visual-diff / scripts/run-visual-diff.mjs | Main permits QA_VISUAL_BASELINE_DIR override. Require tenant-bound canonical path and immutable reference. | RIE evidence, ECJA visual; verify-visual-tb-063 candidate |
+| feat/tb-045-ai-eval-gate / scripts/run-ai-eval-gate.mjs | Main externalizes fixtures and expands secret regex, adds JSON output. This is deterministic leak detection, not AI quality certification. | RIE privacy; secret canaries and malformed fixture tests |
+| feat/tb-046-evidence-report / scripts/build-evidence-report.mjs | Main consumes pipeline-proof read/decision instead of rerunning gates and mistaking exit zero for PASS. Preserves INCOMPLETE exit 2. Reuse summary provenance; validate Markdown escaping and tenant boundaries. | RIE coverage/release; pipeline proof fixtures |
+48/88 reviewed. No tests executed; source differences sampled, not complete behavioral equivalence. No code changes.
