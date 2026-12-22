@@ -6,7 +6,7 @@ const os=require('node:os');
 const {spawnSync}=require('node:child_process');
 const {openStore}=require('../lib/qbe-store.cjs');
 const {inspectPackage,canonicalScopeDigest}=require('../lib/qbe-delivery.cjs');
-test('real exporter produces PDF and requires approval before publication',{timeout:90000},()=>{
+for(const language of ['el','en']) test(`real ${language} exporter produces PDF and requires approval before publication`,{timeout:90000},()=>{
  const dir=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'qbe-export-live-'));
  const dest=path.join(dir,'delivery'),pending=dest+'.pending',input=path.join(dir,'results.json'),policyPath=path.join(dir,'policy.json'),testScopePath=path.join(dir,'scope.json'),storePath=path.join(dir,'store.sqlite');
  const scope={tenantId:'fixture',orderId:'order',runId:'run'},config={urls:['/cart'],currency:'EUR'};
@@ -15,11 +15,14 @@ test('real exporter produces PDF and requires approval before publication',{time
  fs.writeFileSync(input,JSON.stringify({stats:{startTime:new Date().toISOString(),expected:1},suites:[{title:'Synthetic',specs:[{title:'checkout',tests:[{projectName:'chromium',status:'expected',results:[{status:'passed'}]}]}]}]}));
  const preload=path.join(dir,'crash.cjs');
  fs.writeFileSync(preload,"const fs=require('node:fs');const rename=fs.renameSync;fs.renameSync=function(a,b){rename(a,b);if(a==="+JSON.stringify(pending)+"&&b==="+JSON.stringify(dest)+")process.kill(process.pid,'SIGKILL');};");
- const run=(publish,recover=false,crash=false)=>spawnSync(process.execPath,[...(crash?['--require',preload]:[]),'scripts/client-report.mjs',input,'Synthetic',dest],{encoding:'utf8',timeout:60000,env:{...process.env,QBE_LOCAL_POLICY:policyPath,QBE_PUBLISH_APPROVED:publish?'1':'0',QBE_RECOVER_DELIVERY:recover?'1':'0'}});
+ const run=(publish,recover=false,crash=false)=>spawnSync(process.execPath,[...(crash?['--require',preload]:[]),'scripts/client-report.mjs',input,'Synthetic',dest,`--lang=${language}`],{encoding:'utf8',timeout:60000,env:{...process.env,QBE_LOCAL_POLICY:policyPath,QBE_PUBLISH_APPROVED:publish?'1':'0',QBE_RECOVER_DELIVERY:recover?'1':'0'}});
  const store=openStore(storePath);
  try{
  const staged=run(false);assert.equal(staged.status,0,staged.stderr);
  assert.equal(fs.existsSync(dest),false);
+ assert.equal(JSON.parse(fs.readFileSync(path.join(pending,'receipt.json'),'utf8')).language,language);
+ const html=fs.readFileSync(path.join(pending,'index.html'),'utf8');
+ if(language==='en')assert.match(html,/Executive summary/);
  const pdf=fs.readFileSync(path.join(pending,'report.pdf'));assert.equal(pdf.subarray(0,5).toString(),'%PDF-');
  assert.notEqual(run(true).status,0);
  const digest=inspectPackage(pending);store.approveDelivery(scope,digest,'operator');
