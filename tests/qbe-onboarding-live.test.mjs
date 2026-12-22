@@ -28,6 +28,10 @@ test('orchestrator persists actual fixture runner outcomes',async()=>{
  const blocked=JSON.parse((await invoke()).stdout);
  assert.equal(blocked.state,'needs_intake');assert.equal(hits,0);
  fs.writeFileSync(intakePath,JSON.stringify({stagingUrl:baseURL,allowedOrigins:[baseURL],authorizationReference:'fixture',authorizationExpiry:'2027-01-01',sku:'fixture',variant:'default',quantity:1,expectedSubtotal:'99',currency:'EUR',taxRule:'included',shippingRule:'none',couponRule:'none',safeStop:'before payment',testAccountRequired:false}));
+ const valid=JSON.parse(fs.readFileSync(intakePath,'utf8'));
+ fs.writeFileSync(intakePath,JSON.stringify({...valid,quantity:2}));
+ await assert.rejects(invoke(),/QBE_INTAKE_SCOPE_MISMATCH/);assert.equal(hits,0);
+ fs.writeFileSync(intakePath,JSON.stringify(valid));
  await invoke();
  const s=openStore(storePath);
  try{const r=s.getOnboardingResult(scope);assert.equal(r.intake.state,'operator_review_required');assert.equal(r.preflightPassed,true);assert.equal(r.discoveryPassed,true);assert.equal(r.executionAuthorized,false);assert.equal(s.getOnboardingResult({...scope,tenantId:'other'}),null);}finally{s.close();}
