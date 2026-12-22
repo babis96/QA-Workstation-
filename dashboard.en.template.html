@@ -64,7 +64,7 @@ function chart(vals, color, unit) {
   return '<svg viewBox="0 0 ' + w + ' ' + (h + 4) + '" width="100%" height="80"><polyline fill="none" stroke="' + color + '" stroke-width="2" points="' + pts.join(' ') + '"/></svg><small>latest value: ' + vals[vals.length - 1] + unit + ' · maximum ' + mx + unit + '</small>';
 }
 const bad = L.failed || 0;
-document.getElementById('badge').innerHTML = bad ? '<span class="bad">● ' + bad + ' failures</span>' : (!total(L) || L.skipped || L.flaky || L.pending?.length || D.errors.length) ? '<span class="warn">● coverage review needed</span>' : '<span class="ok">● successful run</span>';
+document.getElementById('badge').innerHTML = bad ? '<span class="bad">● ' + bad + (bad === 1 ? ' failure</span>' : ' failures</span>') : (!total(L) || L.skipped || L.flaky || L.pending?.length || D.errors.length) ? '<span class="warn">● coverage review needed</span>' : '<span class="ok">● successful run</span>';
 let h = '<div class="k">' +
   '<div class="c"><b>' + (total(L) ? rate(L) + '%' : '—') + '</b><small>pass rate of executed tests</small></div>' +
   '<div class="c"><b class="ok">' + (L.passed || 0) + '</b><small>passed</small></div>' +
@@ -94,12 +94,12 @@ if (D.client) {
    const code=f.error.match(/\b(CART-[A-Z]+|CHECKOUT-[A-Z]+)\b/)?.[1];
    const cov=D.coverage.find(c=>(c.identity||c.name)===(f.identity||f.name));
    const key=code?JSON.stringify([code,cov?.scope?.id,cov?.scope?.variant]):f.name;
-   const g=groups.get(key)||{code:code||f.name,journey:cov?.scope?.id||'—',count:0,profiles:new Set(),rule:rules[code]||['Needs review','Business impact is unconfirmed.','Reproduce and review with QA.']};
+   const g=groups.get(key)||{code:code||f.name,journey:cov?.scope?.id||'—',count:0,profiles:new Set(),rule:rules[code]||['Needs review','Business impact is unconfirmed.','Reproduce the recorded scenario on the listed browser/profile; compare the observed behavior with the expected result. Detailed steps require recorded evidence.']};
    g.count++;g.profiles.add(browserLabel(cov?.project||'—'));groups.set(key,g);
  }
- h+='<section class="executive"><h2>Executive summary</h2><p>'+bad+' automated failures · '+groups.size+' issue groups to investigate · '+(D.manual||[]).filter(b=>b.decision==='confirmed').length+' confirmed manual findings.</p><p>Groups are not verified unique root causes. Priorities are provisional pending human review. Revenue loss is not estimated without data.</p><p>Coverage is limited to recorded scenarios; real payment and full store functionality are not certified.</p></section>';
+ h+='<section class="executive"><h2>Executive summary</h2><p>'+bad+(bad===1?' automated failure · ':' automated failures · ')+groups.size+(groups.size===1?' issue group to investigate · ':' issue groups to investigate · ')+(D.manual||[]).filter(b=>b.decision==='confirmed').length+' confirmed manual findings.</p><p>Groups are not verified unique root causes. Priorities are provisional pending human review. Revenue loss is not estimated without data.</p><p>Coverage is limited to recorded scenarios; real payment and full store functionality are not certified.</p></section>';
  if(groups.size){h+='<h2>Fix priorities</h2><table><thead><tr><th>Issue / journey</th><th>Potential impact</th><th>Recommended action</th></tr></thead><tbody>';
- for(const g of [...groups.values()].sort((a,b)=>a.rule[0].localeCompare(b.rule[0])||b.count-a.count)) h+='<tr><td><span class="priority">'+esc(g.rule[0])+'</span> · '+esc(g.code)+'<br>'+esc(g.journey)+' · '+g.count+' cases<br><small>'+esc([...g.profiles].join(' / '))+'</small></td><td>'+esc(g.rule[1])+'</td><td>'+esc(g.rule[2])+'</td></tr>';
+ for(const g of [...groups.values()].sort((a,b)=>a.rule[0].localeCompare(b.rule[0])||b.count-a.count)) h+='<tr><td><span class="priority">'+esc(g.rule[0])+'</span> · '+esc(g.code)+'<br>'+esc(g.journey)+' · '+g.count+(g.count===1?' case<br><small>':' cases<br><small>')+esc([...g.profiles].join(' / '))+'</small></td><td>'+esc(g.rule[1])+'</td><td>'+esc(g.rule[2])+'</td></tr>';
  h+='</tbody></table>';}
 }
 h += '<div id="manual-list"></div>';
@@ -231,7 +231,7 @@ if (typeof document.querySelector === 'function') {
       '<article class="finding"><h3>M-' + String(i+1).padStart(3, '0') + ' · ' + esc(b.title) + '</h3>' + (b.context ? '<p><small>' + esc(b.context) + '</small></p>' : '') + '<dl>' +
       [['QA decision',({confirmed:'Confirmed','needs-retest':'Needs retest','not-a-bug':'Not a bug'})[b.decision] || 'Legacy note — no decision'],...(b.source ? [['Related automated failure',failureLabel(b.source) || 'Unavailable in run']] : []),['Impact',b.impact],['Reproduction steps',b.steps],['Expected',b.expected],['Actual',b.actual]].map(([k,v]) => '<dt>' + k + '</dt><dd>' + esc(v) + '</dd>').join('') +
       '</dl>' + (b.evidenceApproved === true && b.image && /^data:image\/(png|jpeg);base64,[A-Za-z0-9+/]+=*$/.test(b.image) ? '<img alt="Finding screenshot M-' + (i+1) + '" src="' + b.image + '">' : '') + '</article>').join('') : '';
-    if (bugs.length) document.querySelector('#badge').textContent = bugs.filter(b => b.decision === 'confirmed').length + ' confirmed manual findings · ' + bad + ' automated failures';
+    if (bugs.length) document.querySelector('#badge').textContent = bugs.filter(b => b.decision === 'confirmed').length + ' confirmed manual findings · ' + bad + (bad === 1 ? ' automated failure' : ' automated failures');
   }
   show();
   if (!site) status.textContent = 'Open a single-site report to record manual findings.';
