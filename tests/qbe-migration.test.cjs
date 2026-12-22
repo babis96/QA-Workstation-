@@ -16,9 +16,15 @@ test('v1 migration preserves records and fails closed on legacy reservations',()
  try{
   assert.deepEqual(store.get(scope),{});
   assert.equal(store.release(scope,'legacy'),false);
+  const review={tenantId:'a',token:'legacy',actor:'operator',reason:'Verified process stopped',confirmedStopped:true};
+  assert.throws(()=>store.reconcileLegacy({...review,confirmedStopped:false}));
+  assert.equal(store.reconcileLegacy({...review,tenantId:'b'}),false);
+  assert.equal(store.reconcileLegacy(review),true);
+  assert.equal(store.reconcileLegacy(review),false);
   assert.equal(store.reserve(scope,'new',{requests:1,bytes:1,costCents:0,freeVerified:true},{requests:2,bytes:2,active:2}),true);
   assert.equal(store.release({...scope,orderId:'other'},'new'),false);
   assert.equal(store.release({...scope,runId:'other'},'new'),false);
   assert.equal(store.release(scope,'new'),true);
+  assert.equal(store.reserve(scope,'extra',{requests:1,bytes:1,costCents:0,freeVerified:true},{requests:2,bytes:2,active:2}),false);
  }finally{store.close();fs.rmSync(dir,{recursive:true,force:true});}
 });
