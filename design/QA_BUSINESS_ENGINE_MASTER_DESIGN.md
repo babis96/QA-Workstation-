@@ -1441,3 +1441,68 @@ All pinned branches accounted for if no unavailable rows. Compare paths are not 
 | feat/tb-053-client-onboarding-preset | docs/CLIENT_ONBOARDING.md | 1db1c51c4b2cb202e8c040944218e6ebc77df150 | 1db1c51c4b2cb202e8c040944218e6ebc77df150 | identical |
 | feat/tb-053-client-onboarding-preset | scripts/run-staging-check.mjs | 2a40379f30ddb1477d1d1643e11bbf0717a6843c | 2a40379f30ddb1477d1d1643e11bbf0717a6843c | identical |
 Identical content requires no import. Different content requires semantic diff; branch-only path requires review. No tests run.
+
+### Pass 2H — blob comparison
+| Branch | Path | Branch blob | Main blob | Disposition |
+|---|---|---|---|---|
+| chore/ci-consolidation-and-eol | .gitattributes | eb143e5370a2461f96f4610df1f6e30828c5639f | eb143e5370a2461f96f4610df1f6e30828c5639f | identical |
+| chore/ci-consolidation-and-eol | .github/workflows/qa-gate.yml | absent | absent | identical |
+| chore/ci-consolidation-and-eol | .github/workflows/qa-gates.yml | 60a679652fffe606309cf725300dabbd041ab2ca | a5d6e64c5273475bd3d0e14101037365e12b3cb8 | different content |
+| chore/ci-consolidation-and-eol | dashboard/index.html | 1ca8c5862d661c13c97c0e2bef70fbc9d3243c62 | d4c88a7af93b266b6884d82dac7562f61645657d | different content |
+| chore/ci-consolidation-and-eol | dashboard/server.mjs | 57d963ac91dfef6c6f24d9c1229e81e75214e36c | 5f0818c914897eae925b20daf889b06d83ad21e0 | different content |
+| chore/hardening-85-gate | .github/workflows/qa-gate.yml | 591921d48894f2f7b4eab4206f37924354ce3e67 | absent | branch-only path |
+| chore/hardening-85-gate | scripts/verify-hardening.mjs | 3a41b59947090f69a69d9067df939d782f31fabd | 3a41b59947090f69a69d9067df939d782f31fabd | identical |
+| feat/client-automation-scripts | scripts/init-visual-baseline.mjs | 806a8272796ea5470b73868ffc3f93b054bfe51e | af90b73739e01c8c53142213e2191851abb16c7c | different content |
+| feat/client-automation-scripts | scripts/intake-client.mjs | 6224794c4ba67c2b560ba5a980ce99b5b10fe082 | 6224794c4ba67c2b560ba5a980ce99b5b10fe082 | identical |
+| feat/client-automation-scripts | scripts/run-client-audit.mjs | 3169692365a2538a92b8be56012469fd1a760ae7 | 13a3db06fec8198fe4d0ba6179c5fc699e2240bc | different content |
+| feat/client-intake-import | .gitignore | ed6c7fe1339082da12348306d90a856ce5565b5f | b18ded8e62b78dc8d619f5099446ae3c348d4ade | different content |
+| feat/client-intake-import | brand.json | af3a864763defad92c894b31567ffd1206381a34 | af3a864763defad92c894b31567ffd1206381a34 | identical |
+| feat/client-intake-import | dashboard/client-schema.mjs | c2044007f91a122665cdcfecd76ed3f994d1c1b1 | c2044007f91a122665cdcfecd76ed3f994d1c1b1 | identical |
+| feat/client-intake-import | dashboard/decision-policy.mjs | 234e0d446e7652506d67c564a348ee12456c2392 | ea1e4eff9b29aaf0688d3eba8312afc2cd763ad1 | different content |
+| feat/client-intake-import | dashboard/index.html | 9d418e77edb3affd55ae455ac151a93490ea00ff | d4c88a7af93b266b6884d82dac7562f61645657d | different content |
+| feat/client-intake-import | dashboard/money-check.mjs | 67d4eb596098f2b2752d558f68ba0e9d18aa32b1 | 67d4eb596098f2b2752d558f68ba0e9d18aa32b1 | identical |
+| feat/client-intake-import | dashboard/privacy-guard.mjs | 40f3e5be32eaca7c494b73870e863fcc5fe8acba | 40f3e5be32eaca7c494b73870e863fcc5fe8acba | identical |
+| feat/client-intake-import | dashboard/qa-gate.mjs | 24476a211283b75c590f0623af8ce99fa745b285 | f17effc918a5cf90bfbc887d403886c40bbb0924 | different content |
+| feat/client-intake-import | dashboard/qa-runner-guard.mjs | 903639dc38b2911932fa5e3e1b6b6f0fd42acdcb | 903639dc38b2911932fa5e3e1b6b6f0fd42acdcb | identical |
+| feat/client-intake-import | dashboard/release-bundle.mjs | 0686066e208f8970dbf7236320da891c064f71b3 | 0686066e208f8970dbf7236320da891c064f71b3 | identical |
+| feat/client-intake-import | dashboard/report-contract.mjs | fc7150eca282ef1e19ef4c641d234917e8d2c8be | 8d1b0a611aad116b29a5c44563cf68dd21469ee1 | different content |
+| feat/client-intake-import | dashboard/report.html | 0292e68a231a54bfa9c842eac20329809ef580ee | 005b858853b2f7db3b5e3b6b05f1f6f6d086aa82 | different content |
+| feat/client-intake-import | dashboard/server.mjs | 90a974d4f726510984440bfe6ca6b08d71ea0b86 | 5f0818c914897eae925b20daf889b06d83ad21e0 | different content |
+| feat/client-intake-import | dashboard/snapshot-store.mjs | 5baa15258ca4d455e3c56f810381262c6ab1360e | 5baa15258ca4d455e3c56f810381262c6ab1360e | identical |
+| feat/client-intake-import | dashboard/visual-baseline.mjs | 2af8a4fd60ef5686c2e04c6a3dee91b79f834f0a | 1bf59d09b64a89f8fcf03818fbad9565e2ae81de | different content |
+| feat/client-intake-import | docs/RELEASE_CLOSEOUT_TB_001_068.md | 67c82049dcb7c949b56a156999f62997005b0c2b | 67c82049dcb7c949b56a156999f62997005b0c2b | identical |
+| feat/client-intake-import | engagements/demo-shop/client-config.json | 69cbd9623d219ee41bcf7b0d9e6cdda0ef64c328 | 69cbd9623d219ee41bcf7b0d9e6cdda0ef64c328 | identical |
+| feat/client-intake-import | engagements/demo-shop/reports/CLIENT_REPORT.md | 8cd4a5ff25b77e66899e7860116034f4c4f74cbf | 8cd4a5ff25b77e66899e7860116034f4c4f74cbf | identical |
+| feat/client-intake-import | engagements/demo-shop/reports/client-summary.json | b85828e024d30cb2a812fc660fcbc94fd39ca92b | b85828e024d30cb2a812fc660fcbc94fd39ca92b | identical |
+| feat/client-intake-import | engagements/demo-shop/visual-baseline/desktop-home.png | 2570dcd4f4d091355e75513be07af887215166e5 | 2570dcd4f4d091355e75513be07af887215166e5 | identical |
+| feat/client-intake-import | scripts/run-client-audit.mjs | 3a84735f17fd4e6cbbf528dbf017eda25573e2a2 | 13a3db06fec8198fe4d0ba6179c5fc699e2240bc | different content |
+| feat/client-intake-import | scripts/run-hygiene-check.mjs | 4c12e0006876c54930d3677381cc362868645fa9 | 4c12e0006876c54930d3677381cc362868645fa9 | identical |
+| feat/client-intake-import | scripts/verify-d01-d12.mjs | 981d2002e0749963c3dee452f3a94363fe7b48c1 | 981d2002e0749963c3dee452f3a94363fe7b48c1 | identical |
+| feat/client-intake-import | scripts/verify-money-tb-066.mjs | c545d3b00b2553faf04fea4deefaf32ed02bfe7c | c545d3b00b2553faf04fea4deefaf32ed02bfe7c | identical |
+| feat/client-intake-import | scripts/verify-report-tb-001-030.mjs | 8dfb04c99d13debcadf2f056c4f2ea5ae81f713a | 8dfb04c99d13debcadf2f056c4f2ea5ae81f713a | identical |
+| feat/client-intake-import | scripts/verify-server-wiring.mjs | f87bb4eda463d160add4312df7ef4e656832a82d | 7d00dc91c1241e45d55a6227d77e955bfb00b709 | different content |
+| feat/client-intake-import | scripts/verify-tb-060-062.mjs | fa656c33c260cdab906fb5fbbefa83242980d0e8 | a4771d5bff2411ebabd5b303ad8b7ca3a66fedac | different content |
+| feat/client-intake-import | scripts/verify-tb-064-068-full.mjs | 9dc0d28a6c5c63c814c7b9f17cc682378939b8f4 | 9dc0d28a6c5c63c814c7b9f17cc682378939b8f4 | identical |
+| feat/client-intake-import | scripts/verify-visual-tb-063.mjs | 246e2b9d04965ca7dbb83d83ecd7458b462a77ca | 246e2b9d04965ca7dbb83d83ecd7458b462a77ca | identical |
+| feat/package-3-dashboard | dashboard/index.html | 1ca8c5862d661c13c97c0e2bef70fbc9d3243c62 | d4c88a7af93b266b6884d82dac7562f61645657d | different content |
+| feat/package-3-dashboard | dashboard/server.mjs | 57d963ac91dfef6c6f24d9c1229e81e75214e36c | 5f0818c914897eae925b20daf889b06d83ad21e0 | different content |
+| feat/package-4-api-qa | .gitattributes | eb143e5370a2461f96f4610df1f6e30828c5639f | eb143e5370a2461f96f4610df1f6e30828c5639f | identical |
+| feat/package-4-api-qa | .github/workflows/qa-gate.yml | absent | absent | identical |
+| feat/package-4-api-qa | .github/workflows/qa-gates.yml | 60a679652fffe606309cf725300dabbd041ab2ca | a5d6e64c5273475bd3d0e14101037365e12b3cb8 | different content |
+| feat/package-4-api-qa | dashboard/index.html | 1ca8c5862d661c13c97c0e2bef70fbc9d3243c62 | d4c88a7af93b266b6884d82dac7562f61645657d | different content |
+| feat/package-4-api-qa | dashboard/server.mjs | 57d963ac91dfef6c6f24d9c1229e81e75214e36c | 5f0818c914897eae925b20daf889b06d83ad21e0 | different content |
+| feat/package-4-api-qa | lib/api-contract.cjs | 9d610d17171f61dd6be665219146c33972d4c634 | 9d610d17171f61dd6be665219146c33972d4c634 | identical |
+| feat/package-4-api-qa | scripts/run-api-contracts.mjs | 9ad1082f36cbbfb43f0275cbfe58c1c7a51a20da | 01ba889ddb891ebc9cc2180c94c1837bbb6c6c63 | different content |
+| feat/package-5-scheduler-lock | lib/client-scheduler.cjs | 4404d8bcb69fc20c7f6e2211947e999e21b4164e | 4404d8bcb69fc20c7f6e2211947e999e21b4164e | identical |
+| feat/package-6-portal-and-export | lib/client-portal.cjs | 68986e002e600dcd82ddacc48823c490be50ce61 | 68986e002e600dcd82ddacc48823c490be50ce61 | identical |
+| feat/qa-workstation-v2 | lib/gate-runner.mjs | 9a7ea4b72df7d35c2c1dff356298cb7757ebab64 | af08b961051ea251528552e8cd20f65c39dfec1b | different content |
+| feat/qa-workstation-v2 | qa.ps1 | 3a3f1df08fd6dcb0d1a7f8e91b8065880388d5fa | c0e088c7c8a90c5c66ae8ff6665ae1e706302c1f | different content |
+| feat/qa-workstation-v2 | scripts/run-visual-diff.mjs | 5603f6d009d23e3364f43c4b135f7bb316c1ee48 | 5603f6d009d23e3364f43c4b135f7bb316c1ee48 | identical |
+| feat/tb-017-tool-health | lib/account-readiness.cjs | f8ee6a31d1e7ab9004437eefca20845815b5a9a2 | f8ee6a31d1e7ab9004437eefca20845815b5a9a2 | identical |
+| feat/tb-017-tool-health | lib/health.cjs | 17252bdfac0dab5920e8be44e0bcd8cd9018838c | 17252bdfac0dab5920e8be44e0bcd8cd9018838c | identical |
+| feat/tb-017-tool-health | scripts/check-health.mjs | b09bb06aae71798084e42f8dbbb01a5c57b15e69 | b09bb06aae71798084e42f8dbbb01a5c57b15e69 | identical |
+| feat/tb-019-client-schedule | lib/client-scheduler.cjs | c3b19e0e668acc8085cecbe519201facd002ac77 | 4404d8bcb69fc20c7f6e2211947e999e21b4164e | different content |
+| feat/tb-020-client-secrets | lib/client-secrets.cjs | 24af0c710ca2f355797943a6f9f95a05b8e7b30b | b9bd752aec72069135b612b388781730a12cff73 | different content |
+| feat/tb-021-shard-budget | lib/shard-budget.cjs | 37b8fef1952efccc285eec77595a31ca42535b2a | 37b8fef1952efccc285eec77595a31ca42535b2a | identical |
+| feat/tb-022-023-033-closure | lib/ops-closure.cjs | e886b41d2c412c1dc41dd4f13b0df6996881c6ab | e886b41d2c412c1dc41dd4f13b0df6996881c6ab | identical |
+| feat/tb-026-visual-baseline | lib/visual-baseline.cjs | f32558a4e951d9ffb0492637f58cb0776aebef11 | f32558a4e951d9ffb0492637f58cb0776aebef11 | identical |
