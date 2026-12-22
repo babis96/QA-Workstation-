@@ -9,6 +9,8 @@ import {preflight} from './preflight.mjs';
 const require=createRequire(import.meta.url);
 const {openStore}=require('../lib/qbe-store.cjs');
 const {assertPrivatePath}=require('../lib/qbe-private-path.cjs');
+const {canonicalScopeDigest}=require('../lib/qbe-delivery.cjs');
+let intakeScopeDigest=null;
 const {reviewMarketplaceIntake}=require('../lib/qbe-marketplace-intake.cjs');
 const dir=assertPrivatePath(process.argv[2]);
 const intakePath=process.argv[3];
@@ -21,6 +23,9 @@ if(intake?.state==='operator_review_required'){
  const journeys=cfg.sites[0].checkoutScope?.journeys;
  const matches=Array.isArray(journeys)&&journeys.length===1&&new URL(intakeData.stagingUrl).href===target.href&&intakeData.allowedOrigins.includes(target.origin)&&journeys[0].sku===intakeData.sku&&journeys[0].variant===intakeData.variant&&journeys[0].quantity===intakeData.quantity&&journeys[0].currency===intakeData.currency&&String(journeys[0].subtotal)===intakeData.expectedSubtotal;
  if(!matches)throw Error('QBE_INTAKE_SCOPE_MISMATCH');
+ const rules=journeys[0].businessRules;
+ if(!rules||['taxRule','shippingRule','couponRule','safeStop','testAccountRequired'].some(k=>rules[k]!==intakeData[k]))throw Error('QBE_INTAKE_RULE_MISMATCH');
+ intakeScopeDigest=canonicalScopeDigest({intake:intakeData,site:cfg.sites[0]});
 }
 const policy=JSON.parse(fs.readFileSync(process.env.QBE_LOCAL_POLICY,'utf8'));
 const store=openStore(policy.storePath);
@@ -47,7 +52,7 @@ try{
  discoveryPassed=true;
  }catch{exceptions.push({code:'selector_discovery_failed'});}
  }
- const record={...(intake?{intake}:{}),preflightPassed:result.errors.length===0,discoveryPassed,selectors,exceptions,state:'operator_review_required',liveAuthorized:false,executionAuthorized:false};
+ const record={...(intake?{intake,intakeScopeDigest}:{}),preflightPassed:result.errors.length===0,discoveryPassed,selectors,exceptions,state:'operator_review_required',liveAuthorized:false,executionAuthorized:false};
  store.saveOnboardingResult(policy.scope,record);
  console.log(JSON.stringify(record));
  }
