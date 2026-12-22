@@ -1797,3 +1797,16 @@ Confirmed source issue: qa-gates.yml accepts exit 2 and logs `(GO)` although pip
 | 67 decision-policy.mjs | evaluateDecision adds unresolved retest and blank-ID checks; retain. | RIE coverage; verify-tb-060-062 |
 | 68 dashboard/index.html | Main adds control plane, English language; old Greek UI is localization reference. Minified diff incomplete. | QBE operator desk/RIE localization |
 68/88 sampled comparisons. No execution; pairs 65/68 need deeper review. No code changes.
+
+### Pass 2AB — semantic review 69–76
+| Pair | Disposition | Acceptance linkage |
+|---|---|---|
+| 69 report-contract | Main adds runId; bind to tenant and receipt. | RIE provenance |
+| 70 report-view | Main reconciles rows and checks context/privacy before rendering. Preserve. | RIE financial/evidence |
+| 71 report.html | Main A4 margins, confidentiality and page counters; render regression required. | RIE layout |
+| 72 server | Main adds plan/manual/portal/scheduler imports and validSlug latest route. Prior isolation concerns remain. | QBE operator desk |
+| 73 check-p0-browser | Actual assertions: approved CATALOG/VISUAL plan, 1440px image, rerun exit 3, two figures, changed and GO WITH CONDITIONS text. | ECJA visual/RIE retest |
+| 74 run-client-audit | Main adds archive and prior identity checks. | RIE retest |
+| 75 verify-p0 | Actual assertions: reconcile 5000 vs 5100 cents FAIL, missing UI amount ERROR; evidenceContext missing retest, matching pass, different path not retested, different tenant excluded. | ECJA financial/RIE retest |
+| 76 verify-tb-060-062 | Actual assertions evaluateDecision codes 0/1/3 and missing ID 2; immutable snapshot inputs now include IDs. | RIE coverage/Gate A |
+76/88 sampled. Tests identified, not executed.
