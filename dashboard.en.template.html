@@ -231,7 +231,7 @@ if (typeof document.querySelector === 'function') {
       '<article class="finding"><h3>M-' + String(i+1).padStart(3, '0') + ' · ' + esc(b.title) + '</h3>' + (b.context ? '<p><small>' + esc(b.context) + '</small></p>' : '') + '<dl>' +
       [['QA decision',({confirmed:'Confirmed','needs-retest':'Needs retest','not-a-bug':'Not a bug'})[b.decision] || 'Legacy note — no decision'],...(b.source ? [['Related automated failure',failureLabel(b.source) || 'Unavailable in run']] : []),['Impact',b.impact],['Reproduction steps',b.steps],['Expected',b.expected],['Actual',b.actual]].map(([k,v]) => '<dt>' + k + '</dt><dd>' + esc(v) + '</dd>').join('') +
       '</dl>' + (b.evidenceApproved === true && b.image && /^data:image\/(png|jpeg);base64,[A-Za-z0-9+/]+=*$/.test(b.image) ? '<img alt="Finding screenshot M-' + (i+1) + '" src="' + b.image + '">' : '') + '</article>').join('') : '';
-    if (bugs.length) document.querySelector('#badge').textContent = bugs.filter(b => b.decision === 'confirmed').length + ' confirmed manual findings · ' + bad + (bad === 1 ? ' automated failure' : ' automated failures');
+    if (bugs.length) document.querySelector('#badge').textContent = bugs.filter(b => b.decision === 'confirmed').length + (bugs.filter(b => b.decision === 'confirmed').length === 1 ? ' confirmed manual finding · ' : ' confirmed manual findings · ') + bad + (bad === 1 ? ' automated failure' : ' automated failures');
   }
   show();
   if (!site) status.textContent = 'Open a single-site report to record manual findings.';
