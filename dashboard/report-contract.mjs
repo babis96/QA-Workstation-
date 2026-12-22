@@ -33,7 +33,7 @@ export function evaluateReportContract(input = {}) {
   const known = input.hasApprovedPlan === true && Number.isSafeInteger(plannedTotal) && plannedTotal > 0;
   const decision = evaluateDecision({...input, checks, invalid:blockers.length > 0});
   return {
-    reportId:'QA-' + String(slug || '').toUpperCase(), revision:input.revision || 'rev-1',
+    runId:input.runId || null, reportId:'QA-' + String(slug || '').toUpperCase(), revision:input.revision || 'rev-1',
     measuredAt:input.measuredAt || input.timestamp || null, exportedAt:new Date().toISOString(),
     acceptanceStatus:decision.approval, counts, completed, checks,
     coverageLabel:known ? completed + '/' + plannedTotal + ' mandatory checks completed' : 'Planned coverage unknown',
