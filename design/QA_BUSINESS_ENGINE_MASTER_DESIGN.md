@@ -1634,3 +1634,17 @@ Preserve TB001–035 and independent API TB036–040 and whole-service TB041. TB
 | qa-ops-tools | scripts/prune-evidence.mjs | 8f3c5b05924f07a575091a1dc395b976df977bdd | 8f3c5b05924f07a575091a1dc395b976df977bdd | identical |
 | qa-ops-tools | scripts/run-readiness.mjs | a0ab29710d7cefdde085f53a712d691e3c01d87c | a0ab29710d7cefdde085f53a712d691e3c01d87c | identical |
 | qa-ops-tools | scripts/stability.mjs | 933eb23917aec99fe1f49adf17e681458aa2fb3f | 933eb23917aec99fe1f49adf17e681458aa2fb3f | identical |
+
+### Pass 2N — verified source symbol inventory
+Pinned main 227f9f8610aa82e4ac10daed8f6dc55bdff89e61. Symbols extracted from actual source; not proof of behavioral coverage. Tests not executed.
+| File | Blob | Functions / symbols | Literal test titles |
+|---|---|---|---|
+| lib/prod-guard.cjs | bc5996080522c4bdf13b3890b82f51d3b4bcf82c | evaluateProdRequest |  |
+| lib/onboarding/permission-guard.mjs | 0ea050c528a3637618f768c9a2776ca8eba22bfb | evaluateAction |  |
+| dashboard/report-contract.mjs | 8d1b0a611aad116b29a5c44563cf68dd21469ee1 | normalizeRows, evaluateReportContract |  |
+| dashboard/report-evidence.mjs | f3f2b1fbd88caf43256dcaa7b27c31d479894ea4 | cleanPath, reconcile, evidenceContext, archiveRun |  |
+| scripts/check-report-excellence.mjs | 9a0b40d5addcfeb7ac30568110b391ba0dcb76af | fixture, check |  |
+| scripts/check-retests.mjs | 04cbadc82aac84c6b4d60b674940cb4a773a1619 | run |  |
+| tests/checkout.spec.ts | e0eb44eabfb1dbab2f68634080006fd242f44c4b |  | ${S.name} · checkout; καλάθι → φόρμα checkout |
+| tests/pricing.spec.ts | 718e00d7f3831d72667f93cf4bcbd1ae36c96eb9 | cents |  |
+Reuse mapping: APQA permission and production enforcement -> prod-guard and permission-guard; RIE canonical validation and retest -> report-contract/report-evidence plus check-report-excellence/check-retests; ECJA checkout and financial cases -> checkout.spec.ts/pricing.spec.ts. Individual TB acceptance remains unverified until semantic review and execution. No new code.
