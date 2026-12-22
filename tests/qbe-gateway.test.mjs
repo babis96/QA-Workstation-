@@ -14,7 +14,7 @@ test('browser guard rejects cross-origin and mutations', async()=>{
  let handler,ws,blocked=0,fulfilled=0;
  await installFixtureBrowserGuard({routeWebSocket:async(_,h)=>{ws=h},route:async(_,h)=>{handler=h}},target);
  ws({close(){blocked++}});
- const route=(url,status)=>({request:()=>({url:()=>url,method:()=> 'GET'}),abort:async()=>{blocked++},fetch:async opts=>{assert.equal(opts.maxRedirects,0);return {status:()=>status}},fulfill:async()=>{fulfilled++}});
+ const route=(url,status)=>({request:()=>({url:()=>url,method:()=> 'GET'}),abort:async()=>{blocked++},fetch:async opts=>{assert.equal(opts.maxRedirects,0);return {status:()=>status,body:async()=>Buffer.from('fixture'),dispose:async()=>{}}},fulfill:async()=>{fulfilled++}});
  await handler(route('https://example.com',200));
  await handler(route(target,302));
  await handler(route(target,200));
