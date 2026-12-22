@@ -91,9 +91,9 @@ export async function preflight(dir, { online = false } = {}) {
     try {
       const r = await reservedPreflightHead(b.url);
       const loc = r.headers.get('location');
-      if (r.status >= 300 && r.status < 400 && loc && new URL(loc, b.url).origin !== b.url.origin) warnings.push(`ανακατεύθυνση εκτός origin προς ${new URL(loc, b.url).origin}`);
-      else if ([401, 403, 429].includes(r.status)) warnings.push(`το site απάντησε ${r.status}: πιθανή φραγή πρόσβασης ή bot protection`);
-      else if (r.status >= 400) errors.push(`το site απάντησε ${r.status}`);
+      if (r.status >= 300 && r.status < 400 && loc && new URL(loc, b.url).origin !== b.url.origin) errors.push('QBE_REDIRECT_BLOCKED');
+      else if ([401, 403, 429].includes(r.status)) errors.push(`QBE_ACCESS_BLOCKED_${r.status}`);
+      else if (r.status < 200 || r.status >= 300) errors.push(`το site απάντησε ${r.status}`);
     } catch (e) { errors.push('το site δεν είναι προσβάσιμο: ' + (e.cause?.code || e.message || e.name)); }
   }
   return { errors, warnings };
