@@ -4,12 +4,16 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 
-const [input, site, destination, notes] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const langArgs = args.filter(a => a.startsWith('--lang='));
+const language = langArgs[0]?.slice(7) || process.env.QA_REPORT_LANG || 'el';
+if (langArgs.length > 1 || !['el','en'].includes(language)) throw Error('Report language must be el or en');
+const [input, site, destination, notes] = args.filter(a => !a.startsWith('--lang='));
 if (!input || !site?.trim() || !destination) throw Error('Usage: npm run client-report -- results.json "Site name" new-folder');
 const root = fileURLToPath(new URL('../', import.meta.url));
 const dest = path.resolve(destination);
 const lock = dest + '.qa-lock';
-const env = { ...process.env, QA_REPORT_SITE: site };
+const env = { ...process.env, QA_REPORT_SITE: site, QA_REPORT_LANG: language };
 delete env.QA_MANUAL_FILE;
 if (notes) env.QA_MANUAL_FILE = path.resolve(notes);
 delete env.GITHUB_OUTPUT;
@@ -40,7 +44,7 @@ try {
     const fd = fs.openSync(target,'r+'); try { fs.fsyncSync(fd); } finally { fs.closeSync(fd); }
     files[file] = sha(target);
   }
-  fs.writeFileSync(path.join(output,'receipt.json'), JSON.stringify({ version:1, site, run:sha(path.join(stage,'results.json')), files },null,2), {mode:0o600,flag:'wx'});
+  fs.writeFileSync(path.join(output,'receipt.json'), JSON.stringify({ version:1, site, language, run:sha(path.join(stage,'results.json')), files },null,2), {mode:0o600,flag:'wx'});
   if (exists(dest)) throw Error('Ο φάκελος παράδοσης υπάρχει ήδη.');
   // Same-filesystem directory rename publishes the completed package in one operation.
   fs.renameSync(output,dest);
