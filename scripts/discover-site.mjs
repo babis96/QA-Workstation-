@@ -153,6 +153,10 @@ try {
   for (const k of Object.keys(cfg)) if (!cfg[k]) delete cfg[k];
 
   const found = Object.keys(cfg);
+  if(flags.includes('--qbe-json')){
+    console.log(JSON.stringify({kind:'qbe-selector-discovery-v1',selectors:Object.fromEntries(found.map(k=>[k,{selector:cfg[k],source:'discover-site.mjs',verification:'candidate_requires_review'}])),missing:['search','product','add','cart','checkout'].filter(k=>!cfg[k])}));
+    return cfg.product ? 0 : 1;
+  }
   console.log(JSON.stringify(cfg, null, 2));
   for (const n of notes) console.log('• ' + n);
   for (const k of ['search', 'product', 'add', 'cart', 'checkout']) if (!cfg[k]) console.log('• Δεν βρέθηκε: ' + k + ' (συμπλήρωσέ το χειροκίνητα)');
