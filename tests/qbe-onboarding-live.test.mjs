@@ -31,9 +31,10 @@ test('orchestrator persists actual fixture runner outcomes',async()=>{
  const policy=JSON.parse(fs.readFileSync(policyPath,'utf8'));fs.writeFileSync(policyPath,JSON.stringify({...policy,scope:nextScope}));assert.equal(hits,0);
  fs.writeFileSync(intakePath,JSON.stringify({stagingUrl:baseURL,allowedOrigins:[baseURL],authorizationReference:'fixture',authorizationExpiry:'2027-01-01',sku:'fixture',variant:'default',quantity:1,expectedSubtotal:'99',currency:'EUR',taxRule:'included',shippingRule:'none',couponRule:'none',safeStop:'before payment',testAccountRequired:false}));
  const valid=JSON.parse(fs.readFileSync(intakePath,'utf8'));
- fs.writeFileSync(intakePath,JSON.stringify({...valid,quantity:2}));
+ valid.financialRules=JSON.parse(fs.readFileSync(path.join(dir,'sites.json'),'utf8')).sites[0].checkoutScope.journeys[0].businessRules.financialRules;
+ fs.writeFileSync(intakePath,JSON.stringify({...valid,sku:'other'}));
  await assert.rejects(invoke(),/QBE_INTAKE_SCOPE_MISMATCH/);assert.equal(hits,0);
- fs.writeFileSync(intakePath,JSON.stringify({...valid,taxRule:'included'}));
+ fs.writeFileSync(intakePath,JSON.stringify({...valid,shippingRule:'other'}));
  await assert.rejects(invoke(),/QBE_INTAKE_RULE_MISMATCH/);assert.equal(hits,0);
  fs.writeFileSync(intakePath,JSON.stringify(valid));
  await invoke();
