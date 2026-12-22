@@ -109,6 +109,7 @@ try {
   const observe=async keys=>{for(const k of keys)if(cfg[k])observed[k]=await verifySelectorCandidate(page,k,cfg[k]);};
   cfg.search = (await firstMatch(page, SEARCH)) || (preset.search && (await vis(page, preset.search)) ? preset.search : null);
   cfg.cart = await firstMatch(page, CART_LINK);
+  await observe(['search','cart']);
   await page.locator(PRODUCT.join(', ')).first().waitFor({ state: 'attached', timeout: 6000 }).catch(() => {});
   cfg.product = await bestProduct(page);
   if (!cfg.product && preset.product) cfg.product = preset.product;
@@ -121,7 +122,7 @@ try {
       if (found) { cfg.product = found; break; }
     }
   }
-  await observe(['search','cart','product']);
+  await observe(['product']);
   if (cfg.product) {
     const href = await page.locator(cfg.product).first().getAttribute('href').catch(() => null);
     if (href) {
@@ -137,7 +138,7 @@ try {
           if (hit) cfg.add = hit.tag === 'input' ? 'input[type=submit]' : hit.tag + ":has-text('" + q(hit.text) + "')";
         }
         if (!cfg.add && preset.addToCart) cfg.add = preset.addToCart;
-        cfg.cart = cfg.cart || (await firstMatch(page, CART_LINK));
+        if(!cfg.cart){cfg.cart=await firstMatch(page,CART_LINK);await observe(['cart']);}
         await observe(['add']);
       }
     }
@@ -154,7 +155,7 @@ try {
     cfg.checkout = await firstMatch(page, CHECKOUT);
   }
   if (!cfg.checkout && preset.checkout) cfg.checkout = preset.checkout;
-  await observe(['checkout']);
+  if(cartPath && new URL(page.url()).pathname.replace(/\/$/,'')===cartPath.replace(/\/$/,''))await observe(['checkout']);
   for (const k of Object.keys(cfg)) if (!cfg[k]) delete cfg[k];
 
   const found = Object.keys(cfg);
