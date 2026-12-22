@@ -1563,3 +1563,20 @@ Preserve TB001–035 and independent API TB036–040 and whole-service TB041. TB
 | feat/tb-049-security-headers-and-ai-fixtures | scripts/run-ai-eval-gate.mjs | 9afa58e667cbfee01c2f52b5af1605b0f1cccca1 | 9afa58e667cbfee01c2f52b5af1605b0f1cccca1 | identical |
 | feat/tb-050-pipeline-artifacts-and-headers | scripts/build-evidence-report.mjs | cee97910d957c9f0a51fbc15c82fa9be81f6ff51 | 9c6e53b8be9ad26e5a66bcbd762feb24d7dbd538 | different content |
 | feat/tb-050-pipeline-artifacts-and-headers | scripts/run-ops-pipeline.mjs | c48db348680e51ea8645ea70c396fd22bbeac0a4 | 9cfa731cf43da54b1a21d263503aacdc64351d0e | different content |
+
+### Pass 2L — blob comparison
+| Branch | Path | Branch blob | Main blob | Disposition |
+|---|---|---|---|---|
+| feat/tb-051-ci-workflow-and-verify | .github/workflows/qa-gates.yml | d9035f479fc8ac23b9d4ee84b0d6dcbcb7fc9347 | a5d6e64c5273475bd3d0e14101037365e12b3cb8 | different content |
+| feat/tb-051-workflow-only | .gitignore | 19df69790307a7052ff3777dc2a7edeb37af7abe | b18ded8e62b78dc8d619f5099446ae3c348d4ade | different content |
+| feat/tb-051-workflow-only | scripts/init-visual-baseline.mjs | 806a8272796ea5470b73868ffc3f93b054bfe51e | af90b73739e01c8c53142213e2191851abb16c7c | different content |
+| feat/tb-051-workflow-only | scripts/intake-client.mjs | 6224794c4ba67c2b560ba5a980ce99b5b10fe082 | 6224794c4ba67c2b560ba5a980ce99b5b10fe082 | identical |
+| feat/tb-051-workflow-only | scripts/run-client-audit.mjs | 3169692365a2538a92b8be56012469fd1a760ae7 | 13a3db06fec8198fe4d0ba6179c5fc699e2240bc | different content |
+| feat/tb-052-unit-tests-and-verify | .github/workflows/qa-gates.yml | cefb135b1476a3d63f96a7a0969f5d2385d31c1b | a5d6e64c5273475bd3d0e14101037365e12b3cb8 | different content |
+| feat/tb-052-unit-tests-and-verify | tests/gates.test.mjs | 20018867dcb85a0e943b736fe5c7540348285340 | absent | branch-only path |
+| feat/tb-054-final-audit-and-cleanup | docs/RELEASE_GATES.md | d0ee07fe938d3e4106e61a5d205f9d536989d377 | d0ee07fe938d3e4106e61a5d205f9d536989d377 | identical |
+| feat/tb-055-post-merge-verify-and-summary | scripts/verify-release-readiness.mjs | ebbe7a7dbfced074753707024bc343b28fed82c5 | 81b6c4e86b7f54accb8e2d8288fd04d4869c4951 | different content |
+| feat/tb-056-client-handoff-package | scripts/build-client-handoff.mjs | 3cc71fe15902a98bb3626a38c784d42204c4c952 | 3a6c86d9de5b1c0031dc84b975b77cb84277cafd | different content |
+| feat/tb-057-local-control-panel | scripts/serve-control-panel.mjs | 5b283a165fe4456262c30386bc20e597d0faec6e | 5b283a165fe4456262c30386bc20e597d0faec6e | identical |
+| feat/tb-057-local-control-panel | ui/index.html | 8c95b7aa8222ae153b2d4871cd3424bf14979dc7 | 8c95b7aa8222ae153b2d4871cd3424bf14979dc7 | identical |
+| feat/tb-058-secrets-stripe-rules | scripts/check-secrets.mjs | 44bdaeef191fafe804e3ea89cabd976108fdf519 | 44bdaeef191fafe804e3ea89cabd976108fdf519 | identical |
