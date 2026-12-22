@@ -11,7 +11,8 @@ import {SELECTORS} from '../scripts/preflight.mjs';
 const {openStore}=createRequire(import.meta.url)('../lib/qbe-store.cjs');
 test('orchestrator persists actual fixture runner outcomes',async()=>{
  const dir=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'qbe-onboard-'));
- const server=http.createServer((req,res)=>{res.setHeader('content-type','text/html');res.end('<a href="/product/a">Product</a><input type="search"><button id="add">Add to cart</button><a href="/cart">Cart</a>');});
+ let hits=0;
+ const server=http.createServer((req,res)=>{hits++;res.setHeader('content-type','text/html');res.end('<a href="/product/a">Product</a><input type="search"><button id="add">Add to cart</button><a href="/cart">Cart</a>');});
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  const scope={tenantId:'tenant',orderId:'order',runId:'run'};
  const baseURL='http://127.0.0.1:'+server.address().port;
@@ -21,8 +22,14 @@ test('orchestrator persists actual fixture runner outcomes',async()=>{
  fs.writeFileSync(path.join(dir,'sites.json'),JSON.stringify({sites:[{baseURL,checkoutScope:{...meta,journeys:[{id:'journey',required:true,sku:'fixture',variant:'default',subtotal:'99',currency:'EUR',approvedOn:'2026-01-01',quantity:1,path:'/',selectors:Object.fromEntries(SELECTORS.map(k=>[k,'#fixture']))}]}}]}));
  fs.writeFileSync(path.join(dir,'pilot.json'),JSON.stringify({...meta,agreedJourneys:['journey'],consent:{customerConsented:true,privateStaging:true}}));
  fs.writeFileSync(policyPath,JSON.stringify({storePath,scope,request:{requests:30,bytes:1000000,costCents:0,freeVerified:true},limits:{requests:60,bytes:2000000,active:1}}));
- await promisify(execFile)(process.execPath,['scripts/qbe-onboard-fixture.mjs',dir],{env:{...process.env,QBE_LOCAL_POLICY:policyPath},timeout:100000});
+ const intakePath=path.join(dir,'intake.json');
+ fs.writeFileSync(intakePath,'{}');
+ const invoke=()=>promisify(execFile)(process.execPath,['scripts/qbe-onboard-fixture.mjs',dir,intakePath],{env:{...process.env,QBE_LOCAL_POLICY:policyPath},timeout:100000});
+ const blocked=JSON.parse((await invoke()).stdout);
+ assert.equal(blocked.state,'needs_intake');assert.equal(hits,0);
+ fs.writeFileSync(intakePath,JSON.stringify({stagingUrl:baseURL,allowedOrigins:[baseURL],authorizationReference:'fixture',authorizationExpiry:'2027-01-01',sku:'fixture',variant:'default',quantity:1,expectedSubtotal:'99',currency:'EUR',taxRule:'included',shippingRule:'none',couponRule:'none',safeStop:'before payment',testAccountRequired:false}));
+ await invoke();
  const s=openStore(storePath);
- try{const r=s.getOnboardingResult(scope);assert.equal(r.preflightPassed,true);assert.equal(r.discoveryPassed,true);assert.equal(r.executionAuthorized,false);assert.equal(s.getOnboardingResult({...scope,tenantId:'other'}),null);}finally{s.close();}
+ try{const r=s.getOnboardingResult(scope);assert.equal(r.intake.state,'operator_review_required');assert.equal(r.preflightPassed,true);assert.equal(r.discoveryPassed,true);assert.equal(r.executionAuthorized,false);assert.equal(s.getOnboardingResult({...scope,tenantId:'other'}),null);}finally{s.close();}
  }finally{await new Promise(r=>server.close(r));fs.rmSync(dir,{recursive:true,force:true});}
 });
