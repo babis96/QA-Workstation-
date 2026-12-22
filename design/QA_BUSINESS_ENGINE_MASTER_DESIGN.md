@@ -1648,3 +1648,15 @@ Pinned main 227f9f8610aa82e4ac10daed8f6dc55bdff89e61. Symbols extracted from act
 | tests/checkout.spec.ts | e0eb44eabfb1dbab2f68634080006fd242f44c4b |  | ${S.name} · checkout; καλάθι → φόρμα checkout |
 | tests/pricing.spec.ts | 718e00d7f3831d72667f93cf4bcbd1ae36c96eb9 | cents |  |
 Reuse mapping: APQA permission and production enforcement -> prod-guard and permission-guard; RIE canonical validation and retest -> report-contract/report-evidence plus check-report-excellence/check-retests; ECJA checkout and financial cases -> checkout.spec.ts/pricing.spec.ts. Individual TB acceptance remains unverified until semantic review and execution. No new code.
+
+### Pass 2O — semantic review 1–6 (of 88 branch/path pairs)
+Compared actual source at pinned branch and main refs, not merely hashes. No tests executed.
+| Branch/path | Semantic disposition | TB linkage / acceptance |
+|---|---|---|
+| design/qa-workstation-master-tb / design/QA_WORKSTATION_MASTER_TB.md | Branch-only design; preserve contract already integrated in 2I; no executable feature to import | QBE pilot/release, APQA scope, RIE retest; TB015 and TB041 independent |
+| feat/report-evidence-and-coverage / dashboard/report-evidence.mjs | Main supersedes old retest loop: carries unresolved skipped rows across runs, compares device and scopeHash in addition to method/browser, retains original observation. Do not revert. | RIE034–037; check-retests.mjs candidate; test repeated skips and changed scope |
+| same / dashboard/report-view.mjs | Main adds exact monetary mismatch impact, conditional latency column, exception-only delta table, separate financial and verification sections; preserve these. Old all-row delta table may be useful only as optional appendix, not missing engine. | RIE012–018,021,028; check-report-excellence.mjs candidate; test zero/nonzero deltas and no latency |
+| same / dashboard/report.html | Main adds financial table spacing and failed-row background; no old-only nonblank lines found. Preserve main. | RIE021,027; visual golden test required |
+| same / dashboard/server.mjs | Main adds latest/bugs/export routes, test plan/manual QA persistence and portal manifest; older branch not a replacement. Route presence does not establish authentication or isolation; adversarial review required. | QBE delivery, RIE030–033,038; check-delivery.mjs candidate; cross-tenant and path traversal tests |
+| same / scripts/run-client-audit.mjs | Main adds BOM handling, prior run ID validation and tenant/client matching, optional checks and scopeHash. Preserve main; verify scopeHash binds all material rules. | APQA scope, RIE034–036; check-retests.mjs candidate; wrong-client and changed-rule fixtures |
+No confirmed missing executable capability in these first six pairs. Line comparison is a review aid, not proof of complete behavioral equivalence. Remaining 82 pairs require review; per-TB mapping remains partial. Existing tests named as candidates unless inspected and executed.
