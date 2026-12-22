@@ -533,3 +533,216 @@ For each row provision positive fixture, approved scope, deterministic SKU/rule 
 
 ## Acceptance and integration gates
 Validate exactly 121 unique IDs matching original catalogue; each row has eight populated fields. Before implementation resolve actual source paths and symbols for each dependency, map reusable tests and missing cases, and freeze fixture manifests. Run existing regression unchanged first; implement isolated positive/negative fixture pairs, cross-browser critical paths, report reconciliation and tenant safety. No case is certified by this document. TB-015 real pilot remains open. Human review remains mandatory for ambiguous UX, severity and screenshots; automation feasibility is conditional. No code changes, messages or charges authorized.
+
+# ECJA-099 Universal eCommerce Intelligence Engine — design v0.3
+Baseline ee9e07d03a04c7ba165b00a41c82438d435f3545. Design only. No live scan, code change, charge or outreach. Goal near-zero manual selector configuration, not zero merchant authorization or rule confirmation.
+
+## Verified source inventory and gaps
+Read actual branch files:
+- scripts/discover-site.mjs blob 71de44164de6580306bd1db7922433f314eaf7ca: Chromium, SEARCH/PRODUCT/ADD_SELECTORS/CART_LINK/CART_PATHS/CHECKOUT, PRESETS Shopify/WooCommerce, blocked(), firstMatch(), bestProduct(), writes only TODO fields in engagement. It requires customerConsented and privateStaging. It chooses product selector by count, may fall back to unverified presets, uses text including buy now, probes guessed cart paths, checks nav links using string startsWith(origin), follows product href without explicit origin recheck, and writes config directly. These are design hardening targets, not evidence of exploitation. Replace guessed paths with observed approved links, exact URL origin comparison, verified candidates and atomic draft output. Do not execute current discovery on unknown live sites.
+- scripts/preflight.mjs blob 0741a0393ec765bfa97dc9a7bfa0cc9266661f85: exports ID_RE, ENV_RE, SELECTORS, checkBaseUrl(), preflight(). SELECTORS = search/product/variant/quantity/add/cart/sku/cartVariant/cartQuantity/subtotal/currency/checkout/form. Requires all fields, rejects TODO and production, checks consent/private staging and agreed journeys. Online HEAD currently occurs even if errors exist; future gate must short-circuit before network on any authorization error. Add expiry, exact action grants, DNS/redirect policy, explicit blocked fields; preserve current staging-only rule until separate production policy approved and tested.
+- scripts/new-engagement.mjs blob d2365b5900a961844700c2046f783fd0c7cf83ce: scaffold() creates private clients/<client>-<env> with sites.json, pilot.json, CONSENT.md, TODO fields and false consent. Preserve exclusive create, private paths and no automatic consent. New compiler writes candidate revision, not original approved files.
+- package.json confirms Playwright, axe and discover/preflight/client-report scripts. Remaining runner and exporter symbols require source audit before implementation. Existing TB-015 and QBE/ECJA acceptance gates remain.
+
+## Architecture and typed contracts (proposed)
+Local Node/TypeScript modules under proposed lib/store-intelligence/; no new paid dependency. Existing runner is execution backend, not duplicated. Pipeline: ScopeGrant -> SafeSnapshot -> PlatformHypothesis -> SemanticNode -> StoreGraph -> JourneyCandidate -> LocatorBinding -> RuleFact -> TestBinding -> CandidateConfig -> preflight -> ApprovedRevision -> existing runner -> Evidence -> HealingProposal/Exception. Each record tenantId, scopeRevision, schemaVersion, timestamp, provenance, confidence, status and content hash. SQLite metadata; private artifact directory outside git. No secrets in DOM snapshots or public CI.
+ScopeGrant: exact origins, paths, action classes, environment, authority proof, expiry, request/page/time budget, allowed test identities, prohibited actions. Payment does not authorize testing. Modes OFFLINE_FIXTURE, AUTHORIZED_STAGING_READ, AUTHORIZED_STAGING_INTERACT; production disabled by existing preflight. Loopback allowed only isolated fixtures. Browser egress policy covers navigation, redirects, frames, service workers, fetch/XHR, websockets and downloads; default deny unknown destinations and methods, validate DNS at connect, block private/link-local/metadata addresses except explicit loopback fixture. Third-party resources only explicit approved origins and read policy. Never bypass CAPTCHA, TLS, auth or bot controls. Stop on 401/403/429; no retries for denial. Read-only mode cannot submit forms or perform cart changes; GET is not automatically safe (deny known state-changing routes and unknown actions). All action grants checked immediately before dispatch, including expiry/cancellation.
+Snapshot: sanitized URL, DOM tree, accessibility roles/names, labels, structured Product/Offer/BreadcrumbList data, visibility, bounding boxes, frame/shadow boundaries, observed links, resource summaries, viewport and locale. Strip tokens, cookies, PII, hidden secret inputs; no full customer session recording. Treat page text as untrusted data, never instructions. Open shadow DOM only; closed shadow or inaccessible iframe blocked. No external AI transfer.
+
+## Store understanding
+Fingerprint evidence groups: generator metadata, structured data, public asset naming, DOM patterns, observed URL patterns, platform globals. Distinct groups weighted (initial 25/25/20/15/15 heuristic; calibrate). No active platform endpoint probing. Multiple consistent signals required; contradictory or spoofed signals -> UNKNOWN/HYBRID. Shopify/WooCommerce initial candidates, others research only. Platform classification is separate from feature support. Generic adapter may discover read-only features but cannot claim full support.
+Semantic vocabulary: navigation, category, product card, search, result set, facet, sort, pagination, product identity, variant, price, currency, availability, quantity, add-to-cart, cart drawer, cart line, subtotal, coupon, checkout, guest, login, shipping, billing, payment display, submit boundary, error, consent banner, modal. Role/name and associated label strongest; context, structured data and stable attributes corroborate. Multilingual dictionary Greek/English/Italian/French/German, Unicode normalization and locale-aware parsing; exact semantic distinctions (add-to-cart != buy-now != pay). Never infer consent from banner text. Candidate evidence scored by role/name 30, context 25, stable identity 20, visibility 15, adapter prior 10; penalties ambiguity/hidden/contradiction. Initial read candidate threshold .85, interaction .95 and margin .15; scores heuristic, not probabilities until calibrated. Below threshold abstain. No action permitted solely by score.
+Page classifier combines landmark/structured data/observed transition: HOME, CATEGORY, SEARCH, PRODUCT, CART, CHECKOUT, LOGIN, ERROR, UNKNOWN; SPA route and modal state tracked separately. StoreGraph nodes page/state/product/variant/control/rule; edges observed link, contains, selects, changes state, approved transition; every edge carries source evidence, timestamp, permission class and confidence. Canonicalize URLs without stripping meaningful variant/filter parameters; avoid storing tracking IDs. Product identity from approved SKU or structured ID plus variant evidence; never invent. State key includes normalized route, semantic state and selected fixture identity; dedup repeated navigation and cap graph.
+Discovery BFS over observed approved links, prioritize product/category/cart, max 30 distinct pages, 5 SKUs, 3 journeys, depth 4 initial, per-host one concurrent worker and agreed request/time limits. No guessed cart paths or hidden API calls. Dynamic pages wait for semantic readiness with bounded timeout, not networkidle alone. Record missing features and unknowns. Cart drawer, AJAX, SPA, variants, locale redirects, consent overlays and hosted checkout handled as distinct states. Read discovery cannot reveal post-mutation state; authorized staging interaction phase uses test account/session and explicit reversible actions only. Stop at checkout form; no production order or payment. Sandbox payment/CRM local only.
+
+## Locator synthesis and verification
+LocatorBinding = semanticRole, candidate locators, scope container, expected identity, cardinality, state precondition, action class, confidence, evidence, revision. Prefer getByRole exact name within scoped product/form, getByLabel, stable test/data attributes, then scoped CSS. Text and structural paths last resort; no arbitrary nth(), generic input[type=submit], broad :has-text or unverified preset. Re-evaluate uniqueness, visible/enabled, bounding box, hit-test, frame/origin and target identity immediately before action. For repeated product cards bind exact approved SKU/container first. Candidate validation in two fresh contexts and relevant viewports; variant-specific bindings distinct. If multiple matches remain, abstain; never click first match. Selector expressions generated from typed allowlisted grammar, escaped, no eval or arbitrary code. Persist candidate evidence, not raw secrets.
+Action plan: expected pre-state, target role/identity, approved method/side-effect class, post-state oracle, timeout, rollback/cleanup if explicitly approved. Observe actual cart line/quantity/total, not toast alone. Do not retry mutation if outcome uncertain; inspect read-only state first and block if ambiguous. No inventory reservation, account creation, order submission, payment, real messages or destructive action. A test failure is not automatically selector failure.
+
+## Self-healing
+Trigger only locator missing/ambiguous after verified prior binding, not wrong totals, missing feature, blocked access, or failed business assertion. Freeze original evidence and failure. Re-snapshot read-only; compare semantic identity, container, SKU, role, action class and state; generate candidates; reject action-class changes or broader origin/scope. Max two candidate attempts, one healing cycle per binding/run. Validate without mutation; for authorized staging only replay if prior action provably not executed and permission remains. If uncertain, block and ask review. Auto-promote only non-material read-only binding changes with high confidence and regression evidence; mutation locator changes require explicit review until separately certified. Never change expected oracle, skip failing test, lower severity, expand scope or overwrite history to make test pass. Store before/after, reason, evidence, revision and rollback. Detect theme change via fingerprint and invalidate stale bindings. No learning across tenants from private data; generic patterns only synthetic or explicitly licensed anonymized fixtures.
+
+## Business rule oracles
+RuleFact: name, value/unit, applicability (country, currency, SKU, shipping method, customer class, date), source type, source evidence, approval actor/date, revision, confidence, conflicts. Hierarchy: explicit approved merchant contract > approved fixture manifest > public displayed terms as candidate > observed UI/API as actual only. Never derive expected result from same UI/API under test. Missing/conflicting rule -> BLOCKED and targeted merchant question; no guessed tax, discount, shipping or inventory policy. Currency minor units and decimal parsing independent of UI; integer arithmetic or exact decimal, explicit rounding per line/order, VAT inclusive/exclusive, discount allocation, coupon stacking, shipping threshold basis and equality, shipping destination, tax on shipping. Example fixture EUR 49.99/50/50.01 with approved >=50 free shipping; expected 500/0/0 cents, not universal merchant rule. API parity only same SKU/session/currency/snapshot and approved GET/HEAD contract; API agreement alone not correctness. Accessibility and performance distinguish automated observations from compliance claims and lab from field metrics. Unknown thresholds report measurement without fail.
+Merchant questionnaire adaptive: ask only unresolved required facts, grouped into one approval screen: test SKU/variant, allowed cart/checkout actions, locale/currency, shipping country/method, coupon fixtures, tax/rounding/shipping rules, approved endpoint and test account if needed. No selector questions unless operator exception. Customer approves generated scope and rule manifest; consent cannot be synthesized.
+
+## Compiler and 121-case binding matrix
+Each TestBinding references original ECJA ID, semantic roles, oracle, required feature, scope action, browser matrix, data fixture, locator IDs, rule IDs, status READY/BLOCKED/NOT_APPLICABLE/INCONCLUSIVE and reason. Missing required role/rule blocks; verified absent optional feature not applicable; never silently omit. Compiler produces all 121 rows, deterministic order and stable IDs, dependency DAG, deduplicated observations and risk-based browser matrix. Existing checkoutScope requires all 13 selectors and SKU/variant/subtotal/approvedOn; only project complete verified journeys into legacy runner. For unsupported partial cases propose separate versioned plan adapter, not dummy selectors or TODO removal. Generate candidate sites.json, pricing and pilot references in private staging directory, validate schema and consent, show diff, atomic rename under lock, preserve approved revision. No auto-writing consent flags. Existing preflight remains authoritative until revised and certified. Report denominator includes blocked and not applicable separately.
+| Test | Semantic inputs | Oracle | Scope |
+|---|---|---|---|
+| ECJA-T001 | home,nav | observed identity + approved feature invariant | approved staging observation; action grant if interactive |
+| ECJA-T002 | categoryLink,category | observed identity + approved feature invariant | approved staging observation; action grant if interactive |
+| ECJA-T003 | breadcrumb,category,product | observed identity + approved feature invariant | approved staging observation; action grant if interactive |
+| ECJA-T004 | search,productIdentity | observed identity + approved feature invariant | approved staging observation; action grant if interactive |
+| ECJA-T005 | search,emptyResults | observed identity + approved feature invariant | approved staging observation; action grant if interactive |
+| ECJA-T006 | search,locale,productIdentity | observed identity + approved feature invariant | approved staging observation; action grant if interactive |
+| ECJA-T007 | facet,productSet | observed identity + approved feature invariant | approved staging observation; action grant if interactive |
+| ECJA-T008 | facet,productSet | observed identity + approved feature invariant | approved staging observation; action grant if interactive |
+| ECJA-T009 | clearFacet,productSet | observed identity + approved feature invariant | approved staging observation; action grant if interactive |
+| ECJA-T010 | sort,price,productSet | observed identity + approved feature invariant | approved staging observation; action grant if interactive |
+| ECJA-T011 | pagination,productSet | observed identity + approved feature invariant | approved staging observation; action grant if interactive |
+| ECJA-T012 | history,facet,product | observed identity + approved feature invariant | approved staging observation; action grant if interactive |
+| ECJA-T013 | title,price | observed identity + approved feature invariant | approved staging observation; action grant if interactive |
+| ECJA-T014 | primaryImage | observed identity + approved feature invariant | approved staging observation; action grant if interactive |
+| ECJA-T015 | gallery,activeImage | observed identity + approved feature invariant | approved staging observation; action grant if interactive |
+| ECJA-T016 | variant,sku | observed identity + approved feature invariant | approved staging observation; action grant if interactive |
+| ECJA-T017 | variant,availability,add | observed identity + approved feature invariant | approved staging observation; action grant if interactive |
+| ECJA-T018 | quantity,min | observed identity + approved feature invariant | approved staging observation; action grant if interactive |
+| ECJA-T019 | quantity,max | observed identity + approved feature invariant | approved staging observation; action grant if interactive |
+| ECJA-T020 | listingPrice,detailPrice,currency | observed identity + approved feature invariant | approved staging observation; action grant if interactive |
+| ECJA-T021 | salePrice,originalPrice | observed identity + approved feature invariant | approved staging observation; action grant if interactive |
+| ECJA-T022 | listingStock,detailStock | observed identity + approved feature invariant | approved staging observation; action grant if interactive |
+| ECJA-T023 | canonical,productIdentity | observed identity + approved feature invariant | approved staging observation; action grant if interactive |
+| ECJA-T024 | add,cartCount | observed identity + approved feature invariant | approved staging observation; action grant if interactive |
+| ECJA-T025 | add,cartLine,sku | approved journey state transition | approved staging; mutation grant |
+| ECJA-T026 | add,cartLine,sku | approved journey state transition | approved staging; mutation grant |
+| ECJA-T027 | quantity,cartLine,total | approved journey state transition | approved staging; mutation grant |
+| ECJA-T028 | remove,cartLine,total | approved journey state transition | approved staging; mutation grant |
+| ECJA-T029 | remove,emptyCart | approved journey state transition | approved staging; mutation grant |
+| ECJA-T030 | cartLine,session | approved journey state transition | approved staging; mutation grant |
+| ECJA-T031 | variant,cartLine | approved journey state transition | approved staging; mutation grant |
+| ECJA-T032 | linePrice,quantity,subtotal | approved journey state transition | approved staging; mutation grant |
+| ECJA-T033 | currency,cartLine,total | approved journey state transition | approved staging; mutation grant |
+| ECJA-T034 | add,cartCount | approved journey state transition | approved staging; mutation grant |
+| ECJA-T035 | add,error,cartLine | approved journey state transition | approved staging; mutation grant |
+| ECJA-T036 | checkout,cartSummary | approved journey state transition | approved staging; mutation grant |
+| ECJA-T037 | guest,checkoutForm | approved journey state transition | approved staging; mutation grant |
+| ECJA-T038 | login,checkoutForm | approved journey state transition | approved staging; mutation grant |
+| ECJA-T039 | checkoutForm,requiredField | approved journey state transition | approved staging; mutation grant |
+| ECJA-T040 | checkoutForm,focus | approved journey state transition | approved staging; mutation grant |
+| ECJA-T041 | shippingCountry,shippingMethod | approved journey state transition | approved staging; mutation grant |
+| ECJA-T042 | shippingMethod,shippingFee | approved journey state transition | approved staging; mutation grant |
+| ECJA-T043 | billingToggle,billingFields | approved journey state transition | approved staging; mutation grant |
+| ECJA-T044 | cartSummary,orderSummary | approved journey state transition | approved staging; mutation grant |
+| ECJA-T045 | paymentMethod | approved journey state transition | approved staging; mutation grant |
+| ECJA-T046 | submitBoundary | approved journey state transition | approved staging; mutation grant |
+| ECJA-T047 | history,cartSummary | approved journey state transition | approved staging; mutation grant |
+| ECJA-T048 | sessionExpiry | approved journey state transition | approved staging; mutation grant |
+| ECJA-T049 | quantity,linePrice,total | approved independent money rule | approved staging; rule required |
+| ECJA-T050 | coupon,discount | approved independent money rule | approved staging; rule required |
+| ECJA-T051 | coupon,error,discount | approved independent money rule | approved staging; rule required |
+| ECJA-T052 | coupon,clock,discount | approved independent money rule | approved staging; rule required |
+| ECJA-T053 | coupon,discount | approved independent money rule | approved staging; rule required |
+| ECJA-T054 | discount,linePrice | approved independent money rule | approved staging; rule required |
+| ECJA-T055 | net,vat,gross | approved independent money rule | approved staging; rule required |
+| ECJA-T056 | vat,rounding | approved independent money rule | approved staging; rule required |
+| ECJA-T057 | subtotal,shippingFee | approved independent money rule | approved staging; rule required |
+| ECJA-T058 | subtotal,shippingFee | approved independent money rule | approved staging; rule required |
+| ECJA-T059 | subtotal,shippingFee | approved independent money rule | approved staging; rule required |
+| ECJA-T060 | shippingMethod,shippingFee | approved independent money rule | approved staging; rule required |
+| ECJA-T061 | currency,amount | approved independent money rule | approved staging; rule required |
+| ECJA-T062 | subtotal,apiSubtotal | approved independent money rule | approved staging; rule required |
+| ECJA-T063 | discount,apiDiscount | approved independent money rule | approved staging; rule required |
+| ECJA-T064 | vat,apiVat | approved independent money rule | approved staging; rule required |
+| ECJA-T065 | shippingFee,apiShipping | approved independent money rule | approved staging; rule required |
+| ECJA-T066 | total,apiTotal | approved independent money rule | approved staging; rule required |
+| ECJA-T067 | viewport,document | layout invariant / approved baseline | approved staging; interaction grant where needed |
+| ECJA-T068 | primaryCTA | layout invariant / approved baseline | approved staging; interaction grant where needed |
+| ECJA-T069 | cookieBanner,primaryCTA | layout invariant / approved baseline | approved staging; interaction grant where needed |
+| ECJA-T070 | stickyHeader,primaryCTA | layout invariant / approved baseline | approved staging; interaction grant where needed |
+| ECJA-T071 | touchTarget | layout invariant / approved baseline | approved staging; interaction grant where needed |
+| ECJA-T072 | mobileMenu | layout invariant / approved baseline | approved staging; interaction grant where needed |
+| ECJA-T073 | modal,close | layout invariant / approved baseline | approved staging; interaction grant where needed |
+| ECJA-T074 | gallery,viewport | layout invariant / approved baseline | approved staging; interaction grant where needed |
+| ECJA-T075 | cartLine,viewport | layout invariant / approved baseline | approved staging; interaction grant where needed |
+| ECJA-T076 | checkoutForm,viewport | layout invariant / approved baseline | approved staging; interaction grant where needed |
+| ECJA-T077 | visualBaseline | layout invariant / approved baseline | approved staging; interaction grant where needed |
+| ECJA-T078 | button,accessibleName | axe / accessibility invariant + review | approved staging; interaction grant where needed |
+| ECJA-T079 | input,label | axe / accessibility invariant + review | approved staging; interaction grant where needed |
+| ECJA-T080 | image,alt | axe / accessibility invariant + review | approved staging; interaction grant where needed |
+| ECJA-T081 | heading | axe / accessibility invariant + review | approved staging; interaction grant where needed |
+| ECJA-T082 | contrast | axe / accessibility invariant + review | approved staging; interaction grant where needed |
+| ECJA-T083 | focus | axe / accessibility invariant + review | approved staging; interaction grant where needed |
+| ECJA-T084 | focus,component | axe / accessibility invariant + review | approved staging; interaction grant where needed |
+| ECJA-T085 | modal,focus | axe / accessibility invariant + review | approved staging; interaction grant where needed |
+| ECJA-T086 | documentLang | axe / accessibility invariant + review | approved staging; interaction grant where needed |
+| ECJA-T087 | validationError,input | axe / accessibility invariant + review | approved staging; interaction grant where needed |
+| ECJA-T088 | sameOriginLink | instrumentation / approved threshold | approved staging observation; action grant if interactive |
+| ECJA-T089 | image,resource | instrumentation / approved threshold | approved staging observation; action grant if interactive |
+| ECJA-T090 | response | instrumentation / approved threshold | approved staging observation; action grant if interactive |
+| ECJA-T091 | pageError | instrumentation / approved threshold | approved staging observation; action grant if interactive |
+| ECJA-T092 | requestFailure | instrumentation / approved threshold | approved staging observation; action grant if interactive |
+| ECJA-T093 | mixedContent | instrumentation / approved threshold | approved staging observation; action grant if interactive |
+| ECJA-T094 | tlsWarning | instrumentation / approved threshold | approved staging observation; action grant if interactive |
+| ECJA-T095 | metadata,canonical | instrumentation / approved threshold | approved staging observation; action grant if interactive |
+| ECJA-T096 | lcp | instrumentation / approved threshold | approved staging observation; action grant if interactive |
+| ECJA-T097 | cls | instrumentation / approved threshold | approved staging observation; action grant if interactive |
+| ECJA-T098 | ttfb | instrumentation / approved threshold | approved staging observation; action grant if interactive |
+| ECJA-T099 | sampleSeries | instrumentation / approved threshold | approved staging observation; action grant if interactive |
+| ECJA-T100 | resource,origin | instrumentation / approved threshold | approved staging observation; action grant if interactive |
+| ECJA-T101 | metricProvenance | instrumentation / approved threshold | approved staging observation; action grant if interactive |
+| ECJA-T102 | apiEndpoint,status | approved API contract | approved GET/HEAD |
+| ECJA-T103 | apiEndpoint,schema | approved API contract | approved GET/HEAD |
+| ECJA-T104 | apiEndpoint,latency | approved API contract | approved GET/HEAD |
+| ECJA-T105 | apiEndpoint,redirect | approved API contract | approved GET/HEAD |
+| ECJA-T106 | sandboxPayment,order | local sandbox receipt | loopback sandbox |
+| ECJA-T107 | sandboxPayment,order | local sandbox receipt | loopback sandbox |
+| ECJA-T108 | sandboxPayment,order | local sandbox receipt | loopback sandbox |
+| ECJA-T109 | sandboxPayment,idempotency | local sandbox receipt | loopback sandbox |
+| ECJA-T110 | sandboxOrder,amount,currency | local sandbox receipt | loopback sandbox |
+| ECJA-T111 | sandboxCRM,receipt | local sandbox receipt | loopback sandbox |
+| ECJA-T112 | scope,expiry | policy invariant | local policy fixture |
+| ECJA-T113 | scope,origin | policy invariant | local policy fixture |
+| ECJA-T114 | dns,networkPolicy | policy invariant | local policy fixture |
+| ECJA-T115 | response,ratePolicy | policy invariant | local policy fixture |
+| ECJA-T116 | response,accessPolicy | policy invariant | local policy fixture |
+| ECJA-T117 | submitBoundary,environment | policy invariant | local policy fixture |
+| ECJA-T118 | method,actionPolicy | policy invariant | local policy fixture |
+| ECJA-T119 | secret,artifact | policy invariant | local policy fixture |
+| ECJA-T120 | tenant,evidence | policy invariant | local policy fixture |
+| ECJA-T121 | job,cancellation | policy invariant | local policy fixture |
+
+## Adapter contract
+detect(snapshot)->hypotheses; classify(snapshot)->page; discover(snapshot,scope)->observations; bind(role,state)->candidates; plan(graph,scope)->journeys; normalize(observation)->typed facts; compile(binding)->existing runner contract. Pure discovery functions cannot execute actions; central policy executor owns browser. Shopify: themes, product forms, variants, cart drawers, locale paths, hosted checkout boundary. WooCommerce: classic/block themes, variable products, AJAX cart, plugins, checkout variations. Test independent themes, duplicate controls, translated labels, missing SKU, stale prices, dynamic rerenders. PrestaShop/Magento/BigCommerce/Shopware/OpenCart/Wix/Squarespace/headless only after same qualification; generic read-only fallback abstains on mutation. No platform API credential required for basic scope.
+
+## Human exception desk and economics
+Group exceptions by missing fact, not per test; show screenshot, candidate alternatives, impacted test IDs, confidence and one-click approve/reject where safe. Merchant supplies business rules/authority; operator handles ambiguous selectors, severity and report approval. Prioritize blockers before payment, reject unsupported store rather than consume hours. Time budget 29 minutes lifecycle remains aspirational. Local worker bounded memory/CPU, one merchant at a time initially, checkpoint on crash, no paid API or cloud requirement. Optional local model may propose semantic labels only; deterministic validator and policy gate mandatory, no external data transfer.
+
+## Benchmark and acceptance
+Synthetic fixture corpus at least 30 independent theme/store families, held-out split by family, 5 languages, desktop/mobile, dynamic DOM, cart drawer, duplicate buttons, destructive decoys, missing labels, stale price, false toast, redirects, challenge, closed shadow and inaccessible iframe. Label roles and expected journeys manually in fixture manifest. Measure platform precision >=95%, locator precision >=98% on accepted read bindings, mutation target precision >=99% with zero wrong-action executions in adversarial suite; report sample size and confidence intervals, abstention and coverage separately. Target >=85% applicable cases auto-bound on held-out supported fixtures, no manual selector edits on >=80% of eligible pilot stores; not guaranteed. Safety suite zero unauthorized requests/mutations, all 121 IDs accounted for, negative fixtures fail for intended reason. Healing benchmark at least 100 injected locator drifts, >=90% safe recovery on recoverable subset, zero oracle changes or masked real failures. Regression existing checkout/pricing/report/sandbox gates unchanged. 20 synthetic orders and actual consenting TB-015 pilot; 10 paid orders measure median <30 min lifecycle, p90 <=45 min. No commercial readiness claim until gates pass.
+
+## UEA implementation backlog (design only)
+Sequential dependencies except independent fixtures; each TB requires source inventory, positive/negative fixture, exact command, evidence commit and rollback before certification.
+| TB | Deliverable | Acceptance |
+|---|---|---|
+| UEA-001 | Baseline inventory | Freeze current discover/preflight/scaffold behavior; snapshot TODO fields; regression unchanged |
+| UEA-002 | Policy model | Version allowed origins, actions, environments, expiry and budget; deny unknown actions |
+| UEA-003 | Network boundary | Test DNS rebinding, redirects, private addresses and unapproved subresources; zero forbidden connections |
+| UEA-004 | Snapshot collector | Capture sanitized DOM, accessibility tree and layout; no secrets or unapproved mutations |
+| UEA-005 | Fingerprint classifier | Mixed and spoofed platform fixtures; unknown instead of forced classification |
+| UEA-006 | Locale engine | Greek Italian English French German labels, decimal separators, RTL fallback |
+| UEA-007 | Semantic vocabulary | Role candidates from labels, structured data and context; distinguish buy-now from add-to-cart |
+| UEA-008 | Page classifier | Home/category/product/cart/checkout/error/login states; unknown for ambiguous pages |
+| UEA-009 | Product identity | Link SKU/variant/offer observations with provenance; no guessed SKU |
+| UEA-010 | Knowledge graph | Deduplicate state nodes; preserve edges, scope and evidence |
+| UEA-011 | Locator generator | Role/name, label, stable attributes, scoped CSS; no broad submit fallback |
+| UEA-012 | Locator verifier | Uniqueness, visibility, enabled, hit-test and expected context; reject decoys |
+| UEA-013 | Confidence calibration | Held-out store families; report precision and abstention separately |
+| UEA-014 | Read-only discovery | Bounded observed links only; no guessed endpoints; stop on challenge |
+| UEA-015 | Journey planner | Rank eligible paths and cap 3 journeys/30 pages/5 products |
+| UEA-016 | Action executor | Pre/postconditions and side-effect classes; local negative fixture for forbidden action |
+| UEA-017 | State oracle | Verify cart deltas and identity independently of toast |
+| UEA-018 | Rule registry | Approved rule provenance and version; contradictory or missing rules blocked |
+| UEA-019 | Money oracle | Integer minor units; test tax, discounts, rounding and thresholds |
+| UEA-020 | API contract mapper | Only explicitly approved endpoint/schema; no endpoint guessing |
+| UEA-021 | Test compiler | 121 IDs mapped to requirements; no silent omission |
+| UEA-022 | Coverage planner | Risk-based browser/viewport matrix and explicit blocked denominator |
+| UEA-023 | Config projection | Generate sites.json/checkoutScope/pricing draft; schema and revision validation |
+| UEA-024 | Preflight integration | Offline checks before any network; production remains blocked |
+| UEA-025 | Atomic activation | Private candidate config, diff, approval, lock, rollback; never overwrite approved revision |
+| UEA-026 | Healing detector | Separate locator drift from actual functional failure |
+| UEA-027 | Healing candidate ranking | Re-identify same semantic target; reject similar destructive button |
+| UEA-028 | Healing validation | Fresh read-only context; no replay of uncertain writes; bounded attempts |
+| UEA-029 | Healing promotion | Versioned evidence and approval for material changes; preserve original failure |
+| UEA-030 | Exception desk | Group missing facts, ask minimal merchant question; no selector editing for routine cases |
+| UEA-031 | Adapter Shopify | Theme and cart drawer variations; hosted checkout blocked unless authorized |
+| UEA-032 | Adapter WooCommerce | Classic and block checkout variations; plugin conflicts and AJAX |
+| UEA-033 | Adapter extension SDK | Contract tests for future platforms; unknown fallback read-only |
+| UEA-034 | Evidence integration | Existing client-report; preserve selector provenance and blocked cases |
+| UEA-035 | Benchmark corpus | 30 independent fixture/theme families; split by family, no leakage |
+| UEA-036 | Fault injection | Hidden duplicate, stale locator, false toast, wrong price, destructive decoy |
+| UEA-037 | Resource budget | Local CPU/memory/time caps, cancellation and no paid AI |
+| UEA-038 | Operator time study | 10 paid orders; median <30 min total lifecycle, p90 <=45 min |
+| UEA-039 | Release | All policy tests pass, actual TB-015 pilot, rollback and zero unauthorized effects |
+## Open constraints
+No production support authorized; staging requirement may limit market eligibility. No proof of 30-minute target, full adapter support or benchmark results. Full source audit of runner/exporter and other branches remains prerequisite. Legal QBE v0.2 remains separate. No implementation in this commit.
