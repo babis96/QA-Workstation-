@@ -1,0 +1,21 @@
+name: Product worker validation
+on:
+  push:
+    branches: [development/continuous-product]
+    paths:
+      - 'scripts/product-worker.mjs'
+      - 'tests/product-worker.test.mjs'
+      - 'development/**'
+      - '.github/workflows/product-worker.yml'
+permissions:
+  contents: read
+concurrency:
+  group: product-worker-validation
+  cancel-in-progress: false
+jobs:
+  worker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test tests/product-worker.test.mjs
