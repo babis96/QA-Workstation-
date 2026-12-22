@@ -1,3 +1,4 @@
+import {verifySelectorCandidate} from '../lib/onboarding/selector-verification.mjs';
 import {collectFixtureFindings} from '../lib/qbe-fixture-findings.mjs';
 import { assertFixtureTarget, installFixtureBrowserGuard } from '../lib/qbe-execution-gateway.mjs';
 import { createRequire } from 'node:module';
@@ -104,7 +105,8 @@ try {
   if (platform) notes.push('Πλατφόρμα: ' + platform);
   const preset = PRESETS[platform] || {};
 
-  const cfg = {};
+  const cfg = {}, observed = {};
+  const observe=async keys=>{for(const k of keys)if(cfg[k])observed[k]=await verifySelectorCandidate(page,k,cfg[k]);};
   cfg.search = (await firstMatch(page, SEARCH)) || (preset.search && (await vis(page, preset.search)) ? preset.search : null);
   cfg.cart = await firstMatch(page, CART_LINK);
   await page.locator(PRODUCT.join(', ')).first().waitFor({ state: 'attached', timeout: 6000 }).catch(() => {});
@@ -119,6 +121,7 @@ try {
       if (found) { cfg.product = found; break; }
     }
   }
+  await observe(['search','cart','product']);
   if (cfg.product) {
     const href = await page.locator(cfg.product).first().getAttribute('href').catch(() => null);
     if (href) {
@@ -135,6 +138,7 @@ try {
         }
         if (!cfg.add && preset.addToCart) cfg.add = preset.addToCart;
         cfg.cart = cfg.cart || (await firstMatch(page, CART_LINK));
+        await observe(['add']);
       }
     }
   }
@@ -150,11 +154,12 @@ try {
     cfg.checkout = await firstMatch(page, CHECKOUT);
   }
   if (!cfg.checkout && preset.checkout) cfg.checkout = preset.checkout;
+  await observe(['checkout']);
   for (const k of Object.keys(cfg)) if (!cfg[k]) delete cfg[k];
 
   const found = Object.keys(cfg);
   if(flags.includes('--qbe-json')){
-    console.log(JSON.stringify({kind:'qbe-selector-discovery-v1',selectors:Object.fromEntries(found.map(k=>[k,{selector:cfg[k],source:'discover-site.mjs',verification:'candidate_requires_review'}])),missing:['search','product','add','cart','checkout'].filter(k=>!cfg[k])}));
+    console.log(JSON.stringify({kind:'qbe-selector-discovery-v1',selectors:Object.fromEntries(found.map(k=>[k,{selector:cfg[k],source:'discover-site.mjs',verification:'candidate_requires_review',observation:observed[k]??null}])),missing:['search','product','add','cart','checkout'].filter(k=>!cfg[k])}));
     return cfg.product ? 0 : 1;
   }
   console.log(JSON.stringify(cfg, null, 2));
