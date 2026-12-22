@@ -1823,3 +1823,20 @@ Confirmed source issue: qa-gates.yml accepts exit 2 and logs `(GO)` although pip
 | 83 report-regression.yml | Main adds pipeline invocation; YAML validity remains open. | Gate A |
 | 84 README | Greek text appears mojibake in main retrieval, clean in branch; verify raw bytes before repair. No executable feature established. | Documentation/localization |
 84/88 sampled. No tests run.
+
+### Pass 2AD — semantic review 85–88 and unit suite trace
+| Pair | Disposition | Acceptance linkage |
+|---|---|---|
+| 85 lib/findings.cjs | Main fingerprint includes full file and scopeKey; evidence requires clean single passing result per project and excludes interrupted/error reports. Preserve; test missing scope metadata and collisions. | RIE dedup/retest |
+| 86 check-ops.mjs | Actual assertions: high and medium unexpected failures no-go, missing sandbox incomplete, disappeared finding pending not fixed, clean evidence permits fixed. | RIE coverage/retest, Gate A |
+| 87 check-secrets.mjs | Main adds Stripe live key pattern and avoids global regex state. Review qa-allow-secret bypass and secret canaries. | QBE privacy/RIE QC |
+| 88 compare-runs.mjs | Main rejects unreadable or malformed reports/history, tracks missing prior cases and requires evidence. Preserve. | RIE retest |
+All 88 pairs have sampled source review entries; truncated/minified and unresolved pairs remain open for full semantic verification. No tests executed.
+Pinned main tree contains no tests/gates.test.mjs or other .test.mjs path in returned inventory. Direct CI/package references inspected:
+- .github/workflows/qa-gates.yml:           node scripts/verify-hardening.mjs
+- .github/workflows/qa.yml: none
+- .github/workflows/report-regression.yml: none
+- .github/workflows/retest-hub.yml: none
+- .github/workflows/shop-proof.yml: none
+- package.json:     "check:ops:contracts": "node scripts/check-ops-lib-contracts.mjs",
+Old standalone suite absent from pinned main tree; equivalent assertions may survive in check-ops and other verification scripts. Restore only missing coverage with current decision contract, not obsolete optional-skip GO semantics. Full 200-TB function/assertion mapping remains incomplete.
