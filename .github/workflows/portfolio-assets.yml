@@ -35,7 +35,14 @@ jobs:
           cp /tmp/certified/synthetic-receipt.json portfolio/assets/
           pdftoppm -f 1 -l 3 -r 120 -png portfolio/assets/synthetic-report.pdf portfolio/assets/report-page
           rsvg-convert -w 1280 -h 769 portfolio/checkout-qa.svg > portfolio/assets/fiverr-cover.png
-          rsvg-convert -w 1000 -h 601 portfolio/checkout-qa.svg > portfolio/assets/upwork-cover.png
+          python - <<'PY'
+          import pathlib
+          s=pathlib.Path('portfolio/checkout-qa.svg').read_text()
+          s=s.replace('width="1280" height="769" viewBox="0 0 1280 769"','width="1000" height="750" viewBox="0 -95.5 1280 960"')
+          s=s.replace('<rect width="1280" height="769" fill="#102d38"/>','<rect x="0" y="-96" width="1280" height="961" fill="#102d38"/>')
+          pathlib.Path('/tmp/upwork.svg').write_text(s)
+          PY
+          rsvg-convert -w 1000 -h 750 /tmp/upwork.svg > portfolio/assets/upwork-cover.png
           pdfinfo portfolio/assets/synthetic-report.pdf | grep -E '^Pages: +7$'
           file portfolio/assets/*.png
           sha256sum portfolio/assets/*.pdf portfolio/assets/*.png > portfolio/assets/SHA256SUMS
