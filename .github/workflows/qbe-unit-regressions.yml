@@ -9,7 +9,7 @@ permissions:
 jobs:
   unit-regressions:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,3 +37,6 @@ jobs:
       - run: npx playwright install --with-deps chromium firefox webkit
         timeout-minutes: 8
       - run: node --test tests/*.test.mjs tests/qbe-*.test.cjs
+
+      - name: L02 synthetic pilot acceptance gate (not customer certification)
+        run: node scripts/check-pilot.mjs
