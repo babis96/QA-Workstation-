@@ -6,12 +6,20 @@
       "qa": "isolated-pass",
       "repaired_from_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
       "sha256": "4885e5c7cf514dab1a00e1b7780d1edece51feb9a54b3972b3d1631c51e69994"
+    },
+    "CP-101": {
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "provider": "kilo",
+      "qa": "isolated-pass",
+      "sha256": "275ffddb7a48f481bca2549c989513b2e199255c34932af1cb835ce1b87aa856"
     }
   },
   "calls": {
     "kilo": [
       1797983603.892568,
-      1797983644.809416
+      1797983644.809416,
+      1797983744.092564,
+      1797983749.101603
     ]
   },
   "event_ledger": {
@@ -24,6 +32,13 @@
       "status": "candidate-pass",
       "task": "CP-002"
     },
+    "2b8e9c9a49f3d6f459d0d4070bdf5217315925f3e536d18dbacfe1aab187e1be": {
+      "at": "2026-12-22T23:55:44.008453+00:00",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "provider": "kilo",
+      "status": "candidate-pass",
+      "task": "CP-101"
+    },
     "a0652a8809cb1975a6c5863ebe7588f3c45a19c8e28a252fa5ef90ee3444b268": {
       "at": "2026-12-22T23:53:23.577044+00:00",
       "candidate_sha256": "ee5d754585486f339a66f211d3deb79a2ec0df58aa280d494f9c1b8a40bf0b73",
@@ -34,6 +49,17 @@
       "provider": "kilo",
       "status": "candidate-failed-isolated-qa",
       "task": "CP-002"
+    },
+    "dbecdad7bb597e70aeeaf58c1affedbe3820b58fb76f991b867a63e29354daec": {
+      "at": "2026-12-22T23:55:49.057120+00:00",
+      "candidate_sha256": "3107d30128f34f3cd5feed664c4bbc6eb3145334e0ef48dcc226f536c8f596ce",
+      "failed_checks": [
+        "Tests.test_roles"
+      ],
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "provider": "kilo",
+      "status": "candidate-failed-isolated-qa",
+      "task": "CP-102"
     }
   },
   "events": [
@@ -56,10 +82,30 @@
       "role": "repair",
       "status": "candidate-pass",
       "task": "CP-002"
+    },
+    {
+      "at": "2026-12-22T23:55:44.008453+00:00",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "provider": "kilo",
+      "status": "candidate-pass",
+      "task": "CP-101"
+    },
+    {
+      "at": "2026-12-22T23:55:49.057120+00:00",
+      "candidate_sha256": "3107d30128f34f3cd5feed664c4bbc6eb3145334e0ef48dcc226f536c8f596ce",
+      "failed_checks": [
+        "Tests.test_roles"
+      ],
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "provider": "kilo",
+      "status": "candidate-failed-isolated-qa",
+      "task": "CP-102"
     }
   ],
   "feedback": {
-    "CP-002": "candidate-pass"
+    "CP-002": "candidate-pass",
+    "CP-101": "candidate-pass",
+    "CP-102": "candidate-failed-isolated-qa"
   },
   "model_stats": {
     "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
@@ -70,12 +116,22 @@
       }
     },
     "nvidia/nemotron-3-ultra-550b-a55b:free": {
-      "attempts": 1,
-      "passed": 1,
+      "attempts": 3,
+      "passed": 2,
       "statuses": {
-        "candidate-pass": 1
+        "candidate-failed-isolated-qa": 1,
+        "candidate-pass": 2
       }
     }
   },
-  "repairs": {}
+  "repairs": {
+    "CP-102": {
+      "candidate_sha256": "3107d30128f34f3cd5feed664c4bbc6eb3145334e0ef48dcc226f536c8f596ce",
+      "checks": [
+        "Tests.test_roles"
+      ],
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "source": "def infer_role(tag, label):\n    if not isinstance(tag, str) or not isinstance(label, str):\n        raise ValueError(\"Both tag and label must be strings\")\n    if not tag:\n        raise ValueError(\"Tag must be nonempty\")\n    normalized = label.lower()\n    if normalized in (\"product\", \"cart\", \"checkout\"):\n        return normalized\n    return \"unknown\"\n"
+    }
+  }
 }
