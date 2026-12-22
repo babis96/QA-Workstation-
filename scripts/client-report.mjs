@@ -27,20 +27,29 @@ function exists(file) { try { fs.lstatSync(file); return true; } catch (e) { if 
 // Explicit operator recovery: only after confirming the prior exporter has stopped.
 if(process.env.QBE_RECOVER_DELIVERY==='1'){
  if(!publish||!exists(dest)||exists(pending))throw Error('invalid_recovery_state');
- const store=storeModule.openStore(policy.storePath);
+ const recoveryLock=privatePath.assertPrivatePath(dest+'.recovery-lock');
+ fs.mkdirSync(recoveryLock,{mode:0o700});
+ let store;
  try{
+ if(exists(lock)){
+ const owner=Number(fs.readFileSync(path.join(lock,'pid'),'utf8'));
+ if(!Number.isSafeInteger(owner)||owner<1)throw Error('unknown_exporter_owner');
+ try{process.kill(owner,0);throw Error('exporter_still_running');}catch(e){if(e.code!=='ESRCH')throw e;}
+ }
+ store=storeModule.openStore(policy.storePath);
  const digest=delivery.requireApproval(store,policy.scope,dest);
  const manifest=JSON.parse(fs.readFileSync(path.join(dest,'receipt.json'),'utf8'));
  if(manifest.scopeDigest!==scopeDigest||JSON.stringify(manifest.scope)!==JSON.stringify(policy.scope))throw Error('delivery_scope_mismatch');
  store.recordDelivery(policy.scope,digest,scopeDigest);
- if(exists(lock))fs.rmdirSync(privatePath.assertPrivatePath(lock));
+ if(exists(lock)){fs.unlinkSync(path.join(lock,'pid'));fs.rmdirSync(privatePath.assertPrivatePath(lock));}
  console.log(dest);
- }finally{store.close();}
+ }finally{store?.close();fs.rmdirSync(recoveryLock);}
  process.exit(0);
 }
 if (exists(dest)) throw Error('Ο φάκελος παράδοσης υπάρχει ήδη.');
 fs.mkdirSync(lock, { mode: 0o700 });
 try {
+  fs.writeFileSync(path.join(lock,'pid'),String(process.pid),{flag:'wx',mode:0o600});
   if (exists(dest)) throw Error('Ο φάκελος παράδοσης υπάρχει ήδη.');
   if(publish){
     const store=storeModule.openStore(policy.storePath);
@@ -83,5 +92,6 @@ try {
   }
 } finally {
   if (stage) fs.rmSync(stage,{recursive:true,force:true});
+  if(exists(path.join(lock,'pid')))fs.unlinkSync(path.join(lock,'pid'));
   fs.rmdirSync(lock);
 }
