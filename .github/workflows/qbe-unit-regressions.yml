@@ -9,7 +9,7 @@ permissions:
 jobs:
   unit-regressions:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,5 +26,5 @@ jobs:
           fi
           node scripts/qbe-pre-commit.cjs --ci "$BASE" HEAD
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium firefox webkit
       - run: node --test tests/*.test.mjs tests/qbe-*.test.cjs
