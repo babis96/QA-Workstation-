@@ -9,13 +9,21 @@ import {preflight} from './preflight.mjs';
 const require=createRequire(import.meta.url);
 const {openStore}=require('../lib/qbe-store.cjs');
 const {assertPrivatePath}=require('../lib/qbe-private-path.cjs');
+const {reviewMarketplaceIntake}=require('../lib/qbe-marketplace-intake.cjs');
 const dir=assertPrivatePath(process.argv[2]);
+const intakePath=process.argv[3];
+const intake=intakePath?reviewMarketplaceIntake(JSON.parse(fs.readFileSync(assertPrivatePath(intakePath),'utf8'))):null;
 const cfg=JSON.parse(fs.readFileSync(path.join(dir,'sites.json'),'utf8'));
 if(cfg.sites?.length!==1)throw Error('QBE_SINGLE_SITE_REQUIRED');
 const target=assertFixtureTarget(cfg.sites[0].baseURL);
 const policy=JSON.parse(fs.readFileSync(process.env.QBE_LOCAL_POLICY,'utf8'));
 const store=openStore(policy.storePath);
 try{
+ if(intake?.state==='needs_intake'){
+ const record={state:'needs_intake',intake,preflightPassed:false,discoveryPassed:false,selectors:{},exceptions:[{code:'marketplace_intake_incomplete'}],liveAuthorized:false,executionAuthorized:false};
+ store.saveOnboardingResult(policy.scope,record);
+ console.log(JSON.stringify(record));
+ }else{
  const result=await preflight(dir,{online:true});
  const exceptions=[];
  if(result.errors.length)exceptions.push({code:'preflight_failed',count:result.errors.length});
@@ -33,7 +41,8 @@ try{
  discoveryPassed=true;
  }catch{exceptions.push({code:'selector_discovery_failed'});}
  }
- const record={preflightPassed:result.errors.length===0,discoveryPassed,selectors,exceptions,state:'operator_review_required',liveAuthorized:false,executionAuthorized:false};
+ const record={...(intake?{intake}:{}),preflightPassed:result.errors.length===0,discoveryPassed,selectors,exceptions,state:'operator_review_required',liveAuthorized:false,executionAuthorized:false};
  store.saveOnboardingResult(policy.scope,record);
  console.log(JSON.stringify(record));
+ }
 }finally{store.close();}
