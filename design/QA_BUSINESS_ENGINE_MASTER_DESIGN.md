@@ -1682,3 +1682,17 @@ No confirmed missing executable capability in these first six pairs. Line compar
 | dashboard/report-contract.mjs | Main normalizeRows, validSlug, inspectExportPrivacy and evaluateDecision replace permissive defaults; rejects duplicate/empty IDs, foreign runs, corrupt evidence. | RIE evidence/privacy/coverage; check-report-excellence candidate |
 | dashboard/report.html | Main uses A4 print margins, confidential footer, page numbering and improved typography; old template has duplicate lang attribute. Preserve main; render-based verification remains required. | RIE PDF layout and localization |
 18/88 reviewed; no confirmed missing executable feature in this batch. UI/template review limited to visible differences. No tests run.
+
+### Pass 2R — branch-only QA Gate direct CI coverage
+Pinned main 227f9f8610aa82e4ac10daed8f6dc55bdff89e61. Inspected 5 workflow files: .github/workflows/qa-gates.yml, .github/workflows/qa.yml, .github/workflows/report-regression.yml, .github/workflows/retest-hub.yml, .github/workflows/shop-proof.yml. Direct invocation only; indirect invocation through scripts not established.
+| Verification script | Exists in main | Direct workflow reference |
+|---|---|---|
+| scripts/verify-hardening.mjs | yes | .github/workflows/qa-gates.yml |
+| scripts/verify-tb-060-062.mjs | yes | none |
+| scripts/verify-report-tb-001-030.mjs | yes | none |
+| scripts/verify-visual-tb-063.mjs | yes | none |
+| scripts/verify-money-tb-066.mjs | yes | none |
+| scripts/verify-d01-d12.mjs | yes | none |
+| scripts/verify-tb-064-068-full.mjs | yes | none |
+| scripts/verify-server-wiring.mjs | yes | none |
+Do not restore duplicate workflow until indirect pipeline coverage is traced. No tests executed.
