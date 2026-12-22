@@ -25,7 +25,8 @@ details.nop{padding:10px 0;border-bottom:1px solid #c8d3d4}summary{font-weight:6
 form{display:grid;gap:10px;max-width:680px}label{display:grid;gap:4px}input,textarea,select{min-width:0;max-width:100%;font:inherit;padding:8px;border:1px solid #83999d;border-radius:4px}
 textarea{min-height:3em}.finding{padding:12px 0;border-top:1px solid #aebebe}.finding h3{margin:0 0 6px}.finding p,.finding dd{white-space:pre-line;margin:3px 0 9px}.finding dt{font-weight:650}.finding img{display:block;max-width:100%;max-height:290px;object-fit:contain;object-position:left}
 @media print{body{padding:0;font-size:10pt}header{padding:7px 0}h1{font-size:23pt}h2{font-size:15pt}.finding img{max-height:68mm}.finding h3,dt{break-after:avoid}.finding dd{orphans:2}.k{grid-template-columns:repeat(5,1fr)}thead{display:table-header-group}}
- .executive{border:1px solid #becdce;padding:14px;margin:16px 0;background:#f5f9f8}.executive h2{margin-top:0}.priority{font-weight:700;color:#164e4b}.demo-label{font-weight:700;color:#794500;border:1px solid #794500;padding:6px;margin:8px 0}.technical-appendix code{font-size:9pt;line-height:1.35}.technical-appendix li{margin-bottom:8px}@media print{.executive{break-inside:avoid}.technical-appendix{break-before:page}.technical-appendix li{break-inside:auto}.finding img{break-inside:avoid}p,li{orphans:3;widows:3}}
+ .executive{border:1px solid #becdce;padding:14px;margin:16px 0;background:#f5f9f8}.executive h2{margin-top:0}.priority{font-weight:700;color:#164e4b}.demo-label{font-weight:700;color:#794500;border:1px solid #794500;padding:6px;margin:8px 0}.technical-appendix code{font-size:9pt;line-height:1.35}.technical-appendix li{margin-bottom:8px}@media print{.executive{break-inside:avoid}.technical-appendix{break-before:auto}.technical-appendix li{break-inside:auto}.finding img{break-inside:avoid}p,li{orphans:3;widows:3}}
+@media print{body{font-size:9.5pt;line-height:1.35}h2{margin:14px 0 5px}p{margin:5px 0}td,th{padding:4px} .executive{padding:9px;margin:9px 0}.technical-appendix li{margin-bottom:5px}.technical-appendix code{font-size:8pt;line-height:1.25} .finding{padding:7px 0}}
 </style>
 <header><h1>Αναφορά ελέγχου ποιότητας</h1><span id="badge"></span></header>
 <nav class="nop"><button id="print" type="button" onclick="window.print()">Εκτύπωση / PDF</button></nav>
@@ -193,7 +194,13 @@ for (const sample of L.performance || []) {
 for (const [device, m] of Object.entries(L.performance?.length ? {} : L.perf || {})) h += '<p>' + esc(device) + ' · LCP ' + esc(m.lcp) + ' ms · CLS ' + esc(m.cls) + ' · TTFB ' + esc(m.ttfb) + ' ms</p>';
 if (sl.length) h += '<h2>Πιο αργές σελίδες</h2><ul>' + sl.flatMap(([s, a]) => a.map(p => '<li>' + p.ms + 'ms — <code>' + esc(p.url) + '</code></li>')).join('') + '</ul>';
 if (D.failures.length) h += '<section class="technical-appendix"><h2>Παράρτημα · Τεχνικά logs — Ευρήματα αυτοματοποιημένων ελέγχων</h2>';
-h += D.failures.length ? '<ul>' + D.failures.map(f => '<li>' + (f.status === 'flaky' ? 'Ασταθές ·' : 'Αποτυχία ·') + ' ' + esc(f.name) + (!D.client && (L.newFails || []).includes(f.identity || f.name) ? ' <b class="bad">ΝΕΟ</b>' : '') + '<br><code>' + esc(f.error) + '</code></li>').join('') + '</ul>' : '';
+const logGroups=new Map();
+for(const f of D.failures){
+ const key=JSON.stringify([f.status,f.error]);
+ const group=logGroups.get(key)||{error:f.error,items:[]};
+ group.items.push(f);logGroups.set(key,group);
+}
+if(D.failures.length) h+='<ul>'+[...logGroups.values()].map(g=>'<li>'+g.items.map(f=>(f.status==='flaky'?'Ασταθές ·':'Αποτυχία ·')+' '+esc(f.name)+(!D.client&&(L.newFails||[]).includes(f.identity||f.name)?' <b class="bad">ΝΕΟ</b>':'')).join('<br>')+'<br><code>'+esc(g.error)+'</code></li>').join('')+'</ul>';
 if (D.failures.length) h += '</section>';
 if (!D.client && D.failures.length) h += '<p>Επανέλεγχος: αναπαραγωγή κάθε αποτυχίας στην ίδια σελίδα και συσκευή, επιβεβαίωση του αντίκτυπου και επανάληψη μετά τη διόρθωση.</p>';
 if (D.warns.length) h += '<h2>Προειδοποιήσεις</h2><ul>' + D.warns.map(w => '<li>' + esc(w) + '</li>').join('') + '</ul>';
