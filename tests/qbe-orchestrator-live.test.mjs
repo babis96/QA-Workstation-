@@ -1,0 +1,33 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {execFile} from 'node:child_process';
+import {promisify} from 'node:util';
+import {mkdtempSync,writeFileSync,rmSync,realpathSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+test('eight shards execute and shared network budget cannot be reused',{timeout:180000},async()=>{
+ const dir=mkdtempSync(join(realpathSync(tmpdir()),'qbe-orchestrator-'));
+ let hits=0;
+ const server=createServer((req,res)=>{
+ hits++;
+ if(req.url==='/health'){res.setHeader('content-type','application/json');res.end('{"status":"ok"}');}
+ else{res.setHeader('content-type','text/html');res.end('<!doctype html><html lang="en"><head><title>Fixture</title></head><body><main><h1>Fixture</h1></main></body></html>');}
+ });
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const policy=join(dir,'policy.json');
+ writeFileSync(policy,JSON.stringify({storePath:join(dir,'store.sqlite'),scope:{tenantId:'fixture',orderId:'order',runId:'run'},request:{requests:20,bytes:1000000,costCents:0,freeVerified:true},limits:{requests:140,bytes:7000000,active:1}}));
+ const run=async()=>JSON.parse((await promisify(execFile)(process.execPath,['scripts/qbe-execute-fixture.mjs','http://127.0.0.1:'+server.address().port],{env:{...process.env,QBE_LOCAL_POLICY:policy,QA_PERF_MAX_P95_MS:'10000'},timeout:80000,maxBuffer:1048576})).stdout);
+ try{
+ const first=await run();
+ assert.equal(first.results.length,8);
+ assert.deepEqual(first.results.map(r=>r.status),Array(8).fill('PASS'));
+ assert.equal(first.customerCertified,false);
+ assert.equal(first.complete,true);
+ const before=hits;
+ const second=await run();
+ assert.equal(second.complete,false);
+ assert.equal(hits,before);
+ assert.equal(second.results.filter(r=>r.id!=='payment-fixture').every(r=>r.status==='FAILED_OR_BLOCKED'),true);
+ }finally{await new Promise(r=>{server.close(r);server.closeAllConnections();});rmSync(dir,{recursive:true,force:true});}
+});
