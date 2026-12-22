@@ -19,7 +19,7 @@ test('orchestrator persists actual fixture runner outcomes',async()=>{
  const meta={clientId:'fixture',environment:'staging',revision:'1'};
  const storePath=path.join(dir,'store.sqlite'),policyPath=path.join(dir,'policy.json');
  try{
- fs.writeFileSync(path.join(dir,'sites.json'),JSON.stringify({sites:[{baseURL,checkoutScope:{...meta,journeys:[{id:'journey',required:true,sku:'fixture',variant:'default',subtotal:'99',currency:'EUR',approvedOn:'2026-01-01',quantity:1,path:'/',selectors:Object.fromEntries(SELECTORS.map(k=>[k,'#fixture']))}]}}]}));
+ fs.writeFileSync(path.join(dir,'sites.json'),JSON.stringify({sites:[{baseURL,checkoutScope:{...meta,journeys:[{id:'journey',required:true,sku:'fixture',variant:'default',subtotal:'99',currency:'EUR',approvedOn:'2026-01-01',quantity:1,businessRules:{taxRule:'included',shippingRule:'none',couponRule:'none',safeStop:'before payment',testAccountRequired:false},path:'/',selectors:Object.fromEntries(SELECTORS.map(k=>[k,'#fixture']))}]}}]}));
  fs.writeFileSync(path.join(dir,'pilot.json'),JSON.stringify({...meta,agreedJourneys:['journey'],consent:{customerConsented:true,privateStaging:true}}));
  fs.writeFileSync(policyPath,JSON.stringify({storePath,scope,request:{requests:30,bytes:1000000,costCents:0,freeVerified:true},limits:{requests:60,bytes:2000000,active:1}}));
  const intakePath=path.join(dir,'intake.json');
@@ -33,9 +33,11 @@ test('orchestrator persists actual fixture runner outcomes',async()=>{
  const valid=JSON.parse(fs.readFileSync(intakePath,'utf8'));
  fs.writeFileSync(intakePath,JSON.stringify({...valid,quantity:2}));
  await assert.rejects(invoke(),/QBE_INTAKE_SCOPE_MISMATCH/);assert.equal(hits,0);
+ fs.writeFileSync(intakePath,JSON.stringify({...valid,taxRule:'excluded'}));
+ await assert.rejects(invoke(),/QBE_INTAKE_RULE_MISMATCH/);assert.equal(hits,0);
  fs.writeFileSync(intakePath,JSON.stringify(valid));
  await invoke();
  const s=openStore(storePath);
- try{const r=s.getOnboardingResult(nextScope);assert.equal(r.intake.state,'operator_review_required');assert.equal(r.preflightPassed,true);assert.equal(r.discoveryPassed,true);assert.equal(r.executionAuthorized,false);assert.equal(s.getOnboardingResult({...scope,tenantId:'other'}),null);}finally{s.close();}
+ try{const r=s.getOnboardingResult(nextScope);assert.equal(r.intake.state,'operator_review_required');assert.match(r.intakeScopeDigest,/^[a-f0-9]{64}$/);assert.equal(r.preflightPassed,true);assert.equal(r.discoveryPassed,true);assert.equal(r.executionAuthorized,false);assert.equal(s.getOnboardingResult({...scope,tenantId:'other'}),null);}finally{s.close();}
  }finally{await new Promise(r=>server.close(r));fs.rmSync(dir,{recursive:true,force:true});}
 });
