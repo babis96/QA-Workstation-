@@ -52,16 +52,40 @@ try {
   const results = [];
   let failed = 0;
 
-  for (const check of manifest.checks || []) { if (check.status==='SKIPPED_NEEDS_PARAM'||check.requiresParam===true||/\{[^}]+\}/.test(String(check.path||''))) { results.push({name:check.name,method:(check.method||'GET').toUpperCase(),status:'SKIPPED_NEEDS_PARAM',latencyMs:0,ok:true,skipped:true,errors:[]}); continue; }
-    const start = Date.now();
+  const bindings = manifest.bindings && typeof manifest.bindings === 'object' ? manifest.bindings : {};
+  const pathParams = bindings.pathParams && typeof bindings.pathParams === 'object' ? bindings.pathParams : {};
+  const mutationsPolicy = bindings.mutationsPolicy && typeof bindings.mutationsPolicy === 'object' ? bindings.mutationsPolicy : { allowWriteMethods: false };
+  for (const check of manifest.checks || []) {
+    const isRequired = check.required !== false;
     const method = (check.method || 'GET').toUpperCase();
+    const isWriteMethod = ['POST', 'PUT', 'PATCH', 'DELETE'].includes(method);
+    if (isWriteMethod && mutationsPolicy.allowWriteMethods !== true) {
+      results.push({ name: check.name, method, required: isRequired, status: 'SKIPPED_POLICY_GUARD', latencyMs: 0, ok: true, skipped: true, optionalSkipped: !isRequired, errors: [] });
+      continue;
+    }
+    let resolvedPath = String(check.path || '');
+    const paramMatches = [...resolvedPath.matchAll(/\{([^}]+)\}/g)].map((m) => m[1]);
+    let missingParam = false;
+    for (const key of paramMatches) {
+      const b = pathParams[key];
+      const envVal = b?.envVar ? process.env[b.envVar] : undefined;
+      const val = (check.params && check.params[key]) ?? (typeof b === 'string' ? b : b?.value) ?? envVal;
+      if (val === undefined || val === null || String(val).trim() === '') { missingParam = true; break; }
+      resolvedPath = resolvedPath.replaceAll(`{${key}}`, encodeURIComponent(String(val)));
+    }
+    if (check.status === 'SKIPPED_NEEDS_PARAM' || check.requiresParam === true || missingParam) {
+      results.push({ name: check.name, method, required: isRequired, status: 'SKIPPED_NEEDS_PARAM', latencyMs: 0, ok: true, skipped: true, optionalSkipped: !isRequired, errors: [] });
+      continue;
+    } if (check.status==='SKIPPED_NEEDS_PARAM'||check.requiresParam===true||/\{[^}]+\}/.test(String(check.path||''))) { results.push({name:check.name,method:(check.method||'GET').toUpperCase(),status:'SKIPPED_NEEDS_PARAM',latencyMs:0,ok:true,skipped:true,errors:[]}); continue; }
+    const start = Date.now();
     const headers = check.headers && typeof check.headers === 'object' ? { ...check.headers } : {};
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), Number(check.timeoutMs ?? timeoutMs));
 
     let responseData;
     try {
-      const res = await fetch(`${baseUrl}${check.path}`, { method, headers, signal: controller.signal });
+      const requestPath = typeof resolvedPath === 'string' && resolvedPath.length > 0 ? resolvedPath : check.path;
+      const res = await fetch(`${baseUrl}${requestPath}`, { method, headers, signal: controller.signal });
       const latencyMs = Date.now() - start;
       const respHeaders = {};
       res.headers.forEach((v, k) => { respHeaders[k] = v; });
@@ -93,15 +117,21 @@ try {
     });
   }
 
-  const skipped=results.filter(r=>r.skipped).length; const executed=results.length-skipped; const report = {
+  const skipped = results.filter((r) => r.skipped).length;
+ const requiredSkipped = results.filter((r) => r.skipped && r.required !== false).length;
+ const optionalSkipped = results.filter((r) => r.skipped && r.required === false).length;
+ const executed = results.length - skipped;
+ const report = {
     gate: 'TB-040-api-contracts',
     mode: overrideUrl ? 'live' : 'self-test',
     isLoopback,
     target: manifest.targetName,
     prodGuardWarning: isProdGuardWarning,
-    overallStatus: failed > 0 ? 'FAIL' : ((executed === 0 || skipped > 0) ? 'INCOMPLETE' : 'PASS'),
+    overallStatus: failed > 0 ? 'FAIL' : ((executed === 0 || requiredSkipped > 0) ? 'INCOMPLETE' : 'PASS'),
     total: results.length,
     passed: executed - failed, skipped,
+    requiredSkipped,
+    optionalSkipped,
     failed,
     checks: results,
   };
@@ -114,7 +144,7 @@ try {
 
   console.log(JSON.stringify(report, null, 2));
   if (failed > 0) process.exit(1);
-  if (executed === 0 || skipped > 0) process.exit(2);
+  if (executed === 0 || requiredSkipped > 0) process.exit(2);
 } finally {
   if (server) server.close();
 }
