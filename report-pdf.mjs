@@ -15,6 +15,9 @@ await page.evaluate(async () => {
   await Promise.all([...document.images].map(img => img.decode()));
 });
 await page.pdf({ path: 'docs/report.pdf', format: 'A4', printBackground: true,
-  margin: { top: '14mm', bottom: '14mm', left: '12mm', right: '12mm' } });
+  displayHeaderFooter: true,
+  headerTemplate: '<span></span>',
+  footerTemplate: '<div style="font:9px Arial;color:#49646c;width:100%;margin:0 12mm;display:flex;justify-content:space-between;border-top:1px solid #becdce;padding-top:4px"><span>QA Workstation</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>',
+  margin: { top: '12mm', bottom: '17mm', left: '12mm', right: '12mm' } });
 await browser.close();
 console.log('PDF: docs/report.pdf');
