@@ -1,3 +1,4 @@
+import storeModule from '../lib/qbe-store.cjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
@@ -16,18 +17,26 @@ test('eight shards execute and shared network budget cannot be reused',{timeout:
  });
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  const policy=join(dir,'policy.json');
- writeFileSync(policy,JSON.stringify({storePath:join(dir,'store.sqlite'),scope:{tenantId:'fixture',orderId:'order',runId:'run'},request:{requests:20,bytes:1000000,costCents:0,freeVerified:true},limits:{requests:140,bytes:7000000,active:1}}));
- const run=async()=>JSON.parse((await promisify(execFile)(process.execPath,['scripts/qbe-execute-fixture.mjs','http://127.0.0.1:'+server.address().port],{env:{...process.env,QBE_LOCAL_POLICY:policy,QA_PERF_MAX_P95_MS:'10000'},timeout:80000,maxBuffer:1048576})).stdout);
+ const testScopePath=join(dir,'scope.json');
+ const config={target:'http://127.0.0.1:'+server.address().port+'/'};
+ const scope={tenantId:'fixture',orderId:'order',runId:'run'};
+ writeFileSync(testScopePath,JSON.stringify(config));
+ const store=storeModule.openStore(join(dir,'store.sqlite'));
+ store.createRecurring(scope,config,Date.now()-1000);
+ writeFileSync(policy,JSON.stringify({testScopePath,storePath:join(dir,'store.sqlite'),scope:{tenantId:'fixture',orderId:'order',runId:'run'},request:{requests:20,bytes:1000000,costCents:0,freeVerified:true},limits:{requests:140,bytes:7000000,active:1}}));
+ const run=async(recurring=false)=>JSON.parse((await promisify(execFile)(process.execPath,['scripts/qbe-execute-fixture.mjs','http://127.0.0.1:'+server.address().port,...(recurring?['--recurring']:[])],{env:{...process.env,QBE_LOCAL_POLICY:policy,QA_PERF_MAX_P95_MS:'10000'},timeout:80000,maxBuffer:1048576})).stdout);
  try{
- const first=await run();
+ const first=await run(true);
  assert.equal(first.results.length,8);
  assert.deepEqual(first.results.map(r=>r.status),Array(8).fill('PASS'));
  assert.equal(first.customerCertified,false);
  assert.equal(first.complete,true);
  const before=hits;
+ await assert.rejects(run(true));
+ assert.equal(hits,before);
  const second=await run();
  assert.equal(second.complete,false);
  assert.equal(hits,before);
  assert.equal(second.results.filter(r=>r.id!=='payment-fixture').every(r=>r.status==='FAILED_OR_BLOCKED'),true);
- }finally{await new Promise(r=>{server.close(r);server.closeAllConnections();});rmSync(dir,{recursive:true,force:true});}
+ }finally{store.close();await new Promise(r=>{server.close(r);server.closeAllConnections();});rmSync(dir,{recursive:true,force:true});}
 });
