@@ -72,7 +72,8 @@ try {
   stage = fs.mkdtempSync(path.join(path.dirname(dest), '.qa-export-'));
   fs.chmodSync(stage, 0o700);
   const sourceResults=JSON.parse(fs.readFileSync(input,'utf8'));
-  if(sourceResults.mode==='fixture'&&sourceResults.financialPlan&&Array.isArray(sourceResults.financialEvidence)){
+  if(sourceResults.mode==='fixture'&&sourceResults.financialPlan){
+    if(!Array.isArray(sourceResults.financialEvidence))throw Error('missing_financial_report_evidence');
     if(sourceResults.customerCertified!==false||sourceResults.scopeDigest!==scopeDigest||delivery.canonicalScopeDigest(sourceResults.scope)!==delivery.canonicalScopeDigest(policy.scope))throw Error('financial_report_scope_mismatch');
     if(sourceResults.financialPlan){
       const browsers=sourceResults.financialEvidence.map(e=>e.browser).sort();
