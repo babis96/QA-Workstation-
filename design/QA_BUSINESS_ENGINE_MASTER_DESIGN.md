@@ -1696,3 +1696,14 @@ Pinned main 227f9f8610aa82e4ac10daed8f6dc55bdff89e61. Inspected 5 workflow files
 | scripts/verify-tb-064-068-full.mjs | yes | none |
 | scripts/verify-server-wiring.mjs | yes | none |
 Do not restore duplicate workflow until indirect pipeline coverage is traced. No tests executed.
+
+### Pass 2S — semantic review 19–24
+| Branch/path | Disposition | Acceptance linkage |
+|---|---|---|
+| feat/client-intake-import / dashboard/server.mjs | Main uses validSlug, loadReport, renderReport, no-store, private QA_ENG_DIR and manual QA/plan/portal imports. Preserve; route authorization not certified. | QBE isolation and portal, RIE delivery; verify-server-wiring.mjs candidate |
+| same / dashboard/visual-baseline.mjs | Main rejects invalid thresholds and uncomputed diff rather than defaulting to zero; comparePixels validates RGBA buffer lengths and counts changed pixels. | ECJA visual, RIE evidence; verify-visual-tb-063.mjs candidate; malformed buffer and missing diff fixtures |
+| same / scripts/run-client-audit.mjs | Main removes guessed API paths and permissive 404 heuristic, validates prior run identity, same-origin and GET contracts, uses manual redirects and invalidates stale summary before execution. | APQA scope, RIE retest; check-retests.mjs candidate |
+| same / scripts/verify-server-wiring.mjs | Main adds import of verify-p0.mjs; preserve. Execution not verified. | Gate A/D, trace indirect CI |
+| same / scripts/verify-tb-060-062.mjs | Actual assertions cover evaluateDecision GO/NO-GO/INCOMPLETE/conditional with approved plan, missing ID rejection, buildImmutableSnapshot with explicit check ID. Main supersedes old permissive fixtures. | RIE coverage/decision and immutable evidence; existing assertions identified, not run |
+| feat/package-3-dashboard / dashboard/index.html | Main adds manual QA, plan and portal control panel. Large minified line comparison insufficient to certify all old UI behavior; retain main pending targeted UI regression. | QBE operator desk, RIE review |
+24/88 reviewed, no confirmed missing executable capability in this batch. No tests run.
