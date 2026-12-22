@@ -1520,3 +1520,28 @@ Identical content requires no import. Different content requires semantic diff; 
 | feat/tb-036-check-ops-integration | scripts/check-ops-lib-contracts.mjs | f468be1d7a8bbc5cd9e5e967a0b4fb9b6a654927 | f468be1d7a8bbc5cd9e5e967a0b4fb9b6a654927 | identical |
 ### Original Workstation master contract integration
 Preserve TB001–035 and independent API TB036–040 and whole-service TB041. TB015 requires all six real pilot criteria: consent/private staging, agreed journey execution, developer reproduction, actual delivery, comparable successful retest, owner understanding exclusions. No synthetic substitute. TB016–018 stability/readiness map to foundation A; TB019–023 isolation, queue, secrets, evidence and notifications map to A/D/F; TB024–031 map to C with explicit production restrictions; TB032–035 map to D/E/F. API-only engagements remain independent of ECJA. Verified retest requires same affected browser, invariant, scope and comparable build conditions; absence of failure is not proof. Original historical CI and 93% milestone are not current commercial readiness. Preserve manual QA approval and release owner decision.
+
+### Pass 2J — blob comparison
+| Branch | Path | Branch blob | Main blob | Disposition |
+|---|---|---|---|---|
+| feat/tb-036-ci-wiring | .github/workflows/report-regression.yml | 2d4735d07b22778bd1abf138c073d0f6641b1a62 | 137ec755fc3be1accf791831bf58b01dfc27ff68 | different content |
+| feat/tb-037-039-final-bundle | scripts/build-trust-snapshot.mjs | 135832fa65fd1dc06877b53ed0d34e6bd4386a1c | 135832fa65fd1dc06877b53ed0d34e6bd4386a1c | identical |
+| feat/tb-037-039-final-bundle | scripts/check-fault-injection.mjs | 80d059938fa76dd074f648d4dec7fc09b590832e | 80d059938fa76dd074f648d4dec7fc09b590832e | identical |
+| feat/tb-037-fault-injection | scripts/check-fault-injection.mjs | 80d059938fa76dd074f648d4dec7fc09b590832e | 80d059938fa76dd074f648d4dec7fc09b590832e | identical |
+| feat/tb-038-039-ci-wiring | .github/workflows/report-regression.yml | 137ec755fc3be1accf791831bf58b01dfc27ff68 | 137ec755fc3be1accf791831bf58b01dfc27ff68 | identical |
+| feat/tb-038-039-ci-wiring | package.json | b933c29df85d7d77d775f6cd54a839efb3df8465 | 40e6196807d9074e7edbd97d18951dce256adcd0 | different content |
+| feat/tb-038-039-ci-wiring | scripts/build-trust-snapshot.mjs | 135832fa65fd1dc06877b53ed0d34e6bd4386a1c | 135832fa65fd1dc06877b53ed0d34e6bd4386a1c | identical |
+| feat/tb-038-039-ci-wiring | scripts/check-fault-injection.mjs | 80d059938fa76dd074f648d4dec7fc09b590832e | 80d059938fa76dd074f648d4dec7fc09b590832e | identical |
+| feat/tb-038-039-ci-wiring | scripts/run-ops-pipeline.mjs | 6699ed270521b4c43ff6177cf096fe41eb9c9435 | 9cfa731cf43da54b1a21d263503aacdc64351d0e | different content |
+| feat/tb-039-docs-hygiene | .github/workflows/report-regression.yml | 137ec755fc3be1accf791831bf58b01dfc27ff68 | 137ec755fc3be1accf791831bf58b01dfc27ff68 | identical |
+| feat/tb-039-docs-hygiene | README.md | f4fd399a8fd63c3a880d4ebec43dc1eceace9de4 | f4fd399a8fd63c3a880d4ebec43dc1eceace9de4 | identical |
+| feat/tb-039-docs-hygiene | package.json | b933c29df85d7d77d775f6cd54a839efb3df8465 | 40e6196807d9074e7edbd97d18951dce256adcd0 | different content |
+| feat/tb-039-docs-hygiene | scripts/build-trust-snapshot.mjs | 135832fa65fd1dc06877b53ed0d34e6bd4386a1c | 135832fa65fd1dc06877b53ed0d34e6bd4386a1c | identical |
+| feat/tb-039-docs-hygiene | scripts/check-fault-injection.mjs | 80d059938fa76dd074f648d4dec7fc09b590832e | 80d059938fa76dd074f648d4dec7fc09b590832e | identical |
+| feat/tb-039-docs-hygiene | scripts/run-ops-pipeline.mjs | 6699ed270521b4c43ff6177cf096fe41eb9c9435 | 9cfa731cf43da54b1a21d263503aacdc64351d0e | different content |
+| feat/tb-040-api-contracts | lib/api-contract.cjs | c1543bcdffb44e703099f126d734c961462d2f30 | 9d610d17171f61dd6be665219146c33972d4c634 | different content |
+| feat/tb-040-api-contracts | qa.targets.example.json | 140c7ad3c4cb3856250aee99f4328e312f07d93a | 49b3847f1ea71f6c51118d6fbea9e9c79c9759b8 | different content |
+| feat/tb-040-api-contracts | scripts/run-api-contracts.mjs | 9a501aeaa860d5a8059424de880184549f536d02 | 01ba889ddb891ebc9cc2180c94c1837bbb6c6c63 | different content |
+| feat/tb-041-playwright-smoke | scripts/run-playwright-smoke.mjs | 6a62e6b6b640214c284599e087130326655fe00c | 6119d44d315c1f6f9f56eb4012a6bdf2c429d56c | different content |
+| feat/tb-041-playwright-smoke | templates/smoke.spec.mjs | 361ca2f9e8d5dcb4321f60e9647a898fe6365ace | 361ca2f9e8d5dcb4321f60e9647a898fe6365ace | identical |
+| feat/tb-042-a11y-audit | scripts/run-a11y-audit.mjs | 9f6c71252131f5b0c259b776c39c77b32246ec29 | 5386af7339f7a7ce489f8e99caf6dc9989555aa5 | different content |
