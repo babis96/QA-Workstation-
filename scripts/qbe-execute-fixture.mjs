@@ -4,10 +4,20 @@ import {fileURLToPath} from 'node:url';
 import {assertFixtureTarget} from '../lib/qbe-execution-gateway.mjs';
 import {planFixtureExecution} from '../lib/qbe-execution-plan.mjs';
 import fs from 'node:fs';
+import storeModule from '../lib/qbe-store.cjs';
+import privatePath from '../lib/qbe-private-path.cjs';
 const target=assertFixtureTarget(process.argv[2]).href;
 const policy=JSON.parse(fs.readFileSync(process.env.QBE_LOCAL_POLICY,'utf8'));
 const plan=planFixtureExecution({orderId:policy.scope.orderId});
 const scripts={smoke:'run-playwright-smoke.mjs',api:'run-api-contracts.mjs',a11y:'run-a11y-audit.mjs',performance:'run-perf-budget.mjs'};
+const recurring=process.argv.includes('--recurring');
+const store=recurring?storeModule.openStore(policy.storePath):null;
+try{
+if(recurring){
+ const config=JSON.parse(fs.readFileSync(privatePath.assertPrivatePath(policy.testScopePath),'utf8'));
+ if(config.target!==target)throw Error('recurring_target_mismatch');
+ if(!store.claimRecurring(policy.scope,config))throw Error('recurring_claim_denied');
+}
 const results=[];
 const childEnv={...process.env};delete childEnv.NODE_TEST_CONTEXT;
 const fixtureTests={financial:['../tests/qbe-financial-browser.test.mjs','chromium'],firefox:['../tests/qbe-financial-browser.test.mjs','firefox'],webkit:['../tests/qbe-financial-browser.test.mjs','webkit'],'payment-fixture':['../tests/qbe-payment-plan.test.mjs','planned payment fixture']};
@@ -30,4 +40,8 @@ for(const shard of plan.plan.scheduled){
  results.push({id:shard.id,status:['PASS','WARN','FAIL'].includes(status)?status:'UNVERIFIED'});
  }catch{results.push({id:shard.id,status:'FAILED_OR_BLOCKED'});}
 }
+const complete=results.every(r=>r.status==='PASS')&&!plan.plan.partial;
+if(recurring)store.completeRecurring(policy.scope,complete?'PASS':'FAIL');
 console.log(JSON.stringify({mode:'fixture',liveAuthorized:false,results,uncovered:plan.plan.uncovered,customerCertified:false,complete:results.every(r=>r.status==='PASS')&&!plan.plan.partial}));
+
+}finally{store?.close();}
