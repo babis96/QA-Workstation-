@@ -1,3 +1,4 @@
+import { assertFixtureTarget } from '../lib/qbe-execution-gateway.mjs';
 import {archiveRun, cleanPath, evidenceContext} from '../dashboard/report-evidence.mjs';
 import { randomUUID } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -9,6 +10,7 @@ import path from 'node:path';
 const cfgPath = process.argv[2];
 if (!cfgPath || !fs.existsSync(cfgPath)) { console.error('Usage: node scripts/run-client-audit.mjs <client-config.json>'); process.exit(1); }
 const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8').replace(/^\uFEFF/,''));
+assertFixtureTarget(cfg.baseUrl);
 const outDir = path.join(path.dirname(cfgPath), 'reports');
 fs.mkdirSync(outDir, { recursive: true });
 let prior;
@@ -25,7 +27,7 @@ fs.writeFileSync(path.join(outDir,'client-summary.json'),JSON.stringify({rows:[]
 fs.rmSync(path.join(outDir,'CLIENT_REPORT.md'),{force:true});
 const REQ = ['content-security-policy','strict-transport-security','x-content-type-options','x-frame-options','referrer-policy'];
 const url = p => {
-  const target = new URL(p,cfg.baseUrl);
+  const target = assertFixtureTarget(new URL(p,cfg.baseUrl));
   if (target.origin !== new URL(cfg.baseUrl).origin) throw new Error('Unexpected target');
   return target.href;
 };
