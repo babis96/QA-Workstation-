@@ -1506,3 +1506,17 @@ Identical content requires no import. Different content requires semantic diff; 
 | feat/tb-021-shard-budget | lib/shard-budget.cjs | 37b8fef1952efccc285eec77595a31ca42535b2a | 37b8fef1952efccc285eec77595a31ca42535b2a | identical |
 | feat/tb-022-023-033-closure | lib/ops-closure.cjs | e886b41d2c412c1dc41dd4f13b0df6996881c6ab | e886b41d2c412c1dc41dd4f13b0df6996881c6ab | identical |
 | feat/tb-026-visual-baseline | lib/visual-baseline.cjs | f32558a4e951d9ffb0492637f58cb0776aebef11 | f32558a4e951d9ffb0492637f58cb0776aebef11 | identical |
+
+### Pass 2I — blob comparison
+| Branch | Path | Branch blob | Main blob | Disposition |
+|---|---|---|---|---|
+| feat/tb-027-a11y-consent | lib/a11y-consent.cjs | 5db4147cf2ecd66d03f1435d584a660ba3b57159 | 5db4147cf2ecd66d03f1435d584a660ba3b57159 | identical |
+| feat/tb-028-browser-matrix | lib/browser-matrix.cjs | 10c406ca9e8ad00dc4d40abbd58108775c6fb6aa | 10c406ca9e8ad00dc4d40abbd58108775c6fb6aa | identical |
+| feat/tb-029-analytics-guard | lib/analytics-guard.cjs | f7bad2ead1c42224f84bbfddcef68f517e4ac82a | f7bad2ead1c42224f84bbfddcef68f517e4ac82a | identical |
+| feat/tb-030-transactional-mail | lib/mail-guard.cjs | 7e6f96c6a1b21c9e0af71ad00a0b8ab84f5fecb2 | 7e6f96c6a1b21c9e0af71ad00a0b8ab84f5fecb2 | identical |
+| feat/tb-032-client-portal | lib/client-portal.cjs | 451a8800826717fed6b20ac9ac3fb3cab2e6fe18 | 68986e002e600dcd82ddacc48823c490be50ce61 | different content |
+| feat/tb-034-assisted-triage | lib/assisted-triage.cjs | c58159623f26f1d7bb467331f187d7008d49a56e | c58159623f26f1d7bb467331f187d7008d49a56e | identical |
+| feat/tb-035-service-kpi | lib/service-kpi.cjs | d21c7f507050bafa6e82441374d037b69613740e | d21c7f507050bafa6e82441374d037b69613740e | identical |
+| feat/tb-036-check-ops-integration | scripts/check-ops-lib-contracts.mjs | f468be1d7a8bbc5cd9e5e967a0b4fb9b6a654927 | f468be1d7a8bbc5cd9e5e967a0b4fb9b6a654927 | identical |
+### Original Workstation master contract integration
+Preserve TB001–035 and independent API TB036–040 and whole-service TB041. TB015 requires all six real pilot criteria: consent/private staging, agreed journey execution, developer reproduction, actual delivery, comparable successful retest, owner understanding exclusions. No synthetic substitute. TB016–018 stability/readiness map to foundation A; TB019–023 isolation, queue, secrets, evidence and notifications map to A/D/F; TB024–031 map to C with explicit production restrictions; TB032–035 map to D/E/F. API-only engagements remain independent of ECJA. Verified retest requires same affected browser, invariant, scope and comparable build conditions; absence of failure is not proof. Original historical CI and 93% milestone are not current commercial readiness. Preserve manual QA approval and release owner decision.
