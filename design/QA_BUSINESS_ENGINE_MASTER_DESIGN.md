@@ -1916,3 +1916,32 @@ NEW means planned business-layer development, not proof that no related code exi
 | QBE-064 | NEW / none verified | Payment failure and pause | QBE-060 |
 | QBE-065 | NEW / none verified | Permitted retention/referral requests | QBE-026 |
 58/200 explicit rows cumulative.
+
+### Traceability tranche 4 — execution evidence and reporting (23 rows)
+Pinned source inspected; assertions not executed. Adjacent evidence is explicitly marked. Dependencies proposed.
+| TB | Existing symbol | Assertion | Gap/change | Dependency |
+|---|---|---|---|---|
+| RIE-007 | lib/findings.cjs::extractFindings | check-ops: three findings, flaky excluded | Canonical finding schema | RIE-002 |
+| RIE-008 | lib/findings.cjs::evidence | check-ops: clean proof permits fixed (adjacent) | Independent reproduction protocol | RIE-007 |
+| RIE-009 | lib/findings.cjs::fingerprint,scopeKey | check-ops: same finding desktop/mobile | Tenant and invariant identity collision fixtures | RIE-007 |
+| RIE-010 | lib/findings.cjs::extractFindings | check-ops: critical/high/medium | Business severity rubric separate from release verdict | RIE-007 |
+| RIE-011 | lib/findings.cjs::evidence | check-ops: flaky excluded (adjacent) | Explicit confidence and confirmation evidence | RIE-008 |
+| RIE-016 | lib/findings.cjs::extractFindings | check-ops: desktop/mobile grouped | Browser/device matrix with blocked instances | ECJA-012 |
+| RIE-026 | report-pdf.mjs::page.pdf call | none inspected | A4 multilingual rendering and font checks | RIE-021 |
+| RIE-032 | scripts/client-report.mjs::renameSync call | none inspected | Atomic tenant-bound delivery and crash fixtures | RIE-031 |
+| RIE-033 | scripts/client-report.mjs::sha | none inspected | Receipt v2 binds scope and evidence | RIE-032 |
+| RIE-037 | lib/findings.cjs::compare | check-ops: absent finding pending not fixed | Customer-facing retest report | RIE-036 |
+| QBE-020 | lib/findings.cjs::extractFindings,fingerprint | check-ops: flaky excluded and grouped projects | Passive evidence-specific verification | QBE-019 |
+| QBE-048 | lib/client-scheduler.cjs::acquireClientLock,releaseClientLock | none inspected | Atomic ownership and cancellation | QBE-003 |
+| QBE-050 | lib/findings.cjs::coverage | check-ops: missing and all skipped uncovered | Risk planner and 121 case manifest | UEA-022 |
+| QBE-054 | lib/findings.cjs::extractFindings | check-ops: flaky excluded (adjacent) | Redaction and evidence confidence | RIE-006 |
+| QBE-055 | scripts/client-report.mjs::sha,renameSync call | none inspected | Reuse atomic exporter; receipt v2 | RIE-032 |
+| QBE-061 | lib/client-scheduler.cjs::scheduleClients | none inspected | Grant expiry and recurring scope | QBE-060 |
+| QBE-062 | lib/findings.cjs::compare | check-ops: pending not fixed | Versioned comparable baseline | RIE-034 |
+| QBE-063 | lib/findings.cjs::updateState | check-ops: new, recurring, reopened | Monthly summary and notification dedup | QBE-061 |
+| ECJA-013 | lib/findings.cjs::evidence | check-ops: clean proof required for fixed (adjacent) | Evidence registry and redaction | RIE-005 |
+| ECJA-015 | report-pdf.mjs::page.pdf call | none inspected | Professional canonical report | RIE-021 |
+| UEA-020 | lib/api-contract.cjs::validateContractResult,detectType | none inspected | Approved endpoint mapping and independent oracle | APQA-013 |
+| UEA-022 | lib/findings.cjs::coverage | check-ops: all skipped uncovered | Case-level risk and scope compiler | UEA-021 |
+| APQA-019 | lib/findings.cjs::coverage | check-ops: missing/uncovered | Separate production and synthetic coverage | APQA-006 |
+81/200 explicit rows cumulative.
