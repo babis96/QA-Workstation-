@@ -1,15 +1,15 @@
 name: QA Business Engine unit regressions
 on:
   push:
-    branches: [implementation/qa-business-engine]
+    branches: [implementation/qa-business-engine, integration/qa-unified-20261222]
   pull_request:
     branches: [main, implementation/qa-business-engine]
 permissions:
   contents: read
 jobs:
   unit-regressions:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,5 +26,8 @@ jobs:
           fi
           node scripts/qbe-pre-commit.cjs --ci "$BASE" HEAD
       - run: npm ci
+      - name: Bound dependency downloads
+        run: printf 'Acquire::Retries "2";\nAcquire::http::Timeout "30";\nAcquire::https::Timeout "30";\n' | sudo tee /etc/apt/apt.conf.d/99-qa-timeouts
       - run: npx playwright install --with-deps chromium firefox webkit
+        timeout-minutes: 8
       - run: node --test tests/*.test.mjs tests/qbe-*.test.cjs
