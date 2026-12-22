@@ -76,3 +76,26 @@ test('security-headers flags missing required headers and HTTPS HSTS warning', (
   assert.equal(passRes.ok, true);
   assert.equal(passRes.warnings.length, 0);
 });
+
+
+test('API rejects absent response and invalid latency evidence', () => {
+  const check = { maxLatencyMs: 100 };
+  assert.deepEqual(validateContractResult(check, null).errors, ['missing_response']);
+  for (const latencyMs of [undefined, NaN, Infinity, -1, '10']) {
+    assert.ok(validateContractResult(check, { status: 200, latencyMs }).errors.includes('invalid_latency_measurement'));
+  }
+  assert.equal(validateContractResult(check, { status: 200, latencyMs: 100 }).ok, true);
+  assert.match(validateContractResult(check, { status: 200, latencyMs: 101 }).errors[0], /^latency_exceeded/);
+  assert.ok(validateContractResult({ maxLatencyMs: -1 }, { status: 200 }).errors.includes('invalid_latency_limit'));
+});
+
+test('API requires typed and enumerated keys and exact media type', () => {
+  const check = { expectedTypes: { count: 'number' }, expectedEnums: { state: ['ok'] }, expectedHeaders: { 'Content-Type': 'application/json' } };
+  const good = { status: 200, jsonBody: { count: 1, state: 'ok' }, headers: { 'CONTENT-TYPE': 'Application/JSON; charset=utf-8' } };
+  assert.equal(validateContractResult(check, good).ok, true);
+  const bad = validateContractResult(check, { ...good, jsonBody: {}, headers: { 'content-type': 'application/jsonp' } });
+  for (const e of ['missing_key:count', 'missing_key:state', 'header_mismatch:Content-Type']) assert.ok(bad.errors.includes(e));
+  const wrong = validateContractResult(check, { ...good, jsonBody: { count: '1', state: 'bad' } });
+  assert.ok(wrong.errors.some(e => e.startsWith('type_mismatch:count')));
+  assert.ok(wrong.errors.some(e => e.startsWith('enum_mismatch:state')));
+});
