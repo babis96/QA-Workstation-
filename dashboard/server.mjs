@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import { recordManualQa } from '../scripts/record-manual-qa.mjs';
 import { loadTestPlans } from '../scripts/test-plans.mjs';
 import { buildPortalView } from '../scripts/build-portal-view.mjs';
@@ -217,6 +218,39 @@ const server = http.createServer((req, res) => {
         res.end(JSON.stringify({ ok: false, error: e.message }));
       }
     });
+    return;
+  }
+  // --- Phase 4: Client Portal (Path Guard & Tamper-Evident Manifest) ---
+  const portalMatch = url.pathname.match(/^\/api\/portal\/([^/]+)\/manifest$/);
+  if (portalMatch && req.method === 'GET') {
+    const rawSlug = decodeURIComponent(portalMatch[1]);
+    if (!/^[a-zA-Z0-9._-]+$/.test(rawSlug) || rawSlug.includes('..')) {
+      res.writeHead(400, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ ok: false, error: 'INVALID_TENANT_SLUG' }));
+      return;
+    }
+    const baseDir = path.resolve(process.cwd(), 'engagements');
+    const tenantDir = path.resolve(baseDir, rawSlug);
+    if (!tenantDir.startsWith(baseDir + path.sep)) {
+      res.writeHead(403, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ ok: false, error: 'PATH_TRAVERSAL_BLOCKED' }));
+      return;
+    }
+    const sha256File = (f) => fs.existsSync(f) ? crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex') : null;
+    const planFile = path.join(tenantDir, 'test-plan.json');
+    const histFile = path.join(tenantDir, 'history.json');
+    const history = fs.existsSync(histFile) ? JSON.parse(fs.readFileSync(histFile, 'utf8')) : [];
+    const manifest = {
+      tenantSlug: rawSlug,
+      generatedAt: new Date().toISOString(),
+      planHash: sha256File(planFile),
+      historyHash: sha256File(histFile),
+      historyCount: Array.isArray(history) ? history.length : 0,
+      latestEntry: Array.isArray(history) && history.length > 0 ? history[history.length - 1] : null,
+    };
+    manifest.manifestHash = crypto.createHash('sha256').update(JSON.stringify(manifest)).digest('hex');
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify(manifest, null, 2));
     return;
   }
   if (url.pathname === '/api/clients') {
