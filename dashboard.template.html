@@ -25,6 +25,7 @@ details.nop{padding:10px 0;border-bottom:1px solid #c8d3d4}summary{font-weight:6
 form{display:grid;gap:10px;max-width:680px}label{display:grid;gap:4px}input,textarea,select{min-width:0;max-width:100%;font:inherit;padding:8px;border:1px solid #83999d;border-radius:4px}
 textarea{min-height:3em}.finding{padding:12px 0;border-top:1px solid #aebebe}.finding h3{margin:0 0 6px}.finding p,.finding dd{white-space:pre-line;margin:3px 0 9px}.finding dt{font-weight:650}.finding img{display:block;max-width:100%;max-height:290px;object-fit:contain;object-position:left}
 @media print{body{padding:0;font-size:10pt}header{padding:7px 0}h1{font-size:23pt}h2{font-size:15pt}.finding img{max-height:68mm}.finding h3,dt{break-after:avoid}.finding dd{orphans:2}.k{grid-template-columns:repeat(5,1fr)}thead{display:table-header-group}}
+ .executive{border:1px solid #becdce;padding:14px;margin:16px 0;background:#f5f9f8}.executive h2{margin-top:0}.priority{font-weight:700;color:#164e4b}.demo-label{font-weight:700;color:#794500;border:1px solid #794500;padding:6px;margin:8px 0}.technical-appendix code{font-size:9pt;line-height:1.35}.technical-appendix li{margin-bottom:8px}@media print{.executive{break-inside:avoid}.technical-appendix{break-before:page}.technical-appendix li{break-inside:auto}.finding img{break-inside:avoid}p,li{orphans:3;widows:3}}
 </style>
 <header><h1>Αναφορά ελέγχου ποιότητας</h1><span id="badge"></span></header>
 <nav class="nop"><button id="print" type="button" onclick="window.print()">Εκτύπωση / PDF</button></nav>
@@ -74,6 +75,31 @@ if (D.errors.length) h += '<h2>Σφάλματα εκτέλεσης</h2><ul>' + D
 const browserLabel = p => ({ desktop:'Chromium desktop', mobile:'Chromium Pixel 7', Firefox:'Firefox', WebKit:'WebKit' }[p] || p);
 const projects = [...new Set(D.coverage.map(c => c.project))];
 h += '<p>Περιβάλλοντα δοκιμής · ' + projects.map(p => esc(p === 'mobile' ? 'Chromium · εξομοίωση Pixel 7' : p === 'desktop' ? 'Desktop Chromium' : p)).join(' / ') + '</p>';
+if (D.coverage.length && D.coverage.every(c=>c.scope?.environment==='fixture' && /^http:\/\/(127\.0\.0\.1|localhost)(:|\/|$)/.test(c.scope.origin))) {
+  document.querySelector('header').insertAdjacentHTML('beforeend','<p class="demo-label">SYNTHETIC DEMO · Συνθετικό δείγμα — όχι πραγματικός πελάτης</p>');
+}
+if (D.client) {
+ const groups=new Map();
+ const rules={
+ 'CART-SKU':['P1','Κίνδυνος λανθασμένου ή κενού καλαθιού','Ελέγξτε τη μεταφορά προϊόντος στο καλάθι.'],
+ 'CART-VARIANT':['P1','Κίνδυνος επιλογής λάθος παραλλαγής','Ελέγξτε τη διατήρηση της επιλογής.'],
+ 'CART-QUANTITY':['P1','Κίνδυνος λάθος ποσότητας','Ελέγξτε την ενημέρωση ποσότητας.'],
+ 'CART-SUBTOTAL':['P1','Κίνδυνος λάθος εμφανιζόμενης τιμής','Συγκρίνετε τον υπολογισμό με την εγκεκριμένη τιμή.'],
+ 'CART-CURRENCY':['P1','Κίνδυνος λάθος νομίσματος','Ελέγξτε τις ρυθμίσεις νομίσματος.'],
+ 'CHECKOUT-ENTRY':['P1','Πιθανό εμπόδιο ολοκλήρωσης αγοράς','Ελέγξτε τη μετάβαση από το καλάθι.'],
+ 'CHECKOUT-FORM':['P1','Πιθανό εμπόδιο ολοκλήρωσης αγοράς','Ελέγξτε την εμφάνιση της φόρμας.']};
+ for(const f of D.failures){
+   const code=f.error.match(/\b(CART-[A-Z]+|CHECKOUT-[A-Z]+)\b/)?.[1];
+   const cov=D.coverage.find(c=>(c.identity||c.name)===(f.identity||f.name));
+   const key=code?JSON.stringify([code,cov?.scope?.id,cov?.scope?.variant]):f.name;
+   const g=groups.get(key)||{code:code||f.name,journey:cov?.scope?.id||'—',count:0,profiles:new Set(),rule:rules[code]||['Προς αξιολόγηση','Η επιχειρηματική επίπτωση δεν έχει επιβεβαιωθεί.','Αναπαραγωγή και αξιολόγηση από QA.']};
+   g.count++;g.profiles.add(browserLabel(cov?.project||'—'));groups.set(key,g);
+ }
+ h+='<section class="executive"><h2>Επιχειρηματική σύνοψη · Executive summary</h2><p>'+bad+' αποτυχίες αυτοματισμού · '+groups.size+' ομάδες προς διερεύνηση · '+(D.manual||[]).filter(b=>b.decision==='confirmed').length+' επιβεβαιωμένα χειροκίνητα ευρήματα.</p><p>Οι ομάδες δεν αποτελούν επιβεβαιωμένες μοναδικές βασικές αιτίες. Οι προτεραιότητες είναι ενδεικτικές μέχρι την ανθρώπινη αξιολόγηση. Δεν εκτιμάται απώλεια εσόδων χωρίς δεδομένα.</p><p>Κάλυψη μόνο των καταγεγραμμένων σεναρίων· δεν πιστοποιείται πραγματική πληρωμή ή πλήρης λειτουργία καταστήματος.</p></section>';
+ if(groups.size){h+='<h2>Προτεραιότητες διορθώσεων</h2><table><thead><tr><th>Πρόβλημα / διαδρομή</th><th>Πιθανή επίπτωση</th><th>Προτεινόμενη ενέργεια</th></tr></thead><tbody>';
+ for(const g of [...groups.values()].sort((a,b)=>a.rule[0].localeCompare(b.rule[0])||b.count-a.count)) h+='<tr><td><span class="priority">'+esc(g.rule[0])+'</span> · '+esc(g.code)+'<br>'+esc(g.journey)+' · '+g.count+' περιπτώσεις<br><small>'+esc([...g.profiles].join(' / '))+'</small></td><td>'+esc(g.rule[1])+'</td><td>'+esc(g.rule[2])+'</td></tr>';
+ h+='</tbody></table>';}
+}
 h += '<div id="manual-list"></div>';
 const browsersByFault = new Map();
 for (const c of D.coverage.filter(c => c.scope && c.status === 'unexpected')) {
@@ -166,8 +192,9 @@ for (const sample of L.performance || []) {
 }
 for (const [device, m] of Object.entries(L.performance?.length ? {} : L.perf || {})) h += '<p>' + esc(device) + ' · LCP ' + esc(m.lcp) + ' ms · CLS ' + esc(m.cls) + ' · TTFB ' + esc(m.ttfb) + ' ms</p>';
 if (sl.length) h += '<h2>Πιο αργές σελίδες</h2><ul>' + sl.flatMap(([s, a]) => a.map(p => '<li>' + p.ms + 'ms — <code>' + esc(p.url) + '</code></li>')).join('') + '</ul>';
-if (D.failures.length) h += '<h2>Ευρήματα αυτοματοποιημένων ελέγχων</h2>';
+if (D.failures.length) h += '<section class="technical-appendix"><h2>Παράρτημα · Τεχνικά logs — Ευρήματα αυτοματοποιημένων ελέγχων</h2>';
 h += D.failures.length ? '<ul>' + D.failures.map(f => '<li>' + (f.status === 'flaky' ? 'Ασταθές ·' : 'Αποτυχία ·') + ' ' + esc(f.name) + (!D.client && (L.newFails || []).includes(f.identity || f.name) ? ' <b class="bad">ΝΕΟ</b>' : '') + '<br><code>' + esc(f.error) + '</code></li>').join('') + '</ul>' : '';
+if (D.failures.length) h += '</section>';
 if (!D.client && D.failures.length) h += '<p>Επανέλεγχος: αναπαραγωγή κάθε αποτυχίας στην ίδια σελίδα και συσκευή, επιβεβαίωση του αντίκτυπου και επανάληψη μετά τη διόρθωση.</p>';
 if (D.warns.length) h += '<h2>Προειδοποιήσεις</h2><ul>' + D.warns.map(w => '<li>' + esc(w) + '</li>').join('') + '</ul>';
 const cnt = {};
