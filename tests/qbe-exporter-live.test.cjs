@@ -13,7 +13,9 @@ test('real exporter produces PDF and requires approval before publication',{time
  fs.writeFileSync(testScopePath,JSON.stringify(config));
  fs.writeFileSync(policyPath,JSON.stringify({scope,testScopePath,storePath}));
  fs.writeFileSync(input,JSON.stringify({stats:{startTime:new Date().toISOString(),expected:1},suites:[{title:'Synthetic',specs:[{title:'checkout',tests:[{projectName:'chromium',status:'expected',results:[{status:'passed'}]}]}]}]}));
- const run=(publish,recover=false,crash=false)=>spawnSync(process.execPath,['scripts/client-report.mjs',input,'Synthetic',dest],{encoding:'utf8',timeout:60000,env:{...process.env,QBE_LOCAL_POLICY:policyPath,QBE_PUBLISH_APPROVED:publish?'1':'0',QBE_RECOVER_DELIVERY:recover?'1':'0',QBE_TEST_CRASH_AFTER_RENAME:crash?'1':'0'}});
+ const preload=path.join(dir,'crash.cjs');
+ fs.writeFileSync(preload,"const fs=require('node:fs');const rename=fs.renameSync;fs.renameSync=function(a,b){rename(a,b);if(a==="+JSON.stringify(pending)+"&&b==="+JSON.stringify(dest)+")process.kill(process.pid,'SIGKILL');};");
+ const run=(publish,recover=false,crash=false)=>spawnSync(process.execPath,[...(crash?['--require',preload]:[]),'scripts/client-report.mjs',input,'Synthetic',dest],{encoding:'utf8',timeout:60000,env:{...process.env,QBE_LOCAL_POLICY:policyPath,QBE_PUBLISH_APPROVED:publish?'1':'0',QBE_RECOVER_DELIVERY:recover?'1':'0'}});
  const store=openStore(storePath);
  try{
  const staged=run(false);assert.equal(staged.status,0,staged.stderr);
