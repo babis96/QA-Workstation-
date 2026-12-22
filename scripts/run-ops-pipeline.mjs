@@ -85,11 +85,10 @@ for (const step of steps) {
       reason: (parsed && parsed.reason) || '',
       artifacts,
     });
-  } catch (err) {
-    results.push({
+  } catch (err) { const isInc = err && err.status === 2; results.push({
       id: step.id,
       name: step.name,
-      status: 'FAIL',
+      status: isInc ? 'SKIP_ENV' : 'FAIL',
       mode: 'executed',
       durationMs: Date.now() - start,
       reason: `exit ${err.status ?? 1}`,

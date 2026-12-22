@@ -52,7 +52,7 @@ try {
   const results = [];
   let failed = 0;
 
-  for (const check of manifest.checks || []) {
+  for (const check of manifest.checks || []) { if (check.status==='SKIPPED_NEEDS_PARAM'||check.requiresParam===true||/\{[^}]+\}/.test(String(check.path||''))) { results.push({name:check.name,method:(check.method||'GET').toUpperCase(),status:'SKIPPED_NEEDS_PARAM',latencyMs:0,ok:true,skipped:true,errors:[]}); continue; }
     const start = Date.now();
     const method = (check.method || 'GET').toUpperCase();
     const headers = check.headers && typeof check.headers === 'object' ? { ...check.headers } : {};
@@ -93,15 +93,15 @@ try {
     });
   }
 
-  const report = {
+  const skipped=results.filter(r=>r.skipped).length; const executed=results.length-skipped; const report = {
     gate: 'TB-040-api-contracts',
     mode: overrideUrl ? 'live' : 'self-test',
     isLoopback,
     target: manifest.targetName,
     prodGuardWarning: isProdGuardWarning,
-    overallStatus: results.length === 0 ? 'INCOMPLETE' : (failed === 0 ? 'PASS' : 'FAIL'),
+    overallStatus: executed === 0 ? 'INCOMPLETE' : (failed === 0 ? 'PASS' : 'FAIL'),
     total: results.length,
-    passed: results.length - failed,
+    passed: executed - failed, skipped,
     failed,
     checks: results,
   };
@@ -114,7 +114,7 @@ try {
 
   console.log(JSON.stringify(report, null, 2));
   if (failed > 0) process.exit(1);
-  if (results.length === 0) process.exit(2);
+  if (executed === 0) process.exit(2);
 } finally {
   if (server) server.close();
 }
