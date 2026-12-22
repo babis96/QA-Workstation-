@@ -3,11 +3,12 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import privatePath from '../lib/qbe-private-path.cjs';
 
 const [input, site, destination, notes] = process.argv.slice(2);
 if (!input || !site?.trim() || !destination) throw Error('Usage: npm run client-report -- results.json "Site name" new-folder');
 const root = fileURLToPath(new URL('../', import.meta.url));
-const dest = path.resolve(destination);
+const dest = privatePath.assertPrivatePath(path.resolve(destination));
 const lock = dest + '.qa-lock';
 const env = { ...process.env, QA_REPORT_SITE: site };
 delete env.QA_MANUAL_FILE;
