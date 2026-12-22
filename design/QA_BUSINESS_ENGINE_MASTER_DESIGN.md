@@ -1366,3 +1366,20 @@ Main is the comparison baseline itself. Compare paths are not proof of unique co
 | feat/tb-034-assisted-triage | diverged | 1/148 | lib/assisted-triage.cjs |
 | feat/tb-035-service-kpi | diverged | 1/149 | lib/service-kpi.cjs |
 Compare paths are not proof of unique code. No tests run.
+
+### Pass 2D — next pinned comparisons
+| Branch | Relation | Ahead/behind | Changed paths |
+|---|---|---|---|
+| feat/tb-036-check-ops-integration | diverged | 1/133 | scripts/check-ops-lib-contracts.mjs |
+| feat/tb-036-ci-wiring | diverged | 1/132 | .github/workflows/report-regression.yml |
+| feat/tb-037-039-final-bundle | diverged | 1/131 | scripts/build-trust-snapshot.mjs, scripts/check-fault-injection.mjs |
+| feat/tb-037-fault-injection | diverged | 1/132 | scripts/check-fault-injection.mjs |
+| feat/tb-038-039-ci-wiring | diverged | 1/130 | .github/workflows/report-regression.yml, package.json, scripts/build-trust-snapshot.mjs, scripts/check-fault-injection.mjs, scripts/run-ops-pipeline.mjs |
+| feat/tb-039-docs-hygiene | diverged | 2/130 | .github/workflows/report-regression.yml, README.md, package.json, scripts/build-trust-snapshot.mjs, scripts/check-fault-injection.mjs, scripts/run-ops-pipeline.mjs |
+| feat/tb-040-api-contracts | diverged | 1/125 | lib/api-contract.cjs, qa.targets.example.json, scripts/run-api-contracts.mjs |
+| feat/tb-041-playwright-smoke | diverged | 1/125 | scripts/run-playwright-smoke.mjs, templates/smoke.spec.mjs |
+| feat/tb-042-a11y-audit | diverged | 1/125 | scripts/run-a11y-audit.mjs |
+| feat/tb-043-perf-budget | diverged | 1/124 | scripts/run-perf-budget.mjs |
+| feat/tb-044-visual-diff | diverged | 1/124 | scripts/run-visual-diff.mjs |
+| feat/tb-045-ai-eval-gate | diverged | 1/124 | scripts/run-ai-eval-gate.mjs |
+Compare paths are not proof of unique code. No tests run.
