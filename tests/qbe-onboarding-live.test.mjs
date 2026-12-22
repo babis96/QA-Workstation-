@@ -63,6 +63,11 @@ test('orchestrator persists actual fixture runner outcomes',async()=>{
  const input=path.join(dir,'financial-results.json'),dest=path.join(dir,'financial-delivery');
  fs.writeFileSync(input,JSON.stringify(result));
  const exportReport=()=>promisify(execFile)(process.execPath,['scripts/client-report.mjs',input,'Synthetic financial',dest,'--lang=en'],{env:{...process.env,QBE_LOCAL_POLICY:policyPath,QBE_PUBLISH_APPROVED:'0'},timeout:120000});
+ const missingEvidence={...result};delete missingEvidence.financialEvidence;
+ fs.writeFileSync(input,JSON.stringify(missingEvidence));
+ await assert.rejects(exportReport(),/missing_financial_report_evidence/);
+ assert.equal(fs.existsSync(dest+'.pending'),false);
+ fs.writeFileSync(input,JSON.stringify(result));
  await exportReport();
  assert.equal(fs.existsSync(dest),false);
  const pdf=path.join(dest+'.pending','report.pdf');
