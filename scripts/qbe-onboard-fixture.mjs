@@ -11,6 +11,7 @@ const {openStore}=require('../lib/qbe-store.cjs');
 const {assertPrivatePath}=require('../lib/qbe-private-path.cjs');
 const {canonicalScopeDigest}=require('../lib/qbe-delivery.cjs');
 import {planOrderFinancialCases} from '../lib/onboarding/order-financial-plan.mjs';
+import {buildOnboardingQueue} from '../lib/onboarding/exception-queue.mjs';
 import {draftIntakeConfiguration} from '../lib/onboarding/intake-configuration.mjs';
 let intakeScopeDigest=null,financialPlan=null;
 const {reviewMarketplaceIntake}=require('../lib/qbe-marketplace-intake.cjs');
@@ -41,6 +42,7 @@ const store=openStore(policy.storePath);
 try{
  if(intake?.state==='needs_intake'){
  const record={state:'operator_review_required',intake,preflightPassed:false,discoveryPassed:false,selectors:{},exceptions:[{code:'marketplace_intake_incomplete'}],liveAuthorized:false,executionAuthorized:false};
+ record.exceptionQueue=buildOnboardingQueue(record);
  store.saveOnboardingResult(policy.scope,record);
  console.log(JSON.stringify(record));
  }else{
@@ -63,6 +65,7 @@ try{
  }catch{exceptions.push({code:'selector_discovery_failed'});}
  }
  const record={...(intake?{intake,intakeScopeDigest,draft,...(financialPlan?{financialPlan}:{})}:{}),preflightPassed:result.errors.length===0,discoveryPassed,selectors,exceptions,state:'operator_review_required',liveAuthorized:false,executionAuthorized:false};
+ record.exceptionQueue=buildOnboardingQueue(record);
  store.saveOnboardingResult(policy.scope,record);
  console.log(JSON.stringify(record));
  }
