@@ -84,6 +84,13 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
  const html=fs.readFileSync(path.join(dest+'.pending','index.html'),'utf8');
  assert.match(html,/injected-both/);assert.match(html,/5001/);
  const pdf=fs.readFileSync(path.join(dest+'.pending','report.pdf'));assert.equal(pdf.subarray(0,5).toString(),'%PDF-');
+ const extracted=execFileSync('pdftotext',['-layout',path.join(dest+'.pending','report.pdf'),'-'],{encoding:'utf8'});
+ assert.match(extracted,/injected-both/);
+ assert.match(extracted,/50,00/);
+ assert.match(extracted,/50,01/);
+ assert.match(extracted,/Chromium/i);
+ assert.match(extracted,language==='en'?/Differences by amount/:/Αποκλίσεις ανά ποσό/);
+
  }
  }
  }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));store.close();fs.rmSync(dir,{recursive:true,force:true});}
