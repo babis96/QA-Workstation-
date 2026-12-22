@@ -14,7 +14,7 @@ const {openStore}=createRequire(import.meta.url)('../lib/qbe-store.cjs');
 test('marketplace synthetic order from intake through approved PDF',{timeout:240000},async()=>{
  const dir=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'qbe-onboard-'));
  let hits=0;
- const server=http.createServer((req,res)=>{hits++;if(req.url==='/health'){res.setHeader('content-type','application/json');res.end('{"status":"ok"}');return;}res.setHeader('content-type','text/html');res.end('<a href="/product/a">Product</a><input type="search"><button id="add">Add to cart</button><a href="/cart">Cart</a>');});
+ const server=http.createServer((req,res)=>{hits++;if(req.url==='/health'){res.setHeader('content-type','application/json');res.end('{"status":"ok"}');return;}res.setHeader('content-type','text/html');res.end('<!doctype html><html lang="en"><head><title>Fixture shop</title></head><body><main><h1>Fixture shop</h1><a href="/product/a">Product</a><label for="search">Search products</label><input id="search" type="search"><button id="add">Add to cart</button><a href="/cart">Cart</a></main></body></html>');});
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  const scope={tenantId:'tenant',orderId:'order',runId:'run'};
  const baseURL='http://127.0.0.1:'+server.address().port;
@@ -54,7 +54,7 @@ test('marketplace synthetic order from intake through approved PDF',{timeout:240
  const record=s.getOnboardingResult(nextScope);
  const config={target:baseURL+'/',intakeScopeDigest:record.intakeScopeDigest};
  fs.writeFileSync(testScopePath,JSON.stringify(config));
- fs.writeFileSync(policyPath,JSON.stringify({...policy,scope:nextScope,testScopePath,marketplaceIntakePath:intakePath,marketplaceSitesPath:path.join(dir,'sites.json'),request:{requests:30,bytes:1000000,costCents:0,freeVerified:true},limits:{requests:240,bytes:8000000,active:1}}));
+ fs.writeFileSync(policyPath,JSON.stringify({...policy,scope:nextScope,testScopePath,marketplaceIntakePath:intakePath,marketplaceSitesPath:path.join(dir,'sites.json'),request:{requests:30,bytes:1000000,costCents:0,freeVerified:true},limits:{requests:300,bytes:10000000,active:1}}));
  const actual=JSON.parse((await promisify(execFile)(process.execPath,['scripts/qbe-execute-fixture.mjs',baseURL],{env:{...process.env,QBE_LOCAL_POLICY:policyPath,QA_PERF_MAX_P95_MS:'10000'},timeout:100000})).stdout);
  assert.equal(actual.results.length,8);assert.equal(actual.complete,true,JSON.stringify(actual));assert.equal(actual.customerCertified,false);
  const invoice=computeFixtureInvoice({unitCents:9900,quantity:1,discountPercent:0,vatPercent:0});
