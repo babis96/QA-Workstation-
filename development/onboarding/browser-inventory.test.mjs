@@ -387,7 +387,7 @@ test('synthetic payment lifecycle captures confirmation exactly once and isolate
 import {verifyPaymentJourney} from './payment-browser.mjs';
 test('browser checkout detects duplicate confirmation fault and exports evidence to PDF',async()=>{
  const results=[];
- for(const fault of [false,true]){
+ for(const [name,engine] of Object.entries({chromium,firefox,webkit})) for(const fault of [false,true]){
  const sandbox=createPaymentEmailSandbox({clientId:'fixture-payment',mode:'synthetic',approved:true});
  const server=http.createServer((req,res)=>{
  const u=new URL(req.url,'http://127.0.0.1');
@@ -405,21 +405,25 @@ test('browser checkout detects duplicate confirmation fault and exports evidence
  });
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const origin='http://127.0.0.1:'+server.address().port;
- const browser=await chromium.launch();
+ const browser=await engine.launch();
  try{
  const page=await browser.newPage({serviceWorkers:'block'});
  await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
  const result=await verifyPaymentJourney(page,origin,'Synthetic payment');
  assert.equal(result.results.filter(r=>!r.pass).length,fault?1:0);
  assert.equal(sandbox.evidence().events.length,3);
- results.push(...result.results.map(r=>({...r,path:(fault?'faulty/':'healthy/')+r.path})));
+ results.push(...result.results.map(r=>({...r,path:name+'/'+(fault?'faulty/':'healthy/')+r.path})));
  }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
  }
+ assert.equal(results.length,12);assert.equal(results.filter(r=>!r.pass).length,3);
  const root=process.cwd(),dir=fs.mkdtempSync(path.join(os.tmpdir(),'qa-payment-'));
  try{
  fs.writeFileSync(path.join(dir,'results.json'),JSON.stringify(apiReport({results},'Synthetic payment')));
  fs.copyFileSync(path.join(root,'dashboard.en.template.html'),path.join(dir,'dashboard.template.html'));
  for(const script of ['dashboard.mjs','report-pdf.mjs']){const r=spawnSync(process.execPath,[path.join(root,script)],{cwd:dir,env:{...process.env,QA_REPORT_SITE:'Synthetic payment',QA_REPORT_LANG:'en'},encoding:'utf8',timeout:120000});assert.equal(r.status,0,r.stderr);}
  const extracted=spawnSync('pdftotext',[path.join(dir,'docs/report.pdf'),'-'],{encoding:'utf8'});assert.equal(extracted.status,0,extracted.stderr);assert.match(extracted.stdout,/PAYMENT-EVENT-MISMATCH/);
+ for(const name of ['chromium','firefox','webkit'])assert.ok(extracted.stdout.replace(/\s+/g,'').includes(name+'/faulty/approved'));
+ const artifactDir=process.env.QA_SYNTHETIC_ARTIFACT_DIR;
+ if(artifactDir){fs.mkdirSync(artifactDir,{recursive:true});fs.copyFileSync(path.join(dir,'docs/report.pdf'),path.join(artifactDir,'payment-report.pdf'));fs.writeFileSync(path.join(artifactDir,'payment-evidence.json'),JSON.stringify({scope:'synthetic',results},null,2));}
  }finally{fs.rmSync(dir,{recursive:true,force:true});}
 });
