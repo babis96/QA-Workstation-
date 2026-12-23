@@ -1,0 +1,911 @@
+{
+  "commit": "25168c33b5c166dce73f0ae7f0e1a09190372d87",
+  "run": 51272534697,
+  "competitive": {
+    "modules": {
+      "lib/competitive-accessibility.mjs": [
+        "scripts/check-competitive-accessibility.test.mjs",
+        "scripts/check-competitive-discovery-live.test.mjs",
+        "tests/competitive-exploratory-benchmark-expanded.spec.mjs"
+      ],
+      "lib/competitive-adapters.mjs": [
+        "scripts/check-competitive-discovery-live.test.mjs"
+      ],
+      "lib/competitive-coverage.mjs": [
+        "scripts/check-competitive-coverage.test.mjs",
+        "tests/competitive-exploratory-benchmark.spec.mjs"
+      ],
+      "lib/competitive-discovery.mjs": [
+        "scripts/check-competitive-discovery-live.test.mjs",
+        "scripts/check-competitive-discovery.test.mjs",
+        "scripts/check-competitive-onboarding.test.mjs",
+        "tests/competitive-exploratory-api.spec.mjs",
+        "tests/competitive-exploratory-browser.spec.mjs",
+        "tests/competitive-exploratory-handoff.spec.mjs",
+        "tests/competitive-exploratory-onboarding-discovery.spec.mjs",
+        "tests/competitive-exploratory-onboarding.spec.mjs",
+        "tests/competitive-exploratory-retest-dashboard.spec.mjs"
+      ],
+      "lib/competitive-evidence.mjs": [
+        "scripts/check-competitive-evidence.test.mjs",
+        "tests/competitive-exploratory-api.spec.mjs",
+        "tests/competitive-exploratory-browser.spec.mjs",
+        "tests/competitive-exploratory-handoff.spec.mjs",
+        "tests/competitive-exploratory-onboarding.spec.mjs",
+        "tests/competitive-exploratory-retest-dashboard.spec.mjs"
+      ],
+      "lib/competitive-exploratory-evidence.mjs": [
+        "tests/competitive-exploratory-api.spec.mjs",
+        "tests/competitive-exploratory-browser.spec.mjs",
+        "tests/competitive-exploratory-evidence.spec.mjs",
+        "tests/competitive-exploratory-handoff.spec.mjs",
+        "tests/competitive-exploratory-onboarding.spec.mjs",
+        "tests/competitive-exploratory-retest-dashboard.spec.mjs"
+      ],
+      "lib/competitive-exploratory-form.mjs": [
+        "tests/competitive-exploratory-form.spec.mjs"
+      ],
+      "lib/competitive-exploratory-store.mjs": [
+        "tests/competitive-exploratory-api.spec.mjs",
+        "tests/competitive-exploratory-browser.spec.mjs",
+        "tests/competitive-exploratory-evidence.spec.mjs",
+        "tests/competitive-exploratory-handoff.spec.mjs",
+        "tests/competitive-exploratory-onboarding.spec.mjs",
+        "tests/competitive-exploratory-retest-dashboard.spec.mjs",
+        "tests/competitive-exploratory-store.spec.mjs"
+      ],
+      "lib/competitive-exploratory.mjs": [
+        "tests/competitive-exploratory-api.spec.mjs",
+        "tests/competitive-exploratory-browser.spec.mjs",
+        "tests/competitive-exploratory-evidence.spec.mjs",
+        "tests/competitive-exploratory-form.spec.mjs",
+        "tests/competitive-exploratory-handoff.spec.mjs",
+        "tests/competitive-exploratory-onboarding.spec.mjs",
+        "tests/competitive-exploratory-retest-dashboard.spec.mjs",
+        "tests/competitive-exploratory-store.spec.mjs"
+      ],
+      "lib/competitive-finance.mjs": [
+        "scripts/check-competitive-dashboard-browser.test.mjs",
+        "scripts/check-competitive-discovery-live.test.mjs",
+        "tests/competitive-exploratory-benchmark.spec.mjs"
+      ],
+      "lib/competitive-handoff.mjs": [
+        "tests/competitive-exploratory-api.spec.mjs",
+        "tests/competitive-exploratory-browser.spec.mjs",
+        "tests/competitive-exploratory-handoff.spec.mjs",
+        "tests/competitive-exploratory-onboarding.spec.mjs",
+        "tests/competitive-exploratory-retest-dashboard.spec.mjs"
+      ],
+      "lib/competitive-journeys.mjs": [
+        "scripts/check-competitive-discovery-live.test.mjs"
+      ],
+      "lib/competitive-localization.mjs": [
+        "scripts/check-competitive-localization.test.mjs",
+        "tests/competitive-exploratory-benchmark.spec.mjs"
+      ],
+      "lib/competitive-monitoring.mjs": [
+        "tests/competitive-exploratory-monitoring.spec.mjs"
+      ],
+      "lib/competitive-onboarding-discovery.mjs": [
+        "tests/competitive-exploratory-api.spec.mjs",
+        "tests/competitive-exploratory-browser.spec.mjs",
+        "tests/competitive-exploratory-handoff.spec.mjs",
+        "tests/competitive-exploratory-onboarding-discovery.spec.mjs",
+        "tests/competitive-exploratory-onboarding.spec.mjs",
+        "tests/competitive-exploratory-retest-dashboard.spec.mjs"
+      ],
+      "lib/competitive-onboarding-store.mjs": [
+        "tests/competitive-exploratory-api.spec.mjs",
+        "tests/competitive-exploratory-browser.spec.mjs",
+        "tests/competitive-exploratory-handoff.spec.mjs",
+        "tests/competitive-exploratory-onboarding.spec.mjs",
+        "tests/competitive-exploratory-retest-dashboard.spec.mjs"
+      ],
+      "lib/competitive-onboarding.mjs": [
+        "scripts/check-competitive-onboarding.test.mjs",
+        "tests/competitive-exploratory-api.spec.mjs",
+        "tests/competitive-exploratory-browser.spec.mjs",
+        "tests/competitive-exploratory-handoff.spec.mjs",
+        "tests/competitive-exploratory-onboarding-discovery.spec.mjs",
+        "tests/competitive-exploratory-onboarding.spec.mjs",
+        "tests/competitive-exploratory-retest-dashboard.spec.mjs"
+      ],
+      "lib/competitive-performance.mjs": [
+        "scripts/check-competitive-cls.test.mjs",
+        "scripts/check-competitive-performance.test.mjs",
+        "tests/competitive-exploratory-benchmark-expanded.spec.mjs"
+      ],
+      "lib/competitive-retest.mjs": [
+        "tests/competitive-exploratory-api.spec.mjs",
+        "tests/competitive-exploratory-browser.spec.mjs",
+        "tests/competitive-exploratory-handoff.spec.mjs",
+        "tests/competitive-exploratory-onboarding.spec.mjs",
+        "tests/competitive-exploratory-retest-dashboard.spec.mjs",
+        "tests/competitive-exploratory-retest.spec.mjs"
+      ],
+      "lib/competitive-selectors.mjs": [
+        "scripts/check-competitive-selectors.test.mjs"
+      ],
+      "lib/competitive-triage.mjs": [
+        "scripts/check-competitive-triage-holdout.test.mjs",
+        "scripts/check-competitive-triage.test.mjs"
+      ],
+      "lib/competitive-visual.mjs": [
+        "scripts/check-competitive-dashboard-browser.test.mjs",
+        "scripts/check-competitive-visual.test.mjs",
+        "tests/competitive-exploratory-benchmark-expanded.spec.mjs"
+      ]
+    },
+    "tests": [
+      "scripts/check-competitive-accessibility.test.mjs",
+      "scripts/check-competitive-cls.test.mjs",
+      "scripts/check-competitive-coverage.test.mjs",
+      "scripts/check-competitive-dashboard-browser.test.mjs",
+      "scripts/check-competitive-dashboard.test.mjs",
+      "scripts/check-competitive-discovery-live.test.mjs",
+      "scripts/check-competitive-discovery.test.mjs",
+      "scripts/check-competitive-evidence.test.mjs",
+      "scripts/check-competitive-inventory.test.mjs",
+      "scripts/check-competitive-legacy-inventory.test.mjs",
+      "scripts/check-competitive-localization.test.mjs",
+      "scripts/check-competitive-onboarding.test.mjs",
+      "scripts/check-competitive-performance.test.mjs",
+      "scripts/check-competitive-selectors.test.mjs",
+      "scripts/check-competitive-triage-holdout.test.mjs",
+      "scripts/check-competitive-triage.test.mjs",
+      "scripts/check-competitive-visual.test.mjs",
+      "tests/competitive-exploratory-api.spec.mjs",
+      "tests/competitive-exploratory-benchmark-expanded.spec.mjs",
+      "tests/competitive-exploratory-benchmark.spec.mjs",
+      "tests/competitive-exploratory-browser.spec.mjs",
+      "tests/competitive-exploratory-evidence.spec.mjs",
+      "tests/competitive-exploratory-form.spec.mjs",
+      "tests/competitive-exploratory-handoff.spec.mjs",
+      "tests/competitive-exploratory-monitoring.spec.mjs",
+      "tests/competitive-exploratory-onboarding-discovery.spec.mjs",
+      "tests/competitive-exploratory-onboarding.spec.mjs",
+      "tests/competitive-exploratory-purchase-pairs.spec.mjs",
+      "tests/competitive-exploratory-retest-browser.spec.mjs",
+      "tests/competitive-exploratory-retest-dashboard.spec.mjs",
+      "tests/competitive-exploratory-retest.spec.mjs",
+      "tests/competitive-exploratory-store.spec.mjs"
+    ]
+  },
+  "legacy": {
+    "tests": {
+      "tests/a11y-pages.spec.ts": [
+        "lib/rules.cjs",
+        "tests/checkout-contract.ts",
+        "tests/extra-helpers.ts",
+        "tests/helpers.ts",
+        "tests/pricing.spec.ts",
+        "tests/sandbox.spec.ts"
+      ],
+      "tests/accessibility.spec.ts": [
+        "tests/checkout-contract.ts",
+        "tests/helpers.ts",
+        "tests/pricing.spec.ts",
+        "tests/sandbox.spec.ts"
+      ],
+      "tests/api.spec.ts": [
+        "tests/checkout-contract.ts",
+        "tests/helpers.ts",
+        "tests/pricing.spec.ts",
+        "tests/sandbox.spec.ts"
+      ],
+      "tests/checkout.spec.ts": [
+        "tests/checkout-contract.ts",
+        "tests/helpers.ts",
+        "tests/pricing.spec.ts",
+        "tests/sandbox.spec.ts"
+      ],
+      "tests/content.spec.ts": [
+        "lib/http-checks.cjs",
+        "lib/rules.cjs",
+        "tests/checkout-contract.ts",
+        "tests/extra-helpers.ts",
+        "tests/helpers.ts",
+        "tests/pricing.spec.ts",
+        "tests/sandbox.spec.ts"
+      ],
+      "tests/crawl.spec.ts": [
+        "tests/checkout-contract.ts",
+        "tests/helpers.ts",
+        "tests/pricing.spec.ts",
+        "tests/sandbox.spec.ts"
+      ],
+      "tests/exposure.spec.ts": [
+        "lib/http-checks.cjs",
+        "lib/rules.cjs",
+        "tests/checkout-contract.ts",
+        "tests/extra-helpers.ts",
+        "tests/helpers.ts",
+        "tests/pricing.spec.ts",
+        "tests/sandbox.spec.ts"
+      ],
+      "tests/gates.test.mjs": [],
+      "tests/http.spec.ts": [
+        "lib/http-checks.cjs",
+        "lib/rules.cjs",
+        "tests/checkout-contract.ts",
+        "tests/extra-helpers.ts",
+        "tests/helpers.ts",
+        "tests/pricing.spec.ts",
+        "tests/sandbox.spec.ts"
+      ],
+      "tests/journey-a11y.spec.ts": [
+        "tests/checkout-contract.ts",
+        "tests/helpers.ts",
+        "tests/pricing.spec.ts",
+        "tests/sandbox.spec.ts"
+      ],
+      "tests/login.spec.ts": [
+        "tests/checkout-contract.ts",
+        "tests/helpers.ts",
+        "tests/pricing.spec.ts",
+        "tests/sandbox.spec.ts"
+      ],
+      "tests/pages.spec.ts": [
+        "tests/checkout-contract.ts",
+        "tests/helpers.ts",
+        "tests/pricing.spec.ts",
+        "tests/sandbox.spec.ts"
+      ],
+      "tests/performance.spec.ts": [
+        "tests/checkout-contract.ts",
+        "tests/helpers.ts",
+        "tests/pricing.spec.ts",
+        "tests/sandbox.spec.ts"
+      ],
+      "tests/pricing.spec.ts": [
+        "tests/checkout-contract.ts",
+        "tests/helpers.ts",
+        "tests/sandbox.spec.ts"
+      ],
+      "tests/privacy.spec.ts": [
+        "lib/rules.cjs",
+        "tests/checkout-contract.ts",
+        "tests/extra-helpers.ts",
+        "tests/helpers.ts",
+        "tests/pricing.spec.ts",
+        "tests/sandbox.spec.ts"
+      ],
+      "tests/qbe-active-stop.test.mjs": [
+        "lib/qbe-common-crawl.cjs",
+        "lib/qbe-delivery.cjs",
+        "lib/qbe-directory-import.cjs",
+        "lib/qbe-discovery-quality.cjs",
+        "lib/qbe-domain-intelligence.cjs",
+        "lib/qbe-execution-gateway.mjs",
+        "lib/qbe-http-archive.cjs",
+        "lib/qbe-lead-lifecycle.cjs",
+        "lib/qbe-lead-policy.cjs",
+        "lib/qbe-offer-draft.cjs",
+        "lib/qbe-order-fixture.cjs",
+        "lib/qbe-private-path.cjs",
+        "lib/qbe-product-contract.cjs",
+        "lib/qbe-store.cjs"
+      ],
+      "tests/qbe-archive-persistence.test.cjs": [
+        "lib/qbe-common-crawl.cjs",
+        "lib/qbe-delivery.cjs",
+        "lib/qbe-directory-import.cjs",
+        "lib/qbe-discovery-quality.cjs",
+        "lib/qbe-domain-intelligence.cjs",
+        "lib/qbe-http-archive.cjs",
+        "lib/qbe-lead-lifecycle.cjs",
+        "lib/qbe-lead-policy.cjs",
+        "lib/qbe-offer-draft.cjs",
+        "lib/qbe-order-fixture.cjs",
+        "lib/qbe-private-path.cjs",
+        "lib/qbe-product-contract.cjs",
+        "lib/qbe-store.cjs"
+      ],
+      "tests/qbe-browser-bytes.test.mjs": [
+        "lib/qbe-execution-gateway.mjs"
+      ],
+      "tests/qbe-browser-guard-live.test.mjs": [
+        "lib/qbe-execution-gateway.mjs"
+      ],
+      "tests/qbe-browser-guard.e2e.test.mjs": [
+        "lib/qbe-execution-gateway.mjs"
+      ],
+      "tests/qbe-browser-stop.test.mjs": [
+        "lib/qbe-execution-gateway.mjs"
+      ],
+      "tests/qbe-common-crawl.test.cjs": [
+        "lib/qbe-common-crawl.cjs"
+      ],
+      "tests/qbe-consent-ledger.test.cjs": [
+        "lib/qbe-common-crawl.cjs",
+        "lib/qbe-delivery.cjs",
+        "lib/qbe-directory-import.cjs",
+        "lib/qbe-discovery-quality.cjs",
+        "lib/qbe-domain-intelligence.cjs",
+        "lib/qbe-http-archive.cjs",
+        "lib/qbe-lead-lifecycle.cjs",
+        "lib/qbe-lead-policy.cjs",
+        "lib/qbe-offer-draft.cjs",
+        "lib/qbe-order-fixture.cjs",
+        "lib/qbe-private-path.cjs",
+        "lib/qbe-product-contract.cjs",
+        "lib/qbe-store.cjs"
+      ],
+      "tests/qbe-delivery-boundaries.test.cjs": [
+        "lib/qbe-common-crawl.cjs",
+        "lib/qbe-delivery.cjs",
+        "lib/qbe-directory-import.cjs",
+        "lib/qbe-discovery-quality.cjs",
+        "lib/qbe-domain-intelligence.cjs",
+        "lib/qbe-http-archive.cjs",
+        "lib/qbe-lead-lifecycle.cjs",
+        "lib/qbe-lead-policy.cjs",
+        "lib/qbe-offer-draft.cjs",
+        "lib/qbe-order-fixture.cjs",
+        "lib/qbe-private-path.cjs",
+        "lib/qbe-product-contract.cjs",
+        "lib/qbe-store.cjs",
+        "report-pdf.mjs"
+      ],
+      "tests/qbe-delivery.test.cjs": [
+        "lib/qbe-common-crawl.cjs",
+        "lib/qbe-delivery.cjs",
+        "lib/qbe-directory-import.cjs",
+        "lib/qbe-discovery-quality.cjs",
+        "lib/qbe-domain-intelligence.cjs",
+        "lib/qbe-http-archive.cjs",
+        "lib/qbe-lead-lifecycle.cjs",
+        "lib/qbe-lead-policy.cjs",
+        "lib/qbe-offer-draft.cjs",
+        "lib/qbe-order-fixture.cjs",
+        "lib/qbe-private-path.cjs",
+        "lib/qbe-product-contract.cjs",
+        "lib/qbe-store.cjs"
+      ],
+      "tests/qbe-directory-import.test.cjs": [
+        "lib/qbe-directory-import.cjs",
+        "lib/qbe-domain-intelligence.cjs"
+      ],
+      "tests/qbe-discovery-admission.test.cjs": [
+        "lib/qbe-discovery-admission.cjs"
+      ],
+      "tests/qbe-discovery-quality.test.cjs": [
+        "lib/qbe-discovery-quality.cjs",
+        "lib/qbe-domain-intelligence.cjs"
+      ],
+      "tests/qbe-discovery-wiring.test.mjs": [
+        "lib/client-scheduler.cjs",
+        "lib/competitive-accessibility.mjs",
+        "lib/competitive-adapters.mjs",
+        "lib/competitive-discovery.mjs",
+        "lib/competitive-journeys.mjs",
+        "lib/competitive-localization.mjs",
+        "lib/competitive-performance.mjs",
+        "lib/competitive-selectors.mjs",
+        "lib/competitive-visual.mjs",
+        "lib/qbe-common-crawl.cjs",
+        "lib/qbe-delivery.cjs",
+        "lib/qbe-directory-import.cjs",
+        "lib/qbe-discovery-quality.cjs",
+        "lib/qbe-domain-intelligence.cjs",
+        "lib/qbe-execution-gateway.mjs",
+        "lib/qbe-finding-clusters.cjs",
+        "lib/qbe-fixture-evidence.cjs",
+        "lib/qbe-fixture-findings.mjs",
+        "lib/qbe-http-archive.cjs",
+        "lib/qbe-lead-lifecycle.cjs",
+        "lib/qbe-lead-policy.cjs",
+        "lib/qbe-offer-draft.cjs",
+        "lib/qbe-order-fixture.cjs",
+        "lib/qbe-private-path.cjs",
+        "lib/qbe-product-contract.cjs",
+        "lib/qbe-store.cjs",
+        "scripts/discover-site.mjs"
+      ],
+      "tests/qbe-domain-intelligence.test.cjs": [
+        "lib/qbe-domain-intelligence.cjs"
+      ],
+      "tests/qbe-economics-backup.test.cjs": [
+        "lib/qbe-common-crawl.cjs",
+        "lib/qbe-delivery.cjs",
+        "lib/qbe-directory-import.cjs",
+        "lib/qbe-discovery-quality.cjs",
+        "lib/qbe-domain-intelligence.cjs",
+        "lib/qbe-http-archive.cjs",
+        "lib/qbe-lead-lifecycle.cjs",
+        "lib/qbe-lead-policy.cjs",
+        "lib/qbe-offer-draft.cjs",
+        "lib/qbe-order-fixture.cjs",
+        "lib/qbe-private-path.cjs",
+        "lib/qbe-product-contract.cjs",
+        "lib/qbe-store.cjs"
+      ],
+      "tests/qbe-evidence-retention.test.cjs": [
+        "lib/qbe-common-crawl.cjs",
+        "lib/qbe-delivery.cjs",
+        "lib/qbe-directory-import.cjs",
+        "lib/qbe-discovery-quality.cjs",
+        "lib/qbe-domain-intelligence.cjs",
+        "lib/qbe-finding-clusters.cjs",
+        "lib/qbe-fixture-evidence.cjs",
+        "lib/qbe-http-archive.cjs",
+        "lib/qbe-lead-lifecycle.cjs",
+        "lib/qbe-lead-policy.cjs",
+        "lib/qbe-offer-draft.cjs",
+        "lib/qbe-order-fixture.cjs",
+        "lib/qbe-private-path.cjs",
+        "lib/qbe-product-contract.cjs",
+        "lib/qbe-store.cjs"
+      ],
+      "tests/qbe-evidence-sanitization.test.cjs": [
+        "lib/qbe-finding-clusters.cjs",
+        "lib/qbe-fixture-evidence.cjs"
+      ],
+      "tests/qbe-exception-desk.test.cjs": [
+        "lib/qbe-common-crawl.cjs",
+        "lib/qbe-delivery.cjs",
+        "lib/qbe-directory-import.cjs",
+        "lib/qbe-discovery-quality.cjs",
+        "lib/qbe-domain-intelligence.cjs",
+        "lib/qbe-http-archive.cjs",
+        "lib/qbe-lead-lifecycle.cjs",
+        "lib/qbe-lead-policy.cjs",
+        "lib/qbe-offer-draft.cjs",
+        "lib/qbe-order-fixture.cjs",
+        "lib/qbe-private-path.cjs",
+        "lib/qbe-product-contract.cjs",
+        "lib/qbe-store.cjs"
+      ],
+      "tests/qbe-execution-stop.test.cjs": [
+        "lib/client-scheduler.cjs",
+        "lib/qbe-common-crawl.cjs",
+        "lib/qbe-delivery.cjs",
+        "lib/qbe-directory-import.cjs",
+        "lib/qbe-discovery-quality.cjs",
+        "lib/qbe-domain-intelligence.cjs",
+        "lib/qbe-http-archive.cjs",
+        "lib/qbe-lead-lifecycle.cjs",
+        "lib/qbe-lead-policy.cjs",
+        "lib/qbe-offer-draft.cjs",
+        "lib/qbe-order-fixture.cjs",
+        "lib/qbe-private-path.cjs",
+        "lib/qbe-product-contract.cjs",
+        "lib/qbe-store.cjs"
+      ],
+      "tests/qbe-exporter-live.test.cjs": [
+        "lib/qbe-common-crawl.cjs",
+        "lib/qbe-delivery.cjs",
+        "lib/qbe-directory-import.cjs",
+        "lib/qbe-discovery-quality.cjs",
+        "lib/qbe-domain-intelligence.cjs",
+        "lib/qbe-http-archive.cjs",
+        "lib/qbe-lead-lifecycle.cjs",
+        "lib/qbe-lead-policy.cjs",
+        "lib/qbe-offer-draft.cjs",
+        "lib/qbe-order-fixture.cjs",
+        "lib/qbe-private-path.cjs",
+        "lib/qbe-product-contract.cjs",
+        "lib/qbe-store.cjs"
+      ],
+      "tests/qbe-financial-browser.test.mjs": [
+        "lib/client-scheduler.cjs",
+        "lib/onboarding/pricing-rules.mjs",
+        "lib/qbe-common-crawl.cjs",
+        "lib/qbe-delivery.cjs",
+        "lib/qbe-directory-import.cjs",
+        "lib/qbe-discovery-quality.cjs",
+        "lib/qbe-domain-intelligence.cjs",
+        "lib/qbe-execution-gateway.mjs",
+        "lib/qbe-http-archive.cjs",
+        "lib/qbe-lead-lifecycle.cjs",
+        "lib/qbe-lead-policy.cjs",
+        "lib/qbe-offer-draft.cjs",
+        "lib/qbe-order-fixture.cjs",
+        "lib/qbe-private-path.cjs",
+        "lib/qbe-product-contract.cjs",
+        "lib/qbe-store.cjs"
+      ],
+      "tests/qbe-finding-clusters.test.cjs": [
+        "lib/qbe-finding-clusters.cjs"
+      ],
+      "tests/qbe-fixture-evidence.test.cjs": [
+        "lib/qbe-finding-clusters.cjs",
+        "lib/qbe-fixture-evidence.cjs"
+      ],
+      "tests/qbe-fixture-findings.test.mjs": [
+        "lib/qbe-execution-gateway.mjs",
+        "lib/qbe-fixture-findings.mjs"
+      ],
+      "tests/qbe-foundation.test.mjs": [
+        "lib/qbe-foundation.cjs"
+      ],
+      "tests/qbe-four-runners-live.test.mjs": [],
+      "tests/qbe-gateway.test.mjs": [
+        "lib/qbe-execution-gateway.mjs"
+      ],
+      "tests/qbe-http-archive.test.cjs": [
+        "lib/qbe-domain-intelligence.cjs",
+        "lib/qbe-http-archive.cjs"
+      ],
+      "tests/qbe-improvement.test.cjs": [
+        "lib/qbe-improvement.cjs"
+      ],
+      "tests/qbe-lead-lifecycle.test.cjs": [
+        "lib/qbe-lead-lifecycle.cjs"
+      ],
+      "tests/qbe-lead-policy.test.cjs": [
+        "lib/qbe-lead-policy.cjs"
+      ],
+      "tests/qbe-migration-retry.test.cjs": [
+        "lib/qbe-common-crawl.cjs",
+        "lib/qbe-delivery.cjs",
+        "lib/qbe-directory-import.cjs",
+        "lib/qbe-discovery-quality.cjs",
+        "lib/qbe-domain-intelligence.cjs",
+        "lib/qbe-http-archive.cjs",
+        "lib/qbe-lead-lifecycle.cjs",
+        "lib/qbe-lead-policy.cjs",
+        "lib/qbe-offer-draft.cjs",
+        "lib/qbe-order-fixture.cjs",
+        "lib/qbe-private-path.cjs",
+        "lib/qbe-product-contract.cjs",
+        "lib/qbe-store.cjs"
+      ],
+      "tests/qbe-migration.test.cjs": [
+        "lib/qbe-common-crawl.cjs",
+        "lib/qbe-delivery.cjs",
+        "lib/qbe-directory-import.cjs",
+        "lib/qbe-discovery-quality.cjs",
+        "lib/qbe-domain-intelligence.cjs",
+        "lib/qbe-http-archive.cjs",
+        "lib/qbe-lead-lifecycle.cjs",
+        "lib/qbe-lead-policy.cjs",
+        "lib/qbe-offer-draft.cjs",
+        "lib/qbe-order-fixture.cjs",
+        "lib/qbe-private-path.cjs",
+        "lib/qbe-product-contract.cjs",
+        "lib/qbe-store.cjs"
+      ],
+      "tests/qbe-offer-draft.test.cjs": [
+        "lib/qbe-offer-draft.cjs",
+        "lib/qbe-product-contract.cjs"
+      ],
+      "tests/qbe-offer-persistence.test.cjs": [
+        "lib/qbe-common-crawl.cjs",
+        "lib/qbe-delivery.cjs",
+        "lib/qbe-directory-import.cjs",
+        "lib/qbe-discovery-quality.cjs",
+        "lib/qbe-domain-intelligence.cjs",
+        "lib/qbe-http-archive.cjs",
+        "lib/qbe-lead-lifecycle.cjs",
+        "lib/qbe-lead-policy.cjs",
+        "lib/qbe-offer-draft.cjs",
+        "lib/qbe-order-fixture.cjs",
+        "lib/qbe-private-path.cjs",
+        "lib/qbe-product-contract.cjs",
+        "lib/qbe-store.cjs"
+      ],
+      "tests/qbe-onboarding-live.test.mjs": [
+        "lib/client-scheduler.cjs",
+        "lib/qbe-common-crawl.cjs",
+        "lib/qbe-delivery.cjs",
+        "lib/qbe-directory-import.cjs",
+        "lib/qbe-discovery-quality.cjs",
+        "lib/qbe-domain-intelligence.cjs",
+        "lib/qbe-execution-gateway.mjs",
+        "lib/qbe-http-archive.cjs",
+        "lib/qbe-lead-lifecycle.cjs",
+        "lib/qbe-lead-policy.cjs",
+        "lib/qbe-offer-draft.cjs",
+        "lib/qbe-order-fixture.cjs",
+        "lib/qbe-private-path.cjs",
+        "lib/qbe-product-contract.cjs",
+        "lib/qbe-store.cjs",
+        "scripts/preflight.mjs"
+      ],
+      "tests/qbe-onboarding.test.cjs": [
+        "lib/qbe-onboarding.cjs",
+        "lib/qbe-product-contract.cjs"
+      ],
+      "tests/qbe-orchestrator-live.test.mjs": [
+        "lib/qbe-common-crawl.cjs",
+        "lib/qbe-delivery.cjs",
+        "lib/qbe-directory-import.cjs",
+        "lib/qbe-discovery-quality.cjs",
+        "lib/qbe-domain-intelligence.cjs",
+        "lib/qbe-http-archive.cjs",
+        "lib/qbe-lead-lifecycle.cjs",
+        "lib/qbe-lead-policy.cjs",
+        "lib/qbe-offer-draft.cjs",
+        "lib/qbe-order-fixture.cjs",
+        "lib/qbe-private-path.cjs",
+        "lib/qbe-product-contract.cjs",
+        "lib/qbe-store.cjs"
+      ],
+      "tests/qbe-order-fixture.test.cjs": [
+        "lib/qbe-common-crawl.cjs",
+        "lib/qbe-delivery.cjs",
+        "lib/qbe-directory-import.cjs",
+        "lib/qbe-discovery-quality.cjs",
+        "lib/qbe-domain-intelligence.cjs",
+        "lib/qbe-http-archive.cjs",
+        "lib/qbe-lead-lifecycle.cjs",
+        "lib/qbe-lead-policy.cjs",
+        "lib/qbe-offer-draft.cjs",
+        "lib/qbe-order-fixture.cjs",
+        "lib/qbe-private-path.cjs",
+        "lib/qbe-product-contract.cjs",
+        "lib/qbe-store.cjs"
+      ],
+      "tests/qbe-package-contents.test.cjs": [
+        "lib/qbe-delivery.cjs",
+        "lib/qbe-private-path.cjs"
+      ],
+      "tests/qbe-payment-plan.test.mjs": [
+        "lib/browser-matrix.cjs",
+        "lib/onboarding/pricing-rules.mjs",
+        "lib/qbe-common-crawl.cjs",
+        "lib/qbe-delivery.cjs",
+        "lib/qbe-directory-import.cjs",
+        "lib/qbe-discovery-quality.cjs",
+        "lib/qbe-domain-intelligence.cjs",
+        "lib/qbe-execution-plan.mjs",
+        "lib/qbe-http-archive.cjs",
+        "lib/qbe-lead-lifecycle.cjs",
+        "lib/qbe-lead-policy.cjs",
+        "lib/qbe-offer-draft.cjs",
+        "lib/qbe-order-fixture.cjs",
+        "lib/qbe-private-path.cjs",
+        "lib/qbe-product-contract.cjs",
+        "lib/qbe-store.cjs",
+        "lib/shard-budget.cjs"
+      ],
+      "tests/qbe-pre-commit.test.cjs": [],
+      "tests/qbe-preflight-reservation.test.mjs": [
+        "lib/client-scheduler.cjs",
+        "lib/qbe-common-crawl.cjs",
+        "lib/qbe-delivery.cjs",
+        "lib/qbe-directory-import.cjs",
+        "lib/qbe-discovery-quality.cjs",
+        "lib/qbe-domain-intelligence.cjs",
+        "lib/qbe-execution-gateway.mjs",
+        "lib/qbe-http-archive.cjs",
+        "lib/qbe-lead-lifecycle.cjs",
+        "lib/qbe-lead-policy.cjs",
+        "lib/qbe-offer-draft.cjs",
+        "lib/qbe-order-fixture.cjs",
+        "lib/qbe-private-path.cjs",
+        "lib/qbe-product-contract.cjs",
+        "lib/qbe-store.cjs",
+        "scripts/preflight.mjs"
+      ],
+      "tests/qbe-preflight-sqlite.test.mjs": [
+        "lib/client-scheduler.cjs",
+        "lib/qbe-common-crawl.cjs",
+        "lib/qbe-delivery.cjs",
+        "lib/qbe-directory-import.cjs",
+        "lib/qbe-discovery-quality.cjs",
+        "lib/qbe-domain-intelligence.cjs",
+        "lib/qbe-execution-gateway.mjs",
+        "lib/qbe-http-archive.cjs",
+        "lib/qbe-lead-lifecycle.cjs",
+        "lib/qbe-lead-policy.cjs",
+        "lib/qbe-offer-draft.cjs",
+        "lib/qbe-order-fixture.cjs",
+        "lib/qbe-private-path.cjs",
+        "lib/qbe-product-contract.cjs",
+        "lib/qbe-store.cjs",
+        "scripts/preflight.mjs"
+      ],
+      "tests/qbe-private-export.test.cjs": [],
+      "tests/qbe-private-path.test.cjs": [
+        "lib/qbe-common-crawl.cjs",
+        "lib/qbe-delivery.cjs",
+        "lib/qbe-directory-import.cjs",
+        "lib/qbe-discovery-quality.cjs",
+        "lib/qbe-domain-intelligence.cjs",
+        "lib/qbe-http-archive.cjs",
+        "lib/qbe-lead-lifecycle.cjs",
+        "lib/qbe-lead-policy.cjs",
+        "lib/qbe-offer-draft.cjs",
+        "lib/qbe-order-fixture.cjs",
+        "lib/qbe-private-path.cjs",
+        "lib/qbe-product-contract.cjs",
+        "lib/qbe-store.cjs"
+      ],
+      "tests/qbe-private-screenshot.test.mjs": [
+        "lib/qbe-private-evidence.cjs",
+        "lib/qbe-private-path.cjs"
+      ],
+      "tests/qbe-product-contract.test.cjs": [
+        "lib/qbe-product-contract.cjs"
+      ],
+      "tests/qbe-publication-intent.test.cjs": [
+        "lib/qbe-common-crawl.cjs",
+        "lib/qbe-delivery.cjs",
+        "lib/qbe-directory-import.cjs",
+        "lib/qbe-discovery-quality.cjs",
+        "lib/qbe-domain-intelligence.cjs",
+        "lib/qbe-http-archive.cjs",
+        "lib/qbe-lead-lifecycle.cjs",
+        "lib/qbe-lead-policy.cjs",
+        "lib/qbe-offer-draft.cjs",
+        "lib/qbe-order-fixture.cjs",
+        "lib/qbe-private-path.cjs",
+        "lib/qbe-product-contract.cjs",
+        "lib/qbe-store.cjs"
+      ],
+      "tests/qbe-recurring.test.cjs": [
+        "lib/qbe-common-crawl.cjs",
+        "lib/qbe-delivery.cjs",
+        "lib/qbe-directory-import.cjs",
+        "lib/qbe-discovery-quality.cjs",
+        "lib/qbe-domain-intelligence.cjs",
+        "lib/qbe-http-archive.cjs",
+        "lib/qbe-lead-lifecycle.cjs",
+        "lib/qbe-lead-policy.cjs",
+        "lib/qbe-offer-draft.cjs",
+        "lib/qbe-order-fixture.cjs",
+        "lib/qbe-private-path.cjs",
+        "lib/qbe-product-contract.cjs",
+        "lib/qbe-recurring.cjs",
+        "lib/qbe-store.cjs"
+      ],
+      "tests/qbe-runner-admission.test.mjs": [],
+      "tests/qbe-scheduler.test.cjs": [
+        "lib/client-scheduler.cjs",
+        "lib/qbe-common-crawl.cjs",
+        "lib/qbe-delivery.cjs",
+        "lib/qbe-directory-import.cjs",
+        "lib/qbe-discovery-quality.cjs",
+        "lib/qbe-domain-intelligence.cjs",
+        "lib/qbe-http-archive.cjs",
+        "lib/qbe-lead-lifecycle.cjs",
+        "lib/qbe-lead-policy.cjs",
+        "lib/qbe-offer-draft.cjs",
+        "lib/qbe-order-fixture.cjs",
+        "lib/qbe-private-path.cjs",
+        "lib/qbe-product-contract.cjs",
+        "lib/qbe-store.cjs"
+      ],
+      "tests/qbe-selector-verification-live.test.mjs": [
+        "lib/qbe-common-crawl.cjs",
+        "lib/qbe-delivery.cjs",
+        "lib/qbe-directory-import.cjs",
+        "lib/qbe-discovery-quality.cjs",
+        "lib/qbe-domain-intelligence.cjs",
+        "lib/qbe-http-archive.cjs",
+        "lib/qbe-lead-lifecycle.cjs",
+        "lib/qbe-lead-policy.cjs",
+        "lib/qbe-offer-draft.cjs",
+        "lib/qbe-order-fixture.cjs",
+        "lib/qbe-private-path.cjs",
+        "lib/qbe-product-contract.cjs",
+        "lib/qbe-store.cjs"
+      ],
+      "tests/qbe-source-replay.test.cjs": [
+        "lib/qbe-common-crawl.cjs",
+        "lib/qbe-delivery.cjs",
+        "lib/qbe-directory-import.cjs",
+        "lib/qbe-discovery-quality.cjs",
+        "lib/qbe-domain-intelligence.cjs",
+        "lib/qbe-http-archive.cjs",
+        "lib/qbe-lead-lifecycle.cjs",
+        "lib/qbe-lead-policy.cjs",
+        "lib/qbe-offer-draft.cjs",
+        "lib/qbe-order-fixture.cjs",
+        "lib/qbe-private-path.cjs",
+        "lib/qbe-product-contract.cjs",
+        "lib/qbe-store.cjs"
+      ],
+      "tests/qbe-store-adversarial.test.cjs": [
+        "lib/qbe-common-crawl.cjs",
+        "lib/qbe-delivery.cjs",
+        "lib/qbe-directory-import.cjs",
+        "lib/qbe-discovery-quality.cjs",
+        "lib/qbe-domain-intelligence.cjs",
+        "lib/qbe-http-archive.cjs",
+        "lib/qbe-lead-lifecycle.cjs",
+        "lib/qbe-lead-policy.cjs",
+        "lib/qbe-offer-draft.cjs",
+        "lib/qbe-order-fixture.cjs",
+        "lib/qbe-private-path.cjs",
+        "lib/qbe-product-contract.cjs",
+        "lib/qbe-store.cjs"
+      ],
+      "tests/qbe-store.test.cjs": [
+        "lib/qbe-common-crawl.cjs",
+        "lib/qbe-delivery.cjs",
+        "lib/qbe-directory-import.cjs",
+        "lib/qbe-discovery-quality.cjs",
+        "lib/qbe-domain-intelligence.cjs",
+        "lib/qbe-http-archive.cjs",
+        "lib/qbe-lead-lifecycle.cjs",
+        "lib/qbe-lead-policy.cjs",
+        "lib/qbe-offer-draft.cjs",
+        "lib/qbe-order-fixture.cjs",
+        "lib/qbe-private-path.cjs",
+        "lib/qbe-product-contract.cjs",
+        "lib/qbe-store.cjs"
+      ],
+      "tests/qbe-tracker-privacy.test.mjs": [
+        "dashboard/privacy-guard.mjs",
+        "scripts/export-tracker.mjs"
+      ],
+      "tests/responsive.spec.ts": [
+        "tests/checkout-contract.ts",
+        "tests/helpers.ts",
+        "tests/pricing.spec.ts",
+        "tests/sandbox.spec.ts"
+      ],
+      "tests/sandbox.spec.ts": [
+        "tests/checkout-contract.ts",
+        "tests/helpers.ts",
+        "tests/pricing.spec.ts"
+      ],
+      "tests/security.spec.ts": [
+        "tests/checkout-contract.ts",
+        "tests/helpers.ts",
+        "tests/pricing.spec.ts",
+        "tests/sandbox.spec.ts"
+      ],
+      "tests/seo.spec.ts": [
+        "tests/checkout-contract.ts",
+        "tests/helpers.ts",
+        "tests/pricing.spec.ts",
+        "tests/sandbox.spec.ts"
+      ],
+      "tests/smoke.spec.ts": [
+        "tests/checkout-contract.ts",
+        "tests/helpers.ts",
+        "tests/pricing.spec.ts",
+        "tests/sandbox.spec.ts"
+      ],
+      "tests/visual.spec.ts": [
+        "tests/checkout-contract.ts",
+        "tests/helpers.ts",
+        "tests/pricing.spec.ts",
+        "tests/sandbox.spec.ts"
+      ],
+      "tests/weight.spec.ts": [
+        "lib/rules.cjs",
+        "tests/checkout-contract.ts",
+        "tests/extra-helpers.ts",
+        "tests/helpers.ts",
+        "tests/pricing.spec.ts",
+        "tests/sandbox.spec.ts"
+      ]
+    },
+    "unmapped": [
+      "lib/a11y-consent.cjs",
+      "lib/account-readiness.cjs",
+      "lib/analytics-guard.cjs",
+      "lib/api-contract.cjs",
+      "lib/assisted-triage.cjs",
+      "lib/client-portal.cjs",
+      "lib/client-secrets.cjs",
+      "lib/evidence.cjs",
+      "lib/feed.cjs",
+      "lib/findings.cjs",
+      "lib/gate-report.cjs",
+      "lib/gate-runner.mjs",
+      "lib/health.cjs",
+      "lib/mail-guard.cjs",
+      "lib/notify.cjs",
+      "lib/onboarding/invitations.mjs",
+      "lib/onboarding/models.mjs",
+      "lib/onboarding/permission-guard.mjs",
+      "lib/ops-closure.cjs",
+      "lib/pipeline-proof.mjs",
+      "lib/prod-guard.cjs",
+      "lib/qbe-reserved-runner.mjs",
+      "lib/qbe-selector-verification.mjs",
+      "lib/readiness.cjs",
+      "lib/security-headers.cjs",
+      "lib/service-kpi.cjs",
+      "lib/stability.cjs",
+      "lib/visual-baseline.cjs"
+    ],
+    "scope": "static dependencies, not execution evidence"
+  }
+}
