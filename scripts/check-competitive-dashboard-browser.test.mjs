@@ -10,7 +10,7 @@ const root=fileURLToPath(new URL('../',import.meta.url));
 const scope={client:'fixture',environment:'local',origin:'http://localhost',id:'checkout',variant:'default'};
 const id=JSON.stringify([...Object.values(scope),'chromium']);
 const req={id,project:'chromium'};
-function run(t,{approved=true,change={},requirements=[req],tests=[{status:'expected',results:[{status:'passed'}]}]}={}){
+function run(t,{financial=false,foreign=false,approved=true,change={},requirements=[req],tests=[{status:'expected',results:[{status:'passed'}]}]}={}){
  const dir=mkdtempSync(join(tmpdir(),'qa-dashboard-'));
  t.after(()=>rmSync(dir,{recursive:true,force:true}));
  const results=JSON.stringify({stats:{startTime:'2026-01-01T00:00:00Z'},suites:[{title:'Fixture',specs:[{title:'checkout',tests:tests.map(x=>({...x,projectName:'chromium',annotations:[{type:'checkout-scope',description:JSON.stringify(scope)}]}))}]}]});
@@ -19,9 +19,11 @@ function run(t,{approved=true,change={},requirements=[req],tests=[{status:'expec
  const env={...process.env,QA_REPORT_SITE:'Fixture'};
  for(const k of ['QA_APPROVED_COVERAGE_FILE','QA_MANUAL_FILE','GITHUB_OUTPUT'])delete env[k];
  if(approved){env.QA_APPROVED_COVERAGE_FILE=join(dir,'approved.json');writeFileSync(env.QA_APPROVED_COVERAGE_FILE,JSON.stringify({site:'Fixture',runKey:createHash('sha256').update(results).digest('hex'),requirements,...change}));}
+ delete env.QA_FINANCIAL_FILE;
+ if(financial){env.QA_FINANCIAL_FILE=join(dir,'financial.json');const expected={currency:'EUR',precision:2,subtotalMinor:4999,discountMinor:0,shippingMinor:500,taxMinor:0,totalMinor:5499};writeFileSync(env.QA_FINANCIAL_FILE,JSON.stringify(financialEvidence({site:foreign?'Other':'Fixture',runKey:createHash('sha256').update(results).digest('hex'),expected,ui:{...expected,totalMinor:5500},api:expected})));}
  const p=spawnSync(process.execPath,[join(root,'dashboard.mjs')],{cwd:dir,env,encoding:'utf8'});
  const output=join(dir,'docs/index.html');
- return {output,p,exists:existsSync(output),data:()=>JSON.parse(readFileSync(output,'utf8').match(/const D = (.*);/)[1])};
+ return {dir,env,output,p,exists:existsSync(output),data:()=>JSON.parse(readFileSync(output,'utf8').match(/const D = (.*);/)[1])};
 }
 import {chromium} from 'playwright';
 import {pathToFileURL} from 'node:url';
@@ -38,10 +40,26 @@ for (const approved of [true,false]) {
    page.on('pageerror',e=>errors.push(e.message));
    await page.goto(pathToFileURL(r.output).href);
    await page.locator('#app[data-ready=true]').waitFor({timeout:5000});
-   const panel=page.locator('#app > section').first();
+   const panel=page.locator('#app > section').filter({hasText:'Approved checkout'}).first();
    assert.equal(await panel.textContent(),approved?'Approved checkout scope: 2 | Executed: 50.0% | Passed: 1 | Failed: 0 | Blocked: 0 | Skipped: 0 | Untested: 1':'Approved checkout coverage: not available');
    assert.equal(await panel.isVisible(),true);
    assert.deepEqual(errors,[]);
   } finally {await browser.close();}
  });
 }
+
+import {financialEvidence} from '../lib/competitive-finance.mjs';
+test('financial report rejects foreign site',t=>{
+ const r=run(t,{financial:true,foreign:true});
+ assert.notEqual(r.p.status,0);assert.match(r.p.stderr,/FINANCIAL_SCOPE_MISMATCH/);assert.equal(r.exists,false);
+});
+test('financial evidence renders in dashboard and actual PDF',async t=>{
+ const r=run(t,{financial:true});assert.equal(r.p.status,0,r.p.stderr);
+ const browser=await chromium.launch();
+ try{const page=await browser.newPage();await page.goto(pathToFileURL(r.output).href);
+ assert.match(await page.locator('#financial-discrepancies').innerText(),/UI totalMinor.*expected 5499.*actual 5500/);
+ }finally{await browser.close();}
+ const pdf=spawnSync(process.execPath,[join(root,'report-pdf.mjs')],{cwd:r.dir,env:r.env,encoding:'utf8',timeout:60000});
+ assert.equal(pdf.status,0,pdf.stderr);
+ assert.equal(readFileSync(join(r.dir,'docs/report.pdf')).subarray(0,5).toString(),'%PDF-');
+});
