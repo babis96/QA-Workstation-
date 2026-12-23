@@ -562,6 +562,57 @@ def _run_locked(root, env, transport, tester):
                 break
     return "batch-ended"
 
+
+
+def benchmark_solution(code, task_id, root=ROOT, repeats=3):
+    """Measure fixed acceptance workload in isolated fresh containers."""
+    import statistics
+    if not isinstance(repeats,int) or not 2 <= repeats <= 5:
+        raise ValueError("invalid repeat count")
+    code = validate(code)
+    if not re.fullmatch(r"CP-[0-9]{3}",task_id):
+        raise Stop("invalid-task")
+    contract = (root / "acceptance" / (task_id+".py")).read_bytes()
+    samples=[]
+    with tempfile.TemporaryDirectory() as td:
+        folder=Path(td)
+        folder.chmod(0o755)
+        (folder/"candidate.py").write_text(code,encoding="utf-8")
+        (folder/"acceptance.py").write_bytes(contract)
+        wrapper = """import runpy, time, resource, json
+start=time.perf_counter_ns()
+try:
+    runpy.run_path('/work/acceptance.py',run_name='__main__')
+except SystemExit as exc:
+    if exc.code not in (0,None): raise
+print(json.dumps({'elapsed_ns':time.perf_counter_ns()-start,'peak_rss_kib':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss}))
+"""
+        (folder/"measure.py").write_text(wrapper,encoding="utf-8")
+        for _ in range(repeats):
+            name="qa-benchmark-"+uuid.uuid4().hex
+            cmd=["docker","run","--rm","--name",name,"--network","none","--read-only","--cap-drop","ALL","--security-opt","no-new-privileges","--pids-limit","64","--memory","128m","--cpus","0.5","--user","65534:65534","--mount",f"type=bind,src={td},dst=/work,readonly","--workdir","/work","python:3.12-slim","python","-B","measure.py"]
+            try:
+                result=subprocess.run(cmd,capture_output=True,text=True,timeout=45)
+                if result.returncode:
+                    raise Stop("benchmark-acceptance-failed")
+                sample=json.loads(result.stdout.splitlines()[-1])
+                samples.append(sample)
+            except subprocess.TimeoutExpired:
+                subprocess.run(["docker","rm","-f",name],capture_output=True,timeout=15)
+                raise Stop("benchmark-timeout") from None
+    return {"contract_sha256":hashlib.sha256(contract).hexdigest(),
+            "candidate_sha256":hashlib.sha256(code.encode()).hexdigest(),
+            "samples":samples,"median_elapsed_ns":statistics.median(s["elapsed_ns"] for s in samples),
+            "median_peak_rss_kib":statistics.median(s["peak_rss_kib"] for s in samples)}
+
+def compare_benchmarks(rows):
+    if len(rows)<2 or len({r["contract_sha256"] for r in rows})!=1:
+        raise ValueError("same acceptance contract required")
+    baseline=rows[0]
+    return [{"candidate_sha256":r["candidate_sha256"],
+             "speed_ratio":baseline["median_elapsed_ns"]/r["median_elapsed_ns"],
+             "rss_ratio":r["median_peak_rss_kib"]/baseline["median_peak_rss_kib"]} for r in rows]
+
 def integration_qa(task, state, root, runner=qa):
     """Compose only hash-verified accepted children inside the existing sandbox."""
     modules = {}
