@@ -35,10 +35,24 @@ def rank_for_task(models, state, task_id):
     if not prior:
         return ranked
     attempts = {}
+    truncated = set()
     for event in state.get("events", []):
         if event.get("task") == task_id and event.get("model"):
             model = event["model"]
             attempts[model] = attempts.get(model, 0) + 1
+            if event.get("status") == "finish-length":
+                truncated.add(model)
     return sorted(ranked, key=lambda model: (
-        model == prior.get("model"), attempts.get(model, 0)
+        model in truncated, model == prior.get("model"), attempts.get(model, 0)
     ))
+
+
+def compact_repair_feedback(task_id, state, feedback):
+    """After truncation, use the fixed contract instead of verbose prior source."""
+    failures = [e for e in state.get("events", []) if e.get("task") == task_id and e.get("status") == "finish-length"]
+    if not failures:
+        return feedback
+    checks = state.get("repairs", {}).get(task_id, {}).get("checks", [])
+    return ("Previous generation truncated. Write a fresh minimal implementation. "
+            "Return only executable Python, no comments, docstrings or explanation. "
+            "Failed fixed checks: " + ", ".join(checks))
