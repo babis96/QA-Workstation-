@@ -59,5 +59,24 @@ class RouterTests(unittest.TestCase):
         state={"model_stats":{"proven":{"attempts":10,"passed":9,"statuses":{"finish-length":1}}}}
         self.assertEqual(rank_models(["fresh","proven"],state),["proven","fresh"])
 
+    def test_exhausted_budget_no_transport(self):
+        import engine
+        from unittest.mock import patch
+        from pathlib import Path
+        instant=engine.dt.datetime(2026,12,23,tzinfo=engine.dt.timezone.utc)
+        state={"calls":{"kilo":[instant.timestamp()-i for i in range(6)]}}
+        with patch.object(engine,"now",return_value=instant):
+            with self.assertRaisesRegex(engine.Stop,"provider-budget-or-policy-blocked"):
+                engine.infer("kilo",{"id":"CP-102","spec":"synthetic"},"",state,Path("unused"),env={},transport=lambda *a: self.fail("transport called"))
+        self.assertEqual(len(state["calls"]["kilo"]),6)
+
+    def test_rolling_budget_boundary(self):
+        import engine
+        instant=engine.dt.datetime(2026,12,23,tzinfo=engine.dt.timezone.utc)
+        state={"calls":{"kilo":[instant.timestamp()-86400]+[instant.timestamp()-i for i in range(5)]}}
+        self.assertTrue(engine.eligible("kilo",state,{},instant))
+        state["calls"]["kilo"][0]+=1
+        self.assertFalse(engine.eligible("kilo",state,{},instant))
+
 if __name__=="__main__":
     unittest.main()
