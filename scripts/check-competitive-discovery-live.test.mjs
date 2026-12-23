@@ -26,6 +26,8 @@ test('competitive discovery uses real guarded Chromium and consumes reservation'
   const result=await run();
   const report=JSON.parse(result.stdout);
   assert.equal(report.kind,'competitive-discovery-v1');
+  assert.ok(report.journeys.some(j=>j.id==='QCA-JOURNEY-PURCHASE'));
+  assert.ok(report.journeys.every(j=>j.executionAuthorized===false));
   assert.equal(report.platform.platform,'WooCommerce');
   assert.equal(report.graph.nodes.filter(n=>n.observed).length,1);
   assert.ok(report.graph.edges.some(e=>e.to===origin+'/product/demo'));
@@ -66,6 +68,8 @@ test('bounded multi-page discovery follows catalog links only',{timeout:90000},a
   const result=await run();
   const report=JSON.parse(result.stdout);
   assert.equal(report.kind,'competitive-discovery-v1');
+  assert.ok(report.journeys.some(j=>j.id==='QCA-JOURNEY-PURCHASE'));
+  assert.ok(report.journeys.every(j=>j.executionAuthorized===false));
   assert.equal(report.platform.platform,'WooCommerce');
   assert.equal(report.graph.nodes.filter(n=>n.observed).length,3);
   assert.ok(report.graph.edges.some(e=>e.to===origin+'/product/demo'));
@@ -157,4 +161,27 @@ test('planner never invents oracles or authorizes execution',()=>{
 test('planner ignores unobserved and unknown capabilities',()=>{
  assert.deepEqual(planTests({nodes:[{observed:false,capabilities:['product']},{observed:true,capabilities:['unknown']}]}),[]);
  assert.throws(()=>planTests({}),/INVALID_PLAN_INPUT/);
+});
+
+import {buildJourneys} from '../lib/competitive-journeys.mjs';
+import {existsSync} from 'node:fs';
+test('journeys are deterministic and map only to existing runner candidates',()=>{
+ const plan=['product','cart','checkout','search','filters','account'].map(id=>({id,expected:'approved fixture expectation'}));
+ const journeys=buildJourneys(plan);
+ assert.deepEqual(journeys,buildJourneys([...plan].reverse()));
+ assert.equal(journeys.length,3);
+ assert.ok(journeys.every(j=>existsSync(j.runnerCandidate)&&j.status==='review-required'&&!j.executionAuthorized));
+ assert.deepEqual(journeys[1].steps.map(s=>s.capability),['product','cart','checkout']);
+});
+test('incomplete journey never authorizes or accepts injected runner',()=>{
+ const result=buildJourneys([{id:'checkout',runnerCandidate:'evil',executionAuthorized:true}]);
+ assert.equal(result[0].runnerCandidate,'tests/checkout.spec.ts');
+ assert.deepEqual(result[0].missing,['product','cart']);
+ assert.equal(result[0].status,'incomplete');
+ assert.equal(result[0].executionAuthorized,false);
+});
+test('journey requires oracles and rejects duplicate steps',()=>{
+ assert.equal(buildJourneys([{id:'account'}])[0].status,'missing-oracle');
+ assert.throws(()=>buildJourneys([{id:'account'},{id:'account'}]),/INVALID_JOURNEY_STEP/);
+ assert.deepEqual(buildJourneys([{id:'unknown'}]),[]);
 });
