@@ -383,3 +383,43 @@ test('synthetic payment lifecycle captures confirmation exactly once and isolate
  assert.throws(()=>a.pay({...payment,orderId:'bad',cents:-1}));
  assert.equal(a.evidence().events.length,3);
 });
+
+import {verifyPaymentJourney} from './payment-browser.mjs';
+test('browser checkout detects duplicate confirmation fault and exports evidence to PDF',async()=>{
+ const results=[];
+ for(const fault of [false,true]){
+ const sandbox=createPaymentEmailSandbox({clientId:'fixture-payment',mode:'synthetic',approved:true});
+ const server=http.createServer((req,res)=>{
+ const u=new URL(req.url,'http://127.0.0.1');
+ const outcome=u.searchParams.get('outcome');
+ if(!['approved','declined'].includes(outcome)){res.writeHead(400);return res.end();}
+ if(req.method==='POST'&&u.pathname==='/pay'){
+ const result=sandbox.pay({orderId:outcome,cents:5000,currency:'EUR',outcome});
+ const events=sandbox.evidence().events.filter(e=>e.orderId===outcome).map(e=>e.type);
+ if(fault&&outcome==='approved')events.push('confirmation-captured');
+ res.setHeader('content-type','application/json');return res.end(JSON.stringify({status:result.status,events}));
+ }
+ if(req.method!=='GET'||u.pathname!=='/'){res.writeHead(404);return res.end();}
+ res.setHeader('content-type','text/html');
+ res.end('<button>Pay fixture</button><output id="status"></output><output id="evidence"></output><script>document.querySelector("button").onclick=async()=>{const r=await fetch("/pay"+location.search,{method:"POST"});const d=await r.json();document.querySelector("#status").textContent=d.status;document.querySelector("#evidence").textContent=JSON.stringify(d.events);};</script>');
+ });
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ const origin='http://127.0.0.1:'+server.address().port;
+ const browser=await chromium.launch();
+ try{
+ const page=await browser.newPage({serviceWorkers:'block'});
+ await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+ const result=await verifyPaymentJourney(page,origin,'Synthetic payment');
+ assert.equal(result.results.filter(r=>!r.pass).length,fault?1:0);
+ assert.equal(sandbox.evidence().events.length,3);
+ results.push(...result.results.map(r=>({...r,path:(fault?'faulty/':'healthy/')+r.path})));
+ }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
+ }
+ const root=process.cwd(),dir=fs.mkdtempSync(path.join(os.tmpdir(),'qa-payment-'));
+ try{
+ fs.writeFileSync(path.join(dir,'results.json'),JSON.stringify(apiReport({results},'Synthetic payment')));
+ fs.copyFileSync(path.join(root,'dashboard.en.template.html'),path.join(dir,'dashboard.template.html'));
+ for(const script of ['dashboard.mjs','report-pdf.mjs']){const r=spawnSync(process.execPath,[path.join(root,script)],{cwd:dir,env:{...process.env,QA_REPORT_SITE:'Synthetic payment',QA_REPORT_LANG:'en'},encoding:'utf8',timeout:120000});assert.equal(r.status,0,r.stderr);}
+ const extracted=spawnSync('pdftotext',[path.join(dir,'docs/report.pdf'),'-'],{encoding:'utf8'});assert.equal(extracted.status,0,extracted.stderr);assert.match(extracted.stdout,/PAYMENT-EVENT-MISMATCH/);
+ }finally{fs.rmSync(dir,{recursive:true,force:true});}
+});
