@@ -31,7 +31,7 @@ class RouterTests(unittest.TestCase):
     def test_real_checkpoint_replay(self):
         import json
         from pathlib import Path
-        state=json.loads(Path(__file__).with_name("checkpoint.json").read_text())
+        state=json.loads(Path(__file__).with_name("historical_replay.json").read_text())
         repair=state["repairs"]["CP-102"]
         prompt=compact_repair_feedback("CP-102",state,repair["source"])
         self.assertIn("Tests.test_roles",prompt)
@@ -517,6 +517,29 @@ class RouterTests(unittest.TestCase):
                 else:
                     self.assertEqual(result,"uncertain-inference-review-required")
                     self.assertNotIn("CP-200",state.get("accepted",{}))
+
+    def test_historical_quality_learning(self):
+        import json
+        from pathlib import Path
+        from model_router import failure_learning
+        state=json.loads(Path(__file__).with_name("historical_replay.json").read_text())
+        rows=failure_learning(state)
+        self.assertEqual(sum(r["attempts"] for r in rows.values()),6)
+        self.assertEqual(sum(r["passes"] for r in rows.values()),2)
+        self.assertEqual(sum(r["truncations"] for r in rows.values()),2)
+
+    def test_learning_deduplicates_and_excludes_infrastructure(self):
+        from model_router import failure_learning
+        e={"at":"fixed","task":"CP-200","model":"a","status":"candidate-pass"}
+        state={"events":[e,dict(e,status="qa-infrastructure-error")],"event_ledger":{"one":e}}
+        self.assertEqual(failure_learning(state)["a"]["attempts"],1)
+
+    def test_learning_penalizes_recurring_fixed_check(self):
+        from model_router import rank_by_failure_learning
+        events=[{"at":str(i),"model":m,"status":status,"failed_checks":checks}
+                for i,(m,status,checks) in enumerate([("a","candidate-pass",[]),("a","candidate-failed-isolated-qa",["roles"]),("z","candidate-pass",[]),("z","candidate-failed-isolated-qa",["other"])])]
+        state={"events":events,"repairs":{"CP-200":{"checks":["roles"]}}}
+        self.assertEqual(rank_by_failure_learning(["a","z"],state,"CP-200"),["z","a"])
 
 if __name__=="__main__":
     unittest.main()
