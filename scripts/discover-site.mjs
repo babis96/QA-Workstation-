@@ -1,3 +1,4 @@
+import {auditLocalization} from '../lib/competitive-localization.mjs';
 import {devices,captureVisual,compareVisualPixels} from '../lib/competitive-visual.mjs';
 import {measureGuardedLab} from '../lib/competitive-performance.mjs';
 import {auditAccessibility} from '../lib/competitive-accessibility.mjs';
@@ -149,6 +150,10 @@ try {
       functionalChecks=[];
       for(const c of oracle.checks){
         const response=await page.goto(origin+c.path,{waitUntil:'domcontentloaded',timeout:15000});
+        if(c.localization!==undefined){
+          if(!response?.ok()||page.url()!==origin+c.path)throw Error('LOCALIZATION_NAVIGATION_BLOCKED');
+          functionalChecks.push({id:c.id,status:'localization-audit',audit:await auditLocalization(page,c.localization)});
+        }
         if(c.visual!==undefined){
           if(!response?.ok()||page.url()!==origin+c.path||!Object.hasOwn(devices,c.visual.device))throw Error('INVALID_VISUAL_ORACLE');
           const {assertPrivatePath}=createRequire(import.meta.url)('../lib/qbe-private-path.cjs');
