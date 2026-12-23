@@ -112,3 +112,29 @@ for(const [platform,signal,html] of [
   }finally{await browser.close();}
  });
 }
+
+const fullFixtures=[
+ ['Shopify','shopify-section','<form action="/search"><input></form><div class="product-form"></div><cart-drawer></cart-drawer><button name="checkout"></button><a href="/account/login"></a><facet-filters-form></facet-filters-form>'],
+ ['WooCommerce','woocommerce','<form class="woocommerce-product-search"><input></form><a class="woocommerce-loop-product__link"></a><div class="wc-block-cart"></div><div class="wc-block-checkout"></div><nav class="woocommerce-MyAccount-navigation"></nav><div class="woocommerce-widget-layered-nav"></div>'],
+ ['Magento','Magento_Ui','<input id="search"><a class="product-item-link"></a><div class="minicart-wrapper"></div><div id="checkout"></div><div class="authorization-link"></div><div class="filter-options"></div>'],
+ ['PrestaShop','prestashop','<div id="search_widget"><input></div><div class="product-miniature"></div><div id="_desktop_cart"></div><div id="checkout-payment-step"></div><div class="user-info"></div><div id="search_filters"></div>'],
+ ['generic','unknown','<input type="search"><a href="/product/demo"></a><a href="/cart"></a><a href="/checkout"></a><a href="/account"></a><select name="filter"></select>']
+];
+for(const [platform,signal,html] of fullFixtures){
+ test('all six capabilities and empty negative control: '+platform,async()=>{
+  const browser=await chromium.launch();
+  try{
+   const page=await browser.newPage();
+   await page.setContent(html);
+   const detected=detectPlatform([signal]).platform;
+   const result=await observeCapabilities(page,detected);
+   assert.equal(result.adapter,platform);
+   assert.deepEqual(result.capabilities,['search','product','cart','checkout','account','filters']);
+   for(const selector of Object.values(result.selectors))assert.ok(await page.locator(selector).count()>0);
+   await page.setContent('<main>No commerce controls</main>');
+   const empty=await observeCapabilities(page,detected);
+   assert.deepEqual(empty.capabilities,[]);
+   assert.deepEqual(empty.selectors,{});
+  }finally{await browser.close();}
+ });
+}
