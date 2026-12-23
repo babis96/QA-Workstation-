@@ -1,0 +1,24 @@
+name: Competitive dashboard offline regression
+on:
+  push:
+    branches: [design/qa-competitive-advantage]
+    paths:
+      - '.github/workflows/competitive-dashboard-regression.yml'
+      - 'dashboard.mjs'
+      - 'dashboard.template.html'
+      - 'lib/competitive-coverage.mjs'
+      - 'scripts/check-competitive-dashboard.test.mjs'
+permissions:
+  contents: read
+jobs:
+  dashboard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test scripts/check-competitive-dashboard.test.mjs
