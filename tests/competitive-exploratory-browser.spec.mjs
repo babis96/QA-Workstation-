@@ -21,12 +21,15 @@ test('Chromium guided record, PNG upload, scoped private PDF',async()=>{
  const runKey=createHash('sha256').update(results).digest('hex');
  ({server}=await import('../dashboard/server.mjs?tb016-browser'));server.listen(0,'127.0.0.1');await once(server,'listening');
  browser=await chromium.launch();const page=await browser.newPage();
+ page.on('console',m=>{if(m.type()==='error')console.log('BROWSER:',m.text());});
+ page.on('pageerror',e=>console.log('PAGE ERROR:',e.message));
+ page.on('requestfailed',r=>console.log('REQUEST FAILED:',r.url(),r.failure()?.errorText));
  await page.goto('http://127.0.0.1:'+server.address().port);
  await page.locator('#expl-client').fill('alpha');await page.locator('#expl-order').fill('order-a');await page.locator('#expl-run').fill(runKey);
  await page.locator('#expl-form [name=steps]').fill('Open fixture');
  await page.locator('#expl-form [name=expected]').fill('Visible navigation');
  await page.locator('#expl-form [name=actual]').fill('Visible navigation');
- const saved=page.waitForResponse(r=>r.url().includes('/exploratory?')&&r.request().method()==='POST');
+ const saved=page.waitForResponse(r=>r.url().includes('/exploratory?')&&r.request().method()==='POST',{timeout:10000});
  await page.getByRole('button',{name:'Save exploratory record'}).click();
  const response=await saved;expect(response.status(),await response.text()).toBe(201);
  await expect(page.locator('#expl-form [role=status]')).toHaveText('Record saved');
