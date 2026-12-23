@@ -1,3 +1,4 @@
+import {saveRevision,loadRevision,compareRevisions} from './lib/competitive-retest.mjs';
 import path from 'node:path';
 import {randomUUID} from 'node:crypto';
 import privatePath from './lib/qbe-private-path.cjs';
@@ -65,7 +66,7 @@ const run = { schemaVersion: 2, runKey, t: new Date(st.startTime ?? Date.now()).
   passed: st.expected || 0, failed: st.unexpected || 0, flaky: st.flaky || 0, skipped: st.skipped || 0,
   warns: new Set(warns).size, perf, performance, crawl, slow };
 let hist = [];
-if (fs.existsSync('docs/history.json')) hist = JSON.parse(fs.readFileSync('docs/history.json', 'utf8'));
+if (!process.env.QA_EXPLORATORY_REPORT_ROOT && fs.existsSync('docs/history.json')) hist = JSON.parse(fs.readFileSync('docs/history.json', 'utf8'));
 const duplicateIndex = hist.findIndex(x => x.runKey === runKey);
 if (duplicateIndex >= 0 && duplicateIndex !== hist.length - 1) throw Error('Παλαιά εκτέλεση: δεν επιτρέπεται η αντικατάσταση νεότερου ιστορικού.');
 if (duplicateIndex >= 0) hist = hist.slice(0,duplicateIndex);
@@ -250,7 +251,21 @@ if(privateReport){
  privatePath.assertPrivatePath(privateReport);
  exploratoryFindings=loadExploratory(storage,scope).map(record=>({...record,evidence:listVerifiedScreenshots(storage,scope,record.id).map(e=>({sha256:e.sha256,bytes:e.bytes,source:e.source}))}));
 }
-const data = { exploratoryFindings, localizationAudits, visualAudits, performanceLab, accessibilityAudits, evidenceMetadata, triageGroups:groupFailures(failures), financialDiscrepancies, competitiveCoverage, schemaVersion: 2, pricing, roadmap: client ? undefined : roadmap, roadmapEvidence: client ? undefined : {commit:'86898411ed69f3494ab2f3f213dedaa76eee570f', run:50445828075, crm:'Τοπικό sandbox CRM και read-only API: επαληθευμένα fixtures, όχι πραγματικός πάροχος'}, runKey, manual, client, coverage, errors: (r.errors || []).map(e => strip(e.message || e.stack || '').slice(0, 500)), history: hist, failures, warns: [...new Set(warns)], repo: process.env.GITHUB_REPOSITORY || '' };
+let retestComparison=null;
+if(process.env.QA_RETEST_ROOT){
+ if(!privateReport||!client||!process.env.QA_EXPLORATORY_ORDER||!process.env.QA_RETEST_BASELINE)throw Error('RETEST_PRIVATE_SCOPE_REQUIRED');
+ const scope={tenantId:client,orderId:process.env.QA_EXPLORATORY_ORDER};
+ const rows=coverage.filter(c=>c.identity).map(c=>{
+ const browser=/firefox/i.test(c.project)?'firefox':/webkit/i.test(c.project)?'webkit':/chromium|chrome/i.test(c.project)?'chromium':null;
+ if(!browser)throw Error('RETEST_UNKNOWN_BROWSER');
+ return {caseId:createHash('sha256').update(c.identity).digest('hex'),browser,status:c.status==='unexpected'?'failed':c.status==='expected'&&passed.has(c.identity)?'passed':c.status==='skipped'?'skipped':'blocked'};
+ });
+ if(!rows.length)throw Error('RETEST_NO_SCOPED_RESULTS');
+ const prior=loadRevision(process.env.QA_RETEST_ROOT,scope,process.env.QA_RETEST_BASELINE);
+ saveRevision(process.env.QA_RETEST_ROOT,scope,runKey,rows);
+ retestComparison=compareRevisions(prior,rows);
+}
+const data = { retestComparison, exploratoryFindings, localizationAudits, visualAudits, performanceLab, accessibilityAudits, evidenceMetadata, triageGroups:groupFailures(failures), financialDiscrepancies, competitiveCoverage, schemaVersion: 2, pricing, roadmap: client ? undefined : roadmap, roadmapEvidence: client ? undefined : {commit:'86898411ed69f3494ab2f3f213dedaa76eee570f', run:50445828075, crm:'Τοπικό sandbox CRM και read-only API: επαληθευμένα fixtures, όχι πραγματικός πάροχος'}, runKey, manual, client, coverage, errors: (r.errors || []).map(e => strip(e.message || e.stack || '').slice(0, 500)), history: hist, failures, warns: [...new Set(warns)], repo: process.env.GITHUB_REPOSITORY || '' };
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
 const html = fs.readFileSync('dashboard.template.html', 'utf8').split('__DATA__').join(json);
 if(privateReport){
