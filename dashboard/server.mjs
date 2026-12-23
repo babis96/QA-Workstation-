@@ -1,5 +1,5 @@
 import {discoverOnboarding} from '../lib/competitive-onboarding-discovery.mjs';
-import {saveOnboarding,loadOnboarding} from '../lib/competitive-onboarding-store.mjs';
+import {saveOnboarding,loadOnboarding,saveOnboardingReview,loadOnboardingReviews} from '../lib/competitive-onboarding-store.mjs';
 import {loadRevision,compareRevisions} from '../lib/competitive-retest.mjs';
 import {developerHandoff} from '../lib/competitive-handoff.mjs';
 import {listVerifiedScreenshots} from '../lib/competitive-exploratory-evidence.mjs';
@@ -154,12 +154,13 @@ const server = http.createServer((req, res) => {
     const root=process.env.QA_ONBOARDING_ROOT,scope={tenantId,orderId};
     if(!root||!path.isAbsolute(root))return json(res,503,{error:'PRIVATE_STORAGE_NOT_CONFIGURED'});
     res.setHeader('Cache-Control','no-store');
-    if(req.method==='GET'){try{return json(res,200,{drafts:loadOnboarding(root,scope)});}catch{return json(res,400,{error:'DRAFT_READ_FAILED'});}}
+    if(req.method==='GET'){try{return json(res,200,{drafts:loadOnboarding(root,scope),reviews:loadOnboardingReviews(root,scope)});}catch{return json(res,400,{error:'DRAFT_READ_FAILED'});}}
     if(req.method!=='POST'||req.headers.origin!=='http://'+req.headers.host||req.headers['content-type']?.split(';')[0]!=='application/json')return json(res,403,{error:'SAME_ORIGIN_JSON_REQUIRED'});
     let size=0,chunks=[],rejected=false;
     req.on('data',c=>{if(rejected)return;size+=c.length;if(size>50000){rejected=true;chunks=[];return json(res,413,{error:'REQUEST_TOO_LARGE'});}chunks.push(c);});
     req.on('end',async()=>{if(rejected)return;try{
  const input=JSON.parse(Buffer.concat(chunks).toString('utf8'));
+ if(url.searchParams.has('reviewId'))return json(res,201,saveOnboardingReview(root,scope,url.searchParams.get('reviewId'),input));
  if(url.searchParams.get('discover')==='1'){
  if(process.env.QA_ONBOARDING_DISCOVERY!=='1')return json(res,403,{error:'DISCOVERY_DISABLED'});
  let saved;await discoverOnboarding(input,scope,{onObserved:observations=>{saved=saveOnboarding(root,scope,input,observations);}});
