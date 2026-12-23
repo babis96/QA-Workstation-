@@ -1,4 +1,5 @@
-﻿import crypto from 'node:crypto';
+import {saveExploratory,loadExploratory} from '../lib/competitive-exploratory-store.mjs';
+import crypto from 'node:crypto';
 import { recordManualQa } from '../scripts/record-manual-qa.mjs';
 import { loadTestPlans } from '../scripts/test-plans.mjs';
 import { buildPortalView } from '../scripts/build-portal-view.mjs';
@@ -121,6 +122,37 @@ const server = http.createServer((req, res) => {
     const hist = fs.existsSync(hp) ? JSON.parse(fs.readFileSync(hp, 'utf8')) : [];
     res.writeHead(200, { 'content-type': 'application/json; charset=utf-8' });
     res.end(JSON.stringify({ history: hist }));
+    return;
+  }
+  const exploratoryMatch = url.pathname.match(/^\/api\/clients\/([^/]+)\/exploratory$/);
+  if (exploratoryMatch) {
+    const slug = exploratoryMatch[1];
+    const orderId = url.searchParams.get('orderId'), runId = url.searchParams.get('runId');
+    if (!validSlug(slug) || !orderId || !runId || !validSlug(orderId) || !validSlug(runId) || [slug,orderId,runId].some(v=>v.length>128)) return json(res,400,{error:'INVALID_EXPLORATORY_SCOPE'});
+    if (!fs.existsSync(path.join(engDir,slug,'client-config.json'))) return json(res,404,{error:'client_not_found'});
+    const privateRoot = process.env.QA_EXPLORATORY_PRIVATE_ROOT;
+    if (!privateRoot || !path.isAbsolute(privateRoot)) return json(res,503,{error:'PRIVATE_STORAGE_NOT_CONFIGURED'});
+    // Local operator endpoint only; never expose through a public proxy.
+    if (!['127.0.0.1','::1','::ffff:127.0.0.1'].includes(req.socket.remoteAddress) || !/^(127\.0\.0\.1|localhost)(:\d+)?$/.test(req.headers.host || '')) return json(res,403,{error:'LOCAL_OPERATOR_REQUIRED'});
+    const scope = {tenantId:slug,orderId,runId};
+    if (req.method === 'GET') {
+      try { return json(res,200,{records:loadExploratory(privateRoot,scope)}); }
+      catch { return json(res,500,{error:'EXPLORATORY_READ_FAILED'}); }
+    }
+    if (req.method !== 'POST') return json(res,405,{error:'METHOD_NOT_ALLOWED'});
+    if (req.headers.origin !== 'http://'+req.headers.host || req.headers['content-type']?.split(';')[0] !== 'application/json') return json(res,403,{error:'SAME_ORIGIN_JSON_REQUIRED'});
+    let size=0, chunks=[], rejected=false;
+    req.on('data',chunk=>{
+      if(rejected)return;
+      size+=chunk.length;
+      if(size>50000){rejected=true;chunks=[];json(res,413,{error:'REQUEST_TOO_LARGE'});return;}
+      chunks.push(chunk);
+    });
+    req.on('end',()=>{
+      if(rejected)return;
+      try { const id=saveExploratory(privateRoot,scope,JSON.parse(Buffer.concat(chunks).toString('utf8')));return json(res,201,{id}); }
+      catch { return json(res,400,{error:'EXPLORATORY_SAVE_FAILED'}); }
+    });
     return;
   }
   const latestMatch = url.pathname.match(/^\/api\/clients\/([^/]+)\/latest$/);
