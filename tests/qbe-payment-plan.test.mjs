@@ -62,7 +62,7 @@ test('Chromium loopback payment recovery uses persistent signed ledger',async()=
  let store=openStore(file),browser;
  store.createFixtureOrder(scope);store.advanceFixtureOrder(scope,'reviewed');
  const server=createServer((req,res)=>{
- if(req.method==='GET'&&req.url==='/'){res.setHeader('content-type','text/html');return res.end('<button id="before">before</button><button id="after">after</button><button id="retry">retry</button><button id="recover">recover</button><output></output><script>for(const b of document.querySelectorAll("button"))b.onclick=async()=>{try{const r=await fetch("/"+b.id,{method:b.id==="recover"?"GET":"POST"});document.querySelector("output").textContent=JSON.stringify(await r.json())}catch{document.querySelector("output").textContent="timeout"}}</script>');}
+ if(req.method==='GET'&&req.url==='/'){res.setHeader('content-type','text/html');return res.end('<button id="before">before</button><button id="after">after</button><button id="retry">retry</button><button id="recover">recover</button><output></output><script>for(const b of document.querySelectorAll("button"))b.onclick=async()=>{document.querySelector("output").textContent="pending";try{const r=await fetch("/"+b.id,{method:b.id==="recover"?"GET":"POST"});document.querySelector("output").textContent=JSON.stringify(await r.json())}catch{document.querySelector("output").textContent="timeout"}}</script>');}
  if(req.method==='POST'&&req.url==='/before')return res.destroy();
  if(req.method==='POST'&&['/after','/retry'].includes(req.url)){store.applyFixturePayment(scope,raw,sig,key);if(req.url==='/after')return res.destroy();}
  else if(!(req.method==='GET'&&req.url==='/recover')){res.statusCode=404;return res.end();}
@@ -77,11 +77,11 @@ test('Chromium loopback payment recovery uses persistent signed ledger',async()=
  const page=await context.newPage();await page.goto(origin);
  await page.click('#before');await page.waitForFunction(()=>document.querySelector('output').textContent==='timeout');
  assert.equal(store.getFixturePaymentStatus(scope).orders,0);
- await page.click('#recover');await page.waitForFunction(()=>JSON.parse(document.querySelector('output').textContent).orders===0);
+ await page.click('#recover');await page.waitForFunction(()=>{try{return JSON.parse(document.querySelector('output').textContent).orders===0}catch{return false}});
  await page.click('#after');await page.waitForFunction(()=>document.querySelector('output').textContent==='timeout');
  store.close();store=openStore(file);
- await page.click('#recover');await page.waitForFunction(()=>JSON.parse(document.querySelector('output').textContent).orders===1);
- await page.click('#retry');await page.waitForFunction(()=>JSON.parse(document.querySelector('output').textContent).orders===1);
+ await page.click('#recover');await page.waitForFunction(()=>{try{return JSON.parse(document.querySelector('output').textContent).orders===1}catch{return false}});
+ await page.click('#retry');await page.waitForFunction(()=>{try{return JSON.parse(document.querySelector('output').textContent).orders===1}catch{return false}});
  assert.equal(store.getFixturePaymentStatus(scope).orders,1);
  }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));store.close();fs.rmSync(dir,{recursive:true,force:true});}
 });
