@@ -1,0 +1,15 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {createHash} from 'node:crypto';
+import {financialOracle,financialEvidence} from '../lib/competitive-finance.mjs';
+import privatePath from '../lib/qbe-private-path.cjs';
+const [resultsPath,observationPath]=process.argv.slice(2);
+const site=process.env.QA_REPORT_SITE;
+if(!site||!resultsPath||!observationPath||!process.env.QA_FINANCIAL_FILE)throw Error('FINANCIAL_SCOPE_REQUIRED');
+const results=fs.readFileSync(privatePath.assertPrivatePath(path.resolve(resultsPath)));
+const observation=JSON.parse(fs.readFileSync(privatePath.assertPrivatePath(path.resolve(observationPath)),'utf8'));
+const runKey=createHash('sha256').update(results).digest('hex');
+if(observation.site!==site||observation.runKey!==runKey)throw Error('FINANCIAL_SCOPE_MISMATCH');
+const evidence=financialEvidence({site,runKey,expected:financialOracle(observation.rules),ui:observation.ui,api:observation.api});
+const target=privatePath.assertPrivatePath(path.resolve(process.env.QA_FINANCIAL_FILE));
+fs.writeFileSync(target,JSON.stringify(evidence),{flag:'wx',mode:0o600});
