@@ -195,5 +195,27 @@ class RouterTests(unittest.TestCase):
         for task in ({"category":"financial","complexity":"high"},{"category":"api","complexity":"low"},{}):
             self.assertEqual(rank_for_task(["a","z"],state,"new",task),["a","z"])
 
+    def test_complexity_levels(self):
+        from model_router import estimate_complexity
+        cases=[("Normalize a list of strings",[],"low"),
+               ("Implement API validation",["CP-001"],"medium"),
+               ("Implement atomic concurrent database authentication",[],"high")]
+        for spec,deps,level in cases:
+            self.assertEqual(estimate_complexity({"spec":spec,"depends_on":deps})["level"],level)
+
+    def test_complexity_unknown_and_override(self):
+        from model_router import task_profile,estimate_complexity
+        self.assertEqual(estimate_complexity({})["level"],"unknown")
+        self.assertEqual(task_profile({"category":"api","spec":"atomic database authentication","complexity":"low"}),"api:low")
+        self.assertEqual(task_profile({"category":"api","spec":"atomic database authentication"}),"api:high")
+
+    def test_complexity_deterministic_bounded(self):
+        from model_router import estimate_complexity
+        task={"spec":"atomic "*1000,"depends_on":["CP-001"]*100}
+        a=estimate_complexity(task)
+        self.assertEqual(a,estimate_complexity(task))
+        self.assertEqual(a["factors"]["contract_length"],3)
+        self.assertEqual(a["factors"]["dependencies"],3)
+
 if __name__=="__main__":
     unittest.main()
