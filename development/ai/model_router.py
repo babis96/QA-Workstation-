@@ -29,9 +29,11 @@ def rebuild_stats(state):
     state["model_stats"]=fresh.get("model_stats",{})
     return state["model_stats"]
 
-def rank_for_task(models, state, task_id):
+def rank_for_task(models, state, task_id, task=None):
     """Prefer untried repairers, then use aggregate model performance."""
     ranked = rank_models(models, state)
+    if task is not None:
+        ranked = rank_by_profile(ranked, state, task)
     prior = state.get("repairs", {}).get(task_id)
     prior = prior or {}
     attempts = {}
@@ -59,3 +61,30 @@ def compact_repair_feedback(task_id, state, feedback):
     return ("Previous generation truncated. Write a fresh minimal implementation. "
             "Return only executable Python, no comments, docstrings or explanation. "
             "Failed fixed checks: " + check_summary + ("\nFixed case hint: " + hint if hint else ""))
+
+def task_profile(task):
+    """Conservative metadata-based classification; never infer model capability from name."""
+    category = task.get("category", "general")
+    if category not in {"onboarding", "api", "financial", "security", "reporting", "general"}:
+        category = "general"
+    complexity = task.get("complexity", "unknown")
+    if complexity not in {"low", "medium", "high"}:
+        complexity = "unknown"
+    return category + ":" + complexity
+
+def rank_by_profile(models, state, task):
+    profile = task_profile(task)
+    stats = {}
+    for event in state.get("events", []):
+        if event.get("profile") != profile or not event.get("model"):
+            continue
+        row = stats.setdefault(event["model"], [0,0,0])
+        row[0] += 1
+        row[1] += int(event.get("status") == "candidate-pass")
+        row[2] += int(event.get("status") == "finish-length")
+    if profile.endswith(":unknown") or not any(r[0]>=2 for r in stats.values()):
+        return models
+    def score(model):
+        n,p,t = stats.get(model,[0,0,0])
+        return -(p+1)/(n+2+t)
+    return sorted(models,key=score)
