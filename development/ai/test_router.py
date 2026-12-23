@@ -591,5 +591,15 @@ class RouterTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             engine.compare_benchmarks([{"contract_sha256":"a"},{"contract_sha256":"b"}])
 
+    def test_efficiency_requires_stable_comparable_receipts(self):
+        from model_router import model_efficiency
+        def receipt(model,times,contract="fixed"):
+            return {"model":model,"qa":"isolated-pass","sha256":model,"contract_sha256":contract,
+                    "benchmark":{"candidate_sha256":model,"contract_sha256":contract,"samples":[{"elapsed_ns":t} for t in times],"median_elapsed_ns":sorted(times)[1],"median_peak_rss_kib":100}}
+        state={"accepted":{"a":receipt("a",[10,11,12]),"b":receipt("b",[20,21,22]),"c":receipt("c",[10,11,100]),"d":receipt("d",[10,11,12],"other")}}
+        self.assertEqual([r["model"] for r in model_efficiency(state)["fixed"]],["a","b"])
+        state["accepted"]["b"]["sha256"]="tampered"
+        self.assertEqual(model_efficiency(state),{})
+
 if __name__=="__main__":
     unittest.main()
