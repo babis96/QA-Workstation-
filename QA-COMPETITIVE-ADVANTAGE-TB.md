@@ -57,3 +57,5 @@ TB-011: PASS for synthetic text redaction, private media integrity metadata and 
 TB-012 PASS (synthetic scope): CI 51259805877, guarded browse and checkout fixture, axe label defect and keyboard trap, live browse runner to staged PDF. Manual review remains necessary; no WCAG certification.
 
 TB-013 PASS (synthetic guarded Chromium scope): CI 51260939074, 84/84 regression tests; bounded gateway response latency, repeated LCP/CLS/TTFB, approved threshold exceedance in staged PDF. Reused context, no upstream bandwidth throttling or field data.
+
+TB-014 PASS (synthetic guarded Chromium scope): CI 51262308475, 87/87 tests; desktop/mobile pixel changes, approved masks, private scoped baselines, reservation exhaustion, foreign baseline rejection and staged PDF. Legacy visual runner and physical devices not certified.
