@@ -1,0 +1,10 @@
+export function apiReport(report,site){
+ if(typeof site!=='string'||!site.trim()||!Array.isArray(report.results)) throw new TypeError('invalid report');
+ const specs=report.results.map(row=>{
+ const passed=row.pass===true;
+ const title='API '+row.method+' '+row.path;
+ const message=['HTTP '+(row.status??'error'),...(row.findings||[]).map(f=>f.code+' at '+f.path)].join('; ');
+ return {title,tests:[{projectName:'api-sandbox',status:passed?'expected':'unexpected',results:[{status:passed?'passed':'failed',...(passed?{}:{error:{message}})}]}]};
+ });
+ return {stats:{startTime:new Date().toISOString(),expected:specs.filter(s=>s.tests[0].status==='expected').length,unexpected:specs.filter(s=>s.tests[0].status==='unexpected').length},suites:[{title:site,specs}]};
+}
