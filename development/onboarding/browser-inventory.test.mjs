@@ -442,7 +442,9 @@ test('cross-browser accessibility and navigation budgets detect injected defects
  for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
  const browser=await engine.launch();
  try{
- const page=await browser.newPage({serviceWorkers:'block'});
+ const context=await browser.newContext({serviceWorkers:'block'});
+ await context.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+ const page=await context.newPage();
  await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
  const audit=await auditPage(page,origin,{ttfbMs:600,domContentLoadedMs:3000,loadMs:3000},'Synthetic accessibility and performance');
  assert.equal(audit.accessibility.violations.some(v=>v.id==='button-name'),fault);
