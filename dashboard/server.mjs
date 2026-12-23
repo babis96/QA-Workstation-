@@ -1,3 +1,5 @@
+import {developerHandoff} from '../lib/competitive-handoff.mjs';
+import {listVerifiedScreenshots} from '../lib/competitive-exploratory-evidence.mjs';
 import {saveScreenshot,readScreenshot} from '../lib/competitive-exploratory-evidence.mjs';
 import {saveExploratory,loadExploratory} from '../lib/competitive-exploratory-store.mjs';
 import crypto from 'node:crypto';
@@ -140,6 +142,19 @@ const server = http.createServer((req, res) => {
     // Local operator endpoint only; never expose through a public proxy.
     if (!['127.0.0.1','::1','::ffff:127.0.0.1'].includes(req.socket.remoteAddress) || !/^(127\.0\.0\.1|localhost)(:\d+)?$/.test(req.headers.host || '')) return json(res,403,{error:'LOCAL_OPERATOR_REQUIRED'});
     const scope = {tenantId:slug,orderId,runId};
+    const format=url.searchParams.get('handoff');
+    if(format!==null){
+      if(req.method!=='GET'||!['json','csv','markdown'].includes(format)||! /^[a-f0-9]{64}$/.test(runId))return json(res,400,{error:'INVALID_HANDOFF_REQUEST'});
+      if(req.headers['sec-fetch-site']!=='same-origin')return json(res,403,{error:'SAME_ORIGIN_REQUIRED'});
+      try{
+        const secrets=JSON.parse(process.env.QA_HANDOFF_SECRETS_JSON||'[]');
+        const findings=loadExploratory(privateRoot,scope).filter(r=>r.status==='failed').map(r=>({site:slug,runKey:runId,findingId:r.id,title:r.charterId,steps:r.steps,expected:r.expected,actual:r.actual,impact:r.impact,evidence:listVerifiedScreenshots(privateRoot,scope,r.id).map(e=>({site:slug,runKey:runId,findingId:r.id,kind:'screenshot',sha256:e.sha256}))}));
+        const output=developerHandoff({site:slug,runKey:runId,findings,secrets});
+        const ext=format==='markdown'?'md':format;
+        res.writeHead(200,{'content-type':format==='json'?'application/json; charset=utf-8':'text/plain; charset=utf-8','content-disposition':'attachment; filename="developer-handoff.'+ext+'"','X-Content-Type-Options':'nosniff'});
+        return res.end(output[format]);
+      }catch{return json(res,400,{error:'HANDOFF_EXPORT_FAILED'});}
+    }
     const recordId=url.searchParams.get('recordId'), evidenceId=url.searchParams.get('evidenceId');
     if(recordId){
       if(req.method==='GET' && evidenceId){
