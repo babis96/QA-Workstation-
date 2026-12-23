@@ -62,4 +62,7 @@ test('financial evidence renders in dashboard and actual PDF',async t=>{
  const pdf=spawnSync(process.execPath,[join(root,'report-pdf.mjs')],{cwd:r.dir,env:r.env,encoding:'utf8',timeout:60000});
  assert.equal(pdf.status,0,pdf.stderr);
  assert.equal(readFileSync(join(r.dir,'docs/report.pdf')).subarray(0,5).toString(),'%PDF-');
+ const extracted=spawnSync('pdftotext',[join(r.dir,'docs/report.pdf'),'-'],{encoding:'utf8'});
+ assert.equal(extracted.status,0,extracted.stderr||String(extracted.error));
+ assert.match(extracted.stdout,/UI totalMinor\s*\|\s*expected 5499\s*\|\s*actual 5500/);
 });
