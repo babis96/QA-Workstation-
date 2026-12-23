@@ -25,3 +25,17 @@ test('planned payment fixture completes exactly once without real payment',()=>{
  assert.equal(store.advanceFixtureOrder(scope,'fixture-completed').state,'fixture-completed');
  }finally{store.close();fs.rmSync(dir,{recursive:true,force:true});}
 });
+
+test('payment fixture rejects tampering, expired events and wrong order',()=>{
+ const {verifyFixtureEvent,advanceOrder,fixturePayment}=createRequire(import.meta.url)('../lib/qbe-order-fixture.cjs');
+ const key=randomBytes(32).toString('hex'),now=Date.now();
+ const event={mode:'fixture',type:'fixture.payment',eventId:'event',orderId:'order',timestamp:now,amountCents:9900,currency:'EUR'};
+ const sign=raw=>createHmac('sha256',key).update(raw).digest('hex');
+ for(const patch of [{mode:'live'},{amountCents:1},{timestamp:now-300001},{currency:'USD'}]){
+ const raw=JSON.stringify({...event,...patch});assert.throws(()=>verifyFixtureEvent(raw,sign(raw),key,now),/QBE_INVALID_EVENT/);
+ }
+ const raw=JSON.stringify(event);assert.throws(()=>verifyFixtureEvent(raw,'0'.repeat(64),key,now),/QBE_INVALID_SIGNATURE/);
+ assert.throws(()=>advanceOrder('cancelled','fixture-paid'),/QBE_ORDER_TRANSITION/);
+ assert.throws(()=>advanceOrder('draft','fixture-completed'),/QBE_ORDER_TRANSITION/);
+ assert.equal(fixturePayment('order').paymentUrl,null);
+});
