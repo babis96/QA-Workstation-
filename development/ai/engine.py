@@ -96,6 +96,23 @@ def save(path, state):
     tmp.write_text(json.dumps(state, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     tmp.replace(path)
 
+def persist_reservation(path, env):
+    """Publish the reservation before inference; reject stale runner pushes."""
+    if env.get("GITHUB_ACTIONS") != "true":
+        return
+    if env.get("GITHUB_REF") != "refs/heads/" + BRANCH or env.get("GITHUB_REPOSITORY") != "babis96/QA-Workstation-":
+        raise Stop("reservation-ref-rejected")
+    def git(*args):
+        subprocess.run(["git", "-c", "user.name=product-worker", "-c",
+                        "user.email=product-worker@users.noreply.github.com", *args],
+                       cwd=path.parent, check=True, timeout=30, capture_output=True)
+    try:
+        git("add", "--", path.name)
+        git("commit", "-m", "CP: reserve free inference slot")
+        git("push", "origin", "HEAD:refs/heads/" + BRANCH)
+    except (subprocess.SubprocessError, OSError):
+        raise Stop("reservation-publication-failed") from None
+
 def infer(name, task, feedback, state, state_path, env=os.environ, transport=request, *, diversify=False):
     if not eligible(name, state, env, now()):
         raise Stop("provider-budget-or-policy-blocked")
@@ -135,6 +152,7 @@ def infer(name, task, feedback, state, state_path, env=os.environ, transport=req
     calls[:] = [t for t in calls if instant - t < 86400]
     calls.append(instant)
     save(state_path, state)
+    persist_reservation(state_path, env)
     from model_router import compact_repair_feedback
     feedback = compact_repair_feedback(task["id"], state, feedback)
     payload = {
