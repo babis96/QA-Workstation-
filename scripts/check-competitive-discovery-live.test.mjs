@@ -328,15 +328,25 @@ test('guarded Chromium financial UI and API fixture detects injected mismatch',{
  });
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const origin='http://127.0.0.1:'+server.address().port;
- const browser=await chromium.launch();
+ const dir=mkdtempSync(join(tmpdir(),'finance-reservation-'));
+ const {createRequire}=await import('node:module');const require=createRequire(import.meta.url);
+ const store=require('../lib/qbe-store.cjs').openStore(join(dir,'store.sqlite'));
+ const {runReservedClient}=require('../lib/client-scheduler.cjs');
+ const scope={tenantId:'tenant',orderId:'order',runId:'finance'};
+ const request={requests:10,bytes:100000,costCents:0,freeVerified:true};const limits={requests:10,bytes:100000,active:1};
  try{
+ const outcome=await runReservedClient({store,scope,token:'finance-1',request,limits,execute:async()=>{
+ const browser=await chromium.launch();try{
  const context=await browser.newContext({serviceWorkers:'block'});
  const {installFixtureBrowserGuard}=await import('../lib/qbe-execution-gateway.mjs');
- await installFixtureBrowserGuard(context,origin,{requests:10,bytes:100000});
+ await installFixtureBrowserGuard(context,origin,request,()=>store.isExecutionStopped());
  const page=await context.newPage();await page.goto(origin);
  await page.waitForFunction(()=>document.querySelector('#api').textContent.length>0);
  const ui=JSON.parse(await page.locator('#financial').innerText()),api=JSON.parse(await page.locator('#api').innerText());
  assert.deepEqual(compareFinancial(expected,api,api),[]);
  assert.deepEqual(compareFinancial(expected,ui,api).map(x=>[x.source,x.field]),[['ui','totalMinor']]);
- }finally{await browser.close();await new Promise(resolve=>{server.close(resolve);server.closeAllConnections();});}
+ }finally{await browser.close();}}});
+ assert.equal(outcome.status,'EXECUTED');
+ const denied=await runReservedClient({store,scope,token:'finance-2',request,limits,execute:async()=>assert.fail('budget bypass')});assert.equal(denied.status,'BLOCKED');
+ }finally{store.close();await new Promise(resolve=>{server.close(resolve);server.closeAllConnections();});rmSync(dir,{recursive:true,force:true});}
 });
