@@ -1,3 +1,4 @@
+import {measureGuardedLab} from '../lib/competitive-performance.mjs';
 import {auditAccessibility} from '../lib/competitive-accessibility.mjs';
 import {inspectSelector} from '../lib/competitive-selectors.mjs';
 import {buildJourneys} from '../lib/competitive-journeys.mjs';
@@ -147,6 +148,11 @@ try {
       functionalChecks=[];
       for(const c of oracle.checks){
         const response=await page.goto(origin+c.path,{waitUntil:'domcontentloaded',timeout:15000});
+        if(c.performance!==undefined){
+          if(!response?.ok()||page.url()!==origin+c.path)throw Error('LAB_NAVIGATION_BLOCKED');
+          const lab=await measureGuardedLab(context,page,origin+c.path,c.performance);
+          functionalChecks.push({id:c.id,status:'performance-audit',lab});
+        }
         if(c.accessibility!==undefined){
           if(!response?.ok()||page.url()!==origin+c.path||!Array.isArray(c.accessibility.expectedFocus))throw Error('QBE_INVALID_ACCESSIBILITY_ORACLE');
           const audit=await auditAccessibility(page,{expectedFocus:c.accessibility.expectedFocus});
