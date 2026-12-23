@@ -59,3 +59,5 @@ TB-012 PASS (synthetic scope): CI 51259805877, guarded browse and checkout fixtu
 TB-013 PASS (synthetic guarded Chromium scope): CI 51260939074, 84/84 regression tests; bounded gateway response latency, repeated LCP/CLS/TTFB, approved threshold exceedance in staged PDF. Reused context, no upstream bandwidth throttling or field data.
 
 TB-014 PASS (synthetic guarded Chromium scope): CI 51262308475, 87/87 tests; desktop/mobile pixel changes, approved masks, private scoped baselines, reservation exhaustion, foreign baseline rejection and staged PDF. Legacy visual runner and physical devices not certified.
+
+TB-015 PASS (synthetic scope): CI 51263377676, 92/92; four locales, RTL, currency formatting, overflow, reserved discovery to private PDF and foreign observation rejection. Translation quality remains manual.
