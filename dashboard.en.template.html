@@ -299,10 +299,19 @@ document.getElementById('financial-policy-form').addEventListener('submit',event
  const form=event.currentTarget;if(!form.reportValidity())return;
  const f=new FormData(form);
  const profile={clientId:String(f.get('clientId')),financial:{mode:'synthetic',approved:f.get('approved')==='on',currency:String(f.get('currency')),vatBps:Number(f.get('vatBps')),shippingCents:Number(f.get('shippingCents')),freeShippingThresholdCents:Number(f.get('freeShippingThresholdCents'))}};
+ if(window.financialLocalToken){
+ const status=document.getElementById('financial-policy-status');
+ const button=form.querySelector('button');button.disabled=true;
+ fetch('/financial/run',{method:'POST',headers:{'Content-Type':'application/json','X-Financial-Token':window.financialLocalToken},body:JSON.stringify(profile)}).then(async response=>{
+ const result=await response.json();if(!response.ok)throw Error(result.error);
+ status.textContent='Completed: '+result.comparisons+' comparisons, '+result.failures+' failures.';
+ }).catch(e=>{status.textContent=e.message;}).finally(()=>{button.disabled=false;});
+ return;
+ }
  const url=URL.createObjectURL(new Blob([JSON.stringify(profile,null,2)],{type:'application/json'}));
  const a=document.createElement('a');a.href=url;a.download='financial-policy-'+profile.clientId+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
  document.getElementById('financial-policy-status').textContent='Policy exported. Execution requires the local onboarding runner.';
 });
 </script>
-</html>
+<script>if(location.hostname==='127.0.0.1')document.querySelector('#financial-policy-form button').textContent='Run approved policy';</script></html>
 
