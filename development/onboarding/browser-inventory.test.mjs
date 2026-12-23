@@ -253,14 +253,14 @@ test('all three browsers healthy and faulty journeys produce unified PDF',async(
  try{
  const page=await browser.newPage({serviceWorkers:'block'});
  await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
- const result=await runFinancialJourneys(policy,async(input)=>{
+ const result=await executeFinancialOnboarding({clientId:'fixture-cross-browser',financial:{...policy,approved:true,mode:'synthetic'}},async(input)=>{
  const query='?fault='+fault+'&subtotal='+input.subtotalCents+'&discount='+input.discountCents;
  await page.goto(origin+'/'+query);
  await Promise.all([page.waitForNavigation(),page.getByRole('button',{name:'Recalculate'}).click()]);
  const ui=await page.locator('output').evaluateAll(nodes=>nodes.map(n=>({id:n.dataset.field,cents:Math.round(Number(n.textContent)*100),currency:'EUR'})));
  const api=await (await fetch(origin+'/api'+query)).json();
  return {ui,api};
- },'Synthetic checkout');
+ });
  assert.equal(result.cases.length,5);
  assert.equal(result.rows.length,60);
  assert.equal(result.rows.filter(r=>!r.pass).length,fault?6:0);
@@ -268,7 +268,7 @@ test('all three browsers healthy and faulty journeys produce unified PDF',async(
  assert.equal(result.report.stats.unexpected,fault?6:0);
  all.push(...result.rows.map(r=>({...r,id:name+'/'+(fault?'faulty':'healthy')+'/'+r.id})));
  }finally{await browser.close();}}
- const report=correlationReport(all,'Synthetic checkout');
+ const report=mergeFinancialReport({stats:{expected:0,unexpected:0},suites:[]},{ready:true,report:correlationReport(all,'Synthetic checkout')});
  assert.equal(all.length,360);assert.equal(report.stats.unexpected,18);
  const root=process.cwd(),dir=fs.mkdtempSync(path.join(os.tmpdir(),'qa-cross-fin-'));
  try{fs.writeFileSync(path.join(dir,'results.json'),JSON.stringify(report));fs.copyFileSync(path.join(root,'dashboard.en.template.html'),path.join(dir,'dashboard.template.html'));
@@ -276,6 +276,8 @@ test('all three browsers healthy and faulty journeys produce unified PDF',async(
  const extracted=spawnSync('pdftotext',[path.join(dir,'docs/report.pdf'),'-'],{encoding:'utf8'});assert.equal(extracted.status,0,extracted.stderr);
  for(const name of ['chromium','firefox','webkit']) assert.ok(extracted.stdout.includes(name+'/faulty'));
  assert.match(extracted.stdout,/amount-mismatch/);
+ const artifactDir=process.env.QA_SYNTHETIC_ARTIFACT_DIR;
+ if(artifactDir){fs.mkdirSync(artifactDir,{recursive:true});fs.copyFileSync(path.join(dir,'docs/report.pdf'),path.join(artifactDir,'financial-report.pdf'));fs.writeFileSync(path.join(artifactDir,'financial-evidence.json'),JSON.stringify({scope:'synthetic',rows:all},null,2));}
  }finally{fs.rmSync(dir,{recursive:true,force:true});}
  }finally{await new Promise(resolve=>server.close(resolve));}
 });
