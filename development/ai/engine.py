@@ -493,6 +493,9 @@ def _run_locked(root, env, transport, tester):
                 path.write_text(code, encoding="utf-8")
                 state.setdefault("accepted", {})[tid] = {"model": model, "provider": provider,
                     "sha256": hashlib.sha256(code.encode()).hexdigest(), "qa": "isolated-pass"}
+                from model_router import solution_metrics
+                state["accepted"][tid]["solution_metrics"] = solution_metrics(code)
+                state["accepted"][tid]["contract_sha256"] = hashlib.sha256((root / "acceptance" / (tid + ".py")).read_bytes()).hexdigest()
                 if prior and prior.get("model"):
                     state["accepted"][tid]["repaired_from_model"] = prior["model"]
                 state.get("repairs", {}).pop(tid, None)
