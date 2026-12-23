@@ -427,3 +427,43 @@ test('browser checkout detects duplicate confirmation fault and exports evidence
  if(artifactDir){fs.mkdirSync(artifactDir,{recursive:true});fs.copyFileSync(path.join(dir,'docs/report.pdf'),path.join(artifactDir,'payment-report.pdf'));fs.writeFileSync(path.join(artifactDir,'payment-evidence.json'),JSON.stringify({scope:'synthetic',results},null,2));}
  }finally{fs.rmSync(dir,{recursive:true,force:true});}
 });
+
+import {auditPage} from './accessibility-performance.mjs';
+test('cross-browser accessibility and navigation budgets detect injected defects and export PDF',async()=>{
+ const results=[],evidence=[];
+ for(const fault of [false,true]){
+ const server=http.createServer((req,res)=>{
+ if(req.url!=='/'){res.writeHead(404);return res.end();}
+ setTimeout(()=>{res.setHeader('content-type','text/html');res.end('<!doctype html><html lang="en"><head><title>Fixture shop</title></head><body><main><h1>Fixture shop</h1>'+(fault?'<button></button>':'<button>Cart</button>')+'</main></body></html>');},fault?800:0);
+ });
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ const origin='http://127.0.0.1:'+server.address().port;
+ try{
+ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
+ const browser=await engine.launch();
+ try{
+ const page=await browser.newPage({serviceWorkers:'block'});
+ await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+ const audit=await auditPage(page,origin,{ttfbMs:600,domContentLoadedMs:3000,loadMs:3000},'Synthetic accessibility and performance');
+ assert.equal(audit.accessibility.violations.some(v=>v.id==='button-name'),fault);
+ assert.equal(audit.metrics.ttfbMs>600,fault);
+ assert.equal(audit.results.every(r=>r.pass),!fault,JSON.stringify(audit.results));
+ evidence.push({browser:name,fault,metrics:audit.metrics,budget:audit.budget,accessibility:audit.accessibility});
+ results.push(...audit.results.map(r=>({...r,path:name+'/'+(fault?'faulty/':'healthy/')+r.path})));
+ }finally{await browser.close();}
+ }
+ }finally{await new Promise(resolve=>server.close(resolve));}
+ }
+ assert.equal(results.length,12);assert.equal(results.filter(r=>!r.pass).length,6);
+ const root=process.cwd(),dir=fs.mkdtempSync(path.join(os.tmpdir(),'qa-a11y-'));
+ try{
+ fs.writeFileSync(path.join(dir,'results.json'),JSON.stringify(apiReport({results},'Synthetic accessibility and performance')));
+ fs.copyFileSync(path.join(root,'dashboard.en.template.html'),path.join(dir,'dashboard.template.html'));
+ for(const script of ['dashboard.mjs','report-pdf.mjs']){const r=spawnSync(process.execPath,[path.join(root,script)],{cwd:dir,env:{...process.env,QA_REPORT_SITE:'Synthetic accessibility and performance',QA_REPORT_LANG:'en'},encoding:'utf8',timeout:120000});assert.equal(r.status,0,r.stderr);}
+ const extracted=spawnSync('pdftotext',[path.join(dir,'docs/report.pdf'),'-'],{encoding:'utf8'});assert.equal(extracted.status,0,extracted.stderr);
+ assert.match(extracted.stdout,/A11Y-button-name/);assert.match(extracted.stdout,/PERF-BUDGET/);
+ for(const name of ['chromium','firefox','webkit'])for(const kind of ['wcag-automated','navigation-budget'])assert.ok(extracted.stdout.replace(/\s+/g,'').includes(name+'/faulty/'+kind));
+ const artifactDir=process.env.QA_SYNTHETIC_ARTIFACT_DIR;
+ if(artifactDir){fs.mkdirSync(artifactDir,{recursive:true});fs.copyFileSync(path.join(dir,'docs/report.pdf'),path.join(artifactDir,'accessibility-performance-report.pdf'));fs.writeFileSync(path.join(artifactDir,'accessibility-performance-evidence.json'),JSON.stringify({scope:'synthetic',evidence,results},null,2));}
+ }finally{fs.rmSync(dir,{recursive:true,force:true});}
+});
