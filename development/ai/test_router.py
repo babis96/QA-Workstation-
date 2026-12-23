@@ -294,5 +294,38 @@ class RouterTests(unittest.TestCase):
             (root/"candidates"/"CP-201.py.txt").write_text("def normalize(x): return x")
             self.assertFalse(engine.integration_qa(task,state,root,runner=lambda *a,**k:self.fail("tampered module executed")))
 
+    def test_scheduler_engine_checkpoint_end_to_end(self):
+        import engine, tempfile, json, hashlib
+        from pathlib import Path
+        from unittest.mock import patch
+        from task_planner import plan
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)
+            (root/"candidates").mkdir()
+            (root/"acceptance").mkdir()
+            task={"id":"CP-200","spec":"atomic database authentication",
+                  "risk_review_approved":True,"decomposition_approved":True,
+                  "parts":[{"id":"CP-201","spec":"normalize","acceptance":"fixed test"},
+                           {"id":"CP-202","spec":"classify","acceptance":"fixed test"}]}
+            (root/"backlog.json").write_text(json.dumps([task]))
+            checkpoint=root/"checkpoint.json"
+            checkpoint.write_text("{}")
+            sources=["def normalize(x):\n    return x.strip()\n","def classify(x):\n    return x.lower()\n"]
+            (root/"acceptance"/"CP-201.py").write_text("from candidate import normalize\nassert normalize(' A ') == 'A'\n")
+            (root/"acceptance"/"CP-202.py").write_text("from candidate import classify\nassert classify('A') == 'a'\n")
+            (root/"acceptance"/"CP-200.py").write_text("from cp_201 import normalize\nfrom cp_202 import classify\nassert classify(normalize(' A ')) == 'a'\n")
+            def forbidden(*args,**kwargs):
+                self.fail("network transport invoked")
+            with patch.object(engine,"infer",side_effect=[("offline-fixture",s) for s in sources]) as infer:
+                engine.run(root,{"ATLAS_AI_LIVE":"1"},forbidden,engine.qa)
+                self.assertEqual(infer.call_count,2)
+            state=json.loads(checkpoint.read_text())
+            self.assertEqual(set(state["accepted"]),{"CP-201","CP-202","CP-200"})
+            self.assertTrue(state["accepted"]["CP-200"]["integration"])
+            self.assertEqual(plan([task],state),[])
+            with patch.object(engine,"infer",side_effect=AssertionError("accepted task rerun")):
+                engine.run(root,{"ATLAS_AI_LIVE":"1"},forbidden,engine.qa)
+            self.assertEqual(json.loads(checkpoint.read_text()),state)
+
 if __name__=="__main__":
     unittest.main()
