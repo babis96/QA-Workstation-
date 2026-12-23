@@ -4,6 +4,9 @@ on:
     branches: [design/qa-competitive-advantage]
     paths:
       - '.github/workflows/competitive-dashboard-regression.yml'
+      - 'scripts/check-competitive-dashboard-browser.test.mjs'
+      - 'package-lock.json'
+      - 'package.json'
       - 'dashboard.mjs'
       - 'dashboard.template.html'
       - 'lib/competitive-coverage.mjs'
@@ -13,7 +16,7 @@ permissions:
 jobs:
   dashboard:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,3 +25,7 @@ jobs:
         with:
           node-version: '22'
       - run: node --test scripts/check-competitive-dashboard.test.mjs
+
+      - run: npm ci --ignore-scripts
+      - run: npx --no-install playwright install --with-deps chromium
+      - run: node --test scripts/check-competitive-dashboard-browser.test.mjs
