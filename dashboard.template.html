@@ -139,7 +139,7 @@ if (journeys.length) {
       'CHECKOUT-FORM': 'Η συμφωνημένη φόρμα δεν εμφανίστηκε.'
     };
     h += '<li><b>' + esc(s.id) + ' · ' + esc(c.devices.join(' / ')) + '</b> · ' + esc(result) + (code ? '<br>' + esc(code) + ' · ' + esc(impact[code]) : '') + '<br>' +
-      esc([s.client, s.environment, s.origin + s.path, 'έκδοση ' + (s.revision ?? '—'), 'SKU ' + (s.sku ?? '—'), s.variant, '×' + (s.quantity ?? '—'), (s.subtotal ?? '—') + ' ' + (s.currency ?? ''), 'έγκριση ' + (s.approvedOn ?? '—')].join(' · ')) + '</li>';
+      esc([s.client, s.environment, (s.origin ?? '—') + (s.path ?? ''), 'έκδοση ' + (s.revision ?? '—'), 'SKU ' + (s.sku ?? '—'), s.variant, '×' + (s.quantity ?? '—'), (s.subtotal ?? '—') + ' ' + (s.currency ?? ''), 'έγκριση ' + (s.approvedOn ?? '—')].join(' · ')) + '</li>';
   }
   h += '</ul>';
 }
@@ -181,7 +181,7 @@ for (const c of D.coverage) h += '<tr><td>' + esc(c.name) + '</td><td>' + esc(la
 document.getElementById('app').innerHTML = h + '</tbody></table>';
 const cc = D.competitiveCoverage;
 const panel = document.createElement('section');
-panel.textContent = cc ? 'Approved checkout scope: '+cc.total+' | Executed: '+(cc.executedCoverage === null ? 'N/A' : (cc.executedCoverage*100).toFixed(1)+'%')+' | Passed: '+cc.counts.passed+' | Failed: '+cc.counts.failed+' | Blocked: '+cc.counts.blocked+' | Skipped: '+cc.counts.skipped+' | Untested: '+cc.counts.untested : 'Approved checkout coverage: not available';
+panel.textContent = cc ? 'Εγκεκριμένο πεδίο αγοράς: '+cc.total+' | Εκτελέστηκαν: '+(cc.executedCoverage === null ? 'N/A' : (cc.executedCoverage*100).toFixed(1)+'%')+' | Επιτυχίες: '+cc.counts.passed+' | Αποτυχίες: '+cc.counts.failed+' | Αποκλεισμένα: '+cc.counts.blocked+' | Παραλείψεις: '+cc.counts.skipped+' | Αδοκίμαστα: '+cc.counts.untested : 'Εγκεκριμένη κάλυψη αγοράς: μη διαθέσιμη';
 document.getElementById('app').prepend(panel);
 const financial = document.createElement('section');
 financial.id='financial-discrepancies';
