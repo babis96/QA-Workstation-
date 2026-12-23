@@ -13,3 +13,6 @@ Dashboard regression: missing scope, mismatched run, omitted requirement, confli
 
 ## Browser execution attempt at 1ff9a347
 Node v22.16.0, installed Playwright driver and /usr/bin/chromium: browser launch and setContent DOM smoke passed. Local discovery module blob verified aaa8af4f5a3f68d21f13c3cb6cf055ba1fa786e8. Routed localhost fixture navigation failed with net::ERR_BLOCKED_BY_ADMINISTRATOR before discovery assertions. This is a blocked test, not a product regression or integration pass. Dashboard regression not executed. No workflow dispatched or new features added.
+
+## Offline Chromium DOM check after d0a563d
+Actual local Node execution of browser-offline.mjs using installed Playwright and Chromium setContent, with a localhost base URI (no navigation). Exit 0: WooCommerce detection, graph edge count 1 (foreign and query links excluded), unobserved product node, all planned tests executionAuthorized=false. Discovery module blob aaa8af4f5a3f68d21f13c3cb6cf055ba1fa786e8 verified. Plan: search, product, cart; all missing-oracle. This is an isolated DOM snapshot test, not the reserved runner or dashboard regression. Dashboard regression remains pending.
