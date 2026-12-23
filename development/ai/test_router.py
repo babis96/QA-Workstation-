@@ -376,5 +376,42 @@ class RouterTests(unittest.TestCase):
                 engine.run(root,{"ATLAS_AI_LIVE":"1"},forbidden,engine.qa)
             self.assertEqual(json.loads(checkpoint.read_text()),state)
 
+    def test_remote_runner_loss_receipt_recovery(self):
+        import engine, tempfile, json, hashlib, subprocess, shutil
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)
+            remote=root/"remote.git"
+            a=root/"runner-a"
+            b=root/"runner-b"
+            def git(*args,cwd=root):
+                return subprocess.check_output(["git",*args],cwd=cwd,stderr=subprocess.STDOUT)
+            git("init","--bare",str(remote))
+            git("clone",str(remote),str(a))
+            git("checkout","-b",engine.BRANCH,cwd=a)
+            git("config","user.name","test",cwd=a)
+            git("config","user.email","test@example.invalid",cwd=a)
+            p=a/"checkpoint.json"
+            p.write_text("{}")
+            git("add","checkpoint.json",cwd=a)
+            git("commit","-m","initial",cwd=a)
+            git("push","origin","HEAD:refs/heads/"+engine.BRANCH,cwd=a)
+            env={"GITHUB_ACTIONS":"true","GITHUB_REF":"refs/heads/"+engine.BRANCH,"GITHUB_REPOSITORY":"babis96/QA-Workstation-"}
+            state={"calls":{"kilo":[engine.now().timestamp()]}}
+            engine.save(p,state)
+            engine.persist_reservation(p,env)
+            (a/"candidates").mkdir()
+            candidate=a/"candidates"/"CP-201.py.txt"
+            candidate.write_text("def normalize(x): return x.strip()")
+            state["accepted"]={"CP-201":{"qa":"isolated-pass","sha256":hashlib.sha256(candidate.read_bytes()).hexdigest()}}
+            engine.save(p,state)
+            engine.persist_reservation(p,env,candidate)
+            shutil.rmtree(a)
+            git("clone","-b",engine.BRANCH,str(remote),str(b))
+            recovered=json.loads((b/"checkpoint.json").read_text())
+            self.assertEqual(recovered,state)
+            self.assertEqual(hashlib.sha256((b/"candidates"/candidate.name).read_bytes()).hexdigest(),recovered["accepted"]["CP-201"]["sha256"])
+            self.assertEqual(len(recovered["calls"]["kilo"]),1)
+
 if __name__=="__main__":
     unittest.main()
