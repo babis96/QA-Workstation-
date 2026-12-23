@@ -80,7 +80,7 @@
 <label>Exploratory client <input id="expl-client" required></label>
 <label>Order ID <input id="expl-order" required></label>
 <label>Run ID <input id="expl-run" required></label>
-<div id="expl-form"></div><button id="expl-load" type="button">Load saved observations</button><pre id="expl-records" aria-live="polite"></pre>
+<div id="expl-form"></div><button id="expl-load" type="button">Load saved observations</button><label>Saved record ID <input id="expl-record-id"></label><label>PNG screenshot <input type="file" id="expl-png" accept="image/png"></label><button type="button" id="expl-upload">Upload screenshot</button><p id="expl-evidence-status" role="status"></p><pre id="expl-records" aria-live="polite"></pre>
 </section>
 <style>#expl-form label{display:block;margin:10px 0}#expl-form textarea,#expl-form select{display:block;width:100%;padding:8px;background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:6px}#expl-form label[hidden]{display:none}</style>
 <script type="module">
@@ -101,6 +101,18 @@ mountExploratoryForm(get('expl-form'),{save:async record=>{
  if(!r.ok)throw Error('Save failed');
  try{await load(url)}catch{get('expl-records').textContent='Saved; reload observations to view.';}
 }});
+get('expl-upload').addEventListener('click',async()=>{
+ const button=get('expl-upload'),status=get('expl-evidence-status');
+ button.disabled=true;
+ try{
+ const recordId=get('expl-record-id').value.trim(),file=get('expl-png').files[0];
+ if(!/^[a-f0-9-]{36}$/.test(recordId)||!file||file.type!=='image/png'||file.size>5*1024*1024)throw Error('Select a saved record and PNG up to 5 MB');
+ const url=endpoint()+'&recordId='+encodeURIComponent(recordId);
+ const r=await fetch(url,{method:'POST',headers:{'content-type':'image/png'},body:file});
+ if(!r.ok)throw Error('Upload rejected ('+r.status+')');
+ const meta=await r.json();status.textContent='Saved evidence '+meta.id+' SHA256 '+meta.sha256;
+ }catch(e){status.textContent=e.message;}finally{button.disabled=false;}
+});
 get('expl-load').addEventListener('click',async()=>{try{await load(endpoint())}catch{get('expl-records').textContent='Unable to load observations.';}});
 for(const id of ['expl-client','expl-order','expl-run'])get(id).addEventListener('input',()=>{get('expl-records').textContent='';});
 </script>
