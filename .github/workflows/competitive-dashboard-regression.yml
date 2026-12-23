@@ -19,6 +19,8 @@ on:
       - 'report-pdf.mjs'
       - 'tests/qbe-payment-plan.test.mjs'
       - 'lib/qbe-order-fixture.cjs'
+      - 'scripts/check-sandbox.mjs'
+      - 'tests/sandbox.spec.ts'
       - 'dashboard.mjs'
       - 'dashboard.template.html'
       - 'lib/competitive-coverage.mjs'
@@ -54,3 +56,5 @@ jobs:
       - run: node --test scripts/check-competitive-discovery-live.test.mjs
 
       - run: node --test tests/qbe-payment-plan.test.mjs
+
+      - run: node scripts/check-sandbox.mjs
