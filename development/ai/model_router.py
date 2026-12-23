@@ -67,9 +67,9 @@ def task_profile(task):
     category = task.get("category", "general")
     if category not in {"onboarding", "api", "financial", "security", "reporting", "general"}:
         category = "general"
-    complexity = task.get("complexity", "unknown")
+    complexity = task.get("complexity")
     if complexity not in {"low", "medium", "high"}:
-        complexity = "unknown"
+        complexity = estimate_complexity(task)["level"]
     return category + ":" + complexity
 
 def rank_by_profile(models, state, task):
@@ -88,3 +88,25 @@ def rank_by_profile(models, state, task):
         n,p,t = stats.get(model,[0,0,0])
         return -(p+1)/(n+2+t)
     return sorted(models,key=score)
+
+def estimate_complexity(task):
+    """Deterministic proxy from explicit task contract; not a measured difficulty."""
+    import re
+    spec = task.get("spec")
+    if not isinstance(spec,str) or not spec.strip():
+        return {"level":"unknown","score":0,"factors":{}}
+    words = len(re.findall(r"\b\w+\b",spec))
+    dependencies = task.get("depends_on", [])
+    dependency_count = len(dependencies) if isinstance(dependencies,list) else 0
+    signals = {
+        "integration": r"\b(browser|api|database|integration|multi.service)\b",
+        "concurrency": r"\b(concurrency|concurrent|atomic|parallel|race)\b",
+        "security": r"\b(authentication|authorization|encryption|tenant isolation)\b",
+        "financial": r"\b(rounding|currency conversion|tax calculation|refund)\b",
+    }
+    factors = {"contract_length":min(3,words//80),"dependencies":min(3,dependency_count)}
+    for name,pattern in signals.items():
+        factors[name] = 2 if re.search(pattern,spec,re.I) else 0
+    score=sum(factors.values())
+    return {"level":"high" if score>=6 else "medium" if score>=3 else "low",
+            "score":score,"factors":factors}
