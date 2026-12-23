@@ -601,5 +601,41 @@ class RouterTests(unittest.TestCase):
         state["accepted"]["b"]["sha256"]="tampered"
         self.assertEqual(model_efficiency(state),{})
 
+    def test_efficiency_tiebreak_preserves_correctness(self):
+        from model_router import rank_models
+        state={"accepted":{}}
+        for contract in ("one","two"):
+            for model,t in (("z",10),("a",20)):
+                state["accepted"][contract+model]={"model":model,"qa":"isolated-pass","sha256":model,"contract_sha256":contract,"benchmark":{"candidate_sha256":model,"contract_sha256":contract,"samples":[{"elapsed_ns":t}]*3,"median_elapsed_ns":t,"median_peak_rss_kib":100}}
+        self.assertEqual(rank_models(["a","z"],state),["z","a"])
+        state["model_stats"]={"a":{"attempts":5,"passed":5},"z":{"attempts":5,"passed":1}}
+        self.assertEqual(rank_models(["a","z"],state),["a","z"])
+
+    def test_benchmark_receipt_scheduler_end_to_end(self):
+        import engine, tempfile, json, hashlib
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)
+            (root/"candidates").mkdir()
+            (root/"acceptance").mkdir()
+            (root/"backlog.json").write_text(json.dumps([{"id":"CP-200","spec":"return one"}]))
+            contract=root/"acceptance"/"CP-200.py"
+            contract.write_text("from candidate import f\nassert f() == 1\n")
+            p=root/"checkpoint.json"
+            calls=[engine.now().timestamp()]*6
+            p.write_text(json.dumps({"calls":{"kilo":calls},"inference_journal":{"CP-200":{"stage":"received","model":"fixture","provider":"kilo","source":"def f(): return 1"}}}))
+            env={"ATLAS_AI_LIVE":"1","ATLAS_BENCHMARK":"1"}
+            forbidden=lambda *a,**k:self.fail("network invoked")
+            engine.run(root,env,forbidden,engine.qa)
+            state=json.loads(p.read_text())
+            receipt=state["accepted"]["CP-200"]
+            b=receipt["benchmark"]
+            self.assertEqual(len(b["samples"]),3)
+            self.assertEqual(b["candidate_sha256"],receipt["sha256"])
+            self.assertEqual(b["contract_sha256"],hashlib.sha256(contract.read_bytes()).hexdigest())
+            self.assertEqual(state["calls"]["kilo"],calls)
+            engine.run(root,env,forbidden,engine.qa)
+            self.assertEqual(json.loads(p.read_text())["accepted"]["CP-200"],receipt)
+
 if __name__=="__main__":
     unittest.main()
