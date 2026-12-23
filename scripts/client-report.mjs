@@ -73,6 +73,15 @@ try {
     env.QA_FINANCIAL_FILE=path.join(stage,'financial.json');
     execFileSync(process.execPath,[path.join(root,'scripts/competitive-financial-runner.mjs'),path.join(stage,'results.json'),privatePath.assertPrivatePath(policy.financialObservationPath)],{cwd:stage,env,stdio:'inherit',timeout:30000});
   }else{delete env.QA_FINANCIAL_FILE;}
+  delete env.QA_LOCALIZATION_FILE;
+  if(policy.localizationObservationPath){
+    const observation=JSON.parse(fs.readFileSync(privatePath.assertPrivatePath(policy.localizationObservationPath),'utf8'));
+    const runKey=createHash('sha256').update(fs.readFileSync(path.join(stage,'results.json'))).digest('hex');
+    if(observation.site!==site||observation.runKey!==runKey||observation.discovery?.kind!=='competitive-discovery-v1'||!Array.isArray(observation.discovery.journeyExecution?.functionalChecks))throw Error('LOCALIZATION_SCOPE_MISMATCH');
+    const audits=observation.discovery.journeyExecution.functionalChecks.filter(x=>x.status==='localization-audit').map(x=>({route:x.id,audit:x.audit}));
+    env.QA_LOCALIZATION_FILE=path.join(stage,'localization.json');
+    fs.writeFileSync(env.QA_LOCALIZATION_FILE,JSON.stringify({site,runKey,audits}),{mode:0o600,flag:'wx'});
+  }
   delete env.QA_VISUAL_FILE;
   if(policy.visualObservationPath){
     const observation=JSON.parse(fs.readFileSync(privatePath.assertPrivatePath(policy.visualObservationPath),'utf8'));
