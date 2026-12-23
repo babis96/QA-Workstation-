@@ -388,6 +388,7 @@ def _run_locked(root, env, transport, tester):
                 return "parent-integration-failed"
             state.setdefault("accepted", {})[tid] = {"qa":"isolated-pass","integration":True}
             save(state_path,state)
+            persist_reservation(state_path, env)
             for ready in plan(backlog,state):
                 if ready["id"] not in scheduled:
                     scheduled.add(ready["id"])
@@ -511,6 +512,8 @@ def _run_locked(root, env, transport, tester):
             save(state_path, state)
             if event["status"] == "candidate-pass":
                 persist_reservation(state_path, env, path)
+            else:
+                persist_reservation(state_path, env)
             print(tid, provider, event["status"], flush=True)
             if event["status"] in {"qa-timeout", "qa-infrastructure-error"}:
                 return event["status"]
