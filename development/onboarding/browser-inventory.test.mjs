@@ -364,3 +364,22 @@ test('local dashboard executes approved policy and rejects cross-origin and cros
  assert.equal(calls,5);
  }finally{await browser.close();await local.close();}
 });
+
+import {createPaymentEmailSandbox} from './payment-email-sandbox.mjs';
+test('synthetic payment lifecycle captures confirmation exactly once and isolates clients',()=>{
+ const profile={clientId:'fixture-a',mode:'synthetic',approved:true};
+ assert.throws(()=>createPaymentEmailSandbox({...profile,mode:'production'}));
+ assert.throws(()=>createPaymentEmailSandbox({...profile,approved:false}));
+ const a=createPaymentEmailSandbox(profile),b=createPaymentEmailSandbox({...profile,clientId:'fixture-b'});
+ const payment={orderId:'order-1',cents:5000,currency:'EUR',outcome:'approved'};
+ assert.equal(a.pay(payment).status,'paid');
+ assert.deepEqual(a.pay(payment),a.pay(payment));
+ assert.throws(()=>a.pay({...payment,cents:5001}),/idempotency conflict/);
+ assert.equal(a.pay({...payment,orderId:'order-2',outcome:'declined'}).status,'declined');
+ assert.deepEqual(a.evidence().events.map(e=>e.type),['paid','confirmation-captured','declined']);
+ assert.equal(a.evidence().events[1].recipient,'fixture@example.invalid');
+ assert.equal(b.evidence().events.length,0);
+ assert.equal(b.pay(payment).status,'paid');
+ assert.throws(()=>a.pay({...payment,orderId:'bad',cents:-1}));
+ assert.equal(a.evidence().events.length,3);
+});
