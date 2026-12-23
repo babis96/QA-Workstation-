@@ -32,8 +32,7 @@ def rank_for_task(models, state, task_id):
     """Prefer untried repairers, then use aggregate model performance."""
     ranked = rank_models(models, state)
     prior = state.get("repairs", {}).get(task_id)
-    if not prior:
-        return ranked
+    prior = prior or {}
     attempts = {}
     truncated = set()
     for event in state.get("events", []):
@@ -54,7 +53,8 @@ def compact_repair_feedback(task_id, state, feedback):
         return feedback
     repair = state.get("repairs", {}).get(task_id, {})
     checks = repair.get("checks", [])
+    check_summary = ", ".join(str(check)[:120] for check in checks[:8])[:500]
     hint = str(repair.get("failed_case_hint", ""))[:500]
     return ("Previous generation truncated. Write a fresh minimal implementation. "
             "Return only executable Python, no comments, docstrings or explanation. "
-            "Failed fixed checks: " + ", ".join(checks) + ("\nFixed case hint: " + hint if hint else ""))
+            "Failed fixed checks: " + check_summary + ("\nFixed case hint: " + hint if hint else ""))
