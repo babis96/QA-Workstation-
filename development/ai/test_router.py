@@ -217,5 +217,38 @@ class RouterTests(unittest.TestCase):
         self.assertEqual(a["factors"]["contract_length"],3)
         self.assertEqual(a["factors"]["dependencies"],3)
 
+    def test_risk_calibration_minimum_sample(self):
+        from model_router import assess_task
+        task={"category":"api","spec":"atomic database authentication"}
+        event={"profile":"api:high","status":"finish-length"}
+        self.assertIsNone(assess_task(task,{"events":[event]*4})["failure_probability"])
+        self.assertAlmostEqual(assess_task(task,{"events":[event]*5})["failure_probability"],6/7)
+
+    def test_risk_isolation_and_review(self):
+        from model_router import assess_task
+        result=assess_task({"category":"financial","spec":"refund rounding"},{"events":[{"profile":"api:high","status":"finish-length"}]*10})
+        self.assertEqual(result["observations"],0)
+        self.assertTrue(result["review_required"])
+
+    def test_decomposition_requires_contracts(self):
+        from model_router import propose_subtasks
+        task={"id":"CP-200","spec":"atomic database authentication"}
+        self.assertEqual(propose_subtasks(task,{})["status"],"needs-contracts")
+        task["parts"]=[{"id":"CP-201","spec":"validate","acceptance":"fixed validation test"},{"id":"CP-202","spec":"persist","acceptance":"fixed persistence test"}]
+        plan=propose_subtasks(task,{})
+        self.assertEqual(plan["status"],"review-required")
+        self.assertEqual(plan["tasks"][1]["depends_on"],["CP-201"])
+        self.assertTrue(plan["parent_acceptance_required"])
+
+    def test_decomposition_rejects_duplicate_or_missing_contract(self):
+        from model_router import propose_subtasks
+        part={"id":"CP-201","spec":"validate","acceptance":"fixed test"}
+        task={"id":"CP-200","spec":"atomic database authentication","parts":[part,part]}
+        with self.assertRaises(ValueError):
+            propose_subtasks(task,{})
+        task["parts"]=[part,{"id":"CP-202","spec":"persist"}]
+        with self.assertRaises(ValueError):
+            propose_subtasks(task,{})
+
 if __name__=="__main__":
     unittest.main()
