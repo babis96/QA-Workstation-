@@ -265,3 +265,32 @@ test('functional selector profiles and overrides are bounded',()=>{
  assert.throws(()=>browseSelectors('generic',{checkout:'#submit'}),/QBE_INVALID_BROWSE_SELECTORS/);
  assert.throws(()=>browseSelectors('generic',{search:''}),/QBE_INVALID_BROWSE_SELECTORS/);
 });
+
+for(const [platform,search,filter] of [
+ ['generic','<input type="search">','<select name="filter">'],
+ ['Shopify','<form action="/search"><input></form>','<facet-filters-form><select>'],
+ ['WooCommerce','<form class="woocommerce-product-search"><input></form>','<div class="woocommerce-widget-layered-nav"><select>'],
+ ['Magento','<input id="search">','<div class="filter-options"><select>'],
+ ['PrestaShop','<div id="search_widget"><input></div>','<div id="search_filters"><select>']
+]){
+ test('functional guarded platform fixture '+platform,{timeout:90000},async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'platform-browse-'));
+ const hits=[];
+ const server=createServer((req,res)=>{
+ hits.push([req.method,req.url]);res.setHeader('content-type','text/html');
+ res.end(search+filter+'<option value="">All</option><option value="red">Red</option></select><a href="/product/demo">Product</a><div data-qa-results>Product details</div><script>document.querySelector("input").addEventListener("input",e=>document.querySelector("[data-qa-results]").textContent=e.target.value==="shoe"?"Shoe":"No results");document.querySelector("select").addEventListener("change",e=>document.querySelector("[data-qa-results]").textContent=e.target.value==="red"?"Red shoe":"All");</script>');
+ });
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ const origin='http://127.0.0.1:'+server.address().port;
+ try{
+ for(const negative of [false,true]){
+ const policyPath=join(dir,'policy.json');
+ writeFileSync(policyPath,JSON.stringify({storePath:join(dir,negative?'negative.sqlite':'positive.sqlite'),scope:{tenantId:'tenant',orderId:'order',runId:'run'},request:{requests:20,bytes:1000000,costCents:0,freeVerified:true},limits:{requests:20,bytes:1000000,active:1},browseOracle:{origin,platform,checks:[{id:'search',path:'/shop',value:'shoe',expectedText:negative?'Wrong':'Shoe'},{id:'filters',path:'/shop',value:'red',expectedText:negative?'Wrong':'Red shoe'},{id:'product',path:'/product/demo',expectedText:negative?'Wrong':'Product details'}]}}));
+ const result=await exec(process.execPath,['scripts/discover-site.mjs',origin,'--competitive-json','--execute-journey','browse'],{env:{...process.env,QBE_LOCAL_POLICY:policyPath},timeout:60000});
+ const report=JSON.parse(result.stdout);
+ assert.deepEqual(report.journeyExecution.functionalChecks.map(c=>c.status),Array(3).fill(negative?'failed':'passed'));
+ }
+ assert.ok(hits.every(([method])=>method==='GET'||method==='HEAD'));
+ }finally{await new Promise(resolve=>{server.close(resolve);server.closeAllConnections();});rmSync(dir,{recursive:true,force:true});}
+ });
+}
