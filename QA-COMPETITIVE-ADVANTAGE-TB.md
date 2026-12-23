@@ -41,3 +41,7 @@ Status: proposed; implementation starts with isolated coverage ledger. No main, 
 
 ## Release gates
 Run Node unit contracts locally, then existing regression suite and guarded Playwright fixture tests. No CI dispatch until zero-cost eligibility and workflow side effects verified. Every new feature requires healthy and injected-fault cases, actual logs, and rollback instructions. No coverage claims based on planned tests. Target metrics are hypotheses, not current results. Real devices and real customer delivery remain unverified. Human approval required for scope, business oracles, ambiguous selectors, findings and delivery.
+
+
+## Certification record
+TB-007 and TB-008: PASS for synthetic local fixture scope, CI 51248646705; artifact 17626994283 visually inspected, 1/1 executed, no undefined, financial mismatch visible. No real payment or customer execution.
