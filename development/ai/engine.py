@@ -116,9 +116,29 @@ def persist_reservation(path, env, candidate=None):
     except (subprocess.SubprocessError, OSError):
         raise Stop("reservation-publication-failed") from None
 
+def journal_transition(state, path, env, tid, stage, **fields):
+    journal = state.setdefault("inference_journal", {})
+    previous = journal.get(tid, {})
+    allowed = {"reserved": {"submitted"}, "submitted": {"received", "failed"},
+               "received": {"validated", "failed"}, "validated": {"accepted", "failed"},
+               "accepted": set(), "failed": {"reserved"}}
+    old = previous.get("stage")
+    if (old is None and stage != "reserved") or (old is not None and stage not in allowed[old]):
+        raise Stop("invalid-journal-transition")
+    row = {} if stage == "reserved" else dict(previous)
+    row.update(fields, stage=stage)
+    journal[tid] = row
+    save(path,state)
+    persist_reservation(path,env)
+
 def infer(name, task, feedback, state, state_path, env=os.environ, transport=request, *, diversify=False):
     if not eligible(name, state, env, now()):
         raise Stop("provider-budget-or-policy-blocked")
+    existing = state.get("inference_journal", {}).get(task["id"], {})
+    if existing.get("stage") in {"reserved","submitted"}:
+        raise Stop("uncertain-inference-review-required")
+    if existing.get("stage") in {"received","validated"}:
+        return existing["model"], existing["source"]
     base, keyname, _ = PROVIDERS[name]
     key = env.get(keyname) if keyname else None
     if name in ("kilo", "openrouter"):
@@ -154,8 +174,7 @@ def infer(name, task, feedback, state, state_path, env=os.environ, transport=req
     calls = state.setdefault("calls", {}).setdefault(name, [])
     calls[:] = [t for t in calls if instant - t < 86400]
     calls.append(instant)
-    save(state_path, state)
-    persist_reservation(state_path, env)
+    journal_transition(state,state_path,env,task["id"],"reserved",model=model,provider=name)
     from model_router import compact_repair_feedback
     feedback = compact_repair_feedback(task["id"], state, feedback)
     payload = {
@@ -177,6 +196,7 @@ def infer(name, task, feedback, state, state_path, env=os.environ, transport=req
             payload["messages"][1]["content"] += "\nReturn only the implementation, not explanations or tests. Keep it short. Your module must satisfy these fixed tests:\n" + acceptance.read_text(encoding="utf-8")[:5000]
     if name == "openrouter":
         payload["provider"] = {"allow_fallbacks": False, "max_price": {"prompt": 0, "completion": 0, "request": 0}}
+    journal_transition(state,state_path,env,task["id"],"submitted")
     response = transport(base + "/chat/completions", key, payload)
     if not isinstance(response, dict) or response.get("error"):
         raise Stop("provider-response-error", model)
@@ -189,6 +209,7 @@ def infer(name, task, feedback, state, state_path, env=os.environ, transport=req
     content = choice["message"]["content"]
     if not isinstance(content, str) or not content.strip():
         raise Stop("invalid-content", model)
+    journal_transition(state,state_path,env,task["id"],"received",source=content)
     return model, content
 
 ALLOWED_IMPORTS = {"hashlib", "json", "unicodedata", "re", "datetime", "collections", "typing", "dataclasses", "math"}
@@ -461,6 +482,8 @@ def _run_locked(root, env, transport, tester):
                                    diversify=diversify)
                 event["model"] = model
                 code = validate(raw)
+                if state.get("inference_journal",{}).get(tid,{}).get("stage") == "received":
+                    journal_transition(state,state_path,env,tid,"validated")
                 if not tester(code, tid, root):
                     raise Stop("candidate-failed-isolated-qa")
                 path = root / "candidates" / (tid + ".py.txt")
@@ -509,6 +532,10 @@ def _run_locked(root, env, transport, tester):
             rebuild_stats(state)
             state.setdefault("events", []).append(event)
             state["events"] = state["events"][-100:]
+            row = state.get("inference_journal",{}).get(tid)
+            if row and row.get("stage") in {"received","validated"}:
+                row["stage"] = "accepted" if event["status"] == "candidate-pass" else "failed"
+                row.pop("source",None)
             save(state_path, state)
             if event["status"] == "candidate-pass":
                 persist_reservation(state_path, env, path)
