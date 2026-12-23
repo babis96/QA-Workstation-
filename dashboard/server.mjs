@@ -1,3 +1,4 @@
+import {saveOnboarding,loadOnboarding} from '../lib/competitive-onboarding-store.mjs';
 import {loadRevision,compareRevisions} from '../lib/competitive-retest.mjs';
 import {developerHandoff} from '../lib/competitive-handoff.mjs';
 import {listVerifiedScreenshots} from '../lib/competitive-exploratory-evidence.mjs';
@@ -142,6 +143,22 @@ const server = http.createServer((req, res) => {
     if(!storage||!path.isAbsolute(storage))return json(res,503,{error:'PRIVATE_STORAGE_NOT_CONFIGURED'});
     try{const scope={tenantId,orderId};return json(res,200,{baseline,current,rows:compareRevisions(loadRevision(storage,scope,baseline),loadRevision(storage,scope,current))});}
     catch{return json(res,404,{error:'RETEST_REVISION_UNAVAILABLE'});}
+  }
+  const onboardingMatch=url.pathname.match(/^\/api\/clients\/([^/]+)\/onboarding-drafts$/);
+  if(onboardingMatch){
+    const tenantId=onboardingMatch[1],orderId=url.searchParams.get('orderId');
+    if(![tenantId,orderId].every(v=>typeof v==='string'&&/^[a-z0-9][a-z0-9_-]{0,63}$/.test(v)))return json(res,400,{error:'INVALID_SCOPE'});
+    if(!['127.0.0.1','::1','::ffff:127.0.0.1'].includes(req.socket.remoteAddress)||! /^(127\.0\.0\.1|localhost)(:\d+)?$/.test(req.headers.host||'')||req.headers['sec-fetch-site']!=='same-origin')return json(res,403,{error:'LOCAL_SAME_ORIGIN_REQUIRED'});
+    if(!fs.existsSync(path.join(engDir,tenantId,'client-config.json')))return json(res,404,{error:'client_not_found'});
+    const root=process.env.QA_ONBOARDING_ROOT,scope={tenantId,orderId};
+    if(!root||!path.isAbsolute(root))return json(res,503,{error:'PRIVATE_STORAGE_NOT_CONFIGURED'});
+    res.setHeader('Cache-Control','no-store');
+    if(req.method==='GET'){try{return json(res,200,{drafts:loadOnboarding(root,scope)});}catch{return json(res,400,{error:'DRAFT_READ_FAILED'});}}
+    if(req.method!=='POST'||req.headers.origin!=='http://'+req.headers.host||req.headers['content-type']?.split(';')[0]!=='application/json')return json(res,403,{error:'SAME_ORIGIN_JSON_REQUIRED'});
+    let size=0,chunks=[],rejected=false;
+    req.on('data',c=>{if(rejected)return;size+=c.length;if(size>50000){rejected=true;chunks=[];return json(res,413,{error:'REQUEST_TOO_LARGE'});}chunks.push(c);});
+    req.on('end',()=>{if(rejected)return;try{return json(res,201,saveOnboarding(root,scope,JSON.parse(Buffer.concat(chunks).toString('utf8'))));}catch{return json(res,400,{error:'DRAFT_SAVE_FAILED'});}});
+    return;
   }
   const exploratoryMatch = url.pathname.match(/^\/api\/clients\/([^/]+)\/exploratory$/);
   if (exploratoryMatch) {
