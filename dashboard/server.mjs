@@ -1,3 +1,4 @@
+import {saveScreenshot,readScreenshot} from '../lib/competitive-exploratory-evidence.mjs';
 import {saveExploratory,loadExploratory} from '../lib/competitive-exploratory-store.mjs';
 import crypto from 'node:crypto';
 import { recordManualQa } from '../scripts/record-manual-qa.mjs';
@@ -139,6 +140,19 @@ const server = http.createServer((req, res) => {
     // Local operator endpoint only; never expose through a public proxy.
     if (!['127.0.0.1','::1','::ffff:127.0.0.1'].includes(req.socket.remoteAddress) || !/^(127\.0\.0\.1|localhost)(:\d+)?$/.test(req.headers.host || '')) return json(res,403,{error:'LOCAL_OPERATOR_REQUIRED'});
     const scope = {tenantId:slug,orderId,runId};
+    const recordId=url.searchParams.get('recordId'), evidenceId=url.searchParams.get('evidenceId');
+    if(recordId){
+      if(req.method==='GET' && evidenceId){
+        try{const {bytes}=readScreenshot(privateRoot,scope,recordId,evidenceId);res.writeHead(200,{'content-type':'image/png','X-Content-Type-Options':'nosniff','content-disposition':'attachment; filename="evidence.png"'});return res.end(bytes);}
+        catch{return json(res,404,{error:'EVIDENCE_UNAVAILABLE'});}
+      }
+      if(req.method!=='POST'||evidenceId)return json(res,405,{error:'METHOD_NOT_ALLOWED'});
+      if(req.headers.origin!=='http://'+req.headers.host||req.headers['content-type']!=='image/png')return json(res,403,{error:'SAME_ORIGIN_PNG_REQUIRED'});
+      let size=0,chunks=[],rejected=false;
+      req.on('data',chunk=>{if(rejected)return;size+=chunk.length;if(size>5*1024*1024){rejected=true;chunks=[];return json(res,413,{error:'EVIDENCE_TOO_LARGE'});}chunks.push(chunk);});
+      req.on('end',()=>{if(rejected)return;try{return json(res,201,saveScreenshot(privateRoot,scope,recordId,Buffer.concat(chunks)));}catch{return json(res,400,{error:'EVIDENCE_SAVE_FAILED'});}});
+      return;
+    }
     if (req.method === 'GET') {
       try { return json(res,200,{records:loadExploratory(privateRoot,scope)}); }
       catch { return json(res,500,{error:'EXPLORATORY_READ_FAILED'}); }
