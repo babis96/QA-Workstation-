@@ -6,7 +6,7 @@ import {execFileSync} from 'node:child_process';
 test('legacy inventory enumerates tracked tests and maps local dependencies',()=>{
  const files=execFileSync('git',['ls-files','-z'],{encoding:'utf8'}).split('\0').filter(Boolean);
  const source=new Set(files.filter(p=>/\.(mjs|cjs|js|ts)$/.test(p)));
- const tests=files.filter(p=>/^tests\//.test(p)&&/\.(test|spec)\.(mjs|cjs|js|ts)$/.test(p)&&!p.includes('/competitive-'));
+ const tests=files.filter(p=>(/^tests\//.test(p)&&/\.(test|spec)\.(mjs|cjs|js|ts)$/.test(p)&&!p.includes('/competitive-'))||/^scripts\/check-competitive-legacy-.*\.test\.mjs$/.test(p));
  const mapping={};
  for(const t of tests){
  const visited=new Set(),queue=[t];
