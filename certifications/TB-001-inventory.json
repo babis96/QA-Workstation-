@@ -1,178 +1,72 @@
 {
-  "commit": "25168c33b5c166dce73f0ae7f0e1a09190372d87",
-  "run": 51272534697,
-  "competitive": {
-    "modules": {
-      "lib/competitive-accessibility.mjs": [
-        "scripts/check-competitive-accessibility.test.mjs",
-        "scripts/check-competitive-discovery-live.test.mjs",
-        "tests/competitive-exploratory-benchmark-expanded.spec.mjs"
-      ],
-      "lib/competitive-adapters.mjs": [
-        "scripts/check-competitive-discovery-live.test.mjs"
-      ],
-      "lib/competitive-coverage.mjs": [
-        "scripts/check-competitive-coverage.test.mjs",
-        "tests/competitive-exploratory-benchmark.spec.mjs"
-      ],
-      "lib/competitive-discovery.mjs": [
-        "scripts/check-competitive-discovery-live.test.mjs",
-        "scripts/check-competitive-discovery.test.mjs",
-        "scripts/check-competitive-onboarding.test.mjs",
-        "tests/competitive-exploratory-api.spec.mjs",
-        "tests/competitive-exploratory-browser.spec.mjs",
-        "tests/competitive-exploratory-handoff.spec.mjs",
-        "tests/competitive-exploratory-onboarding-discovery.spec.mjs",
-        "tests/competitive-exploratory-onboarding.spec.mjs",
-        "tests/competitive-exploratory-retest-dashboard.spec.mjs"
-      ],
-      "lib/competitive-evidence.mjs": [
-        "scripts/check-competitive-evidence.test.mjs",
-        "tests/competitive-exploratory-api.spec.mjs",
-        "tests/competitive-exploratory-browser.spec.mjs",
-        "tests/competitive-exploratory-handoff.spec.mjs",
-        "tests/competitive-exploratory-onboarding.spec.mjs",
-        "tests/competitive-exploratory-retest-dashboard.spec.mjs"
-      ],
-      "lib/competitive-exploratory-evidence.mjs": [
-        "tests/competitive-exploratory-api.spec.mjs",
-        "tests/competitive-exploratory-browser.spec.mjs",
-        "tests/competitive-exploratory-evidence.spec.mjs",
-        "tests/competitive-exploratory-handoff.spec.mjs",
-        "tests/competitive-exploratory-onboarding.spec.mjs",
-        "tests/competitive-exploratory-retest-dashboard.spec.mjs"
-      ],
-      "lib/competitive-exploratory-form.mjs": [
-        "tests/competitive-exploratory-form.spec.mjs"
-      ],
-      "lib/competitive-exploratory-store.mjs": [
-        "tests/competitive-exploratory-api.spec.mjs",
-        "tests/competitive-exploratory-browser.spec.mjs",
-        "tests/competitive-exploratory-evidence.spec.mjs",
-        "tests/competitive-exploratory-handoff.spec.mjs",
-        "tests/competitive-exploratory-onboarding.spec.mjs",
-        "tests/competitive-exploratory-retest-dashboard.spec.mjs",
-        "tests/competitive-exploratory-store.spec.mjs"
-      ],
-      "lib/competitive-exploratory.mjs": [
-        "tests/competitive-exploratory-api.spec.mjs",
-        "tests/competitive-exploratory-browser.spec.mjs",
-        "tests/competitive-exploratory-evidence.spec.mjs",
-        "tests/competitive-exploratory-form.spec.mjs",
-        "tests/competitive-exploratory-handoff.spec.mjs",
-        "tests/competitive-exploratory-onboarding.spec.mjs",
-        "tests/competitive-exploratory-retest-dashboard.spec.mjs",
-        "tests/competitive-exploratory-store.spec.mjs"
-      ],
-      "lib/competitive-finance.mjs": [
-        "scripts/check-competitive-dashboard-browser.test.mjs",
-        "scripts/check-competitive-discovery-live.test.mjs",
-        "tests/competitive-exploratory-benchmark.spec.mjs"
-      ],
-      "lib/competitive-handoff.mjs": [
-        "tests/competitive-exploratory-api.spec.mjs",
-        "tests/competitive-exploratory-browser.spec.mjs",
-        "tests/competitive-exploratory-handoff.spec.mjs",
-        "tests/competitive-exploratory-onboarding.spec.mjs",
-        "tests/competitive-exploratory-retest-dashboard.spec.mjs"
-      ],
-      "lib/competitive-journeys.mjs": [
-        "scripts/check-competitive-discovery-live.test.mjs"
-      ],
-      "lib/competitive-localization.mjs": [
-        "scripts/check-competitive-localization.test.mjs",
-        "tests/competitive-exploratory-benchmark.spec.mjs"
-      ],
-      "lib/competitive-monitoring.mjs": [
-        "tests/competitive-exploratory-monitoring.spec.mjs"
-      ],
-      "lib/competitive-onboarding-discovery.mjs": [
-        "tests/competitive-exploratory-api.spec.mjs",
-        "tests/competitive-exploratory-browser.spec.mjs",
-        "tests/competitive-exploratory-handoff.spec.mjs",
-        "tests/competitive-exploratory-onboarding-discovery.spec.mjs",
-        "tests/competitive-exploratory-onboarding.spec.mjs",
-        "tests/competitive-exploratory-retest-dashboard.spec.mjs"
-      ],
-      "lib/competitive-onboarding-store.mjs": [
-        "tests/competitive-exploratory-api.spec.mjs",
-        "tests/competitive-exploratory-browser.spec.mjs",
-        "tests/competitive-exploratory-handoff.spec.mjs",
-        "tests/competitive-exploratory-onboarding.spec.mjs",
-        "tests/competitive-exploratory-retest-dashboard.spec.mjs"
-      ],
-      "lib/competitive-onboarding.mjs": [
-        "scripts/check-competitive-onboarding.test.mjs",
-        "tests/competitive-exploratory-api.spec.mjs",
-        "tests/competitive-exploratory-browser.spec.mjs",
-        "tests/competitive-exploratory-handoff.spec.mjs",
-        "tests/competitive-exploratory-onboarding-discovery.spec.mjs",
-        "tests/competitive-exploratory-onboarding.spec.mjs",
-        "tests/competitive-exploratory-retest-dashboard.spec.mjs"
-      ],
-      "lib/competitive-performance.mjs": [
-        "scripts/check-competitive-cls.test.mjs",
-        "scripts/check-competitive-performance.test.mjs",
-        "tests/competitive-exploratory-benchmark-expanded.spec.mjs"
-      ],
-      "lib/competitive-retest.mjs": [
-        "tests/competitive-exploratory-api.spec.mjs",
-        "tests/competitive-exploratory-browser.spec.mjs",
-        "tests/competitive-exploratory-handoff.spec.mjs",
-        "tests/competitive-exploratory-onboarding.spec.mjs",
-        "tests/competitive-exploratory-retest-dashboard.spec.mjs",
-        "tests/competitive-exploratory-retest.spec.mjs"
-      ],
-      "lib/competitive-selectors.mjs": [
-        "scripts/check-competitive-selectors.test.mjs"
-      ],
-      "lib/competitive-triage.mjs": [
-        "scripts/check-competitive-triage-holdout.test.mjs",
-        "scripts/check-competitive-triage.test.mjs"
-      ],
-      "lib/competitive-visual.mjs": [
-        "scripts/check-competitive-dashboard-browser.test.mjs",
-        "scripts/check-competitive-visual.test.mjs",
-        "tests/competitive-exploratory-benchmark-expanded.spec.mjs"
-      ]
-    },
-    "tests": [
-      "scripts/check-competitive-accessibility.test.mjs",
-      "scripts/check-competitive-cls.test.mjs",
-      "scripts/check-competitive-coverage.test.mjs",
-      "scripts/check-competitive-dashboard-browser.test.mjs",
-      "scripts/check-competitive-dashboard.test.mjs",
-      "scripts/check-competitive-discovery-live.test.mjs",
-      "scripts/check-competitive-discovery.test.mjs",
-      "scripts/check-competitive-evidence.test.mjs",
-      "scripts/check-competitive-inventory.test.mjs",
-      "scripts/check-competitive-legacy-inventory.test.mjs",
-      "scripts/check-competitive-localization.test.mjs",
-      "scripts/check-competitive-onboarding.test.mjs",
-      "scripts/check-competitive-performance.test.mjs",
-      "scripts/check-competitive-selectors.test.mjs",
-      "scripts/check-competitive-triage-holdout.test.mjs",
-      "scripts/check-competitive-triage.test.mjs",
-      "scripts/check-competitive-visual.test.mjs",
-      "tests/competitive-exploratory-api.spec.mjs",
-      "tests/competitive-exploratory-benchmark-expanded.spec.mjs",
-      "tests/competitive-exploratory-benchmark.spec.mjs",
-      "tests/competitive-exploratory-browser.spec.mjs",
-      "tests/competitive-exploratory-evidence.spec.mjs",
-      "tests/competitive-exploratory-form.spec.mjs",
-      "tests/competitive-exploratory-handoff.spec.mjs",
-      "tests/competitive-exploratory-monitoring.spec.mjs",
-      "tests/competitive-exploratory-onboarding-discovery.spec.mjs",
-      "tests/competitive-exploratory-onboarding.spec.mjs",
-      "tests/competitive-exploratory-purchase-pairs.spec.mjs",
-      "tests/competitive-exploratory-retest-browser.spec.mjs",
-      "tests/competitive-exploratory-retest-dashboard.spec.mjs",
-      "tests/competitive-exploratory-retest.spec.mjs",
-      "tests/competitive-exploratory-store.spec.mjs"
-    ]
+  "commit": "b05018d727757eb93ff13b080744ebf8eb27b93d",
+  "run": 51273667566,
+  "job": 158384257973,
+  "node": {
+    "passed": 142,
+    "failed": 0
+  },
+  "chromium": {
+    "passed": 24
   },
   "legacy": {
     "tests": {
+      "scripts/check-competitive-legacy-business.test.mjs": [
+        "lib/feed.cjs",
+        "lib/findings.cjs",
+        "lib/readiness.cjs",
+        "lib/service-kpi.cjs"
+      ],
+      "scripts/check-competitive-legacy-contracts.test.mjs": [
+        "lib/a11y-consent.cjs",
+        "lib/account-readiness.cjs",
+        "lib/analytics-guard.cjs",
+        "lib/api-contract.cjs"
+      ],
+      "scripts/check-competitive-legacy-final.test.mjs": [
+        "lib/client-scheduler.cjs",
+        "lib/evidence.cjs",
+        "lib/gate-report.cjs",
+        "lib/gate-runner.mjs",
+        "lib/notify.cjs",
+        "lib/pipeline-proof.mjs",
+        "lib/qbe-common-crawl.cjs",
+        "lib/qbe-delivery.cjs",
+        "lib/qbe-directory-import.cjs",
+        "lib/qbe-discovery-quality.cjs",
+        "lib/qbe-domain-intelligence.cjs",
+        "lib/qbe-execution-gateway.mjs",
+        "lib/qbe-http-archive.cjs",
+        "lib/qbe-lead-lifecycle.cjs",
+        "lib/qbe-lead-policy.cjs",
+        "lib/qbe-offer-draft.cjs",
+        "lib/qbe-order-fixture.cjs",
+        "lib/qbe-private-path.cjs",
+        "lib/qbe-product-contract.cjs",
+        "lib/qbe-reserved-runner.mjs",
+        "lib/qbe-selector-verification.mjs",
+        "lib/qbe-store.cjs",
+        "lib/visual-baseline.cjs"
+      ],
+      "scripts/check-competitive-legacy-inventory.test.mjs": [],
+      "scripts/check-competitive-legacy-isolation.test.mjs": [
+        "lib/client-portal.cjs",
+        "lib/client-secrets.cjs",
+        "lib/mail-guard.cjs",
+        "lib/prod-guard.cjs"
+      ],
+      "scripts/check-competitive-legacy-onboarding.test.mjs": [
+        "lib/onboarding/invitations.mjs",
+        "lib/onboarding/models.mjs",
+        "lib/onboarding/permission-guard.mjs",
+        "lib/ops-closure.cjs"
+      ],
+      "scripts/check-competitive-legacy-quality.test.mjs": [
+        "lib/assisted-triage.cjs",
+        "lib/health.cjs",
+        "lib/security-headers.cjs",
+        "lib/stability.cjs"
+      ],
       "tests/a11y-pages.spec.ts": [
         "lib/rules.cjs",
         "tests/checkout-contract.ts",
@@ -876,36 +770,198 @@
         "tests/sandbox.spec.ts"
       ]
     },
-    "unmapped": [
-      "lib/a11y-consent.cjs",
-      "lib/account-readiness.cjs",
-      "lib/analytics-guard.cjs",
-      "lib/api-contract.cjs",
-      "lib/assisted-triage.cjs",
-      "lib/client-portal.cjs",
-      "lib/client-secrets.cjs",
-      "lib/evidence.cjs",
-      "lib/feed.cjs",
-      "lib/findings.cjs",
-      "lib/gate-report.cjs",
-      "lib/gate-runner.mjs",
-      "lib/health.cjs",
-      "lib/mail-guard.cjs",
-      "lib/notify.cjs",
-      "lib/onboarding/invitations.mjs",
-      "lib/onboarding/models.mjs",
-      "lib/onboarding/permission-guard.mjs",
-      "lib/ops-closure.cjs",
-      "lib/pipeline-proof.mjs",
-      "lib/prod-guard.cjs",
-      "lib/qbe-reserved-runner.mjs",
-      "lib/qbe-selector-verification.mjs",
-      "lib/readiness.cjs",
-      "lib/security-headers.cjs",
-      "lib/service-kpi.cjs",
-      "lib/stability.cjs",
-      "lib/visual-baseline.cjs"
-    ],
+    "unmapped": [],
     "scope": "static dependencies, not execution evidence"
-  }
+  },
+  "competitive": {
+    "modules": {
+      "lib/competitive-accessibility.mjs": [
+        "scripts/check-competitive-accessibility.test.mjs",
+        "scripts/check-competitive-discovery-live.test.mjs",
+        "tests/competitive-exploratory-benchmark-expanded.spec.mjs"
+      ],
+      "lib/competitive-adapters.mjs": [
+        "scripts/check-competitive-discovery-live.test.mjs"
+      ],
+      "lib/competitive-coverage.mjs": [
+        "scripts/check-competitive-coverage.test.mjs",
+        "tests/competitive-exploratory-benchmark.spec.mjs"
+      ],
+      "lib/competitive-discovery.mjs": [
+        "scripts/check-competitive-discovery-live.test.mjs",
+        "scripts/check-competitive-discovery.test.mjs",
+        "scripts/check-competitive-onboarding-expiry.test.mjs",
+        "scripts/check-competitive-onboarding-review.test.mjs",
+        "scripts/check-competitive-onboarding.test.mjs",
+        "tests/competitive-exploratory-api.spec.mjs",
+        "tests/competitive-exploratory-browser.spec.mjs",
+        "tests/competitive-exploratory-handoff.spec.mjs",
+        "tests/competitive-exploratory-onboarding-discovery.spec.mjs",
+        "tests/competitive-exploratory-onboarding.spec.mjs",
+        "tests/competitive-exploratory-retest-dashboard.spec.mjs"
+      ],
+      "lib/competitive-evidence.mjs": [
+        "scripts/check-competitive-evidence.test.mjs",
+        "tests/competitive-exploratory-api.spec.mjs",
+        "tests/competitive-exploratory-browser.spec.mjs",
+        "tests/competitive-exploratory-handoff.spec.mjs",
+        "tests/competitive-exploratory-onboarding.spec.mjs",
+        "tests/competitive-exploratory-retest-dashboard.spec.mjs"
+      ],
+      "lib/competitive-exploratory-evidence.mjs": [
+        "tests/competitive-exploratory-api.spec.mjs",
+        "tests/competitive-exploratory-browser.spec.mjs",
+        "tests/competitive-exploratory-evidence.spec.mjs",
+        "tests/competitive-exploratory-handoff.spec.mjs",
+        "tests/competitive-exploratory-onboarding.spec.mjs",
+        "tests/competitive-exploratory-retest-dashboard.spec.mjs"
+      ],
+      "lib/competitive-exploratory-form.mjs": [
+        "tests/competitive-exploratory-form.spec.mjs"
+      ],
+      "lib/competitive-exploratory-store.mjs": [
+        "tests/competitive-exploratory-api.spec.mjs",
+        "tests/competitive-exploratory-browser.spec.mjs",
+        "tests/competitive-exploratory-evidence.spec.mjs",
+        "tests/competitive-exploratory-handoff.spec.mjs",
+        "tests/competitive-exploratory-onboarding.spec.mjs",
+        "tests/competitive-exploratory-retest-dashboard.spec.mjs",
+        "tests/competitive-exploratory-store.spec.mjs"
+      ],
+      "lib/competitive-exploratory.mjs": [
+        "tests/competitive-exploratory-api.spec.mjs",
+        "tests/competitive-exploratory-browser.spec.mjs",
+        "tests/competitive-exploratory-evidence.spec.mjs",
+        "tests/competitive-exploratory-form.spec.mjs",
+        "tests/competitive-exploratory-handoff.spec.mjs",
+        "tests/competitive-exploratory-onboarding.spec.mjs",
+        "tests/competitive-exploratory-retest-dashboard.spec.mjs",
+        "tests/competitive-exploratory-store.spec.mjs"
+      ],
+      "lib/competitive-finance.mjs": [
+        "scripts/check-competitive-dashboard-browser.test.mjs",
+        "scripts/check-competitive-discovery-live.test.mjs",
+        "tests/competitive-exploratory-benchmark.spec.mjs"
+      ],
+      "lib/competitive-handoff.mjs": [
+        "tests/competitive-exploratory-api.spec.mjs",
+        "tests/competitive-exploratory-browser.spec.mjs",
+        "tests/competitive-exploratory-handoff.spec.mjs",
+        "tests/competitive-exploratory-onboarding.spec.mjs",
+        "tests/competitive-exploratory-retest-dashboard.spec.mjs"
+      ],
+      "lib/competitive-journeys.mjs": [
+        "scripts/check-competitive-discovery-live.test.mjs"
+      ],
+      "lib/competitive-localization.mjs": [
+        "scripts/check-competitive-localization.test.mjs",
+        "tests/competitive-exploratory-benchmark.spec.mjs"
+      ],
+      "lib/competitive-monitoring.mjs": [
+        "tests/competitive-exploratory-monitoring.spec.mjs"
+      ],
+      "lib/competitive-onboarding-discovery.mjs": [
+        "tests/competitive-exploratory-api.spec.mjs",
+        "tests/competitive-exploratory-browser.spec.mjs",
+        "tests/competitive-exploratory-handoff.spec.mjs",
+        "tests/competitive-exploratory-onboarding-discovery.spec.mjs",
+        "tests/competitive-exploratory-onboarding.spec.mjs",
+        "tests/competitive-exploratory-retest-dashboard.spec.mjs"
+      ],
+      "lib/competitive-onboarding-review.mjs": [
+        "scripts/check-competitive-onboarding-review.test.mjs",
+        "tests/competitive-exploratory-api.spec.mjs",
+        "tests/competitive-exploratory-browser.spec.mjs",
+        "tests/competitive-exploratory-handoff.spec.mjs",
+        "tests/competitive-exploratory-onboarding.spec.mjs",
+        "tests/competitive-exploratory-retest-dashboard.spec.mjs"
+      ],
+      "lib/competitive-onboarding-store.mjs": [
+        "tests/competitive-exploratory-api.spec.mjs",
+        "tests/competitive-exploratory-browser.spec.mjs",
+        "tests/competitive-exploratory-handoff.spec.mjs",
+        "tests/competitive-exploratory-onboarding.spec.mjs",
+        "tests/competitive-exploratory-retest-dashboard.spec.mjs"
+      ],
+      "lib/competitive-onboarding.mjs": [
+        "scripts/check-competitive-onboarding-expiry.test.mjs",
+        "scripts/check-competitive-onboarding-review.test.mjs",
+        "scripts/check-competitive-onboarding.test.mjs",
+        "tests/competitive-exploratory-api.spec.mjs",
+        "tests/competitive-exploratory-browser.spec.mjs",
+        "tests/competitive-exploratory-handoff.spec.mjs",
+        "tests/competitive-exploratory-onboarding-discovery.spec.mjs",
+        "tests/competitive-exploratory-onboarding.spec.mjs",
+        "tests/competitive-exploratory-retest-dashboard.spec.mjs"
+      ],
+      "lib/competitive-performance.mjs": [
+        "scripts/check-competitive-cls.test.mjs",
+        "scripts/check-competitive-performance.test.mjs",
+        "tests/competitive-exploratory-benchmark-expanded.spec.mjs"
+      ],
+      "lib/competitive-retest.mjs": [
+        "tests/competitive-exploratory-api.spec.mjs",
+        "tests/competitive-exploratory-browser.spec.mjs",
+        "tests/competitive-exploratory-handoff.spec.mjs",
+        "tests/competitive-exploratory-onboarding.spec.mjs",
+        "tests/competitive-exploratory-retest-dashboard.spec.mjs",
+        "tests/competitive-exploratory-retest.spec.mjs"
+      ],
+      "lib/competitive-selectors.mjs": [
+        "scripts/check-competitive-selectors.test.mjs"
+      ],
+      "lib/competitive-triage.mjs": [
+        "scripts/check-competitive-triage-holdout.test.mjs",
+        "scripts/check-competitive-triage.test.mjs"
+      ],
+      "lib/competitive-visual.mjs": [
+        "scripts/check-competitive-dashboard-browser.test.mjs",
+        "scripts/check-competitive-visual.test.mjs",
+        "tests/competitive-exploratory-benchmark-expanded.spec.mjs"
+      ]
+    },
+    "tests": [
+      "scripts/check-competitive-accessibility.test.mjs",
+      "scripts/check-competitive-cls.test.mjs",
+      "scripts/check-competitive-coverage.test.mjs",
+      "scripts/check-competitive-dashboard-browser.test.mjs",
+      "scripts/check-competitive-dashboard.test.mjs",
+      "scripts/check-competitive-discovery-live.test.mjs",
+      "scripts/check-competitive-discovery.test.mjs",
+      "scripts/check-competitive-evidence.test.mjs",
+      "scripts/check-competitive-inventory.test.mjs",
+      "scripts/check-competitive-legacy-business.test.mjs",
+      "scripts/check-competitive-legacy-contracts.test.mjs",
+      "scripts/check-competitive-legacy-final.test.mjs",
+      "scripts/check-competitive-legacy-inventory.test.mjs",
+      "scripts/check-competitive-legacy-isolation.test.mjs",
+      "scripts/check-competitive-legacy-onboarding.test.mjs",
+      "scripts/check-competitive-legacy-quality.test.mjs",
+      "scripts/check-competitive-localization.test.mjs",
+      "scripts/check-competitive-onboarding-expiry.test.mjs",
+      "scripts/check-competitive-onboarding-review.test.mjs",
+      "scripts/check-competitive-onboarding.test.mjs",
+      "scripts/check-competitive-performance.test.mjs",
+      "scripts/check-competitive-selectors.test.mjs",
+      "scripts/check-competitive-triage-holdout.test.mjs",
+      "scripts/check-competitive-triage.test.mjs",
+      "scripts/check-competitive-visual.test.mjs",
+      "tests/competitive-exploratory-api.spec.mjs",
+      "tests/competitive-exploratory-benchmark-expanded.spec.mjs",
+      "tests/competitive-exploratory-benchmark.spec.mjs",
+      "tests/competitive-exploratory-browser.spec.mjs",
+      "tests/competitive-exploratory-evidence.spec.mjs",
+      "tests/competitive-exploratory-form.spec.mjs",
+      "tests/competitive-exploratory-handoff.spec.mjs",
+      "tests/competitive-exploratory-monitoring.spec.mjs",
+      "tests/competitive-exploratory-onboarding-discovery.spec.mjs",
+      "tests/competitive-exploratory-onboarding.spec.mjs",
+      "tests/competitive-exploratory-purchase-pairs.spec.mjs",
+      "tests/competitive-exploratory-retest-browser.spec.mjs",
+      "tests/competitive-exploratory-retest-dashboard.spec.mjs",
+      "tests/competitive-exploratory-retest.spec.mjs",
+      "tests/competitive-exploratory-store.spec.mjs"
+    ]
+  },
+  "scope": "Static dependency inventory plus executed unified regression suite; not exhaustive branch coverage or execution of all 87 mapped test files."
 }
