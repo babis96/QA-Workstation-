@@ -244,7 +244,7 @@ test('functional browse uses real search and filter controls and detects wrong o
  try{
  for(const negative of [false,true]){
  const policyPath=join(dir,'policy.json');
- writeFileSync(policyPath,JSON.stringify({storePath:join(dir,negative?'negative.sqlite':'positive.sqlite'),scope:{tenantId:'tenant',orderId:'order',runId:'run'},request:{requests:20,bytes:1000000,costCents:0,freeVerified:true},limits:{requests:20,bytes:1000000,active:1},browseOracle:{origin,checks:[{id:'search',path:'/shop',value:'shoe',expectedText:negative?'Wrong':'Shoe'},{id:'filters',path:'/shop',value:'red',expectedText:'Red shoe'},{id:'product',path:'/product/demo',expectedText:'Product details'}]}}));
+ writeFileSync(policyPath,JSON.stringify({storePath:join(dir,negative?'negative.sqlite':'positive.sqlite'),scope:{tenantId:'tenant',orderId:'order',runId:'run'},request:{requests:20,bytes:1000000,costCents:0,freeVerified:true},limits:{requests:20,bytes:1000000,active:1},browseOracle:{origin,platform:'generic',selectors:{search:'input[type=search]',filters:'select[name=filter]',results:'[data-qa-results]'},checks:[{id:'search',path:'/shop',value:'shoe',expectedText:negative?'Wrong':'Shoe'},{id:'filters',path:'/shop',value:'red',expectedText:'Red shoe'},{id:'product',path:'/product/demo',expectedText:'Product details'}]}}));
  const result=await exec(process.execPath,['scripts/discover-site.mjs',origin,'--competitive-json','--execute-journey','browse'],{env:{...process.env,QBE_LOCAL_POLICY:policyPath},timeout:60000});
  const report=JSON.parse(result.stdout);
  assert.equal(report.journeyExecution.functionalAssertions,true);
@@ -252,4 +252,16 @@ test('functional browse uses real search and filter controls and detects wrong o
  }
  assert.ok(hits.every(([method])=>method==='GET'||method==='HEAD'));
  }finally{await new Promise(resolve=>{server.close(resolve);server.closeAllConnections();});rmSync(dir,{recursive:true,force:true});}
+});
+
+import {browseSelectors} from '../lib/competitive-adapters.mjs';
+test('functional selector profiles and overrides are bounded',()=>{
+ for(const platform of ['generic','Shopify','WooCommerce','Magento','PrestaShop']){
+ const profile=browseSelectors(platform);
+ assert.ok(profile.search&&profile.filters&&profile.results);
+ assert.equal(browseSelectors(platform,{results:'#custom'}).results,'#custom');
+ }
+ assert.throws(()=>browseSelectors('unknown'),/QBE_INVALID_BROWSE_SELECTORS/);
+ assert.throws(()=>browseSelectors('generic',{checkout:'#submit'}),/QBE_INVALID_BROWSE_SELECTORS/);
+ assert.throws(()=>browseSelectors('generic',{search:''}),/QBE_INVALID_BROWSE_SELECTORS/);
 });
