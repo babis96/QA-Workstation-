@@ -467,3 +467,31 @@ test('cross-browser accessibility and navigation budgets detect injected defects
  if(artifactDir){fs.mkdirSync(artifactDir,{recursive:true});fs.copyFileSync(path.join(dir,'docs/report.pdf'),path.join(artifactDir,'accessibility-performance-report.pdf'));fs.writeFileSync(path.join(artifactDir,'accessibility-performance-evidence.json'),JSON.stringify({scope:'synthetic',evidence,results},null,2));}
  }finally{fs.rmSync(dir,{recursive:true,force:true});}
 });
+
+import {repeatNavigation,verifyKeyboard} from './browser-quality.mjs';
+test('repeat navigation records lab metrics and keyboard detects skipped focus target',async()=>{
+ const server=http.createServer((req,res)=>{res.setHeader('content-type','text/html');res.end('<!doctype html><html lang="en"><title>Keyboard fixture</title><main><h1>Shop</h1><button id="search">Search</button><button id="cart">Cart</button><button id="checkout">Checkout</button></main></html>');});
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ const origin='http://127.0.0.1:'+server.address().port;
+ const evidence=[];
+ try{
+ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
+ const browser=await engine.launch();
+ try{
+ const page=await browser.newPage({serviceWorkers:'block'});
+ await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+ const timing=await repeatNavigation(page,origin,3);
+ assert.equal(timing.samples.length,3);
+ assert.ok(Number.isFinite(timing.median.ttfbMs)&&timing.median.ttfbMs>=0);
+ assert.ok(Number.isFinite(timing.median.loadMs)&&timing.median.loadMs>=0);
+ assert.equal(timing.median.inpMs,null);
+ const healthy=await verifyKeyboard(page,['search','cart','checkout']);assert.equal(healthy.pass,true);
+ await page.reload();await page.locator('#cart').evaluate(el=>el.tabIndex=-1);
+ const faulty=await verifyKeyboard(page,['search','cart','checkout']);assert.equal(faulty.pass,false);assert.equal(faulty.observed[1],'checkout');
+ evidence.push({browser:name,timing,healthy,faulty});
+ }finally{await browser.close();}
+ }
+ }finally{await new Promise(resolve=>server.close(resolve));}
+ const artifactDir=process.env.QA_SYNTHETIC_ARTIFACT_DIR;
+ if(artifactDir){fs.mkdirSync(artifactDir,{recursive:true});fs.writeFileSync(path.join(artifactDir,'browser-quality-evidence.json'),JSON.stringify({scope:'synthetic',evidence},null,2));}
+});
