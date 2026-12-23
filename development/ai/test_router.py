@@ -1,0 +1,26 @@
+import unittest
+from model_router import rank_for_task, compact_repair_feedback
+
+class RouterTests(unittest.TestCase):
+    def setUp(self):
+        self.state={"repairs":{"CP-102":{"model":"ultra","checks":["Tests.test_roles"]}},
+          "events":[{"task":"CP-102","model":"lightning","status":"finish-length"},
+                    {"task":"CP-102","model":"super-vl","status":"finish-length"}]}
+    def test_truncated_models_demoted(self):
+        self.assertEqual(rank_for_task(["lightning","super-vl","ultra","fresh"],self.state,"CP-102")[:2],["fresh","ultra"])
+    def test_compact(self):
+        prompt=compact_repair_feedback("CP-102",self.state,"previous source "*1000)
+        self.assertIn("Tests.test_roles",prompt)
+        self.assertNotIn("previous source",prompt)
+        self.assertLess(len(prompt),300)
+    def test_other_task_unchanged(self):
+        self.assertEqual(compact_repair_feedback("CP-103",self.state,"original"),"original")
+    def test_no_state_mutation(self):
+        import copy
+        old=copy.deepcopy(self.state)
+        rank_for_task(["ultra","lightning"],self.state,"CP-102")
+        compact_repair_feedback("CP-102",self.state,"source")
+        self.assertEqual(old,self.state)
+
+if __name__=="__main__":
+    unittest.main()
