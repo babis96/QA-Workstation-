@@ -176,7 +176,16 @@ if (process.env.QA_APPROVED_COVERAGE_FILE) {
   const observations = coverage.filter(c => c.identity).map(c => ({id:c.identity,project:c.project,status:c.status === 'unexpected' || c.status === 'flaky' ? 'failed' : c.status === 'expected' && passed.has(c.identity) ? 'passed' : c.status === 'skipped' ? 'skipped' : 'blocked'}));
   competitiveCoverage = coverageLedger(approved.requirements, observations);
 }
-const data = { competitiveCoverage, schemaVersion: 2, pricing, roadmap: client ? undefined : roadmap, roadmapEvidence: client ? undefined : {commit:'86898411ed69f3494ab2f3f213dedaa76eee570f', run:50445828075, crm:'Τοπικό sandbox CRM και read-only API: επαληθευμένα fixtures, όχι πραγματικός πάροχος'}, runKey, manual, client, coverage, errors: (r.errors || []).map(e => strip(e.message || e.stack || '').slice(0, 500)), history: hist, failures, warns: [...new Set(warns)], repo: process.env.GITHUB_REPOSITORY || '' };
+let financialDiscrepancies = null;
+if(process.env.QA_FINANCIAL_FILE){
+ const evidence=JSON.parse(fs.readFileSync(process.env.QA_FINANCIAL_FILE,'utf8'));
+ if(!client||evidence.site!==client||evidence.runKey!==runKey||!Array.isArray(evidence.rows))throw Error('FINANCIAL_SCOPE_MISMATCH');
+ financialDiscrepancies=evidence.rows.map(row=>{
+ if(!['ui','api'].includes(row.source)||!['subtotalMinor','discountMinor','shippingMinor','taxMinor','totalMinor'].includes(row.field)||!Number.isSafeInteger(row.expected)||!Number.isSafeInteger(row.actual)||row.expected<0||row.actual<0||row.expected===row.actual)throw Error('INVALID_FINANCIAL_EVIDENCE');
+ return {source:row.source,field:row.field,expected:row.expected,actual:row.actual};
+ });
+}
+const data = { financialDiscrepancies, competitiveCoverage, schemaVersion: 2, pricing, roadmap: client ? undefined : roadmap, roadmapEvidence: client ? undefined : {commit:'86898411ed69f3494ab2f3f213dedaa76eee570f', run:50445828075, crm:'Τοπικό sandbox CRM και read-only API: επαληθευμένα fixtures, όχι πραγματικός πάροχος'}, runKey, manual, client, coverage, errors: (r.errors || []).map(e => strip(e.message || e.stack || '').slice(0, 500)), history: hist, failures, warns: [...new Set(warns)], repo: process.env.GITHUB_REPOSITORY || '' };
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
 const html = fs.readFileSync('dashboard.template.html', 'utf8').split('__DATA__').join(json);
 for (const [file, body] of [['docs/index.html', html], ['docs/history.json', JSON.stringify(hist)]]) {
