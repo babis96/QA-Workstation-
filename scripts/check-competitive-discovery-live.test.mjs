@@ -310,3 +310,33 @@ test('financial invalid amounts and simulated refund boundaries',()=>{
  assert.deepEqual(simulateRefund(1000,200,800),{simulated:true,refundMinor:800,remainingMinor:0});
  assert.throws(()=>simulateRefund(1000,200,801),/REFUND_EXCEEDS_REMAINING/);
 });
+
+test('financial policy changes shipping and tax explicitly',()=>{
+ const base={currency:'EUR',precision:2,lines:[{unitMinor:5000,quantity:1}],couponMinor:1,shippingMinor:500,freeShippingThresholdMinor:5000,taxBps:2000};
+ assert.equal(financialOracle({...base,thresholdBasis:'before-discount'}).shippingMinor,0);
+ assert.equal(financialOracle({...base,taxShipping:true}).taxMinor,1100);
+ const half={currency:'EUR',precision:2,lines:[{unitMinor:5,quantity:1}],taxBps:1000};
+ assert.equal(financialOracle(half).taxMinor,1);
+ assert.equal(financialOracle({...half,rounding:'half-even'}).taxMinor,0);
+});
+test('guarded Chromium financial UI and API fixture detects injected mismatch',{timeout:30000},async()=>{
+ const expected=financialOracle({currency:'EUR',precision:2,lines:[{unitMinor:4999,quantity:1}],shippingMinor:500,freeShippingThresholdMinor:5000});
+ const server=createServer((req,res)=>{
+ if(req.url==='/api'){res.setHeader('content-type','application/json');res.end(JSON.stringify(expected));return;}
+ res.setHeader('content-type','text/html');
+ res.end('<div id="financial">'+JSON.stringify({...expected,totalMinor:expected.totalMinor+1})+'</div><div id="api"></div><script>fetch("/api").then(r=>r.json()).then(v=>document.querySelector("#api").textContent=JSON.stringify(v))</script>');
+ });
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ const origin='http://127.0.0.1:'+server.address().port;
+ const browser=await chromium.launch();
+ try{
+ const context=await browser.newContext({serviceWorkers:'block'});
+ const {installFixtureBrowserGuard}=await import('../lib/qbe-execution-gateway.mjs');
+ await installFixtureBrowserGuard(context,origin,{requests:10,bytes:100000});
+ const page=await context.newPage();await page.goto(origin);
+ await page.waitForFunction(()=>document.querySelector('#api').textContent.length>0);
+ const ui=JSON.parse(await page.locator('#financial').innerText()),api=JSON.parse(await page.locator('#api').innerText());
+ assert.deepEqual(compareFinancial(expected,api,api),[]);
+ assert.deepEqual(compareFinancial(expected,ui,api).map(x=>[x.source,x.field]),[['ui','totalMinor']]);
+ }finally{await browser.close();await new Promise(resolve=>{server.close(resolve);server.closeAllConnections();});}
+});
