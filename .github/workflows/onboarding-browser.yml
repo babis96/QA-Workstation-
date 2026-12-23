@@ -15,8 +15,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: find development/onboarding -name '*.mjs' -exec node --check {} \;
+      - run: find development/onboarding -name '*.mjs' -print0 | xargs -0 -n1 node --check
       - run: npm ci
       - run: command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: node --test development/onboarding/browser-inventory.test.mjs
+        env:
+          QA_SYNTHETIC_ARTIFACT_DIR: ${{ runner.temp }}/financial-evidence
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-financial-evidence
+          path: ${{ runner.temp }}/financial-evidence/
+          if-no-files-found: error
+          retention-days: 30
