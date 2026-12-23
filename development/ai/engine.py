@@ -96,7 +96,7 @@ def save(path, state):
     tmp.write_text(json.dumps(state, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     tmp.replace(path)
 
-def persist_reservation(path, env):
+def persist_reservation(path, env, candidate=None):
     """Publish the reservation before inference; reject stale runner pushes."""
     if env.get("GITHUB_ACTIONS") != "true":
         return
@@ -107,8 +107,11 @@ def persist_reservation(path, env):
                         "user.email=product-worker@users.noreply.github.com", *args],
                        cwd=path.parent, check=True, timeout=30, capture_output=True)
     try:
-        git("add", "--", path.name)
-        git("commit", "-m", "CP: reserve free inference slot")
+        paths = [path.name]
+        if candidate is not None:
+            paths.append(str(candidate.relative_to(path.parent)))
+        git("add", "--", *paths)
+        git("commit", "-m", "CP: reserve free inference slot" if candidate is None else "CP: persist accepted receipt", "--", *paths)
         git("push", "origin", "HEAD:refs/heads/" + BRANCH)
     except (subprocess.SubprocessError, OSError):
         raise Stop("reservation-publication-failed") from None
@@ -506,6 +509,8 @@ def _run_locked(root, env, transport, tester):
             state.setdefault("events", []).append(event)
             state["events"] = state["events"][-100:]
             save(state_path, state)
+            if event["status"] == "candidate-pass":
+                persist_reservation(state_path, env, path)
             print(tid, provider, event["status"], flush=True)
             if event["status"] in {"qa-timeout", "qa-infrastructure-error"}:
                 return event["status"]
