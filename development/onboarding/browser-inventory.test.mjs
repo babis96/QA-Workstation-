@@ -625,3 +625,20 @@ test('portal UI downloads private PDF in three browsers and rejects tampered aud
  p=await startClientPortal({tenants:['alpha'],sessionMs:10});await new Promise(r=>setTimeout(r,30));assert.equal((await fetch(p.origin+'/session',{headers:{Authorization:'Bearer '+p.credentials.alpha.viewer}})).status,401);
  }finally{if(p)await p.close();await maker.close();fs.rmSync(dir,{recursive:true,force:true});}
 });
+
+test('portal audit anchor rejects valid-prefix truncation and missing anchor',async()=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'qa-anchor-'));let p;
+ try{
+ const options={tenants:['alpha'],storageDir:path.join(dir,'state'),auditKey:Buffer.alloc(32,8),auditAnchorPath:path.join(dir,'trusted-head.json')};
+ p=await startClientPortal(options);
+ const post=(role,suffix)=>fetch(p.origin+'/tenants/alpha/runs/r1'+suffix,{method:'POST',headers:{Authorization:'Bearer '+p.credentials.alpha[role],Origin:p.origin,'Content-Type':'application/json'},body:JSON.stringify({mode:'synthetic'})});
+ assert.equal((await post('operator','')).status,201);assert.equal((await post('approver','/approve')).status,200);
+ await p.close();p=null;
+ const file=path.join(options.storageDir,'portal-state.json'),original=fs.readFileSync(file,'utf8');
+ p=await startClientPortal(options);await p.close();p=null;
+ const truncated=JSON.parse(original);truncated.audit.pop();fs.writeFileSync(file,JSON.stringify(truncated));
+ await assert.rejects(startClientPortal(options),/audit anchor mismatch/);
+ fs.writeFileSync(file,original);fs.unlinkSync(options.auditAnchorPath);
+ await assert.rejects(startClientPortal(options),/audit anchor missing/);
+ }finally{if(p)await p.close();fs.rmSync(dir,{recursive:true,force:true});}
+});
