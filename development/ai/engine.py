@@ -97,6 +97,8 @@ def save(path, state):
     tmp.replace(path)
 
 def infer(name, task, feedback, state, state_path, env=os.environ, transport=request, *, diversify=False):
+    if not eligible(name, state, env, now()):
+        raise Stop("provider-budget-or-policy-blocked")
     base, keyname, _ = PROVIDERS[name]
     key = env.get(keyname) if keyname else None
     if name in ("kilo", "openrouter"):
@@ -125,7 +127,10 @@ def infer(name, task, feedback, state, state_path, env=os.environ, transport=req
         model = {"groq": "qwen/qwen3.8-27b", "zai": "glm-4.5-flash",
                  "local": {"3b":"qwen2.5-coder-3b-instruct-q4_k_m","7b":"qwen2.5-coder-7b-instruct-q4_k_m","deepseek":"deepseek-coder-1.3b-instruct-q4_k_m","granite":"granite-3.3-2b-instruct-q4_k_m"}[env.get("ATLAS_LOCAL_MODEL", "7b")]}[name]
     # Account-scoped rolling reservation; each failure consumes a slot.
-    instant = now().timestamp()
+    reservation_time = now()
+    if not eligible(name, state, env, reservation_time):
+        raise Stop("provider-budget-or-policy-blocked")
+    instant = reservation_time.timestamp()
     calls = state.setdefault("calls", {}).setdefault(name, [])
     calls[:] = [t for t in calls if instant - t < 86400]
     calls.append(instant)
