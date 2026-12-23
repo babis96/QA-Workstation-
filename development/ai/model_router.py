@@ -52,7 +52,9 @@ def compact_repair_feedback(task_id, state, feedback):
     failures = [e for e in state.get("events", []) if e.get("task") == task_id and e.get("status") == "finish-length"]
     if not failures:
         return feedback
-    checks = state.get("repairs", {}).get(task_id, {}).get("checks", [])
+    repair = state.get("repairs", {}).get(task_id, {})
+    checks = repair.get("checks", [])
+    hint = str(repair.get("failed_case_hint", ""))[:500]
     return ("Previous generation truncated. Write a fresh minimal implementation. "
             "Return only executable Python, no comments, docstrings or explanation. "
-            "Failed fixed checks: " + ", ".join(checks))
+            "Failed fixed checks: " + ", ".join(checks) + ("\nFixed case hint: " + hint if hint else ""))
