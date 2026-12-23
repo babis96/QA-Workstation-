@@ -5,8 +5,8 @@ def rank_models(models, state):
         row = stats.get(model, {})
         n = row.get("attempts", 0)
         truncations = row.get("statuses", {}).get("finish-length", 0)
-        return (-(row.get("passed", 0) + 1)/(n + 2 + truncations), n, model)
-    return sorted(set(models), key=score)
+        return (-(row.get("passed", 0) + 1)/(n + 2 + truncations), n)
+    return sorted(dict.fromkeys(models), key=lambda m: (*score(m), efficiency_priority(m, state), m))
 
 def record_model(state, event):
     model = event.get("model")
@@ -249,3 +249,18 @@ def model_efficiency(state):
             continue
         groups.setdefault(b["contract_sha256"],[]).append({"task":tid,"model":receipt["model"],"elapsed_ns":b["median_elapsed_ns"],"rss_kib":b["median_peak_rss_kib"]})
     return {contract:rows for contract,rows in groups.items() if len({r["model"] for r in rows})>=2}
+
+
+def efficiency_priority(model,state):
+    """Tie-break only; require two shared contracts and consistent Pareto advantage."""
+    wins=losses=0
+    for rows in model_efficiency(state).values():
+        own=[r for r in rows if r["model"]==model]
+        others=[r for r in rows if r["model"]!=model]
+        if len(own)!=1 or not others: continue
+        a=own[0]
+        if all(a["elapsed_ns"]<=0.9*b["elapsed_ns"] and a["rss_kib"]<=b["rss_kib"] for b in others):
+            wins+=1
+        elif any(b["elapsed_ns"]<=0.9*a["elapsed_ns"] and b["rss_kib"]<=a["rss_kib"] for b in others):
+            losses+=1
+    return -1 if wins>=2 and not losses else 1 if losses>=2 and not wins else 0
