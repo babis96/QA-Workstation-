@@ -604,3 +604,24 @@ test('portal persistent approval and private PDF survive restart with revoked se
  assert.equal((await call('alpha','operator',run+'/publish','POST',{mode:'synthetic',summary:'overwrite'})).status,409);
  }finally{if(p)await p.close();await browser.close();fs.rmSync(dir,{recursive:true,force:true});}
 });
+
+test('portal UI downloads private PDF in three browsers and rejects tampered audit',async()=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'qa-portal-ui-'));let p;
+ const maker=await chromium.launch();
+ try{
+ const page=await maker.newPage();await page.setContent('<h1>Private fixture</h1>');const pdf=await page.pdf();
+ const options={tenants:['alpha','beta'],storageDir:dir,auditKey:Buffer.alloc(32,7),pdfProvider:()=>pdf};
+ p=await startClientPortal(options);
+ const post=(role,suffix,body={mode:'synthetic'})=>fetch(p.origin+'/tenants/alpha/runs/r1'+suffix,{method:'POST',headers:{Authorization:'Bearer '+p.credentials.alpha[role],Origin:p.origin,'Content-Type':'application/json'},body:JSON.stringify(body)});
+ assert.equal((await post('operator','')).status,201);assert.equal((await post('approver','/approve')).status,200);assert.equal((await post('operator','/publish',{mode:'synthetic',summary:'<img src=x onerror=alert(1)>'})).status,201);
+ for(const engine of [chromium,firefox,webkit]){
+ const browser=await engine.launch();try{
+ const context=await browser.newContext({acceptDownloads:true});const page=await context.newPage();await page.goto(p.origin);await page.locator('#token').fill(p.credentials.alpha.viewer);await page.getByRole('button',{name:'Connect'}).click();await page.getByRole('button',{name:'Download PDF'}).waitFor();assert.equal(await page.locator('article img').count(),0);
+ const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Download PDF'}).click()]);assert.deepEqual(fs.readFileSync(await download.path()),pdf);
+ await page.reload();await page.locator('#token').fill(p.credentials.beta.viewer);await page.getByRole('button',{name:'Connect'}).click();await page.getByText('beta · viewer').waitFor();assert.equal(await page.getByRole('button',{name:'Download PDF'}).count(),0);
+ }finally{await browser.close();}
+ }
+ await p.close();p=null;const file=path.join(dir,'portal-state.json');const saved=JSON.parse(fs.readFileSync(file,'utf8'));saved.audit[0].event='altered';fs.writeFileSync(file,JSON.stringify(saved));await assert.rejects(startClientPortal(options),/audit integrity failure/);
+ p=await startClientPortal({tenants:['alpha'],sessionMs:10});await new Promise(r=>setTimeout(r,30));assert.equal((await fetch(p.origin+'/session',{headers:{Authorization:'Bearer '+p.credentials.alpha.viewer}})).status,401);
+ }finally{if(p)await p.close();await maker.close();fs.rmSync(dir,{recursive:true,force:true});}
+});
