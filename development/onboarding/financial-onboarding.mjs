@@ -17,6 +17,8 @@ export function mergeFinancialReport(base,financial){
  if(!financial.ready||!financial.report) throw new Error('financial evidence unavailable');
  if(!Array.isArray(base.suites)||!base.stats) throw new Error('invalid base report');
  const stats={...base.stats};
+ if(!Number.isFinite(Date.parse(stats.startTime))) stats.startTime=financial.report.stats.startTime;
+ if(!Number.isFinite(Date.parse(stats.startTime))) throw new Error('missing execution timestamp');
  for(const k of ['expected','unexpected']) {
  if(!Number.isSafeInteger(stats[k])||stats[k]<0) throw new Error('invalid report counts');
  stats[k]+=financial.report.stats[k];
