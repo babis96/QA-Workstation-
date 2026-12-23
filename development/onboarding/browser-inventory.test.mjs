@@ -198,3 +198,37 @@ test('exact UI API discrepancy appears in extracted PDF',async()=>{
  assert.match(extracted.stdout,/5001 EUR/);
  }finally{fs.rmSync(dir,{recursive:true,force:true});}
 });
+
+import {runFinancialJourneys} from './financial-journey.mjs';
+test('generated checkout journeys detect shared UI API defects against independent oracle',async()=>{
+ const policy={currency:'EUR',vatBps:2400,shippingCents:500,freeShippingThresholdCents:5000};
+ const server=http.createServer((req,res)=>{
+ const u=new URL(req.url,'http://127.0.0.1');
+ const net=Number(u.searchParams.get('subtotal'))-Number(u.searchParams.get('discount'));
+ const shipping=net>5000?0:500; // deliberate threshold defect
+ const vat=Math.round((net+shipping)*0.24);
+ const values={netCents:net,shippingCents:shipping,vatCents:vat,totalCents:net+shipping+vat};
+ if(u.pathname==='/api'){res.setHeader('content-type','application/json');res.end(JSON.stringify(Object.entries(values).map(([id,cents])=>({id,cents,currency:'EUR'}))));}
+ else{res.setHeader('content-type','text/html');res.end('<form><input name="subtotal" value="'+u.searchParams.get('subtotal')+'"><input name="discount" value="'+u.searchParams.get('discount')+'"><button>Recalculate</button></form>'+Object.entries(values).map(([id,cents])=>'<output data-field="'+id+'">'+(cents/100).toFixed(2)+'</output>').join(''));}
+ });
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ const origin='http://127.0.0.1:'+server.address().port;
+ const browser=await chromium.launch();
+ try{
+ const page=await browser.newPage({serviceWorkers:'block'});
+ await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+ const result=await runFinancialJourneys(policy,async(input)=>{
+ const query='?subtotal='+input.subtotalCents+'&discount='+input.discountCents;
+ await page.goto(origin+'/'+query);
+ await Promise.all([page.waitForNavigation(),page.getByRole('button',{name:'Recalculate'}).click()]);
+ const ui=await page.locator('output').evaluateAll(nodes=>nodes.map(n=>({id:n.dataset.field,cents:Math.round(Number(n.textContent)*100),currency:'EUR'})));
+ const api=await (await fetch(origin+'/api'+query)).json();
+ return {ui,api};
+ },'Synthetic checkout');
+ assert.equal(result.cases.length,5);
+ assert.equal(result.rows.length,60);
+ assert.equal(result.rows.filter(r=>!r.pass).length,6);
+ assert.ok(result.rows.filter(r=>!r.pass).every(r=>r.id.startsWith('FIN-2/RULE-')));
+ assert.equal(result.report.stats.unexpected,6);
+ }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
+});
