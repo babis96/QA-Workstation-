@@ -1,6 +1,6 @@
 export function apiReport(report,site){
  if(typeof site!=='string'||!site.trim()||!Array.isArray(report.results)) throw new TypeError('invalid report');
- const specs=report.results.map(row=>{
+ const specs=[...report.results].sort((a,b)=>String(a.projectName||'api-sandbox').localeCompare(String(b.projectName||'api-sandbox'))||String(a.path).localeCompare(String(b.path))).map(row=>{
  const passed=row.pass===true;
  const title=row.method==='COMPARE'?'Financial comparison '+row.path:'API '+row.method+' '+row.path;
  const message=[row.method==='COMPARE'?'Financial discrepancy':'HTTP '+(row.status??'error'),...(row.findings||[]).map(f=>f.code+' at '+f.path)].join('; ');
