@@ -31,6 +31,14 @@ test('Chromium onboarding draft persists and rejects foreign import',async()=>{
  await page.locator('#onb-review').click();await expect(page.locator('#onb-status')).toHaveText('Review saved — execution blocked');
  const review=JSON.parse(await page.locator('#onb-output').textContent());expect(review.executionAuthorized).toBe(false);expect(review.draftId).toBe(discovered.id);
  await page.reload();await scope('alpha');await page.locator('#onb-load').click();await expect(page.locator('#onb-output')).toContainText(review.id);
+ await page.locator('#onb-review-id').fill(discovered.id);
+ await page.locator('#onb-exceptions').click();await expect(page.locator('#onb-status')).toContainText('blocking exceptions');
+ const desk=JSON.parse(await page.locator('#onb-output').textContent());expect(desk.items.some(x=>x.kind==='missing-oracle')).toBe(true);
+ await page.locator('#onb-operator').fill('fixture-operator');await page.locator('#onb-review-note').fill('Missing oracle requires client input');
+ await page.locator('#onb-exception-save').click();await expect(page.locator('#onb-status')).toHaveText('Decision saved — execution blocked');
+ const decision=JSON.parse(await page.locator('#onb-output').textContent()).decisions[0];expect(decision.blocking).toBe(true);expect(decision.executionAuthorized).toBe(false);
+ await page.reload();await scope('alpha');await page.locator('#onb-review-id').fill(discovered.id);await page.locator('#onb-exceptions').click();await expect(page.locator('#onb-output')).toContainText(decision.id);
+ await scope('beta');await page.locator('#onb-exceptions').click();await expect(page.locator('#onb-status')).toHaveText('Exception desk unavailable');
  await scope('beta');await page.locator('#onb-load').click();await expect(page.locator('#onb-status')).toHaveText('Drafts loaded');expect(JSON.parse(await page.locator('#onb-output').textContent()).drafts).toEqual([]);
  await page.locator('#onb-review-id').fill(discovered.id);await page.locator('#onb-review-note').fill('Foreign attempt');await page.locator('#onb-review').click();await expect(page.locator('#onb-status')).toContainText('400');
  await page.locator('#onb-file').setInputFiles({name:'foreign.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({tenantId:'alpha',orderId:'order-a',url:'https://example.invalid/'}))});
