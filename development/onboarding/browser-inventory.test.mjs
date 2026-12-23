@@ -577,3 +577,30 @@ test('portal HTTP tenant isolation, role separation and approval gates',async()=
  assert.equal((await call('alpha','viewer','/tenants/alpha/reports/%2e%2e%2fshared')).status,404);
  }finally{await p.close();}
 });
+
+test('portal persistent approval and private PDF survive restart with revoked sessions',async()=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'qa-portal-'));
+ const browser=await chromium.launch();
+ let p;
+ try{
+ const page=await browser.newPage();await page.setContent('<h1>Private synthetic alpha report</h1>');const pdf=await page.pdf();
+ const options={tenants:['alpha','beta'],storageDir:dir,pdfProvider:(tenant,id)=>{assert.equal(tenant,'alpha');assert.equal(id,'r1');return pdf;}};
+ p=await startClientPortal(options);
+ const call=(tenant,role,url,method='GET',body={mode:'synthetic'},token)=>fetch(p.origin+url,{method,headers:{Authorization:'Bearer '+(token||p.credentials[tenant][role]),...(method==='POST'?{Origin:p.origin,'Content-Type':'application/json'}:{})},...(method==='POST'?{body:JSON.stringify(body)}:{})});
+ const run='/tenants/alpha/runs/r1',download='/tenants/alpha/reports/r1/pdf';
+ assert.equal((await call('alpha','operator',run,'POST')).status,201);
+ assert.equal((await call('alpha','viewer',download)).status,404);
+ assert.equal((await call('alpha','approver',run+'/approve','POST')).status,200);
+ assert.equal((await call('alpha','operator',run+'/publish','POST',{mode:'synthetic',summary:'private'})).status,201);
+ const old=p.credentials.alpha.viewer;
+ assert.equal((await call('alpha','viewer','/session/revoke','POST')).status,200);
+ assert.equal((await call('alpha','viewer',download)).status,401);
+ await p.close();p=null;p=await startClientPortal(options);
+ assert.equal((await call('alpha','viewer',download,'GET',undefined,old)).status,401);
+ assert.equal((await call('beta','viewer',download)).status,404);
+ const response=await call('alpha','viewer',download);assert.equal(response.status,200);assert.equal(response.headers.get('content-type'),'application/pdf');assert.equal(response.headers.get('cache-control'),'no-store');assert.deepEqual(Buffer.from(await response.arrayBuffer()),pdf);
+ const state=JSON.parse(fs.readFileSync(path.join(dir,'portal-state.json'),'utf8'));
+ assert.deepEqual(state.audit.map(e=>e.event),['created','approved','published','session-revoked']);assert.ok(!JSON.stringify(state).includes(old));
+ assert.equal((await call('alpha','operator',run+'/publish','POST',{mode:'synthetic',summary:'overwrite'})).status,409);
+ }finally{if(p)await p.close();await browser.close();fs.rmSync(dir,{recursive:true,force:true});}
+});
