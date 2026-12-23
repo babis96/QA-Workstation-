@@ -1,3 +1,4 @@
+import {observeCapabilities} from '../lib/competitive-adapters.mjs';
 import {detectPlatform, discoveryGraph, planTests} from '../lib/competitive-discovery.mjs';
 import {collectFixtureFindings} from '../lib/qbe-fixture-findings.mjs';
 import { assertFixtureTarget, installFixtureBrowserGuard } from '../lib/qbe-execution-gateway.mjs';
@@ -102,12 +103,14 @@ try {
     const rawLimit=flag('competitive-pages');
     const limit=rawLimit===undefined&&!flags.includes('--competitive-pages')?1:Number(rawLimit);
     if(!Number.isInteger(limit)||limit<1||limit>10) throw Error('QBE_INVALID_PAGE_LIMIT');
-    const observe = () => page.evaluate(() => ({
+    const observe = async () => {
+      const snapshot=await page.evaluate(() => ({
       url: location.href,
       links: Array.from(document.querySelectorAll('a[href]')).slice(0,200).map(a=>a.href),
       signals: [document.querySelector('meta[name=generator]')?.content || '', document.body.className || '', ...(window.Shopify ? ['shopify-section'] : []), ...Array.from(document.scripts).slice(0,100).map(s=>s.src)],
-      capabilities: [['search','input[type=search],input[name=q],input[name=s]'],['product','a[href*="/product/"],a[href*="/products/"]'],['cart','a[href*="/cart"]'],['checkout','a[href*="/checkout"]'],['account','a[href*="/account"]'],['filters','select[name*="filter"]']].filter(([,s])=>document.querySelector(s)).map(([id])=>id)
     }));
+      return {...snapshot,...await observeCapabilities(page,detectPlatform(snapshot.signals).platform)};
+    };
     const snapshots=[await observe()];
     const attempted=new Set([start.href]);
     const safeCandidate=raw=>{
@@ -128,7 +131,7 @@ try {
       snapshots.push(await observe());
     }
     const graph = discoveryGraph(start.href,snapshots);
-    console.log(JSON.stringify({kind:'competitive-discovery-v1',platform:detectPlatform(snapshots.flatMap(s=>s.signals)),graph,plan:planTests(graph),pagesAttempted:attempted.size}));
+    console.log(JSON.stringify({kind:'competitive-discovery-v1',platform:detectPlatform(snapshots.flatMap(s=>s.signals)),graph,plan:planTests(graph),pagesAttempted:attempted.size,adapters:snapshots.map(({url,adapter,selectors})=>({url,adapter,selectors}))}));
     return 0;
   }
   const platform = await page.evaluate(() => {
