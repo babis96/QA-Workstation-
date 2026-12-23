@@ -157,3 +157,11 @@ test('real Chromium and HTTP monetary evidence correlate exact cents and detect 
  assert.throws(()=>compareMoney([ui[0],ui[0]],api),/invalid/);
  }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
 });
+
+import {correlationReport} from './api-report.mjs';
+test('monetary correlation report retains exact values and missing evidence',()=>{
+ const rows=compareMoney([{id:'cart',cents:5000,currency:'EUR'}],[{id:'cart',cents:5001,currency:'EUR'}]);
+ const report=correlationReport(rows,'Synthetic API');
+ assert.equal(report.stats.unexpected,1);
+ assert.match(report.suites[0].specs[0].tests[0].results[0].error.message,/amount-mismatch.*5000 EUR.*5001 EUR/);
+});
