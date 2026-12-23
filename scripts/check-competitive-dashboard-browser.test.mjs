@@ -66,3 +66,25 @@ test('financial evidence renders in dashboard and actual PDF',async t=>{
  assert.equal(extracted.status,0,extracted.stderr||String(extracted.error));
  assert.match(extracted.stdout,/UI totalMinor\s*\|\s*expected 5499\s*\|\s*actual 5500/);
 });
+
+test('client-report stages financial PDF and rejects foreign observations without publication',t=>{
+ const r=run(t,{approved:false});assert.equal(r.p.status,0,r.p.stderr);
+ const results=join(r.dir,'results.json'),observation=join(r.dir,'observation.json'),policy=join(r.dir,'policy.json'),scopePath=join(r.dir,'scope.json');
+ const expected={currency:'EUR',precision:2,subtotalMinor:4999,discountMinor:0,shippingMinor:500,taxMinor:0,totalMinor:5499};
+ const data={site:'Fixture',runKey:createHash('sha256').update(readFileSync(results)).digest('hex'),rules:{currency:'EUR',precision:2,lines:[{unitMinor:4999,quantity:1}],shippingMinor:500},ui:{...expected,totalMinor:5500},api:expected};
+ writeFileSync(scopePath,JSON.stringify({site:'Fixture'}));
+ writeFileSync(policy,JSON.stringify({testScopePath:scopePath,storePath:join(r.dir,'store.sqlite'),scope:{tenantId:'fixture',orderId:'order',runId:'run'},financialObservationPath:observation}));
+ const env={...r.env,QBE_LOCAL_POLICY:policy,QBE_PUBLISH_APPROVED:'0',QBE_RECOVER_DELIVERY:'0'};
+ for(const foreign of [false,true]){
+ writeFileSync(observation,JSON.stringify({...data,site:foreign?'Other':'Fixture'}));
+ const dest=join(r.dir,foreign?'foreign':'delivery');
+ const result=spawnSync(process.execPath,[join(root,'scripts/client-report.mjs'),results,'Fixture',dest],{env,encoding:'utf8',timeout:120000});
+ assert.equal(existsSync(dest),false);
+ if(foreign){assert.notEqual(result.status,0);assert.match(result.stderr,/FINANCIAL_SCOPE_MISMATCH/);assert.equal(existsSync(dest+'.pending'),false);continue;}
+ assert.equal(result.status,0,result.stderr);
+ const pdf=join(dest+'.pending','report.pdf');
+ const extracted=spawnSync('pdftotext',[pdf,'-'],{encoding:'utf8'});
+ assert.equal(extracted.status,0,extracted.stderr);assert.match(extracted.stdout,/UI totalMinor\s*\|\s*expected 5499\s*\|\s*actual 5500/);
+ assert.match(readFileSync(join(dest+'.pending','index.html'),'utf8'),/financialDiscrepancies/);
+ }
+});
