@@ -139,7 +139,7 @@ def infer(name, task, feedback, state, state_path, env=os.environ, transport=req
         if not options:
             raise Stop("all-free-models-repeatedly-truncated")
         from model_router import rank_for_task
-        model = rank_for_task(options, state, task["id"])[0]
+        model = rank_for_task(options, state, task["id"], task)[0]
     else:
         model = {"groq": "qwen/qwen3.8-27b", "zai": "glm-4.5-flash",
                  "local": {"3b":"qwen2.5-coder-3b-instruct-q4_k_m","7b":"qwen2.5-coder-7b-instruct-q4_k_m","deepseek":"deepseek-coder-1.3b-instruct-q4_k_m","granite":"granite-3.3-2b-instruct-q4_k_m"}[env.get("ATLAS_LOCAL_MODEL", "7b")]}[name]
@@ -385,7 +385,8 @@ def _run_locked(root, env, transport, tester):
             if env.get("ATLAS_HANDOFF") == "1" and MODELS[env["ATLAS_LOCAL_MODEL"]] not in available_models(state, targets[tid], now()):
                 return f"rotate:{run_limit - executed}"
             executed += 1
-            event = {"task": tid, "provider": provider, "at": now().isoformat()}
+            from model_router import task_profile
+            event = {"task": tid, "provider": provider, "at": now().isoformat(), "profile": task_profile(task)}
             code = None
             try:
                 prompt_feedback = feedback
