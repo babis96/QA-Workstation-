@@ -269,12 +269,14 @@ test('all three browsers healthy and faulty journeys produce unified PDF',async(
  all.push(...result.rows.map(r=>({...r,id:name+'/'+(fault?'faulty':'healthy')+'/'+r.id})));
  }finally{await browser.close();}}
  const report=mergeFinancialReport({stats:{expected:0,unexpected:0},suites:[]},{ready:true,report:correlationReport(all,'Synthetic checkout')});
- assert.equal(all.length,360);assert.equal(report.stats.unexpected,18);
+ assert.equal(all.length,360);assert.equal(report.stats.unexpected,18);assert.equal(report.stats.expected,342);assert.equal(report.suites.flatMap(s=>s.specs).length,360);
  const root=process.cwd(),dir=fs.mkdtempSync(path.join(os.tmpdir(),'qa-cross-fin-'));
  try{fs.writeFileSync(path.join(dir,'results.json'),JSON.stringify(report));fs.copyFileSync(path.join(root,'dashboard.en.template.html'),path.join(dir,'dashboard.template.html'));
  for(const script of ['dashboard.mjs','report-pdf.mjs']){const r=spawnSync(process.execPath,[path.join(root,script)],{cwd:dir,env:{...process.env,QA_REPORT_SITE:'Synthetic checkout',QA_REPORT_LANG:'en'},encoding:'utf8',timeout:120000});assert.equal(r.status,0,r.stderr);}
  const extracted=spawnSync('pdftotext',[path.join(dir,'docs/report.pdf'),'-'],{encoding:'utf8'});assert.equal(extracted.status,0,extracted.stderr);
  for(const name of ['chromium','firefox','webkit']) assert.ok(extracted.stdout.includes(name+'/faulty'));
+ assert.match(extracted.stdout,/6 issue groups to investigate/);
+ for(const row of all.filter(r=>!r.pass)) assert.ok(extracted.stdout.replace(/\s+/g,'').includes(row.id),'missing evidence '+row.id);
  assert.match(extracted.stdout,/amount-mismatch/);
  const artifactDir=process.env.QA_SYNTHETIC_ARTIFACT_DIR;
  if(artifactDir){fs.mkdirSync(artifactDir,{recursive:true});fs.copyFileSync(path.join(dir,'docs/report.pdf'),path.join(artifactDir,'financial-report.pdf'));fs.writeFileSync(path.join(artifactDir,'financial-evidence.json'),JSON.stringify({scope:'synthetic',rows:all},null,2));}
