@@ -1,3 +1,4 @@
+import {inspectSelector} from '../lib/competitive-selectors.mjs';
 import {buildJourneys} from '../lib/competitive-journeys.mjs';
 import {observeCapabilities,browseSelectors} from '../lib/competitive-adapters.mjs';
 import {detectPlatform, discoveryGraph, planTests} from '../lib/competitive-discovery.mjs';
@@ -147,7 +148,16 @@ try {
         const response=await page.goto(origin+c.path,{waitUntil:'domcontentloaded',timeout:15000});
         if(c.id==='search'||c.id==='filters'){
           if(typeof c.value!=='string'||!c.value.trim())throw Error('QBE_INVALID_BROWSE_ORACLE');
-          const control=page.locator(selectors[c.id]);
+          let selector=selectors[c.id];
+          if(c.fingerprint!==undefined){
+            const inspection=await inspectSelector(page,{...c.fingerprint,selector});
+            const approval=c.selectorApproval;
+            const approved=inspection.status==='review-required'&&approval?.origin===origin&&approval?.path===c.path&&approval?.id===c.id&&approval?.previous===selector&&approval?.candidate===inspection.candidate;
+            if(inspection.status!=='unchanged'&&!approved){functionalChecks.push({id:c.id,status:'blocked',selectorInspection:inspection});continue;}
+            if(approved)selector=inspection.candidate;
+            functionalChecks.push({id:c.id,status:'selector-audit',previous:selectors[c.id],selected:selector,approved:!!approved});
+          }
+          const control=page.locator(selector);
           if(c.id==='search')await control.fill(c.value);else await control.selectOption(c.value);
         }
         const actual=await page.locator(selectors.results).innerText({timeout:3000});
