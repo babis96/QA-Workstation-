@@ -31,26 +31,26 @@ test('Chromium guided record, PNG upload, scoped private PDF',async()=>{
  await page.locator('#expl-form [name=actual]').fill('Visible navigation');
  console.log('TB016 submitting',await page.locator('#expl-run').inputValue());const saved=page.waitForResponse(r=>r.url().includes('/exploratory?')&&r.request().method()==='POST',{timeout:10000});
  await page.getByRole('button',{name:'Save exploratory record'}).click();
- const response=await saved;expect(response.status(),await response.text()).toBe(201);
- await expect(page.locator('#expl-form [role=status]')).toHaveText('Record saved');
+ const response=await saved;console.log('TB016 POST',response.status());expect(response.status()).toBe(201);
+ await expect(page.locator('#expl-form [role=status]')).toHaveText('Record saved');console.log('TB016 saved');
  const rows=JSON.parse(await page.locator('#expl-records').textContent());
  expect(rows).toHaveLength(1);
  await page.locator('#expl-record-id').fill(rows[0].id);
- const png=await page.screenshot();
+ console.log('TB016 screenshot');const png=await page.screenshot({timeout:10000});
  await page.locator('#expl-png').setInputFiles({name:'fixture.png',mimeType:'image/png',buffer:png});
- await page.locator('#expl-upload').click();
+ await page.locator('#expl-upload').click();console.log('TB016 uploaded click');
  const hash=createHash('sha256').update(png).digest('hex');
  await expect(page.locator('#expl-evidence-status')).toContainText(hash);
  await page.reload();await page.locator('#expl-client').fill('alpha');await page.locator('#expl-order').fill('order-a');await page.locator('#expl-run').fill(runKey);
  await page.locator('#expl-load').click();await expect(page.locator('#expl-records')).toContainText(rows[0].id);
  fs.writeFileSync(path.join(root,'results.json'),results);
  fs.copyFileSync(path.join(repo,'dashboard.template.html'),path.join(root,'dashboard.template.html'));
- const reportRoot=path.join(root,'reports');
- execFileSync(process.execPath,[path.join(repo,'dashboard.mjs')],{cwd:root,env:{...process.env,...env,QA_REPORT_SITE:'alpha',QA_EXPLORATORY_REPORT_ROOT:reportRoot,QA_EXPLORATORY_TENANT:'alpha',QA_EXPLORATORY_ORDER:'order-a',QA_EXPLORATORY_RUN:runKey}});
+ const reportRoot=path.join(root,'reports');console.log('TB016 generating report');
+ execFileSync(process.execPath,[path.join(repo,'dashboard.mjs')],{cwd:root,timeout:15000,env:{...process.env,...env,QA_REPORT_SITE:'alpha',QA_EXPLORATORY_REPORT_ROOT:reportRoot,QA_EXPLORATORY_TENANT:'alpha',QA_EXPLORATORY_ORDER:'order-a',QA_EXPLORATORY_RUN:runKey}});
  expect(fs.existsSync(path.join(root,'docs','index.html'))).toBe(false);
  const report=fs.readFileSync(path.join(reportRoot,fs.readdirSync(reportRoot)[0]),'utf8');
- await page.setContent(report);await expect(page.locator('#app')).toContainText(hash);await expect(page.locator('#app')).toContainText('Open fixture');
- const pdf=await page.pdf({format:'A4'});expect(pdf.subarray(0,5).toString()).toBe('%PDF-');expect(pdf.length).toBeGreaterThan(1000);
+ console.log('TB016 rendering report');await page.setContent(report,{timeout:15000});await expect(page.locator('#app')).toContainText(hash);await expect(page.locator('#app')).toContainText('Open fixture');
+ console.log('TB016 PDF');const pdf=await page.pdf({format:'A4'});expect(pdf.subarray(0,5).toString()).toBe('%PDF-');expect(pdf.length).toBeGreaterThan(1000);
  }finally{
  console.log('TB016 cleanup');await browser?.close();
  if(server?.listening){server.closeAllConnections();await new Promise(r=>server.close(r));}
