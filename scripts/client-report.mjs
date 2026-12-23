@@ -73,6 +73,14 @@ try {
     env.QA_FINANCIAL_FILE=path.join(stage,'financial.json');
     execFileSync(process.execPath,[path.join(root,'scripts/competitive-financial-runner.mjs'),path.join(stage,'results.json'),privatePath.assertPrivatePath(policy.financialObservationPath)],{cwd:stage,env,stdio:'inherit',timeout:30000});
   }else{delete env.QA_FINANCIAL_FILE;}
+  delete env.QA_EVIDENCE_FILE;
+  if(policy.evidenceManifestPath){
+    const source=privatePath.assertPrivatePath(policy.evidenceManifestPath);
+    const manifest=JSON.parse(fs.readFileSync(source,'utf8'));
+    if(manifest.site!==site||manifest.runKey!==createHash('sha256').update(fs.readFileSync(path.join(stage,'results.json'))).digest('hex'))throw Error('EVIDENCE_SCOPE_MISMATCH');
+    env.QA_EVIDENCE_FILE=path.join(stage,'evidence.json');
+    fs.writeFileSync(env.QA_EVIDENCE_FILE,JSON.stringify(manifest),{mode:0o600,flag:'wx'});
+  }
   for (const script of ['dashboard.mjs', 'report-pdf.mjs']) {
     execFileSync(process.execPath, [path.join(root, script)], { cwd: stage, env, stdio: 'inherit', timeout: 120000 });
   }
