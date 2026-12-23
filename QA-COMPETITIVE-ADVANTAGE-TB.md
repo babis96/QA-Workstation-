@@ -48,3 +48,6 @@ TB-007 and TB-008: PASS for synthetic local fixture scope, CI 51248646705; artif
 
 
 TB-009: PASS for deterministic offline classification, scoped grouping and synthetic dashboard/PDF integration. CI 51249873342; artifact 17627047883, both triage pages visually inspected. Root causes remain hypotheses; no customer execution.
+
+
+TB-010: PASS within synthetic guarded browse runner scope; CI 51250342827. Explicit origin/path/case/selector approval, ambiguous and wrong targets blocked; no assertion changes. Other runners not certified for selector recovery.
