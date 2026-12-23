@@ -99,14 +99,36 @@ try {
 
   if (flags.includes('--competitive-json')) {
     // Observe the already guarded page only; no additional navigation or authorization.
-    const snapshot = await page.evaluate(() => ({
+    const rawLimit=flag('competitive-pages');
+    const limit=rawLimit===undefined&&!flags.includes('--competitive-pages')?1:Number(rawLimit);
+    if(!Number.isInteger(limit)||limit<1||limit>10) throw Error('QBE_INVALID_PAGE_LIMIT');
+    const observe = () => page.evaluate(() => ({
       url: location.href,
       links: Array.from(document.querySelectorAll('a[href]')).slice(0,200).map(a=>a.href),
       signals: [document.querySelector('meta[name=generator]')?.content || '', document.body.className || '', ...(window.Shopify ? ['shopify-section'] : []), ...Array.from(document.scripts).slice(0,100).map(s=>s.src)],
       capabilities: [['search','input[type=search],input[name=q],input[name=s]'],['product','a[href*="/product/"],a[href*="/products/"]'],['cart','a[href*="/cart"]'],['checkout','a[href*="/checkout"]'],['account','a[href*="/account"]'],['filters','select[name*="filter"]']].filter(([,s])=>document.querySelector(s)).map(([id])=>id)
     }));
-    const graph = discoveryGraph(start.href,[snapshot]);
-    console.log(JSON.stringify({kind:'competitive-discovery-v1',platform:detectPlatform(snapshot.signals),graph,plan:planTests(graph)}));
+    const snapshots=[await observe()];
+    const attempted=new Set([start.href]);
+    const safeCandidate=raw=>{
+      try {const u=new URL(raw);assertFixtureTarget(u.href);
+        if(u.origin!==origin||u.search||u.username||u.password)return null;
+        u.hash='';
+        // Only product/catalog paths; never navigate account, checkout, cart or action links.
+        if(!/^\/(?:products?|collections?|categor(?:y|ies)|shop)(?:\/[a-zA-Z0-9_-]+)*\/?$/.test(u.pathname))return null;
+        return u.href;
+      } catch {return null;}
+    };
+    while(attempted.size<limit){
+      const next=snapshots.flatMap(s=>s.links).map(safeCandidate).find(u=>u&&!attempted.has(u));
+      if(!next)break;
+      attempted.add(next);
+      const response=await page.goto(next,{waitUntil:'domcontentloaded',timeout:15000});
+      if(!response||!response.ok()||await blocked(page))throw Error('QBE_DISCOVERY_NAVIGATION_BLOCKED');
+      snapshots.push(await observe());
+    }
+    const graph = discoveryGraph(start.href,snapshots);
+    console.log(JSON.stringify({kind:'competitive-discovery-v1',platform:detectPlatform(snapshots.flatMap(s=>s.signals)),graph,plan:planTests(graph),pagesAttempted:attempted.size}));
     return 0;
   }
   const platform = await page.evaluate(() => {
