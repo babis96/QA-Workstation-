@@ -30,6 +30,8 @@ on:
       - 'scripts/check-competitive-evidence.test.mjs'
       - 'lib/competitive-accessibility.mjs'
       - 'scripts/check-competitive-accessibility.test.mjs'
+      - 'lib/competitive-visual.mjs'
+      - 'scripts/check-competitive-visual.test.mjs'
       - 'lib/competitive-performance.mjs'
       - 'scripts/check-competitive-performance.test.mjs'
       - 'dashboard.mjs'
@@ -79,3 +81,5 @@ jobs:
       - run: node --test scripts/check-competitive-accessibility.test.mjs
 
       - run: node --test scripts/check-competitive-performance.test.mjs
+
+      - run: node --test scripts/check-competitive-visual.test.mjs
