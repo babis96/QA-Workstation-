@@ -1,3 +1,4 @@
+import {discoverOnboarding} from '../lib/competitive-onboarding-discovery.mjs';
 import {saveOnboarding,loadOnboarding} from '../lib/competitive-onboarding-store.mjs';
 import {loadRevision,compareRevisions} from '../lib/competitive-retest.mjs';
 import {developerHandoff} from '../lib/competitive-handoff.mjs';
@@ -157,7 +158,15 @@ const server = http.createServer((req, res) => {
     if(req.method!=='POST'||req.headers.origin!=='http://'+req.headers.host||req.headers['content-type']?.split(';')[0]!=='application/json')return json(res,403,{error:'SAME_ORIGIN_JSON_REQUIRED'});
     let size=0,chunks=[],rejected=false;
     req.on('data',c=>{if(rejected)return;size+=c.length;if(size>50000){rejected=true;chunks=[];return json(res,413,{error:'REQUEST_TOO_LARGE'});}chunks.push(c);});
-    req.on('end',()=>{if(rejected)return;try{return json(res,201,saveOnboarding(root,scope,JSON.parse(Buffer.concat(chunks).toString('utf8'))));}catch{return json(res,400,{error:'DRAFT_SAVE_FAILED'});}});
+    req.on('end',async()=>{if(rejected)return;try{
+ const input=JSON.parse(Buffer.concat(chunks).toString('utf8'));
+ if(url.searchParams.get('discover')==='1'){
+ if(process.env.QA_ONBOARDING_DISCOVERY!=='1')return json(res,403,{error:'DISCOVERY_DISABLED'});
+ let saved;await discoverOnboarding(input,scope,{onObserved:observations=>{saved=saveOnboarding(root,scope,input,observations);}});
+ return json(res,201,saved);
+ }
+ return json(res,201,saveOnboarding(root,scope,input));
+ }catch{return json(res,400,{error:'DRAFT_SAVE_FAILED'});}});
     return;
   }
   const exploratoryMatch = url.pathname.match(/^\/api\/clients\/([^/]+)\/exploratory$/);
