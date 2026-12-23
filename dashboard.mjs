@@ -197,7 +197,16 @@ if(process.env.QA_EVIDENCE_FILE){
  return {kind:e.kind,sha256:e.sha256,size:e.size,exportStatus:e.exportStatus};
  });
 }
-const data = { evidenceMetadata, triageGroups:groupFailures(failures), financialDiscrepancies, competitiveCoverage, schemaVersion: 2, pricing, roadmap: client ? undefined : roadmap, roadmapEvidence: client ? undefined : {commit:'86898411ed69f3494ab2f3f213dedaa76eee570f', run:50445828075, crm:'Τοπικό sandbox CRM και read-only API: επαληθευμένα fixtures, όχι πραγματικός πάροχος'}, runKey, manual, client, coverage, errors: (r.errors || []).map(e => strip(e.message || e.stack || '').slice(0, 500)), history: hist, failures, warns: [...new Set(warns)], repo: process.env.GITHUB_REPOSITORY || '' };
+let accessibilityAudits=null;
+if(process.env.QA_ACCESSIBILITY_FILE){
+ const a=JSON.parse(fs.readFileSync(process.env.QA_ACCESSIBILITY_FILE,'utf8'));
+ if(!client||a.site!==client||a.runKey!==runKey||!Array.isArray(a.audits)||a.audits.length>30)throw Error('ACCESSIBILITY_SCOPE_MISMATCH');
+ accessibilityAudits=a.audits.map(x=>{
+ if(!['search','filters','product','checkout','account'].includes(x.route)||x.audit?.complianceCertified!==false||!Array.isArray(x.audit.violations)||!Array.isArray(x.audit.keyboard))throw Error('INVALID_ACCESSIBILITY_AUDIT');
+ return {route:x.route,violations:x.audit.violations.map(v=>{if(!/^[a-z0-9-]{1,100}$/.test(v.id)||![null,'minor','moderate','serious','critical'].includes(v.impact)||!Number.isSafeInteger(v.count)||v.count<1)throw Error('INVALID_ACCESSIBILITY_VIOLATION');return {id:v.id,impact:v.impact,count:v.count};}),keyboardFailures:x.audit.keyboard.filter(k=>k.status==='failed').length,keyboardChecks:x.audit.keyboard.length};
+ });
+}
+const data = { accessibilityAudits, evidenceMetadata, triageGroups:groupFailures(failures), financialDiscrepancies, competitiveCoverage, schemaVersion: 2, pricing, roadmap: client ? undefined : roadmap, roadmapEvidence: client ? undefined : {commit:'86898411ed69f3494ab2f3f213dedaa76eee570f', run:50445828075, crm:'Τοπικό sandbox CRM και read-only API: επαληθευμένα fixtures, όχι πραγματικός πάροχος'}, runKey, manual, client, coverage, errors: (r.errors || []).map(e => strip(e.message || e.stack || '').slice(0, 500)), history: hist, failures, warns: [...new Set(warns)], repo: process.env.GITHUB_REPOSITORY || '' };
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
 const html = fs.readFileSync('dashboard.template.html', 'utf8').split('__DATA__').join(json);
 for (const [file, body] of [['docs/index.html', html], ['docs/history.json', JSON.stringify(hist)]]) {
