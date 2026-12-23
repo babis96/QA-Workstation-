@@ -5,6 +5,7 @@ const runFile = (name: string) => runDir ? path.resolve(runDir, name) : name;
 export default defineConfig({
   outputDir: runFile('test-results'),
   testDir: 'tests',
+  testMatch: '**/*.spec.ts',
   retries: 1,
   timeout: 60000,
   expect: { timeout: 10000 },
