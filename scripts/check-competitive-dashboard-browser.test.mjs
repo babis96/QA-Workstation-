@@ -13,7 +13,7 @@ const req={id,project:'chromium'};
 function run(t,{financial=false,foreign=false,approved=true,change={},requirements=[req],tests=[{status:'expected',results:[{status:'passed'}]}]}={}){
  const dir=mkdtempSync(join(tmpdir(),'qa-dashboard-'));
  t.after(()=>rmSync(dir,{recursive:true,force:true}));
- const results=JSON.stringify({stats:{startTime:'2026-01-01T00:00:00Z'},suites:[{title:'Fixture',specs:[{title:'checkout',tests:tests.map(x=>({...x,projectName:'chromium',annotations:[{type:'checkout-scope',description:JSON.stringify(scope)}]}))}]}]});
+ const results=JSON.stringify({stats:{startTime:'2026-01-01T00:00:00Z',expected:tests.filter(x=>x.status==='expected').length,unexpected:tests.filter(x=>x.status==='unexpected').length,flaky:tests.filter(x=>x.status==='flaky').length,skipped:tests.filter(x=>x.status==='skipped').length},suites:[{title:'Fixture',specs:[{title:'checkout',tests:tests.map(x=>({...x,projectName:'chromium',annotations:[{type:'checkout-scope',description:JSON.stringify(scope)}]}))}]}]});
  writeFileSync(join(dir,'results.json'),results);
  writeFileSync(join(dir,'dashboard.template.html'),readFileSync(join(root,'dashboard.template.html')));
  const env={...process.env,QA_REPORT_SITE:'Fixture'};
@@ -84,7 +84,7 @@ test('client-report stages financial PDF and rejects foreign observations withou
  assert.equal(result.status,0,result.stderr);
  const pdf=join(dest+'.pending','report.pdf');
  const extracted=spawnSync('pdftotext',[pdf,'-'],{encoding:'utf8'});
- assert.equal(extracted.status,0,extracted.stderr);assert.doesNotMatch(extracted.stdout,/undefined|Approved checkout/);assert.match(extracted.stdout,/UI Πληρωτέο\s*\|\s*αναμενόμενο 5499\s*\|\s*πραγματικό 5500/);
+ assert.equal(extracted.status,0,extracted.stderr);assert.doesNotMatch(extracted.stdout,/undefined|Approved checkout/);assert.match(extracted.stdout,/Εκτελέστηκαν\s+1\s+από\s+1\s+περιπτώσεις/);assert.match(extracted.stdout,/UI Πληρωτέο\s*\|\s*αναμενόμενο 5499\s*\|\s*πραγματικό 5500/);
  assert.match(readFileSync(join(dest+'.pending','index.html'),'utf8'),/financialDiscrepancies/);
  if(process.env.QA_SYNTHETIC_PDF_ARTIFACT){const target=process.env.QA_SYNTHETIC_PDF_ARTIFACT;writeFileSync(target,readFileSync(pdf),{flag:'wx'});const render=spawnSync('pdftoppm',['-png','-r','110',target,target.replace(/\.pdf$/,'')],{encoding:'utf8'});assert.equal(render.status,0,render.stderr);}
  }
