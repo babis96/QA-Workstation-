@@ -190,8 +190,8 @@ for(const row of D.financialDiscrepancies || []){const line=document.createEleme
 document.getElementById('app').prepend(financial);
 if(D.triageGroups?.length){
  const triage=document.createElement('section');triage.id='offline-triage';
- const heading=document.createElement('h2');heading.textContent='Offline triage — μη επιβεβαιωμένες υποθέσεις';triage.appendChild(heading);
- for(const g of D.triageGroups){const line=document.createElement('p');line.textContent=g.name+' | '+g.category+' | '+g.severity+' | '+g.projects.join(', ')+' | '+g.occurrences+' | '+g.hint;triage.appendChild(line);}
+ const heading=document.createElement('h2');heading.textContent='Αυτόματη αξιολόγηση ευρημάτων — μη επιβεβαιωμένες υποθέσεις';triage.appendChild(heading);
+ for(const g of D.triageGroups){const line=document.createElement('p');line.textContent=g.name+' | '+({real_bug:'Πιθανό σφάλμα προϊόντος',environment:'Περιβάλλον',test_issue:'Πρόβλημα δοκιμής',flaky:'Ασταθής δοκιμή',unknown:'Άγνωστο'}[g.category]??'Άγνωστο')+' | '+({high:'Υψηλή',medium:'Μεσαία',low:'Χαμηλή',unassessed:'Μη αξιολογημένη'}[g.severity]??'Μη αξιολογημένη')+' | '+g.projects.join(', ')+' | Εμφανίσεις: '+g.occurrences+' | '+({ENVIRONMENT_SIGNAL:'Ελέγξτε τη σύνδεση και την εγκατάσταση του προγράμματος περιήγησης.',TEST_SIGNAL:'Ελέγξτε τον επιλογέα ή τη σύνταξη της δοκιμής.',FINANCIAL_ASSERTION:'Συγκρίνετε τους εγκεκριμένους οικονομικούς κανόνες με UI και API. Ελέγξτε την αποφυγή διπλών παραγγελιών.',CONTRACT_ASSERTION:'Συγκρίνετε την πραγματική απόκριση με την εγκεκριμένη σύμβαση API.',RETRY_RECOVERED:'Εξετάστε την αποτυχημένη προσπάθεια και επαναλάβετε υπό ίδιες συνθήκες.',INSUFFICIENT_EVIDENCE:'Συλλέξτε αναπαραγώγιμα βήματα και τεκμήρια.'}[g.reason]??'Απαιτείται διερεύνηση.');triage.appendChild(line);}
  document.getElementById('app').prepend(triage);
 }
 if (typeof document.querySelector === 'function') {
