@@ -1,3 +1,4 @@
+import {buildJourneys} from '../lib/competitive-journeys.mjs';
 import {observeCapabilities} from '../lib/competitive-adapters.mjs';
 import {detectPlatform, discoveryGraph, planTests} from '../lib/competitive-discovery.mjs';
 import {collectFixtureFindings} from '../lib/qbe-fixture-findings.mjs';
@@ -131,7 +132,8 @@ try {
       snapshots.push(await observe());
     }
     const graph = discoveryGraph(start.href,snapshots);
-    console.log(JSON.stringify({kind:'competitive-discovery-v1',platform:detectPlatform(snapshots.flatMap(s=>s.signals)),graph,plan:planTests(graph),pagesAttempted:attempted.size,adapters:snapshots.map(({url,adapter,selectors})=>({url,adapter,selectors}))}));
+    const plan=planTests(graph);
+    console.log(JSON.stringify({kind:'competitive-discovery-v1',platform:detectPlatform(snapshots.flatMap(s=>s.signals)),graph,plan,journeys:buildJourneys(plan),pagesAttempted:attempted.size,adapters:snapshots.map(({url,adapter,selectors})=>({url,adapter,selectors}))}));
     return 0;
   }
   const platform = await page.evaluate(() => {
