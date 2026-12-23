@@ -279,3 +279,23 @@ test('all three browsers healthy and faulty journeys produce unified PDF',async(
  }finally{fs.rmSync(dir,{recursive:true,force:true});}
  }finally{await new Promise(resolve=>server.close(resolve));}
 });
+
+import {financialPlan,executeFinancialOnboarding,mergeFinancialReport} from './financial-onboarding.mjs';
+test('client policy approval gates onboarding and preserves report scope',async()=>{
+ const profile={clientId:'fixture-a',financial:{approved:true,mode:'synthetic',currency:'EUR',vatBps:2200,shippingCents:400,freeShippingThresholdCents:7000}};
+ let calls=0;
+ const observe=async input=>{
+ calls++;
+ const net=input.subtotalCents-input.discountCents,shipping=net>=7000?0:400,vat=Math.round((net+shipping)*.22);
+ const rows=Object.entries({netCents:net,shippingCents:shipping,vatCents:vat,totalCents:net+shipping+vat}).map(([id,cents])=>({id,cents,currency:'EUR'}));
+ return {ui:rows,api:rows};
+ };
+ assert.equal((await executeFinancialOnboarding({...profile,financial:{...profile.financial,approved:false}},observe)).ready,false);
+ assert.equal(calls,0);
+ assert.equal(financialPlan({...profile,financial:{...profile.financial,mode:'production'}}).ready,false);
+ const result=await executeFinancialOnboarding(profile,observe);
+ assert.equal(calls,5);assert.equal(result.rows.length,60);assert.equal(result.report.stats.unexpected,0);
+ const base={stats:{expected:1,unexpected:0},suites:[{title:'existing',specs:[]}]};
+ const merged=mergeFinancialReport(base,result);
+ assert.equal(merged.stats.expected,61);assert.equal(merged.suites[1].title,'fixture-a');assert.equal(base.stats.expected,1);
+});
