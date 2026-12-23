@@ -41,7 +41,7 @@ for (const approved of [true,false]) {
    await page.goto(pathToFileURL(r.output).href);
    await page.locator('#app[data-ready=true]').waitFor({timeout:5000});
    const panel=page.locator('#app > section').filter({hasText:'Approved checkout'}).first();
-   assert.equal(await panel.textContent(),approved?'Approved checkout scope: 2 | Executed: 50.0% | Passed: 1 | Failed: 0 | Blocked: 0 | Skipped: 0 | Untested: 1':'Approved checkout coverage: not available');
+   assert.equal(await panel.textContent(),approved?'Εγκεκριμένο πεδίο αγοράς: 2 | Εκτελέστηκαν: 50.0% | Επιτυχίες: 1 | Αποτυχίες: 0 | Αποκλεισμένα: 0 | Παραλείψεις: 0 | Αδοκίμαστα: 1':'Εγκεκριμένη κάλυψη αγοράς: μη διαθέσιμη');
    assert.equal(await panel.isVisible(),true);
    assert.deepEqual(errors,[]);
   } finally {await browser.close();}
@@ -84,7 +84,7 @@ test('client-report stages financial PDF and rejects foreign observations withou
  assert.equal(result.status,0,result.stderr);
  const pdf=join(dest+'.pending','report.pdf');
  const extracted=spawnSync('pdftotext',[pdf,'-'],{encoding:'utf8'});
- assert.equal(extracted.status,0,extracted.stderr);assert.match(extracted.stdout,/UI Πληρωτέο\s*\|\s*αναμενόμενο 5499\s*\|\s*πραγματικό 5500/);
+ assert.equal(extracted.status,0,extracted.stderr);assert.doesNotMatch(extracted.stdout,/undefined|Approved checkout/);assert.match(extracted.stdout,/UI Πληρωτέο\s*\|\s*αναμενόμενο 5499\s*\|\s*πραγματικό 5500/);
  assert.match(readFileSync(join(dest+'.pending','index.html'),'utf8'),/financialDiscrepancies/);
  if(process.env.QA_SYNTHETIC_PDF_ARTIFACT){const target=process.env.QA_SYNTHETIC_PDF_ARTIFACT;writeFileSync(target,readFileSync(pdf),{flag:'wx'});const render=spawnSync('pdftoppm',['-png','-r','110',target,target.replace(/\.pdf$/,'')],{encoding:'utf8'});assert.equal(render.status,0,render.stderr);}
  }
