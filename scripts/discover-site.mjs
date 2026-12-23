@@ -1,3 +1,4 @@
+import {devices,captureVisual,compareVisualPixels} from '../lib/competitive-visual.mjs';
 import {measureGuardedLab} from '../lib/competitive-performance.mjs';
 import {auditAccessibility} from '../lib/competitive-accessibility.mjs';
 import {inspectSelector} from '../lib/competitive-selectors.mjs';
@@ -148,6 +149,22 @@ try {
       functionalChecks=[];
       for(const c of oracle.checks){
         const response=await page.goto(origin+c.path,{waitUntil:'domcontentloaded',timeout:15000});
+        if(c.visual!==undefined){
+          if(!response?.ok()||page.url()!==origin+c.path||!Object.hasOwn(devices,c.visual.device))throw Error('INVALID_VISUAL_ORACLE');
+          const {assertPrivatePath}=createRequire(import.meta.url)('../lib/qbe-private-path.cjs');
+          const manifest=JSON.parse(fs.readFileSync(assertPrivatePath(c.visual.baselineManifestPath),'utf8'));
+          if(manifest.approved!==true||manifest.origin!==origin||manifest.path!==c.path||manifest.device!==c.visual.device||manifest.tenantId!==policy.scope.tenantId||manifest.orderId!==policy.scope.orderId)throw Error('VISUAL_BASELINE_SCOPE_MISMATCH');
+          const png=fs.readFileSync(assertPrivatePath(manifest.imagePath));
+          if(png.length>10000000)throw Error('VISUAL_IMAGE_TOO_LARGE');
+          const old=page.viewportSize();
+          const decoder=await context.newPage();
+          try{
+            await page.setViewportSize(devices[c.visual.device]);
+            const capture=await captureVisual(page,{device:c.visual.device,masks:manifest.masks,approvedMasks:manifest.masks});
+            const result=await compareVisualPixels(decoder,capture,{...manifest,png,url:origin+c.path});
+            functionalChecks.push({id:c.id,status:'visual-audit',device:c.visual.device,result});
+          }finally{await decoder.close();if(old)await page.setViewportSize(old);}
+        }
         if(c.performance!==undefined){
           if(!response?.ok()||page.url()!==origin+c.path)throw Error('LAB_NAVIGATION_BLOCKED');
           const lab=await measureGuardedLab(context,page,origin+c.path,c.performance,guard);
