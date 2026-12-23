@@ -78,5 +78,30 @@ class RouterTests(unittest.TestCase):
         state["calls"]["kilo"][0]+=1
         self.assertFalse(engine.eligible("kilo",state,{},instant))
 
+    def test_parallel_worker_rejected(self):
+        import engine, tempfile, fcntl
+        from pathlib import Path
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)
+            with (root/".worker.lock").open("a") as lock:
+                fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+                with patch.object(engine,"_run_locked",side_effect=AssertionError("parallel execution")):
+                    self.assertEqual(engine.run(root,{"ATLAS_AI_LIVE":"1"}),"worker-busy")
+            with patch.object(engine,"_run_locked",return_value="done"):
+                self.assertEqual(engine.run(root,{"ATLAS_AI_LIVE":"1"}),"done")
+
+    def test_lock_released_after_exception(self):
+        import engine, tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)
+            with patch.object(engine,"_run_locked",side_effect=RuntimeError("synthetic")):
+                with self.assertRaises(RuntimeError):
+                    engine.run(root,{"ATLAS_AI_LIVE":"1"})
+            with patch.object(engine,"_run_locked",return_value="done"):
+                self.assertEqual(engine.run(root,{"ATLAS_AI_LIVE":"1"}),"done")
+
 if __name__=="__main__":
     unittest.main()
