@@ -19,6 +19,7 @@ jobs:
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
       - run: node development/portfolio/rehearsal.mjs
+      - run: node development/portfolio/marketplace.mjs
       - run: |
           for tier in basic standard premium; do
             test -s "portfolio-output/$tier-listing.png"
