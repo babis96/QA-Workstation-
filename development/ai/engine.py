@@ -496,6 +496,12 @@ def _run_locked(root, env, transport, tester):
                 from model_router import solution_metrics
                 state["accepted"][tid]["solution_metrics"] = solution_metrics(code)
                 state["accepted"][tid]["contract_sha256"] = hashlib.sha256((root / "acceptance" / (tid + ".py")).read_bytes()).hexdigest()
+                if env.get("ATLAS_BENCHMARK") == "1":
+                    try:
+                        measurement = benchmark_solution(code,tid,root,3)
+                        state["accepted"][tid]["benchmark"] = measurement
+                    except (Stop, OSError, ValueError, subprocess.SubprocessError) as error:
+                        state["accepted"][tid]["benchmark_status"] = type(error).__name__
                 if prior and prior.get("model"):
                     state["accepted"][tid]["repaired_from_model"] = prior["model"]
                 state.get("repairs", {}).pop(tid, None)
