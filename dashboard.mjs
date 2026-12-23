@@ -1,4 +1,5 @@
 import fs from 'fs';
+import {groupFailures} from './lib/competitive-triage.mjs';
 import { coverageLedger } from './lib/competitive-coverage.mjs';
 import { createHash } from 'node:crypto';
 if (!fs.existsSync('results.json')) { console.log('δεν υπάρχει results.json'); process.exit(1); }
@@ -22,7 +23,7 @@ const walk = (s, path) => {
     if (t.status === 'unexpected' || t.status === 'flaky') {
       const attempt = t.results.findLast(result => result.error || result.errors?.length) || last;
       const msg = (attempt.errors || []).map(e => e.message).join(' | ') || attempt.error?.message;
-      failures.push({ identity, name, status: t.status, error: strip(msg) });
+      failures.push({ identity, name, project:t.projectName, scopeKey:scope && JSON.stringify([scope.client,scope.environment,scope.origin,scope.id,scope.variant]), status: t.status, error: strip(msg) });
     }
     for (const a of t.annotations || []) {
       const site = p.split(' · ')[0];
@@ -185,7 +186,7 @@ if(process.env.QA_FINANCIAL_FILE){
  return {source:row.source,field:row.field,expected:row.expected,actual:row.actual};
  });
 }
-const data = { financialDiscrepancies, competitiveCoverage, schemaVersion: 2, pricing, roadmap: client ? undefined : roadmap, roadmapEvidence: client ? undefined : {commit:'86898411ed69f3494ab2f3f213dedaa76eee570f', run:50445828075, crm:'Τοπικό sandbox CRM και read-only API: επαληθευμένα fixtures, όχι πραγματικός πάροχος'}, runKey, manual, client, coverage, errors: (r.errors || []).map(e => strip(e.message || e.stack || '').slice(0, 500)), history: hist, failures, warns: [...new Set(warns)], repo: process.env.GITHUB_REPOSITORY || '' };
+const data = { triageGroups:groupFailures(failures), financialDiscrepancies, competitiveCoverage, schemaVersion: 2, pricing, roadmap: client ? undefined : roadmap, roadmapEvidence: client ? undefined : {commit:'86898411ed69f3494ab2f3f213dedaa76eee570f', run:50445828075, crm:'Τοπικό sandbox CRM και read-only API: επαληθευμένα fixtures, όχι πραγματικός πάροχος'}, runKey, manual, client, coverage, errors: (r.errors || []).map(e => strip(e.message || e.stack || '').slice(0, 500)), history: hist, failures, warns: [...new Set(warns)], repo: process.env.GITHUB_REPOSITORY || '' };
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
 const html = fs.readFileSync('dashboard.template.html', 'utf8').split('__DATA__').join(json);
 for (const [file, body] of [['docs/index.html', html], ['docs/history.json', JSON.stringify(hist)]]) {
