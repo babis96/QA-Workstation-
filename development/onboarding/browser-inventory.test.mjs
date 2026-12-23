@@ -79,3 +79,15 @@ test('real loopback HTTP sandbox executes GET and HEAD, never writes or follows 
  await assert.rejects(executeSandbox({openapi:'3.0.3',paths:{}},'https://example.invalid'),/loopback/);
  }finally{await new Promise(resolve=>server.close(resolve));}
 });
+
+test('real API schema negative tests detect malformed JSON and wrong types',async()=>{
+ const server=http.createServer((req,res)=>{res.setHeader('content-type','application/json');res.end(req.url==='/good'?'{"price":10}':req.url==='/bad'?'{"price":"10"}':'not json');});
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ try{
+ const get={responses:{200:{content:{'application/json':{schema:{type:'object',required:['price'],properties:{price:{type:'number'}},additionalProperties:false}}}}}};
+ const report=await executeSandbox({openapi:'3.0.3',paths:{'/good':{get},'/bad':{get},'/malformed':{get}}},'http://127.0.0.1:'+server.address().port);
+ assert.deepEqual(report.results.map(x=>x.pass),[true,false,false]);
+ assert.deepEqual(report.results[1].findings,[{path:'$.price',code:'type-mismatch'}]);
+ assert.equal(report.results[2].findings[0].code,'invalid-json-or-schema');
+ }finally{await new Promise(resolve=>server.close(resolve));}
+});
