@@ -88,3 +88,27 @@ test('bounded multi-page discovery follows catalog links only',{timeout:90000},a
   rmSync(dir,{recursive:true,force:true});
  }
 });
+
+import {chromium} from 'playwright';
+import {observeCapabilities} from '../lib/competitive-adapters.mjs';
+import {detectPlatform} from '../lib/competitive-discovery.mjs';
+for(const [platform,signal,html] of [
+ ['Shopify','shopify-section','<cart-drawer></cart-drawer>'],
+ ['WooCommerce','woocommerce','<div class="wc-block-cart"></div>'],
+ ['Magento','Magento_Ui','<div class="minicart-wrapper"></div>'],
+ ['PrestaShop','prestashop','<div id="_desktop_cart"></div>'],
+ ['generic','unknown','<a href="/cart">Cart</a>'],
+ ['generic','woocommerce prestashop','<a href="/cart">Cart</a>']
+]){
+ test('Chromium adapter '+platform+' '+signal,async()=>{
+  const browser=await chromium.launch();
+  try{
+   const page=await browser.newPage();
+   await page.setContent(html);
+   const result=await observeCapabilities(page,detectPlatform([signal]).platform);
+   assert.equal(result.adapter,platform);
+   assert.deepEqual(result.capabilities,['cart']);
+   assert.ok(result.selectors.cart);
+  }finally{await browser.close();}
+ });
+}
