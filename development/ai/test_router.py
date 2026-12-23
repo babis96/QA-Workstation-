@@ -22,5 +22,22 @@ class RouterTests(unittest.TestCase):
         compact_repair_feedback("CP-102",self.state,"source")
         self.assertEqual(old,self.state)
 
+    def test_bounded_case_hint(self):
+        self.state["repairs"]["CP-102"]["failed_case_hint"]="SEARCH expected search " + "x"*2000
+        prompt=compact_repair_feedback("CP-102",self.state,"source")
+        self.assertIn("SEARCH expected search",prompt)
+        self.assertLess(len(prompt),800)
+
+    def test_real_checkpoint_replay(self):
+        import json
+        from pathlib import Path
+        state=json.loads(Path(__file__).with_name("checkpoint.json").read_text())
+        repair=state["repairs"]["CP-102"]
+        prompt=compact_repair_feedback("CP-102",state,repair["source"])
+        self.assertIn("Tests.test_roles",prompt)
+        self.assertNotIn("def infer_role",prompt)
+        failed=[e["model"] for e in state["events"] if e.get("task")=="CP-102" and e.get("status")=="finish-length"]
+        self.assertEqual(rank_for_task(failed+["fresh-model"],state,"CP-102")[0],"fresh-model")
+
 if __name__=="__main__":
     unittest.main()
