@@ -1,27 +1,35 @@
 [
   {
     "id": "CP-002",
-    "spec": "Implement discover_selectors(elements): input list of dictionaries with selector string and role string. Return dictionary with keys search, product, cart, checkout, unknown. Each known role maps to a list of distinct nonempty selectors in input order; unknown contains distinct selectors for unrecognized roles. Reject malformed entries with ValueError. Pure Python, synthetic inputs only, no browser or network."
+    "spec": "Implement discover_selectors(elements): input list of dictionaries with selector string and role string. Return dictionary with keys search, product, cart, checkout, unknown. Each known role maps to a list of distinct nonempty selectors in input order; unknown contains distinct selectors for unrecognized roles. Reject malformed entries with ValueError. Pure Python, synthetic inputs only, no browser or network.",
+    "category": "onboarding",
+    "complexity": "low"
   },
   {
     "id": "CP-101",
     "depends_on": [
       "CP-002"
     ],
-    "spec": "Implement normalize_inventory(rows): list of dicts with selector and tag strings; return list of dicts with selector unchanged and tag lowercase, reject nonlist, malformed rows and empty strings with ValueError. Preserve order."
+    "spec": "Implement normalize_inventory(rows): list of dicts with selector and tag strings; return list of dicts with selector unchanged and tag lowercase, reject nonlist, malformed rows and empty strings with ValueError. Preserve order.",
+    "category": "onboarding",
+    "complexity": "low"
   },
   {
     "id": "CP-102",
     "depends_on": [
       "CP-101"
     ],
-    "spec": "Implement infer_role(tag, label): strings only else ValueError. Case insensitive exact labels search, product, cart, checkout map to themselves; all other labels return unknown. Tag must be nonempty."
+    "spec": "Implement infer_role(tag, label): strings only else ValueError. Case insensitive exact labels search, product, cart, checkout map to themselves; all other labels return unknown. Tag must be nonempty.",
+    "category": "onboarding",
+    "complexity": "low"
   },
   {
     "id": "CP-103",
     "depends_on": [
       "CP-102"
     ],
-    "spec": "Implement coverage_report(groups): dict with lists for search, product, cart, checkout, unknown. Return dict with missing (ordered known roles with empty lists), ready (all known roles nonempty), unknown_count (length unknown). Reject malformed input with ValueError."
+    "spec": "Implement coverage_report(groups): dict with lists for search, product, cart, checkout, unknown. Return dict with missing (ordered known roles with empty lists), ready (all known roles nonempty), unknown_count (length unknown). Reject malformed input with ValueError.",
+    "category": "onboarding",
+    "complexity": "low"
   }
 ]
