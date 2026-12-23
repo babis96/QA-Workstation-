@@ -188,6 +188,12 @@ financial.id='financial-discrepancies';
 financial.textContent = D.financialDiscrepancies === null || D.financialDiscrepancies === undefined ? 'Οικονομικά τεκμήρια: μη διαθέσιμα' : 'Οικονομικές αποκλίσεις (ελάχιστες νομισματικές μονάδες): '+D.financialDiscrepancies.length;
 for(const row of D.financialDiscrepancies || []){const line=document.createElement('p');line.textContent=row.source.toUpperCase()+' '+({subtotalMinor:'Υποσύνολο',discountMinor:'Έκπτωση',shippingMinor:'Μεταφορικά',taxMinor:'Φόρος',totalMinor:'Πληρωτέο'}[row.field] ?? row.field)+' | αναμενόμενο '+row.expected+' | πραγματικό '+row.actual;financial.appendChild(line);}
 document.getElementById('app').prepend(financial);
+if(D.triageGroups?.length){
+ const triage=document.createElement('section');triage.id='offline-triage';
+ const heading=document.createElement('h2');heading.textContent='Offline triage — μη επιβεβαιωμένες υποθέσεις';triage.appendChild(heading);
+ for(const g of D.triageGroups){const line=document.createElement('p');line.textContent=g.name+' | '+g.category+' | '+g.severity+' | '+g.projects.join(', ')+' | '+g.occurrences+' | '+g.hint;triage.appendChild(line);}
+ document.getElementById('app').prepend(triage);
+}
 if (typeof document.querySelector === 'function') {
   const sites = [...new Set(D.coverage.map(c => c.site))];
   const site = D.client || (sites.length === 1 && sites[0]);
