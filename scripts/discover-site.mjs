@@ -22,6 +22,9 @@ try { start = new URL(urlArg); } catch { die('Μη έγκυρο URL: ' + urlArg)
 if (!/^https?:$/.test(start.protocol) || start.username || start.password) die('Επιτρέπονται μόνο http/https χωρίς στοιχεία σύνδεσης');
 assertFixtureTarget(start.href);
 const origin = start.origin;
+const executeJourney=flag('execute-journey');
+if(flags.includes('--execute-journey')&&(executeJourney!=='browse'||!flags.includes('--competitive-json')||flags.includes('--engagement')))throw Error('QBE_JOURNEY_EXECUTION_BLOCKED');
+if(executeJourney&&(start.pathname!=='/'||start.search||start.hash))throw Error('QBE_JOURNEY_TARGET_BLOCKED');
 const loopback = ['localhost', '127.0.0.1', '[::1]'].includes(start.hostname);
 
 // Έλεγχοι ανάθεσης: ιδιωτικός φάκελος, ίδιο origin, καταγεγραμμένη συναίνεση.
@@ -133,7 +136,8 @@ try {
     }
     const graph = discoveryGraph(start.href,snapshots);
     const plan=planTests(graph);
-    console.log(JSON.stringify({kind:'competitive-discovery-v1',platform:detectPlatform(snapshots.flatMap(s=>s.signals)),graph,plan,journeys:buildJourneys(plan),pagesAttempted:attempted.size,adapters:snapshots.map(({url,adapter,selectors})=>({url,adapter,selectors}))}));
+    const journeyExecution=executeJourney==='browse'?{id:'QCA-JOURNEY-BROWSE',mode:'read-only-observation',checks:['search','filters','product'].map(id=>({id,status:snapshots.some(s=>s.capabilities.includes(id))?'observed':'not-observed'})),functionalAssertions:false}:null;
+    console.log(JSON.stringify({kind:'competitive-discovery-v1',platform:detectPlatform(snapshots.flatMap(s=>s.signals)),graph,plan,journeys:buildJourneys(plan),journeyExecution,pagesAttempted:attempted.size,adapters:snapshots.map(({url,adapter,selectors})=>({url,adapter,selectors}))}));
     return 0;
   }
   const platform = await page.evaluate(() => {
