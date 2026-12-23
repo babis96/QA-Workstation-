@@ -48,5 +48,16 @@ class RouterTests(unittest.TestCase):
         prompt=compact_repair_feedback("CP-102",self.state,"source")
         self.assertLess(len(prompt),800)
 
+    def test_global_truncation_penalty(self):
+        from model_router import rank_models
+        state={"model_stats":{"a":{"attempts":2,"passed":1,"statuses":{"finish-length":1}},
+                              "z":{"attempts":2,"passed":1,"statuses":{"candidate-failed-isolated-qa":1}}}}
+        self.assertEqual(rank_models(["a","z"],state),["z","a"])
+
+    def test_proven_success_still_preferred(self):
+        from model_router import rank_models
+        state={"model_stats":{"proven":{"attempts":10,"passed":9,"statuses":{"finish-length":1}}}}
+        self.assertEqual(rank_models(["fresh","proven"],state),["proven","fresh"])
+
 if __name__=="__main__":
     unittest.main()
