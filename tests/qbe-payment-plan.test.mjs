@@ -52,3 +52,36 @@ test('lost acknowledgement recovery survives SQLite reopen and replay',()=>{
  let store=openStore(file);
  try{store.createFixtureOrder(scope);store.advanceFixtureOrder(scope,'reviewed');assert.equal(store.getFixturePaymentStatus(scope).orders,0);assert.equal(store.applyFixturePayment(scope,raw,sig,key),true);store.close();store=openStore(file);assert.deepEqual(store.getFixturePaymentStatus(scope),{state:'fixture-paid',orders:1,realPayment:false});assert.equal(store.applyFixturePayment(scope,raw,sig,key),false);assert.equal(store.getFixturePaymentStatus(scope).orders,1);assert.throws(()=>store.getFixturePaymentStatus({...scope,tenantId:'other'}),/unknown_order/);}finally{store.close();fs.rmSync(dir,{recursive:true,force:true});}
 });
+
+test('Chromium loopback payment recovery uses persistent signed ledger',async()=>{
+ const {createServer}=await import('node:http');
+ const {chromium}=await import('playwright');
+ const dir=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'qbe-browser-payment-'));
+ const file=path.join(dir,'store.sqlite'),scope={tenantId:'fixture',orderId:'order',runId:'browser'};
+ const key=randomBytes(32).toString('hex'),raw=JSON.stringify({mode:'fixture',type:'fixture.payment',eventId:'browser',orderId:'order',timestamp:Date.now(),amountCents:9900,currency:'EUR'}),sig=createHmac('sha256',key).update(raw).digest('hex');
+ let store=openStore(file),browser;
+ store.createFixtureOrder(scope);store.advanceFixtureOrder(scope,'reviewed');
+ const server=createServer((req,res)=>{
+ if(req.method==='GET'&&req.url==='/'){res.setHeader('content-type','text/html');return res.end('<button id="before">before</button><button id="after">after</button><button id="retry">retry</button><button id="recover">recover</button><output></output><script>for(const b of document.querySelectorAll("button"))b.onclick=async()=>{try{const r=await fetch("/"+b.id,{method:b.id==="recover"?"GET":"POST"});document.querySelector("output").textContent=JSON.stringify(await r.json())}catch{document.querySelector("output").textContent="timeout"}}</script>');}
+ if(req.method==='POST'&&req.url==='/before')return res.destroy();
+ if(req.method==='POST'&&['/after','/retry'].includes(req.url)){store.applyFixturePayment(scope,raw,sig,key);if(req.url==='/after')return res.destroy();}
+ else if(!(req.method==='GET'&&req.url==='/recover')){res.statusCode=404;return res.end();}
+ res.setHeader('content-type','application/json');res.end(JSON.stringify(store.getFixturePaymentStatus(scope)));
+ });
+ try{
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ const origin='http://127.0.0.1:'+server.address().port;
+ browser=await chromium.launch();const context=await browser.newContext({serviceWorkers:'block'});
+ await context.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+ await context.routeWebSocket('**/*',ws=>ws.close());
+ const page=await context.newPage();await page.goto(origin);
+ await page.click('#before');await page.waitForFunction(()=>document.querySelector('output').textContent==='timeout');
+ assert.equal(store.getFixturePaymentStatus(scope).orders,0);
+ await page.click('#recover');await page.waitForFunction(()=>JSON.parse(document.querySelector('output').textContent).orders===0);
+ await page.click('#after');await page.waitForFunction(()=>document.querySelector('output').textContent==='timeout');
+ store.close();store=openStore(file);
+ await page.click('#recover');await page.waitForFunction(()=>JSON.parse(document.querySelector('output').textContent).orders===1);
+ await page.click('#retry');await page.waitForFunction(()=>JSON.parse(document.querySelector('output').textContent).orders===1);
+ assert.equal(store.getFixturePaymentStatus(scope).orders,1);
+ }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));store.close();fs.rmSync(dir,{recursive:true,force:true});}
+});
