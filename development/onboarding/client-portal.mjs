@@ -5,12 +5,13 @@ import {createServer} from 'node:http';
 import {randomBytes,createHash,createHmac} from 'node:crypto';
 const valid=s=>typeof s==='string'&&/^[a-z0-9-]{1,64}$/.test(s);
 const digest=s=>createHash('sha256').update(s).digest('hex');
-export async function startClientPortal({tenants,storageDir,sessionMs=3600000,pdfProvider,auditKey}){
+export async function startClientPortal({tenants,storageDir,sessionMs=3600000,pdfProvider,auditKey,auditAnchorPath}){
  if(!Array.isArray(tenants)||!tenants.length||tenants.some(t=>!valid(t))||new Set(tenants).size!==tenants.length)throw Error('invalid tenants');
  const sessions=new Map(),stores=new Map(tenants.map(t=>[t,{runs:new Map(),reports:new Map()}]));
  if(!Number.isSafeInteger(sessionMs)||sessionMs<1)throw Error('invalid session lifetime');
  const file=storageDir?path.join(storageDir,'portal-state.json'):null;
  if(file){fs.mkdirSync(storageDir,{recursive:true,mode:0o700});if(fs.existsSync(file)){const saved=JSON.parse(fs.readFileSync(file,'utf8'));if(JSON.stringify(saved.tenants)!==JSON.stringify(tenants))throw Error('tenant configuration mismatch');for(const t of tenants){stores.set(t,{runs:new Map(saved.stores[t].runs),reports:new Map(saved.stores[t].reports)});}}}
+ if(auditAnchorPath&&(!file||!auditKey||path.resolve(auditAnchorPath)===path.resolve(file)))throw Error('invalid audit anchor configuration');
  const audit=[];
  const key=auditKey||null;
  if(key!==null&&(!Buffer.isBuffer(key)||key.length<32))throw Error('invalid audit key');
@@ -18,8 +19,10 @@ export async function startClientPortal({tenants,storageDir,sessionMs=3600000,pd
 
  if(file&&fs.existsSync(file))audit.push(...JSON.parse(fs.readFileSync(file,'utf8')).audit);
  if(key){let previous='genesis';for(const item of audit){const {mac,...entry}=item;if(mac!==seal(entry,previous))throw Error('audit integrity failure');previous=mac;}}
+ const anchor=()=>({count:audit.length,head:audit.at(-1)?.mac||'genesis'});
+ if(auditAnchorPath){const hasState=fs.existsSync(file),hasAnchor=fs.existsSync(auditAnchorPath);if(hasState!==hasAnchor)throw Error('audit anchor missing');if(hasAnchor){const saved=JSON.parse(fs.readFileSync(auditAnchorPath,'utf8'));const expected=anchor();if(saved.count!==expected.count||saved.head!==expected.head)throw Error('audit anchor mismatch');}}
  function record(entry){audit.push(key?{...entry,mac:seal(entry,audit.at(-1)?.mac||'genesis')}:entry);}
- function persist(){if(!file)return;const tmp=file+'.'+randomBytes(8).toString('hex');fs.writeFileSync(tmp,JSON.stringify({tenants,stores:Object.fromEntries([...stores].map(([t,s])=>[t,{runs:[...s.runs],reports:[...s.reports]}])),audit}),{mode:0o600,flag:'wx'});fs.renameSync(tmp,file);}
+ function persist(){if(!file)return;const tmp=file+'.'+randomBytes(8).toString('hex');fs.writeFileSync(tmp,JSON.stringify({tenants,stores:Object.fromEntries([...stores].map(([t,s])=>[t,{runs:[...s.runs],reports:[...s.reports]}])),audit}),{mode:0o600,flag:'wx'});fs.renameSync(tmp,file);if(auditAnchorPath){const a=auditAnchorPath+'.'+randomBytes(8).toString('hex');fs.writeFileSync(a,JSON.stringify(anchor()),{mode:0o600,flag:'wx'});fs.renameSync(a,auditAnchorPath);}}
  const credentials={};
  for(const tenant of tenants){credentials[tenant]={};for(const role of ['viewer','approver','operator']){const token=randomBytes(32).toString('hex');sessions.set(digest(token),{tenant,role,expires:Date.now()+sessionMs});credentials[tenant][role]=token;}}
  const server=createServer(async(req,res)=>{
