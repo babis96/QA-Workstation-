@@ -3,9 +3,16 @@ import fs from 'node:fs';
 import {createServer} from 'node:http';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {createRequire} from 'node:module';
+import {createHmac,randomBytes} from 'node:crypto';
+import os from 'node:os';
 import {spawn} from 'node:child_process';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const dir=fs.mkdtempSync(path.join(root,'.qa-sandbox-'));
+const {openStore}=createRequire(import.meta.url)('../lib/qbe-store.cjs');
+const privateDir=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'qa-payment-'));
+const paymentStore=openStore(path.join(privateDir,'store.sqlite'));
+const paymentKey=randomBytes(32).toString('hex');
 let faulty=false;
 let catalogOverlap=false;
 let redirectHits = 0;
@@ -44,9 +51,9 @@ const server=createServer(async (req,res)=>{
   if (u.pathname === '/api/discontinued') return send(res, {}, faulty ? 403 : 404);
   if (u.pathname==='/api/product') return send(res,{sku:'T42',price:faulty?'1200':1200,available:true});
   if (u.pathname==='/api/missing') return send(res,{error:'not found'},404);
-  if (u.pathname==='/payment') return html(res,`<select id="outcome"><option>success</option><option>declined</option><option>cancelled</option></select><button id="submit">Pay</button><p id="status"></p><script>document.querySelector('#submit').onclick=async()=>{const outcome=document.querySelector('#outcome').value;await fetch('/pay?token='+encodeURIComponent(new URLSearchParams(location.search).get('token')),{method:'POST',body:outcome});document.querySelector('#status').textContent=outcome;};</script>`);
-  if (u.pathname==='/pay' && req.method==='POST') {let mode='';for await(const chunk of req)mode+=chunk;if(mode==='success'){const list=orders.get(token)||[];if(!list.length||faulty) list.push({amount:1200,currency:'EUR'});orders.set(token,list);}return send(res,{ok:true});}
-  if (u.pathname==='/orders') return send(res,{orders:orders.get(token)||[]});
+  if (u.pathname==='/payment') return html(res,`<select id="outcome"><option>success</option><option>declined</option><option>cancelled</option><option>timeout-before</option><option>timeout-after</option></select><button id="submit">Pay</button><p id="status"></p><script>document.querySelector('#submit').onclick=async()=>{const outcome=document.querySelector('#outcome').value;try{await fetch('/pay?token='+encodeURIComponent(new URLSearchParams(location.search).get('token')),{method:'POST',body:outcome});document.querySelector('#status').textContent=outcome;}catch{document.querySelector('#status').textContent='timeout';}};</script>`);
+  if (u.pathname==='/pay' && req.method==='POST') {let mode='';for await(const chunk of req)mode+=chunk;if(!faulty&&['success','timeout-before','timeout-after'].includes(mode)){if(!token||!/^[a-zA-Z0-9_-]{1,100}$/.test(token))return send(res,{},400);const scope={tenantId:'sandbox',orderId:token,runId:'payment'};if(paymentStore.createFixtureOrder(scope))paymentStore.advanceFixtureOrder(scope,'reviewed');if(mode==='timeout-before')return res.destroy();if(paymentStore.getFixturePaymentStatus(scope).orders===0){const raw=JSON.stringify({mode:'fixture',type:'fixture.payment',eventId:token,orderId:token,timestamp:Date.now(),amountCents:9900,currency:'EUR'});paymentStore.applyFixturePayment(scope,raw,createHmac('sha256',paymentKey).update(raw).digest('hex'),paymentKey);}if(mode==='timeout-after')return res.destroy();return send(res,{ok:true});}if(mode==='success'){const list=orders.get(token)||[];if(!list.length||faulty) list.push({amount:1200,currency:'EUR'});orders.set(token,list);}return send(res,{ok:true});}
+  if (u.pathname==='/orders'){if(!faulty&&token&&/^[a-zA-Z0-9_-]{1,100}$/.test(token)){try{return send(res,{orders:paymentStore.getFixturePaymentStatus({tenantId:'sandbox',orderId:token,runId:'payment'}).orders?[{amount:1200,currency:'EUR'}]:[]});}catch(e){if(e.message!=='unknown_order')throw e;}}return send(res,{orders:orders.get(token)||[]});}
   if (u.pathname==='/contact') return html(res,`<input id="email"><textarea id="message"></textarea><button id="submit">Send</button><p id="status"></p><script>document.querySelector('#submit').onclick=async()=>{await fetch('/receive?token='+encodeURIComponent(new URLSearchParams(location.search).get('token')),{method:'POST',body:JSON.stringify({email:document.querySelector('#email').value,message:document.querySelector('#message').value})});document.querySelector('#status').textContent='received';};</script>`);
   if (u.pathname==='/receive' && req.method==='POST'){let body='';for await(const chunk of req)body+=chunk;if(!faulty)receipts.set(token,[JSON.parse(body)]);return send(res,{ok:true});}
   if(u.pathname==='/receipts')return send(res,{receipts:receipts.get(token)||[]});
@@ -104,4 +111,4 @@ try {
     }
   }
   console.log('PASS · API catalog continuity, schema/value, payment approvals/declines/cancellation/idempotency and CRM receipt fault detection');
-} finally {server.close();fs.rmSync(dir,{recursive:true,force:true});}
+} finally {server.close();paymentStore.close();fs.rmSync(privateDir,{recursive:true,force:true});fs.rmSync(dir,{recursive:true,force:true});}
