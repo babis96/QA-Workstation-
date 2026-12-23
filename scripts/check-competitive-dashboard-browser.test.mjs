@@ -13,7 +13,7 @@ const req={id,project:'chromium'};
 function run(t,{financial=false,foreign=false,approved=true,change={},requirements=[req],tests=[{status:'expected',results:[{status:'passed'}]}]}={}){
  const dir=mkdtempSync(join(tmpdir(),'qa-dashboard-'));
  t.after(()=>rmSync(dir,{recursive:true,force:true}));
- const results=JSON.stringify({stats:{startTime:'2026-01-01T00:00:00Z',expected:tests.filter(x=>x.status==='expected').length,unexpected:tests.filter(x=>x.status==='unexpected').length,flaky:tests.filter(x=>x.status==='flaky').length,skipped:tests.filter(x=>x.status==='skipped').length},suites:[{title:'Fixture',specs:[{title:'checkout',tests:tests.map(x=>({...x,projectName:'chromium',annotations:[{type:'checkout-scope',description:JSON.stringify(scope)}]}))}]}]});
+ const results=JSON.stringify({stats:{startTime:'2026-01-01T00:00:00Z',expected:tests.filter(x=>x.status==='expected').length,unexpected:tests.filter(x=>x.status==='unexpected').length,flaky:tests.filter(x=>x.status==='flaky').length,skipped:tests.filter(x=>x.status==='skipped').length},suites:[{title:'Fixture',specs:[{title:'checkout',tests:tests.map(x=>({...x,projectName:x.projectName??'chromium',annotations:[{type:'checkout-scope',description:JSON.stringify(scope)}]}))}]}]});
  writeFileSync(join(dir,'results.json'),results);
  writeFileSync(join(dir,'dashboard.template.html'),readFileSync(join(root,'dashboard.template.html')));
  const env={...process.env,QA_REPORT_SITE:'Fixture'};
@@ -88,4 +88,15 @@ test('client-report stages financial PDF and rejects foreign observations withou
  assert.match(readFileSync(join(dest+'.pending','index.html'),'utf8'),/financialDiscrepancies/);
  if(process.env.QA_SYNTHETIC_PDF_ARTIFACT){const target=process.env.QA_SYNTHETIC_PDF_ARTIFACT;writeFileSync(target,readFileSync(pdf),{flag:'wx'});const render=spawnSync('pdftoppm',['-png','-r','110',target,target.replace(/\.pdf$/,'')],{encoding:'utf8'});assert.equal(render.status,0,render.stderr);}
  }
+});
+
+test('scoped cross-browser triage renders in Chromium and actual PDF',async t=>{
+ const failure={status:'unexpected',results:[{status:'failed',error:{message:'API-VALUE price'}}]};
+ const r=run(t,{approved:false,tests:[{...failure,projectName:'chromium'},{...failure,projectName:'firefox'},{...failure,projectName:'webkit',results:[{status:'failed',error:{message:'API-VALUE stock'}}]}]});
+ assert.equal(r.p.status,0,r.p.stderr);
+ const browser=await chromium.launch();
+ try{const context=await browser.newContext({serviceWorkers:'block'});await context.route('**/*',route=>route.request().url().startsWith('file:')?route.continue():route.abort());const page=await context.newPage();await page.goto(pathToFileURL(r.output).href);const panel=page.locator('#offline-triage');assert.equal(await panel.locator('p').count(),2);assert.match(await panel.innerText(),/chromium, firefox/);assert.match(await panel.innerText(),/webkit/);assert.match(await panel.innerText(),/approved API contract/);}finally{await browser.close();}
+ const pdf=spawnSync(process.execPath,[join(root,'report-pdf.mjs')],{cwd:r.dir,env:r.env,encoding:'utf8',timeout:60000});assert.equal(pdf.status,0,pdf.stderr);
+ const source=join(r.dir,'docs/report.pdf');const extracted=spawnSync('pdftotext',[source,'-'],{encoding:'utf8'});assert.equal(extracted.status,0,extracted.stderr);assert.match(extracted.stdout,/chromium,\s*firefox/);assert.match(extracted.stdout,/approved API contract/);
+ if(process.env.QA_SYNTHETIC_PDF_ARTIFACT){const target=process.env.QA_SYNTHETIC_PDF_ARTIFACT.replace(/\.pdf$/,'-triage.pdf');writeFileSync(target,readFileSync(source),{flag:'wx'});const render=spawnSync('pdftoppm',['-png','-r','110',target,target.replace(/\.pdf$/,'')],{encoding:'utf8'});assert.equal(render.status,0,render.stderr);}
 });
