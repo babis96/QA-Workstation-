@@ -10,3 +10,6 @@ Node v22.16.0; node --test scripts/check-competitive*.test.mjs: 8 passed, 0 fail
 
 ## Next acceptance gates
 Dashboard regression: missing scope, mismatched run, omitted requirement, conflicting attempts. Discovery integration must retain existing fixture gateway and atomic reservations; no new network runner. Playwright fixture tests pending. No main, CP-102, publishing, paid services or workflow dispatch.
+
+## Browser execution attempt at 1ff9a347
+Node v22.16.0, installed Playwright driver and /usr/bin/chromium: browser launch and setContent DOM smoke passed. Local discovery module blob verified aaa8af4f5a3f68d21f13c3cb6cf055ba1fa786e8. Routed localhost fixture navigation failed with net::ERR_BLOCKED_BY_ADMINISTRATOR before discovery assertions. This is a blocked test, not a product regression or integration pass. Dashboard regression not executed. No workflow dispatched or new features added.
