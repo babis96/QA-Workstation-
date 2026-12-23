@@ -7,7 +7,11 @@ export async function verifyPaymentJourney(page,origin,site){
  await page.goto(u.origin+'/?outcome='+outcome);
  const findings=[];
  for(let attempt=0;attempt<2;attempt++){
- await page.getByRole('button',{name:'Pay fixture'}).click();
+ await page.locator('#status').evaluate(el=>el.textContent='');
+ await page.locator('#evidence').evaluate(el=>el.textContent='');
+ const [response]=await Promise.all([page.waitForResponse(r=>r.url()===u.origin+'/pay?outcome='+outcome&&r.request().method()==='POST'),page.getByRole('button',{name:'Pay fixture'}).click()]);
+ if(response.status()!==200) findings.push({code:'PAYMENT-HTTP',path:outcome+'/attempt-'+(attempt+1)});
+ await page.waitForFunction(()=>document.querySelector('#status').textContent!==''&&document.querySelector('#evidence').textContent!=='');
  const status=await page.locator('#status').textContent();
  if(status!==(outcome==='approved'?'paid':'declined'))findings.push({code:'PAYMENT-STATUS',path:outcome+'/attempt-'+(attempt+1)});
  }
