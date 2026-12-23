@@ -213,7 +213,8 @@ if(process.env.QA_PERFORMANCE_LAB_FILE){
  performanceLab=a.audits.map(({route,lab})=>{
  if(!['search','filters','product'].includes(route)||lab?.measurementType!=='lab'||lab.fieldData!==false||!['baseline','slow'].includes(lab.profile)||lab.contextMode!=='reused-cache-disabled'||![3,5,7].includes(lab.sampleCount)||!Array.isArray(lab.runs)||lab.runs.length!==lab.sampleCount)throw Error('INVALID_LAB_AUDIT');
  const medians={};for(const k of ['lcp','cls','ttfb']){const values=lab.runs.map(r=>r[k]);if(values.some(v=>!Number.isFinite(v)||v<0||(k!=='cls'&&v===0)))throw Error('INVALID_LAB_METRIC');values.sort((a,b)=>a-b);medians[k]=values[values.length>>1];}
- return {route,profile:lab.profile,sampleCount:lab.sampleCount,medians,contextMode:lab.contextMode,measurementType:'lab',fieldData:false};
+ const thresholds={},findings=[];for(const k of ['lcp','cls','ttfb']){const limit=lab.thresholds?.[k];if(!Number.isFinite(limit)||limit<=0)throw Error('INVALID_LAB_THRESHOLD');thresholds[k]=limit;if(medians[k]>=limit)findings.push({metric:k,median:medians[k],threshold:limit});}
+ return {route,profile:lab.profile,sampleCount:lab.sampleCount,medians,thresholds,findings,contextMode:lab.contextMode,measurementType:'lab',fieldData:false};
  });
 }
 const data = { performanceLab, accessibilityAudits, evidenceMetadata, triageGroups:groupFailures(failures), financialDiscrepancies, competitiveCoverage, schemaVersion: 2, pricing, roadmap: client ? undefined : roadmap, roadmapEvidence: client ? undefined : {commit:'86898411ed69f3494ab2f3f213dedaa76eee570f', run:50445828075, crm:'Τοπικό sandbox CRM και read-only API: επαληθευμένα fixtures, όχι πραγματικός πάροχος'}, runKey, manual, client, coverage, errors: (r.errors || []).map(e => strip(e.message || e.stack || '').slice(0, 500)), history: hist, failures, warns: [...new Set(warns)], repo: process.env.GITHUB_REPOSITORY || '' };
