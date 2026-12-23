@@ -226,7 +226,17 @@ if(process.env.QA_VISUAL_FILE){
  const ratio=r.changedPixels/r.totalPixels;return {route,device,changedPixels:r.changedPixels,totalPixels:r.totalPixels,ratio,tolerance:r.tolerance,status:ratio>r.tolerance?'changed':'unchanged'};
  });
 }
-const data = { visualAudits, performanceLab, accessibilityAudits, evidenceMetadata, triageGroups:groupFailures(failures), financialDiscrepancies, competitiveCoverage, schemaVersion: 2, pricing, roadmap: client ? undefined : roadmap, roadmapEvidence: client ? undefined : {commit:'86898411ed69f3494ab2f3f213dedaa76eee570f', run:50445828075, crm:'Τοπικό sandbox CRM και read-only API: επαληθευμένα fixtures, όχι πραγματικός πάροχος'}, runKey, manual, client, coverage, errors: (r.errors || []).map(e => strip(e.message || e.stack || '').slice(0, 500)), history: hist, failures, warns: [...new Set(warns)], repo: process.env.GITHUB_REPOSITORY || '' };
+let localizationAudits=null;
+if(process.env.QA_LOCALIZATION_FILE){
+ const a=JSON.parse(fs.readFileSync(process.env.QA_LOCALIZATION_FILE,'utf8'));
+ if(!client||a.site!==client||a.runKey!==runKey||!Array.isArray(a.audits)||a.audits.length>30)throw Error('LOCALIZATION_SCOPE_MISMATCH');
+ localizationAudits=a.audits.map(({route,audit:r})=>{
+ if(!['search','filters','product'].includes(route)||typeof r?.locale!=='string'||r.locale.length>64||Intl.getCanonicalLocales(r.locale)[0]!==r.locale||!['ltr','rtl'].includes(r.direction)||r.translationQuality!=='manual-review-required'||!Array.isArray(r.findings)||r.findings.length>53)throw Error('INVALID_LOCALIZATION_AUDIT');
+ const findings=r.findings.map(f=>{if(!['locale-mismatch','direction-mismatch','missing-price','currency-format-mismatch','missing-text','text-overflow','page-overflow'].includes(f.kind)||f.selector!==undefined&&!/^#[a-zA-Z][\\w-]{0,63}$/.test(f.selector))throw Error('INVALID_LOCALIZATION_FINDING');return {kind:f.kind,selector:f.selector};});
+ return {route,locale:r.locale,direction:r.direction,findings,translationQuality:r.translationQuality};
+ });
+}
+const data = { localizationAudits, visualAudits, performanceLab, accessibilityAudits, evidenceMetadata, triageGroups:groupFailures(failures), financialDiscrepancies, competitiveCoverage, schemaVersion: 2, pricing, roadmap: client ? undefined : roadmap, roadmapEvidence: client ? undefined : {commit:'86898411ed69f3494ab2f3f213dedaa76eee570f', run:50445828075, crm:'Τοπικό sandbox CRM και read-only API: επαληθευμένα fixtures, όχι πραγματικός πάροχος'}, runKey, manual, client, coverage, errors: (r.errors || []).map(e => strip(e.message || e.stack || '').slice(0, 500)), history: hist, failures, warns: [...new Set(warns)], repo: process.env.GITHUB_REPOSITORY || '' };
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
 const html = fs.readFileSync('dashboard.template.html', 'utf8').split('__DATA__').join(json);
 for (const [file, body] of [['docs/index.html', html], ['docs/history.json', JSON.stringify(hist)]]) {
