@@ -174,5 +174,26 @@ class RouterTests(unittest.TestCase):
             self.assertEqual(len(stored["calls"]["kilo"]),6)
             self.assertIn(stored["calls"]["kilo"][-1],[6,7])
 
+    def test_profile_benchmark_multiple_categories(self):
+        from model_router import rank_for_task
+        for category in ("onboarding","api","financial","security","reporting"):
+            for complexity in ("low","medium","high"):
+                task={"category":category,"complexity":complexity}
+                profile=category+":"+complexity
+                state={"events":[{"profile":profile,"model":"z","status":"candidate-pass"}]*2+
+                                [{"profile":profile,"model":"a","status":"finish-length"}]*2}
+                self.assertEqual(rank_for_task(["a","z"],state,"new",task)[0],"z")
+
+    def test_profile_sparse_evidence_fallback(self):
+        from model_router import rank_for_task
+        state={"events":[{"profile":"api:high","model":"z","status":"candidate-pass"}]}
+        self.assertEqual(rank_for_task(["a","z"],state,"new",{"category":"api","complexity":"high"}),["a","z"])
+
+    def test_profile_isolation_and_unknown(self):
+        from model_router import rank_for_task
+        state={"events":[{"profile":"api:high","model":"z","status":"candidate-pass"}]*2}
+        for task in ({"category":"financial","complexity":"high"},{"category":"api","complexity":"low"},{}):
+            self.assertEqual(rank_for_task(["a","z"],state,"new",task),["a","z"])
+
 if __name__=="__main__":
     unittest.main()
