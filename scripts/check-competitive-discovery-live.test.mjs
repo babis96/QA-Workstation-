@@ -294,3 +294,19 @@ for(const [platform,search,filter] of [
  }finally{await new Promise(resolve=>{server.close(resolve);server.closeAllConnections();});rmSync(dir,{recursive:true,force:true});}
  });
 }
+
+import {financialOracle,compareFinancial,simulateRefund} from '../lib/competitive-finance.mjs';
+test('financial threshold boundaries after discount',()=>{
+ for(const n of [4999,5000,5001]){const r=financialOracle({currency:'EUR',precision:2,lines:[{unitMinor:n,quantity:1}],shippingMinor:500,freeShippingThresholdMinor:5000});assert.equal(r.shippingMinor,n<5000?500:0);}
+});
+test('integer tax rounding, quantity, coupon and UI/API discrepancy',()=>{
+ const r=financialOracle({currency:'EUR',precision:2,lines:[{unitMinor:101,quantity:3}],couponMinor:1,taxBps:2400});
+ assert.equal(r.taxMinor,72);assert.equal(r.totalMinor,374);
+ assert.deepEqual(compareFinancial(r,r,r),[]);
+ assert.deepEqual(compareFinancial(r,{...r,totalMinor:375},r).map(x=>[x.source,x.field]),[['ui','totalMinor']]);
+});
+test('financial invalid amounts and simulated refund boundaries',()=>{
+ assert.throws(()=>financialOracle({currency:'EUR',precision:2,lines:[{unitMinor:1.5,quantity:1}]}),/INVALID_MINOR_UNITS/);
+ assert.deepEqual(simulateRefund(1000,200,800),{simulated:true,refundMinor:800,remainingMinor:0});
+ assert.throws(()=>simulateRefund(1000,200,801),/REFUND_EXCEEDS_REMAINING/);
+});
