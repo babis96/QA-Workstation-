@@ -19,3 +19,22 @@ export function validateResponse(value,schema,path='$'){
  if(matches.array&&schema.items) value.forEach((v,i)=>errors.push(...validateResponse(v,schema.items,path+'['+i+']')));
  return errors;
 }
+
+export function resolveLocalSchema(schema,spec,stack=[]){
+ if(!schema||typeof schema!=='object'||Array.isArray(schema)||stack.length>32) throw new Error('invalid schema reference');
+ if(Object.hasOwn(schema,'$ref')){
+ const ref=schema.$ref;
+ if(typeof ref!=='string'||!ref.startsWith('#/components/schemas/')||Object.keys(schema).length!==1||stack.includes(ref)) throw new Error('unsupported schema reference');
+ let target=spec;
+ for(const raw of ref.slice(2).split('/')){
+ const key=raw.replace(/~1/g,'/').replace(/~0/g,'~');
+ if(!target||!Object.hasOwn(target,key)) throw new Error('missing schema reference');
+ target=target[key];
+ }
+ return resolveLocalSchema(target,spec,[...stack,ref]);
+ }
+ const result={...schema};
+ if(schema.properties) result.properties=Object.fromEntries(Object.entries(schema.properties).map(([k,v])=>[k,resolveLocalSchema(v,spec,[...stack,'property'])]));
+ for(const k of ['items','additionalProperties']) if(schema[k]&&typeof schema[k]==='object') result[k]=resolveLocalSchema(schema[k],spec,[...stack,k]);
+ return result;
+}
