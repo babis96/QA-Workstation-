@@ -188,6 +188,12 @@ financial.id='financial-discrepancies';
 financial.textContent = D.financialDiscrepancies === null || D.financialDiscrepancies === undefined ? 'Οικονομικά τεκμήρια: μη διαθέσιμα' : 'Οικονομικές αποκλίσεις (ελάχιστες νομισματικές μονάδες): '+D.financialDiscrepancies.length;
 for(const row of D.financialDiscrepancies || []){const line=document.createElement('p');line.textContent=row.source.toUpperCase()+' '+({subtotalMinor:'Υποσύνολο',discountMinor:'Έκπτωση',shippingMinor:'Μεταφορικά',taxMinor:'Φόρος',totalMinor:'Πληρωτέο'}[row.field] ?? row.field)+' | αναμενόμενο '+row.expected+' | πραγματικό '+row.actual;financial.appendChild(line);}
 document.getElementById('app').prepend(financial);
+if(D.accessibilityAudits?.length){
+ const section=document.createElement('section');section.id='competitive-accessibility';
+ const h=document.createElement('h2');h.textContent='Προσβασιμότητα — αυτοματοποιημένοι έλεγχοι';section.appendChild(h);
+ for(const a of D.accessibilityAudits){const p=document.createElement('p');p.textContent=a.route+' | Αποτυχίες πληκτρολογίου: '+a.keyboardFailures+'/'+a.keyboardChecks+' | '+a.violations.map(v=>v.id+' ('+v.count+')').join(', ');section.appendChild(p);}
+ const note=document.createElement('p');note.textContent='Απαιτείται χειροκίνητος έλεγχος. Δεν αποτελεί πιστοποίηση WCAG.';section.appendChild(note);document.getElementById('app').prepend(section);
+}
 if(D.evidenceMetadata?.length){
  const section=document.createElement('section');section.id='competitive-evidence';
  const heading=document.createElement('h2');heading.textContent='Αποδεικτικά στοιχεία — απαιτείται ιδιωτικός έλεγχος';section.appendChild(heading);
