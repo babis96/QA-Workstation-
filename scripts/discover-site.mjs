@@ -1,3 +1,4 @@
+import {auditAccessibility} from '../lib/competitive-accessibility.mjs';
 import {inspectSelector} from '../lib/competitive-selectors.mjs';
 import {buildJourneys} from '../lib/competitive-journeys.mjs';
 import {observeCapabilities,browseSelectors} from '../lib/competitive-adapters.mjs';
@@ -146,6 +147,11 @@ try {
       functionalChecks=[];
       for(const c of oracle.checks){
         const response=await page.goto(origin+c.path,{waitUntil:'domcontentloaded',timeout:15000});
+        if(c.accessibility!==undefined){
+          if(!response?.ok()||page.url()!==origin+c.path||!Array.isArray(c.accessibility.expectedFocus))throw Error('QBE_INVALID_ACCESSIBILITY_ORACLE');
+          const audit=await auditAccessibility(page,{expectedFocus:c.accessibility.expectedFocus});
+          functionalChecks.push({id:c.id,status:'accessibility-audit',audit});
+        }
         if(c.id==='search'||c.id==='filters'){
           if(typeof c.value!=='string'||!c.value.trim())throw Error('QBE_INVALID_BROWSE_ORACLE');
           let selector=selectors[c.id];
