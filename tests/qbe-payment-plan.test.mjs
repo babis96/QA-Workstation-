@@ -39,3 +39,8 @@ test('payment fixture rejects tampering, expired events and wrong order',()=>{
  assert.throws(()=>advanceOrder('draft','fixture-completed'),/QBE_ORDER_TRANSITION/);
  assert.equal(fixturePayment('order').paymentUrl,null);
 });
+
+const {createFixturePaymentSession}=createRequire(import.meta.url)('../lib/qbe-order-fixture.cjs');
+test('timeout before commit permits safe retry',()=>{const s=createFixturePaymentSession('order');assert.equal(s.submit('timeout-before').status,'timeout');assert.equal(s.recover().orders,0);assert.equal(s.submit('success').orders,1);assert.equal(s.submit('success').replayed,true);});
+test('timeout after commit recovers without duplicate order',()=>{const s=createFixturePaymentSession('order');assert.equal(s.submit('timeout-after').status,'timeout');assert.equal(s.recover().status,'success');assert.equal(s.submit('success').orders,1);assert.equal(s.submit('success').realPayment,false);});
+test('decline and cancellation never create orders',()=>{const s=createFixturePaymentSession('order');for(const mode of ['declined','cancelled'])assert.equal(s.submit(mode).orders,0);assert.throws(()=>s.submit('live'),/QBE_INVALID_OUTCOME/);});
