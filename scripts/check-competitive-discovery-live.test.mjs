@@ -138,3 +138,23 @@ for(const [platform,signal,html] of fullFixtures){
   }finally{await browser.close();}
  });
 }
+
+import {planTests} from '../lib/competitive-discovery.mjs';
+test('planner is deterministic across reordered and duplicate observations',()=>{
+ const a={observed:true,url:'http://127.0.0.1/product/a',capabilities:['checkout','product']};
+ const b={observed:true,url:'http://127.0.0.1/product/b',capabilities:['product','cart']};
+ assert.deepEqual(planTests({nodes:[a,b,a]}),planTests({nodes:[b,a]}));
+});
+test('planner never invents oracles or authorizes execution',()=>{
+ const graph={nodes:[{observed:true,capabilities:['checkout','search']},{observed:false,capabilities:['cart']}]};
+ const result=planTests(graph,{checkout:42,search:'  approved search result  '});
+ assert.equal(result.length,2);
+ assert.equal(result[0].expected,'approved search result');
+ assert.equal(result[1].expected,null);
+ assert.deepEqual(result[1].missingPrerequisites,['cart']);
+ assert.ok(result.every(x=>x.executionAuthorized===false));
+});
+test('planner ignores unobserved and unknown capabilities',()=>{
+ assert.deepEqual(planTests({nodes:[{observed:false,capabilities:['product']},{observed:true,capabilities:['unknown']}]}),[]);
+ assert.throws(()=>planTests({}),/INVALID_PLAN_INPUT/);
+});
