@@ -51,3 +51,5 @@ TB-009: PASS for deterministic offline classification, scoped grouping and synth
 
 
 TB-010: PASS within synthetic guarded browse runner scope; CI 51250342827. Explicit origin/path/case/selector approval, ambiguous and wrong targets blocked; no assertion changes. Other runners not certified for selector recovery.
+
+TB-011: PASS for synthetic text redaction, private media integrity metadata and staged HTML/PDF delivery; CI 51251057878. Raw media remains private; no automatic pixel redaction or universal leak guarantee.
