@@ -39,3 +39,11 @@ test('four platform fingerprints in real Chromium; unknown and ambiguous fail cl
  assert.throws(()=>detectPlatform([null]),TypeError);
  } finally {await browser.close();}
 });
+
+import {planReadOnlyOperations} from './api-contract.mjs';
+test('OpenAPI planning excludes writes, authentication and unresolved parameters',()=>{
+ const report=planReadOnlyOperations({openapi:'3.0.3',paths:{'/products':{get:{},post:{}},'/private':{get:{security:[{token:[]}]}},'/products/{id}':{get:{}},'/search':{get:{parameters:[{required:true}]}},'/health':{head:{}}}});
+ assert.deepEqual(report.planned,[{path:'/products',method:'GET'},{path:'/health',method:'HEAD'}]);
+ assert.deepEqual(report.excluded.map(x=>x.reason),['method-not-read-only','authentication-review','unresolved-path-parameter','parameter-review']);
+ assert.throws(()=>planReadOnlyOperations({openapi:'3.0.3',paths:{'//external':{get:{}}}}),TypeError);
+});
