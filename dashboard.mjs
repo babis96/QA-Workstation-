@@ -232,7 +232,7 @@ if(process.env.QA_LOCALIZATION_FILE){
  if(!client||a.site!==client||a.runKey!==runKey||!Array.isArray(a.audits)||a.audits.length>30)throw Error('LOCALIZATION_SCOPE_MISMATCH');
  localizationAudits=a.audits.map(({route,audit:r})=>{
  if(!['search','filters','product'].includes(route)||typeof r?.locale!=='string'||r.locale.length>64||Intl.getCanonicalLocales(r.locale)[0]!==r.locale||!['ltr','rtl'].includes(r.direction)||r.translationQuality!=='manual-review-required'||!Array.isArray(r.findings)||r.findings.length>53)throw Error('INVALID_LOCALIZATION_AUDIT');
- const findings=r.findings.map(f=>{if(!['locale-mismatch','direction-mismatch','missing-price','currency-format-mismatch','missing-text','text-overflow','page-overflow'].includes(f.kind)||f.selector!==undefined&&!/^#[a-zA-Z][\\w-]{0,63}$/.test(f.selector))throw Error('INVALID_LOCALIZATION_FINDING');return {kind:f.kind,selector:f.selector};});
+ const findings=r.findings.map(f=>{if(!['locale-mismatch','direction-mismatch','missing-price','currency-format-mismatch','missing-text','text-overflow','page-overflow'].includes(f.kind)||f.selector!==undefined&&!/^#[a-zA-Z][a-zA-Z0-9_-]{0,63}$/.test(f.selector))throw Error('INVALID_LOCALIZATION_FINDING');return {kind:f.kind,selector:f.selector};});
  return {route,locale:r.locale,direction:r.direction,findings,translationQuality:r.translationQuality};
  });
 }
