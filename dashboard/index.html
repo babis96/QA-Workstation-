@@ -141,7 +141,7 @@ el('compare').addEventListener('click',async()=>{const token=++generation;rows=[
 </script>
 <section class="card" id="onboarding-panel" style="max-width:1100px;margin:24px auto">
 <h2>Automatic Client Onboarding — private draft</h2><p>No network discovery or execution is authorized by intake.</p>
-<label>Client <input id="onb-client"></label><label>Order <input id="onb-order"></label><label>URL <input id="onb-url" type="url"></label><label>Locale <input id="onb-locale"></label><label>Currency <input id="onb-currency"></label><label>Checkout stop <input id="onb-stop"></label><label>Optional JSON import <input id="onb-file" type="file" accept=".json,application/json"></label><button id="onb-save" type="button">Save onboarding draft</button><button id="onb-discover" type="button">Discover local fixture and save</button><button id="onb-load" type="button">Load onboarding drafts</button><label>Draft ID <input id="onb-review-id"></label><label>Review decision <select id="onb-review-decision"><option>reviewed</option><option>needs-information</option></select></label><label>Review note <textarea id="onb-review-note"></textarea></label><button id="onb-review" type="button">Save operator review</button><p id="onb-status" role="status"></p><pre id="onb-output"></pre></section>
+<label>Client <input id="onb-client"></label><label>Order <input id="onb-order"></label><label>URL <input id="onb-url" type="url"></label><label>Locale <input id="onb-locale"></label><label>Currency <input id="onb-currency"></label><label>Checkout stop <input id="onb-stop"></label><label>Optional JSON import <input id="onb-file" type="file" accept=".json,application/json"></label><button id="onb-save" type="button">Save onboarding draft</button><button id="onb-discover" type="button">Discover local fixture and save</button><button id="onb-load" type="button">Load onboarding drafts</button><label>Draft ID <input id="onb-review-id"></label><label>Review decision <select id="onb-review-decision"><option>reviewed</option><option>needs-information</option></select></label><label>Review note <textarea id="onb-review-note"></textarea></label><button id="onb-review" type="button">Save operator review</button><h3>Exception Desk — blocking decisions</h3><button id="onb-exceptions" type="button">Load exceptions for draft ID</button><label>Exception <select id="onb-exception-id"></select></label><label>Operator label <input id="onb-operator"></label><button id="onb-exception-save" type="button">Record decision (execution remains blocked)</button><p id="onb-status" role="status"></p><pre id="onb-output"></pre></section>
 <script type="module">
 const el=k=>document.getElementById('onb-'+k);let generation=0;
 const fields=['client','order','url','locale','currency','stop','file','review-id','review-decision','review-note'];
@@ -168,6 +168,21 @@ el('review').onclick=async()=>{const token=++generation;try{
  if(!r.ok)throw Error('Review rejected ('+r.status+')');const data=await r.json();if(token!==generation)return;
  el('output').textContent=JSON.stringify(data,null,2);el('status').textContent='Review saved — execution blocked';
  }catch(e){if(token===generation)el('status').textContent=e.message;}};
+let desk=null;
+for(const k of ['client','order','review-id'])el(k).addEventListener('input',()=>{desk=null;el('exception-id').replaceChildren();});
+async function exceptions(save){
+ const token=++generation;
+ try{
+ const tenantId=el('client').value.trim(),orderId=el('order').value.trim(),exceptionDraft=el('review-id').value.trim();
+ if(![tenantId,orderId].every(v=>/^[a-z0-9][a-z0-9_-]{0,63}$/.test(v)))throw Error('Invalid scope');
+ const url='/api/clients/'+tenantId+'/onboarding-drafts?'+new URLSearchParams({orderId,exceptionDraft});
+ if(save){if(!desk)throw Error('Load exceptions first');const r=await fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({exceptionId:el('exception-id').value,revision:desk.revision,decision:el('review-decision').value,note:el('review-note').value,operator:el('operator').value.trim()})});if(!r.ok)throw Error('Decision rejected');}
+ const r=await fetch(url);if(!r.ok)throw Error('Exception desk unavailable');const data=await r.json();if(token!==generation)return;
+ desk=data;el('exception-id').replaceChildren(...data.items.map(item=>{const o=document.createElement('option');o.value=item.id;o.textContent=item.kind+' — '+item.subject;return o;}));
+ el('output').textContent=JSON.stringify(data,null,2);el('status').textContent=save?'Decision saved — execution blocked':data.items.length+' blocking exceptions';
+ }catch(e){if(token===generation)el('status').textContent=e.message;}
+}
+el('exceptions').onclick=()=>exceptions(false);el('exception-save').onclick=()=>exceptions(true);
 el('discover').onclick=()=>action(true,true);el('save').onclick=()=>action(true);el('load').onclick=()=>action(false);
 </script>
 </body></html>
