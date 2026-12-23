@@ -69,6 +69,10 @@ try {
   fs.chmodSync(stage, 0o700);
   fs.copyFileSync(input, path.join(stage, 'results.json'));
   fs.copyFileSync(path.join(root, 'dashboard.template.html'), path.join(stage, 'dashboard.template.html'));
+  if(policy.financialObservationPath){
+    env.QA_FINANCIAL_FILE=path.join(stage,'financial.json');
+    execFileSync(process.execPath,[path.join(root,'scripts/competitive-financial-runner.mjs'),path.join(stage,'results.json'),privatePath.assertPrivatePath(policy.financialObservationPath)],{cwd:stage,env,stdio:'inherit',timeout:30000});
+  }else{delete env.QA_FINANCIAL_FILE;}
   for (const script of ['dashboard.mjs', 'report-pdf.mjs']) {
     execFileSync(process.execPath, [path.join(root, script)], { cwd: stage, env, stdio: 'inherit', timeout: 120000 });
   }
