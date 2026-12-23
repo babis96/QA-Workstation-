@@ -73,6 +73,15 @@ try {
     env.QA_FINANCIAL_FILE=path.join(stage,'financial.json');
     execFileSync(process.execPath,[path.join(root,'scripts/competitive-financial-runner.mjs'),path.join(stage,'results.json'),privatePath.assertPrivatePath(policy.financialObservationPath)],{cwd:stage,env,stdio:'inherit',timeout:30000});
   }else{delete env.QA_FINANCIAL_FILE;}
+  delete env.QA_VISUAL_FILE;
+  if(policy.visualObservationPath){
+    const observation=JSON.parse(fs.readFileSync(privatePath.assertPrivatePath(policy.visualObservationPath),'utf8'));
+    const runKey=createHash('sha256').update(fs.readFileSync(path.join(stage,'results.json'))).digest('hex');
+    if(observation.site!==site||observation.runKey!==runKey||observation.discovery?.kind!=='competitive-discovery-v1'||!Array.isArray(observation.discovery.journeyExecution?.functionalChecks))throw Error('VISUAL_SCOPE_MISMATCH');
+    const audits=observation.discovery.journeyExecution.functionalChecks.filter(x=>x.status==='visual-audit').map(x=>({route:x.id,device:x.device,result:x.result}));
+    env.QA_VISUAL_FILE=path.join(stage,'visual.json');
+    fs.writeFileSync(env.QA_VISUAL_FILE,JSON.stringify({site,runKey,audits}),{mode:0o600,flag:'wx'});
+  }
   delete env.QA_PERFORMANCE_LAB_FILE;
   if(policy.performanceObservationPath){
     const observation=JSON.parse(fs.readFileSync(privatePath.assertPrivatePath(policy.performanceObservationPath),'utf8'));
