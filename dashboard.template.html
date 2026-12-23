@@ -191,7 +191,7 @@ document.getElementById('app').prepend(financial);
 if(D.performanceLab?.length){
  const section=document.createElement('section');section.id='competitive-performance';
  const h=document.createElement('h2');h.textContent='Απόδοση — εργαστηριακές μετρήσεις';section.appendChild(h);
- for(const a of D.performanceLab){const p=document.createElement('p');p.textContent=a.route+' | '+a.profile+' | '+a.sampleCount+' μετρήσεις | LCP '+Math.round(a.medians.lcp)+' ms | CLS '+a.medians.cls.toFixed(3)+' | TTFB '+Math.round(a.medians.ttfb)+' ms';section.appendChild(p);}
+ for(const a of D.performanceLab){const p=document.createElement('p');p.textContent=a.route+' | '+a.profile+' | '+a.sampleCount+' μετρήσεις | LCP '+Math.round(a.medians.lcp)+' ms | CLS '+a.medians.cls.toFixed(3)+' | TTFB '+Math.round(a.medians.ttfb)+' ms';section.appendChild(p);for(const f of a.findings){const warning=document.createElement('p');warning.textContent='Υπέρβαση ορίου: '+f.metric.toUpperCase()+' '+f.median.toFixed(3)+' / '+f.threshold;section.appendChild(warning);}}
  const note=document.createElement('p');note.textContent='Ίδιο browser context, απενεργοποιημένη cache. Δεν είναι δεδομένα πραγματικών χρηστών.';section.appendChild(note);document.getElementById('app').prepend(section);
 }
 if(D.accessibilityAudits?.length){
