@@ -45,3 +45,46 @@ test('competitive discovery uses real guarded Chromium and consumes reservation'
   rmSync(dir,{recursive:true,force:true});
  }
 });
+
+test('bounded multi-page discovery follows catalog links only',{timeout:90000},async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'competitive-discovery-'));
+ const hits=[];
+ const server=createServer((req,res)=>{
+  hits.push([req.method,req.url]);
+  res.setHeader('content-type','text/html');
+  if(req.url==='/product/demo'){res.end('<a href="/">Cycle</a><a href="/products/second">Second</a>');return;}
+  if(req.url==='/products/second'){res.end('<a href="/products/third">Beyond limit</a><a href="/product/demo">Cycle</a>');return;}
+  res.end('<!doctype html><html><head><title>Fixture</title><meta name="generator" content="WooCommerce"></head><body><input type="search"><a href="/product/demo">Product</a><a href="/cart">Cart</a><a href="/checkout">Checkout</a><a href="/product/demo?private=1">Query</a><a href="https://example.invalid/">External</a><script>fetch("/mutation",{method:"POST"}).catch(()=>{})</script></body></html>');
+ });
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ const origin='http://127.0.0.1:'+server.address().port;
+ const storePath=join(dir,'store.sqlite'),policyPath=join(dir,'policy.json');
+ writeFileSync(policyPath,JSON.stringify({storePath,scope:{tenantId:'tenant',orderId:'order',runId:'run'},request:{requests:10,bytes:1000000,costCents:0,freeVerified:true},limits:{requests:10,bytes:1000000,active:1}}));
+ const env={...process.env,QBE_LOCAL_POLICY:policyPath};
+ const run=(target=origin)=>exec(process.execPath,['scripts/discover-site.mjs',target,'--competitive-json','--competitive-pages','3'],{env,timeout:60000});
+ try {
+  const result=await run();
+  const report=JSON.parse(result.stdout);
+  assert.equal(report.kind,'competitive-discovery-v1');
+  assert.equal(report.platform.platform,'WooCommerce');
+  assert.equal(report.graph.nodes.filter(n=>n.observed).length,3);
+  assert.ok(report.graph.edges.some(e=>e.to===origin+'/product/demo'));
+  assert.ok(report.graph.edges.every(e=>new URL(e.to).origin===origin&&!new URL(e.to).search));
+  assert.equal(report.pagesAttempted,3);
+  assert.ok(report.plan.length>=4);
+  assert.ok(hits.some(([,url])=>url==='/product/demo'));
+  assert.ok(hits.some(([,url])=>url==='/products/second'));
+  assert.ok(report.plan.every(p=>p.executionAuthorized===false&&p.status==='missing-oracle'));
+  assert.ok(hits.some(([method,url])=>method==='GET'&&url==='/'));
+  assert.ok(hits.every(([method,url])=>['GET','HEAD'].includes(method)&&['/','/favicon.ico','/product/demo','/products/second'].includes(url)));
+  const db=new DatabaseSync(storePath,{readOnly:true});
+  try {const row=db.prepare('SELECT count(*) AS n,sum(active) AS active,sum(requests) AS requests FROM reservations').get();assert.equal(row.n,1);assert.equal(row.active,0);assert.equal(row.requests,10);} finally {db.close();}
+  const before=hits.length;
+  await assert.rejects(run(),err=>err.code===1&&/QBE_RESERVATION_DENIED/.test(err.stderr));
+  await assert.rejects(run('https://example.invalid'),err=>err.code===1&&/QBE_EXTERNAL_EXECUTION_BLOCKED/.test(err.stderr));
+  assert.equal(hits.length,before);
+ } finally {
+  await new Promise(resolve=>{server.close(resolve);server.closeAllConnections();});
+  rmSync(dir,{recursive:true,force:true});
+ }
+});
