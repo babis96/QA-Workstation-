@@ -21,7 +21,24 @@ export async function executeSandbox(spec,origin){
  const declared=response?.[String(res.statusCode)]??response?.default;
  const schema=declared?.content?.['application/json']?.schema;
  let findings=[];
- if(response&&!declared) findings.push({path:'
+ if(response&&!declared) findings.push({path:''unexpected-status'});
+ if(schema&&op.method!=='HEAD'){
+ try{findings.push(...validateResponse(JSON.parse(Buffer.concat(chunks).toString('utf8')),resolveLocalSchema(schema,spec)));}
+ catch{findings.push({path:'
+ });
+ const timer=setTimeout(()=>req.destroy(new Error('timeout')),3000);
+ req.on('close',()=>clearTimeout(timer));
+ req.on('error',e=>resolve({status:null,error:e.message,pass:false}));
+ req.end();
+ });
+ results.push({...op,...result});
+ }
+ return {results,excluded};
+}
+,code:'invalid-json-or-schema'});}
+ }
+ resolve({status:res.statusCode,bytes,elapsedMs:performance.now()-start,findings,pass:res.statusCode>=200&&res.statusCode<300&&findings.length===0});
+ });
  });
  const timer=setTimeout(()=>req.destroy(new Error('timeout')),3000);
  req.on('close',()=>clearTimeout(timer));
@@ -35,7 +52,10 @@ export async function executeSandbox(spec,origin){
 ,code:'unexpected-status'});
  if(schema&&op.method!=='HEAD'){
  try{findings.push(...validateResponse(JSON.parse(Buffer.concat(chunks).toString('utf8')),resolveLocalSchema(schema,spec)));}
- catch{findings.push({path:'
+ catch{findings.push({path:''invalid-json-or-schema'});}
+ }
+ resolve({status:res.statusCode,bytes,elapsedMs:performance.now()-start,findings,pass:res.statusCode>=200&&res.statusCode<300&&findings.length===0});
+ });
  });
  const timer=setTimeout(()=>req.destroy(new Error('timeout')),3000);
  req.on('close',()=>clearTimeout(timer));
