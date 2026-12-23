@@ -188,6 +188,12 @@ financial.id='financial-discrepancies';
 financial.textContent = D.financialDiscrepancies === null || D.financialDiscrepancies === undefined ? 'Οικονομικά τεκμήρια: μη διαθέσιμα' : 'Οικονομικές αποκλίσεις (ελάχιστες νομισματικές μονάδες): '+D.financialDiscrepancies.length;
 for(const row of D.financialDiscrepancies || []){const line=document.createElement('p');line.textContent=row.source.toUpperCase()+' '+({subtotalMinor:'Υποσύνολο',discountMinor:'Έκπτωση',shippingMinor:'Μεταφορικά',taxMinor:'Φόρος',totalMinor:'Πληρωτέο'}[row.field] ?? row.field)+' | αναμενόμενο '+row.expected+' | πραγματικό '+row.actual;financial.appendChild(line);}
 document.getElementById('app').prepend(financial);
+if(D.localizationAudits?.length){
+ const section=document.createElement('section');section.id='competitive-localization';
+ const h=document.createElement('h2');h.textContent='Γλώσσα και τοπικοποίηση';section.appendChild(h);
+ for(const a of D.localizationAudits){const p=document.createElement('p');p.textContent=a.route+' | '+a.locale+' | '+a.direction+' | '+a.findings.length+' αποκλίσεις';section.appendChild(p);for(const f of a.findings){const line=document.createElement('p');line.textContent=f.kind+' '+(f.selector||'');section.appendChild(line);}}
+ const note=document.createElement('p');note.textContent='Η ποιότητα μετάφρασης απαιτεί ανθρώπινο έλεγχο.';section.appendChild(note);document.getElementById('app').prepend(section);
+}
 if(D.visualAudits?.length){
  const section=document.createElement('section');section.id='competitive-visual';
  const h=document.createElement('h2');h.textContent='Οπτικές αποκλίσεις';section.appendChild(h);
