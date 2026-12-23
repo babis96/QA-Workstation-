@@ -549,3 +549,31 @@ test('interaction timing and keyboard escape and focus indicator faults reach PD
  if(artifactDir){fs.mkdirSync(artifactDir,{recursive:true});fs.copyFileSync(path.join(dir,'docs/report.pdf'),path.join(artifactDir,'interaction-quality-report.pdf'));fs.writeFileSync(path.join(artifactDir,'interaction-quality-evidence.json'),JSON.stringify({scope:'synthetic',evidence,results},null,2));}
  }finally{fs.rmSync(dir,{recursive:true,force:true});}
 });
+
+import {startClientPortal} from './client-portal.mjs';
+test('portal HTTP tenant isolation, role separation and approval gates',async()=>{
+ const p=await startClientPortal({tenants:['alpha','beta']});
+ try{
+ const call=async(tenant,role,url,method='GET',body={mode:'synthetic'},extra={})=>fetch(p.origin+url,{method,headers:{Authorization:'Bearer '+(p.credentials[tenant]?.[role]||'invalid'),...(method==='POST'?{Origin:p.origin,'Content-Type':'application/json'}:{}),...extra},...(method==='POST'?{body:JSON.stringify(body)}:{})});
+ const a='/tenants/alpha/runs/shared',b='/tenants/beta/runs/shared',ar='/tenants/alpha/reports/shared',br='/tenants/beta/reports/shared';
+ assert.equal((await call('alpha','invalid',a)).status,401);
+ assert.equal((await call('beta','operator',a,'POST')).status,404);
+ assert.equal((await call('alpha','viewer',a,'POST')).status,403);
+ assert.equal((await call('alpha','operator',a,'POST',{mode:'production'})).status,400);
+ assert.equal((await call('alpha','operator',a,'POST')).status,201);
+ assert.equal((await call('beta','operator',b,'POST')).status,201);
+ assert.equal((await call('alpha','operator',a+'/publish','POST',{mode:'synthetic',summary:'alpha only'})).status,409);
+ assert.equal((await call('alpha','operator',a+'/approve','POST')).status,403);
+ assert.equal((await call('alpha','approver',a+'/approve','POST',{mode:'synthetic'},{Origin:'https://invalid.example'})).status,403);
+ assert.equal((await call('alpha','approver',a+'/approve','POST')).status,200);
+ assert.equal((await call('alpha','approver',a+'/approve','POST')).status,409);
+ assert.equal((await call('alpha','approver',a+'/publish','POST')).status,403);
+ assert.equal((await call('alpha','operator',a+'/publish','POST',{mode:'synthetic',summary:'alpha only'})).status,201);
+ assert.equal((await call('alpha','operator',a+'/publish','POST',{mode:'synthetic',summary:'overwrite'})).status,409);
+ const response=await call('alpha','viewer',ar);assert.equal(response.status,200);assert.equal(response.headers.get('cache-control'),'no-store');assert.equal((await response.json()).summary,'alpha only');
+ assert.equal((await call('beta','viewer',ar)).status,404);
+ assert.equal((await call('beta','viewer',br)).status,404);
+ assert.equal((await (await call('beta','viewer',b)).json()).state,'pending');
+ assert.equal((await call('alpha','viewer','/tenants/alpha/reports/%2e%2e%2fshared')).status,404);
+ }finally{await p.close();}
+});
