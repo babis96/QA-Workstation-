@@ -32,6 +32,7 @@ def rebuild_stats(state):
 def rank_for_task(models, state, task_id, task=None):
     """Prefer untried repairers, then use aggregate model performance."""
     ranked = rank_models(models, state)
+    ranked = rank_by_failure_learning(ranked, state, task_id)
     if task is not None:
         ranked = rank_by_profile(ranked, state, task)
     prior = state.get("repairs", {}).get(task_id)
@@ -151,3 +152,38 @@ def propose_subtasks(task, state):
                        "depends_on":previous,"category":task.get("category","general")})
         previous=[tid]
     return {"status":"review-required","tasks":result,"parent_acceptance_required":True}
+
+
+def failure_learning(state):
+    """Deduplicate historical outcomes; infrastructure errors are not model quality."""
+    import json
+    events = list(state.get("event_ledger", {}).values()) + state.get("events", [])
+    seen = set()
+    rows = {}
+    for e in events:
+        if e.get("status") not in {"candidate-pass","candidate-failed-isolated-qa","finish-length","invalid-python","invalid-content"} or not e.get("model"):
+            continue
+        key = json.dumps([e.get(k) for k in ("at","task","provider","model","status","candidate_sha256")])
+        if key in seen:
+            continue
+        seen.add(key)
+        row = rows.setdefault(e["model"], {"attempts":0,"passes":0,"truncations":0,"failed_checks":{}})
+        row["attempts"] += 1
+        row["passes"] += int(e["status"]=="candidate-pass")
+        row["truncations"] += int(e["status"]=="finish-length")
+        for check in set(e.get("failed_checks", [])):
+            row["failed_checks"][check] = row["failed_checks"].get(check,0)+1
+    for row in rows.values():
+        row["quality_proxy"] = (row["passes"]+1)/(row["attempts"]+2+row["truncations"])
+    return rows
+
+def rank_by_failure_learning(models,state,task_id):
+    rows = failure_learning(state)
+    if not any(r["attempts"]>=2 for r in rows.values()):
+        return models
+    checks = set(state.get("repairs",{}).get(task_id,{}).get("checks",[]))
+    def score(model):
+        row = rows.get(model,{})
+        penalty = sum(row.get("failed_checks",{}).get(c,0) for c in checks)
+        return -row.get("quality_proxy",0.5)/(1+0.25*penalty)
+    return sorted(models,key=score)
