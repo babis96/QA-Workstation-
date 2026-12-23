@@ -231,3 +231,25 @@ test('browse journey executes guarded read-only observations and denies mutation
   rmSync(dir,{recursive:true,force:true});
  }
 });
+
+test('functional browse uses real search and filter controls and detects wrong oracle',{timeout:90000},async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'browse-oracle-'));
+ const hits=[];
+ const server=createServer((req,res)=>{
+ hits.push([req.method,req.url]);res.setHeader('content-type','text/html');
+ res.end('<input type="search" oninput="document.querySelector(\'[data-qa-results]\').textContent=this.value===\'shoe\'?\'Shoe\':\'No results\'"><select name="filter" onchange="document.querySelector(\'[data-qa-results]\').textContent=this.value===\'red\'?\'Red shoe\':\'All\'"><option value="">All</option><option value="red">Red</option></select><a href="/product/demo">Product</a><div data-qa-results>Product details</div>');
+ });
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ const origin='http://127.0.0.1:'+server.address().port;
+ try{
+ for(const negative of [false,true]){
+ const policyPath=join(dir,'policy.json');
+ writeFileSync(policyPath,JSON.stringify({storePath:join(dir,negative?'negative.sqlite':'positive.sqlite'),scope:{tenantId:'tenant',orderId:'order',runId:'run'},request:{requests:20,bytes:1000000,costCents:0,freeVerified:true},limits:{requests:20,bytes:1000000,active:1},browseOracle:{origin,checks:[{id:'search',path:'/shop',value:'shoe',expectedText:negative?'Wrong':'Shoe'},{id:'filters',path:'/shop',value:'red',expectedText:'Red shoe'},{id:'product',path:'/product/demo',expectedText:'Product details'}]}}));
+ const result=await exec(process.execPath,['scripts/discover-site.mjs',origin,'--competitive-json','--execute-journey','browse'],{env:{...process.env,QBE_LOCAL_POLICY:policyPath},timeout:60000});
+ const report=JSON.parse(result.stdout);
+ assert.equal(report.journeyExecution.functionalAssertions,true);
+ assert.deepEqual(report.journeyExecution.functionalChecks.map(c=>c.status),[negative?'failed':'passed','passed','passed']);
+ }
+ assert.ok(hits.every(([method])=>method==='GET'||method==='HEAD'));
+ }finally{await new Promise(resolve=>{server.close(resolve);server.closeAllConnections();});rmSync(dir,{recursive:true,force:true});}
+});
