@@ -103,5 +103,35 @@ class RouterTests(unittest.TestCase):
             with patch.object(engine,"_run_locked",return_value="done"):
                 self.assertEqual(engine.run(root,{"ATLAS_AI_LIVE":"1"}),"done")
 
+    def test_remote_reservation_conflict_blocks_inference(self):
+        import engine, tempfile, subprocess
+        from pathlib import Path
+        from unittest.mock import patch
+        env={"GITHUB_ACTIONS":"true","GITHUB_REF":"refs/heads/"+engine.BRANCH,
+             "GITHUB_REPOSITORY":"babis96/QA-Workstation-"}
+        requests=[]
+        def transport(url,*args):
+            requests.append(url)
+            self.assertTrue(url.endswith("/models"))
+            return {"data":[{"id":"qwen/test:free","pricing":{"prompt":"0","completion":"0"}}]}
+        with tempfile.TemporaryDirectory() as td:
+            state={}
+            with patch.object(engine.subprocess,"run",side_effect=subprocess.CalledProcessError(1,"git")):
+                with self.assertRaisesRegex(engine.Stop,"reservation-publication-failed"):
+                    engine.infer("kilo",{"id":"CP-102","spec":"synthetic"},"",state,Path(td)/"checkpoint.json",env,transport)
+            self.assertEqual(len(requests),1)
+
+    def test_reservation_uses_nonforce_push(self):
+        import engine
+        from pathlib import Path
+        from unittest.mock import patch
+        env={"GITHUB_ACTIONS":"true","GITHUB_REF":"refs/heads/"+engine.BRANCH,
+             "GITHUB_REPOSITORY":"babis96/QA-Workstation-"}
+        with patch.object(engine.subprocess,"run") as git:
+            engine.persist_reservation(Path("development/ai/checkpoint.json"),env)
+            args=git.call_args.args[0]
+            self.assertEqual(args[-3:],["push","origin","HEAD:refs/heads/"+engine.BRANCH])
+            self.assertNotIn("--force",args)
+
 if __name__=="__main__":
     unittest.main()
