@@ -75,6 +75,16 @@ const browserLabel = p => ({ desktop:'Chromium desktop', mobile:'Chromium Pixel 
 const projects = [...new Set(D.coverage.map(c => c.project))];
 h += '<p>Περιβάλλοντα δοκιμής · ' + projects.map(p => esc(p === 'mobile' ? 'Chromium · εξομοίωση Pixel 7' : p === 'desktop' ? 'Desktop Chromium' : p)).join(' / ') + '</p>';
 h += '<div id="manual-list"></div>';
+if(Array.isArray(D.exploratoryFindings)){
+ h += '<h2>Exploratory QA · Ιδιωτική αναφορά</h2><p>Χειροκίνητες παρατηρήσεις, χωρίς ανεξάρτητη επαλήθευση. Τα hashes πιστοποιούν μόνο την ακεραιότητα των αρχείων.</p>';
+ for(const r of D.exploratoryFindings){
+ h += '<article class="finding"><h3>'+esc(r.charterId)+' · '+esc(r.status)+'</h3><dl><dt>Βήματα</dt><dd>'+esc(r.steps.join('\\n'))+'</dd><dt>Αναμενόμενο</dt><dd>'+esc(r.expected)+'</dd><dt>Πραγματικό</dt><dd>'+esc(r.actual)+'</dd><dt>Επίπτωση</dt><dd>'+esc(r.impact)+'</dd></dl>';
+ for(const e of r.evidence)h += '<p>Screenshot · '+esc(e.bytes)+' bytes · SHA-256 <code>'+esc(e.sha256)+'</code></p>';
+ h += '</article>';
+ }
+ if(!D.exploratoryFindings.length)h += '<p>Δεν υπάρχουν αποθηκευμένες παρατηρήσεις.</p>';
+}
+
 const browsersByFault = new Map();
 for (const c of D.coverage.filter(c => c.scope && c.status === 'unexpected')) {
   const finding = D.failures.find(f => f.identity === c.identity);
