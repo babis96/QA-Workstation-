@@ -40,5 +40,13 @@ jobs:
       - run: npx --no-install playwright install --with-deps chromium
       - run: sudo apt-get install -y poppler-utils
       - run: node --test scripts/check-competitive-dashboard-browser.test.mjs
+        env:
+          QA_SYNTHETIC_PDF_ARTIFACT: /tmp/competitive-financial.pdf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-financial-visual-proof
+          path: /tmp/competitive-financial*
+          retention-days: 1
+          if-no-files-found: error
 
       - run: node --test scripts/check-competitive-discovery-live.test.mjs
