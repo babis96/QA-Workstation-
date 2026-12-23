@@ -136,3 +136,24 @@ test('real loopback authentication rejects missing and invalid synthetic tokens'
  await assert.rejects(testSandboxAuth('https://example.invalid','/private'),/loopback/);
  }finally{await new Promise(resolve=>server.close(resolve));}
 });
+
+import {generateCases,compareMoney} from './api-cases.mjs';
+test('generate stable read-only API cases with explicit exclusions',()=>{
+ const r=generateCases({openapi:'3.0.3',paths:{'/price':{get:{},post:{}}}});
+ assert.deepEqual(r.cases,[{id:'GET /price',method:'GET',path:'/price',checks:['http-status','response-contract']}]);
+ assert.equal(r.excluded[0].reason,'method-not-read-only');
+});
+test('real Chromium and HTTP monetary evidence correlate exact cents and detect missing rows',async()=>{
+ const server=http.createServer((req,res)=>{res.setHeader('content-type','application/json');res.end(JSON.stringify([{id:'a',cents:4999,currency:'EUR'},{id:'b',cents:5001,currency:'EUR'}]));});
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ const browser=await chromium.launch();
+ try{
+ const page=await browser.newPage({serviceWorkers:'block'});
+ await page.route('**/*',r=>r.abort());
+ await page.setContent('<span data-id="a" data-cents="4999">49.99</span><span data-id="b" data-cents="5000">50.00</span><span data-id="c" data-cents="5001">50.01</span>');
+ const ui=await page.locator('[data-id]').evaluateAll(nodes=>nodes.map(n=>({id:n.dataset.id,cents:Number(n.dataset.cents),currency:'EUR'})));
+ const api=await (await fetch('http://127.0.0.1:'+server.address().port)).json();
+ assert.deepEqual(compareMoney(ui,api).map(r=>[r.pass,r.reason]),[[true,null],[false,'amount-mismatch'],[false,'missing-evidence']]);
+ assert.throws(()=>compareMoney([ui[0],ui[0]],api),/invalid/);
+ }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
+});
