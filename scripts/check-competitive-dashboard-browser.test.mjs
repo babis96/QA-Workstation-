@@ -40,7 +40,7 @@ for (const approved of [true,false]) {
    page.on('pageerror',e=>errors.push(e.message));
    await page.goto(pathToFileURL(r.output).href);
    await page.locator('#app[data-ready=true]').waitFor({timeout:5000});
-   const panel=page.locator('#app > section').filter({hasText:'Approved checkout'}).first();
+   const panel=page.locator('#app > section').filter({hasText:/Εγκεκριμέν[οη]/}).first();
    assert.equal(await panel.textContent(),approved?'Εγκεκριμένο πεδίο αγοράς: 2 | Εκτελέστηκαν: 50.0% | Επιτυχίες: 1 | Αποτυχίες: 0 | Αποκλεισμένα: 0 | Παραλείψεις: 0 | Αδοκίμαστα: 1':'Εγκεκριμένη κάλυψη αγοράς: μη διαθέσιμη');
    assert.equal(await panel.isVisible(),true);
    assert.deepEqual(errors,[]);
