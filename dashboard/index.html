@@ -127,4 +127,16 @@ for(const format of ['json','csv','markdown'])get('handoff-'+format).addEventLis
 get('expl-load').addEventListener('click',async()=>{try{await load(endpoint())}catch{get('expl-records').textContent='Unable to load observations.';}});
 for(const id of ['expl-client','expl-order','expl-run'])get(id).addEventListener('input',()=>{get('expl-records').textContent='';});
 </script>
+<section class="card" id="retest-panel" style="max-width:1100px;margin:24px auto">
+<h2>Retest revision comparison</h2><label>Client <input id="retest-client"></label><label>Order <input id="retest-order"></label><label>Baseline revision <input id="retest-baseline"></label><label>Current revision <input id="retest-current"></label><button id="retest-compare" type="button">Compare revisions</button><label>Filter <select id="retest-filter"><option value="">All</option><option>fixed</option><option>recurring</option><option>new</option><option>untested</option><option>unconfirmed-new</option><option>passed</option></select></label><p id="retest-status" role="status"></p><table><thead><tr><th>Case</th><th>Browser</th><th>Before</th><th>After</th><th>State</th></tr></thead><tbody id="retest-rows"></tbody></table>
+</section>
+<script type="module">
+const el=id=>document.getElementById('retest-'+id);
+let rows=[],generation=0;
+const fields=['client','order','baseline','current'];
+function render(){el('rows').replaceChildren();for(const r of rows.filter(r=>!el('filter').value||r.state===el('filter').value)){const tr=document.createElement('tr');for(const k of ['caseId','browser','before','after','state']){const td=document.createElement('td');td.textContent=r[k];tr.append(td);}el('rows').append(tr);}}
+for(const k of fields)el(k).addEventListener('input',()=>{generation++;rows=[];render();el('status').textContent='';});
+el('filter').addEventListener('change',render);
+el('compare').addEventListener('click',async()=>{const token=++generation;rows=[];render();try{const [client,orderId,baseline,current]=fields.map(k=>el(k).value.trim());if(![client,orderId,baseline,current].every(v=>/^[a-zA-Z0-9_-]{1,100}$/.test(v)))throw Error('Invalid scope');const r=await fetch('/api/clients/'+client+'/retest?'+new URLSearchParams({orderId,baseline,current}));if(!r.ok)throw Error('Comparison unavailable');const data=await r.json();if(token!==generation)return;rows=data.rows;render();el('status').textContent=rows.length+' compared cases';}catch(e){if(token===generation)el('status').textContent=e.message;}});
+</script>
 </body></html>
