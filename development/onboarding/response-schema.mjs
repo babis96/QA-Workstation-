@@ -1,6 +1,6 @@
 export function validateResponse(value,schema,path='$'){
  if(!schema||typeof schema!=='object'||Array.isArray(schema)) return [{path,code:'unsupported-schema'}];
- const allowed=new Set(['type','properties','required','items','enum','additionalProperties','description','title']);
+ const allowed=new Set(['type','properties','required','items','enum','additionalProperties','description','title','minimum','maximum','minLength','maxLength','minItems','maxItems']);
  if(Object.keys(schema).some(k=>!allowed.has(k))) return [{path,code:'unsupported-schema'}];
  const errors=[];
  const type=schema.type;
@@ -8,6 +8,12 @@ export function validateResponse(value,schema,path='$'){
  if(type&&!Object.hasOwn(matches,type)) return [{path,code:'unsupported-schema'}];
  if(type&&!matches[type]) return [{path,code:'type-mismatch'}];
  if(schema.enum&&(!Array.isArray(schema.enum)||!schema.enum.some(v=>JSON.stringify(v)===JSON.stringify(value)))) errors.push({path,code:'enum-mismatch'});
+ for(const [key,actual,lower] of [['minimum',matches.number?value:null,true],['maximum',matches.number?value:null,false],['minLength',matches.string?[...value].length:null,true],['maxLength',matches.string?[...value].length:null,false],['minItems',matches.array?value.length:null,true],['maxItems',matches.array?value.length:null,false]]){
+ if(!Object.hasOwn(schema,key)) continue;
+ const limit=schema[key];
+ if(typeof limit!=='number'||!Number.isFinite(limit)||(!['minimum','maximum'].includes(key)&&(!Number.isSafeInteger(limit)||limit<0))) errors.push({path,code:'unsupported-schema'});
+ else if(actual!==null&&(lower?actual<limit:actual>limit)) errors.push({path,code:key+'-violation'});
+ }
  if(matches.object){
  for(const key of schema.required||[]) if(!Object.hasOwn(value,key)) errors.push({path:path+'.'+key,code:'required-missing'});
  for(const [key,child] of Object.entries(value)){
