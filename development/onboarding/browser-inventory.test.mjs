@@ -47,3 +47,35 @@ test('OpenAPI planning excludes writes, authentication and unresolved parameters
  assert.deepEqual(report.excluded.map(x=>x.reason),['method-not-read-only','authentication-review','unresolved-path-parameter','parameter-review']);
  assert.throws(()=>planReadOnlyOperations({openapi:'3.0.3',paths:{'//external':{get:{}}}}),TypeError);
 });
+
+import {inspectProfile} from './platform-profiles.mjs';
+import {executeSandbox} from './api-sandbox.mjs';
+import http from 'node:http';
+test('platform hints remain unverified even when selectors exist',async()=>{
+ const browser=await chromium.launch({headless:true});
+ try {
+ const page=await browser.newPage({serviceWorkers:'block'});
+ await page.route('**/*',r=>r.abort());
+ await page.setContent('<div class="woocommerce wc-ajax"><form class="checkout"></form></div>');
+ const report=await inspectProfile(page);
+ assert.equal(report.platform,'woocommerce');
+ assert.deepEqual(report.hints,[{role:'checkout',selector:'form.checkout',count:1,status:'unverified-hint'}]);
+ assert.equal(report.ready,false);
+ } finally {await browser.close();}
+});
+test('real loopback HTTP sandbox executes GET and HEAD, never writes or follows redirects',async()=>{
+ const seen=[];
+ const server=http.createServer((req,res)=>{
+ seen.push([req.method,req.url]);
+ if(req.url==='/redirect'){res.writeHead(302,{location:'http://example.invalid/'});res.end();return;}
+ res.writeHead(req.url==='/broken'?500:200);res.end('fixture');
+ });
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ try{
+ const report=await executeSandbox({openapi:'3.0.3',paths:{'/ok':{get:{},post:{}},'/health':{head:{}},'/broken':{get:{}},'/redirect':{get:{}}}},'http://127.0.0.1:'+server.address().port);
+ assert.deepEqual(report.results.map(x=>[x.status,x.pass]),[[200,true],[200,true],[500,false],[302,false]]);
+ assert.deepEqual(seen,[['GET','/ok'],['HEAD','/health'],['GET','/broken'],['GET','/redirect']]);
+ assert.equal(report.excluded.length,1);
+ await assert.rejects(executeSandbox({openapi:'3.0.3',paths:{}},'https://example.invalid'),/loopback/);
+ }finally{await new Promise(resolve=>server.close(resolve));}
+});
