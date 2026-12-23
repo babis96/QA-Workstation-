@@ -79,6 +79,10 @@ const server = http.createServer((req, res) => {
     res.end(html);
     return;
   }
+  if (req.method === 'GET' && ['/modules/competitive-exploratory-form.mjs','/modules/competitive-exploratory.mjs'].includes(url.pathname)) {
+    res.writeHead(200,{'content-type':'text/javascript; charset=utf-8','X-Content-Type-Options':'nosniff'});
+    return res.end(fs.readFileSync(path.join(root,'lib',path.basename(url.pathname)),'utf8'));
+  }
   if (url.pathname === '/report') {
     const report = loadReport(engDir,url.searchParams.get('slug'));
     if (!report) return json(res,404,{error:'NO DATA / BLOCKED'});
