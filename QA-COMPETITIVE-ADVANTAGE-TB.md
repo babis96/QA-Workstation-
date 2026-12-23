@@ -45,3 +45,6 @@ Run Node unit contracts locally, then existing regression suite and guarded Play
 
 ## Certification record
 TB-007 and TB-008: PASS for synthetic local fixture scope, CI 51248646705; artifact 17626994283 visually inspected, 1/1 executed, no undefined, financial mismatch visible. No real payment or customer execution.
+
+
+TB-009: PASS for deterministic offline classification, scoped grouping and synthetic dashboard/PDF integration. CI 51249873342; artifact 17627047883, both triage pages visually inspected. Root causes remain hypotheses; no customer execution.
