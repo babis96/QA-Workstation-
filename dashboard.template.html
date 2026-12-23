@@ -183,6 +183,11 @@ const cc = D.competitiveCoverage;
 const panel = document.createElement('section');
 panel.textContent = cc ? 'Approved checkout scope: '+cc.total+' | Executed: '+(cc.executedCoverage === null ? 'N/A' : (cc.executedCoverage*100).toFixed(1)+'%')+' | Passed: '+cc.counts.passed+' | Failed: '+cc.counts.failed+' | Blocked: '+cc.counts.blocked+' | Skipped: '+cc.counts.skipped+' | Untested: '+cc.counts.untested : 'Approved checkout coverage: not available';
 document.getElementById('app').prepend(panel);
+const financial = document.createElement('section');
+financial.id='financial-discrepancies';
+financial.textContent = D.financialDiscrepancies === null || D.financialDiscrepancies === undefined ? 'Financial evidence: not available' : 'Financial discrepancies (minor units): '+D.financialDiscrepancies.length;
+for(const row of D.financialDiscrepancies || []){const line=document.createElement('p');line.textContent=row.source.toUpperCase()+' '+row.field+' | expected '+row.expected+' | actual '+row.actual;financial.appendChild(line);}
+document.getElementById('app').prepend(financial);
 if (typeof document.querySelector === 'function') {
   const sites = [...new Set(D.coverage.map(c => c.site))];
   const site = D.client || (sites.length === 1 && sites[0]);
