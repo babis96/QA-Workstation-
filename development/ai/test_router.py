@@ -457,5 +457,43 @@ class RouterTests(unittest.TestCase):
             self.assertEqual(len(recovered["calls"]["kilo"]),2)
             self.assertTrue(recovered["accepted"]["CP-200"]["integration"])
 
+    def test_journal_transitions_and_recovery(self):
+        import engine, tempfile, json
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as td:
+            p=Path(td)/"checkpoint.json"
+            state={}
+            for stage in ("reserved","submitted","received","validated","accepted"):
+                engine.journal_transition(state,p,{},"CP-200",stage)
+                self.assertEqual(json.loads(p.read_text())["inference_journal"]["CP-200"]["stage"],stage)
+            with self.assertRaises(engine.Stop):
+                engine.journal_transition(state,p,{},"CP-200","submitted")
+
+    def test_journal_no_duplicate_submission(self):
+        import engine
+        from pathlib import Path
+        for stage in ("reserved","submitted"):
+            state={"inference_journal":{"CP-200":{"stage":stage}}}
+            with self.assertRaisesRegex(engine.Stop,"uncertain-inference"):
+                engine.infer("kilo",{"id":"CP-200"},"",state,Path("unused"),{},lambda *a:self.fail("transport called"))
+
+    def test_journal_recovery_at_budget_cap(self):
+        import engine
+        from pathlib import Path
+        for stage in ("received","validated"):
+            state={"calls":{"kilo":[engine.now().timestamp()]*6},"inference_journal":{"CP-200":{"stage":stage,"model":"fixture","source":"def f(): return 1"}}}
+            self.assertEqual(engine.infer("kilo",{"id":"CP-200"},"",state,Path("unused"),{},lambda *a:self.fail("transport called")),("fixture","def f(): return 1"))
+            self.assertEqual(len(state["calls"]["kilo"]),6)
+
+    def test_journal_failed_retry_transition(self):
+        import engine, tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as td:
+            p=Path(td)/"checkpoint.json"
+            state={}
+            for stage in ("reserved","submitted","failed","reserved"):
+                engine.journal_transition(state,p,{},"CP-200",stage)
+            self.assertEqual(state["inference_journal"]["CP-200"]["stage"],"reserved")
+
 if __name__=="__main__":
     unittest.main()
