@@ -8,3 +8,7 @@ export function apiReport(report,site){
  });
  return {stats:{startTime:new Date().toISOString(),expected:specs.filter(s=>s.tests[0].status==='expected').length,unexpected:specs.filter(s=>s.tests[0].status==='unexpected').length},suites:[{title:site,specs}]};
 }
+
+export function correlationReport(rows,site){
+ return apiReport({results:rows.map(r=>({method:'COMPARE',path:r.id,status:null,pass:r.pass,findings:r.pass?[]:[{code:r.reason,path:'UI '+(r.ui?.cents??'missing')+' '+(r.ui?.currency??'')+' / API '+(r.api?.cents??'missing')+' '+(r.api?.currency??'')+' (minor units)'}]}))},site);
+}
