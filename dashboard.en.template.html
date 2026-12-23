@@ -283,5 +283,26 @@ document.getElementById('app').dataset.ready = 'true';
 } catch (e) { document.getElementById('app').textContent = 'Dashboard error: ' + e.message; }
 })();
 </script>
+<details class="nop" id="financial-policy"><summary>Financial policy (synthetic only)</summary>
+<form id="financial-policy-form">
+<label>Client ID <input name="clientId" required pattern="[a-z0-9-]{1,64}"></label>
+<label>Currency <input name="currency" required pattern="[A-Z]{3}" value="EUR"></label>
+<label>VAT (basis points) <input name="vatBps" type="number" min="0" max="10000" step="1" required></label>
+<label>Shipping (minor units) <input name="shippingCents" type="number" min="0" max="1000000000" step="1" required></label>
+<label>Free shipping threshold (minor units) <input name="freeShippingThresholdCents" type="number" min="1" max="1000000000" step="1" required></label>
+<label><input name="approved" type="checkbox" required> Approve synthetic execution only</label>
+<button type="submit">Export approved policy</button><output id="financial-policy-status" aria-live="polite"></output>
+</form></details>
+<script>
+document.getElementById('financial-policy-form').addEventListener('submit',event=>{
+ event.preventDefault();
+ const form=event.currentTarget;if(!form.reportValidity())return;
+ const f=new FormData(form);
+ const profile={clientId:String(f.get('clientId')),financial:{mode:'synthetic',approved:f.get('approved')==='on',currency:String(f.get('currency')),vatBps:Number(f.get('vatBps')),shippingCents:Number(f.get('shippingCents')),freeShippingThresholdCents:Number(f.get('freeShippingThresholdCents'))}};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(profile,null,2)],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download='financial-policy-'+profile.clientId+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
+ document.getElementById('financial-policy-status').textContent='Policy exported. Execution requires the local onboarding runner.';
+});
+</script>
 </html>
 
