@@ -113,5 +113,26 @@ test('API findings reach existing dashboard and actual PDF renderer',async()=>{
  assert.match(await page.locator('body').innerText(),/type-mismatch/);
  }finally{await browser.close();}
  assert.equal(fs.readFileSync(path.join(dir,'docs/report.pdf')).subarray(0,5).toString(),'%PDF-');
+ const extracted=spawnSync('pdftotext',[path.join(dir,'docs/report.pdf'),'-'],{encoding:'utf8'});
+ assert.equal(extracted.status,0,extracted.stderr);
+ assert.match(extracted.stdout,/type-mismatch/);
  }finally{fs.rmSync(dir,{recursive:true,force:true});}
+});
+
+import {resolveLocalSchema,validateResponse} from './response-schema.mjs';
+import {testSandboxAuth} from './auth-sandbox.mjs';
+test('local schema references resolve nested types and reject external and cyclic refs',()=>{
+ const spec={components:{schemas:{Price:{type:'number'},Product:{type:'object',properties:{price:{$ref:'#/components/schemas/Price'}}},Cycle:{$ref:'#/components/schemas/Cycle'}}}};
+ const schema=resolveLocalSchema({$ref:'#/components/schemas/Product'},spec);
+ assert.deepEqual(validateResponse({price:'10'},schema),[{path:'$.price',code:'type-mismatch'}]);
+ for(const ref of ['https://example.invalid/schema','#/components/schemas/Cycle','#/components/schemas/Missing']) assert.throws(()=>resolveLocalSchema({$ref:ref},spec));
+});
+test('real loopback authentication rejects missing and invalid synthetic tokens',async()=>{
+ const server=http.createServer((req,res)=>{res.writeHead(req.headers.authorization==='Bearer fixture-valid'?200:401);res.end();});
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ try{
+ const rows=await testSandboxAuth('http://127.0.0.1:'+server.address().port,'/private');
+ assert.deepEqual(rows.map(r=>[r.status,r.pass]),[[401,true],[401,true],[200,true]]);
+ await assert.rejects(testSandboxAuth('https://example.invalid','/private'),/loopback/);
+ }finally{await new Promise(resolve=>server.close(resolve));}
 });
