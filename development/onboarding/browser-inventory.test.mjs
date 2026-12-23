@@ -509,3 +509,43 @@ test('repeat navigation records lab metrics and keyboard detects skipped focus t
  if(artifactDir){fs.mkdirSync(artifactDir,{recursive:true});fs.copyFileSync(path.join(dir,'docs/report.pdf'),path.join(artifactDir,'browser-quality-report.pdf'));fs.writeFileSync(path.join(artifactDir,'browser-quality-evidence.json'),JSON.stringify({scope:'synthetic',evidence,results},null,2));}
  }finally{fs.rmSync(dir,{recursive:true,force:true});}
 });
+
+import {interactionTiming,keyboardEscape,focusIndicator} from './interaction-quality.mjs';
+test('interaction timing and keyboard escape and focus indicator faults reach PDF',async()=>{
+ const evidence=[],results=[];
+ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
+ const browser=await engine.launch();
+ try{
+ const page=await browser.newPage({serviceWorkers:'block'});
+ await page.route('**/*',r=>r.abort());
+ for(const fault of [false,true]){
+ await page.setContent('<style>button:focus{outline:'+(fault?'none':'3px solid blue')+';box-shadow:none}</style><button id="start">Start</button><button id="exit">Exit</button><button id="action">Action</button>');
+ if(fault)await page.locator('#start').evaluate(e=>e.addEventListener('keydown',ev=>{if(ev.key==='Tab')ev.preventDefault();}));
+ const focus=await focusIndicator(page,'#start');
+ assert.equal(focus.focused,true);assert.equal(focus.status,fault?'review-required':'indicator-detected');
+ const escape=await keyboardEscape(page,'#start','exit',4);assert.equal(escape.pass,!fault);
+ await page.locator('#action').evaluate((e,slow)=>e.addEventListener('click',()=>{const end=performance.now()+(slow?220:40);while(performance.now()<end){};}),fault);
+ const timing=await interactionTiming(page,'#action');
+ if(timing.status==='lab-interaction')assert.ok(Number.isFinite(timing.inpMs)&&timing.inpMs>=16);
+ else assert.equal(timing.inpMs,null);
+ if(name==='chromium'&&fault){assert.equal(timing.status,'lab-interaction');assert.ok(timing.inpMs>=200);}
+ const prefix=name+'/'+(fault?'faulty':'healthy')+'/';
+ evidence.push({browser:name,fault,focus,escape,timing});
+ results.push({method:'KEYBOARD',path:prefix+'escape',projectName:name,pass:escape.pass,findings:escape.pass?[]:[{code:'KEYBOARD-TRAP-SUSPECTED',path:escape.observed.join(',')}]},{method:'KEYBOARD',path:prefix+'focus-indicator',projectName:name,pass:focus.status==='indicator-detected',findings:focus.status==='indicator-detected'?[]:[{code:'FOCUS-INDICATOR-REVIEW',path:'#start'}]});
+ if(timing.inpMs!==null)results.push({method:'PERFORMANCE',path:prefix+'lab-interaction '+timing.inpMs+' ms',projectName:name,pass:timing.inpMs<=200,findings:timing.inpMs<=200?[]:[{code:'INTERACTION-BUDGET',path:timing.inpMs+' ms exceeds 200 ms'}]});
+ }
+ }finally{await browser.close();}
+ }
+ assert.equal(results.filter(r=>r.method==='KEYBOARD'&&!r.pass).length,6);
+ const root=process.cwd(),dir=fs.mkdtempSync(path.join(os.tmpdir(),'qa-interaction-'));
+ try{
+ const report=apiReport({results},'Synthetic interaction quality');
+ report.suites[0].specs.push(...evidence.filter(e=>e.timing.inpMs===null).map(e=>({title:e.browser+'/'+(e.fault?'faulty':'healthy')+'/interaction '+e.timing.status,tests:[{projectName:e.browser,status:'skipped',results:[{status:'skipped'}]}]})));
+ fs.writeFileSync(path.join(dir,'results.json'),JSON.stringify(report));
+ fs.copyFileSync(path.join(root,'dashboard.en.template.html'),path.join(dir,'dashboard.template.html'));
+ for(const script of ['dashboard.mjs','report-pdf.mjs']){const r=spawnSync(process.execPath,[path.join(root,script)],{cwd:dir,env:{...process.env,QA_REPORT_SITE:'Synthetic interaction quality',QA_REPORT_LANG:'en'},encoding:'utf8',timeout:120000});assert.equal(r.status,0,r.stderr);}
+ const extracted=spawnSync('pdftotext',[path.join(dir,'docs/report.pdf'),'-'],{encoding:'utf8'});assert.equal(extracted.status,0,extracted.stderr);assert.match(extracted.stdout,/KEYBOARD-TRAP-SUSPECTED/);assert.match(extracted.stdout,/FOCUS-INDICATOR-REVIEW/);
+ const artifactDir=process.env.QA_SYNTHETIC_ARTIFACT_DIR;
+ if(artifactDir){fs.mkdirSync(artifactDir,{recursive:true});fs.copyFileSync(path.join(dir,'docs/report.pdf'),path.join(artifactDir,'interaction-quality-report.pdf'));fs.writeFileSync(path.join(artifactDir,'interaction-quality-evidence.json'),JSON.stringify({scope:'synthetic',evidence,results},null,2));}
+ }finally{fs.rmSync(dir,{recursive:true,force:true});}
+});
