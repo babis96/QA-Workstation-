@@ -57,14 +57,14 @@ test('financial evidence renders in dashboard and actual PDF',async t=>{
  const r=run(t,{financial:true});assert.equal(r.p.status,0,r.p.stderr);
  const browser=await chromium.launch();
  try{const page=await browser.newPage();await page.goto(pathToFileURL(r.output).href);
- assert.match(await page.locator('#financial-discrepancies').innerText(),/UI totalMinor.*expected 5499.*actual 5500/);
+ assert.match(await page.locator('#financial-discrepancies').innerText(),/UI Πληρωτέο.*αναμενόμενο 5499.*πραγματικό 5500/);
  }finally{await browser.close();}
  const pdf=spawnSync(process.execPath,[join(root,'report-pdf.mjs')],{cwd:r.dir,env:r.env,encoding:'utf8',timeout:60000});
  assert.equal(pdf.status,0,pdf.stderr);
  assert.equal(readFileSync(join(r.dir,'docs/report.pdf')).subarray(0,5).toString(),'%PDF-');
  const extracted=spawnSync('pdftotext',[join(r.dir,'docs/report.pdf'),'-'],{encoding:'utf8'});
  assert.equal(extracted.status,0,extracted.stderr||String(extracted.error));
- assert.match(extracted.stdout,/UI totalMinor\s*\|\s*expected 5499\s*\|\s*actual 5500/);
+ assert.match(extracted.stdout,/UI Πληρωτέο\s*\|\s*αναμενόμενο 5499\s*\|\s*πραγματικό 5500/);
 });
 
 test('client-report stages financial PDF and rejects foreign observations without publication',t=>{
@@ -84,7 +84,7 @@ test('client-report stages financial PDF and rejects foreign observations withou
  assert.equal(result.status,0,result.stderr);
  const pdf=join(dest+'.pending','report.pdf');
  const extracted=spawnSync('pdftotext',[pdf,'-'],{encoding:'utf8'});
- assert.equal(extracted.status,0,extracted.stderr);assert.match(extracted.stdout,/UI totalMinor\s*\|\s*expected 5499\s*\|\s*actual 5500/);
+ assert.equal(extracted.status,0,extracted.stderr);assert.match(extracted.stdout,/UI Πληρωτέο\s*\|\s*αναμενόμενο 5499\s*\|\s*πραγματικό 5500/);
  assert.match(readFileSync(join(dest+'.pending','index.html'),'utf8'),/financialDiscrepancies/);
  if(process.env.QA_SYNTHETIC_PDF_ARTIFACT){const target=process.env.QA_SYNTHETIC_PDF_ARTIFACT;writeFileSync(target,readFileSync(pdf),{flag:'wx'});const render=spawnSync('pdftoppm',['-png','-r','110',target,target.replace(/\.pdf$/,'')],{encoding:'utf8'});assert.equal(render.status,0,render.stderr);}
  }
