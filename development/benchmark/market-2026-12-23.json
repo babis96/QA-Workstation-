@@ -1,0 +1,153 @@
+{
+  "date": "2026-12-23",
+  "baseline": {
+    "commit": "4ba42c3c8a62e643086b98d82d7f7f32cb0b1e9c",
+    "run": 51219581437,
+    "pass": 29,
+    "scope": "synthetic loopback fixtures"
+  },
+  "sources": {
+    "browserstack": "https://www.browserstack.com/pricing?product=app-percy",
+    "checkly": "https://www.checklyhq.com/pricing/",
+    "testrail": "https://www.testrail.com/pricing/"
+  },
+  "plans": [
+    {
+      "source": "browserstack",
+      "plan": "Automate Desktop",
+      "usd": 99,
+      "unit": "parallel",
+      "billing": "annual"
+    },
+    {
+      "source": "browserstack",
+      "plan": "Desktop & Mobile",
+      "usd": 175,
+      "unit": "parallel",
+      "billing": "annual"
+    },
+    {
+      "source": "browserstack",
+      "plan": "Percy Desktop",
+      "usd": 199,
+      "unit": "10000 screenshots",
+      "billing": "annual"
+    },
+    {
+      "source": "checkly",
+      "plan": "Starter",
+      "usd": 24,
+      "unit": "3000 browser / 25000 API runs",
+      "billing": "annual"
+    },
+    {
+      "source": "checkly",
+      "plan": "Team",
+      "usd": 64,
+      "unit": "12000 browser / 100000 API runs",
+      "billing": "annual"
+    },
+    {
+      "source": "testrail",
+      "plan": "Essentials",
+      "usd": 22,
+      "unit": "seat",
+      "billing": "annual"
+    },
+    {
+      "source": "testrail",
+      "plan": "Enterprise",
+      "usd": 78,
+      "unit": "seat",
+      "billing": "annual"
+    }
+  ],
+  "matrix": [
+    {
+      "feature": "Three browser engines",
+      "local": "fixture-pass",
+      "browserstack": "3500+ browser combinations",
+      "checkly": "browser checks",
+      "testrail": "configuration management",
+      "test": 17
+    },
+    {
+      "feature": "Financial oracle UI/API",
+      "local": "fixture-pass",
+      "browserstack": "not verified",
+      "checkly": "not verified",
+      "testrail": "not verified",
+      "test": 16
+    },
+    {
+      "feature": "API contracts",
+      "local": "fixture-pass",
+      "browserstack": "not verified",
+      "checkly": "API monitoring",
+      "testrail": "not verified",
+      "test": 9
+    },
+    {
+      "feature": "Payment/email",
+      "local": "synthetic-only",
+      "browserstack": "not verified",
+      "checkly": "not verified",
+      "testrail": "not verified",
+      "test": 22
+    },
+    {
+      "feature": "Accessibility/performance",
+      "local": "fixture-pass",
+      "browserstack": "accessibility product",
+      "checkly": "not verified",
+      "testrail": "not verified",
+      "test": 23
+    },
+    {
+      "feature": "Private PDF portal",
+      "local": "fixture-pass",
+      "browserstack": "reporting",
+      "checkly": "dashboards",
+      "testrail": "reports and RBAC",
+      "test": 28
+    },
+    {
+      "feature": "Tenant approval",
+      "local": "fixture-pass",
+      "browserstack": "enterprise access control",
+      "checkly": "not verified",
+      "testrail": "enterprise approvals",
+      "test": 26
+    },
+    {
+      "feature": "Real devices",
+      "local": "gap",
+      "browserstack": "real device cloud",
+      "checkly": "not verified",
+      "testrail": "not verified",
+      "test": null
+    },
+    {
+      "feature": "Scheduled monitoring",
+      "local": "not certified",
+      "browserstack": "not verified",
+      "checkly": "scheduled checks and alerts",
+      "testrail": "scheduled reports",
+      "test": null
+    },
+    {
+      "feature": "Production governance",
+      "local": "gap",
+      "browserstack": "enterprise SSO",
+      "checkly": "not verified",
+      "testrail": "enterprise SSO/MFA",
+      "test": null
+    }
+  ],
+  "limitations": [
+    "Vendor claims from pricing pages, not hands-on tests; not verified does not mean absent.",
+    "No cost equivalence: seats, parallel sessions and runs differ.",
+    "No real customer, device cloud, live payment or production security certification.",
+    "Local infrastructure and operator time are not zero cost."
+  ]
+}
