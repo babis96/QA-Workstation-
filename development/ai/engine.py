@@ -216,7 +216,7 @@ def validate(code):
             raise Stop("private-attribute")
     return code + "\n"
 
-def qa(code, task_id, root=ROOT, method=None, *, strict=False, probe=None):
+def qa(code, task_id, root=ROOT, method=None, *, strict=False, probe=None, modules=None):
     # No source repo, credentials, Docker socket or network inside the container.
     if not re.fullmatch(r"CP-[0-9]{3}", task_id):
         raise Stop("invalid-task")
@@ -225,6 +225,10 @@ def qa(code, task_id, root=ROOT, method=None, *, strict=False, probe=None):
         folder = Path(td)
         folder.chmod(0o755)
         (folder / "candidate.py").write_text(code, encoding="utf-8")
+        for name, source in (modules or {}).items():
+            if not re.fullmatch(r"cp_[0-9]{3}", name):
+                raise Stop("invalid-module-name")
+            (folder / (name + ".py")).write_text(source, encoding="utf-8")
         (folder / "acceptance.py").write_bytes(test.read_bytes() if probe is None else probe)
         container = "atlas-qa-" + uuid.uuid4().hex
         cmd = ["docker", "run", "--rm", "--name", container, "--network", "none", "--read-only",
@@ -371,11 +375,21 @@ def _run_locked(root, env, transport, tester):
         for tid, author in targets.items():
             state["repairs"][tid]["model"] = author
     scheduled = {task["id"] for task in ordered}
-    staged = any(task.get("depends_on") for task in backlog)
+    staged = any(task.get("depends_on") or task.get("parts") for task in backlog)
     for task in ordered:
         tid = task["id"]
         if not re.fullmatch(r"CP-[0-9]{3}", tid):
             raise Stop("invalid-task")
+        if task.get("parent_acceptance_required"):
+            if not integration_qa(task, state, root):
+                return "parent-integration-failed"
+            state.setdefault("accepted", {})[tid] = {"qa":"isolated-pass","integration":True}
+            save(state_path,state)
+            for ready in plan(backlog,state):
+                if ready["id"] not in scheduled:
+                    scheduled.add(ready["id"])
+                    ordered.append(ready)
+            continue
         feedback = state.setdefault("feedback", {}).get(tid, "none")
         for provider in PROVIDERS:
             if executed >= run_limit:
@@ -506,6 +520,26 @@ def _run_locked(root, env, transport, tester):
                             ordered.append(ready)
                 break
     return "batch-ended"
+
+def integration_qa(task, state, root, runner=qa):
+    """Compose only hash-verified accepted children inside the existing sandbox."""
+    modules = {}
+    for part in task["parts"]:
+        tid = part["id"]
+        if not re.fullmatch(r"CP-[0-9]{3}",tid):
+            return False
+        receipt = state.get("accepted",{}).get(tid,{})
+        if receipt.get("qa") != "isolated-pass":
+            return False
+        try:
+            source = (root/"candidates"/(tid+".py.txt")).read_text(encoding="utf-8")
+        except OSError:
+            return False
+        if hashlib.sha256(source.encode()).hexdigest() != receipt.get("sha256"):
+            return False
+        validate(source)
+        modules[tid.lower().replace("-","_")] = source
+    return runner("",task["id"],root,strict=True,modules=modules)
 
 if __name__ == "__main__":
     if os.environ.get("GITHUB_REF") != "refs/heads/" + BRANCH or os.environ.get("GITHUB_REPOSITORY") != "babis96/QA-Workstation-":
