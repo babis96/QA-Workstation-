@@ -331,3 +331,34 @@ test('dashboard policy download is approved, scoped and consumed by onboarding',
  assert.equal(calls,5);assert.equal(result.rows.length,60);assert.equal(result.report.stats.unexpected,0);
  }finally{await browser.close();fs.rmSync(dir,{recursive:true,force:true});}
 });
+
+import {startFinancialServer} from './financial-local-server.mjs';
+test('local dashboard executes approved policy and rejects cross-origin and cross-client requests',async()=>{
+ let calls=0;
+ const local=await startFinancialServer({clientId:'fixture-local',html:fs.readFileSync('dashboard.en.template.html','utf8').replace('__DATA__','{}'),observe:async input=>{
+ calls++;
+ const net=input.subtotalCents-input.discountCents,shipping=net>=7000?0:400,vat=Math.round((net+shipping)*.22);
+ const rows=Object.entries({netCents:net,shippingCents:shipping,vatCents:vat,totalCents:net+shipping+vat}).map(([id,cents])=>({id,cents,currency:'EUR'}));
+ return {ui:rows,api:rows};
+ }});
+ const browser=await chromium.launch();
+ try{
+ assert.equal(new URL(local.origin).hostname,'127.0.0.1');
+ const page=await browser.newPage();await page.goto(local.origin);
+ const token=await page.evaluate(()=>window.financialLocalToken);
+ const profile={clientId:'fixture-local',financial:{mode:'synthetic',approved:true,currency:'EUR',vatBps:2200,shippingCents:400,freeShippingThresholdCents:7000}};
+ const post=(body,origin=local.origin,key=token)=>fetch(local.origin+'/financial/run',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json','X-Financial-Token':key},body:JSON.stringify(body)});
+ assert.equal((await post(profile,'https://invalid.example')).status,403);
+ assert.equal((await post(profile,local.origin,'wrong')).status,403);
+ assert.equal((await post({...profile,clientId:'other'})).status,403);
+ assert.equal((await post({...profile,financial:{...profile.financial,approved:false}})).status,403);
+ assert.equal(calls,0);
+ await page.locator('#financial-policy summary').click();
+ const form=page.locator('#financial-policy-form');
+ for(const [name,value] of Object.entries({clientId:'fixture-local',currency:'EUR',vatBps:'2200',shippingCents:'400',freeShippingThresholdCents:'7000'})) await form.locator('[name="'+name+'"]').fill(value);
+ await form.locator('[name="approved"]').check();
+ await form.getByRole('button').click();
+ await page.waitForFunction(()=>document.querySelector('#financial-policy-status').textContent.includes('Completed: 60 comparisons, 0 failures.'));
+ assert.equal(calls,5);
+ }finally{await browser.close();await local.close();}
+});
