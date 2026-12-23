@@ -4,7 +4,8 @@ def rank_models(models, state):
     def score(model):
         row = stats.get(model, {})
         n = row.get("attempts", 0)
-        return (-(row.get("passed", 0) + 1)/(n + 2), n, model)
+        truncations = row.get("statuses", {}).get("finish-length", 0)
+        return (-(row.get("passed", 0) + 1)/(n + 2 + truncations), n, model)
     return sorted(set(models), key=score)
 
 def record_model(state, event):
