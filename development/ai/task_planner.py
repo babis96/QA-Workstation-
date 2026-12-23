@@ -38,6 +38,7 @@ def pending_prerequisites(backlog, state):
 
 
 def plan(backlog, state):
+    backlog = expand_reviewed_tasks(backlog, state)
     blocked = pending_prerequisites(backlog, state)
     accepted = state.get("accepted", {})
     events = migrate(state).get("event_ledger", {}).values()
@@ -54,7 +55,11 @@ def plan(backlog, state):
     other = deque()
     for task in sorted(backlog, key=lambda item: attempts[item["id"]]):
         tid = task["id"]
-        if tid in accepted or tid in blocked:
+        if tid in accepted or tid in blocked or task.get("planning_blocked"):
+            continue
+        if task.get("parts") and not task.get("decomposition_approved"):
+            continue
+        if task.get("risk_review_required") and not task.get("risk_review_approved"):
             continue
         queue = repairs if state.get("repairs", {}).get(tid) else other
         queue.append(task)
@@ -69,3 +74,24 @@ def plan(backlog, state):
         if second:
             ordered.append(second.popleft())
     return ordered
+
+def expand_reviewed_tasks(backlog, state):
+    from model_router import assess_task, propose_subtasks
+    validated_dependencies(backlog)
+    expanded = []
+    for original in backlog:
+        task = dict(original)
+        assessment = assess_task(task,state)
+        task["risk_review_required"] = assessment["review_required"]
+        if assessment["decomposition_recommended"] and task.get("id") not in state.get("accepted",{}):
+            proposal = propose_subtasks(task,state)
+            if proposal["status"] != "review-required" or task.get("decomposition_approved") is not True:
+                task["planning_blocked"] = True
+            else:
+                children = proposal["tasks"]
+                expanded.extend(children)
+                task["depends_on"] = list(dict.fromkeys(task.get("depends_on",[]) + [c["id"] for c in children]))
+                task["parent_acceptance_required"] = True
+        expanded.append(task)
+    validated_dependencies(expanded)
+    return expanded
