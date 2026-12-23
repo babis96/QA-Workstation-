@@ -221,3 +221,24 @@ test('live reserved desktop/mobile visual discrepancies to client PDF',{timeout:
  const pdf=spawnSync('pdftotext',[join(dest+'.pending','report.pdf'),'-'],{encoding:'utf8'});assert.equal(pdf.status,0,pdf.stderr);assert.match(pdf.stdout,/desktop/);assert.match(pdf.stdout,/mobile/);assert.match(pdf.stdout,/Οπτική αλλαγή/);assert.doesNotMatch(pdf.stdout,/private-desktop/);assert.ok(hits.every(m=>['GET','HEAD'].includes(m)));
  }finally{await new Promise(resolve=>{server.close(resolve);server.closeAllConnections();});}
 });
+
+test('live reserved localization runner to client PDF',{timeout:180000},async t=>{
+ const {createServer}=await import('node:http');const {execFile}=await import('node:child_process');const {promisify}=await import('node:util');const exec=promisify(execFile);
+ const r=run(t,{approved:false});assert.equal(r.p.status,0,r.p.stderr);
+ const hits=[];const server=createServer((req,res)=>{hits.push(req.method);res.setHeader('content-type','text/html; charset=utf-8');res.end('<html lang="en-US" dir="ltr"><body><input id="search" type="search" oninput="document.querySelector(\'[data-qa-results]\').textContent=this.value"><select id="filter" name="filter"><option value="blue">Blue</option></select><div data-qa-results>blue</div><div id="price">$999</div><div id="label" style="width:10px;white-space:nowrap">LongUnbreakableText</div></body></html>');});
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ try{
+ const origin='http://127.0.0.1:'+server.address().port,policy=join(r.dir,'policy.json'),scopePath=join(r.dir,'scope.json'),observation=join(r.dir,'localization-observation.json'),results=join(r.dir,'results.json');
+ writeFileSync(scopePath,JSON.stringify({site:'Fixture'}));
+ writeFileSync(policy,JSON.stringify({testScopePath:scopePath,localizationObservationPath:observation,storePath:join(r.dir,'store.sqlite'),scope:{tenantId:'tenant',orderId:'order',runId:'run'},request:{requests:20,bytes:1000000,costCents:0,freeVerified:true},limits:{requests:20,bytes:1000000,active:1},browseOracle:{origin,platform:'generic',checks:[{id:'search',path:'/products/search',value:'needle',expectedText:'needle',localization:{locale:'ar-SA',direction:'rtl',prices:[{selector:'#price',minor:1234,currency:'SAR'}],textSelectors:['#label']}},{id:'filters',path:'/products/filter',value:'blue',expectedText:'blue'},{id:'product',path:'/products/item',expectedText:'blue'}]}}));
+ const env={...r.env,QBE_LOCAL_POLICY:policy,QBE_PUBLISH_APPROVED:'0',QBE_RECOVER_DELIVERY:'0'};
+ const invoke=()=>exec(process.execPath,[join(root,'scripts/discover-site.mjs'),origin,'--competitive-json','--execute-journey','browse'],{cwd:root,env,timeout:60000});
+ const discovery=JSON.parse((await invoke()).stdout);const audit=discovery.journeyExecution.functionalChecks.find(x=>x.status==='localization-audit').audit;assert.deepEqual(audit.findings.map(f=>f.kind),['locale-mismatch','direction-mismatch','currency-format-mismatch','text-overflow']);assert.equal(audit.translationQuality,'manual-review-required');
+ const count=hits.length;await assert.rejects(invoke(),/QBE_RESERVATION_DENIED/);assert.equal(hits.length,count);
+ const record={site:'Fixture',runKey:createHash('sha256').update(readFileSync(results)).digest('hex'),discovery};
+ const report=dest=>exec(process.execPath,[join(root,'scripts/client-report.mjs'),results,'Fixture',dest],{cwd:root,env,timeout:120000});
+ const rejected=join(r.dir,'foreign-delivery');writeFileSync(observation,JSON.stringify({...record,site:'Other'}));await assert.rejects(report(rejected),/LOCALIZATION_SCOPE_MISMATCH/);assert.equal(existsSync(rejected+'.pending'),false);
+ writeFileSync(observation,JSON.stringify(record));const dest=join(r.dir,'localization-delivery');await report(dest);assert.equal(existsSync(dest),false);
+ const pdf=spawnSync('pdftotext',[join(dest+'.pending','report.pdf'),'-'],{encoding:'utf8'});assert.equal(pdf.status,0,pdf.stderr);assert.match(pdf.stdout,/ar-SA/);assert.match(pdf.stdout,/currency-format-mismatch/);assert.match(pdf.stdout,/text-overflow/);assert.match(pdf.stdout,/ανθρώπινο έλεγχο/);assert.ok(hits.every(m=>['GET','HEAD'].includes(m)));
+ }finally{await new Promise(resolve=>{server.close(resolve);server.closeAllConnections();});}
+});
