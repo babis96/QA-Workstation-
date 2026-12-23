@@ -92,7 +92,7 @@ const outcome=await runReservedClient({store,scope:policy.scope,token:randomUUID
 const browser = await chromium.launch();
 try {
   const context = await browser.newContext({ serviceWorkers: 'block' });
-  await installFixtureBrowserGuard(context, start.href, policy.request,()=>store.isExecutionStopped());
+  const guard=await installFixtureBrowserGuard(context, start.href, policy.request,()=>store.isExecutionStopped());
   const page = await context.newPage();
   page.setDefaultTimeout(8000);
   await page.goto(start.href, { waitUntil: 'domcontentloaded', timeout: 30000 });
@@ -150,7 +150,7 @@ try {
         const response=await page.goto(origin+c.path,{waitUntil:'domcontentloaded',timeout:15000});
         if(c.performance!==undefined){
           if(!response?.ok()||page.url()!==origin+c.path)throw Error('LAB_NAVIGATION_BLOCKED');
-          const lab=await measureGuardedLab(context,page,origin+c.path,c.performance);
+          const lab=await measureGuardedLab(context,page,origin+c.path,c.performance,guard);
           functionalChecks.push({id:c.id,status:'performance-audit',lab});
         }
         if(c.accessibility!==undefined){
