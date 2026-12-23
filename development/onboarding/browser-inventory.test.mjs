@@ -165,3 +165,36 @@ test('monetary correlation report retains exact values and missing evidence',()=
  assert.equal(report.stats.unexpected,1);
  assert.match(report.suites[0].specs[0].tests[0].results[0].error.message,/amount-mismatch.*5000 EUR.*5001 EUR/);
 });
+
+import {expectedCheckout} from './business-rules.mjs';
+test('explicit VAT coupon shipping oracle at exact thresholds',()=>{
+ const calc=(subtotalCents,discountCents=0)=>expectedCheckout({subtotalCents,discountCents,vatBps:2400,shippingCents:500,freeShippingThresholdCents:5000});
+ assert.deepEqual(calc(4999),{netCents:4999,shippingCents:500,vatCents:1320,totalCents:6819});
+ assert.deepEqual(calc(5000),{netCents:5000,shippingCents:0,vatCents:1200,totalCents:6200});
+ assert.equal(calc(5001).shippingCents,0);
+ assert.equal(calc(5001,2).shippingCents,500);
+ assert.throws(()=>calc(5000,5001),RangeError);
+});
+test('OpenAPI boundary checks include exact limits and reject outliers',()=>{
+ for(const [schema,good,bad] of [[{type:'integer',minimum:1,maximum:5},[1,5],[0,6]],[{type:'string',minLength:1,maxLength:2},['a','ab'],['','abc']],[{type:'array',minItems:1,maxItems:2},[[1],[1,2]],[[],[1,2,3]]]]){
+ for(const v of good) assert.deepEqual(validateResponse(v,schema),[]);
+ for(const v of bad) assert.equal(validateResponse(v,schema).length,1);
+ }
+});
+test('exact UI API discrepancy appears in extracted PDF',async()=>{
+ const root=process.cwd(),dir=fs.mkdtempSync(path.join(os.tmpdir(),'qa-money-report-'));
+ try{
+ const rows=compareMoney([{id:'cart',cents:5000,currency:'EUR'}],[{id:'cart',cents:5001,currency:'EUR'}]);
+ fs.writeFileSync(path.join(dir,'results.json'),JSON.stringify(correlationReport(rows,'Synthetic API')));
+ fs.copyFileSync(path.join(root,'dashboard.en.template.html'),path.join(dir,'dashboard.template.html'));
+ for(const script of ['dashboard.mjs','report-pdf.mjs']){
+ const r=spawnSync(process.execPath,[path.join(root,script)],{cwd:dir,env:{...process.env,QA_REPORT_SITE:'Synthetic API',QA_REPORT_LANG:'en'},encoding:'utf8',timeout:120000});
+ assert.equal(r.status,0,r.stderr);
+ }
+ const extracted=spawnSync('pdftotext',[path.join(dir,'docs/report.pdf'),'-'],{encoding:'utf8'});
+ assert.equal(extracted.status,0,extracted.stderr);
+ assert.match(extracted.stdout,/amount-mismatch/);
+ assert.match(extracted.stdout,/5000 EUR/);
+ assert.match(extracted.stdout,/5001 EUR/);
+ }finally{fs.rmSync(dir,{recursive:true,force:true});}
+});
