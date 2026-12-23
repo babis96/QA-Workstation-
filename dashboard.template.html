@@ -188,6 +188,12 @@ financial.id='financial-discrepancies';
 financial.textContent = D.financialDiscrepancies === null || D.financialDiscrepancies === undefined ? 'Οικονομικά τεκμήρια: μη διαθέσιμα' : 'Οικονομικές αποκλίσεις (ελάχιστες νομισματικές μονάδες): '+D.financialDiscrepancies.length;
 for(const row of D.financialDiscrepancies || []){const line=document.createElement('p');line.textContent=row.source.toUpperCase()+' '+({subtotalMinor:'Υποσύνολο',discountMinor:'Έκπτωση',shippingMinor:'Μεταφορικά',taxMinor:'Φόρος',totalMinor:'Πληρωτέο'}[row.field] ?? row.field)+' | αναμενόμενο '+row.expected+' | πραγματικό '+row.actual;financial.appendChild(line);}
 document.getElementById('app').prepend(financial);
+if(D.performanceLab?.length){
+ const section=document.createElement('section');section.id='competitive-performance';
+ const h=document.createElement('h2');h.textContent='Απόδοση — εργαστηριακές μετρήσεις';section.appendChild(h);
+ for(const a of D.performanceLab){const p=document.createElement('p');p.textContent=a.route+' | '+a.profile+' | '+a.sampleCount+' μετρήσεις | LCP '+Math.round(a.medians.lcp)+' ms | CLS '+a.medians.cls.toFixed(3)+' | TTFB '+Math.round(a.medians.ttfb)+' ms';section.appendChild(p);}
+ const note=document.createElement('p');note.textContent='Ίδιο browser context, απενεργοποιημένη cache. Δεν είναι δεδομένα πραγματικών χρηστών.';section.appendChild(note);document.getElementById('app').prepend(section);
+}
 if(D.accessibilityAudits?.length){
  const section=document.createElement('section');section.id='competitive-accessibility';
  const h=document.createElement('h2');h.textContent='Προσβασιμότητα — αυτοματοποιημένοι έλεγχοι';section.appendChild(h);
