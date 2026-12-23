@@ -1,4 +1,5 @@
 import fs from 'fs';
+import { coverageLedger } from './lib/competitive-coverage.mjs';
 import { createHash } from 'node:crypto';
 if (!fs.existsSync('results.json')) { console.log('δεν υπάρχει results.json'); process.exit(1); }
 const r = JSON.parse(fs.readFileSync('results.json', 'utf8'));
@@ -168,7 +169,14 @@ const roadmap = [
     true
   ]
 ];
-const data = { schemaVersion: 2, pricing, roadmap: client ? undefined : roadmap, roadmapEvidence: client ? undefined : {commit:'86898411ed69f3494ab2f3f213dedaa76eee570f', run:50445828075, crm:'Τοπικό sandbox CRM και read-only API: επαληθευμένα fixtures, όχι πραγματικός πάροχος'}, runKey, manual, client, coverage, errors: (r.errors || []).map(e => strip(e.message || e.stack || '').slice(0, 500)), history: hist, failures, warns: [...new Set(warns)], repo: process.env.GITHUB_REPOSITORY || '' };
+let competitiveCoverage = null;
+if (process.env.QA_APPROVED_COVERAGE_FILE) {
+  const approved = JSON.parse(fs.readFileSync(process.env.QA_APPROVED_COVERAGE_FILE,'utf8'));
+  if (!client || approved.site !== client || approved.runKey !== runKey || !Array.isArray(approved.requirements)) throw Error('COVERAGE_SCOPE_MISMATCH');
+  const observations = coverage.filter(c => c.identity).map(c => ({id:c.identity,project:c.project,status:c.status === 'unexpected' || c.status === 'flaky' ? 'failed' : c.status === 'expected' && passed.has(c.identity) ? 'passed' : c.status === 'skipped' ? 'skipped' : 'blocked'}));
+  competitiveCoverage = coverageLedger(approved.requirements, observations);
+}
+const data = { competitiveCoverage, schemaVersion: 2, pricing, roadmap: client ? undefined : roadmap, roadmapEvidence: client ? undefined : {commit:'86898411ed69f3494ab2f3f213dedaa76eee570f', run:50445828075, crm:'Τοπικό sandbox CRM και read-only API: επαληθευμένα fixtures, όχι πραγματικός πάροχος'}, runKey, manual, client, coverage, errors: (r.errors || []).map(e => strip(e.message || e.stack || '').slice(0, 500)), history: hist, failures, warns: [...new Set(warns)], repo: process.env.GITHUB_REPOSITORY || '' };
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
 const html = fs.readFileSync('dashboard.template.html', 'utf8').split('__DATA__').join(json);
 for (const [file, body] of [['docs/index.html', html], ['docs/history.json', JSON.stringify(hist)]]) {
