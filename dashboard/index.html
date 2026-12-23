@@ -80,7 +80,7 @@
 <label>Exploratory client <input id="expl-client" required></label>
 <label>Order ID <input id="expl-order" required></label>
 <label>Run ID <input id="expl-run" required></label>
-<div id="expl-form"></div><button id="expl-load" type="button">Load saved observations</button><label>Saved record ID <input id="expl-record-id"></label><label>PNG screenshot <input type="file" id="expl-png" accept="image/png"></label><button type="button" id="expl-upload">Upload screenshot</button><p id="expl-evidence-status" role="status"></p><pre id="expl-records" aria-live="polite"></pre>
+<div id="expl-form"></div><button id="expl-load" type="button">Load saved observations</button><label>Saved record ID <input id="expl-record-id"></label><label>PNG screenshot <input type="file" id="expl-png" accept="image/png"></label><button type="button" id="expl-upload">Upload screenshot</button><p id="expl-evidence-status" role="status"></p><pre id="expl-records" aria-live="polite"></pre><h3>Developer handoff — private drafts</h3><p>Failed observations only. Review redaction and evidence before sharing.</p><button type="button" id="handoff-json">Export JSON</button> <button type="button" id="handoff-csv">Export CSV</button> <button type="button" id="handoff-markdown">Export Markdown</button><p id="handoff-status" role="status"></p>
 </section>
 <style>#expl-form label{display:block;margin:10px 0}#expl-form textarea,#expl-form select{display:block;width:100%;padding:8px;background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:6px}#expl-form label[hidden]{display:none}</style>
 <script type="module">
@@ -112,6 +112,17 @@ get('expl-upload').addEventListener('click',async()=>{
  if(!r.ok)throw Error('Upload rejected ('+r.status+')');
  const meta=await r.json();status.textContent='Saved evidence '+meta.id+' SHA256 '+meta.sha256;
  }catch(e){status.textContent=e.message;}finally{button.disabled=false;}
+});
+for(const format of ['json','csv','markdown'])get('handoff-'+format).addEventListener('click',async()=>{
+ const status=get('handoff-status');
+ try{
+ const url=endpoint();const response=await fetch(url+'&handoff='+format);
+ if(!response.ok)throw Error('Export rejected ('+response.status+')');
+ const blob=await response.blob();if(endpoint()!==url)throw Error('Scope changed');
+ const objectUrl=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=objectUrl;a.download='developer-handoff.'+(format==='markdown'?'md':format);a.click();setTimeout(()=>URL.revokeObjectURL(objectUrl),1000);
+ status.textContent='Private draft exported; review before sharing.';
+ }catch(e){status.textContent=e.message;}
 });
 get('expl-load').addEventListener('click',async()=>{try{await load(endpoint())}catch{get('expl-records').textContent='Unable to load observations.';}});
 for(const id of ['expl-client','expl-order','expl-run'])get(id).addEventListener('input',()=>{get('expl-records').textContent='';});
