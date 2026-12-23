@@ -1,0 +1,132 @@
+{
+  "date": "2026-12-23",
+  "currency": "USD",
+  "priceType": "advertised not realized",
+  "sources": {
+    "f1": "https://www.fiverr.com/morgan_gittens/qa-test-your-ecommerce-website-for-bugs-checkout-and-usability",
+    "f2": "https://www.fiverr.com/filippestrikov/test-your-shopify-store-and-find-bugs-before-launch",
+    "u1": "https://www.upwork.com/services/qa/get/website-testing",
+    "u2": "https://www.upwork.com/services/product/design-an-ecommerce-ux-and-cro-audit-to-fix-your-product-pages-and-checkout-2126036504343631055"
+  },
+  "offers": [
+    {
+      "source": "f1",
+      "tier": "Quick Store QA",
+      "usd": 25,
+      "days": 3,
+      "scope": "5 pages, cart, basic checkout"
+    },
+    {
+      "source": "f2",
+      "tier": "Store Check",
+      "usd": 30,
+      "days": 2,
+      "scope": "desktop/mobile, report"
+    },
+    {
+      "source": "f2",
+      "tier": "Pre-Launch",
+      "usd": 75,
+      "days": 3,
+      "scope": "3 browsers, 2 devices, discounts, payments"
+    },
+    {
+      "source": "f2",
+      "tier": "Launch Ready",
+      "usd": 160,
+      "days": 5,
+      "scope": "test cases, regression, retest"
+    },
+    {
+      "source": "u1",
+      "tier": "eCommerce QA starting",
+      "usd": 100,
+      "days": null,
+      "scope": "catalog starting price"
+    },
+    {
+      "source": "u1",
+      "tier": "Manual QA report starting",
+      "usd": 150,
+      "days": null,
+      "scope": "catalog starting price"
+    },
+    {
+      "source": "u2",
+      "tier": "UX/CRO starter",
+      "usd": 49,
+      "days": 2,
+      "scope": "product page and cart video"
+    },
+    {
+      "source": "u2",
+      "tier": "UX/CRO standard",
+      "usd": 590,
+      "days": 5,
+      "scope": "6 pages"
+    },
+    {
+      "source": "u2",
+      "tier": "UX/CRO advanced",
+      "usd": 1190,
+      "days": 10,
+      "scope": "8 pages"
+    }
+  ],
+  "packages": [
+    {
+      "name": "Checkout Smoke",
+      "usd": 39,
+      "maxPages": 5,
+      "maxFlows": 1,
+      "browsers": 1,
+      "operatorHours": 1.5,
+      "days": 2,
+      "deliverables": [
+        "PDF",
+        "reproduction steps",
+        "screenshots"
+      ],
+      "scope": "read-only, stop before order"
+    },
+    {
+      "name": "Store QA",
+      "usd": 99,
+      "maxPages": 10,
+      "maxFlows": 3,
+      "browsers": 3,
+      "operatorHours": 3,
+      "days": 3,
+      "deliverables": [
+        "PDF",
+        "screenshots",
+        "severity",
+        "responsive viewport",
+        "coupon and shipping checks where approved"
+      ],
+      "scope": "approved staging for state changes"
+    },
+    {
+      "name": "Commerce Regression",
+      "usd": 179,
+      "maxPages": 15,
+      "maxFlows": 5,
+      "browsers": 3,
+      "operatorHours": 5,
+      "days": 5,
+      "deliverables": [
+        "PDF",
+        "UI/API comparison if authorized",
+        "financial oracle if policy supplied",
+        "one scoped retest"
+      ],
+      "scope": "approved sandbox only for payment/email; no real orders"
+    }
+  ],
+  "limitations": [
+    "Convenience sample, not market median or completed sales.",
+    "CRO is adjacent, not equivalent to QA.",
+    "Proposed prices before platform fees and taxes; hours are planning assumptions, not measured.",
+    "Human approval and evidence review required; no real-device or production certification."
+  ]
+}
