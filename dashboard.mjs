@@ -206,7 +206,17 @@ if(process.env.QA_ACCESSIBILITY_FILE){
  return {route:x.route,violations:x.audit.violations.map(v=>{if(!/^[a-z0-9-]{1,100}$/.test(v.id)||![null,'minor','moderate','serious','critical'].includes(v.impact)||!Number.isSafeInteger(v.count)||v.count<1)throw Error('INVALID_ACCESSIBILITY_VIOLATION');return {id:v.id,impact:v.impact,count:v.count};}),keyboardFailures:x.audit.keyboard.filter(k=>k.status==='failed').length,keyboardChecks:x.audit.keyboard.length};
  });
 }
-const data = { accessibilityAudits, evidenceMetadata, triageGroups:groupFailures(failures), financialDiscrepancies, competitiveCoverage, schemaVersion: 2, pricing, roadmap: client ? undefined : roadmap, roadmapEvidence: client ? undefined : {commit:'86898411ed69f3494ab2f3f213dedaa76eee570f', run:50445828075, crm:'Τοπικό sandbox CRM και read-only API: επαληθευμένα fixtures, όχι πραγματικός πάροχος'}, runKey, manual, client, coverage, errors: (r.errors || []).map(e => strip(e.message || e.stack || '').slice(0, 500)), history: hist, failures, warns: [...new Set(warns)], repo: process.env.GITHUB_REPOSITORY || '' };
+let performanceLab=null;
+if(process.env.QA_PERFORMANCE_LAB_FILE){
+ const a=JSON.parse(fs.readFileSync(process.env.QA_PERFORMANCE_LAB_FILE,'utf8'));
+ if(!client||a.site!==client||a.runKey!==runKey||!Array.isArray(a.audits)||a.audits.length>30)throw Error('PERFORMANCE_SCOPE_MISMATCH');
+ performanceLab=a.audits.map(({route,lab})=>{
+ if(!['search','filters','product'].includes(route)||lab?.measurementType!=='lab'||lab.fieldData!==false||!['baseline','slow'].includes(lab.profile)||lab.contextMode!=='reused-cache-disabled'||![3,5,7].includes(lab.sampleCount)||!Array.isArray(lab.runs)||lab.runs.length!==lab.sampleCount)throw Error('INVALID_LAB_AUDIT');
+ const medians={};for(const k of ['lcp','cls','ttfb']){const values=lab.runs.map(r=>r[k]);if(values.some(v=>!Number.isFinite(v)||v<0||(k!=='cls'&&v===0)))throw Error('INVALID_LAB_METRIC');values.sort((a,b)=>a-b);medians[k]=values[values.length>>1];}
+ return {route,profile:lab.profile,sampleCount:lab.sampleCount,medians,contextMode:lab.contextMode,measurementType:'lab',fieldData:false};
+ });
+}
+const data = { performanceLab, accessibilityAudits, evidenceMetadata, triageGroups:groupFailures(failures), financialDiscrepancies, competitiveCoverage, schemaVersion: 2, pricing, roadmap: client ? undefined : roadmap, roadmapEvidence: client ? undefined : {commit:'86898411ed69f3494ab2f3f213dedaa76eee570f', run:50445828075, crm:'Τοπικό sandbox CRM και read-only API: επαληθευμένα fixtures, όχι πραγματικός πάροχος'}, runKey, manual, client, coverage, errors: (r.errors || []).map(e => strip(e.message || e.stack || '').slice(0, 500)), history: hist, failures, warns: [...new Set(warns)], repo: process.env.GITHUB_REPOSITORY || '' };
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
 const html = fs.readFileSync('dashboard.template.html', 'utf8').split('__DATA__').join(json);
 for (const [file, body] of [['docs/index.html', html], ['docs/history.json', JSON.stringify(hist)]]) {
