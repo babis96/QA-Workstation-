@@ -1,23 +1,34 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import {createServer} from 'node:http';
 import {randomBytes,createHash} from 'node:crypto';
 const valid=s=>typeof s==='string'&&/^[a-z0-9-]{1,64}$/.test(s);
 const digest=s=>createHash('sha256').update(s).digest('hex');
-export async function startClientPortal({tenants}){
+export async function startClientPortal({tenants,storageDir,sessionMs=3600000,pdfProvider}){
  if(!Array.isArray(tenants)||!tenants.length||tenants.some(t=>!valid(t))||new Set(tenants).size!==tenants.length)throw Error('invalid tenants');
  const sessions=new Map(),stores=new Map(tenants.map(t=>[t,{runs:new Map(),reports:new Map()}]));
+ if(!Number.isSafeInteger(sessionMs)||sessionMs<1)throw Error('invalid session lifetime');
+ const file=storageDir?path.join(storageDir,'portal-state.json'):null;
+ if(file){fs.mkdirSync(storageDir,{recursive:true,mode:0o700});if(fs.existsSync(file)){const saved=JSON.parse(fs.readFileSync(file,'utf8'));if(JSON.stringify(saved.tenants)!==JSON.stringify(tenants))throw Error('tenant configuration mismatch');for(const t of tenants){stores.set(t,{runs:new Map(saved.stores[t].runs),reports:new Map(saved.stores[t].reports)});}}}
+ const audit=[];
+ if(file&&fs.existsSync(file))audit.push(...JSON.parse(fs.readFileSync(file,'utf8')).audit);
+ function persist(){if(!file)return;const tmp=file+'.'+randomBytes(8).toString('hex');fs.writeFileSync(tmp,JSON.stringify({tenants,stores:Object.fromEntries([...stores].map(([t,s])=>[t,{runs:[...s.runs],reports:[...s.reports]}])),audit}),{mode:0o600,flag:'wx'});fs.renameSync(tmp,file);}
  const credentials={};
- for(const tenant of tenants){credentials[tenant]={};for(const role of ['viewer','approver','operator']){const token=randomBytes(32).toString('hex');sessions.set(digest(token),{tenant,role});credentials[tenant][role]=token;}}
+ for(const tenant of tenants){credentials[tenant]={};for(const role of ['viewer','approver','operator']){const token=randomBytes(32).toString('hex');sessions.set(digest(token),{tenant,role,expires:Date.now()+sessionMs});credentials[tenant][role]=token;}}
  const server=createServer(async(req,res)=>{
  const send=(status,value)=>{res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; frame-ancestors 'none'"});res.end(JSON.stringify(value));};
  const origin='http://127.0.0.1:'+req.socket.localPort;
  if(req.headers.host!==origin.slice(7)||req.headers.origin&&req.headers.origin!==origin)return send(403,{error:'forbidden'});
  const match=/^Bearer ([a-f0-9]{64})$/.exec(req.headers.authorization||'');
  const actor=match&&sessions.get(digest(match[1]));
- if(!actor)return send(401,{error:'unauthorized'});
+ if(!actor||actor.expires<=Date.now())return send(401,{error:'unauthorized'});
+ if(req.method==='POST'&&req.url==='/session/revoke'&&req.headers.origin===origin){sessions.delete(digest(match[1]));audit.push({tenant:actor.tenant,role:actor.role,event:'session-revoked',at:new Date().toISOString()});persist();return send(200,{revoked:true});}
+ const pdfRoute=/^\/tenants\/([a-z0-9-]{1,64})\/reports\/([a-z0-9-]{1,64})\/pdf$/.exec(req.url);
+ if(req.method==='GET'&&pdfRoute){const [,tenant,id]=pdfRoute;if(tenant!==actor.tenant)return send(404,{error:'not found'});const report=stores.get(tenant).reports.get(id);if(!report?.pdf)return send(404,{error:'not found'});const bytes=Buffer.from(report.pdf,'base64');res.writeHead(200,{'Content-Type':'application/pdf','Content-Disposition':'attachment; filename="report.pdf"','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; sandbox"});return res.end(bytes);}
  const route=/^\/tenants\/([a-z0-9-]{1,64})\/(runs|reports)\/([a-z0-9-]{1,64})(?:\/(approve|publish))?$/.exec(req.url);
  if(!route||route[1]!==actor.tenant)return send(404,{error:'not found'});
  const [,tenant,kind,id,action]=route,store=stores.get(tenant);
- if(req.method==='GET'&&!action){const value=(kind==='runs'?store.runs:store.reports).get(id);return value?send(200,value):send(404,{error:'not found'});}
+ if(req.method==='GET'&&!action){const value=(kind==='runs'?store.runs:store.reports).get(id);return value?send(200,kind==='reports'?{id:value.id,scope:value.scope,summary:value.summary,hasPdf:!!value.pdf}:value):send(404,{error:'not found'});}
  if(req.method!=='POST'||kind!=='runs'||req.headers.origin!==origin||req.headers['content-type']!=='application/json')return send(403,{error:'forbidden'});
  const role=action==='approve'?'approver':'operator';
  if(actor.role!==role)return send(403,{error:'forbidden'});
@@ -26,10 +37,10 @@ export async function startClientPortal({tenants}){
  const input=JSON.parse(body);
  if(!input||input.mode!=='synthetic')return send(400,{error:'synthetic only'});
  const run=store.runs.get(id);
- if(!action){if(run)return send(409,{error:'conflict'});store.runs.set(id,{id,state:'pending',mode:'synthetic'});return send(201,store.runs.get(id));}
+ if(!action){if(run)return send(409,{error:'conflict'});store.runs.set(id,{id,state:'pending',mode:'synthetic'});audit.push({tenant,role:actor.role,event:'created',id,at:new Date().toISOString()});persist();return send(201,store.runs.get(id));}
  if(!run)return send(404,{error:'not found'});
- if(action==='approve'&&run.state==='pending'){run.state='approved';return send(200,run);}
- if(action==='publish'&&run.state==='approved'&&typeof input.summary==='string'&&input.summary.length<=4096){store.reports.set(id,{id,scope:'synthetic',summary:input.summary});run.state='published';return send(201,run);}
+ if(action==='approve'&&run.state==='pending'){run.state='approved';audit.push({tenant,role:actor.role,event:'approved',id,at:new Date().toISOString()});persist();return send(200,run);}
+ if(action==='publish'&&run.state==='approved'&&typeof input.summary==='string'&&input.summary.length<=4096){const bytes=pdfProvider?pdfProvider(tenant,id):null;if(bytes!==null&&(!Buffer.isBuffer(bytes)||bytes.length>10485760||bytes.subarray(0,5).toString()!=='%PDF-'))return send(400,{error:'invalid PDF'});store.reports.set(id,{id,scope:'synthetic',summary:input.summary,pdf:bytes?.toString('base64')});run.state='published';audit.push({tenant,role:actor.role,event:'published',id,at:new Date().toISOString()});persist();return send(201,run);}
  return send(409,{error:'invalid transition'});
  }catch{return send(400,{error:'invalid request'});}
  });
