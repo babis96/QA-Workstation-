@@ -23,3 +23,19 @@ test('real browser inventory without external requests',async()=>{
  assert.equal(report.ready,false);
  } finally {await browser.close();}
 });
+
+import {inspectPlatform,detectPlatform} from './platform-adapters.mjs';
+test('four platform fingerprints in real Chromium; unknown and ambiguous fail closed',async()=>{
+ const browser=await chromium.launch({headless:true});
+ try {
+ const page=await browser.newPage({serviceWorkers:'block'});
+ await page.route('**/*',r=>r.abort());
+ for(const [platform,markers] of Object.entries({woocommerce:['woocommerce','wc-ajax'],shopify:['cdn.shopify.com','shopify-section'],prestashop:['prestashop','/modules/ps_'],magento:['mage/cookies','Magento_Ui']})){
+ await page.setContent('<div class="'+markers.join(' ')+'"></div>');
+ assert.equal((await inspectPlatform(page)).platform,platform);
+ }
+ assert.equal(detectPlatform(['woocommerce']).platform,'unknown');
+ assert.equal(detectPlatform(['woocommerce','wc-ajax','cdn.shopify.com','shopify-section']).ambiguous,true);
+ assert.throws(()=>detectPlatform([null]),TypeError);
+ } finally {await browser.close();}
+});
