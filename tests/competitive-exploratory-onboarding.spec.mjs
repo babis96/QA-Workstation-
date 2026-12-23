@@ -27,7 +27,12 @@ test('Chromium onboarding draft persists and rejects foreign import',async()=>{
  await page.locator('#onb-discover').click();await expect(page.locator('#onb-status')).toHaveText('Draft saved — execution blocked',{timeout:20000});
  const discovered=JSON.parse(await page.locator('#onb-output').textContent());expect(discovered.platform).toBe('WooCommerce');expect(discovered.plan.map(p=>p.id)).toEqual(['search']);
  await page.reload();await scope('alpha');await page.locator('#onb-load').click();await expect(page.locator('#onb-output')).toContainText(discovered.id);expect(JSON.parse(await page.locator('#onb-output').textContent()).drafts.find(d=>d.id===discovered.id).plan).toEqual(discovered.plan);
+ await page.locator('#onb-review-id').fill(discovered.id);await page.locator('#onb-review-note').fill('Fixture plan reviewed');
+ await page.locator('#onb-review').click();await expect(page.locator('#onb-status')).toHaveText('Review saved — execution blocked');
+ const review=JSON.parse(await page.locator('#onb-output').textContent());expect(review.executionAuthorized).toBe(false);expect(review.draftId).toBe(discovered.id);
+ await page.reload();await scope('alpha');await page.locator('#onb-load').click();await expect(page.locator('#onb-output')).toContainText(review.id);
  await scope('beta');await page.locator('#onb-load').click();await expect(page.locator('#onb-status')).toHaveText('Drafts loaded');expect(JSON.parse(await page.locator('#onb-output').textContent()).drafts).toEqual([]);
+ await page.locator('#onb-review-id').fill(discovered.id);await page.locator('#onb-review-note').fill('Foreign attempt');await page.locator('#onb-review').click();await expect(page.locator('#onb-status')).toContainText('400');
  await page.locator('#onb-file').setInputFiles({name:'foreign.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({tenantId:'alpha',orderId:'order-a',url:'https://example.invalid/'}))});
  await page.locator('#onb-save').click();await expect(page.locator('#onb-status')).toContainText('400');
  }finally{await browser?.close();if(fixture?.listening)await new Promise(r=>{fixture.close(r);fixture.closeAllConnections();});if(server?.listening){server.closeAllConnections();await new Promise(r=>server.close(r));}for(const [k,v] of Object.entries(old)){if(v===undefined)delete process.env[k];else process.env[k]=v;}fs.rmSync(root,{recursive:true,force:true});}
