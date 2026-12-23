@@ -17,6 +17,8 @@ on:
       - 'scripts/competitive-financial-runner.mjs'
       - 'lib/competitive-finance.mjs'
       - 'report-pdf.mjs'
+      - 'tests/qbe-payment-plan.test.mjs'
+      - 'lib/qbe-order-fixture.cjs'
       - 'dashboard.mjs'
       - 'dashboard.template.html'
       - 'lib/competitive-coverage.mjs'
@@ -50,3 +52,5 @@ jobs:
           if-no-files-found: error
 
       - run: node --test scripts/check-competitive-discovery-live.test.mjs
+
+      - run: node --test tests/qbe-payment-plan.test.mjs
