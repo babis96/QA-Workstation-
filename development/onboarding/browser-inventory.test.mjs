@@ -494,6 +494,18 @@ test('repeat navigation records lab metrics and keyboard detects skipped focus t
  }finally{await browser.close();}
  }
  }finally{await new Promise(resolve=>server.close(resolve));}
+ const results=evidence.flatMap(e=>[
+ {method:'KEYBOARD',path:e.browser+'/healthy/focus-order',projectName:e.browser,pass:e.healthy.pass,findings:[]},
+ {method:'KEYBOARD',path:e.browser+'/faulty/focus-order',projectName:e.browser,pass:e.faulty.pass,findings:[{code:'KEYBOARD-FOCUS-ORDER',path:'expected '+e.faulty.expected.join(',')+' observed '+e.faulty.observed.join(',')}]},
+ {method:'PERFORMANCE',path:e.browser+'/lab/median '+Object.entries(e.timing.median).map(([k,v])=>k+'='+ (v===null?'unavailable':v.toFixed(2))).join(' '),projectName:e.browser,pass:true,findings:[]}
+ ]);
+ const root=process.cwd(),dir=fs.mkdtempSync(path.join(os.tmpdir(),'qa-quality-'));
+ try{
+ fs.writeFileSync(path.join(dir,'results.json'),JSON.stringify(apiReport({results},'Synthetic browser quality')));
+ fs.copyFileSync(path.join(root,'dashboard.en.template.html'),path.join(dir,'dashboard.template.html'));
+ for(const script of ['dashboard.mjs','report-pdf.mjs']){const r=spawnSync(process.execPath,[path.join(root,script)],{cwd:dir,env:{...process.env,QA_REPORT_SITE:'Synthetic browser quality',QA_REPORT_LANG:'en'},encoding:'utf8',timeout:120000});assert.equal(r.status,0,r.stderr);}
+ const extracted=spawnSync('pdftotext',[path.join(dir,'docs/report.pdf'),'-'],{encoding:'utf8'});assert.equal(extracted.status,0,extracted.stderr);assert.match(extracted.stdout,/KEYBOARD-FOCUS-ORDER/);assert.match(extracted.stdout,/ttfbMs=/);
  const artifactDir=process.env.QA_SYNTHETIC_ARTIFACT_DIR;
- if(artifactDir){fs.mkdirSync(artifactDir,{recursive:true});fs.writeFileSync(path.join(artifactDir,'browser-quality-evidence.json'),JSON.stringify({scope:'synthetic',evidence},null,2));}
+ if(artifactDir){fs.mkdirSync(artifactDir,{recursive:true});fs.copyFileSync(path.join(dir,'docs/report.pdf'),path.join(artifactDir,'browser-quality-report.pdf'));fs.writeFileSync(path.join(artifactDir,'browser-quality-evidence.json'),JSON.stringify({scope:'synthetic',evidence,results},null,2));}
+ }finally{fs.rmSync(dir,{recursive:true,force:true});}
 });
