@@ -130,9 +130,11 @@ def infer(name, task, feedback, state, state_path, env=os.environ, transport=req
     calls[:] = [t for t in calls if instant - t < 86400]
     calls.append(instant)
     save(state_path, state)
+    from model_router import compact_repair_feedback
+    feedback = compact_repair_feedback(task["id"], state, feedback)
     payload = {
         "model": model, "messages": [
-            {"role": "system", "content": "Write one standalone standard-library Python module. Return ONLY Python source, no markdown. No network, files, shell, dynamic execution, or third-party imports. Use synthetic data only. Do not edit tests. Atlas: separate people and organizations; source claims are not canonical facts; preserve provenance and uncertainty."},
+            {"role": "system", "content": "Write one standalone standard-library Python module. Return ONLY Python source, no markdown. No network, files, shell, dynamic execution, or third-party imports. Use synthetic data only. Do not edit tests. Keep the implementation minimal and satisfy the task contract."},
             {"role": "user", "content": task["spec"] + "\nPrevious result: " + feedback},
         ], "max_tokens": MAX_OUTPUT_TOKENS, "temperature": 0.1, "stream": False,
     }
