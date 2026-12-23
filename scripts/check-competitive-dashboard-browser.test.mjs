@@ -129,3 +129,18 @@ test('client-report stages evidence PDF without private bytes or publication',t=
  assert.equal(existsSync(join(dest+'.pending','manifest.json')),false);
  }
 });
+
+test('client-report transfers accessibility observations to actual PDF',t=>{
+ const r=run(t,{approved:false});assert.equal(r.p.status,0,r.p.stderr);
+ const results=join(r.dir,'results.json'),observation=join(r.dir,'a11y.json'),policy=join(r.dir,'policy.json'),scopePath=join(r.dir,'scope.json');
+ const runKey=createHash('sha256').update(readFileSync(results)).digest('hex');
+ writeFileSync(scopePath,JSON.stringify({site:'Fixture'}));writeFileSync(policy,JSON.stringify({testScopePath:scopePath,storePath:join(r.dir,'store.sqlite'),scope:{tenantId:'fixture',orderId:'order',runId:'run'},accessibilityObservationPath:observation}));
+ const env={...r.env,QBE_LOCAL_POLICY:policy,QBE_PUBLISH_APPROVED:'0',QBE_RECOVER_DELIVERY:'0'};
+ for(const foreign of [false,true]){
+ writeFileSync(observation,JSON.stringify({site:foreign?'Other':'Fixture',runKey,discovery:{kind:'competitive-discovery-v1',journeyExecution:{functionalChecks:[{id:'checkout',status:'accessibility-audit',audit:{complianceCertified:false,violations:[{id:'label',impact:'serious',count:1}],keyboard:[{status:'failed',actual:'PRIVATE_A11Y_SENTINEL'}]}}]}}}));
+ const dest=join(r.dir,foreign?'foreign-a11y':'delivery-a11y');const result=spawnSync(process.execPath,[join(root,'scripts/client-report.mjs'),results,'Fixture',dest],{env,encoding:'utf8',timeout:120000});assert.equal(existsSync(dest),false);
+ if(foreign){assert.notEqual(result.status,0);assert.match(result.stderr,/ACCESSIBILITY_SCOPE_MISMATCH/);assert.equal(existsSync(dest+'.pending'),false);continue;}
+ assert.equal(result.status,0,result.stderr);const html=readFileSync(join(dest+'.pending','index.html'),'utf8');assert.doesNotMatch(html,/PRIVATE_A11Y_SENTINEL/);
+ const extracted=spawnSync('pdftotext',[join(dest+'.pending','report.pdf'),'-'],{encoding:'utf8'});assert.equal(extracted.status,0,extracted.stderr);assert.match(extracted.stdout,/label\s*\(1\)/);assert.match(extracted.stdout,/WCAG/);assert.doesNotMatch(extracted.stdout,/PRIVATE_A11Y_SENTINEL/);
+ }
+});
