@@ -1,3 +1,4 @@
+import {loadRevision,compareRevisions} from '../lib/competitive-retest.mjs';
 import {developerHandoff} from '../lib/competitive-handoff.mjs';
 import {listVerifiedScreenshots} from '../lib/competitive-exploratory-evidence.mjs';
 import {saveScreenshot,readScreenshot} from '../lib/competitive-exploratory-evidence.mjs';
@@ -130,6 +131,17 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, { 'content-type': 'application/json; charset=utf-8' });
     res.end(JSON.stringify({ history: hist }));
     return;
+  }
+  const retestMatch=url.pathname.match(/^\/api\/clients\/([^/]+)\/retest$/);
+  if(retestMatch){
+    const tenantId=retestMatch[1],orderId=url.searchParams.get('orderId'),baseline=url.searchParams.get('baseline'),current=url.searchParams.get('current');
+    if(req.method!=='GET'||![tenantId,orderId,baseline,current].every(v=>typeof v==='string'&&validSlug(v)))return json(res,400,{error:'INVALID_RETEST_REQUEST'});
+    if(!['127.0.0.1','::1','::ffff:127.0.0.1'].includes(req.socket.remoteAddress)||! /^(127\.0\.0\.1|localhost)(:\d+)?$/.test(req.headers.host||'')||req.headers['sec-fetch-site']!=='same-origin')return json(res,403,{error:'LOCAL_SAME_ORIGIN_REQUIRED'});
+    if(!fs.existsSync(path.join(engDir,tenantId,'client-config.json')))return json(res,404,{error:'client_not_found'});
+    const storage=process.env.QA_RETEST_ROOT;
+    if(!storage||!path.isAbsolute(storage))return json(res,503,{error:'PRIVATE_STORAGE_NOT_CONFIGURED'});
+    try{const scope={tenantId,orderId};return json(res,200,{baseline,current,rows:compareRevisions(loadRevision(storage,scope,baseline),loadRevision(storage,scope,current))});}
+    catch{return json(res,404,{error:'RETEST_REVISION_UNAVAILABLE'});}
   }
   const exploratoryMatch = url.pathname.match(/^\/api\/clients\/([^/]+)\/exploratory$/);
   if (exploratoryMatch) {
