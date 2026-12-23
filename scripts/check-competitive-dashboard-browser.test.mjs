@@ -162,3 +162,22 @@ test('live guarded Chromium accessibility runner to client PDF',{timeout:180000}
  const pdf=join(dest+'.pending','report.pdf');const extracted=spawnSync('pdftotext',[pdf,'-'],{encoding:'utf8'});assert.equal(extracted.status,0,extracted.stderr);assert.match(extracted.stdout,/label/);assert.match(extracted.stdout,/1\/2/);assert.match(extracted.stdout,/WCAG/);assert.ok(hits.every(m=>['GET','HEAD'].includes(m)));
  }finally{await new Promise(resolve=>{server.close(resolve);server.closeAllConnections();});}
 });
+
+test('live reserved Chromium accessibility runner reaches private PDF',{timeout:180000},async t=>{
+ const {createServer}=await import('node:http');const {execFile}=await import('node:child_process');const {promisify}=await import('node:util');const exec=promisify(execFile);
+ const r=run(t,{approved:false});assert.equal(r.p.status,0,r.p.stderr);
+ const hits=[];const server=createServer((req,res)=>{hits.push(req.method);res.setHeader('content-type','text/html');res.end('<html lang="en"><head><title>Fixture</title></head><body><main><h1>Catalog</h1><input id="search" type="search" oninput="document.querySelector(\'[data-qa-results]\').textContent=this.value"><select id="filter" name="filter"><option value="blue">Blue</option></select><div data-qa-results>blue</div></main></body></html>');});
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ try{
+ const origin='http://127.0.0.1:'+server.address().port,policy=join(r.dir,'policy.json'),results=join(r.dir,'results.json'),observation=join(r.dir,'a11y.json'),scopePath=join(r.dir,'scope.json');
+ const config={storePath:join(r.dir,'store.sqlite'),scope:{tenantId:'fixture',orderId:'order',runId:'run'},request:{requests:20,bytes:1000000,costCents:0,freeVerified:true},limits:{requests:20,bytes:1000000,active:1},browseOracle:{origin,platform:'generic',checks:[{id:'search',path:'/products/search',value:'needle',expectedText:'needle',accessibility:{expectedFocus:['search','filter']}},{id:'filters',path:'/products/filter',value:'blue',expectedText:'blue'},{id:'product',path:'/products/item',expectedText:'blue'}]},testScopePath:scopePath,accessibilityObservationPath:observation};
+ writeFileSync(scopePath,JSON.stringify({site:'Fixture'}));writeFileSync(policy,JSON.stringify(config));
+ const env={...r.env,QBE_LOCAL_POLICY:policy,QBE_PUBLISH_APPROVED:'0',QBE_RECOVER_DELIVERY:'0'};
+ const live=await exec(process.execPath,[join(root,'scripts/discover-site.mjs'),origin,'--competitive-json','--execute-journey','browse'],{cwd:root,env,timeout:60000});
+ const discovery=JSON.parse(live.stdout);const audit=discovery.journeyExecution.functionalChecks.find(x=>x.status==='accessibility-audit').audit;assert.ok(audit.violations.some(v=>v.id==='label'));assert.ok(hits.every(m=>['GET','HEAD'].includes(m)));
+ writeFileSync(observation,JSON.stringify({site:'Fixture',runKey:createHash('sha256').update(readFileSync(results)).digest('hex'),discovery}));
+ const dest=join(r.dir,'live-delivery');const result=await exec(process.execPath,[join(root,'scripts/client-report.mjs'),results,'Fixture',dest],{cwd:root,env,timeout:120000});
+ assert.equal(existsSync(dest),false);const html=readFileSync(join(dest+'.pending','index.html'),'utf8');assert.match(html,/competitive-accessibility/);
+ const pdf=spawnSync('pdftotext',[join(dest+'.pending','report.pdf'),'-'],{encoding:'utf8'});assert.equal(pdf.status,0,pdf.stderr);assert.match(pdf.stdout,/label\s*\(\d+\)/);assert.match(pdf.stdout,/WCAG/);
+ }finally{await new Promise(resolve=>{server.close(resolve);server.closeAllConnections();});}
+});
