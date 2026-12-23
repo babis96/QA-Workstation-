@@ -1,7 +1,7 @@
 import {createServer} from 'node:http';
 import {randomBytes} from 'node:crypto';
 import {executeFinancialOnboarding} from './financial-onboarding.mjs';
-export function createFinancialServer({html,clientId,observe}){
+function createFinancialServer({html,clientId,observe}){
  if(!/^[a-z0-9-]{1,64}$/.test(clientId)||typeof observe!=='function'||typeof html!=='string') throw new Error('invalid local configuration');
  const token=randomBytes(32).toString('hex');
  let busy=false;
@@ -25,4 +25,10 @@ export function createFinancialServer({html,clientId,observe}){
  send(200,{ready:result.ready,comparisons:result.rows.length,failures:result.report.stats.unexpected});
  }catch{send(400,{error:'invalid policy or execution failed'});}finally{busy=false;}
  });
+}
+
+export async function startFinancialServer(options){
+ const server=createFinancialServer(options);
+ await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
+ return {origin:'http://127.0.0.1:'+server.address().port,close:()=>new Promise((resolve,reject)=>server.close(e=>e?reject(e):resolve()))};
 }
