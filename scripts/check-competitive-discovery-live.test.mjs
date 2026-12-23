@@ -350,3 +350,16 @@ test('guarded Chromium financial UI and API fixture detects injected mismatch',{
  const denied=await runReservedClient({store,scope,token:'finance-2',request,limits,execute:async()=>assert.fail('budget bypass')});assert.equal(denied.status,'BLOCKED');
  }finally{store.close();await new Promise(resolve=>{server.close(resolve);server.closeAllConnections();});rmSync(dir,{recursive:true,force:true});}
 });
+
+for(const mode of ['approved','missing','wrong-path','ambiguous','wrong-target']){
+ test('guarded selector recovery '+mode,{timeout:90000},async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'selector-approval-'));const hits=[];
+ const server=createServer((req,res)=>{hits.push(req.method);res.setHeader('content-type','text/html');res.end('<input id="new" type="search" aria-label="Search" oninput="document.querySelector(\'[data-qa-results]\').textContent=this.value">'+(mode==='ambiguous'?'<input id="other" type="search" aria-label="Search">':mode==='wrong-target'?'<input id="old" aria-label="Payment">':'')+'<select name="filter" onchange="document.querySelector(\'[data-qa-results]\').textContent=this.value"><option value="blue">Blue</option></select><div data-qa-results>blue</div>');});
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const origin='http://127.0.0.1:'+server.address().port,policyPath=join(dir,'policy.json');
+ const search={id:'search',path:'/products/search',value:'needle',expectedText:'needle',fingerprint:{tag:'input',type:'search',name:'Search'}};
+ if(mode!=='missing')search.selectorApproval={origin,path:mode==='wrong-path'?'/products/other':search.path,id:'search',previous:'#old',candidate:'#new'};
+ writeFileSync(policyPath,JSON.stringify({storePath:join(dir,'store.sqlite'),scope:{tenantId:'tenant',orderId:'order',runId:'run'},request:{requests:20,bytes:1000000,costCents:0,freeVerified:true},limits:{requests:20,bytes:1000000,active:1},browseOracle:{origin,platform:'generic',selectors:{search:'#old'},checks:[search,{id:'filters',path:'/products/filter',value:'blue',expectedText:'blue'},{id:'product',path:'/products/item',expectedText:'blue'}]}}));
+ try{const r=await exec(process.execPath,['scripts/discover-site.mjs',origin,'--competitive-json','--execute-journey','browse'],{env:{...process.env,QBE_LOCAL_POLICY:policyPath},timeout:60000});const checks=JSON.parse(r.stdout).journeyExecution.functionalChecks.filter(x=>x.id==='search');if(mode==='approved'){assert.ok(checks.some(x=>x.status==='selector-audit'&&x.approved&&x.selected==='#new'));assert.ok(checks.some(x=>x.status==='passed'));}else{assert.equal(checks.length,1);assert.equal(checks[0].status,'blocked');}assert.ok(hits.every(x=>['GET','HEAD'].includes(x)));}finally{await new Promise(r=>{server.close(r);server.closeAllConnections();});rmSync(dir,{recursive:true,force:true});}
+ });
+}
