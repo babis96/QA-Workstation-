@@ -274,5 +274,25 @@ class RouterTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             plan([task,{"id":"CP-201","spec":"other"}],{})
 
+    def test_real_parent_integration_sandbox(self):
+        import engine, tempfile, hashlib
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)
+            (root/"candidates").mkdir()
+            (root/"acceptance").mkdir()
+            task={"id":"CP-200","parts":[{"id":"CP-201"},{"id":"CP-202"}]}
+            state={"accepted":{}}
+            for tid,source in [("CP-201","def normalize(x):\n    return x.strip()\n"),("CP-202","def classify(x):\n    return x.lower()\n")]:
+                (root/"candidates"/(tid+".py.txt")).write_text(source)
+                state["accepted"][tid]={"qa":"isolated-pass","sha256":hashlib.sha256(source.encode()).hexdigest()}
+            test=root/"acceptance"/"CP-200.py"
+            test.write_text("from cp_201 import normalize\nfrom cp_202 import classify\nassert classify(normalize(' SEARCH ')) == 'search'\n")
+            self.assertTrue(engine.integration_qa(task,state,root))
+            test.write_text("from cp_201 import normalize\nfrom cp_202 import classify\nassert classify(normalize(' SEARCH ')) == 'cart'\n")
+            self.assertFalse(engine.integration_qa(task,state,root))
+            (root/"candidates"/"CP-201.py.txt").write_text("def normalize(x): return x")
+            self.assertFalse(engine.integration_qa(task,state,root,runner=lambda *a,**k:self.fail("tampered module executed")))
+
 if __name__=="__main__":
     unittest.main()
