@@ -7,6 +7,12 @@ on:
       - 'scripts/check-competitive-dashboard-browser.test.mjs'
       - 'package-lock.json'
       - 'package.json'
+      - 'scripts/check-competitive-discovery-live.test.mjs'
+      - 'scripts/discover-site.mjs'
+      - 'lib/competitive-discovery.mjs'
+      - 'lib/qbe-execution-gateway.mjs'
+      - 'lib/qbe-store.cjs'
+      - 'lib/client-scheduler.cjs'
       - 'dashboard.mjs'
       - 'dashboard.template.html'
       - 'lib/competitive-coverage.mjs'
@@ -29,3 +35,5 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npx --no-install playwright install --with-deps chromium
       - run: node --test scripts/check-competitive-dashboard-browser.test.mjs
+
+      - run: node --test scripts/check-competitive-discovery-live.test.mjs
