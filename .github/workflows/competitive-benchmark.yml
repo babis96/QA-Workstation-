@@ -1,0 +1,18 @@
+name: Competitive benchmark QA
+on:
+  push:
+    branches: [development/continuous-product]
+    paths: ['development/benchmark/**', '.github/workflows/competitive-benchmark.yml']
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test development/benchmark/benchmark.test.mjs
