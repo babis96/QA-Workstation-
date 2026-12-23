@@ -232,3 +232,50 @@ test('generated checkout journeys detect shared UI API defects against independe
  assert.equal(result.report.stats.unexpected,6);
  }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
 });
+
+import {firefox,webkit} from 'playwright';
+test('all three browsers healthy and faulty journeys produce unified PDF',async()=>{
+ const policy={currency:'EUR',vatBps:2400,shippingCents:500,freeShippingThresholdCents:5000};
+ const server=http.createServer((req,res)=>{
+ const u=new URL(req.url,'http://127.0.0.1');
+ const net=Number(u.searchParams.get('subtotal'))-Number(u.searchParams.get('discount'));
+ const shipping=(u.searchParams.get('fault')==='1'?net>5000:net>=5000)?0:500;
+ const vat=Math.round((net+shipping)*0.24);
+ const values={netCents:net,shippingCents:shipping,vatCents:vat,totalCents:net+shipping+vat};
+ if(u.pathname==='/api'){res.setHeader('content-type','application/json');res.end(JSON.stringify(Object.entries(values).map(([id,cents])=>({id,cents,currency:'EUR'}))));}
+ else{res.setHeader('content-type','text/html');res.end('<form><input type="hidden" name="fault" value="'+u.searchParams.get('fault')+'"><input name="subtotal" value="'+u.searchParams.get('subtotal')+'"><input name="discount" value="'+u.searchParams.get('discount')+'"><button>Recalculate</button></form>'+Object.entries(values).map(([id,cents])=>'<output data-field="'+id+'">'+(cents/100).toFixed(2)+'</output>').join(''));}
+ });
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ const origin='http://127.0.0.1:'+server.address().port;
+ const all=[];
+ try{for(const [name,engine] of Object.entries({chromium,firefox,webkit})) for(const fault of [0,1]){
+ const browser=await engine.launch();
+ try{
+ const page=await browser.newPage({serviceWorkers:'block'});
+ await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+ const result=await runFinancialJourneys(policy,async(input)=>{
+ const query='?fault='+fault+'&subtotal='+input.subtotalCents+'&discount='+input.discountCents;
+ await page.goto(origin+'/'+query);
+ await Promise.all([page.waitForNavigation(),page.getByRole('button',{name:'Recalculate'}).click()]);
+ const ui=await page.locator('output').evaluateAll(nodes=>nodes.map(n=>({id:n.dataset.field,cents:Math.round(Number(n.textContent)*100),currency:'EUR'})));
+ const api=await (await fetch(origin+'/api'+query)).json();
+ return {ui,api};
+ },'Synthetic checkout');
+ assert.equal(result.cases.length,5);
+ assert.equal(result.rows.length,60);
+ assert.equal(result.rows.filter(r=>!r.pass).length,fault?6:0);
+ assert.ok(result.rows.filter(r=>!r.pass).every(r=>r.id.startsWith('FIN-2/RULE-')));
+ assert.equal(result.report.stats.unexpected,fault?6:0);
+ all.push(...result.rows.map(r=>({...r,id:name+'/'+(fault?'faulty':'healthy')+'/'+r.id})));
+ }finally{await browser.close();}}
+ const report=correlationReport(all,'Synthetic checkout');
+ assert.equal(all.length,360);assert.equal(report.stats.unexpected,18);
+ const root=process.cwd(),dir=fs.mkdtempSync(path.join(os.tmpdir(),'qa-cross-fin-'));
+ try{fs.writeFileSync(path.join(dir,'results.json'),JSON.stringify(report));fs.copyFileSync(path.join(root,'dashboard.en.template.html'),path.join(dir,'dashboard.template.html'));
+ for(const script of ['dashboard.mjs','report-pdf.mjs']){const r=spawnSync(process.execPath,[path.join(root,script)],{cwd:dir,env:{...process.env,QA_REPORT_SITE:'Synthetic checkout',QA_REPORT_LANG:'en'},encoding:'utf8',timeout:120000});assert.equal(r.status,0,r.stderr);}
+ const extracted=spawnSync('pdftotext',[path.join(dir,'docs/report.pdf'),'-'],{encoding:'utf8'});assert.equal(extracted.status,0,extracted.stderr);
+ for(const name of ['chromium','firefox','webkit']) assert.ok(extracted.stdout.includes(name+'/faulty'));
+ assert.match(extracted.stdout,/amount-mismatch/);
+ }finally{fs.rmSync(dir,{recursive:true,force:true});}
+ }finally{await new Promise(resolve=>server.close(resolve));}
+});
