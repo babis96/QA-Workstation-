@@ -179,6 +179,10 @@ const labels = { expected: 'Αναμενόμενο αποτέλεσμα', unexpe
 h += '<h2>Παράρτημα · Κάλυψη ανά σενάριο και συσκευή</h2><table><thead><tr><th>Περίπτωση</th><th>Αποτέλεσμα</th><th>Προσπάθειες</th></tr></thead><tbody>';
 for (const c of D.coverage) h += '<tr><td>' + esc(c.name) + '</td><td>' + esc(labels[c.status] || c.status) + (c.reason ? '<br>' + esc(c.reason) : '') + '</td><td>' + c.attempts + '</td></tr>';
 document.getElementById('app').innerHTML = h + '</tbody></table>';
+const cc = D.competitiveCoverage;
+const panel = document.createElement('section');
+panel.textContent = cc ? 'Approved checkout scope: '+cc.total+' | Executed: '+(cc.executedCoverage === null ? 'N/A' : (cc.executedCoverage*100).toFixed(1)+'%')+' | Passed: '+cc.counts.passed+' | Failed: '+cc.counts.failed+' | Blocked: '+cc.counts.blocked+' | Skipped: '+cc.counts.skipped+' | Untested: '+cc.counts.untested : 'Approved checkout coverage: not available';
+document.getElementById('app').prepend(panel);
 if (typeof document.querySelector === 'function') {
   const sites = [...new Set(D.coverage.map(c => c.site))];
   const site = D.client || (sites.length === 1 && sites[0]);
