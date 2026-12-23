@@ -301,3 +301,33 @@ test('client policy approval gates onboarding and preserves report scope',async(
  const merged=mergeFinancialReport(base,result);
  assert.equal(merged.stats.expected,61);assert.equal(merged.suites[1].title,'fixture-a');assert.equal(base.stats.expected,1);
 });
+
+import {runExportedPolicy} from './financial-policy-runner.mjs';
+test('dashboard policy download is approved, scoped and consumed by onboarding',async()=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'qa-policy-'));
+ const browser=await chromium.launch();
+ try{
+ const page=await browser.newPage({acceptDownloads:true,serviceWorkers:'block'});
+ await page.route('**/*',r=>r.abort());
+ await page.setContent(fs.readFileSync('dashboard.en.template.html','utf8').replace('__DATA__','{}'));
+ await page.locator('#financial-policy summary').click();
+ const form=page.locator('#financial-policy-form');
+ for(const [name,value] of Object.entries({clientId:'fixture-ui',currency:'EUR',vatBps:'2200',shippingCents:'400',freeShippingThresholdCents:'7000'})) await form.locator('[name="'+name+'"]').fill(value);
+ assert.equal(await form.evaluate(f=>f.checkValidity()),false);
+ await form.locator('[name="approved"]').check();
+ const [download]=await Promise.all([page.waitForEvent('download'),form.getByRole('button').click()]);
+ const file=path.join(dir,'policy.json');await download.saveAs(file);
+ assert.equal(download.suggestedFilename(),'financial-policy-fixture-ui.json');
+ let calls=0;
+ const observe=async input=>{
+ calls++;
+ const net=input.subtotalCents-input.discountCents,shipping=net>=7000?0:400,vat=Math.round((net+shipping)*.22);
+ const rows=Object.entries({netCents:net,shippingCents:shipping,vatCents:vat,totalCents:net+shipping+vat}).map(([id,cents])=>({id,cents,currency:'EUR'}));
+ return {ui:rows,api:rows};
+ };
+ await assert.rejects(runExportedPolicy(file,'fixture-other',observe),/scope mismatch/);
+ assert.equal(calls,0);
+ const result=await runExportedPolicy(file,'fixture-ui',observe);
+ assert.equal(calls,5);assert.equal(result.rows.length,60);assert.equal(result.report.stats.unexpected,0);
+ }finally{await browser.close();fs.rmSync(dir,{recursive:true,force:true});}
+});
