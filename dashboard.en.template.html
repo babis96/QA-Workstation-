@@ -93,8 +93,10 @@ if (D.client) {
  for(const f of D.failures){
    const code=f.error.match(/\b(CART-[A-Z]+|CHECKOUT-[A-Z]+)\b/)?.[1];
    const cov=D.coverage.find(c=>(c.identity||c.name)===(f.identity||f.name));
-   const key=code?JSON.stringify([code,cov?.scope?.id,cov?.scope?.variant]):f.name;
-   const g=groups.get(key)||{code:code||f.name,journey:cov?.scope?.id||'—',count:0,profiles:new Set(),rule:rules[code]||['Needs review','Business impact is unconfirmed.','Reproduce the recorded scenario on the listed browser/profile; compare the observed behavior with the expected result. Detailed steps require recorded evidence.']};
+   const financial=/^(.*?) › Financial comparison (chromium|firefox|webkit)\/(.+) \((chromium|firefox|webkit)\)$/.exec(f.name);
+   const financialKey=financial&&financial[2]===financial[4]?JSON.stringify(['financial',financial[1],financial[3],f.status,f.error]):null;
+   const key=financialKey||(code?JSON.stringify([code,cov?.scope?.id,cov?.scope?.variant]):f.name);
+   const g=groups.get(key)||{code:financialKey?'Financial discrepancy':code||f.name,journey:financialKey?financial[3]:cov?.scope?.id||'—',count:0,profiles:new Set(),rule:rules[code]||['Needs review','Business impact is unconfirmed.','Reproduce the recorded scenario on the listed browser/profile; compare the observed behavior with the expected result. Detailed steps require recorded evidence.']};
    g.count++;g.profiles.add(browserLabel(cov?.project||'—'));groups.set(key,g);
  }
  h+='<section class="executive"><h2>Executive summary</h2><p>'+bad+(bad===1?' automated failure · ':' automated failures · ')+groups.size+(groups.size===1?' issue group to investigate · ':' issue groups to investigate · ')+(D.manual||[]).filter(b=>b.decision==='confirmed').length+((D.manual||[]).filter(b=>b.decision==='confirmed').length===1?' confirmed manual finding':' confirmed manual findings')+'.</p><p>Groups are not verified unique root causes. Priorities are provisional pending human review. Revenue loss is not estimated without data.</p><p>Coverage is limited to recorded scenarios; real payment and full store functionality are not certified.</p></section>';
