@@ -75,4 +75,33 @@
 })();
 </script>
 
+<section class="card" id="exploratory-panel" style="max-width:1100px;margin:24px auto">
+<h2>Guided Exploratory QA</h2><p class="muted">Operator-reported observations only. No execution authorization.</p>
+<label>Exploratory client <input id="expl-client" required></label>
+<label>Order ID <input id="expl-order" required></label>
+<label>Run ID <input id="expl-run" required></label>
+<div id="expl-form"></div><button id="expl-load" type="button">Load saved observations</button><pre id="expl-records" aria-live="polite"></pre>
+</section>
+<style>#expl-form label{display:block;margin:10px 0}#expl-form textarea,#expl-form select{display:block;width:100%;padding:8px;background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:6px}#expl-form label[hidden]{display:none}</style>
+<script type="module">
+import {mountExploratoryForm} from '/modules/competitive-exploratory-form.mjs';
+const get=id=>document.getElementById(id);
+function endpoint(){
+ const values=['expl-client','expl-order','expl-run'].map(id=>get(id).value.trim());
+ if(values.some(v=>!v||v.length>128||!/^[a-zA-Z0-9_-]+$/.test(v)))throw Error('Invalid scope');
+ return '/api/clients/'+encodeURIComponent(values[0])+'/exploratory?'+new URLSearchParams({orderId:values[1],runId:values[2]});
+}
+async function load(url){
+ const r=await fetch(url);if(!r.ok)throw Error('Load failed');
+ const data=await r.json();get('expl-records').textContent=JSON.stringify(data.records,null,2);
+}
+mountExploratoryForm(get('expl-form'),{save:async record=>{
+ const url=endpoint();
+ const r=await fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(record)});
+ if(!r.ok)throw Error('Save failed');
+ try{await load(url)}catch{get('expl-records').textContent='Saved; reload observations to view.';}
+}});
+get('expl-load').addEventListener('click',async()=>{try{await load(endpoint())}catch{get('expl-records').textContent='Unable to load observations.';}});
+for(const id of ['expl-client','expl-order','expl-run'])get(id).addEventListener('input',()=>{get('expl-records').textContent='';});
+</script>
 </body></html>
