@@ -230,3 +230,22 @@ def category_effectiveness(state):
         for row in models.values():
             row["pass_rate"]=row["passes"]/row["attempts"]
     return rows
+
+
+def model_efficiency(state):
+    """Report only comparable, hash-bound measurements; do not infer speed from model name."""
+    groups={}
+    for tid,receipt in state.get("accepted",{}).items():
+        b=receipt.get("benchmark",{})
+        if receipt.get("qa")!="isolated-pass" or not receipt.get("model") or not b:
+            continue
+        if b.get("candidate_sha256")!=receipt.get("sha256") or b.get("contract_sha256")!=receipt.get("contract_sha256"):
+            continue
+        samples=b.get("samples",[])
+        if len(samples)<3:
+            continue
+        times=[s["elapsed_ns"] for s in samples]
+        if min(times)<=0 or max(times)/min(times)>1.5:
+            continue
+        groups.setdefault(b["contract_sha256"],[]).append({"task":tid,"model":receipt["model"],"elapsed_ns":b["median_elapsed_ns"],"rss_kib":b["median_peak_rss_kib"]})
+    return {contract:rows for contract,rows in groups.items() if len({r["model"] for r in rows})>=2}
