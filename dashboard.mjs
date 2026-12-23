@@ -186,7 +186,18 @@ if(process.env.QA_FINANCIAL_FILE){
  return {source:row.source,field:row.field,expected:row.expected,actual:row.actual};
  });
 }
-const data = { triageGroups:groupFailures(failures), financialDiscrepancies, competitiveCoverage, schemaVersion: 2, pricing, roadmap: client ? undefined : roadmap, roadmapEvidence: client ? undefined : {commit:'86898411ed69f3494ab2f3f213dedaa76eee570f', run:50445828075, crm:'Τοπικό sandbox CRM και read-only API: επαληθευμένα fixtures, όχι πραγματικός πάροχος'}, runKey, manual, client, coverage, errors: (r.errors || []).map(e => strip(e.message || e.stack || '').slice(0, 500)), history: hist, failures, warns: [...new Set(warns)], repo: process.env.GITHUB_REPOSITORY || '' };
+let evidenceMetadata=null;
+if(process.env.QA_EVIDENCE_FILE){
+ const manifest=JSON.parse(fs.readFileSync(process.env.QA_EVIDENCE_FILE,'utf8'));
+ if(!client||manifest.version!==1||manifest.site!==client||manifest.runKey!==runKey||!Array.isArray(manifest.items))throw Error('EVIDENCE_SCOPE_MISMATCH');
+ const ids=new Set();
+ evidenceMetadata=manifest.items.map(e=>{
+ if(!e||typeof e.id!=='string'||!/^[a-zA-Z0-9_-]{1,100}$/.test(e.id)||ids.has(e.id)||!failures.some(f=>(f.identity||f.name)===e.findingId)||!['screenshot','trace','video'].includes(e.kind)||typeof e.sha256!=='string'||!/^[a-f0-9]{64}$/.test(e.sha256)||!Number.isSafeInteger(e.size)||e.size<=0||e.size>50000000||e.exportStatus!=='private-review-required')throw Error('INVALID_EVIDENCE_METADATA');
+ ids.add(e.id);
+ return {kind:e.kind,sha256:e.sha256,size:e.size,exportStatus:e.exportStatus};
+ });
+}
+const data = { evidenceMetadata, triageGroups:groupFailures(failures), financialDiscrepancies, competitiveCoverage, schemaVersion: 2, pricing, roadmap: client ? undefined : roadmap, roadmapEvidence: client ? undefined : {commit:'86898411ed69f3494ab2f3f213dedaa76eee570f', run:50445828075, crm:'Τοπικό sandbox CRM και read-only API: επαληθευμένα fixtures, όχι πραγματικός πάροχος'}, runKey, manual, client, coverage, errors: (r.errors || []).map(e => strip(e.message || e.stack || '').slice(0, 500)), history: hist, failures, warns: [...new Set(warns)], repo: process.env.GITHUB_REPOSITORY || '' };
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
 const html = fs.readFileSync('dashboard.template.html', 'utf8').split('__DATA__').join(json);
 for (const [file, body] of [['docs/index.html', html], ['docs/history.json', JSON.stringify(hist)]]) {
