@@ -1,5 +1,5 @@
 import http from 'node:http';
-import {validateResponse} from './response-schema.mjs';
+import {validateResponse,resolveLocalSchema} from './response-schema.mjs';
 import {planReadOnlyOperations} from './api-contract.mjs';
 export async function executeSandbox(spec,origin){
  const base=new URL(origin);
@@ -34,7 +34,7 @@ export async function executeSandbox(spec,origin){
 }
 ,code:'unexpected-status'});
  if(schema&&op.method!=='HEAD'){
- try{findings.push(...validateResponse(JSON.parse(Buffer.concat(chunks).toString('utf8')),schema));}
+ try{findings.push(...validateResponse(JSON.parse(Buffer.concat(chunks).toString('utf8')),resolveLocalSchema(schema,spec)));}
  catch{findings.push({path:'
  });
  const timer=setTimeout(()=>req.destroy(new Error('timeout')),3000);
