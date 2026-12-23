@@ -541,5 +541,29 @@ class RouterTests(unittest.TestCase):
         state={"events":events,"repairs":{"CP-200":{"checks":["roles"]}}}
         self.assertEqual(rank_by_failure_learning(["a","z"],state,"CP-200"),["z","a"])
 
+    def test_solution_complexity_metrics(self):
+        from model_router import solution_metrics
+        simple=solution_metrics("def f(x): return x")
+        complex_=solution_metrics("def f(x):\n if x and x>0: return x\n return 0")
+        self.assertLess(simple["complexity_proxy"],complex_["complexity_proxy"])
+
+    def test_solution_comparison_requires_same_contract_and_qa(self):
+        from model_router import compare_solutions
+        a={"id":"a","source":"def f(x): return x","qa":"isolated-pass","contract_sha256":"same"}
+        b=dict(a,id="b",source="def f(x):\n if x: return x\n return x")
+        self.assertEqual([r["id"] for r in compare_solutions([b,a,dict(a,id="failed",qa="failed")])],["a","b"])
+        with self.assertRaises(ValueError):
+            compare_solutions([a,dict(b,contract_sha256="different")])
+
+    def test_category_effectiveness_historical_and_profiled(self):
+        import json
+        from pathlib import Path
+        from model_router import category_effectiveness
+        state=json.loads(Path(__file__).with_name("historical_replay.json").read_text())
+        rows=category_effectiveness(state)
+        self.assertEqual(sum(r["attempts"] for r in rows["unknown"].values()),6)
+        state["events"].append({"at":"fixture","model":"a","profile":"api:low","status":"candidate-pass"})
+        self.assertEqual(category_effectiveness(state)["api:low"]["a"]["pass_rate"],1)
+
 if __name__=="__main__":
     unittest.main()
