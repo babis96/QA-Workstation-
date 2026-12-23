@@ -132,13 +132,13 @@ def journal_transition(state, path, env, tid, stage, **fields):
     persist_reservation(path,env)
 
 def infer(name, task, feedback, state, state_path, env=os.environ, transport=request, *, diversify=False):
-    if not eligible(name, state, env, now()):
-        raise Stop("provider-budget-or-policy-blocked")
     existing = state.get("inference_journal", {}).get(task["id"], {})
     if existing.get("stage") in {"reserved","submitted"}:
         raise Stop("uncertain-inference-review-required")
     if existing.get("stage") in {"received","validated"}:
         return existing["model"], existing["source"]
+    if not eligible(name, state, env, now()):
+        raise Stop("provider-budget-or-policy-blocked")
     base, keyname, _ = PROVIDERS[name]
     key = env.get(keyname) if keyname else None
     if name in ("kilo", "openrouter"):
@@ -419,7 +419,10 @@ def _run_locked(root, env, transport, tester):
         for provider in PROVIDERS:
             if executed >= run_limit:
                 return "run-budget"
-            if not eligible(provider, state, env, now()):
+            journal_stage = state.get("inference_journal",{}).get(tid,{}).get("stage")
+            if journal_stage in {"reserved","submitted"}:
+                return "uncertain-inference-review-required"
+            if journal_stage not in {"received","validated"} and not eligible(provider, state, env, now()):
                 continue
             if env.get("ATLAS_HANDOFF") == "1" and MODELS[env["ATLAS_LOCAL_MODEL"]] not in available_models(state, targets[tid], now()):
                 return f"rotate:{run_limit - executed}"
@@ -533,7 +536,7 @@ def _run_locked(root, env, transport, tester):
             state.setdefault("events", []).append(event)
             state["events"] = state["events"][-100:]
             row = state.get("inference_journal",{}).get(tid)
-            if row and row.get("stage") in {"received","validated"}:
+            if row and (row.get("stage") in {"received","validated"} or (row.get("stage") == "submitted" and event["status"] in {"finish-length","finish-content_filter","finish-tool_calls","finish-error","finish-cancelled","finish-unknown","invalid-content","provider-response-error"})):
                 row["stage"] = "accepted" if event["status"] == "candidate-pass" else "failed"
                 row.pop("source",None)
             save(state_path, state)
