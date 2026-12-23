@@ -13,6 +13,10 @@ on:
       - 'lib/qbe-execution-gateway.mjs'
       - 'lib/qbe-store.cjs'
       - 'lib/client-scheduler.cjs'
+      - 'scripts/client-report.mjs'
+      - 'scripts/competitive-financial-runner.mjs'
+      - 'lib/competitive-finance.mjs'
+      - 'report-pdf.mjs'
       - 'dashboard.mjs'
       - 'dashboard.template.html'
       - 'lib/competitive-coverage.mjs'
@@ -34,6 +38,7 @@ jobs:
 
       - run: npm ci --ignore-scripts
       - run: npx --no-install playwright install --with-deps chromium
+      - run: sudo apt-get install -y poppler-utils
       - run: node --test scripts/check-competitive-dashboard-browser.test.mjs
 
       - run: node --test scripts/check-competitive-discovery-live.test.mjs
