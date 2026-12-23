@@ -110,3 +110,44 @@ def estimate_complexity(task):
     score=sum(factors.values())
     return {"level":"high" if score>=6 else "medium" if score>=3 else "low",
             "score":score,"factors":factors}
+
+def assess_task(task, state):
+    """Report empirical failure risk separately from heuristic complexity."""
+    estimate = estimate_complexity(task)
+    profile = task_profile(task)
+    outcomes = [e for e in state.get("events", []) if e.get("profile")==profile
+                and e.get("status") in {"candidate-pass","candidate-failed-isolated-qa","finish-length"}]
+    failures = sum(e["status"]!="candidate-pass" for e in outcomes)
+    n = len(outcomes)
+    risk = (failures+1)/(n+2) if n>=5 else None
+    factors = estimate["factors"]
+    sensitive = any(factors.get(k,0) for k in ("security","financial","concurrency"))
+    return {"complexity":estimate,"profile":profile,"observations":n,
+            "failure_probability":risk,"review_required":sensitive,
+            "decomposition_recommended":estimate["level"]=="high" or (risk is not None and risk>=0.6)}
+
+def propose_subtasks(task, state):
+    """Only split explicitly supplied contracts; never invent acceptance criteria."""
+    assessment = assess_task(task,state)
+    if not assessment["decomposition_recommended"]:
+        return {"status":"single-task","tasks":[]}
+    parts = task.get("parts")
+    if not isinstance(parts,list) or len(parts)<2:
+        return {"status":"needs-contracts","tasks":[]}
+    import re
+    ids = set()
+    result = []
+    previous = list(task.get("depends_on",[]))
+    for part in parts:
+        if not isinstance(part,dict):
+            raise ValueError("invalid part")
+        tid = part.get("id","")
+        if not isinstance(tid,str) or not re.fullmatch(r"CP-[0-9]{3}",tid) or tid in ids or tid==task.get("id") or tid in previous:
+            raise ValueError("invalid subtask id")
+        if not all(isinstance(part.get(k),str) and part[k].strip() for k in ("spec","acceptance")):
+            raise ValueError("missing explicit contract")
+        ids.add(tid)
+        result.append({"id":tid,"spec":part["spec"],"acceptance":part["acceptance"],
+                       "depends_on":previous,"category":task.get("category","general")})
+        previous=[tid]
+    return {"status":"review-required","tasks":result,"parent_acceptance_required":True}
