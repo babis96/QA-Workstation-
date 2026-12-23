@@ -495,5 +495,28 @@ class RouterTests(unittest.TestCase):
                 engine.journal_transition(state,p,{},"CP-200",stage)
             self.assertEqual(state["inference_journal"]["CP-200"]["stage"],"reserved")
 
+    def test_scheduler_journal_recovery_at_cap(self):
+        import engine, tempfile, json
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)
+            (root/"candidates").mkdir()
+            (root/"acceptance").mkdir()
+            (root/"backlog.json").write_text(json.dumps([{"id":"CP-200","spec":"return one"}]))
+            (root/"acceptance"/"CP-200.py").write_text("from candidate import f\nassert f() == 1\n")
+            p=root/"checkpoint.json"
+            for stage in ("received","validated","reserved","submitted"):
+                calls=[engine.now().timestamp()]*6
+                p.write_text(json.dumps({"calls":{"kilo":calls},"inference_journal":{"CP-200":{"stage":stage,"model":"fixture","provider":"kilo","source":"def f(): return 1"}}}))
+                result=engine.run(root,{"ATLAS_AI_LIVE":"1"},lambda *a,**k:self.fail("network invoked"),engine.qa)
+                state=json.loads(p.read_text())
+                self.assertEqual(state["calls"]["kilo"],calls)
+                if stage in ("received","validated"):
+                    self.assertEqual(state["accepted"]["CP-200"]["qa"],"isolated-pass")
+                    self.assertEqual(state["inference_journal"]["CP-200"]["stage"],"accepted")
+                else:
+                    self.assertEqual(result,"uncertain-inference-review-required")
+                    self.assertNotIn("CP-200",state.get("accepted",{}))
+
 if __name__=="__main__":
     unittest.main()
