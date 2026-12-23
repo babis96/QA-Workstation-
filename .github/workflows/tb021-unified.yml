@@ -1,0 +1,38 @@
+name: TB-021 unified synthetic release
+on:
+  push:
+    branches: [design/qa-competitive-advantage]
+    paths:
+      - '.github/workflows/tb021-unified.yml'
+      - 'lib/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'package*.json'
+      - 'dashboard*'
+      - 'report-pdf.mjs'
+      - 'triage.mjs'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.event.repository.visibility == 'public' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - run: npx --no-install playwright install --with-deps chromium
+      - run: sudo apt-get install -y poppler-utils
+      - name: Competitive contracts and browser integration
+        run: node --test --test-concurrency=1 scripts/check-competitive*.test.mjs tests/qbe-payment-plan.test.mjs
+      - name: Sandbox regression
+        run: node scripts/check-sandbox.mjs
+      - name: Exploratory and commercial benchmark
+        run: |
+          printf "export default {testDir:'./tests',testMatch:'competitive-exploratory-*.spec.mjs',workers:1};\n" > tb021.config.mjs
+          npx --no-install playwright test --config=tb021.config.mjs --reporter=list
