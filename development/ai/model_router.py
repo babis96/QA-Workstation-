@@ -187,3 +187,46 @@ def rank_by_failure_learning(models,state,task_id):
         penalty = sum(row.get("failed_checks",{}).get(c,0) for c in checks)
         return -row.get("quality_proxy",0.5)/(1+0.25*penalty)
     return sorted(models,key=score)
+
+
+def solution_metrics(source):
+    """Static complexity proxies, not a substitute for isolated acceptance QA."""
+    import ast
+    tree = ast.parse(source)
+    nodes = list(ast.walk(tree))
+    functions = [n for n in nodes if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef))]
+    branches = (ast.If,ast.For,ast.AsyncFor,ast.While,ast.IfExp,ast.ExceptHandler,ast.comprehension)
+    decisions = sum(isinstance(n,branches) for n in nodes)
+    decisions += sum(len(n.values)-1 for n in nodes if isinstance(n,ast.BoolOp))
+    return {"source_lines":len([line for line in source.splitlines() if line.strip()]),
+            "ast_nodes":len(nodes),"functions":len(functions),
+            "decision_points":decisions,"complexity_proxy":len(functions)+decisions}
+
+def compare_solutions(candidates):
+    """Compare only candidates that passed the same fixed acceptance contract."""
+    eligible = [c for c in candidates if c.get("qa")=="isolated-pass"]
+    if len({c.get("contract_sha256") for c in eligible})>1 or any(not c.get("contract_sha256") for c in eligible):
+        raise ValueError("incomparable acceptance contracts")
+    rows = [{"id":c["id"],**solution_metrics(c["source"])} for c in eligible]
+    return sorted(rows,key=lambda r:(r["complexity_proxy"],r["ast_nodes"],r["source_lines"],r["id"]))
+
+def category_effectiveness(state):
+    """Report observed outcomes by explicit profile; legacy events remain unknown."""
+    rows={}
+    seen=set()
+    for e in list(state.get("event_ledger",{}).values())+state.get("events",[]):
+        if e.get("status") not in {"candidate-pass","candidate-failed-isolated-qa","finish-length","invalid-python","invalid-content"}:
+            continue
+        key=tuple(e.get(k) for k in ("at","task","provider","model","status","candidate_sha256"))
+        if key in seen: continue
+        seen.add(key)
+        profile=e.get("profile","unknown")
+        model=e.get("model")
+        if not model: continue
+        row=rows.setdefault(profile,{}).setdefault(model,{"attempts":0,"passes":0})
+        row["attempts"]+=1
+        row["passes"]+=int(e["status"]=="candidate-pass")
+    for models in rows.values():
+        for row in models.values():
+            row["pass_rate"]=row["passes"]/row["attempts"]
+    return rows
