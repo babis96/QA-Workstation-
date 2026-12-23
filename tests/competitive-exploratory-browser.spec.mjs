@@ -14,22 +14,22 @@ test('Chromium guided record, PNG upload, scoped private PDF',async()=>{
  const old=Object.fromEntries(Object.keys(env).map(k=>[k,process.env[k]]));
  let server,browser;
  try{
- Object.assign(process.env,env);
+ console.log('TB016 setup');Object.assign(process.env,env);
  fs.mkdirSync(path.join(env.QA_ENG_DIR,'alpha'),{recursive:true});
  fs.writeFileSync(path.join(env.QA_ENG_DIR,'alpha','client-config.json'),'{}');
  const results=JSON.stringify({stats:{startTime:'2026-01-01T00:00:00Z',expected:1},suites:[{title:'alpha',specs:[{title:'fixture',tests:[{projectName:'desktop',status:'expected',results:[{status:'passed'}]}]}]}]});
  const runKey=createHash('sha256').update(results).digest('hex');
- ({server}=await import('../dashboard/server.mjs?tb016-browser'));server.listen(0,'127.0.0.1');await once(server,'listening');
- browser=await chromium.launch();const page=await browser.newPage();
+ ({server}=await import('../dashboard/server.mjs?tb016-browser'));console.log('TB016 imported server');await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});console.log('TB016 listening');
+ browser=await chromium.launch({timeout:15000});console.log('TB016 launched');const page=await browser.newPage();
  page.on('console',m=>{if(m.type()==='error')console.log('BROWSER:',m.text());});
  page.on('pageerror',e=>console.log('PAGE ERROR:',e.message));
  page.on('requestfailed',r=>console.log('REQUEST FAILED:',r.url(),r.failure()?.errorText));
- await page.goto('http://127.0.0.1:'+server.address().port);
+ page.setDefaultTimeout(10000);page.setDefaultNavigationTimeout(15000);console.log('TB016 navigating');await page.goto('http://127.0.0.1:'+server.address().port);
  await page.locator('#expl-client').fill('alpha');await page.locator('#expl-order').fill('order-a');await page.locator('#expl-run').fill(runKey);
  await page.locator('#expl-form [name=steps]').fill('Open fixture');
  await page.locator('#expl-form [name=expected]').fill('Visible navigation');
  await page.locator('#expl-form [name=actual]').fill('Visible navigation');
- const saved=page.waitForResponse(r=>r.url().includes('/exploratory?')&&r.request().method()==='POST',{timeout:10000});
+ console.log('TB016 submitting',await page.locator('#expl-run').inputValue());const saved=page.waitForResponse(r=>r.url().includes('/exploratory?')&&r.request().method()==='POST',{timeout:10000});
  await page.getByRole('button',{name:'Save exploratory record'}).click();
  const response=await saved;expect(response.status(),await response.text()).toBe(201);
  await expect(page.locator('#expl-form [role=status]')).toHaveText('Record saved');
@@ -52,7 +52,7 @@ test('Chromium guided record, PNG upload, scoped private PDF',async()=>{
  await page.setContent(report);await expect(page.locator('#app')).toContainText(hash);await expect(page.locator('#app')).toContainText('Open fixture');
  const pdf=await page.pdf({format:'A4'});expect(pdf.subarray(0,5).toString()).toBe('%PDF-');expect(pdf.length).toBeGreaterThan(1000);
  }finally{
- await browser?.close();
+ console.log('TB016 cleanup');await browser?.close();
  if(server?.listening){server.closeAllConnections();await new Promise(r=>server.close(r));}
  for(const [k,v] of Object.entries(old)){if(v===undefined)delete process.env[k];else process.env[k]=v;}
  fs.rmSync(root,{recursive:true,force:true});
