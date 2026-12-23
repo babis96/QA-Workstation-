@@ -86,5 +86,6 @@ test('client-report stages financial PDF and rejects foreign observations withou
  const extracted=spawnSync('pdftotext',[pdf,'-'],{encoding:'utf8'});
  assert.equal(extracted.status,0,extracted.stderr);assert.match(extracted.stdout,/UI totalMinor\s*\|\s*expected 5499\s*\|\s*actual 5500/);
  assert.match(readFileSync(join(dest+'.pending','index.html'),'utf8'),/financialDiscrepancies/);
+ if(process.env.QA_SYNTHETIC_PDF_ARTIFACT){const target=process.env.QA_SYNTHETIC_PDF_ARTIFACT;writeFileSync(target,readFileSync(pdf),{flag:'wx'});const render=spawnSync('pdftoppm',['-png','-r','110',target,target.replace(/\.pdf$/,'')],{encoding:'utf8'});assert.equal(render.status,0,render.stderr);}
  }
 });
