@@ -21,6 +21,9 @@ on:
       - 'lib/qbe-order-fixture.cjs'
       - 'scripts/check-sandbox.mjs'
       - 'tests/sandbox.spec.ts'
+      - 'triage.mjs'
+      - 'lib/competitive-triage.mjs'
+      - 'scripts/check-competitive-triage.test.mjs'
       - 'dashboard.mjs'
       - 'dashboard.template.html'
       - 'lib/competitive-coverage.mjs'
@@ -58,3 +61,5 @@ jobs:
       - run: node --test tests/qbe-payment-plan.test.mjs
 
       - run: node scripts/check-sandbox.mjs
+
+      - run: node --test scripts/check-competitive-triage.test.mjs
