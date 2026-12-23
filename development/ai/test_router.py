@@ -39,5 +39,14 @@ class RouterTests(unittest.TestCase):
         failed=[e["model"] for e in state["events"] if e.get("task")=="CP-102" and e.get("status")=="finish-length"]
         self.assertEqual(rank_for_task(failed+["fresh-model"],state,"CP-102")[0],"fresh-model")
 
+    def test_first_attempt_truncation_without_repair(self):
+        state={"events":[{"task":"CP-104","model":"a","status":"finish-length"}]}
+        self.assertEqual(rank_for_task(["a","z"],state,"CP-104"),["z","a"])
+
+    def test_many_diagnostics_bounded(self):
+        self.state["repairs"]["CP-102"]["checks"]=["x"*1000]*100
+        prompt=compact_repair_feedback("CP-102",self.state,"source")
+        self.assertLess(len(prompt),800)
+
 if __name__=="__main__":
     unittest.main()
