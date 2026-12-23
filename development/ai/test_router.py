@@ -250,5 +250,29 @@ class RouterTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             propose_subtasks(task,{})
 
+    def test_scheduler_decomposition_parent_gate(self):
+        from task_planner import plan
+        task={"id":"CP-200","spec":"atomic database authentication","risk_review_approved":True,
+              "decomposition_approved":True,"parts":[{"id":"CP-201","spec":"validate","acceptance":"fixed test"},{"id":"CP-202","spec":"persist","acceptance":"fixed test"}]}
+        state={}
+        self.assertEqual([t["id"] for t in plan([task],state)],["CP-201"])
+        state["accepted"]={"CP-201":{"qa":"isolated-pass"}}
+        self.assertEqual([t["id"] for t in plan([task],state)],["CP-202"])
+        state["accepted"]["CP-202"]={"qa":"isolated-pass"}
+        ready=plan([task],state)
+        self.assertEqual([t["id"] for t in ready],["CP-200"])
+        self.assertTrue(ready[0]["parent_acceptance_required"])
+
+    def test_scheduler_unreviewed_risk_blocked(self):
+        from task_planner import plan
+        self.assertEqual(plan([{"id":"CP-200","spec":"refund rounding"}],{}),[])
+
+    def test_scheduler_child_collision_rejected(self):
+        from task_planner import plan
+        task={"id":"CP-200","spec":"atomic database authentication","decomposition_approved":True,
+              "parts":[{"id":"CP-201","spec":"validate","acceptance":"fixed test"},{"id":"CP-202","spec":"persist","acceptance":"fixed test"}]}
+        with self.assertRaises(ValueError):
+            plan([task,{"id":"CP-201","spec":"other"}],{})
+
 if __name__=="__main__":
     unittest.main()
