@@ -24,6 +24,8 @@ on:
       - 'triage.mjs'
       - 'lib/competitive-triage.mjs'
       - 'scripts/check-competitive-triage.test.mjs'
+      - 'lib/competitive-selectors.mjs'
+      - 'scripts/check-competitive-selectors.test.mjs'
       - 'dashboard.mjs'
       - 'dashboard.template.html'
       - 'lib/competitive-coverage.mjs'
@@ -63,3 +65,5 @@ jobs:
       - run: node scripts/check-sandbox.mjs
 
       - run: node --test scripts/check-competitive-triage.test.mjs
+
+      - run: node --test scripts/check-competitive-selectors.test.mjs
