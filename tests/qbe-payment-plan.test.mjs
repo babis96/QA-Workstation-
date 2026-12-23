@@ -44,3 +44,11 @@ const {createFixturePaymentSession}=createRequire(import.meta.url)('../lib/qbe-o
 test('timeout before commit permits safe retry',()=>{const s=createFixturePaymentSession('order');assert.equal(s.submit('timeout-before').status,'timeout');assert.equal(s.recover().orders,0);assert.equal(s.submit('success').orders,1);assert.equal(s.submit('success').replayed,true);});
 test('timeout after commit recovers without duplicate order',()=>{const s=createFixturePaymentSession('order');assert.equal(s.submit('timeout-after').status,'timeout');assert.equal(s.recover().status,'success');assert.equal(s.submit('success').orders,1);assert.equal(s.submit('success').realPayment,false);});
 test('decline and cancellation never create orders',()=>{const s=createFixturePaymentSession('order');for(const mode of ['declined','cancelled'])assert.equal(s.submit(mode).orders,0);assert.throws(()=>s.submit('live'),/QBE_INVALID_OUTCOME/);});
+
+test('lost acknowledgement recovery survives SQLite reopen and replay',()=>{
+ const dir=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'qbe-recovery-'));
+ const file=path.join(dir,'store.sqlite'),scope={tenantId:'fixture',orderId:'order',runId:'retry'};
+ const key=randomBytes(32).toString('hex'),raw=JSON.stringify({mode:'fixture',type:'fixture.payment',eventId:'retry',orderId:'order',timestamp:Date.now(),amountCents:9900,currency:'EUR'}),sig=createHmac('sha256',key).update(raw).digest('hex');
+ let store=openStore(file);
+ try{store.createFixtureOrder(scope);store.advanceFixtureOrder(scope,'reviewed');assert.equal(store.getFixturePaymentStatus(scope).orders,0);assert.equal(store.applyFixturePayment(scope,raw,sig,key),true);store.close();store=openStore(file);assert.deepEqual(store.getFixturePaymentStatus(scope),{state:'fixture-paid',orders:1,realPayment:false});assert.equal(store.applyFixturePayment(scope,raw,sig,key),false);assert.equal(store.getFixturePaymentStatus(scope).orders,1);assert.throws(()=>store.getFixturePaymentStatus({...scope,tenantId:'other'}),/unknown_order/);}finally{store.close();fs.rmSync(dir,{recursive:true,force:true});}
+});
