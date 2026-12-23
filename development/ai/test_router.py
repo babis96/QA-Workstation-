@@ -133,5 +133,46 @@ class RouterTests(unittest.TestCase):
             self.assertEqual(args[-3:],["push","origin","HEAD:refs/heads/"+engine.BRANCH])
             self.assertNotIn("--force",args)
 
+    def test_real_git_competing_reservations(self):
+        import engine, tempfile, subprocess, json
+        from pathlib import Path
+        from concurrent.futures import ThreadPoolExecutor
+        from threading import Barrier
+        env={"GITHUB_ACTIONS":"true","GITHUB_REF":"refs/heads/"+engine.BRANCH,
+             "GITHUB_REPOSITORY":"babis96/QA-Workstation-"}
+        def git(cwd,*args):
+            return subprocess.check_output(["git","-c","user.name=test","-c","user.email=test@example.invalid",*args],cwd=cwd,stderr=subprocess.STDOUT)
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)
+            remote=root/"remote.git"
+            git(root,"init","--bare",str(remote))
+            a=root/"a"
+            git(root,"clone",str(remote),str(a))
+            git(a,"checkout","-b",engine.BRANCH)
+            path=a/"checkpoint.json"
+            path.write_text(json.dumps({"calls":{"kilo":[1,2,3,4,5]}}))
+            git(a,"add",".")
+            git(a,"commit","-m","baseline")
+            git(a,"push","origin","HEAD:refs/heads/"+engine.BRANCH)
+            b=root/"b"
+            git(root,"clone","-b",engine.BRANCH,str(remote),str(b))
+            barrier=Barrier(2)
+            def reserve(pair):
+                folder,slot=pair
+                p=folder/"checkpoint.json"
+                p.write_text(json.dumps({"calls":{"kilo":[1,2,3,4,5,slot]}}))
+                barrier.wait(timeout=10)
+                try:
+                    engine.persist_reservation(p,env)
+                    return "accepted"
+                except engine.Stop as error:
+                    return str(error)
+            with ThreadPoolExecutor(2) as pool:
+                results=list(pool.map(reserve,[(a,6),(b,7)]))
+            self.assertCountEqual(results,["accepted","reservation-publication-failed"])
+            stored=json.loads(git(root,"--git-dir="+str(remote),"show","refs/heads/"+engine.BRANCH+":checkpoint.json"))
+            self.assertEqual(len(stored["calls"]["kilo"]),6)
+            self.assertIn(stored["calls"]["kilo"][-1],[6,7])
+
 if __name__=="__main__":
     unittest.main()
