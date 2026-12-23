@@ -10,7 +10,7 @@ const root=fileURLToPath(new URL('../',import.meta.url));
 const scope={client:'fixture',environment:'local',origin:'http://localhost',id:'checkout',variant:'default'};
 const id=JSON.stringify([...Object.values(scope),'chromium']);
 const req={id,project:'chromium'};
-function run(t,{financial=false,foreign=false,approved=true,change={},requirements=[req],tests=[{status:'expected',results:[{status:'passed'}]}]}={}){
+function run(t,{evidence=false,evidenceForeign=false,financial=false,foreign=false,approved=true,change={},requirements=[req],tests=[{status:'expected',results:[{status:'passed'}]}]}={}){
  const dir=mkdtempSync(join(tmpdir(),'qa-dashboard-'));
  t.after(()=>rmSync(dir,{recursive:true,force:true}));
  const results=JSON.stringify({stats:{startTime:'2026-01-01T00:00:00Z',expected:tests.filter(x=>x.status==='expected').length,unexpected:tests.filter(x=>x.status==='unexpected').length,flaky:tests.filter(x=>x.status==='flaky').length,skipped:tests.filter(x=>x.status==='skipped').length},suites:[{title:'Fixture',specs:[{title:'checkout',tests:tests.map(x=>({...x,projectName:x.projectName??'chromium',annotations:[{type:'checkout-scope',description:JSON.stringify(scope)}]}))}]}]});
@@ -21,6 +21,8 @@ function run(t,{financial=false,foreign=false,approved=true,change={},requiremen
  if(approved){env.QA_APPROVED_COVERAGE_FILE=join(dir,'approved.json');writeFileSync(env.QA_APPROVED_COVERAGE_FILE,JSON.stringify({site:'Fixture',runKey:createHash('sha256').update(results).digest('hex'),requirements,...change}));}
  delete env.QA_FINANCIAL_FILE;
  if(financial){env.QA_FINANCIAL_FILE=join(dir,'financial.json');const expected={currency:'EUR',precision:2,subtotalMinor:4999,discountMinor:0,shippingMinor:500,taxMinor:0,totalMinor:5499};const observation=join(dir,'observation.json');writeFileSync(observation,JSON.stringify({site:foreign?'Other':'Fixture',runKey:createHash('sha256').update(results).digest('hex'),rules:{currency:'EUR',precision:2,lines:[{unitMinor:4999,quantity:1}],shippingMinor:500},ui:{...expected,totalMinor:5500},api:expected}));const exporter=spawnSync(process.execPath,[join(root,'scripts/competitive-financial-runner.mjs'),join(dir,'results.json'),observation],{cwd:dir,env,encoding:'utf8'});if(exporter.status!==0)return {p:exporter,exists:false};}
+ delete env.QA_EVIDENCE_FILE;
+ if(evidence){env.QA_EVIDENCE_FILE=join(dir,'evidence.json');writeFileSync(env.QA_EVIDENCE_FILE,JSON.stringify({version:1,site:evidenceForeign?'Other':'Fixture',runKey:createHash('sha256').update(results).digest('hex'),items:[{id:'e1',findingId:id,kind:'screenshot',sha256:'a'.repeat(64),size:123,exportStatus:'private-review-required',body:'INJECTED_PRIVATE_SECRET',path:'/private/INJECTED_PRIVATE_SECRET'}]}));}
  const p=spawnSync(process.execPath,[join(root,'dashboard.mjs')],{cwd:dir,env,encoding:'utf8'});
  const output=join(dir,'docs/index.html');
  return {dir,env,output,p,exists:existsSync(output),data:()=>JSON.parse(readFileSync(output,'utf8').match(/const D = (.*);/)[1])};
@@ -99,4 +101,13 @@ test('scoped cross-browser triage renders in Chromium and actual PDF',async t=>{
  const pdf=spawnSync(process.execPath,[join(root,'report-pdf.mjs')],{cwd:r.dir,env:r.env,encoding:'utf8',timeout:60000});assert.equal(pdf.status,0,pdf.stderr);
  const source=join(r.dir,'docs/report.pdf');const extracted=spawnSync('pdftotext',[source,'-'],{encoding:'utf8'});assert.equal(extracted.status,0,extracted.stderr);assert.match(extracted.stdout,/chromium,\s*firefox/);assert.match(extracted.stdout,/εγκεκριμένη\s+σύμβαση API/);assert.doesNotMatch(extracted.stdout,/real_bug|approved API contract|Offline triage/);
  if(process.env.QA_SYNTHETIC_PDF_ARTIFACT){const target=process.env.QA_SYNTHETIC_PDF_ARTIFACT.replace(/\.pdf$/,'-triage.pdf');writeFileSync(target,readFileSync(source),{flag:'wx'});const render=spawnSync('pdftoppm',['-png','-r','110',target,target.replace(/\.pdf$/,'')],{encoding:'utf8'});assert.equal(render.status,0,render.stderr);}
+});
+
+test('evidence report rejects foreign scope',t=>{const r=run(t,{approved:false,evidence:true,evidenceForeign:true});assert.notEqual(r.p.status,0);assert.match(r.p.stderr,/EVIDENCE_SCOPE_MISMATCH/);assert.equal(r.exists,false);});
+test('private evidence metadata reaches real PDF without raw secret',async t=>{
+ const r=run(t,{approved:false,evidence:true,tests:[{status:'unexpected',results:[{status:'failed',error:{message:'API-VALUE'}}]}]});assert.equal(r.p.status,0,r.p.stderr);
+ assert.doesNotMatch(readFileSync(r.output,'utf8'),/INJECTED_PRIVATE_SECRET/);
+ const b=await chromium.launch();try{const p=await b.newPage();await p.goto(pathToFileURL(r.output).href);assert.match(await p.locator('#competitive-evidence').innerText(),/SHA-256/);}finally{await b.close();}
+ const pdf=spawnSync(process.execPath,[join(root,'report-pdf.mjs')],{cwd:r.dir,env:r.env,encoding:'utf8',timeout:60000});assert.equal(pdf.status,0,pdf.stderr);
+ const extracted=spawnSync('pdftotext',[join(r.dir,'docs/report.pdf'),'-'],{encoding:'utf8'});assert.equal(extracted.status,0);assert.match(extracted.stdout,/SHA-256/);assert.doesNotMatch(extracted.stdout,/INJECTED_PRIVATE_SECRET/);
 });
