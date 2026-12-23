@@ -1,3 +1,4 @@
+import {detectPlatform, discoveryGraph, planTests} from '../lib/competitive-discovery.mjs';
 import {collectFixtureFindings} from '../lib/qbe-fixture-findings.mjs';
 import { assertFixtureTarget, installFixtureBrowserGuard } from '../lib/qbe-execution-gateway.mjs';
 import { createRequire } from 'node:module';
@@ -96,6 +97,18 @@ try {
     console.log(JSON.stringify({fixtureFindingCount:result.evidence.length,clusterCount:result.clusters.length}));
   }
 
+  if (flags.includes('--competitive-json')) {
+    // Observe the already guarded page only; no additional navigation or authorization.
+    const snapshot = await page.evaluate(() => ({
+      url: location.href,
+      links: Array.from(document.querySelectorAll('a[href]')).slice(0,200).map(a=>a.href),
+      signals: [document.querySelector('meta[name=generator]')?.content || '', document.body.className || '', ...(window.Shopify ? ['shopify-section'] : []), ...Array.from(document.scripts).slice(0,100).map(s=>s.src)],
+      capabilities: [['search','input[type=search],input[name=q],input[name=s]'],['product','a[href*="/product/"],a[href*="/products/"]'],['cart','a[href*="/cart"]'],['checkout','a[href*="/checkout"]'],['account','a[href*="/account"]'],['filters','select[name*="filter"]']].filter(([,s])=>document.querySelector(s)).map(([id])=>id)
+    }));
+    const graph = discoveryGraph(start.href,[snapshot]);
+    console.log(JSON.stringify({kind:'competitive-discovery-v1',platform:detectPlatform(snapshot.signals),graph,plan:planTests(graph)}));
+    return 0;
+  }
   const platform = await page.evaluate(() => {
     if (window.Shopify) return 'Shopify';
     const gen = document.querySelector('meta[name=generator]')?.getAttribute('content') || '';
