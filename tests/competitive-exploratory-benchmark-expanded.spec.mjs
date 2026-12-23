@@ -8,7 +8,7 @@ import path from 'node:path';
 import {withReservedRunner} from '../lib/qbe-reserved-runner.mjs';
 import {auditAccessibility} from '../lib/competitive-accessibility.mjs';
 import {captureVisual,compareVisualPixels} from '../lib/competitive-visual.mjs';
-import {summarizeLab} from '../lib/competitive-performance.mjs';
+import {measureGuardedLab} from '../lib/competitive-performance.mjs';
 test('expanded guarded benchmark',async()=>{
  test.setTimeout(120000);
  const root=fs.mkdtempSync(path.join(os.tmpdir(),'qa-bench-'));
@@ -24,13 +24,13 @@ test('expanded guarded benchmark',async()=>{
  for(let i=cases.length-1;i>0;i--){const j=randomInt(i+1);[cases[i],cases[j]]=[cases[j],cases[i]];}
  let browser;const rows=[],start=performance.now();
  try{browser=await chromium.launch();await withReservedRunner(origin,async runner=>{
- const context=await browser.newContext({viewport:{width:1280,height:800},serviceWorkers:'block'});await runner.guard(context);
+ const context=await browser.newContext({viewport:{width:1280,height:800},serviceWorkers:'block'});const guard=await runner.guard(context);
  const page=await context.newPage();
  for(const c of cases){const url=origin+'/'+c.id;await page.goto(url);let positive;
  if(c.kind==='accessibility'){const r=await auditAccessibility(page);positive=r.violations.some(v=>v.id==='button-name');}
  else if(c.kind==='visual'){const actual=await captureVisual(page,{device:'desktop'});await page.evaluate(()=>document.body.style.background='white');const baseline=await captureVisual(page,{device:'desktop'});positive=(await compareVisualPixels(page,actual,{...baseline,approved:true,tolerance:0})).status==='changed';}
  else if(c.kind==='journey'){try{await page.locator('#buy').click({timeout:500});}catch{}positive=(await page.locator('#result').textContent())!=='Added';}
- else{const samples=[];for(let i=0;i<3;i++){await page.goto(url);samples.push(await page.evaluate(()=>{const n=performance.getEntriesByType('navigation')[0];return {ttfb:n.responseStart,lcp:Math.max(1,n.domContentLoadedEventEnd),cls:0};}));}positive=summarizeLab(samples,{ttfb:400,lcp:10000,cls:1}).findings.some(x=>x.metric==='ttfb');}
+ else{const lab=await measureGuardedLab(context,page,url,{profile:'baseline',thresholds:{ttfb:400,lcp:10000,cls:1},samples:3},guard);console.log('TB020_LAB '+JSON.stringify({id:c.id,runs:lab.runs,medians:lab.medians}));positive=lab.findings.some(x=>x.metric==='ttfb');}
  rows.push({kind:c.kind,id:c.id,positive});
  }await context.close();
  });}finally{await browser?.close();await new Promise(r=>{server.close(r);server.closeAllConnections();});if(old===undefined)delete process.env.QBE_LOCAL_POLICY;else process.env.QBE_LOCAL_POLICY=old;fs.rmSync(root,{recursive:true,force:true});}
