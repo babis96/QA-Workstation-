@@ -327,5 +327,54 @@ class RouterTests(unittest.TestCase):
                 engine.run(root,{"ATLAS_AI_LIVE":"1"},forbidden,engine.qa)
             self.assertEqual(json.loads(checkpoint.read_text()),state)
 
+    def test_scheduler_resume_after_interruption(self):
+        import engine, tempfile, json, hashlib
+        from pathlib import Path
+        from unittest.mock import patch
+        from task_planner import plan
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)
+            (root/"candidates").mkdir()
+            (root/"acceptance").mkdir()
+            task={"id":"CP-200","spec":"atomic database authentication",
+                  "risk_review_approved":True,"decomposition_approved":True,
+                  "parts":[{"id":"CP-201","spec":"normalize","acceptance":"fixed test"},
+                           {"id":"CP-202","spec":"classify","acceptance":"fixed test"}]}
+            (root/"backlog.json").write_text(json.dumps([task]))
+            checkpoint=root/"checkpoint.json"
+            checkpoint.write_text("{}")
+            sources=["def normalize(x):\n    return x.strip()\n","def classify(x):\n    return x.lower()\n"]
+            (root/"acceptance"/"CP-201.py").write_text("from candidate import normalize\nassert normalize(' A ') == 'A'\n")
+            (root/"acceptance"/"CP-202.py").write_text("from candidate import classify\nassert classify('A') == 'a'\n")
+            (root/"acceptance"/"CP-200.py").write_text("from cp_201 import normalize\nfrom cp_202 import classify\nassert classify(normalize(' A ')) == 'a'\n")
+            def forbidden(*args,**kwargs):
+                self.fail("network transport invoked")
+            def reserved_fixture(provider, task, feedback, state, state_path, *args, **kwargs):
+                state.setdefault("calls",{}).setdefault(provider,[]).append(engine.now().timestamp())
+                engine.save(state_path,state)
+                return "offline-fixture", sources[0 if task["id"]=="CP-201" else 1]
+            def interrupt(provider, task, *args, **kwargs):
+                if task["id"]=="CP-202":
+                    raise KeyboardInterrupt()
+                return reserved_fixture(provider,task,*args,**kwargs)
+            with patch.object(engine,"infer",side_effect=interrupt):
+                with self.assertRaises(KeyboardInterrupt):
+                    engine.run(root,{"ATLAS_AI_LIVE":"1"},forbidden,engine.qa)
+            saved=json.loads(checkpoint.read_text())
+            self.assertEqual(set(saved["accepted"]),{"CP-201"})
+            self.assertEqual(len(saved["calls"]["kilo"]),1)
+            with patch.object(engine,"infer",side_effect=reserved_fixture) as infer:
+                engine.run(root,{"ATLAS_AI_LIVE":"1"},forbidden,engine.qa)
+                self.assertEqual(infer.call_count,1)
+                self.assertEqual(infer.call_args.args[1]["id"],"CP-202")
+            state=json.loads(checkpoint.read_text())
+            self.assertEqual(len(state["calls"]["kilo"]),2)
+            self.assertEqual(set(state["accepted"]),{"CP-201","CP-202","CP-200"})
+            self.assertTrue(state["accepted"]["CP-200"]["integration"])
+            self.assertEqual(plan([task],state),[])
+            with patch.object(engine,"infer",side_effect=AssertionError("accepted task rerun")):
+                engine.run(root,{"ATLAS_AI_LIVE":"1"},forbidden,engine.qa)
+            self.assertEqual(json.loads(checkpoint.read_text()),state)
+
 if __name__=="__main__":
     unittest.main()
