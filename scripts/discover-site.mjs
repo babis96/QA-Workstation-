@@ -141,7 +141,16 @@ try {
       const oracle=policy.browseOracle;
       if(oracle.origin!==origin||!Array.isArray(oracle.checks)||oracle.checks.length!==3||new Set(oracle.checks.map(c=>c.id)).size!==3||oracle.checks.some(c=>!['search','filters','product'].includes(c.id)||typeof c.path!=='string'||!/^\/(?:products?|collections?|categor(?:y|ies)|shop)(?:\/[a-zA-Z0-9_-]+)*\/?$/.test(c.path)||typeof c.expectedText!=='string'||!c.expectedText.trim()))throw Error('QBE_INVALID_BROWSE_ORACLE');
       functionalChecks=[];
-      for(const c of oracle.checks){const response=await page.goto(origin+c.path,{waitUntil:'domcontentloaded',timeout:15000});const actual=await page.locator('body').innerText();functionalChecks.push({id:c.id,status:response?.ok()&&actual.includes(c.expectedText)?'passed':'failed'});}
+      for(const c of oracle.checks){
+        const response=await page.goto(origin+c.path,{waitUntil:'domcontentloaded',timeout:15000});
+        if(c.id==='search'||c.id==='filters'){
+          if(typeof c.value!=='string'||!c.value.trim())throw Error('QBE_INVALID_BROWSE_ORACLE');
+          const control=page.locator(c.id==='search'?'input[type=search]':'select[name=filter]');
+          if(c.id==='search')await control.fill(c.value);else await control.selectOption(c.value);
+        }
+        const actual=await page.locator('[data-qa-results]').innerText({timeout:3000});
+        functionalChecks.push({id:c.id,status:response?.ok()&&actual.trim()===c.expectedText.trim()?'passed':'failed'});
+      }
     }
     const journeyExecution=executeJourney==='browse'?{id:'QCA-JOURNEY-BROWSE',mode:'read-only-observation',checks:['search','filters','product'].map(id=>({id,status:snapshots.some(s=>s.capabilities.includes(id))?'observed':'not-observed'})),functionalAssertions:functionalChecks!==null,functionalChecks}:null;
     console.log(JSON.stringify({kind:'competitive-discovery-v1',platform:detectPlatform(snapshots.flatMap(s=>s.signals)),graph,plan,journeys:buildJourneys(plan),journeyExecution,pagesAttempted:attempted.size,adapters:snapshots.map(({url,adapter,selectors})=>({url,adapter,selectors}))}));
