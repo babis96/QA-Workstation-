@@ -139,4 +139,28 @@ for(const k of fields)el(k).addEventListener('input',()=>{generation++;rows=[];r
 el('filter').addEventListener('change',render);
 el('compare').addEventListener('click',async()=>{const token=++generation;rows=[];render();try{const [client,orderId,baseline,current]=fields.map(k=>el(k).value.trim());if(![client,orderId,baseline,current].every(v=>/^[a-zA-Z0-9_-]{1,100}$/.test(v)))throw Error('Invalid scope');const r=await fetch('/api/clients/'+client+'/retest?'+new URLSearchParams({orderId,baseline,current}));if(!r.ok)throw Error('Comparison unavailable');const data=await r.json();if(token!==generation)return;rows=data.rows;render();el('status').textContent=rows.length+' compared cases';}catch(e){if(token===generation)el('status').textContent=e.message;}});
 </script>
+<section class="card" id="onboarding-panel" style="max-width:1100px;margin:24px auto">
+<h2>Automatic Client Onboarding — private draft</h2><p>No network discovery or execution is authorized by intake.</p>
+<label>Client <input id="onb-client"></label><label>Order <input id="onb-order"></label><label>URL <input id="onb-url" type="url"></label><label>Locale <input id="onb-locale"></label><label>Currency <input id="onb-currency"></label><label>Checkout stop <input id="onb-stop"></label><label>Optional JSON import <input id="onb-file" type="file" accept=".json,application/json"></label><button id="onb-save" type="button">Save onboarding draft</button><button id="onb-load" type="button">Load onboarding drafts</button><p id="onb-status" role="status"></p><pre id="onb-output"></pre></section>
+<script type="module">
+const el=k=>document.getElementById('onb-'+k);let generation=0;
+const fields=['client','order','url','locale','currency','stop','file'];
+for(const k of fields)el(k).addEventListener('input',()=>{generation++;el('output').textContent='';el('status').textContent='';});
+async function action(save){
+ const token=++generation;el('output').textContent='';
+ try{
+ const tenantId=el('client').value.trim(),orderId=el('order').value.trim();
+ if(![tenantId,orderId].every(v=>/^[a-z0-9][a-z0-9_-]{0,63}$/.test(v)))throw Error('Invalid scope');
+ const url='/api/clients/'+tenantId+'/onboarding-drafts?'+new URLSearchParams({orderId});
+ let options={};
+ if(save){let input={tenantId,orderId,url:el('url').value.trim()};for(const [k,id] of [['locale','locale'],['currency','currency'],['checkoutStop','stop']])if(el(id).value.trim())input[k]=el(id).value.trim();
+ const file=el('file').files[0];if(file){if(file.size>50000)throw Error('Import too large');input=JSON.parse(await file.text());}
+ if(token!==generation)return;
+ options={method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(input)};}
+ const r=await fetch(url,options);if(!r.ok)throw Error('Draft request rejected ('+r.status+')');const data=await r.json();if(token!==generation)return;
+ el('output').textContent=JSON.stringify(data,null,2);el('status').textContent=save?'Draft saved — execution blocked':'Drafts loaded';
+ }catch(e){if(token===generation)el('status').textContent=e.message;}
+}
+el('save').onclick=()=>action(true);el('load').onclick=()=>action(false);
+</script>
 </body></html>
