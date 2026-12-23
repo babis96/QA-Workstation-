@@ -18,5 +18,5 @@ jobs:
       - run: find development/onboarding -name '*.mjs' -exec node --check {} \;
       - run: npm ci
       - run: command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium firefox webkit
       - run: node --test development/onboarding/browser-inventory.test.mjs
