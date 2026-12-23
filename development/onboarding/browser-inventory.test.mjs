@@ -91,3 +91,27 @@ test('real API schema negative tests detect malformed JSON and wrong types',asyn
  assert.equal(report.results[2].findings[0].code,'invalid-json-or-schema');
  }finally{await new Promise(resolve=>server.close(resolve));}
 });
+
+import {apiReport} from './api-report.mjs';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+test('API findings reach existing dashboard and actual PDF renderer',async()=>{
+ const root=process.cwd(),dir=fs.mkdtempSync(path.join(os.tmpdir(),'qa-api-report-'));
+ try{
+ fs.writeFileSync(path.join(dir,'results.json'),JSON.stringify(apiReport({results:[{method:'GET',path:'/price',status:200,pass:false,findings:[{code:'type-mismatch',path:'$.price'}]}]},'Synthetic API')));
+ fs.copyFileSync(path.join(root,'dashboard.en.template.html'),path.join(dir,'dashboard.template.html'));
+ for(const script of ['dashboard.mjs','report-pdf.mjs']){
+ const r=spawnSync(process.execPath,[path.join(root,script)],{cwd:dir,env:{...process.env,QA_REPORT_SITE:'Synthetic API',QA_REPORT_LANG:'en'},encoding:'utf8',timeout:120000});
+ assert.equal(r.status,0,r.stderr);
+ }
+ const browser=await chromium.launch();
+ try{
+ const page=await browser.newPage();
+ await page.goto('file://'+path.join(dir,'docs/index.html'));
+ await page.locator('#app[data-ready="true"]').waitFor();
+ assert.match(await page.locator('body').innerText(),/type-mismatch/);
+ }finally{await browser.close();}
+ assert.equal(fs.readFileSync(path.join(dir,'docs/report.pdf')).subarray(0,5).toString(),'%PDF-');
+ }finally{fs.rmSync(dir,{recursive:true,force:true});}
+});
