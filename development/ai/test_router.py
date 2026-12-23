@@ -565,5 +565,31 @@ class RouterTests(unittest.TestCase):
         state["events"].append({"at":"fixture","model":"a","profile":"api:low","status":"candidate-pass"})
         self.assertEqual(category_effectiveness(state)["api:low"]["a"]["pass_rate"],1)
 
+    def test_isolated_runtime_memory_benchmark(self):
+        import engine, tempfile, json
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)
+            (root/"acceptance").mkdir()
+            (root/"acceptance"/"CP-200.py").write_text("from candidate import f\nfor n in range(100): assert f(n)==n*n\n")
+            a=engine.benchmark_solution("def f(n): return n*n","CP-200",root,2)
+            b=engine.benchmark_solution("def f(n): return n**2","CP-200",root,2)
+            self.assertEqual(a["contract_sha256"],b["contract_sha256"])
+            self.assertNotEqual(a["candidate_sha256"],b["candidate_sha256"])
+            for row in (a,b):
+                self.assertEqual(len(row["samples"]),2)
+                self.assertGreater(row["median_elapsed_ns"],0)
+                self.assertGreater(row["median_peak_rss_kib"],0)
+            comparison=engine.compare_benchmarks([a,b])
+            self.assertEqual(comparison[0]["speed_ratio"],1)
+            print("OFFLINE_BENCHMARK",json.dumps({"a":a,"b":b,"comparison":comparison}),flush=True)
+            with self.assertRaises(engine.Stop):
+                engine.benchmark_solution("def f(n): return 0","CP-200",root,2)
+
+    def test_benchmark_rejects_different_contracts(self):
+        import engine
+        with self.assertRaises(ValueError):
+            engine.compare_benchmarks([{"contract_sha256":"a"},{"contract_sha256":"b"}])
+
 if __name__=="__main__":
     unittest.main()
