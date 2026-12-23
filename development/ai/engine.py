@@ -323,6 +323,18 @@ def stalled_local_repair(events, task_id, checks):
 
 
 def run(root=ROOT, env=os.environ, transport=request, tester=diagnose):
+    # Hold a process lock for the entire read/reserve/execute/save cycle.
+    if env.get("ATLAS_AI_LIVE") != "1":
+        return "disabled"
+    import fcntl
+    with (root / ".worker.lock").open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return "worker-busy"
+        return _run_locked(root, env, transport, tester)
+
+def _run_locked(root, env, transport, tester):
     state_path = root / "checkpoint.json"
     state = json.loads(state_path.read_text())
     from backlog_registry import reconcile
