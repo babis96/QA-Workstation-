@@ -1,0 +1,32 @@
+name: Archive certified portfolio
+on:
+  push:
+    branches: [development/continuous-product]
+    paths: ['.github/workflows/archive-certified-portfolio.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    if: github.event.repository.private == false && github.repository == 'babis96/QA-Workstation-'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: development/continuous-product
+      - name: Verify and preserve exact certified ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = development/continuous-product
+          mkdir -p portfolio-archive
+          gh api repos/babis96/QA-Workstation-/actions/artifacts/17616592199/zip > "$RUNNER_TEMP/certified.zip"
+          echo "3a9a52a0cadebe2346c7787ce40ab14566fdbc4e1209700444908f7a9a50e68f  $RUNNER_TEMP/certified.zip" | sha256sum -c -
+          unzip -t "$RUNNER_TEMP/certified.zip"
+          cp "$RUNNER_TEMP/certified.zip" portfolio-archive/portfolio-51221811297.zip
+          git add -- portfolio-archive/portfolio-51221811297.zip
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Preserve certified synthetic portfolio artifact 17616592199'
+          git push origin HEAD:refs/heads/development/continuous-product
