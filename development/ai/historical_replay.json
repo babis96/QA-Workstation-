@@ -1,0 +1,126 @@
+{
+  "events": [
+    {
+      "at": "2026-12-22T23:53:23.577044+00:00",
+      "candidate_sha256": "ee5d754585486f339a66f211d3deb79a2ec0df58aa280d494f9c1b8a40bf0b73",
+      "failed_checks": [
+        "Tests.test_invalid"
+      ],
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "provider": "kilo",
+      "status": "candidate-failed-isolated-qa",
+      "task": "CP-002"
+    },
+    {
+      "at": "2026-12-22T23:54:04.441812+00:00",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "previous_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "provider": "kilo",
+      "role": "repair",
+      "status": "candidate-pass",
+      "task": "CP-002"
+    },
+    {
+      "at": "2026-12-22T23:55:44.008453+00:00",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "provider": "kilo",
+      "status": "candidate-pass",
+      "task": "CP-101"
+    },
+    {
+      "at": "2026-12-22T23:55:49.057120+00:00",
+      "candidate_sha256": "3107d30128f34f3cd5feed664c4bbc6eb3145334e0ef48dcc226f536c8f596ce",
+      "failed_checks": [
+        "Tests.test_roles"
+      ],
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "provider": "kilo",
+      "status": "candidate-failed-isolated-qa",
+      "task": "CP-102"
+    },
+    {
+      "at": "2026-12-22T23:56:54.029011+00:00",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "previous_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "provider": "kilo",
+      "role": "repair",
+      "status": "finish-length",
+      "task": "CP-102"
+    },
+    {
+      "at": "2026-12-22T23:58:36.328396+00:00",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "previous_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "provider": "kilo",
+      "role": "repair",
+      "status": "finish-length",
+      "task": "CP-102"
+    }
+  ],
+  "repairs": {
+    "CP-102": {
+      "candidate_sha256": "3107d30128f34f3cd5feed664c4bbc6eb3145334e0ef48dcc226f536c8f596ce",
+      "checks": [
+        "Tests.test_roles"
+      ],
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "source": "def infer_role(tag, label):\n    if not isinstance(tag, str) or not isinstance(label, str):\n        raise ValueError(\"Both tag and label must be strings\")\n    if not tag:\n        raise ValueError(\"Tag must be nonempty\")\n    normalized = label.lower()\n    if normalized in (\"product\", \"cart\", \"checkout\"):\n        return normalized\n    return \"unknown\"\n"
+    }
+  },
+  "accepted": {
+    "CP-002": {
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "provider": "kilo",
+      "qa": "isolated-pass",
+      "repaired_from_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "sha256": "4885e5c7cf514dab1a00e1b7780d1edece51feb9a54b3972b3d1631c51e69994"
+    },
+    "CP-101": {
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "provider": "kilo",
+      "qa": "isolated-pass",
+      "sha256": "275ffddb7a48f481bca2549c989513b2e199255c34932af1cb835ce1b87aa856"
+    }
+  },
+  "model_stats": {
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
+      "attempts": 1,
+      "passed": 0,
+      "statuses": {
+        "candidate-failed-isolated-qa": 1
+      }
+    },
+    "nvidia/nemotron-3-ultra-550b-a55b:free": {
+      "attempts": 3,
+      "passed": 2,
+      "statuses": {
+        "candidate-failed-isolated-qa": 1,
+        "candidate-pass": 2
+      }
+    },
+    "nvidia/nemotron-3.5-lightning:free": {
+      "attempts": 1,
+      "passed": 0,
+      "statuses": {
+        "finish-length": 1
+      }
+    },
+    "nvidia/nemotron-3.5-super-vl:free": {
+      "attempts": 1,
+      "passed": 0,
+      "statuses": {
+        "finish-length": 1
+      }
+    }
+  },
+  "calls": {
+    "kilo": [
+      1797983603.892568,
+      1797983644.809416,
+      1797983744.092564,
+      1797983749.101603,
+      1797983814.195482,
+      1797983916.576587
+    ]
+  }
+}
