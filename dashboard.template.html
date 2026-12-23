@@ -188,6 +188,12 @@ financial.id='financial-discrepancies';
 financial.textContent = D.financialDiscrepancies === null || D.financialDiscrepancies === undefined ? 'Οικονομικά τεκμήρια: μη διαθέσιμα' : 'Οικονομικές αποκλίσεις (ελάχιστες νομισματικές μονάδες): '+D.financialDiscrepancies.length;
 for(const row of D.financialDiscrepancies || []){const line=document.createElement('p');line.textContent=row.source.toUpperCase()+' '+({subtotalMinor:'Υποσύνολο',discountMinor:'Έκπτωση',shippingMinor:'Μεταφορικά',taxMinor:'Φόρος',totalMinor:'Πληρωτέο'}[row.field] ?? row.field)+' | αναμενόμενο '+row.expected+' | πραγματικό '+row.actual;financial.appendChild(line);}
 document.getElementById('app').prepend(financial);
+if(D.evidenceMetadata?.length){
+ const section=document.createElement('section');section.id='competitive-evidence';
+ const heading=document.createElement('h2');heading.textContent='Αποδεικτικά στοιχεία — απαιτείται ιδιωτικός έλεγχος';section.appendChild(heading);
+ for(const e of D.evidenceMetadata){const line=document.createElement('p');line.textContent=({screenshot:'Στιγμιότυπο',trace:'Ίχνος εκτέλεσης',video:'Βίντεο'}[e.kind])+' | '+e.size+' bytes | SHA-256: '+e.sha256;section.appendChild(line);}
+ document.getElementById('app').prepend(section);
+}
 if(D.triageGroups?.length){
  const triage=document.createElement('section');triage.id='offline-triage';
  const heading=document.createElement('h2');heading.textContent='Αυτόματη αξιολόγηση ευρημάτων — μη επιβεβαιωμένες υποθέσεις';triage.appendChild(heading);
