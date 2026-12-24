@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {boundaries,minimizeFailure,couponPolicies,roundingPolicies,checkoutCases,reconcileStages} from '../lib/vault-qa-engine.mjs';
+import {financialOracle} from '../lib/competitive-finance.mjs';
+const input={currency:'EUR',precision:2,lines:[{unitMinor:5000,quantity:1}],shippingMinor:500,freeShippingThresholdMinor:5000};
+test('boundaries',()=>{assert.deepEqual(boundaries(5000),[4999,5000,5001]);assert.deepEqual(boundaries(0),[0,1]);assert.throws(()=>boundaries(-1));});
+test('minimization',async()=>assert.deepEqual(await minimizeFailure(['a','bug','b'],s=>s.includes('bug')),['bug']));
+test('coupon threshold',()=>assert.deepEqual(couponPolicies({...input,couponMinor:1},0),['before-discount']));
+test('rounding ambiguity',()=>{assert.deepEqual(roundingPolicies({...input,lines:[{unitMinor:1,quantity:1}],taxBps:5000},0),['half-even']);});
+test('checkout boundaries',()=>{const c=checkoutCases(input);assert.deepEqual(c.map(x=>x.expected.shippingMinor),[500,0,0]);assert.ok(c.every(x=>x.executionAuthorized===false));});
+test('reconciliation',()=>{const expected=financialOracle(input);assert.equal(reconcileStages([{id:'ok',expected,ui:expected,api:expected}]),null);assert.equal(reconcileStages([{id:'missing',expected,ui:expected}]).missing,true);assert.equal(reconcileStages([{id:'bad',expected,ui:{...expected,totalMinor:1},api:expected}]).id,'bad');});
