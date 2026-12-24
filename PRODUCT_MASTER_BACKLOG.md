@@ -526,3 +526,198 @@ Compared integration/qa-unified-20261222 against design/qa-competitive-advantage
 Run metadata retrieved by tested commit and push event; test counts and limitations are from existing certification documents, not freshly executed tests. All seven are branch-scoped evidence only. Preserve legacy TB namespace separately from competitive TB IDs. Do not equate competitive TB-015 localization with legacy TB-015 real customer pilot.
 
 Next audit task: retrieve TB-023 and TB-024 certification and exact CI runs, then map competitive changes against the integration base, retaining acceptance aliases; no new feature implementation before this reconciliation.
+
+## Reconciliation tranche 2 — TB-023/024 and file inventory
+
+TB-023: tested 7d370b1bd700c1a81db9b45e2dd8c63db11162a3, both runs 51366202471 and 51366202510 completed success; certification records 144/144 Node, 24/24 Chromium, sandbox PASS. Local synthetic exception desk only; operator identity not authenticated and decisions do not authorize execution.
+
+TB-024: certification file absent (404). Retrieved actual job logs for runs 51372450335 (job 158720617413), 51372708967 (158721501863), 51372709105 (158721702108). Each job completed success and logs contain 20 distinct passing TB024 fixture order tests numbered 1–20. Mark fixture-order suite PASS, full end-to-end commercial acceptance OPEN; exact tested SHA not established in this tranche. Do not equate fixture tests with paid orders or full intake-to-delivery proof.
+
+### Changed-file inventory — provisional routing, not semantic verification
+
+#### CI gates (3)
+- `.github/workflows/competitive-dashboard-regression.yml`
+- `.github/workflows/tb016-exploratory.yml`
+- `.github/workflows/tb021-unified.yml`
+
+#### Shared integration / review (31)
+- `QA-COMPETITIVE-ADVANTAGE-EVIDENCE.md`
+- `QA-COMPETITIVE-ADVANTAGE-TB.md`
+- `dashboard.mjs`
+- `dashboard.template.html`
+- `dashboard/index.html`
+- `dashboard/server.mjs`
+- `design/QA_COMMERCIAL_READINESS_TB021_028.md`
+- `lib/competitive-exploratory-form.mjs`
+- `lib/competitive-exploratory-store.mjs`
+- `lib/competitive-exploratory.mjs`
+- `lib/qbe-execution-gateway.mjs`
+- `lib/qbe-order-fixture.cjs`
+- `lib/qbe-store.cjs`
+- `scripts/check-competitive-cls.test.mjs`
+- `scripts/check-competitive-dashboard-browser.test.mjs`
+- `scripts/check-competitive-dashboard.test.mjs`
+- `scripts/check-competitive-inventory.test.mjs`
+- `scripts/check-competitive-legacy-business.test.mjs`
+- `scripts/check-competitive-legacy-contracts.test.mjs`
+- `scripts/check-competitive-legacy-final.test.mjs`
+- `scripts/check-competitive-legacy-inventory.test.mjs`
+- `scripts/check-competitive-legacy-isolation.test.mjs`
+- `scripts/check-competitive-legacy-quality.test.mjs`
+- `scripts/competitive-financial-runner.mjs`
+- `tests/competitive-exploratory-api.spec.mjs`
+- `tests/competitive-exploratory-benchmark-expanded.spec.mjs`
+- `tests/competitive-exploratory-benchmark.spec.mjs`
+- `tests/competitive-exploratory-browser.spec.mjs`
+- `tests/competitive-exploratory-form.spec.mjs`
+- `tests/competitive-exploratory-purchase-pairs.spec.mjs`
+- `tests/competitive-exploratory-store.spec.mjs`
+
+#### Acceptance evidence (10)
+- `certifications/TB-001-inventory.json`
+- `certifications/TB-001.md`
+- `certifications/TB-016.md`
+- `certifications/TB-017.md`
+- `certifications/TB-018.md`
+- `certifications/TB-019.md`
+- `certifications/TB-020.md`
+- `certifications/TB-021.md`
+- `certifications/TB-022.md`
+- `certifications/TB-023.md`
+
+#### CI evidence (70)
+- `evidence/competitive-adapters-ci-51244289875.md`
+- `evidence/competitive-adapters-full-ci-51245228714.md`
+- `evidence/competitive-browse-ci-51245803716.md`
+- `evidence/competitive-ci-51247359507.md`
+- `evidence/competitive-ci-51247460993.md`
+- `evidence/competitive-ci-51247804900.md`
+- `evidence/competitive-ci-51247895487.md`
+- `evidence/competitive-ci-51248038752.md`
+- `evidence/competitive-ci-51248190808.md`
+- `evidence/competitive-ci-51248395686.md`
+- `evidence/competitive-ci-51248646705.md`
+- `evidence/competitive-ci-51248924918.md`
+- `evidence/competitive-ci-51249081101.md`
+- `evidence/competitive-ci-51249184068.md`
+- `evidence/competitive-ci-51249873342.md`
+- `evidence/competitive-ci-51250166256.md`
+- `evidence/competitive-ci-51250342827.md`
+- `evidence/competitive-ci-51250634319.md`
+- `evidence/competitive-ci-51250731705.md`
+- `evidence/competitive-ci-51250855272.md`
+- `evidence/competitive-ci-51250963877.md`
+- `evidence/competitive-ci-51251057878.md`
+- `evidence/competitive-ci-51251307277.md`
+- `evidence/competitive-ci-51251528407.md`
+- `evidence/competitive-ci-51251660326.md`
+- `evidence/competitive-ci-51251682776.md`
+- `evidence/competitive-ci-51251690124.md`
+- `evidence/competitive-ci-51251852637.md`
+- `evidence/competitive-ci-51251858820.md`
+- `evidence/competitive-ci-51259805877.md`
+- `evidence/competitive-ci-51259996214.md`
+- `evidence/competitive-ci-51260180707.md`
+- `evidence/competitive-ci-51260186469.md`
+- `evidence/competitive-ci-51260389297.md`
+- `evidence/competitive-ci-51260396156.md`
+- `evidence/competitive-ci-51260404403.md`
+- `evidence/competitive-ci-51260430776.md`
+- `evidence/competitive-ci-51260575540.md`
+- `evidence/competitive-ci-51260780467.md`
+- `evidence/competitive-ci-51260785847.md`
+- `evidence/competitive-ci-51260901238.md`
+- `evidence/competitive-ci-51260908386.md`
+- `evidence/competitive-ci-51260913684.md`
+- `evidence/competitive-ci-51260939074.md`
+- `evidence/competitive-ci-51261449653.md`
+- `evidence/competitive-ci-51261597006.md`
+- `evidence/competitive-ci-51261605200.md`
+- `evidence/competitive-ci-51261618129.md`
+- `evidence/competitive-ci-51261627114.md`
+- `evidence/competitive-ci-51261785264.md`
+- `evidence/competitive-ci-51262108078.md`
+- `evidence/competitive-ci-51262308475.md`
+- `evidence/competitive-ci-51262952041.md`
+- `evidence/competitive-ci-51263089624.md`
+- `evidence/competitive-ci-51263377676.md`
+- `evidence/competitive-dashboard-ci-51243289112.md`
+- `evidence/competitive-dashboard-ci-51243504806.md`
+- `evidence/competitive-discovery-ci-51243753940.md`
+- `evidence/competitive-export-ci-51247119721.md`
+- `evidence/competitive-export-failure-51247038649.md`
+- `evidence/competitive-finance-ci-51246364804.md`
+- `evidence/competitive-finance-ci-51246485039.md`
+- `evidence/competitive-finance-ci-51246572455.md`
+- `evidence/competitive-functional-browse-ci-51246015368.md`
+- `evidence/competitive-journeys-ci-51245602855.md`
+- `evidence/competitive-multipage-ci-51244056261.md`
+- `evidence/competitive-planner-ci-51245411448.md`
+- `evidence/competitive-regression-ci-51246160121.md`
+- `evidence/competitive-regression-ci-51246262270.md`
+- `evidence/competitive-report-ci-51246780429.md`
+
+#### Quality / ECJA (8)
+- `lib/competitive-accessibility.mjs`
+- `lib/competitive-localization.mjs`
+- `lib/competitive-performance.mjs`
+- `lib/competitive-visual.mjs`
+- `scripts/check-competitive-accessibility.test.mjs`
+- `scripts/check-competitive-localization.test.mjs`
+- `scripts/check-competitive-performance.test.mjs`
+- `scripts/check-competitive-visual.test.mjs`
+
+#### Onboarding / UEA (20)
+- `lib/competitive-adapters.mjs`
+- `lib/competitive-discovery.mjs`
+- `lib/competitive-exception-desk.mjs`
+- `lib/competitive-onboarding-discovery.mjs`
+- `lib/competitive-onboarding-review.mjs`
+- `lib/competitive-onboarding-store.mjs`
+- `lib/competitive-onboarding.mjs`
+- `lib/competitive-selectors.mjs`
+- `lib/onboarding/permission-guard.mjs`
+- `scripts/check-competitive-discovery-live.test.mjs`
+- `scripts/check-competitive-discovery.test.mjs`
+- `scripts/check-competitive-exception-desk.test.mjs`
+- `scripts/check-competitive-legacy-onboarding.test.mjs`
+- `scripts/check-competitive-onboarding-expiry.test.mjs`
+- `scripts/check-competitive-onboarding-review.test.mjs`
+- `scripts/check-competitive-onboarding.test.mjs`
+- `scripts/check-competitive-selectors.test.mjs`
+- `scripts/discover-site.mjs`
+- `tests/competitive-exploratory-onboarding-discovery.spec.mjs`
+- `tests/competitive-exploratory-onboarding.spec.mjs`
+
+#### Execution / ECJA / APQA (8)
+- `lib/competitive-coverage.mjs`
+- `lib/competitive-finance.mjs`
+- `lib/competitive-journeys.mjs`
+- `scripts/check-competitive-coverage.test.mjs`
+- `scripts/check-sandbox.mjs`
+- `tests/competitive-exploratory-orders.spec.mjs`
+- `tests/qbe-payment-plan.test.mjs`
+- `tests/sandbox.spec.ts`
+
+#### Reporting / RIE (15)
+- `lib/competitive-evidence.mjs`
+- `lib/competitive-exploratory-evidence.mjs`
+- `lib/competitive-handoff.mjs`
+- `lib/competitive-retest.mjs`
+- `lib/competitive-triage.mjs`
+- `scripts/check-competitive-evidence.test.mjs`
+- `scripts/check-competitive-triage-holdout.test.mjs`
+- `scripts/check-competitive-triage.test.mjs`
+- `scripts/client-report.mjs`
+- `tests/competitive-exploratory-evidence.spec.mjs`
+- `tests/competitive-exploratory-handoff.spec.mjs`
+- `tests/competitive-exploratory-retest-browser.spec.mjs`
+- `tests/competitive-exploratory-retest-dashboard.spec.mjs`
+- `tests/competitive-exploratory-retest.spec.mjs`
+- `triage.mjs`
+
+#### Monitoring / QBE (2)
+- `lib/competitive-monitoring.mjs`
+- `tests/competitive-exploratory-monitoring.spec.mjs`
+
+Next: inspect actual source and tests in each group against canonical acceptance IDs; no duplicate implementation until semantic review. Preserve all original criteria. Integrated statuses remain unverified.
