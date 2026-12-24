@@ -508,3 +508,21 @@ Decisions record declared operator label, timestamp and draft revision; operator
 ## Remaining reconciliation
 
 Audit all remaining branches and CI logs; map competitive/legacy/report/CP IDs to canonical implementation owners while retaining distinct acceptance criteria. Verify all 121 assertions and the exact integrated commit. This baseline is not an exhaustive audit; no source is deleted or replaced.
+
+## Reconciliation tranche 1 — live GitHub CI verification (2026-12-24)
+
+Compared integration/qa-unified-20261222 against design/qa-competitive-advantage: diverged, competitive ahead 344 / behind 80, 167 changed files; integration base a93e10f9fb6cc7de15c367dc1a19120f0a1d40fa, merge base dead6dbab373bf4fe183007859336e487559aacb. No integrated PASS inferred.
+
+| Acceptance ID (competitive namespace) | Tested commit | Verified completed successful run | Scope / remaining gate |
+|---|---|---|---|
+| TB-016 | 476129c1d7632c46de7bb050d2ab5118b931258f | 51267102663 | Exploratory persistence and Chromium; visual PDF review open |
+| TB-017 | d5f913ddfbb6156971dbc1a1b03ced39061e5cef | 51267576021 | Handoff drafts; human redaction review |
+| TB-018 | 074e2e5135af8ad1aa5aa5272b479b138bfbb99f | 51268088691 | Synthetic retest; visual PDF and real pilot open |
+| TB-019 | 36f55d26275e4f6f052a7894fb302a5c21869a55 | 51268586793 | Monitoring simulation only; no active scheduler |
+| TB-020 | 164436f0c15ff4ac00171810f768a6e7c6f1ffe8 | 51269252708 | Synthetic benchmark; operator time and holdout open |
+| TB-021 | 065d812f0af9606e94d2c432d9a4591028652a77 | 51269844412 | Unified synthetic regression PASS; acceptance audit open; parallel run 51269844389 cancelled |
+| TB-022 | a3a9873cd1e19a049b9a7b0977132d8191a98248 | 51270681864 | Partial synthetic certification; parallel run 51270681735 cancelled |
+
+Run metadata retrieved by tested commit and push event; test counts and limitations are from existing certification documents, not freshly executed tests. All seven are branch-scoped evidence only. Preserve legacy TB namespace separately from competitive TB IDs. Do not equate competitive TB-015 localization with legacy TB-015 real customer pilot.
+
+Next audit task: retrieve TB-023 and TB-024 certification and exact CI runs, then map competitive changes against the integration base, retaining acceptance aliases; no new feature implementation before this reconciliation.
