@@ -732,3 +732,10 @@ Next: inspect actual source and tests in each group against canonical acceptance
 - `b3d33d57ba5f21ff26c573b7af08dd3110906032` enables TB-021 regression on isolated branch. New CI pending verification.
 - Selective integration, compatibility fixes, full regression and 20-order certification remain OPEN. No integrated PASS claimed.
 - Main, Canva renderer and CP-102 excluded.
+
+### Integration increment 002
+- `e9df450b`: ported commercial synthetic intake regression; report grammar assertions intentionally excluded from this increment.
+- `091f471`: wired intake regression into TB-021 CI.
+- new-engagement identical; guarded smoke runner retained; preflight and pilot-run differ and require compatibility verification.
+- Observed CI snapshot: [{"id":51851934486,"status":"queued","conclusion":null,"sha":"091f4713850a3b9da631dd5ad2634aa51951ded3"},{"id":51851930251,"status":"queued","conclusion":null,"sha":"e9df450b2389cf21ea5ecc95e1748efec7612410"},{"id":51851828812,"status":"in_progress","conclusion":null,"sha":"b3d33d57ba5f21ff26c573b7af08dd3110906032"}]
+- No new integrated PASS claimed; functional reconciliation remains open.
