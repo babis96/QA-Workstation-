@@ -170,6 +170,14 @@ try {
     assert.equal(JSON.parse(fs.readFileSync(path.join(dir,'combined-en/receipt.json'))).language,'en');
     assert.equal(await run([path.join(root,'scripts/client-report.mjs'),'results.json','Checkout Demo','invalid-lang','--lang=xx']),1);
     if(process.env.QA_PREMIUM_REPORT==='1'){
+      // Synthetic-only diagnostics survive an assertion failure so the actual physical PDF can be inspected.
+      if(process.env.QA_PREMIUM_DIAGNOSTICS){
+        fs.mkdirSync(process.env.QA_PREMIUM_DIAGNOSTICS,{recursive:true});
+        for(const [folder,lang] of [['combined','el'],['combined-en','en']]){
+          const filename='premium-'+lang+'.pdf';
+          fs.copyFileSync(path.join(dir,folder,filename),path.join(process.env.QA_PREMIUM_DIAGNOSTICS,filename));
+        }
+      }
       for(const [folder,lang] of [['combined','el'],['combined-en','en']]){
         const base=path.join(dir,folder), name='premium-'+lang;
         const receipt=JSON.parse(fs.readFileSync(path.join(base,'receipt.json')));

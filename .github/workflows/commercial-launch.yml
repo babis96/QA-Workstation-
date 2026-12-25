@@ -31,6 +31,15 @@ jobs:
         env:
           QA_PREMIUM_REPORT: ${{ github.ref_name == 'design/canva-premium-report' && '1' || '0' }}
           QA_CHECKOUT_EXPORT: ${{ runner.temp }}/synthetic-sample
+          QA_PREMIUM_DIAGNOSTICS: ${{ runner.temp }}/premium-v4-diagnostics
+      - name: Preserve failed synthetic premium PDF diagnostics
+        if: failure() && github.ref_name == 'design/canva-premium-report'
+        uses: actions/upload-artifact@v4
+        with:
+          name: premium-v4-failed-diagnostics
+          path: ${{ runner.temp }}/premium-v4-diagnostics
+          if-no-files-found: ignore
+          retention-days: 1
       - name: Verify sample exists
         run: test -s "$RUNNER_TEMP/synthetic-sample/report.pdf" && test -s "$RUNNER_TEMP/synthetic-sample/index.html"
       - name: Verify commercial report content
@@ -46,3 +55,4 @@ jobs:
           path: ${{ runner.temp }}/synthetic-sample
           if-no-files-found: error
           retention-days: 7
+

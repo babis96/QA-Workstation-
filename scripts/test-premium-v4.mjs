@@ -8,6 +8,7 @@ import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {renderPremium} from '../dashboard/premium-report.mjs';
 import {buildReportIntelligence} from '../dashboard/report-intelligence.mjs';
+import {verifyA4Dimensions} from './check-premium-pdf.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -113,4 +114,21 @@ test('actual pricing evidence remains reflected; no false NOT TESTED for a measu
  assert.match(html,/tax-case · VAT/);
  assert.match(html,/2\.00<\/td><td class="num ">2\.00<\/td><td class="num ">1\.99/);
  assert.doesNotMatch(html,/<td class="">VAT<\/td>/);
+});
+
+test('A4 gate accepts Chromium actual 594.96 × 841.92 points, rejects Letter and landscape',()=>{
+ verifyA4Dimensions('Page size:       594.96 x 841.92 pts (A4)');
+ verifyA4Dimensions('Page size:       595.28 x 841.89 pts (A4)');
+ assert.throws(()=>verifyA4Dimensions('Page size:       612 x 792 pts (letter)'));
+ assert.throws(()=>verifyA4Dimensions('Page size:       841.89 x 595.28 pts (A4)'));
+ assert.throws(()=>verifyA4Dimensions('Pages:           9'));
+});
+test('actual Playwright visibility failure is rendered as recorded, not invented',()=>{
+ const {data}=fixture();
+ const failure=data.failures.find(f=>f.error.includes('CHECKOUT-ENTRY'));
+ failure.error='Error: CHECKOUT-ENTRY · λείπει η είσοδος checkout\nExpected: visible\nReceived: hidden\nCall log: PRIVATE_LOG_MARKER';
+ const group=buildReportIntelligence(data,'en').groups.find(g=>g.code==='CHECKOUT-ENTRY');
+ assert.ok(group.cases.some(c=>c.actual==='Hidden'));
+ assert.ok(group.cases.some(c=>c.actual==='Visibility not confirmed'));
+ assert.doesNotMatch(renderPremium(data,'en'),/PRIVATE_LOG_MARKER/);
 });

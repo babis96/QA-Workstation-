@@ -4,12 +4,19 @@ import path from 'node:path';
 import os from 'node:os';
 import {execFileSync} from 'node:child_process';
 const run=(bin,args)=>execFileSync(bin,args,{encoding:'utf8',maxBuffer:24*1024*1024});
-// Independent checks on the actual printed PDF, rather than its HTML alone.
+// Chromium rounds CSS millimetres to device units before writing the PDF.
+export function verifyA4Dimensions(info){
+ const size=/^Page size:\s+([\d.]+) x ([\d.]+) pts/m.exec(info);
+ assert.ok(size,'Missing PDF page dimensions');
+ const [width,height]=size.slice(1).map(Number);
+ assert.ok(Math.abs(width-210/25.4*72)<=1&&Math.abs(height-297/25.4*72)<=1,'Not A4: '+width+' x '+height+' pt');
+}
+ // Independent checks on the actual printed PDF, rather than its HTML alone.
 export function checkPremiumPdf(pdf,lang,{visualDirectory}={}){
  const info=run('pdfinfo',[pdf]);
  const pages=Number(/^Pages:\s+(\d+)/m.exec(info)?.[1]);
  assert.ok(pages>=8&&pages<=12,'Premium V4 physical page count: '+pages);
- assert.match(info,/Page size:\s+595(?:\.\d+)? x 84[12](?:\.\d+)? pts/);
+ verifyA4Dimensions(info);
  const fonts=run('pdffonts',[pdf]);
  const noto=fonts.split('\n').slice(2).filter(l=>l.trim()&&l.includes('NotoSans'));
  assert.ok(noto.length,'Noto Sans must be present');
@@ -31,7 +38,7 @@ export function checkPremiumPdf(pdf,lang,{visualDirectory}={}){
  assert.match(imageListing,/image\s+640\s+320\b/,'Original browser evidence unavailable');
  const bbox=run('pdftotext',['-bbox',pdf,'-']);
  let words=0;
- for(const m of bbox.matchAll(/<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)"/g)){
+ for(const m of bbox.matchAll(/<word xMin="(-?[\d.]+)" yMin="(-?[\d.]+)" xMax="(-?[\d.]+)" yMax="(-?[\d.]+)"/g)){
   words++;
   const [x0,y0,x1,y1]=m.slice(1).map(Number);
   assert.ok(x0>=37&&x1<=559&&y0>=0&&y1<=843,'Printed text out of safe bounds: '+m[0]);
