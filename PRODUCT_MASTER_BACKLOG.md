@@ -786,3 +786,8 @@ Next: inspect actual source and tests in each group against canonical acceptance
 ### Integration increment 011
 - Latest completed CI 51853525822: 153 pass, zero fail; 51853837074 and catalog CI still running at retrieval.
 - aa953f2 adds positive/negative policy controls for T112, T113, T117, T119, T120 and ledger zero-false-coverage assertion. These are partial controls, not end-to-end case certification. T118 browser fixture pending CI. T114–116 and T121 full fixtures remain open; T119 redaction and T120 actual mixed-evidence export rejection still required.
+
+### Integration increment 012
+- CI 51853732974 and 51853717653 completed success, 153 pass / zero fail each. Newer security CI still running at retrieval.
+- 5c9fba3 adds three real Chromium loopback HTTP stop fixtures for T115/T116, positive healthy GET and negative 429/401/403, zero subsequent server hits including retry attempts. CI pending. Host-wide stop and BLOCKED classification remain unverified; browser-context stop only.
+- Existing client scheduler has reservation admission but no durable queued cancellation interface in inspected implementation. T121, DNS isolation, secret redaction and mixed-evidence export remain open. No full ECJA case certification claimed.
