@@ -100,14 +100,3 @@ li{margin:4px 0;orphans:2;widows:2}
 }
 
 .finding:not(:has(.evidence)),.finding .panels,.finding-head{break-inside:avoid}
-/* A true full-bleed cover needs a zero-inline-margin first page. Negative
-   margins alone are clipped by Chromium at the physical page content box. */
-@page:first {
- margin-left:0; margin-right:0;
- @bottom-left {margin-left:15mm}
- @bottom-right {margin-right:15mm}
-}
-@media print{
- .hero{margin-inline:0;padding-inline:15mm}
- .cover-content{padding-inline:15mm}
-}

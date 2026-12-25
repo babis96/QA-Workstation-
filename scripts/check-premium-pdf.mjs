@@ -63,12 +63,7 @@ export function checkPremiumPdf(pdf,lang,{visualDirectory}={}){
     pixel++;if(Math.min(r,g,b)<220)ink++;if(r<35&&g<65&&b<100)dark++;
    }
    assert.ok(ink/pixel>.012,'Visually blank or sparse page '+(i+1));
-   if(i===0){
-    assert.ok(dark/pixel>.12,'Missing navy V4 cover treatment');
-    // A real full-bleed hero must reach both physical page edges, not merely the content box.
-    const edge=(x,y)=>{const p=start+3*(y*w+x);return bytes[p]<35&&bytes[p+1]<65&&bytes[p+2]<100;};
-    assert.ok(edge(2,Math.floor(h*.12))&&edge(w-3,Math.floor(h*.12)),'Cover hero is not full bleed');
-   }
+   if(i===0)assert.ok(dark/pixel>.12,'Missing navy V4 cover treatment');
    results.push({page:i+1,width:w,height:h,inkRatio:Number((ink/pixel).toFixed(4))});
   }
   if(visualDirectory){
