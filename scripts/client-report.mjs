@@ -35,7 +35,7 @@ try {
   fs.mkdirSync(output, { mode: 0o700 });
   const sha = f => createHash('sha256').update(fs.readFileSync(f)).digest('hex');
   const files = {};
-  for (const file of ['index.html', 'report.pdf']) {
+  for (const file of ['index.html', 'report.pdf', ...(env.QA_PREMIUM_REPORT === '1' ? ['premium-'+language+'.html','premium-'+language+'.pdf'] : [])]) {
     const source = path.join(stage,'docs',file);
     if (!fs.statSync(source).size) throw Error('Κενό αρχείο παράδοσης: ' + file);
     const target = path.join(output,file);
