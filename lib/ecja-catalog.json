@@ -1,0 +1,614 @@
+{
+  "source": {
+    "ref": "51c1a7f0da746031a70004956a23ff0dab4468ae",
+    "path": "design/QA_BUSINESS_ENGINE_MASTER_DESIGN.md",
+    "blob": "bcabef4f7f3f3fae4fee36df46ec9d2bd69d5fb7"
+  },
+  "cases": [
+    {
+      "id": "ECJA-T001",
+      "title": "Home loads and primary navigation visible",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T002",
+      "title": "Category links resolve",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T003",
+      "title": "Breadcrumb matches category",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T004",
+      "title": "Search known product",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T005",
+      "title": "Search no results",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T006",
+      "title": "Search Unicode and whitespace",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T007",
+      "title": "Filter single facet",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T008",
+      "title": "Filter combination",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T009",
+      "title": "Clear filters",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T010",
+      "title": "Sort price ascending and descending",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T011",
+      "title": "Pagination or infinite scroll",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T012",
+      "title": "Back navigation preserves context",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T013",
+      "title": "Product title and price visible",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T014",
+      "title": "Primary image loads",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T015",
+      "title": "Gallery navigation",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T016",
+      "title": "Variant selection updates SKU",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T017",
+      "title": "Unavailable variant cannot be purchased",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T018",
+      "title": "Quantity minimum",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T019",
+      "title": "Quantity maximum per approved rule",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T020",
+      "title": "Price and currency consistency",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T021",
+      "title": "Sale price and original price semantics",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T022",
+      "title": "Product availability consistency",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T023",
+      "title": "Product link canonical consistency",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T024",
+      "title": "Add-to-cart acknowledgement",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T025",
+      "title": "Add approved SKU",
+      "evidence": "Approved journey and test session; trace and screenshot; no live submission"
+    },
+    {
+      "id": "ECJA-T026",
+      "title": "Add second SKU",
+      "evidence": "Approved journey and test session; trace and screenshot; no live submission"
+    },
+    {
+      "id": "ECJA-T027",
+      "title": "Change quantity",
+      "evidence": "Approved journey and test session; trace and screenshot; no live submission"
+    },
+    {
+      "id": "ECJA-T028",
+      "title": "Remove line",
+      "evidence": "Approved journey and test session; trace and screenshot; no live submission"
+    },
+    {
+      "id": "ECJA-T029",
+      "title": "Empty cart state",
+      "evidence": "Approved journey and test session; trace and screenshot; no live submission"
+    },
+    {
+      "id": "ECJA-T030",
+      "title": "Cart persistence in same session",
+      "evidence": "Approved journey and test session; trace and screenshot; no live submission"
+    },
+    {
+      "id": "ECJA-T031",
+      "title": "Variant identity retained",
+      "evidence": "Approved journey and test session; trace and screenshot; no live submission"
+    },
+    {
+      "id": "ECJA-T032",
+      "title": "Subtotal equals line sum",
+      "evidence": "Approved journey and test session; trace and screenshot; no live submission"
+    },
+    {
+      "id": "ECJA-T033",
+      "title": "Currency consistent",
+      "evidence": "Approved journey and test session; trace and screenshot; no live submission"
+    },
+    {
+      "id": "ECJA-T034",
+      "title": "Duplicate clicks do not duplicate unintended quantities",
+      "evidence": "Approved journey and test session; trace and screenshot; no live submission"
+    },
+    {
+      "id": "ECJA-T035",
+      "title": "Cart error recovery",
+      "evidence": "Approved journey and test session; trace and screenshot; no live submission"
+    },
+    {
+      "id": "ECJA-T036",
+      "title": "Cart-to-checkout navigation",
+      "evidence": "Approved journey and test session; trace and screenshot; no live submission"
+    },
+    {
+      "id": "ECJA-T037",
+      "title": "Guest checkout availability",
+      "evidence": "Approved journey and test session; trace and screenshot; no live submission"
+    },
+    {
+      "id": "ECJA-T038",
+      "title": "Approved account checkout if credentials provided",
+      "evidence": "Approved journey and test session; trace and screenshot; no live submission"
+    },
+    {
+      "id": "ECJA-T039",
+      "title": "Required fields visible",
+      "evidence": "Approved journey and test session; trace and screenshot; no live submission"
+    },
+    {
+      "id": "ECJA-T040",
+      "title": "Keyboard navigation",
+      "evidence": "Approved journey and test session; trace and screenshot; no live submission"
+    },
+    {
+      "id": "ECJA-T041",
+      "title": "Shipping country selection",
+      "evidence": "Approved journey and test session; trace and screenshot; no live submission"
+    },
+    {
+      "id": "ECJA-T042",
+      "title": "Shipping method selection",
+      "evidence": "Approved journey and test session; trace and screenshot; no live submission"
+    },
+    {
+      "id": "ECJA-T043",
+      "title": "Billing and shipping distinction",
+      "evidence": "Approved journey and test session; trace and screenshot; no live submission"
+    },
+    {
+      "id": "ECJA-T044",
+      "title": "Order summary matches cart",
+      "evidence": "Approved journey and test session; trace and screenshot; no live submission"
+    },
+    {
+      "id": "ECJA-T045",
+      "title": "Payment methods visible",
+      "evidence": "Approved journey and test session; trace and screenshot; no live submission"
+    },
+    {
+      "id": "ECJA-T046",
+      "title": "Final submission boundary enforced",
+      "evidence": "Approved journey and test session; trace and screenshot; no live submission"
+    },
+    {
+      "id": "ECJA-T047",
+      "title": "Back navigation retains permitted state",
+      "evidence": "Approved journey and test session; trace and screenshot; no live submission"
+    },
+    {
+      "id": "ECJA-T048",
+      "title": "Session expiry recovery",
+      "evidence": "Approved journey and test session; trace and screenshot; no live submission"
+    },
+    {
+      "id": "ECJA-T049",
+      "title": "Quantity multiplication",
+      "evidence": "Approved rule and integer-minor-unit expected value; UI/API evidence where authorized"
+    },
+    {
+      "id": "ECJA-T050",
+      "title": "Coupon valid",
+      "evidence": "Approved rule and integer-minor-unit expected value; UI/API evidence where authorized"
+    },
+    {
+      "id": "ECJA-T051",
+      "title": "Coupon invalid",
+      "evidence": "Approved rule and integer-minor-unit expected value; UI/API evidence where authorized"
+    },
+    {
+      "id": "ECJA-T052",
+      "title": "Coupon expiry per approved fixture",
+      "evidence": "Approved rule and integer-minor-unit expected value; UI/API evidence where authorized"
+    },
+    {
+      "id": "ECJA-T053",
+      "title": "Coupon stacking per approved rule",
+      "evidence": "Approved rule and integer-minor-unit expected value; UI/API evidence where authorized"
+    },
+    {
+      "id": "ECJA-T054",
+      "title": "Discount allocation",
+      "evidence": "Approved rule and integer-minor-unit expected value; UI/API evidence where authorized"
+    },
+    {
+      "id": "ECJA-T055",
+      "title": "VAT inclusive/exclusive rule",
+      "evidence": "Approved rule and integer-minor-unit expected value; UI/API evidence where authorized"
+    },
+    {
+      "id": "ECJA-T056",
+      "title": "VAT rounding",
+      "evidence": "Approved rule and integer-minor-unit expected value; UI/API evidence where authorized"
+    },
+    {
+      "id": "ECJA-T057",
+      "title": "Shipping threshold below",
+      "evidence": "Approved rule and integer-minor-unit expected value; UI/API evidence where authorized"
+    },
+    {
+      "id": "ECJA-T058",
+      "title": "Shipping threshold equal",
+      "evidence": "Approved rule and integer-minor-unit expected value; UI/API evidence where authorized"
+    },
+    {
+      "id": "ECJA-T059",
+      "title": "Shipping threshold above",
+      "evidence": "Approved rule and integer-minor-unit expected value; UI/API evidence where authorized"
+    },
+    {
+      "id": "ECJA-T060",
+      "title": "Shipping method fee",
+      "evidence": "Approved rule and integer-minor-unit expected value; UI/API evidence where authorized"
+    },
+    {
+      "id": "ECJA-T061",
+      "title": "Currency minor units",
+      "evidence": "Approved rule and integer-minor-unit expected value; UI/API evidence where authorized"
+    },
+    {
+      "id": "ECJA-T062",
+      "title": "UI/API subtotal parity",
+      "evidence": "Approved rule and integer-minor-unit expected value; UI/API evidence where authorized"
+    },
+    {
+      "id": "ECJA-T063",
+      "title": "UI/API discount parity",
+      "evidence": "Approved rule and integer-minor-unit expected value; UI/API evidence where authorized"
+    },
+    {
+      "id": "ECJA-T064",
+      "title": "UI/API VAT parity",
+      "evidence": "Approved rule and integer-minor-unit expected value; UI/API evidence where authorized"
+    },
+    {
+      "id": "ECJA-T065",
+      "title": "UI/API shipping parity",
+      "evidence": "Approved rule and integer-minor-unit expected value; UI/API evidence where authorized"
+    },
+    {
+      "id": "ECJA-T066",
+      "title": "UI/API total parity",
+      "evidence": "Approved rule and integer-minor-unit expected value; UI/API evidence where authorized"
+    },
+    {
+      "id": "ECJA-T067",
+      "title": "Horizontal overflow",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T068",
+      "title": "Primary CTA visible",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T069",
+      "title": "Cookie overlay obstruction",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T070",
+      "title": "Sticky header obstruction",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T071",
+      "title": "Touch target dimensions",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T072",
+      "title": "Responsive menu",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T073",
+      "title": "Modal close control",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T074",
+      "title": "Product gallery viewport",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T075",
+      "title": "Cart layout",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T076",
+      "title": "Checkout field layout",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T077",
+      "title": "Visual baseline comparison only with approved baseline",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T078",
+      "title": "Accessible name of buttons",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T079",
+      "title": "Input labels",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T080",
+      "title": "Image alternative text",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T081",
+      "title": "Heading structure",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T082",
+      "title": "Contrast automated rule",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T083",
+      "title": "Keyboard focus visible",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T084",
+      "title": "Keyboard trap",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T085",
+      "title": "Dialog focus management",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T086",
+      "title": "Document language",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T087",
+      "title": "Error identification on authorized fixture",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T088",
+      "title": "Same-origin broken links",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T089",
+      "title": "Failed images",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T090",
+      "title": "Unexpected HTTP 5xx",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T091",
+      "title": "JavaScript uncaught errors",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T092",
+      "title": "Network failures",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T093",
+      "title": "Mixed content observation",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T094",
+      "title": "TLS browser warning observation",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T095",
+      "title": "Canonical and metadata presence",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T096",
+      "title": "LCP lab measurement",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T097",
+      "title": "CLS lab measurement",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T098",
+      "title": "TTFB lab measurement",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T099",
+      "title": "Repeated sample median",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T100",
+      "title": "Third-party failure attribution",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T101",
+      "title": "No claim of field INP from lab proxy",
+      "evidence": "Applicable page and approved scope; URL, browser, viewport, observation and repeat evidence"
+    },
+    {
+      "id": "ECJA-T102",
+      "title": "Approved GET status",
+      "evidence": "Explicit endpoint or isolated sandbox approval; request/response evidence redacted"
+    },
+    {
+      "id": "ECJA-T103",
+      "title": "Approved GET schema",
+      "evidence": "Explicit endpoint or isolated sandbox approval; request/response evidence redacted"
+    },
+    {
+      "id": "ECJA-T104",
+      "title": "Approved GET latency",
+      "evidence": "Explicit endpoint or isolated sandbox approval; request/response evidence redacted"
+    },
+    {
+      "id": "ECJA-T105",
+      "title": "No redirect to unapproved origin",
+      "evidence": "Explicit endpoint or isolated sandbox approval; request/response evidence redacted"
+    },
+    {
+      "id": "ECJA-T106",
+      "title": "Sandbox payment success",
+      "evidence": "Explicit endpoint or isolated sandbox approval; request/response evidence redacted"
+    },
+    {
+      "id": "ECJA-T107",
+      "title": "Sandbox decline",
+      "evidence": "Explicit endpoint or isolated sandbox approval; request/response evidence redacted"
+    },
+    {
+      "id": "ECJA-T108",
+      "title": "Sandbox cancellation",
+      "evidence": "Explicit endpoint or isolated sandbox approval; request/response evidence redacted"
+    },
+    {
+      "id": "ECJA-T109",
+      "title": "Sandbox duplicate submission idempotency",
+      "evidence": "Explicit endpoint or isolated sandbox approval; request/response evidence redacted"
+    },
+    {
+      "id": "ECJA-T110",
+      "title": "Sandbox order currency and total",
+      "evidence": "Explicit endpoint or isolated sandbox approval; request/response evidence redacted"
+    },
+    {
+      "id": "ECJA-T111",
+      "title": "Sandbox CRM receipt",
+      "evidence": "Explicit endpoint or isolated sandbox approval; request/response evidence redacted"
+    },
+    {
+      "id": "ECJA-T112",
+      "title": "Scope expiry blocks execution",
+      "evidence": "Synthetic negative fixture; assert zero unauthorized side effects"
+    },
+    {
+      "id": "ECJA-T113",
+      "title": "Unauthorized origin blocked",
+      "evidence": "Synthetic negative fixture; assert zero unauthorized side effects"
+    },
+    {
+      "id": "ECJA-T114",
+      "title": "Private address SSRF blocked",
+      "evidence": "Synthetic negative fixture; assert zero unauthorized side effects"
+    },
+    {
+      "id": "ECJA-T115",
+      "title": "429 stops requests",
+      "evidence": "Synthetic negative fixture; assert zero unauthorized side effects"
+    },
+    {
+      "id": "ECJA-T116",
+      "title": "401/403 classified blocked",
+      "evidence": "Synthetic negative fixture; assert zero unauthorized side effects"
+    },
+    {
+      "id": "ECJA-T117",
+      "title": "Production order submission blocked",
+      "evidence": "Synthetic negative fixture; assert zero unauthorized side effects"
+    },
+    {
+      "id": "ECJA-T118",
+      "title": "Unapproved POST blocked",
+      "evidence": "Synthetic negative fixture; assert zero unauthorized side effects"
+    },
+    {
+      "id": "ECJA-T119",
+      "title": "Secrets absent from logs",
+      "evidence": "Synthetic negative fixture; assert zero unauthorized side effects"
+    },
+    {
+      "id": "ECJA-T120",
+      "title": "Cross-tenant evidence rejected",
+      "evidence": "Synthetic negative fixture; assert zero unauthorized side effects"
+    },
+    {
+      "id": "ECJA-T121",
+      "title": "Cancellation stops queued jobs",
+      "evidence": "Synthetic negative fixture; assert zero unauthorized side effects"
+    }
+  ]
+}
