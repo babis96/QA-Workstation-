@@ -34,3 +34,14 @@ tr{break-inside:avoid}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--navy);color:white;padding:16px;font:13.33px/1.425 "Anonymous Pro",monospace}
 @media screen{.premium-page{margin:16px auto;box-shadow:0 2px 12px #0002}}
 @media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.premium-page{margin:0;box-shadow:none}}
+
+.score-ruler{height:16px;background:#ffffff30;border-radius:4px;margin:24px 0;overflow:hidden}
+.score-ruler span{display:block;height:100%;background:#E3B23C}
+.donut{width:160px;height:160px;border-radius:50%;background:conic-gradient(var(--pass) var(--pct),var(--surface) 0);display:grid;place-items:center;margin:20px auto}
+.donut strong{display:grid;place-items:center;width:96px;height:96px;border-radius:50%;background:var(--paper);font-size:28px}
+td.pass,td.fail,td.skip{font-weight:bold;text-align:center}
+td.flaky{background:var(--warningTint);text-align:center}
+.kpi-grid .card{min-width:0;padding:12px}
+.kpi-value{overflow-wrap:normal;font-size:30px}
+.premium-page{min-height:296mm}
+.bug{break-inside:auto}
