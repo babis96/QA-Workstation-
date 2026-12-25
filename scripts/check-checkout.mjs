@@ -184,6 +184,17 @@ try {
         assert.ok(await page.evaluate(()=>[...document.querySelectorAll('.premium-page')].every(e=>e.scrollWidth<=e.clientWidth+1)));
         await page.locator('.premium-page').first().screenshot({path:path.join(base,'premium-cover.png')});
         const text=execFileSync('pdftotext',[path.join(base,name+'.pdf'),'-'],{encoding:'utf8'});
+        const pdf=path.join(base,name+'.pdf');
+        const info=execFileSync('pdfinfo',[pdf],{encoding:'utf8'});
+        const pages=Number(/^Pages:\s+(\d+)/m.exec(info)?.[1]);
+        assert.ok(pages>=8&&pages<=12,'Clean edition page count: '+pages);
+        const fonts=execFileSync('pdffonts',[pdf],{encoding:'utf8'});
+        assert.match(fonts,/NotoSans/);
+        assert.ok(fonts.split('\n').slice(2).filter(l=>l.trim()&&l.includes('NotoSans')).every(l=>/\byes\s+(?:yes|no)\s+(?:yes|no)\s+\d+\s+\d+\s*$/.test(l)),fonts);
+        const physical=text.split('\f').filter(p=>p.trim());
+        assert.equal(physical.length,pages);
+        assert.ok(physical.slice(1,-1).every(p=>p.trim().length>=100),'Sparse interior page');
+        console.log('PREMIUM-V3 '+lang+' pages='+pages+'; Noto Sans embedded; no sparse interior text pages');
         assert.match(text,/29%/);
         assert.match(text,/Wrong size in cart/);
         assert.match(text,/SYNTHETIC DEMO/);
