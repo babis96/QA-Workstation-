@@ -757,3 +757,8 @@ Next: inspect actual source and tests in each group against canonical acceptance
 - CI 51852038573, 51852157914, 51852242342 completed successfully. Latest logs: 147 unit PASS, 0 fail; reserved HEAD accepted and exhausted/unreserved denied; browser suites 16, 8, 15, 44 passed.
 - `98bbf31`: real Chromium two-loopback-origin and redirect escape regression, service workers blocked, forbidden server hit count asserted zero. New CI pending.
 - Browser routing remains defense in depth, not OS-level isolation. External pilot remains blocked. No 20-order or external release certification claimed.
+
+### Integration increment 006 — TB024 verified
+- CI 51852242342 at 5dcae1077e3fb50cb3552cb656b263382eeee965: inspected individual job log lines for TB024 fixture orders 1–20; all twenty distinct cases marked passed. TB024 synthetic fixture acceptance PASS at this exact checkpoint.
+- Scope: local API fault/retest fixtures, offline PDF, SHA-256 receipt, tenant isolation, approval, delivery record and budget denial. Not real customer orders or full live storefront validation.
+- CI 51852908202 at 98bbf31 observed in progress, six setup steps successful; new Chromium egress test not yet certified. External execution remains blocked.
