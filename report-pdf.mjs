@@ -1,3 +1,4 @@
+import { verifyPremiumPage } from './dashboard/premium-quality-gate.mjs';
 import { createRequire } from 'module';
 import fs from 'fs';
 import path from 'path';
@@ -32,7 +33,8 @@ if (process.env.QA_PREMIUM_REPORT === '1') {
         await p.goto('file://' + path.resolve('docs/premium-'+lang+'.html'));
         if (await p.locator('.premium-page').count() !== 17) throw Error('Incomplete premium report');
         await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(img=>img.decode()));});
-        await p.pdf({path:'docs/premium-'+lang+'.pdf',format:'A4',printBackground:true,preferCSSPageSize:true});
+        await verifyPremiumPage(p,lang,process.env.QA_SYNTHETIC_DEMO==='1');
+        await p.pdf({path:'docs/premium-'+lang+'.pdf',format:'A4',printBackground:true,preferCSSPageSize:true,displayHeaderFooter:true,headerTemplate:'<span></span>',footerTemplate:'<div style="font:9px Arial;color:#4A5565;width:100%;text-align:right;padding-right:15mm"><span class="pageNumber"></span> / <span class="totalPages"></span></div>'});
       } finally { await p.close(); }
     }
   } finally { await premiumBrowser.close(); }
