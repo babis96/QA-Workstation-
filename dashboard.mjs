@@ -1,3 +1,4 @@
+import { renderPremium } from './dashboard/premium-report.mjs';
 import fs from 'fs';
 import { createHash } from 'node:crypto';
 if (!fs.existsSync('results.json')) { console.log('δεν υπάρχει results.json'); process.exit(1); }
@@ -169,6 +170,15 @@ const roadmap = [
   ]
 ];
 const data = { schemaVersion: 2, pricing, roadmap: client ? undefined : roadmap, roadmapEvidence: client ? undefined : {commit:'86898411ed69f3494ab2f3f213dedaa76eee570f', run:50445828075, crm:'Τοπικό sandbox CRM και read-only API: επαληθευμένα fixtures, όχι πραγματικός πάροχος'}, runKey, manual, client, coverage, errors: (r.errors || []).map(e => strip(e.message || e.stack || '').slice(0, 500)), history: hist, failures, warns: [...new Set(warns)], repo: process.env.GITHUB_REPOSITORY || '' };
+if (process.env.QA_PREMIUM_REPORT === '1') {
+  if (!client) throw Error('Premium report requires a single client');
+  const premium = ['el','en'].map(lang => [`docs/premium-${lang}.html`, renderPremium(data,lang)]);
+  for (const [file,body] of premium) {
+    const temp = file + '.' + process.pid + '.tmp';
+    try { fs.writeFileSync(temp,body,{flag:'wx',mode:0o600}); fs.renameSync(temp,file); }
+    finally { fs.rmSync(temp,{force:true}); }
+  }
+}
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
 const html = fs.readFileSync('dashboard.template.html', 'utf8').split('__DATA__').join(json);
 for (const [file, body] of [['docs/index.html', html], ['docs/history.json', JSON.stringify(hist)]]) {
