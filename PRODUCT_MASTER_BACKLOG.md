@@ -796,3 +796,8 @@ Next: inspect actual source and tests in each group against canonical acceptance
 - CI 51853837074 completed success, 155 pass zero fail; actual T118 Chromium POST regression passed. HTTP stop and security CI still running at retrieval.
 - 424dc7a adds durable cancelRecurring and recurringState to existing SQLite recurring queue; BEGIN IMMEDIATE serializes cancellation against existing claimRecurring; cancellation only before current due claim; suspension cannot overwrite cancelled state. Existing scheduler due/claim filters already exclude cancelled jobs. No schema change.
 - 2988226 adds restart persistence, tenant isolation, duplicate claim denial and eight independent-process cancel/claim races. CI pending. No claim of stopping already claimed jobs or complete T121 end-to-end certification.
+
+### Integration increment 014
+- CI 51853837074: 155 pass zero fail; 51853824130: 154 pass zero fail. Cancellation CI 51854152711 and 51854166800 still running at retrieval.
+- dd89029 adds real scheduler subprocess cancellation fixture with persistent SQLite state, due positive control, IDLE after cancellation and zero loopback requests. CI pending; no full T121 certification yet.
+- T119/T120 inspection: privacy guard detects secret patterns and cross-client slug, but this alone does not certify trace redaction or mixed evidence export. Remain open.
