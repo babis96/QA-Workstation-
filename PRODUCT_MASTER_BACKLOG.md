@@ -767,3 +767,8 @@ Next: inspect actual source and tests in each group against canonical acceptance
 - CI 51852908202 job 160309709646 success: actual Chromium egress test passed, 148/148 unit PASS, all 20 TB024 orders individually passed at 98bbf31.
 - APQA-002/003, ECJA-004/005 partial hardening: `3462023` prevents online preflight when local validation errors or non-fixture warnings exist; `853d631` regression asserts zero HTTP hits with missing consent even under valid reservation. New CI pending; no full requirement closure claimed.
 - External execution remains blocked; OS isolation and actual customer pilot not certified.
+
+### Integration increment 008
+- CI 51853403344 and 51853408210 observed running; consent hardening not yet certified.
+- `7acbeec`: offline case binding in existing competitive-adapters.mjs for five adapters; candidates require review, missing capabilities blocked, no execution authority.
+- `cd6e475`: five regression cases each with 121 synthetic binding records, duplicate rejection and no authorization. These are synthetic records, not the normative ECJA 121-case catalog; actual catalog retrieval and mapping remain OPEN. CI pending.
