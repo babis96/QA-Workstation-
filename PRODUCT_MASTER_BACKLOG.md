@@ -791,3 +791,8 @@ Next: inspect actual source and tests in each group against canonical acceptance
 - CI 51853732974 and 51853717653 completed success, 153 pass / zero fail each. Newer security CI still running at retrieval.
 - 5c9fba3 adds three real Chromium loopback HTTP stop fixtures for T115/T116, positive healthy GET and negative 429/401/403, zero subsequent server hits including retry attempts. CI pending. Host-wide stop and BLOCKED classification remain unverified; browser-context stop only.
 - Existing client scheduler has reservation admission but no durable queued cancellation interface in inspected implementation. T121, DNS isolation, secret redaction and mixed-evidence export remain open. No full ECJA case certification claimed.
+
+### Integration increment 013
+- CI 51853837074 completed success, 155 pass zero fail; actual T118 Chromium POST regression passed. HTTP stop and security CI still running at retrieval.
+- 424dc7a adds durable cancelRecurring and recurringState to existing SQLite recurring queue; BEGIN IMMEDIATE serializes cancellation against existing claimRecurring; cancellation only before current due claim; suspension cannot overwrite cancelled state. Existing scheduler due/claim filters already exclude cancelled jobs. No schema change.
+- 2988226 adds restart persistence, tenant isolation, duplicate claim denial and eight independent-process cancel/claim races. CI pending. No claim of stopping already claimed jobs or complete T121 end-to-end certification.
