@@ -44,6 +44,14 @@ try {
     const fd = fs.openSync(target,'r+'); try { fs.fsyncSync(fd); } finally { fs.closeSync(fd); }
     files[file] = sha(target);
   }
+  if(env.QA_PREMIUM_REPORT==='1'){
+    const evidence='premium-technical-evidence.json';
+    const target=path.join(output,evidence);
+    fs.copyFileSync(path.join(stage,'docs',evidence),target,fs.constants.COPYFILE_EXCL);
+    fs.chmodSync(target,0o600);
+    const fd=fs.openSync(target,'r+');try{fs.fsyncSync(fd);}finally{fs.closeSync(fd);}
+    files[evidence]=sha(target);
+  }
   fs.writeFileSync(path.join(output,'receipt.json'), JSON.stringify({ version:1, site, language, run:sha(path.join(stage,'results.json')), files },null,2), {mode:0o600,flag:'wx'});
   if (exists(dest)) throw Error('Ο φάκελος παράδοσης υπάρχει ήδη.');
   // Same-filesystem directory rename publishes the completed package in one operation.
