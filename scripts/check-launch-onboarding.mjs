@@ -39,6 +39,12 @@ try {
  fs.writeFileSync(policyPath,JSON.stringify({storePath:path.join(root,'budget.sqlite'),scope:{tenantId:'synthetic-demo',orderId:'intake',runId:'preflight'},request:{requests:1,bytes:1024,costCents:0,freeVerified:true},limits:{requests:1,bytes:1024,active:1}}),{mode:0o600});
  process.env.QBE_LOCAL_POLICY=policyPath;
  try {
+   p.consent.customerConsented=false;
+   fs.writeFileSync(pilot,JSON.stringify(p));
+   assert.ok((await preflight(dir,{online:true})).errors.length>0);
+   assert.equal(hits,0,'missing consent must block even with valid reservation');
+   p.consent.customerConsented=true;
+   fs.writeFileSync(pilot,JSON.stringify(p));
    const reserved=await preflight(dir,{online:true});
    assert.deepEqual(reserved.errors,[]);
    assert.equal(hits,1);
