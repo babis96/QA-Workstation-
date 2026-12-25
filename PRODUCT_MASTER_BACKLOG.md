@@ -762,3 +762,8 @@ Next: inspect actual source and tests in each group against canonical acceptance
 - CI 51852242342 at 5dcae1077e3fb50cb3552cb656b263382eeee965: inspected individual job log lines for TB024 fixture orders 1–20; all twenty distinct cases marked passed. TB024 synthetic fixture acceptance PASS at this exact checkpoint.
 - Scope: local API fault/retest fixtures, offline PDF, SHA-256 receipt, tenant isolation, approval, delivery record and budget denial. Not real customer orders or full live storefront validation.
 - CI 51852908202 at 98bbf31 observed in progress, six setup steps successful; new Chromium egress test not yet certified. External execution remains blocked.
+
+### Integration increment 007
+- CI 51852908202 job 160309709646 success: actual Chromium egress test passed, 148/148 unit PASS, all 20 TB024 orders individually passed at 98bbf31.
+- APQA-002/003, ECJA-004/005 partial hardening: `3462023` prevents online preflight when local validation errors or non-fixture warnings exist; `853d631` regression asserts zero HTTP hits with missing consent even under valid reservation. New CI pending; no full requirement closure claimed.
+- External execution remains blocked; OS isolation and actual customer pilot not certified.
