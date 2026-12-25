@@ -739,3 +739,9 @@ Next: inspect actual source and tests in each group against canonical acceptance
 - new-engagement identical; guarded smoke runner retained; preflight and pilot-run differ and require compatibility verification.
 - Observed CI snapshot: [{"id":51851934486,"status":"queued","conclusion":null,"sha":"091f4713850a3b9da631dd5ad2634aa51951ded3"},{"id":51851930251,"status":"queued","conclusion":null,"sha":"e9df450b2389cf21ea5ecc95e1748efec7612410"},{"id":51851828812,"status":"in_progress","conclusion":null,"sha":"b3d33d57ba5f21ff26c573b7af08dd3110906032"}]
 - No new integrated PASS claimed; functional reconciliation remains open.
+
+### Integration increment 003
+- Full source comparison of preflight and pilot-run against launch: retain mandatory reservation, strict redirect/access denial, fixture restriction and browser egress blocker. No launch-only functional lines beyond weaker direct HTTP behavior.
+- `2d39c31`: adapted intake regression to require offline acceptance and deny online preflight without reservation policy. Positive reserved online path still needs verification.
+- CI 51851934486 observed running at competitive contracts step; no terminal logs or PASS yet.
+- Browser pilot egress guard remains an explicit release blocker.
