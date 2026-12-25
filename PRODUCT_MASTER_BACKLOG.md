@@ -777,3 +777,8 @@ Next: inspect actual source and tests in each group against canonical acceptance
 - Retrieved pinned normative ECJA catalogue from design/qa-business-engine 51c1a7f; exact first catalogue table sequence T001–T121 imported in 4a17cfe.
 - 0443ff4: offline plan for all 121 IDs, 21 provisional adapter capability mappings, coverage ledger with all cases blocked until case runner certification. No runner assigned or authorized; actual per-case positive/negative fixture binding remains OPEN.
 - d555f85: regression checks 121 exact IDs, blocked coverage and candidate not authorization. CI pending. Prior consent/adapter CI observed in progress, no new PASS claimed.
+
+### Integration increment 010
+- CI 51853403344 and 51853408210 success (148 unit pass each); 51853525822 success (153 unit pass, zero failures). Catalog CI still running at retrieval.
+- 1018252 preserves six exact ordered ECJA specification tables (726 rows, 121 unique IDs) from pinned design.
+- Added ECJA-T118 actual Chromium gateway fixture: GET positive control, POST denied, server observes zero POST. Pending CI; no case certification or external execution authority granted. Other case runner mappings remain open.
