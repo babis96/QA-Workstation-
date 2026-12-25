@@ -8,7 +8,8 @@ import {fileURLToPath} from 'node:url';
 import {scaffold} from './new-engagement.mjs';
 import {preflight,SELECTORS} from './preflight.mjs';
 const root=fs.mkdtempSync(path.join(os.tmpdir(),'qa-synthetic-'));
-const server=createServer((req,res)=>{res.writeHead(200,{'content-type':'text/html'});res.end('<title>Synthetic fixture</title>');});
+let hits=0;
+const server=createServer((req,res)=>{hits++;res.writeHead(200,{'content-type':'text/html'});res.end('<title>Synthetic fixture</title>');});
 try {
  await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
  const url='http://127.0.0.1:'+server.address().port;
@@ -33,6 +34,18 @@ try {
  assert.ok(checked.errors.some(e=>e.includes('QBE_RESERVATION_POLICY_REQUIRED')),'unreserved online preflight must fail closed');
  assert.equal(checked.warnings.length,1);
  assert.match(checked.warnings[0],/loopback/);
+ assert.equal(hits,0,'unreserved preflight must not contact fixture');
+ const policyPath=path.join(root,'reservation.json');
+ fs.writeFileSync(policyPath,JSON.stringify({storePath:path.join(root,'budget.sqlite'),scope:{tenantId:'synthetic-demo',orderId:'intake',runId:'preflight'},request:{requests:1,bytes:1024,costCents:0,freeVerified:true},limits:{requests:1,bytes:1024,active:1}}),{mode:0o600});
+ process.env.QBE_LOCAL_POLICY=policyPath;
+ try {
+   const reserved=await preflight(dir,{online:true});
+   assert.deepEqual(reserved.errors,[]);
+   assert.equal(hits,1);
+   const exhausted=await preflight(dir,{online:true});
+   assert.ok(exhausted.errors.some(e=>e.includes('QBE_RESERVATION_DENIED')));
+   assert.equal(hits,1,'exhausted budget must not contact fixture');
+ } finally { if(previousPolicy===undefined) delete process.env.QBE_LOCAL_POLICY; else process.env.QBE_LOCAL_POLICY=previousPolicy; }
  const runner=fileURLToPath(new URL('./pilot-run.mjs',import.meta.url));
  const denied=spawnSync(process.execPath,[runner,dir],{env:{...process.env,CI:'true'},encoding:'utf8'});
  assert.equal(denied.status,2);
@@ -42,5 +55,5 @@ try {
  assert.ok((await preflight(dir)).errors.some(e=>e.includes('παραγωγής')));
 
 
- console.log('PASS synthetic intake: no overwrite, TODO and consent rejection, unreserved online preflight denied, CI pilot denial, production rejection');
+ console.log('PASS synthetic intake: no overwrite, TODO and consent rejection, reserved HEAD accepted, exhausted and unreserved HEAD denied, CI pilot denial, production rejection');
 } finally {await new Promise(resolve=>server.close(resolve));fs.rmSync(root,{recursive:true,force:true});}
