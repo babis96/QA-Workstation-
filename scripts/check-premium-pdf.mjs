@@ -1,0 +1,70 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import {execFileSync} from 'node:child_process';
+const run=(bin,args)=>execFileSync(bin,args,{encoding:'utf8',maxBuffer:24*1024*1024});
+// Independent checks on the actual printed PDF, rather than its HTML alone.
+export function checkPremiumPdf(pdf,lang,{visualDirectory}={}){
+ const info=run('pdfinfo',[pdf]);
+ const pages=Number(/^Pages:\s+(\d+)/m.exec(info)?.[1]);
+ assert.ok(pages>=8&&pages<=12,'Premium V4 physical page count: '+pages);
+ assert.match(info,/Page size:\s+595(?:\.\d+)? x 84[12](?:\.\d+)? pts/);
+ const fonts=run('pdffonts',[pdf]);
+ const noto=fonts.split('\n').slice(2).filter(l=>l.trim()&&l.includes('NotoSans'));
+ assert.ok(noto.length,'Noto Sans must be present');
+ assert.ok(noto.every(l=>/\byes\s+(?:yes|no)\s+(?:yes|no)\s+\d+\s+\d+\s*$/.test(l)),fonts);
+ const extracted=run('pdftotext',['-layout',pdf,'-']);
+ const physical=extracted.split('\f').filter(p=>p.trim());
+ assert.equal(physical.length,pages);
+ for(let i=0;i<pages;i++){
+  const page=physical[i];
+  assert.ok(page.trim().length>=100,'Sparse physical page '+(i+1));
+  assert.match(page,new RegExp('(?:^|\\s)'+(i+1)+'\\s*/\\s*'+pages+'(?:\\s|$)'),'Missing dynamic page number: '+(i+1));
+  assert.match(page,/SYNTHETIC DEMO/,'Missing synthetic label on page '+(i+1));
+ }
+ assert.doesNotMatch(extracted,/expect\(locator\)|Call log:|EVIDENCE IMAGE SLOT|DESIGN SPECIFICATION/);
+ for(const phrase of ['29%','75%','Wrong size in cart','CART-VARIANT','M-001','E-001','23.98','24.00','-0.02','SYNTHETIC DEMO'])assert.ok(extracted.includes(phrase),phrase);
+ assert.ok(extracted.includes(lang==='en'?'Executive summary':'Εκτελεστική σύνοψη'));
+ if(lang==='en')assert.doesNotMatch(extracted,/\p{Script=Greek}/u);
+ const imageListing=run('pdfimages',['-list',pdf]);
+ assert.match(imageListing,/image\s+640\s+320\b/,'Original browser evidence unavailable');
+ const bbox=run('pdftotext',['-bbox',pdf,'-']);
+ let words=0;
+ for(const m of bbox.matchAll(/<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)"/g)){
+  words++;
+  const [x0,y0,x1,y1]=m.slice(1).map(Number);
+  assert.ok(x0>=37&&x1<=559&&y0>=0&&y1<=843,'Printed text out of safe bounds: '+m[0]);
+ }
+ assert.ok(words>150,'No extracted text geometry');
+ const temp=fs.mkdtempSync(path.join(os.tmpdir(),'premium-v4-visual-'));
+ const results=[];
+ try{
+  run('pdftoppm',['-r','60',pdf,path.join(temp,'p')]);
+  const images=fs.readdirSync(temp).filter(n=>n.endsWith('.ppm')).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+  assert.equal(images.length,pages);
+  for(const [i,name] of images.entries()){
+   const bytes=fs.readFileSync(path.join(temp,name));
+   const header=/^P6\s+(\d+)\s+(\d+)\s+255\s/.exec(bytes.subarray(0,100).toString('latin1'));
+   assert.ok(header,'Invalid PPM header');
+   const [w,h]=header.slice(1).map(Number), start=header[0].length;
+   assert.equal(bytes.length,start+w*h*3);
+   let dark=0,ink=0,pixel=0;
+   // Ignore header/footer and the white outside margin, then measure each physical page.
+   for(let y=Math.floor(h*.085);y<Math.floor(h*.91);y++)for(let x=Math.floor(w*.075);x<Math.floor(w*.925);x++){
+    const p=start+3*(y*w+x); const r=bytes[p],g=bytes[p+1],b=bytes[p+2];
+    pixel++;if(Math.min(r,g,b)<220)ink++;if(r<35&&g<65&&b<100)dark++;
+   }
+   assert.ok(ink/pixel>.012,'Visually blank or sparse page '+(i+1));
+   if(i===0)assert.ok(dark/pixel>.12,'Missing navy V4 cover treatment');
+   results.push({page:i+1,width:w,height:h,inkRatio:Number((ink/pixel).toFixed(4))});
+  }
+  if(visualDirectory){
+   fs.mkdirSync(visualDirectory,{recursive:true});
+   run('pdftoppm',['-r','110','-png',pdf,path.join(visualDirectory,'page')]);
+   fs.writeFileSync(path.join(visualDirectory,'visual-checks.json'),JSON.stringify({lang,pages,words,results},null,2));
+  }
+ }finally{fs.rmSync(temp,{recursive:true,force:true});}
+ console.log('PREMIUM-V4 '+lang+' pages='+pages+'; Noto Sans embedded; physical page numbers, image, text bounds and raster checks PASS');
+ return {pages,results};
+}

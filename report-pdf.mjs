@@ -34,8 +34,9 @@ if (process.env.QA_PREMIUM_REPORT === '1') {
         if (await p.locator('.premium-page').count() !== 17) throw Error('Incomplete premium report');
         await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(img=>img.decode()));});
         await verifyPremiumPage(p,lang,process.env.QA_SYNTHETIC_DEMO==='1');
-        await p.pdf({path:'docs/premium-'+lang+'.pdf',format:'A4',printBackground:true,preferCSSPageSize:true,displayHeaderFooter:true,headerTemplate:'<span></span>',footerTemplate:'<div style="font:9px Arial;color:#4A5565;width:100%;text-align:right;padding-right:15mm"><span class="pageNumber"></span> / <span class="totalPages"></span></div>'});
+        await p.pdf({path:'docs/premium-'+lang+'.pdf',format:'A4',printBackground:true,preferCSSPageSize:true,displayHeaderFooter:false});
       } finally { await p.close(); }
     }
   } finally { await premiumBrowser.close(); }
 }
+

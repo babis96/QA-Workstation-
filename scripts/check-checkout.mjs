@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { spawn, execFileSync } from 'node:child_process';
 import { chromium } from '@playwright/test';
 import { pathToFileURL } from 'node:url';
+import { checkPremiumPdf } from './check-premium-pdf.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 // Keep customer configuration and generated reports untouched.
 const dir = fs.mkdtempSync(path.join(root, '.qa-fixture-'));
@@ -55,6 +56,7 @@ async function run(args) {
   return new Promise((resolve, reject) => { proc.on('error', reject); proc.on('exit', resolve); });
 }
 try {
+  if(process.env.QA_PREMIUM_REPORT==='1')execFileSync(process.execPath,['--test',path.join(root,'scripts/test-premium-v4.mjs')],{stdio:'inherit'});
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   fs.mkdirSync(path.join(dir, 'tests'));
   for (const file of ['tests/checkout.spec.ts', 'tests/checkout-contract.ts', 'tests/helpers.ts', 'playwright.config.ts', 'dashboard.template.html']) {
@@ -177,29 +179,17 @@ try {
         }
         await page.goto(pathToFileURL(path.join(base,name+'.html')).href);
         assert.equal(await page.locator('.premium-page').count(),17);
+        assert.equal(await page.locator('body').getAttribute('data-premium-version'),'4');
         assert.equal(await page.locator('html').getAttribute('lang'),lang);
         assert.equal(await page.locator('.evidence img').count(),1);
         await page.locator('.evidence img').evaluate(img=>img.decode());
+        assert.equal(await page.locator('.evidence img').evaluate(img=>img.naturalWidth),640);
+        assert.equal(await page.locator('.evidence img').evaluate(img=>img.naturalHeight),320);
         await page.setViewportSize({width:900,height:1200});
         assert.ok(await page.evaluate(()=>[...document.querySelectorAll('.premium-page')].every(e=>e.scrollWidth<=e.clientWidth+1)));
         await page.locator('.premium-page').first().screenshot({path:path.join(base,'premium-cover.png')});
-        const text=execFileSync('pdftotext',[path.join(base,name+'.pdf'),'-'],{encoding:'utf8'});
         const pdf=path.join(base,name+'.pdf');
-        const info=execFileSync('pdfinfo',[pdf],{encoding:'utf8'});
-        const pages=Number(/^Pages:\s+(\d+)/m.exec(info)?.[1]);
-        assert.ok(pages>=8&&pages<=12,'Clean edition page count: '+pages);
-        const fonts=execFileSync('pdffonts',[pdf],{encoding:'utf8'});
-        assert.match(fonts,/NotoSans/);
-        assert.ok(fonts.split('\n').slice(2).filter(l=>l.trim()&&l.includes('NotoSans')).every(l=>/\byes\s+(?:yes|no)\s+(?:yes|no)\s+\d+\s+\d+\s*$/.test(l)),fonts);
-        const physical=text.split('\f').filter(p=>p.trim());
-        assert.equal(physical.length,pages);
-        assert.ok(physical.slice(1,-1).every(p=>p.trim().length>=100),'Sparse interior page');
-        console.log('PREMIUM-V3 '+lang+' pages='+pages+'; Noto Sans embedded; no sparse interior text pages');
-        assert.match(text,/29%/);
-        assert.match(text,/Wrong size in cart/);
-        assert.match(text,/SYNTHETIC DEMO/);
-        assert.doesNotMatch(text,/expect\(locator\)|Call log:/);
-        if(lang==='en') { const greek=text.split('\n').filter(line=>/\p{Script=Greek}/u.test(line)); assert.equal(greek.length,0,JSON.stringify(greek)); }
+        checkPremiumPdf(pdf,lang,{visualDirectory:path.join(base,'premium-v4-visual')});
       }
     }
     const imported = JSON.parse(fs.readFileSync(path.join(dir,'manual-qa.json')));
@@ -222,3 +212,4 @@ try {
   }
   console.log('Checkout regression verified in both dashboards and extracted PDF text.');
 } finally { server.close(); fs.rmSync(dir, { recursive: true, force: true }); }
+

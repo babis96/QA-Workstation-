@@ -1,13 +1,16 @@
 // Independent DOM checks, before printing. No dependency on renderer internals.
+const ids=['cover','summary','score','release','impact','findings','detail','compatibility','journey','financial','coverage','remediation','retest','limitations','appendix','conclusion','delivery'];
 export async function verifyPremiumPage(page,lang,synthetic){
  const result=await page.evaluate(()=>{
   const sections=[...document.querySelectorAll('.premium-page')];
-  return {lang:document.documentElement.lang,count:sections.length,headings:sections.map(s=>s.querySelector('h1')?.textContent?.trim()),overflow:sections.flatMap((s,i)=>s.scrollWidth>s.clientWidth+1?[i+1]:[]),text:document.body.innerText,images:[...document.images].every(i=>i.complete&&i.naturalWidth>0),external:[...document.querySelectorAll('script,iframe,object,embed,link[rel=stylesheet]')].length};
+  return {lang:document.documentElement.lang,version:document.body.dataset.premiumVersion,ids:sections.map(s=>s.id),headings:sections.map(s=>s.querySelector('h1')?.textContent?.trim()),overflow:sections.flatMap((s,i)=>s.scrollWidth>s.clientWidth+1?[i+1]:[]),text:document.body.innerText,images:[...document.images].every(i=>i.complete&&i.naturalWidth>0),external:document.querySelectorAll('script,iframe,object,embed,link[rel=stylesheet]').length,kpis:document.querySelectorAll('.kpi-strip .kpi-value').length,rings:document.querySelectorAll('.gauge .ring').length,groupCount:document.querySelectorAll('.page-group').length,invalidImages:[...document.images].some(i=>!/^data:image\/(png|jpeg);base64,/.test(i.getAttribute('src')||''))};
  });
- if(result.lang!==lang||result.count!==17||result.headings.some(x=>!x)||new Set(result.headings).size!==17)throw Error('Premium section contract failed');
- if(result.overflow.length||!result.images||result.external)throw Error('Premium layout or resource contract failed');
+ if(result.lang!==lang||result.version!=='4'||JSON.stringify(result.ids)!==JSON.stringify(ids)||result.headings.some(x=>!x)||new Set(result.headings).size!==ids.length)throw Error('Premium V4 section contract failed');
+ if(result.overflow.length||!result.images||result.external||result.invalidImages||result.kpis!==8||result.rings!==2||result.groupCount!==8)throw Error('Premium V4 layout or resource contract failed: '+JSON.stringify({overflow:result.overflow,images:result.images,external:result.external}));
  if(/expect\(locator\)|Call log:/.test(result.text))throw Error('Raw runner logs in client report');
  if(synthetic&&!result.text.includes('SYNTHETIC DEMO'))throw Error('Missing synthetic label');
- if(lang==='en'){const lines=result.text.split('\n').filter(l=>/\p{Script=Greek}/u.test(l));if(lines.length)throw Error('Greek script in English report: '+JSON.stringify(lines));}
+ // User-supplied titles, evidence and customer names must remain verbatim in either language.
+ const expected=lang==='en'?'Executive summary':'Εκτελεστική σύνοψη';
+ if(result.headings[1]!==expected)throw Error('Incorrect localized UI label');
  return result;
 }

@@ -26,7 +26,8 @@ export function buildReportIntelligence(data,lang){
    const actual=/^Received(?: string)?:\s*([^\r\n]*)/m.exec(String(f.error))?.[1];
    let observed=null;
    if(actual!==undefined){try{const v=JSON.parse(actual);if(typeof v==='string'||typeof v==='number')observed=v;}catch{if(/^[A-Z]{3}$|^-?\d+(?:\.\d+)?$/.test(actual))observed=actual;}}
-   const item={id,scenario:c.scope?.id||c.name,profile:c.project,status:f.status,expected:d?.[2]?c.scope?.[d[2]]??null:null,actual:observed};
+   const visibility=code==='CHECKOUT-ENTRY'||code==='CHECKOUT-FORM';
+   const item={id,scenario:c.scope?.id||c.name,profile:c.project,status:f.status,expected:d?.[2]?c.scope?.[d[2]]??null:visibility?L('Visible','Ορατό'):null,actual:visibility&&observed===null?L('Visibility not confirmed','Δεν επιβεβαιώθηκε η ορατότητα'):observed,currency:c.scope?.currency??null};
    g.cases.push(item);if(!g.profiles.includes(c.project))g.profiles.push(c.project);groups.set(groupKey,g);
    if(['CART-SUBTOTAL','CART-CURRENCY'].includes(code))financial.push({code,...item});
  }
@@ -36,3 +37,4 @@ export function buildReportIntelligence(data,lang){
  if(seen.size!==run.failed+run.flaky)throw Error('Failure count mismatch');
  return {groups:[...groups.values()],financial,rawEvidence:data.failures.map(f=>({id:key(f),error:f.error})),synthetic:data.synthetic===true,decision:run.failed||run.flaky?'NO-GO':'REVIEW',language:lang};
 }
+
