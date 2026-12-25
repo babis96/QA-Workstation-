@@ -172,7 +172,9 @@ const roadmap = [
 const data = { schemaVersion: 2, pricing, roadmap: client ? undefined : roadmap, roadmapEvidence: client ? undefined : {commit:'86898411ed69f3494ab2f3f213dedaa76eee570f', run:50445828075, crm:'Τοπικό sandbox CRM και read-only API: επαληθευμένα fixtures, όχι πραγματικός πάροχος'}, runKey, manual, client, coverage, errors: (r.errors || []).map(e => strip(e.message || e.stack || '').slice(0, 500)), history: hist, failures, warns: [...new Set(warns)], repo: process.env.GITHUB_REPOSITORY || '' };
 if (process.env.QA_PREMIUM_REPORT === '1') {
   if (!client) throw Error('Premium report requires a single client');
+  data.synthetic = process.env.QA_SYNTHETIC_DEMO === '1';
   const premium = ['el','en'].map(lang => [`docs/premium-${lang}.html`, renderPremium(data,lang)]);
+  premium.push(['docs/premium-technical-evidence.json', JSON.stringify({runKey,client,synthetic:data.synthetic,failures,coverage},null,2)]);
   for (const [file,body] of premium) {
     const temp = file + '.' + process.pid + '.tmp';
     try { fs.writeFileSync(temp,body,{flag:'wx',mode:0o600}); fs.renameSync(temp,file); }
