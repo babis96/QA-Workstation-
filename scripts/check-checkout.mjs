@@ -187,8 +187,8 @@ try {
         assert.match(text,/29%/);
         assert.match(text,/Wrong size in cart/);
         assert.match(text,/SYNTHETIC DEMO/);
-        assert.doesNotMatch(text,/expect\\(locator\\)|Call log:/);
-        if(lang==='en') assert.doesNotMatch(text,/[\\u0370-\\u03ff]/u);
+        assert.doesNotMatch(text,/expect\(locator\)|Call log:/);
+        if(lang==='en') { const greek=text.split('\n').filter(line=>/\p{Script=Greek}/u.test(line)); assert.equal(greek.length,0,JSON.stringify(greek)); }
       }
     }
     const imported = JSON.parse(fs.readFileSync(path.join(dir,'manual-qa.json')));
