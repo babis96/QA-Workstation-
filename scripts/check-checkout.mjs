@@ -49,6 +49,7 @@ const server = createServer((req, res) => {
 async function run(args) {
   const env = { ...process.env };
   delete env.SITE_URL;
+  env.QA_SYNTHETIC_DEMO='1';
   if (!args[0].endsWith('/scripts/client-report.mjs')) delete env.QA_PREMIUM_REPORT;
   const proc = spawn(process.execPath, args, { cwd: dir, env, stdio: 'inherit' });
   return new Promise((resolve, reject) => { proc.on('error', reject); proc.on('exit', resolve); });
@@ -185,6 +186,9 @@ try {
         const text=execFileSync('pdftotext',[path.join(base,name+'.pdf'),'-'],{encoding:'utf8'});
         assert.match(text,/29%/);
         assert.match(text,/Wrong size in cart/);
+        assert.match(text,/SYNTHETIC DEMO/);
+        assert.doesNotMatch(text,/expect\\(locator\\)|Call log:/);
+        if(lang==='en') assert.doesNotMatch(text,/[\\u0370-\\u03ff]/u);
       }
     }
     const imported = JSON.parse(fs.readFileSync(path.join(dir,'manual-qa.json')));
