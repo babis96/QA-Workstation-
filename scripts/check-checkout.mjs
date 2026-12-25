@@ -49,6 +49,7 @@ const server = createServer((req, res) => {
 async function run(args) {
   const env = { ...process.env };
   delete env.SITE_URL;
+  if (!args[0].endsWith('/scripts/client-report.mjs')) delete env.QA_PREMIUM_REPORT;
   const proc = spawn(process.execPath, args, { cwd: dir, env, stdio: 'inherit' });
   return new Promise((resolve, reject) => { proc.on('error', reject); proc.on('exit', resolve); });
 }
@@ -165,6 +166,27 @@ try {
     assert.match(execFileSync('pdfimages',['-list',english],{encoding:'utf8'}),/image\s+640\s+320\b/);
     assert.equal(JSON.parse(fs.readFileSync(path.join(dir,'combined-en/receipt.json'))).language,'en');
     assert.equal(await run([path.join(root,'scripts/client-report.mjs'),'results.json','Checkout Demo','invalid-lang','--lang=xx']),1);
+    if(process.env.QA_PREMIUM_REPORT==='1'){
+      for(const [folder,lang] of [['combined','el'],['combined-en','en']]){
+        const base=path.join(dir,folder), name='premium-'+lang;
+        const receipt=JSON.parse(fs.readFileSync(path.join(base,'receipt.json')));
+        for(const ext of ['html','pdf']){
+          const file=name+'.'+ext;
+          assert.equal(receipt.files[file],createHash('sha256').update(fs.readFileSync(path.join(base,file))).digest('hex'));
+        }
+        await page.goto(pathToFileURL(path.join(base,name+'.html')).href);
+        assert.equal(await page.locator('.premium-page').count(),17);
+        assert.equal(await page.locator('html').getAttribute('lang'),lang);
+        assert.equal(await page.locator('.evidence img').count(),1);
+        await page.locator('.evidence img').evaluate(img=>img.decode());
+        await page.setViewportSize({width:900,height:1200});
+        assert.ok(await page.evaluate(()=>[...document.querySelectorAll('.premium-page')].every(e=>e.scrollWidth<=e.clientWidth+1)));
+        await page.locator('.premium-page').first().screenshot({path:path.join(base,'premium-cover.png')});
+        const text=execFileSync('pdftotext',[path.join(base,name+'.pdf'),'-'],{encoding:'utf8'});
+        assert.match(text,/29%/);
+        assert.match(text,/Wrong size in cart/);
+      }
+    }
     const imported = JSON.parse(fs.readFileSync(path.join(dir,'manual-qa.json')));
     assert.equal(imported.bugs[0].source,linked);
     imported.bugs[0].source = 'unknown-source';
