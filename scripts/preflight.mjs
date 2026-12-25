@@ -87,7 +87,7 @@ export async function preflight(dir, { online = false } = {}) {
   if (!required.length) warnings.push('καμία υποχρεωτική διαδρομή: δεν υπάρχει κάλυψη προς αγορά');
   if (pilot.consent?.customerConsented !== true || pilot.consent?.privateStaging !== true) errors.push('δεν έχει καταγραφεί συναίνεση πελάτη και ιδιωτικό staging στο pilot.json');
   if (site.login && !process.env.QA_USER) warnings.push('ορίστηκε login αλλά λείπει το secret QA_USER');
-  if (online && b.url) {
+  if (online && b.url && errors.length === 0 && warnings.every(w => w === 'loopback baseURL: κατάλληλο μόνο για fixture')) {
     try {
       const r = await reservedPreflightHead(b.url);
       const loc = r.headers.get('location');
