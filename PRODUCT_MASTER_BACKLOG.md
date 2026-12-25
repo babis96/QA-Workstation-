@@ -772,3 +772,8 @@ Next: inspect actual source and tests in each group against canonical acceptance
 - CI 51853403344 and 51853408210 observed running; consent hardening not yet certified.
 - `7acbeec`: offline case binding in existing competitive-adapters.mjs for five adapters; candidates require review, missing capabilities blocked, no execution authority.
 - `cd6e475`: five regression cases each with 121 synthetic binding records, duplicate rejection and no authorization. These are synthetic records, not the normative ECJA 121-case catalog; actual catalog retrieval and mapping remain OPEN. CI pending.
+
+### Integration increment 009
+- Retrieved pinned normative ECJA catalogue from design/qa-business-engine 51c1a7f; exact first catalogue table sequence T001–T121 imported in 4a17cfe.
+- 0443ff4: offline plan for all 121 IDs, 21 provisional adapter capability mappings, coverage ledger with all cases blocked until case runner certification. No runner assigned or authorized; actual per-case positive/negative fixture binding remains OPEN.
+- d555f85: regression checks 121 exact IDs, blocked coverage and candidate not authorization. CI pending. Prior consent/adapter CI observed in progress, no new PASS claimed.
