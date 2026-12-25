@@ -782,3 +782,7 @@ Next: inspect actual source and tests in each group against canonical acceptance
 - CI 51853403344 and 51853408210 success (148 unit pass each); 51853525822 success (153 unit pass, zero failures). Catalog CI still running at retrieval.
 - 1018252 preserves six exact ordered ECJA specification tables (726 rows, 121 unique IDs) from pinned design.
 - Added ECJA-T118 actual Chromium gateway fixture: GET positive control, POST denied, server observes zero POST. Pending CI; no case certification or external execution authority granted. Other case runner mappings remain open.
+
+### Integration increment 011
+- Latest completed CI 51853525822: 153 pass, zero fail; 51853837074 and catalog CI still running at retrieval.
+- aa953f2 adds positive/negative policy controls for T112, T113, T117, T119, T120 and ledger zero-false-coverage assertion. These are partial controls, not end-to-end case certification. T118 browser fixture pending CI. T114–116 and T121 full fixtures remain open; T119 redaction and T120 actual mixed-evidence export rejection still required.
