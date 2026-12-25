@@ -24,8 +24,13 @@ try {
  // Synthetic consent is confined to this temporary fixture, never a customer record.
  p.consent={customerConsented:true,privateStaging:true};
  fs.writeFileSync(pilot,JSON.stringify(p));
- const checked=await preflight(dir,{online:true});
- assert.deepEqual(checked.errors,[]);
+ const offline=await preflight(dir);
+ assert.deepEqual(offline.errors,[]);
+ const previousPolicy=process.env.QBE_LOCAL_POLICY;
+ delete process.env.QBE_LOCAL_POLICY;
+ let checked;
+ try { checked=await preflight(dir,{online:true}); } finally { if(previousPolicy!==undefined) process.env.QBE_LOCAL_POLICY=previousPolicy; }
+ assert.ok(checked.errors.some(e=>e.includes('QBE_RESERVATION_POLICY_REQUIRED')),'unreserved online preflight must fail closed');
  assert.equal(checked.warnings.length,1);
  assert.match(checked.warnings[0],/loopback/);
  const runner=fileURLToPath(new URL('./pilot-run.mjs',import.meta.url));
@@ -37,5 +42,5 @@ try {
  assert.ok((await preflight(dir)).errors.some(e=>e.includes('παραγωγής')));
 
 
- console.log('PASS synthetic intake: no overwrite, TODO and consent rejection, online loopback warning, CI pilot denial, production rejection');
+ console.log('PASS synthetic intake: no overwrite, TODO and consent rejection, unreserved online preflight denied, CI pilot denial, production rejection');
 } finally {await new Promise(resolve=>server.close(resolve));fs.rmSync(root,{recursive:true,force:true});}
