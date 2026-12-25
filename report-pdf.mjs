@@ -21,3 +21,19 @@ await page.pdf({ path: 'docs/report.pdf', format: 'A4', printBackground: true,
   margin: { top: '12mm', bottom: '17mm', left: '12mm', right: '12mm' } });
 await browser.close();
 console.log('PDF: docs/report.pdf');
+
+if (process.env.QA_PREMIUM_REPORT === '1') {
+  const premiumBrowser = await chromium.launch();
+  try {
+    for (const lang of ['el','en']) {
+      const p = await premiumBrowser.newPage();
+      try {
+        await p.route('**/*', route => route.request().url().startsWith('file:') ? route.continue() : route.abort());
+        await p.goto('file://' + path.resolve('docs/premium-'+lang+'.html'));
+        if (await p.locator('.premium-page').count() !== 17) throw Error('Incomplete premium report');
+        await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(img=>img.decode()));});
+        await p.pdf({path:'docs/premium-'+lang+'.pdf',format:'A4',printBackground:true,preferCSSPageSize:true});
+      } finally { await p.close(); }
+    }
+  } finally { await premiumBrowser.close(); }
+}
