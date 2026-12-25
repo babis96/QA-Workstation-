@@ -30,6 +30,8 @@ jobs:
       - run: sudo apt-get install -y poppler-utils
       - name: Competitive contracts and browser integration
         run: node --test --test-concurrency=1 scripts/check-competitive*.test.mjs tests/qbe-payment-plan.test.mjs
+      - name: Commercial intake regression
+        run: node scripts/check-launch-onboarding.mjs
       - name: Sandbox regression
         run: node scripts/check-sandbox.mjs
       - name: Exploratory and commercial benchmark
