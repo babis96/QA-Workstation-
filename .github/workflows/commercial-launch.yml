@@ -1,7 +1,7 @@
 name: Commercial launch gates
 on:
   push:
-    branches: [launch/first-paid-pilot]
+    branches: [launch/first-paid-pilot, design/canva-premium-report]
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,6 +29,7 @@ jobs:
       - name: Synthetic checkout, manual evidence and PDF
         run: node scripts/check-checkout.mjs
         env:
+          QA_PREMIUM_REPORT: ${{ github.ref_name == 'design/canva-premium-report' && '1' || '0' }}
           QA_CHECKOUT_EXPORT: ${{ runner.temp }}/synthetic-sample
       - name: Verify sample exists
         run: test -s "$RUNNER_TEMP/synthetic-sample/report.pdf" && test -s "$RUNNER_TEMP/synthetic-sample/index.html"
