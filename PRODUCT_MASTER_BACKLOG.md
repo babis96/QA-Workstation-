@@ -745,3 +745,10 @@ Next: inspect actual source and tests in each group against canonical acceptance
 - `2d39c31`: adapted intake regression to require offline acceptance and deny online preflight without reservation policy. Positive reserved online path still needs verification.
 - CI 51851934486 observed running at competitive contracts step; no terminal logs or PASS yet.
 - Browser pilot egress guard remains an explicit release blocker.
+
+### Integration increment 004
+- CI 51851934486: 144/144 unit PASS, zero skipped; commercial intake failed on mandatory reservation policy as confirmed by job 160306601702 logs.
+- `433c209`: positive reserved loopback HEAD, zero network hits on denied admission, exhausted budget regression using temporary SQLite.
+- Inspected qbe-execution-gateway and qbe-reserved-runner: existing same-origin GET/HEAD guard, WebSocket denial, redirect denial, budgets and stop checks; browser routing is not OS-level isolation. Pilot remains blocked; no unsafe bypass.
+- CI snapshot: [{"id":51852157914,"status":"queued","conclusion":null,"sha":"433c20969181b9dba8ada135c44ab754f16d08b8"},{"id":51852038573,"status":"in_progress","conclusion":null,"sha":"2d39c31bce494589922b88b666a66dfecc4a4233"},{"id":51851934486,"status":"completed","conclusion":"failure","sha":"091f4713850a3b9da631dd5ad2634aa51951ded3"}]
+- Positive regression and browser pilot certification remain pending.
