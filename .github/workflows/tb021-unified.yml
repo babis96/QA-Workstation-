@@ -1,7 +1,7 @@
 name: TB-021 unified synthetic release
 on:
   push:
-    branches: [design/qa-competitive-advantage]
+    branches: [design/qa-competitive-advantage, integration/product-integration-001]
     paths:
       - '.github/workflows/tb021-unified.yml'
       - 'lib/**'
