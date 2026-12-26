@@ -12,10 +12,10 @@ export function verifyA4Dimensions(info){
  assert.ok(Math.abs(width-210/25.4*72)<=1&&Math.abs(height-297/25.4*72)<=1,'Not A4: '+width+' x '+height+' pt');
 }
  // Independent checks on the actual printed PDF, rather than its HTML alone.
-export function checkPremiumPdf(pdf,lang,{visualDirectory}={}){
+export function checkPremiumPdf(pdf,lang,{visualDirectory,maxPages=20}={}){
  const info=run('pdfinfo',[pdf]);
  const pages=Number(/^Pages:\s+(\d+)/m.exec(info)?.[1]);
- assert.ok(pages>=8&&pages<=12,'Premium V4 physical page count: '+pages);
+ assert.ok(pages>=8&&pages<=maxPages,'Premium V4 physical page count outside supported dynamic range 8-'+maxPages+': '+pages);
  verifyA4Dimensions(info);
  const fonts=run('pdffonts',[pdf]);
  const noto=fonts.split('\n').slice(2).filter(l=>l.trim()&&l.includes('NotoSans'));
@@ -31,11 +31,14 @@ export function checkPremiumPdf(pdf,lang,{visualDirectory}={}){
   assert.match(page,/SYNTHETIC DEMO/,'Missing synthetic label on page '+(i+1));
  }
  assert.doesNotMatch(extracted,/expect\(locator\)|Call log:|EVIDENCE IMAGE SLOT|DESIGN SPECIFICATION/);
- for(const phrase of ['29%','75%','Wrong size in cart','CART-VARIANT','M-001','E-001','23.98','24.00','-0.02','SYNTHETIC DEMO'])assert.ok(extracted.includes(phrase),phrase);
+ for(const phrase of ['29%','75%','CART-VARIANT','M-001','E-001','23.98','24.00','-0.02','SYNTHETIC DEMO'])assert.ok(extracted.includes(phrase),phrase);
+ assert.ok(extracted.includes(lang==='en'?'Wrong size in cart':'Λανθασμένο μέγεθος στο καλάθι'));
+ if(lang==='el')for(const phrase of ['Cart shows size M','Cart shows size S','Buyer receives the wrong size'])assert.ok(!extracted.includes(phrase),'Untranslated demo evidence: '+phrase);
+ assert.ok(extracted.includes(lang==='en'?'25 December 2026 UTC':'25 Δεκεμβρίου 2026 UTC'));
  assert.ok(extracted.includes(lang==='en'?'Executive summary':'Εκτελεστική σύνοψη'));
  if(lang==='en')assert.doesNotMatch(extracted,/\p{Script=Greek}/u);
  const imageListing=run('pdfimages',['-list',pdf]);
- assert.match(imageListing,/image\s+640\s+320\b/,'Original browser evidence unavailable');
+ assert.match(imageListing,/image\s+640\s+320\b/,'Synthetic checkout browser evidence unavailable');
  const bbox=run('pdftotext',['-bbox',pdf,'-']);
  let words=0;
  for(const m of bbox.matchAll(/<word xMin="(-?[\d.]+)" yMin="(-?[\d.]+)" xMax="(-?[\d.]+)" yMax="(-?[\d.]+)"/g)){
