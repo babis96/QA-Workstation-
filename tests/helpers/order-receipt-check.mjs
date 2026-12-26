@@ -38,7 +38,13 @@ export async function checkOrderReceipt({scenario,scope,directory,digest,executa
   assert.equal(sha(pdf),receipt.files[name],name+' digest');
   const text=execFileSync('pdftotext',['-layout',file,'-'],{encoding:'utf8',maxBuffer:24*1024*1024});
   checkPrintedResults(text,receipt.resultModel,lang);
-  const pages=checkDeliveryVisual(file,lang).pages;
+  let pages;
+  try{pages=checkDeliveryVisual(file,lang).pages;}
+  catch(error){
+   const page=/page-(\d+)\.ppm/.exec(error.message)?.[1];
+   const excerpt=page?execFileSync('pdftotext',['-f',page,'-l',page,'-layout',file,'-'],{encoding:'utf8'}).slice(0,1000):'';
+   throw Error('ORDER_VISUAL '+scenario.id+' '+lang+' '+error.message+' '+JSON.stringify(excerpt));
+  }
   const matches=await verifyPrintedCaptures({pdf:file,directory,provenance:receipt.captureProvenance,executablePath});
   assert.equal(matches.length,new Set(receipt.captureProvenance.map(c=>c.sha256)).size);
   visual[lang]={pages,embeddedCaptures:matches.length};
