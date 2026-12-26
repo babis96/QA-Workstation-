@@ -122,10 +122,13 @@
       "spec_hash": "ba2c9141635516c2fb36a5c6a3fa5597367fe112d159277adaa18f031ad52163",
       "dependency_notes": "QA-0203 must be independently verified before assignment. Reuse the related requirement artifacts and preserve their own acceptance gates.",
       "disposition": "ready",
-      "reason": "Local oracle checks exist. Add explicit approval and changed-rule tests.",
+      "reason": "Each pinned fixture rule has a versioned digest and requires an explicit matching confirmation. Real merchant rules and identities remain unverified.",
       "artifacts": [
         "lib/fixture-business-oracle.mjs",
-        "fixtures/business-oracles.json"
+        "lib/phase-eh-service.mjs",
+        "lib/qbe-store.cjs",
+        "scripts/phase-eh-fixture.mjs",
+        "tests/fixture-rule-confirmation.test.mjs"
       ],
       "related_requirements": [
         "UEA-018",
@@ -134,10 +137,10 @@
         "QBE-044",
         "QBE-046"
       ],
-      "mapping_notes": "Rule registry and questionnaire own approved values. Selector presence cannot authorize business rules.",
+      "mapping_notes": "A generic exception resolution cannot confirm a business rule. The explicit confirmation binds the rule and approval digests and survives reopening the database.",
       "checks": {
         "AC1": [
-          "rule_revision_requires_explicit_approval_per_sku"
+          "each versioned business rule requires an explicit matching confirmation"
         ]
       }
     },
@@ -145,11 +148,13 @@
       "spec_hash": "aad6614add74ffa09bf441497f1904d21153226251e1c8de83aa15f1e8b6b4b2",
       "dependency_notes": "QA-0203 must be independently verified before assignment. Reuse the related requirement artifacts and preserve their own acceptance gates.",
       "disposition": "ready",
-      "reason": "Fixture path checks exist. Full customer order binding remains.",
+      "reason": "Fixture approval binds the actual store path, scope, target, cases and exact reservation policy. Changed policies stop transport. Customer order binding remains unverified.",
       "artifacts": [
-        "lib/fixture-resource-grants.mjs",
-        "lib/qbe-private-path.cjs",
-        "lib/phase-eh-service.mjs"
+        "lib/qbe-local-policy.cjs",
+        "lib/qbe-store.cjs",
+        "lib/qbe-reserved-runner.mjs",
+        "lib/phase-eh-service.mjs",
+        "tests/fixture-policy-binding.test.mjs"
       ],
       "related_requirements": [
         "APQA-003",
@@ -157,10 +162,11 @@
         "QBE-045",
         "QBE-046"
       ],
-      "mapping_notes": "Scope manifests and secret references must bind to the same order and store path.",
+      "mapping_notes": "The policy snapshot binds the same database used by the approval and reservation ledger. A changed target, scope, policy or store is denied before traffic. The accepted customer order still needs a separate binding.",
       "checks": {
         "AC1": [
-          "order_rejects_mismatched_store_path_and_scope"
+          "fixture approval binds the database scope target and exact reservation policy",
+          "a changed reservation policy blocks the running transport before fetch"
         ]
       }
     },

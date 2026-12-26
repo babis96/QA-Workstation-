@@ -52,10 +52,12 @@
       "spec_hash": "9b997b852da3cd360a0b668865e6311bba3016a2ad8ba03e51589b46851768f4",
       "dependency_notes": "Review gate QA-0206 precedes the checkpoint. Reuse the related requirement implementation and its independently reviewed evidence; no separate duplicate execution.",
       "disposition": "ready",
-      "reason": "Fixture causes are present. Review other finding sources.",
+      "reason": "Fixture reports retain confirmed financial and business causes, their sources and confidence. Other report inputs remain unverified.",
       "artifacts": [
+        "lib/fixture-outcomes.mjs",
         "lib/phase-eh-service.mjs",
-        "lib/fixture-business-oracle.mjs"
+        "tests/fixture-outcomes.test.mjs",
+        "tests/fixture-retest-chromium.test.mjs"
       ],
       "related_requirements": [
         "RIE-007",
@@ -64,10 +66,12 @@
         "RIE-014",
         "QBE-054"
       ],
-      "mapping_notes": "Finding normalization and financial detail own cause propagation. Reuse fixture oracle observations.",
+      "mapping_notes": "The fixture records observed causes separately from runner failures and includes them in the receipt. The Chromium regression checks UI and API financial mismatches. Other report inputs remain unverified.",
       "checks": {
         "AC1": [
-          "report_preserves_financial_and_selector_causes"
+          "observed financial and business causes retain their source and confidence",
+          "failure classification preserves capture selector and invalid rule causes",
+          "fixture retest compares actual Chromium observations and leaves missing engines unverified"
         ]
       }
     },

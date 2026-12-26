@@ -44,9 +44,11 @@ test('fixture store version is part of the approval digest before traffic',async
  const {executeFixtureOrder}=await import('../lib/phase-eh-service.mjs');
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'qa-version-binding-')),prior=process.env.QBE_LOCAL_POLICY;
  const policy=path.join(dir,'policy.json'),scope={tenantId:'tenant_a',orderId:'order_a',runId:'run_a'};
- fs.writeFileSync(policy,JSON.stringify({scope}),{mode:0o600});process.env.QBE_LOCAL_POLICY=policy;
- t.after(()=>{fs.rmSync(dir,{recursive:true,force:true});if(prior===undefined)delete process.env.QBE_LOCAL_POLICY;else process.env.QBE_LOCAL_POLICY=prior;});
- const seen=[],store={requireFixtureExecution(_scope,digest){seen.push(digest);throw Error('STOP_BEFORE_TRAFFIC');}};
+ const {default:storeModule}=await import('../lib/qbe-store.cjs');
+ const database=path.join(dir,'state.sqlite'),store=storeModule.openStore(database);
+ fs.writeFileSync(policy,JSON.stringify({scope,storePath:database}),{mode:0o600});process.env.QBE_LOCAL_POLICY=policy;
+ t.after(()=>{store.close();fs.rmSync(dir,{recursive:true,force:true});if(prior===undefined)delete process.env.QBE_LOCAL_POLICY;else process.env.QBE_LOCAL_POLICY=prior;});
+ const seen=[];store.requireFixtureExecution=(_scope,digest)=>{seen.push(digest);throw Error('STOP_BEFORE_TRAFFIC');};
  const cases=[{id:'cart',path:'/cart',selector:'#total'}],target='http://127.0.0.1:12345/';
  for(const version of [v1,v2])await assert.rejects(executeFixtureOrder({store,scope,target,cases,
   permission:{environment:'local-fixture',storeVersionDigest:version}}),/STOP_BEFORE_TRAFFIC/);
@@ -87,10 +89,11 @@ test('incomparable retest does not consume the one available claim',async t=>{
   oracleDigest=delivery.canonicalScopeDigest({bindings:[]}),scopeDigest='d'.repeat(64);
  const permission={environment:'local-fixture',storeVersionDigest:v1,status:'ACTIVE',expiresAt:new Date(Date.now()+60000).toISOString(),
   allowedOrigins:[new URL(target).origin],scope:nextScope};
- const grantDigest=delivery.canonicalScopeDigest({scope:nextScope,target,permission,cases,viewports:dimensions,oracleBindings:[]});
+ fs.writeFileSync(policy,JSON.stringify({scope:nextScope,storePath:database}),{mode:0o600});process.env.QBE_LOCAL_POLICY=policy;
+ const policyDigest=sha(fs.readFileSync(policy));
+ const grantDigest=delivery.canonicalScopeDigest({scope:nextScope,target,permission,cases,viewports:dimensions,oracleBindings:[],policyDigest});
  store.saveOnboardingResult(nextScope,{state:'operator_review_required',liveAuthorized:false,executionAuthorized:false,
   authorizationDigest:grantDigest,preflightVerified:true,exceptions:[]});store.approveFixtureExecution(nextScope,grantDigest,'reviewer');
- fs.writeFileSync(policy,JSON.stringify({scope:nextScope,storePath:database}),{mode:0o600});process.env.QBE_LOCAL_POLICY=policy;
  fs.mkdirSync(packageDir);const files={};
  for(const name of ['index.html','report.pdf']){const bytes=Buffer.from('fixture '+name);fs.writeFileSync(path.join(packageDir,name),bytes);files[name]=sha(bytes);}
  const results=summarizeFixtureFindings([row('unexpected',[finding('priceMinor','ui',10)])]);

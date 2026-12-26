@@ -2,8 +2,8 @@
   "version": 1,
   "checkpointCounts": {
     "VERIFIED": 19,
-    "PARTIAL": 18,
-    "OPEN": 48,
+    "PARTIAL": 21,
+    "OPEN": 45,
     "BLOCKED": 7
   },
   "checkpoints": [
@@ -150,16 +150,16 @@
     {
       "id": "FIX-003-06",
       "description": "Αντικατάστησε την ύπαρξη selector ως ένδειξη έγκρισης επιχειρηματικών κανόνων με έκδοση και ρητή επιβεβαίωση κάθε κανόνα.",
-      "status": "OPEN",
-      "evidence": "",
-      "remaining": "Acceptance evidence has not been recorded."
+      "status": "PARTIAL",
+      "evidence": "tests/fixture-rule-confirmation.test.mjs",
+      "remaining": "Pinned fixture rules require separate versioned confirmations. Real merchant rule approval and authenticated reviewer identity remain unverified."
     },
     {
       "id": "FIX-003-07",
       "description": "Δέσμευσε αποθήκη, URL, πολιτική και scope στην ίδια παραγγελία και απόρριψε διαφορετικό storePath.",
-      "status": "OPEN",
-      "evidence": "",
-      "remaining": "Acceptance evidence has not been recorded."
+      "status": "PARTIAL",
+      "evidence": "tests/fixture-policy-binding.test.mjs",
+      "remaining": "Fixture approval binds the actual database, target, scope and exact reservation policy. Changed policies stop transport. Binding an accepted customer order to an authorized external adapter remains."
     },
     {
       "id": "FIX-003-08",
@@ -325,9 +325,9 @@
     {
       "id": "FIX-006-03",
       "description": "Διατήρησε πραγματική αιτία αποτυχίας αντί του γενικού selector visibility mismatch σε οικονομικά και άλλα ευρήματα.",
-      "status": "OPEN",
-      "evidence": "",
-      "remaining": "Acceptance evidence has not been recorded."
+      "status": "PARTIAL",
+      "evidence": "tests/fixture-outcomes.test.mjs",
+      "remaining": "Fixture findings preserve financial and business causes, source and confidence in results and receipts. Other report sources still need end-to-end verification."
     },
     {
       "id": "FIX-006-04",

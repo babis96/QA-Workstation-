@@ -10,7 +10,7 @@ test('direct execution requires a stored, matching, non-revoked approval',async 
  const store=storeModule.openStore(path.join(dir,'state.sqlite'));
  const scope={tenantId:'tenant_a',orderId:'order_a',runId:'run_a'};
  const policy=path.join(dir,'policy.json'),old=process.env.QBE_LOCAL_POLICY;
- fs.writeFileSync(policy,JSON.stringify({scope}),{mode:0o600});process.env.QBE_LOCAL_POLICY=policy;
+ fs.writeFileSync(policy,JSON.stringify({scope,storePath:path.join(dir,'state.sqlite')}),{mode:0o600});process.env.QBE_LOCAL_POLICY=policy;
  t.after(()=>{store.close();fs.rmSync(dir,{recursive:true,force:true});if(old===undefined)delete process.env.QBE_LOCAL_POLICY;else process.env.QBE_LOCAL_POLICY=old;});
  const digest='a'.repeat(64),args={store,scope,target:'http://127.0.0.1:12345/',permission:{status:'ACTIVE'},cases:[{id:'cart',path:'/cart',selector:'#total'}]};
  await assert.rejects(executeFixtureOrder(args),/approval_required/);

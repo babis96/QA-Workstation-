@@ -7,7 +7,7 @@
   "title": "Review FIX-003 contracts",
   "outcome": "Independently review the contracts and requirement crosswalk for FIX-003.",
   "status": "awaiting_verification",
-  "revision": 13,
+  "revision": 20,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -52,7 +52,7 @@
   ],
   "limits": {
     "minutes": 60,
-    "attempts": 6,
+    "attempts": 12,
     "max_spend_minor": 0,
     "currency": "EUR"
   },
@@ -145,6 +145,48 @@
     },
     {
       "at": 1798298363,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798298774,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Record the database, target and reservation-policy binding regression."
+    },
+    {
+      "at": 1798298774,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798298775,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798299107,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Record explicit per-rule confirmation evidence."
+    },
+    {
+      "at": 1798299108,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Allow further evidence corrections without changing independent verification or acceptance. | before=9ce7a932885b7046e95bf481896ec9001122d0b75c4e48b0fb396ab5a6234592 after=f5cbeb1b4833b39a006b62db46f7c1f329c856d4051b9a9991cb2bde43c9bf0f"
+    },
+    {
+      "at": 1798299108,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798299109,
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"

@@ -139,7 +139,9 @@
     {
       "file": "tests/fixture-outcomes.test.mjs",
       "requiredNames": [
-        "runner, access and incomplete data failures retain distinct reasons"
+        "runner, access and incomplete data failures retain distinct reasons",
+        "observed financial and business causes retain their source and confidence",
+        "failure classification preserves capture selector and invalid rule causes"
       ]
     },
     {
@@ -233,6 +235,19 @@
       "file": "tests/fixture-selector-preflight.test.mjs",
       "requiredNames": [
         "preflight checks actual selectors and blocks ambiguous activation"
+      ]
+    },
+    {
+      "file": "tests/fixture-policy-binding.test.mjs",
+      "requiredNames": [
+        "fixture approval binds the database scope target and exact reservation policy",
+        "a changed reservation policy blocks the running transport before fetch"
+      ]
+    },
+    {
+      "file": "tests/fixture-rule-confirmation.test.mjs",
+      "requiredNames": [
+        "each versioned business rule requires an explicit matching confirmation"
       ]
     }
   ]

@@ -92,6 +92,18 @@
     "FIX-003-05": {
       "evidence": "tests/fixture-selector-preflight.test.mjs",
       "remaining": "Real Chromium fixture checks unique and ambiguous selectors and denies ambiguous activation. Real customer intake and external environments remain unverified."
+    },
+    "FIX-003-07": {
+      "evidence": "tests/fixture-policy-binding.test.mjs",
+      "remaining": "Fixture approval binds the actual database, target, scope and exact reservation policy. Changed policies stop transport. Binding an accepted customer order to an authorized external adapter remains."
+    },
+    "FIX-006-03": {
+      "evidence": "tests/fixture-outcomes.test.mjs",
+      "remaining": "Fixture findings preserve financial and business causes, source and confidence in results and receipts. Other report sources still need end-to-end verification."
+    },
+    "FIX-003-06": {
+      "evidence": "tests/fixture-rule-confirmation.test.mjs",
+      "remaining": "Pinned fixture rules require separate versioned confirmations. Real merchant rule approval and authenticated reviewer identity remain unverified."
     }
   },
   "blocked": {

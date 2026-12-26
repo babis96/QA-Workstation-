@@ -1,3 +1,4 @@
+import {confirmTestFixtureReview} from './helpers/fixture-review.mjs';
 import {fixtureResourceGrants} from '../fixtures/fixture-resource-grants.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -32,7 +33,7 @@ test('four approved viewports run in three browsers and unavailable engines rema
  const chromium=process.env.QA_EH_CHROMIUM;
  const args={store,scope,target:shop.url,permission,viewports:STANDARD_VIEWPORTS,executablePaths:chromium?{chromium}:{}};
  const review=await prepareEcjaCase('ECJA-T013',args);
- for(const e of store.pendingOnboardingExceptions(scope))store.resolveOnboardingException(scope,e.index,'reviewer');
+ confirmTestFixtureReview(store,scope,review,'reviewer');
  store.approveFixtureExecution(scope,review.authorizationDigest,'reviewer');
  await assert.rejects(runEcjaCase('ECJA-T013',{...args,viewports:[STANDARD_VIEWPORTS[0]]}),/approval_required/);
  const {audit,executionReceipts}=await runEcjaCase('ECJA-T013',args);

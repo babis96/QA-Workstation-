@@ -1,3 +1,4 @@
+import {confirmTestFixtureReview} from './helpers/fixture-review.mjs';
 import {fixtureResourceGrants} from '../fixtures/fixture-resource-grants.mjs';
 import test,{before,after} from 'node:test';
 import assert from 'node:assert/strict';
@@ -21,8 +22,7 @@ let root,shop,store,audit,stage,output,oldPolicy;
 // Explicit synthetic reviewer used only by the fixture tests.
 async function reviewFixture(args){
  const review=await prepareFixtureOrder(args);
- for(const exception of store.pendingOnboardingExceptions(args.scope))
-  store.resolveOnboardingException(args.scope,exception.index,'fixture_reviewer');
+ confirmTestFixtureReview(store,args.scope,review);
  assert.equal(store.approveFixtureExecution(args.scope,review.authorizationDigest,'fixture_reviewer'),true);
  return review;
 }

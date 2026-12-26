@@ -1,3 +1,4 @@
+import {confirmTestFixtureReview} from './helpers/fixture-review.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -26,12 +27,17 @@ test('fixture retest compares actual Chromium observations and leaves missing en
   const args={store,target:shop.url,scope,permission,cases,
    executablePaths:process.env.QA_EH_CHROMIUM?{chromium:process.env.QA_EH_CHROMIUM}:{}};
   const review=await prepareFixtureOrder(args);
-  for(const exception of store.pendingOnboardingExceptions(scope))store.resolveOnboardingException(scope,exception.index,'reviewer');
+  confirmTestFixtureReview(store,scope,review,'reviewer');
   assert.equal(store.approveFixtureExecution(scope,review.authorizationDigest,'reviewer'),true);
   return (await executeFixtureOrder(args)).audit;
  }
  const original=await capture('run_old','a'.repeat(64));
- assert.equal(original.results.find(r=>r.engine==='chromium').status,'unexpected',JSON.stringify(original.results));
+ const failed=original.results.find(r=>r.engine==='chromium');
+ assert.equal(failed.status,'unexpected',JSON.stringify(original.results));
+ assert.equal(failed.reason,'FINANCIAL_FIELD_MISMATCH');
+ assert.ok(failed.causes.some(c=>c.field==='totalMinor'&&c.source==='ui'&&c.confirmed));
+ assert.ok(failed.causes.some(c=>c.field==='totalMinor'&&c.source==='api'&&c.confirmed));
+ assert.ok(failed.causes.every(c=>c.reason!=='SELECTOR_UNRESOLVED'));
  shop.setFault(false);
  const current=await capture('run_new','b'.repeat(64));
  assert.equal(current.results.find(r=>r.engine==='chromium').status,'expected');

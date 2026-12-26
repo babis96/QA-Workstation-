@@ -1,3 +1,4 @@
+import {confirmTestFixtureReview} from './helpers/fixture-review.mjs';
 import {fixtureResourceGrants} from '../fixtures/fixture-resource-grants.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -33,8 +34,7 @@ test('T013 verifies title and EUR24, reports missing price and denies unapproved
   await assert.rejects(runT013(args),/approval_required/);
   assert.equal(shop.hits.length,0,'denied before any network request');
   const review=await prepareT013(args);
-  for(const exception of store.pendingOnboardingExceptions(scope))
-   store.resolveOnboardingException(scope,exception.index,'fixture_reviewer');
+  confirmTestFixtureReview(store,scope,review);
   store.approveFixtureExecution(scope,review.authorizationDigest,'fixture_reviewer');
   const observation={adapter:'Shopify',capabilities:[],selectors:{}};
   let result;

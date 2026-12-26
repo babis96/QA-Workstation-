@@ -11,6 +11,15 @@ if (!fs.existsSync('docs/index.html')) { console.log('δεν υπάρχει docs
 const browser = await chromium.launch(process.env.QA_EH_CHROMIUM?{executablePath:process.env.QA_EH_CHROMIUM}:{});
 try {
 const context=await browser.newContext({serviceWorkers:'block',offline:true});
+// Playwright's WebSocket routing uses URL.parse in the page. Older Chromium
+// builds need the standard null-on-error form before the routing shim runs.
+await context.addInitScript(()=>{
+  if(typeof URL.parse!=='function')Object.defineProperty(URL,'parse',{
+    configurable:true,writable:true,value:(input,base)=>{
+      try{return base===undefined?new URL(input):new URL(input,base);}catch{return null;}
+    }
+  });
+});
 const documentUrl=pathToFileURL(path.resolve('docs/index.html')).href;
 await context.route('**/*',route=>route.request().url()===documentUrl?route.continue():route.abort());
 await context.routeWebSocket('**/*',socket=>socket.close());

@@ -4,8 +4,8 @@ import {prepareFixtureOrder,executeFixtureOrder,stageDelivery,publishDelivery,re
 import storeModule from '../lib/qbe-store.cjs';
 import delivery from '../lib/qbe-delivery.cjs';
 import privatePath from '../lib/qbe-private-path.cjs';
-const [command,configPath,actor,expectedDigest,index]=process.argv.slice(2);
-if(!['prepare','resolve-run','approve-run','revoke-run','stage','approve','publish','recover-publish','retest'].includes(command)||!configPath)throw Error('Usage: phase-eh-fixture.mjs prepare|resolve-run|approve-run|revoke-run|stage|approve|publish|recover-publish|retest PRIVATE_CONFIG [ACTOR SHA256 INDEX]');
+const [command,configPath,actor,expectedDigest,index,ruleDigest]=process.argv.slice(2);
+if(!['prepare','resolve-run','confirm-rule','approve-run','revoke-run','stage','approve','publish','recover-publish','retest'].includes(command)||!configPath)throw Error('Usage: phase-eh-fixture.mjs prepare|resolve-run|confirm-rule|approve-run|revoke-run|stage|approve|publish|recover-publish|retest PRIVATE_CONFIG [ACTOR SHA256 INDEX RULE_SHA256]');
 const config=JSON.parse(fs.readFileSync(privatePath.assertPrivatePath(configPath),'utf8'));
 const policy=JSON.parse(fs.readFileSync(privatePath.assertPrivatePath(process.env.QBE_LOCAL_POLICY),'utf8'));
 const store=storeModule.openStore(policy.storePath);
@@ -14,12 +14,14 @@ try{
  if(command==='prepare'){
   const review=await prepareFixtureOrder({store,target:config.target,scope:config.scope,permission:config.permission,cases:config.cases});
   console.log(JSON.stringify({state:review.state,digest:review.authorizationDigest,exceptions:review.exceptions}));
- }else if(command==='resolve-run'||command==='approve-run'){
+ }else if(command==='resolve-run'||command==='confirm-rule'||command==='approve-run'){
   const review=store.getOnboardingResult(config.scope);
   if(!actor||!review||expectedDigest!==review.authorizationDigest)throw Error('EXPLICIT_REVIEW_AND_MATCHING_DIGEST_REQUIRED');
-  if(command==='resolve-run'){
+  if(command==='resolve-run'||command==='confirm-rule'){
    if(!/^\d+$/.test(index||''))throw Error('EXCEPTION_INDEX_REQUIRED');
-   console.log(JSON.stringify({resolved:store.resolveOnboardingException(config.scope,Number(index),actor)}));
+   const resolved=command==='confirm-rule'?store.confirmFixtureRule(config.scope,Number(index),actor,expectedDigest,ruleDigest):
+    store.resolveOnboardingException(config.scope,Number(index),actor);
+   console.log(JSON.stringify({resolved}));
   }else console.log(JSON.stringify({approved:store.approveFixtureExecution(config.scope,expectedDigest,actor)}));
  }else if(command==='revoke-run'){
   console.log(JSON.stringify({revoked:store.revokeFixtureExecution(config.scope)}));

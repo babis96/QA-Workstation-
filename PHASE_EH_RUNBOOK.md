@@ -22,3 +22,18 @@ Each run stores TAP, stderr and a source-hash receipt under the chosen directory
 The CLI `scripts/phase-eh-fixture.mjs` accepts `stage`, `approve`, `publish` and `retest` followed by a private JSON configuration path. Set `QBE_LOCAL_POLICY` to an absolute private policy file with scope, storePath, request and limits as used in `tests/phase-eh-browser.test.mjs`. The configuration supplies target, scope, permission, cases, pending and site. Publication also requires destination and scopeDigest. Approval requires an actor and the exact printed package digest. Retesting requires the original digest, destination and a new run ID, a permission bound to the new scope, and a matching new reservation policy.
 
 The target must be an authorized loopback fixture. The CLI never approves a package automatically. The browser test demonstrates the full lifecycle with a controlled HTTP server, synthetic payments and a simulated operator. No real payment or external customer is involved.
+
+## Fixture rule and policy review
+
+The fixture runner binds the approval to the exact reservation policy bytes,
+database path, target, scope and cases. Changing any of these requires a new
+prepared run. The runner stops transport if the policy changes during execution.
+
+After `prepare`, review each `business_rule_confirmation_required` entry.
+Confirm it with
+`node scripts/phase-eh-fixture.mjs confirm-rule PRIVATE_CONFIG ACTOR AUTHORIZATION_SHA256 INDEX RULE_SHA256`.
+Use the rule digest and index from the reviewed entry. A generic
+`resolve-run` cannot confirm a business rule. Once all required entries have
+been confirmed and other exceptions resolved, use `approve-run` with the
+authorization digest. Fixture actor names are local labels and do not establish
+a real merchant's identity.
