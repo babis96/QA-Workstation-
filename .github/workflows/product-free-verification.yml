@@ -40,6 +40,8 @@ jobs:
           python3 scripts/build-product-checkpoints.py --check
           python3 scripts/audit-product-trace.py --check --verify-sources
           python3 scripts/independent_product_audit.py --check-manifest-only
+          node --test tests/implementation-trace.test.mjs
+          node scripts/audit-implementation-trace.mjs --check
           python3 -m unittest discover -s tests/python -p 'test_*.py'
       - name: Run mandatory browser and Node gates
         shell: bash

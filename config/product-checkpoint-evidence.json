@@ -46,20 +46,17 @@
     "FIX-007-26": "certifications/PRODUCT-INCREMENT-043.md",
     "FIX-007-27": "certifications/PRODUCT-INCREMENT-043.md",
     "FIX-007-28": "certifications/PRODUCT-INCREMENT-043.md",
-    "FIX-007-31": "certifications/PRODUCT-INCREMENT-043.md"
+    "FIX-007-31": "certifications/PRODUCT-INCREMENT-043.md",
+    "FIX-001-04": "config/product-implementation-trace.json"
   },
   "partial": {
     "FIX-001-02": {
-      "evidence": "config/product-baseline.json",
-      "remaining": "Pinned branch heads. Per-ID symbol, active call and direct tests remain."
+      "evidence": "config/product-implementation-trace.json",
+      "remaining": "The 200-row register records static symbol, caller and test candidates. 123 rows have a linked caller and test candidate. Per-ID semantic matching and independent execution evidence remain unverified."
     },
     "FIX-001-03": {
       "evidence": "config/product-traceability.json",
       "remaining": "Legacy namespaces are distinct. Semantic equivalence remains unverified."
-    },
-    "FIX-001-04": {
-      "evidence": "config/product-traceability.json",
-      "remaining": "200 planning rows enumerated. Acceptance evidence remains per ID."
     },
     "FIX-001-05": {
       "evidence": "lib/ecja-specifications.json",

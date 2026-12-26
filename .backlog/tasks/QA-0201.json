@@ -7,7 +7,7 @@
   "title": "Review FIX-001 contracts",
   "outcome": "Independently review the contracts and requirement crosswalk for FIX-001.",
   "status": "awaiting_verification",
-  "revision": 6,
+  "revision": 9,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -103,6 +103,24 @@
     },
     {
       "at": 1798293384,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798321094,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Record the 200-row source, caller and test crosswalk with explicit unverified acceptance gaps."
+    },
+    {
+      "at": 1798321094,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798321094,
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"

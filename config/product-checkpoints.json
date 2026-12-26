@@ -1,8 +1,8 @@
 {
   "version": 1,
   "checkpointCounts": {
-    "VERIFIED": 47,
-    "PARTIAL": 32,
+    "VERIFIED": 48,
+    "PARTIAL": 31,
     "OPEN": 6,
     "BLOCKED": 7
   },
@@ -18,8 +18,8 @@
       "id": "FIX-001-02",
       "description": "Σύγκρινε branches και παλιές πιστοποιήσεις με την παρούσα έκδοση. Για κάθε αρχικό ID συμπλήρωσε σύμβολο, ενεργό σημείο κλήσης και test.",
       "status": "PARTIAL",
-      "evidence": "config/product-baseline.json",
-      "remaining": "Pinned branch heads. Per-ID symbol, active call and direct tests remain."
+      "evidence": "config/product-implementation-trace.json",
+      "remaining": "The 200-row register records static symbol, caller and test candidates. 123 rows have a linked caller and test candidate. Per-ID semantic matching and independent execution evidence remain unverified."
     },
     {
       "id": "FIX-001-03",
@@ -31,9 +31,9 @@
     {
       "id": "FIX-001-04",
       "description": "Δώσε στα 200 IDs του Α τεκμήριο ή ακριβή λόγο εκκρεμότητας. Έλεγξε διπλότυπα και εξαρτήσεις.",
-      "status": "PARTIAL",
-      "evidence": "config/product-traceability.json",
-      "remaining": "200 planning rows enumerated. Acceptance evidence remains per ID."
+      "status": "VERIFIED",
+      "evidence": "config/product-implementation-trace.json",
+      "remaining": ""
     },
     {
       "id": "FIX-001-05",
