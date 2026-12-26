@@ -170,6 +170,20 @@
     "disposition": "internal-review-required"
   },
   {
+    "path": "lib/qbe-sqlite-recovery.cjs",
+    "sha256": "c77f293e0e2c34f28102490982fa4c82ff79f333fd6217f0150cb07ad53de220",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
     "path": "report-pdf.mjs",
     "sha256": "bbee90b4c9d4b82bab4e6afa86c885ad6f5be1af5fd8a3cdebf0cff545b3db23",
     "assessment": "static",

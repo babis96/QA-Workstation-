@@ -168,6 +168,12 @@
       "requiredNames": [
         "non-applicability requires signed scoped review and actual source bytes"
       ]
+    },
+    {
+      "file": "tests/sqlite-recovery.test.mjs",
+      "requiredNames": [
+        "instance backup and migrated restore verify hash and exact tenant set without overwriting"
+      ]
     }
   ]
 }

@@ -27,7 +27,7 @@ Additional partial work remains open
 | FIX-002-09 | Pinned mandatory local suite manifest and separate verifier process reject missing, skipped, duplicate and failed results. | Full historical suite and dashboard/CLI integration remain open. |
 | FIX-003-08/09 | Fixture preflight and explicit stored approval, scoped digest, atomic grant and revocation. Direct fixture audit requires the grant. | Real representative authentication, domain control and production activation remain open. |
 
-No release, live customer execution or commercial readiness is certified. The verified count is 15/92 (16.30%).
+No release, live customer execution or commercial readiness is certified. The verified count is 16/92 (17.39%).
 
 ## Finding evidence
 
@@ -71,6 +71,14 @@ These are emulated viewports, not physical-device certifications.
 | FIX-005-03 | VERIFIED | Fixture preflight and execution require separate exact resource grants by origin, path, method, kind and attempt count. Usage is persisted atomically per scope and survives restart. Third-party resources and ungranted retries are blocked. |
 
 Resource grants apply to the local fixture path.
+
+## SQLite recovery
+
+| Checkpoint | Status | Evidence |
+|---|---|---|
+| FIX-002-10 | VERIFIED | An instance backup and restore to a new installation verify SHA-256, SQLite integrity and the exact tenant set. A v19 snapshot migrates to v22 without changing the source. Tests verify tenant-scoped reads and reject overwrite and mismatched hashes. |
+
+Backups contain the entire acknowledged instance and must remain private.
 
 ## Reproduce the inventory
 
