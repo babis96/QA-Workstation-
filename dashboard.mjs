@@ -1,4 +1,5 @@
 import { renderPremium } from './dashboard/premium-report.mjs';
+import { redactReport } from './lib/report-redaction.mjs';
 import fs from 'fs';
 import { createHash } from 'node:crypto';
 if (!fs.existsSync('results.json')) { console.log('δεν υπάρχει results.json'); process.exit(1); }
@@ -173,17 +174,19 @@ const data = { schemaVersion: 2, pricing, roadmap: client ? undefined : roadmap,
 if (process.env.QA_PREMIUM_REPORT === '1') {
   if (!client) throw Error('Premium report requires a single client');
   data.synthetic = process.env.QA_SYNTHETIC_DEMO === '1';
-  const premium = ['el','en'].map(lang => [`docs/premium-${lang}.html`, renderPremium(data,lang)]);
-  premium.push(['docs/premium-technical-evidence.json', JSON.stringify({runKey,client,synthetic:data.synthetic,failures,coverage},null,2)]);
+  const safe = redactReport(data);
+  const premium = ['el','en'].map(lang => [`docs/premium-${lang}.html`, renderPremium(safe,lang)]);
+  premium.push(['docs/premium-technical-evidence.json', JSON.stringify(redactReport({runKey,client,synthetic:data.synthetic,failures,coverage}),null,2)]);
   for (const [file,body] of premium) {
     const temp = file + '.' + process.pid + '.tmp';
     try { fs.writeFileSync(temp,body,{flag:'wx',mode:0o600}); fs.renameSync(temp,file); }
     finally { fs.rmSync(temp,{force:true}); }
   }
 }
-const json = JSON.stringify(data).replace(/</g, '\\u003c');
+const safe = redactReport(data);
+const json = JSON.stringify(safe).replace(/</g, '\\u003c');
 const html = fs.readFileSync('dashboard.template.html', 'utf8').split('__DATA__').join(json);
-for (const [file, body] of [['docs/index.html', html], ['docs/history.json', JSON.stringify(hist)]]) {
+for (const [file, body] of [['docs/index.html', html], ['docs/history.json', JSON.stringify(redactReport(hist))]]) {
   const temp = file + '.' + process.pid + '.tmp';
   try { fs.writeFileSync(temp, body, { flag: 'wx' }); fs.renameSync(temp, file); }
   finally { fs.rmSync(temp, { force: true }); }
