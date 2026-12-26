@@ -3,10 +3,18 @@ import { createRequire } from 'module';
 import fs from 'fs';
 import path from 'path';
 import {pathToFileURL} from 'node:url';
+import {requireClientRenderInput} from './lib/private-render-stage.mjs';
+import {assertClientArtifactText,assertClientPdfPrivacy} from './lib/client-artifact-privacy.mjs';
 
 const { chromium } = createRequire(import.meta.url)('@playwright/test');
 
 // Φτιάχνει docs/report.pdf από το dashboard, ώστε να το στέλνεις ως αναφορά στον πελάτη.
+const client=process.env.QA_REPORT_SITE;
+if(client)requireClientRenderInput({cwd:process.cwd(),site:client});
+function savePdf(file,bytes){
+ if(client)assertClientPdfPrivacy(bytes);
+ fs.writeFileSync(file,bytes,client?{mode:0o600}:undefined);
+}
 if (!fs.existsSync('docs/index.html')) { console.log('δεν υπάρχει docs/index.html'); process.exit(1); }
 const browser = await chromium.launch(process.env.QA_EH_CHROMIUM?{executablePath:process.env.QA_EH_CHROMIUM}:{});
 try {
@@ -30,8 +38,10 @@ await page.evaluate(async () => {
   await document.fonts.ready;
   await Promise.all([...document.images].map(img => img.decode()));
 });
-await page.pdf({ path: 'docs/report.pdf', format: 'A4', printBackground: true,
+if(client)assertClientArtifactText(await page.locator('body').innerText());
+const reportPdf=await page.pdf({ format: 'A4', printBackground: true,
   margin: { top: '14mm', bottom: '14mm', left: '12mm', right: '12mm' } });
+savePdf('docs/report.pdf',reportPdf);
 } finally { await browser.close(); }
 console.log('PDF: docs/report.pdf');
 
@@ -47,7 +57,9 @@ if (process.env.QA_PREMIUM_REPORT === '1') {
         if (await p.locator('.premium-page').count() !== 17) throw Error('Incomplete premium report');
         await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(img=>img.decode()));});
         await verifyPremiumPage(p,lang,process.env.QA_SYNTHETIC_DEMO==='1');
-        await p.pdf({path:'docs/premium-'+lang+'.pdf',format:'A4',printBackground:true,preferCSSPageSize:true,displayHeaderFooter:false});
+        if(client)assertClientArtifactText(await p.locator('body').innerText());
+        const bytes=await p.pdf({format:'A4',printBackground:true,preferCSSPageSize:true,displayHeaderFooter:false});
+        savePdf('docs/premium-'+lang+'.pdf',bytes);
       } finally { await p.close(); }
     }
   } finally { await premiumBrowser.close(); }

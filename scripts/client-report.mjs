@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import delivery from '../lib/qbe-delivery.cjs';
 import storeModule from '../lib/qbe-store.cjs';
 import privatePath from '../lib/qbe-private-path.cjs';
+import {assertClientPdfPrivacy} from '../lib/client-artifact-privacy.mjs';
 
 const [input, site, destination, notes] = process.argv.slice(2);
 if (!input || !site?.trim() || !destination) throw Error('Usage: npm run client-report -- results.json "Site name" new-folder');
@@ -26,6 +27,12 @@ delete env.QA_MANUAL_FILE;
 
 delete env.GITHUB_OUTPUT;
 delete env.GITHUB_SHA;
+function verifyDeliveryPdfs(directory,manifest){
+ for(const name of Object.keys(manifest.files||{}).filter(name=>name.endsWith('.pdf'))){
+  const file=privatePath.assertPrivatePath(path.join(directory,name));
+  assertClientPdfPrivacy(fs.readFileSync(file));
+ }
+}
 let stage;
 function exists(file) { try { fs.lstatSync(file); return true; } catch (e) { if (e.code === 'ENOENT') return false; throw e; } }
 // Explicit operator recovery: only after confirming the prior exporter has stopped.
@@ -44,6 +51,7 @@ if(process.env.QBE_RECOVER_DELIVERY==='1'){
  const digest=delivery.requireApproval(store,policy.scope,dest);
  const manifest=JSON.parse(fs.readFileSync(path.join(dest,'receipt.json'),'utf8'));
  if(manifest.scopeDigest!==scopeDigest||JSON.stringify(manifest.scope)!==JSON.stringify(policy.scope))throw Error('delivery_scope_mismatch');
+ verifyDeliveryPdfs(dest,manifest);
  store.recordDelivery(policy.scope,digest,scopeDigest,{requireIntent:true});
  if(exists(lock)){fs.unlinkSync(path.join(lock,'pid'));fs.rmdirSync(privatePath.assertPrivatePath(lock));}
  console.log(dest);
@@ -61,6 +69,7 @@ try {
       const digest=delivery.requireApproval(store,policy.scope,pending);
       const manifest=JSON.parse(fs.readFileSync(path.join(pending,'receipt.json'),'utf8'));
       if(manifest.scopeDigest!==scopeDigest||JSON.stringify(manifest.scope)!==JSON.stringify(policy.scope))throw Error('delivery_scope_mismatch');
+ verifyDeliveryPdfs(pending,manifest);
       store.beginPublication(policy.scope,digest,scopeDigest);
       fs.renameSync(pending,dest);
       try{store.recordDelivery(policy.scope,digest,scopeDigest,{requireIntent:true});}

@@ -185,16 +185,15 @@
   },
   {
     "path": "report-pdf.mjs",
-    "sha256": "cc97e1522be4355a8acaf02b902972d96e68316abd15c39c37bf4817cc459a06",
+    "sha256": "b7d040bcfc4f68d70e7060f61e53681ecb8e56affe08696571b2ec2dee8ec5fa",
     "assessment": "static",
     "signals": {
       "scope": false,
-      "privacy": false,
+      "privacy": true,
       "approval": false
     },
     "findings": [
       "SCOPE_BINDING_UNCONFIRMED",
-      "PRIVACY_REVIEW_REQUIRED",
       "APPROVAL_BINDING_UNCONFIRMED"
     ],
     "disposition": "internal-review-required"
@@ -522,7 +521,7 @@
   },
   {
     "path": "scripts/client-report.mjs",
-    "sha256": "3ecd7c3cb52fdb89d694904adaf3b03150560b22c7c796aace543fde6125a143",
+    "sha256": "4f7a27b38e22254f93db60ff468d86a8dd76f0ee72759e9139b6454ef4dbf4e2",
     "assessment": "static",
     "signals": {
       "scope": true,

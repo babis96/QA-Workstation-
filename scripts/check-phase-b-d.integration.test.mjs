@@ -19,6 +19,19 @@ const require = createRequire(import.meta.url);
 const { openStore } = require('../lib/qbe-store.cjs');
 const { canonicalScopeDigest, inspectPackage } = require('../lib/qbe-delivery.cjs');
 const sha = value => createHash('sha256').update(value).digest('hex');
+// A small valid PDF for the publication privacy checks.
+function fixturePdf(text){
+ const escaped=text.replace(/[\\()]/g,'\\$&'),stream='BT /F1 12 Tf 72 720 Td ('+escaped+') Tj ET\n';
+ const objects=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+  '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>',
+  '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>','<< /Length '+Buffer.byteLength(stream)+' >>\nstream\n'+stream+'endstream'];
+ let pdf='%PDF-1.4\n',offsets=[0];
+ for(const [i,obj] of objects.entries()){offsets.push(Buffer.byteLength(pdf));pdf+=(i+1)+' 0 obj\n'+obj+'\nendobj\n';}
+ const xref=Buffer.byteLength(pdf);pdf+='xref\n0 '+offsets.length+'\n0000000000 65535 f \n';
+ for(const offset of offsets.slice(1))pdf+=String(offset).padStart(10,'0')+' 00000 n \n';
+ pdf+='trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n';
+ return Buffer.from(pdf);
+}
 
 test('Phase B-C permission and production policies fail closed on invalid budgets and scope', () => {
   const scope = { tenantId: 'tenant_a', orderId: 'order_a', runId: 'run_a' };
@@ -150,10 +163,10 @@ test('Phase B-D fixture flow binds quote, guarded execution and approved deliver
   const resultsPath = path.join(root, 'results.json');
   fs.writeFileSync(resultsPath, JSON.stringify({ synthetic: true, scope }));
   const resultsDigest = sha(fs.readFileSync(resultsPath));
-  const makePackage = (directory, manifestScope) => {
+  const makePackage = (directory, manifestScope, pdfText='Fixture QA report') => {
     fs.mkdirSync(directory);
     const files = {};
-    for (const [name, content] of [['index.html', '<h1>Fixture QA report</h1>'], ['report.pdf', '%PDF-1.4 fixture only']]) {
+    for (const [name, content] of [['index.html', '<h1>Fixture QA report</h1>'], ['report.pdf', fixturePdf(pdfText)]]) {
       fs.writeFileSync(path.join(directory, name), content, { mode: 0o600 });
       files[name] = sha(content);
     }
@@ -197,5 +210,13 @@ test('Phase B-D fixture flow binds quote, guarded execution and approved deliver
   assert.match(rejected.stderr, /delivery_scope_mismatch/);
   assert.equal(fs.existsSync(crossTenant), false);
   assert.equal(fs.existsSync(crossTenantPending), true);
+  const leakDestination=path.join(root,'leaking-pdf'),leakPending=leakDestination+'.pending';
+  const leakDigest=makePackage(leakPending,scope,'Authorization: Bearer CANARY_119');
+  assert.equal(store.approveDelivery(scope,leakDigest,'operator_a'),true);
+  const leak=publish(leakDestination,true);
+  assert.equal(leak.status,1);
+  assert.match(leak.stderr,/CLIENT_ARTIFACT_PRIVACY_REVIEW_REQUIRED/);
+  assert.equal(fs.existsSync(leakDestination),false);
+  assert.equal(fs.existsSync(leakPending),true);
   store.close();
 });

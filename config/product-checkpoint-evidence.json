@@ -47,7 +47,8 @@
     "FIX-007-27": "certifications/PRODUCT-INCREMENT-043.md",
     "FIX-007-28": "certifications/PRODUCT-INCREMENT-043.md",
     "FIX-007-31": "certifications/PRODUCT-INCREMENT-043.md",
-    "FIX-001-04": "config/product-implementation-trace.json"
+    "FIX-001-04": "config/product-implementation-trace.json",
+    "FIX-008-01": "certifications/PRODUCT-INCREMENT-050.md"
   },
   "partial": {
     "FIX-001-02": {
@@ -72,11 +73,11 @@
     },
     "FIX-002-04": {
       "evidence": "tests/privacy-boundary.test.mjs",
-      "remaining": "Structured scrubbing tested. All legacy outputs remain unverified."
+      "remaining": "Structured scrubbing tested. Client PDF text now has a fail-closed check before rendering and publication. Remaining active outputs still need individual tests or explicit denial."
     },
     "FIX-002-05": {
       "evidence": "tests/privacy-boundary.test.mjs",
-      "remaining": "Selected privacy boundaries tested. All export types remain unverified."
+      "remaining": "Selected privacy boundaries tested. Client PDF text now has a fail-closed check before rendering and publication. Remaining active outputs still need individual tests or explicit denial."
     },
     "FIX-002-06": {
       "evidence": "tests/scoped-evidence.test.mjs",
@@ -152,7 +153,7 @@
     },
     "FIX-007-04": {
       "evidence": "config/phase-eh-export-register.json",
-      "remaining": "Inventory and source hashes are updated. Actual client report, evidence Markdown and triage output are checked for a canary. Every remaining active route still needs a test or a documented exclusion."
+      "remaining": "Inventory and source hashes are updated. Actual client report, evidence Markdown and triage output are checked for a canary. Client PDF text now has a fail-closed check before rendering and publication. Remaining active outputs still need individual tests or explicit denial."
     },
     "FIX-007-10": {
       "evidence": "tests/phase-eh-browser.test.mjs",
