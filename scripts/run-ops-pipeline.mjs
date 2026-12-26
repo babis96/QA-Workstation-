@@ -5,6 +5,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import {scrub} from '../lib/phase-privacy.mjs';
 import {publicMarkdownText} from '../lib/public-report-text.mjs';
+import {assertClientArtifactText} from '../lib/client-artifact-privacy.mjs';
 
 const require = createRequire(import.meta.url);
 const repoRoot = fileURLToPath(new URL('..', import.meta.url));
@@ -108,7 +109,7 @@ const summary = scrub({
 if (summary.failed > 0) summary.overallStatus = 'NO-GO';
 else if (summary.skipped > 0) summary.overallStatus = 'INCOMPLETE';
 
-fs.writeFileSync(path.join(outDir, 'summary.json'), JSON.stringify(summary, null, 2) + '\n', 'utf8');
+
 
 const mdLines = [
   '# QA Workstation Unified Pipeline Report',
@@ -124,7 +125,15 @@ const mdLines = [
   ),
   '',
 ];
-fs.writeFileSync(path.join(outDir, 'evidence.md'), mdLines.join('\n'), 'utf8');
+// Validate both the structured fields and the actual Markdown before writing.
+for(const gate of summary.gates){
+  for(const value of [gate.id,gate.name,gate.status,gate.mode,gate.reason,...gate.artifacts])
+    assertClientArtifactText(value);
+}
+const markdown=mdLines.join('\n');
+assertClientArtifactText(markdown);
+fs.writeFileSync(path.join(outDir, 'summary.json'), JSON.stringify(summary, null, 2) + '\n', 'utf8');
+fs.writeFileSync(path.join(outDir, 'evidence.md'), markdown, 'utf8');
 
 console.log(JSON.stringify(summary, null, 2));
 if (summary.overallStatus !== 'GO') process.exit(summary.overallStatus==='NO-GO'?1:2);

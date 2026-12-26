@@ -2,6 +2,7 @@ import fs from 'fs';
 import {classifyFailure} from './lib/competitive-triage.mjs';
 import {scrub,cleanText} from './lib/phase-privacy.mjs';
 import {publicCount,publicMarkdownText} from './lib/public-report-text.mjs';
+import {assertClientArtifactText} from './lib/client-artifact-privacy.mjs';
 
 const r = JSON.parse(fs.readFileSync('results.json', 'utf8'));
 const fails = [];
@@ -36,21 +37,21 @@ async function ai(items) {
     const j = await res.json();
     const text = j.content.map(c => c.text || '').join('');
     return scrub(JSON.parse(text.replace(/```json|```/g, '').trim()));
-  } catch (e) { console.log('AI triage skipped:', e.message); return null; }
+  } catch { console.log('AI triage skipped'); return null; }
 }
 
 const analysis = await ai(shown);
 const st = r.stats || {};
 let md = `## Αποτέλεσμα QA\n\nΠέρασαν: ${publicCount(st.expected)} · Απέτυχαν: ${publicCount(st.unexpected ?? fails.filter(f => f.status === 'unexpected').length)} · Ασταθή: ${publicCount(st.flaky)} · Παραλείφθηκαν: ${publicCount(st.skipped)}\n\n`;
 shown.forEach((f, i) => {
-  const a = analysis?.find(x => x.index === i);
+  const a = Array.isArray(analysis)?analysis.find(x => x?.index === i):null;
   md += `### ${f.status === 'flaky' ? '⚠️ Ασταθές' : '❌ Αποτυχία'}: ${publicMarkdownText(f.title)} (${publicMarkdownText(f.project)})\n`;
   const local=classifyFailure(f);
   md += 'Offline υπόθεση: '+local.category+' · '+local.severity+' · '+local.reason+' (μη επιβεβαιωμένη)\n\n';
   if (a) {
-    md += `**${a.title}**\nΚατηγορία: ${a.category} · Σοβαρότητα: ${a.severity}\n\n`;
-    if (a.steps?.length) md += a.steps.map((s, n) => `${n + 1}. ${s}`).join('\n') + '\n\n';
-    md += `Αναμενόμενο: ${a.expected}\nΠραγματικό: ${a.actual}\nΥπόδειξη: ${a.hint}\n\n`;
+    md += `**${publicMarkdownText(a.title)}**\nΚατηγορία: ${publicMarkdownText(a.category)} · Σοβαρότητα: ${publicMarkdownText(a.severity)}\n\n`;
+    if (Array.isArray(a.steps)) md += a.steps.slice(0,12).map((s, n) => `${n + 1}. ${publicMarkdownText(s)}`).join('\n') + '\n\n';
+    md += `Αναμενόμενο: ${publicMarkdownText(a.expected)}\nΠραγματικό: ${publicMarkdownText(a.actual)}\nΥπόδειξη: ${publicMarkdownText(a.hint)}\n\n`;
   }
   md += '```\n' + cleanText(f.err).replace(/```/g,'[REDACTED]') + '\n```\n';
 });
@@ -60,6 +61,8 @@ if (warns.length) {
 }
 if (fails.length > shown.length) md += `\n...και ${fails.length - shown.length} ακόμα.\n`;
 md += '\nΒίντεο, screenshots και trace: δες το artifact "playwright-report" στο run.\n';
+// Reject unsafe output before the file, CI summary or console sees it.
+assertClientArtifactText(md);
 fs.writeFileSync('report.md', md);
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md);
 console.log(md);

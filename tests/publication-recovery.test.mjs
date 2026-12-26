@@ -59,6 +59,17 @@ for(const point of ['before','after'])test('publication recovers SIGKILL '+point
  }finally{store.close();}
 });
 test('parallel publication has one winner and recovery rejects tampered or ambiguous folders',async t=>{
+ // A valid signed review must never authorize a PDF with credentials.
+ {
+  const {config,reviewer}=setup(t,'Authorization: Bearer CANARY_119');
+  const store=storeModule.openStore(config.database);
+  try{
+   assert.throws(()=>publishDelivery({...config,store}),/CLIENT_ARTIFACT_PRIVACY_REVIEW_REQUIRED/);
+   assert.equal(fs.existsSync(config.pending),true);
+   assert.equal(fs.existsSync(config.destination),false);
+   assert.equal(store.getPublicationIntent(config.scope),null);
+  }finally{store.close();reviewer.restore();}
+ }
  const {config,configFile,digest,reviewer,info}=setup(t);
  const storeBefore=storeModule.openStore(config.database);
  try{
@@ -86,16 +97,5 @@ test('parallel publication has one winner and recovery rejects tampered or ambig
   fs.writeFileSync(path.join(config.destination,'report.pdf'),'tampered');
   assert.throws(()=>recoverPublication({...config,store}),/checksum_mismatch/);
   assert.throws(()=>recoverPublication({...config,scope:{...config.scope,tenantId:'other'},store}),/INTENT_REQUIRED/);
- }finally{store.close();}
-});
-
-test('approved publication still rejects a PDF containing credentials',t=>{
- const {config}=setup(t,'Authorization: Bearer CANARY_119');
- const store=storeModule.openStore(config.database);
- try{
-  assert.throws(()=>publishDelivery({...config,store}),/CLIENT_ARTIFACT_PRIVACY_REVIEW_REQUIRED/);
-  assert.equal(fs.existsSync(config.pending),true);
-  assert.equal(fs.existsSync(config.destination),false);
-  assert.equal(store.getPublicationIntent(config.scope),null);
  }finally{store.close();}
 });

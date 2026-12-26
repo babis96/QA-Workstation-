@@ -1351,13 +1351,8 @@
             },
             {
               "path": "tests/publication-recovery.test.mjs",
-              "line": 68,
+              "line": 67,
               "name": "parallel publication has one winner and recovery rejects tampered or ambiguous folders"
-            },
-            {
-              "path": "tests/publication-recovery.test.mjs",
-              "line": 96,
-              "name": "approved publication still rejects a PDF containing credentials"
             }
           ]
         },
@@ -1366,7 +1361,7 @@
           "testCandidates": [
             {
               "path": "tests/publication-recovery.test.mjs",
-              "line": 82,
+              "line": 93,
               "name": "parallel publication has one winner and recovery rejects tampered or ambiguous folders"
             }
           ]
@@ -1386,7 +1381,7 @@
             },
             {
               "path": "tests/publication-recovery.test.mjs",
-              "line": 65,
+              "line": 76,
               "name": "parallel publication has one winner and recovery rejects tampered or ambiguous folders"
             }
           ]
@@ -1494,13 +1489,13 @@
             },
             {
               "path": "triage.mjs",
-              "line": 55
+              "line": 56
             }
           ],
           "testCandidates": [
             {
               "path": "tests/privacy-boundary.test.mjs",
-              "line": 13,
+              "line": 14,
               "name": "text redacts tokens, credentials and private contact data"
             }
           ]
@@ -1521,7 +1516,7 @@
             },
             {
               "path": "scripts/run-ops-pipeline.mjs",
-              "line": 102
+              "line": 103
             }
           ],
           "testCandidates": [
@@ -1532,7 +1527,7 @@
             },
             {
               "path": "tests/privacy-boundary.test.mjs",
-              "line": 9,
+              "line": 10,
               "name": "nested header names, encoded keys, personal data and unknown URL parameters are removed"
             }
           ]
@@ -1616,7 +1611,7 @@
             },
             {
               "path": "tests/publication-recovery.test.mjs",
-              "line": 77,
+              "line": 88,
               "name": "parallel publication has one winner and recovery rejects tampered or ambiguous folders"
             }
           ]
@@ -2248,7 +2243,7 @@
       "links": {}
     },
     "scripts/build-evidence-report.mjs": {
-      "sha256": "f48db4b9cdbcab206de0d03d3e2aa7364e72bf1eb15dd4e9584778ea4f80abe9",
+      "sha256": "c98c0b7d06f1d7dbbd6f9ac1268373ba5e48fd84e2372da7822adfc289205bfd",
       "exports": [],
       "links": {}
     },
@@ -2506,7 +2501,7 @@
       "links": {}
     },
     "scripts/run-ops-pipeline.mjs": {
-      "sha256": "dbb877004b52f931ae74e5d22b5b4adc8b9029370f66fb5735f022c4ba684e7c",
+      "sha256": "b6ff65dcbf8ab877c1ce758dd1a3c3eb23ea7b91b218b4599063e7546d3eae95",
       "exports": [],
       "links": {}
     },
@@ -2691,7 +2686,7 @@
       "links": {}
     },
     "tests/privacy-boundary.test.mjs": {
-      "sha256": "8d76e872632fad12fe60712b26602663b2c58da099adea0d748d70394036c043",
+      "sha256": "be445522d7384b25e568c34bd118757d4fbdc1ab246d17446e45cbee608237b5",
       "exports": [],
       "links": {}
     },
@@ -2706,7 +2701,7 @@
       "links": {}
     },
     "tests/publication-recovery.test.mjs": {
-      "sha256": "19e518841a9635e3ea4d7a72b5e6f5196fe5b3825e0c130676304874da30c975",
+      "sha256": "839cc5aa10f8be5a84421236de8c435675950c0194309ad1ba2ce47cd0bc171e",
       "exports": [],
       "links": {}
     },
@@ -2771,7 +2766,7 @@
       "links": {}
     },
     "triage.mjs": {
-      "sha256": "6fc3bd85985947b632bbaab24e25bfebf7969aed4c959f10f53eb5af1a1ddfe5",
+      "sha256": "d4fa634b860394739a9f39ae3dc1f03ada783f56caf8d1b28a8894a06e5f9e8d",
       "exports": [],
       "links": {}
     },

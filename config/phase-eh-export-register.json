@@ -214,16 +214,15 @@
   },
   {
     "path": "scripts/build-evidence-report.mjs",
-    "sha256": "f48db4b9cdbcab206de0d03d3e2aa7364e72bf1eb15dd4e9584778ea4f80abe9",
+    "sha256": "c98c0b7d06f1d7dbbd6f9ac1268373ba5e48fd84e2372da7822adfc289205bfd",
     "assessment": "static",
     "signals": {
       "scope": false,
-      "privacy": false,
+      "privacy": true,
       "approval": false
     },
     "findings": [
       "SCOPE_BINDING_UNCONFIRMED",
-      "PRIVACY_REVIEW_REQUIRED",
       "APPROVAL_BINDING_UNCONFIRMED"
     ],
     "disposition": "internal-review-required"
@@ -781,7 +780,7 @@
   },
   {
     "path": "scripts/run-ops-pipeline.mjs",
-    "sha256": "dbb877004b52f931ae74e5d22b5b4adc8b9029370f66fb5735f022c4ba684e7c",
+    "sha256": "b6ff65dcbf8ab877c1ce758dd1a3c3eb23ea7b91b218b4599063e7546d3eae95",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -935,7 +934,7 @@
   },
   {
     "path": "triage.mjs",
-    "sha256": "6fc3bd85985947b632bbaab24e25bfebf7969aed4c959f10f53eb5af1a1ddfe5",
+    "sha256": "d4fa634b860394739a9f39ae3dc1f03ada783f56caf8d1b28a8894a06e5f9e8d",
     "assessment": "static",
     "signals": {
       "scope": false,

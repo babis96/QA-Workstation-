@@ -18,6 +18,7 @@ try {
 let md = '';
 import {decision,read} from '../lib/pipeline-proof.mjs';
 import {publicMarkdownText,publicCount,publicGateId} from '../lib/public-report-text.mjs';
+import {assertClientArtifactText} from '../lib/client-artifact-privacy.mjs';
 const summary=read(summaryPath);
 const verdict=decision(summary);
   md = [
@@ -35,6 +36,8 @@ const verdict=decision(summary);
     ),
     '',
   ].join('\n');
+// Check the actual rendered report before either file or console output.
+assertClientArtifactText(md);
 if (outPath) {
   const absOut = path.resolve(repoRoot, outPath);
   fs.mkdirSync(path.dirname(absOut), { recursive: true });
