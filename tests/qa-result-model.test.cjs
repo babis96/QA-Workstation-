@@ -47,7 +47,7 @@ test('fixture plans retain absent browsers and independently recorded API outcom
 });
 test('legacy retries and manual findings keep their actual scope',()=>{
  const rows=[
-  {name:'first',project:'chromium',references:['first'],attempts:[{status:'failed'}]},
+  {name:'first',project:'chromium',references:['first'],attempts:[{status:'failed',error:'Error: CART-SUBTOTAL\nReceived: "23.98"'}]},
   {name:'retry',project:'chromium',references:['retry'],attempts:[{status:'failed'},{status:'passed'}]},
   {name:'absent',project:'firefox',references:['absent'],attempts:[]}
  ];
@@ -56,6 +56,13 @@ test('legacy retries and manual findings keep their actual scope',()=>{
  assert.equal(model.counts.total,4);assert.equal(model.counts.failed,2);
  assert.equal(model.counts.passed,1);assert.equal(model.counts.untested,1);
  assert.equal(model.findings.filter(f=>f.target!==null).length,1);
+ assert.ok(model.entries.some(r=>r.reason==='REPORTED_CART_SUBTOTAL'));
+ assert.ok(model.entries.some(r=>r.reason==='UNCLASSIFIED_TEST_FAILURE'));
+ const {classifyLegacyFailure}=require('../lib/legacy-failure-cause.cjs');
+ for(const code of ['CART-TAX','CART-STOCK','CART-QUANTITY','CART-CURRENCY','CHECKOUT-ENTRY','SELECTOR-VISIBILITY'])
+  assert.equal(classifyLegacyFailure(code+'\nReceived: value').reason,'REPORTED_'+code.replace(/-/g,'_'));
+ for(const error of ['strict mode violation: selector visible','unexpected CART-SUBTOTAL','CART-UNKNOWN',''])
+  assert.equal(classifyLegacyFailure(error).code,null);
  assert.equal(assertResultModel(model),true);
 });
 

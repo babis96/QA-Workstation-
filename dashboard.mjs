@@ -27,7 +27,9 @@ const walk = (s, path) => {
     const identity = scope && JSON.stringify([scope.client, scope.environment, scope.origin, scope.id, scope.variant, t.projectName]);
     const name = `${p} › ${sp.title} (${t.projectName})`;
     const legacyRow={identity:identity||null,name,specId:sp.id??null,project:t.projectName??null,
-      references:[identity||name],expectedStatus:t.expectedStatus??'passed',attempts:t.results.map(result=>({status:result.status}))};
+      references:[identity||name],expectedStatus:t.expectedStatus??'passed',attempts:t.results.map(result=>({
+       status:result.status,error:result.status==='failed'?strip((result.errors||[]).map(e=>e.message).join(' | ')||result.error?.message).slice(0,16384):undefined
+      }))};
     legacyRows.push(legacyRow);
     const legacyBase=legacyModel.legacyCase(legacyRow);
     const resultRefs=Array.from({length:Math.max(1,t.results.length)},(_,i)=>({...legacyBase,attempt:i+1}));

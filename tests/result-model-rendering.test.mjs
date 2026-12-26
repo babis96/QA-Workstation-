@@ -23,9 +23,9 @@ test('legacy dashboard and bilingual PDF retain the same result model and manual
  const results={stats:{startTime:'2026-12-26T12:00:00Z',expected:0,unexpected:1,flaky:1,skipped:0},
   suites:[{title:'Shop · cart',specs:[
    {id:'one',title:'Cart',tests:[{projectName:'chromium',status:'unexpected',annotations:[annotation],
-    results:[{status:'failed',error:{message:'Controlled failure'}}]}]},
+    results:[{status:'failed',error:{message:'CART-SUBTOTAL\nReceived: "23.98"'}}]}]},
    {id:'two',title:'Checkout',tests:[{projectName:'chromium',status:'flaky',annotations:[],
-    results:[{status:'failed',error:{message:'Retry'}},{status:'passed'}]}]}
+    results:[{status:'failed',error:{message:'CART-QUANTITY\nReceived: 2'}},{status:'passed'}]}]}
   ]}]};
  const bytes=Buffer.from(JSON.stringify(results)),runKey=sha(bytes);
  fs.writeFileSync(path.join(dir,'results.json'),bytes);
@@ -42,6 +42,8 @@ test('legacy dashboard and bilingual PDF retain the same result model and manual
  const model=data.resultModel;
  assert.equal(resultModule.assertResultView(model,data.coverage),true);
  assert.equal(model.counts.failed,2);assert.equal(model.counts.passed,1);
+ assert.ok(model.entries.some(r=>r.reason==='REPORTED_CART_SUBTOTAL'));
+ assert.ok(model.entries.some(r=>r.reason==='REPORTED_CART_QUANTITY'));
  assert.equal(model.findings[0].origin,'manual');assert.ok(model.findings[0].target);
  const browser=await chromium.launch(process.env.QA_EH_CHROMIUM?{executablePath:process.env.QA_EH_CHROMIUM}:{});
  try{
@@ -52,6 +54,8 @@ test('legacy dashboard and bilingual PDF retain the same result model and manual
    assert.ok(html.includes('name="qa-result-model" content="'+model.digest+'"'));
    await page.setContent(html);
    await verifyPremiumPage(page,lang,true);
+   const reasons=await page.locator('#result-reasons').innerText();
+   assert.ok(reasons.includes('REPORTED_CART_SUBTOTAL')&&reasons.includes('REPORTED_CART_QUANTITY'));
    const cells=await page.locator('#result-model tbody tr').first().locator('td').allTextContents();
    assert.deepEqual(cells,['legacy','1','2','0','0','0','0']);
    const detailRows=await page.locator('#result-model .result-details tbody tr').evaluateAll(rows=>{
@@ -73,6 +77,7 @@ test('legacy dashboard and bilingual PDF retain the same result model and manual
    checkPrintedResults(layout,model,lang);
    const text=layout.replace(/\s+/g,'');
    assert.ok(text.includes(model.digest),'PDF must retain the model digest for '+lang);
+   assert.ok(text.includes('REPORTED_CART_SUBTOTAL')&&text.includes('REPORTED_CART_QUANTITY'));
    for(const id of new Set(model.entries.map(r=>r.caseId)))
     assert.ok(text.includes(id),'PDF must retain the full case ID '+id+' in '+lang);
    assert.match(layout,/^\s*legacy\s+1\s+2\s+0\s+0\s+0\s+0\s*$/m,'PDF counts must match the model for '+lang);

@@ -78,7 +78,14 @@ if (D.resultModel) {
   if(!rows.length)continue;
   h+='<tr><td>'+esc(source)+'</td>'+['passed','failed','flaky','skipped','blocked','untested'].map(status=>'<td>'+rows.filter(r=>r.status===status).length+'</td>').join('')+'</tr>';
  }
- h+='</tbody></table><p>Οι χειροκίνητες καταγραφές χειριστή χρειάζονται ανεξάρτητη επαλήθευση.</p><p>Χειροκίνητα ευρήματα · '+m.findings.filter(f=>f.origin==='manual').length+'</p></section>';
+ h+='</tbody></table><p>Οι χειροκίνητες καταγραφές χειριστή χρειάζονται ανεξάρτητη επαλήθευση.</p><p>Χειροκίνητα ευρήματα · '+m.findings.filter(f=>f.origin==='manual').length+'</p>';
+ const reasons=m.entries.filter(r=>r.reason&&['failed','blocked'].includes(r.status));
+ if(reasons.length){
+  h+='<h3>Καταγεγραμμένες αιτίες αποτυχίας</h3><table><thead><tr><th>Δοκιμή</th><th>Προσπάθεια</th><th>Προφίλ</th><th>Πηγή</th><th>Αιτία</th></tr></thead><tbody>';
+  for(const r of reasons)h+='<tr>'+[r.caseId,r.attempt,r.profile,r.source,r.reason].map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>';
+  h+='</tbody></table>';
+ }
+ h+='</section>';
 }
 if (D.errors.length) h += '<h2>Σφάλματα εκτέλεσης</h2><ul>' + D.errors.map(e => '<li>' + esc(e) + '</li>').join('') + '</ul>';
 const browserLabel = p => ({ desktop:'Chromium desktop', mobile:'Chromium Pixel 7', Firefox:'Firefox', WebKit:'WebKit' }[p] || p);
