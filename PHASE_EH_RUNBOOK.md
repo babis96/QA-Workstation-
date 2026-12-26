@@ -61,3 +61,11 @@ persisted view without sending fixture traffic. A stale running state can
 indicate an interrupted process. Monitoring can restart, but interrupted
 execution cannot safely resume automatically. Investigate the prior run and
 prepare a separately approved run if further execution is needed.
+
+## Financial report values
+
+The report keeps expected, UI and API monetary contexts separate. Known
+currencies are displayed with their recorded precision or the standard
+currency display precision. Missing currency is shown in minor units.
+Unrecorded precision remains unverified. A currency or precision mismatch
+cannot be reported as a successful monetary comparison.

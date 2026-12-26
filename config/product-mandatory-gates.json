@@ -266,6 +266,14 @@
         "live CLI run and watch restore the same persisted progress without new traffic",
         "a confirmed product failure is recorded in live progress"
       ]
+    },
+    {
+      "file": "tests/premium-financial-report.test.mjs",
+      "requiredNames": [
+        "minor units use observed currency precision without guessing missing currency",
+        "fixture observations retain separate expected and observed monetary contexts",
+        "bilingual printed reports preserve monetary units and the matching evidence image"
+      ]
     }
   ]
 }

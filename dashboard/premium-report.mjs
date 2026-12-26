@@ -1,4 +1,5 @@
 import { buildReportIntelligence } from './report-intelligence.mjs';
+import {formatMinor,resolveMonetaryContext} from './monetary-value.mjs';
 import fs from 'node:fs';
 const tokens=JSON.parse(fs.readFileSync(new URL('./design-tokens.json',import.meta.url),'utf8'));
 const css=fs.readFileSync(new URL('./premium-report.css',import.meta.url),'utf8');
@@ -118,9 +119,19 @@ export function renderPremium(data,lang='en'){
   if(c.site!==data.client)throw Error('Foreign client pricing');
   return (c.rows||[]).map(r=>({id:c.id,project:profile(c.project),...r}));
  });
- const money=n=>Number.isSafeInteger(n)?(n/100).toFixed(2):null;
- const priceLabels={subtotal:L('Subtotal','Υποσύνολο'),discount:L('Discounts','Εκπτώσεις'),net:L('Net amount','Καθαρή αξία'),vat:L('VAT','ΦΠΑ'),shipping:L('Shipping','Μεταφορικά'),total:L('Order total','Σύνολο παραγγελίας')};
- const pricingTable=pricingRows.length?h(L('Recorded UI and API pricing','Καταγεγραμμένες τιμές UI και API'))+table([L('Case / field','Δοκιμή / πεδίο'),L('Profile','Προφίλ'),L('Expected','Αναμεν.'),'UI','API',L('Status','Κατάσταση')],pricingRows.map(r=>[r.id+' · '+(priceLabels[r.field]||r.field),r.project,money(r.expected),money(r.ui),money(r.api),[r.expected,r.ui,r.api].every(Number.isSafeInteger)?status(r.ui===r.expected&&r.api===r.expected?'expected':'unexpected'):notTested]),[2,3,4]):'';
+ const money=(n,context)=>formatMinor(n,context,lang);
+ const pricingStatus=r=>{
+  if(![r.expected,r.ui,r.api].every(Number.isSafeInteger))return notTested;
+  if(r.ui!==r.expected||r.api!==r.expected)return status('unexpected');
+  const rawContexts=[r.expectedContext??r,r.uiContext??r,r.apiContext??r];
+  const contexts=rawContexts.map(resolveMonetaryContext);
+  if(contexts.some(c=>!c))return notTested;
+  if(contexts.some(c=>c.currency!==contexts[0].currency||c.precision!==contexts[0].precision))return status('unexpected');
+  if(rawContexts.some(c=>!Number.isSafeInteger(c.precision)))return L('Precision unverified','Ακρίβεια ανεπιβεβαίωτη');
+  return status('expected');
+ };
+ const priceLabels={price:L('Price','Τιμή'),subtotal:L('Subtotal','Υποσύνολο'),discount:L('Discounts','Εκπτώσεις'),net:L('Net amount','Καθαρή αξία'),vat:L('VAT','ΦΠΑ'),shipping:L('Shipping','Μεταφορικά'),total:L('Order total','Σύνολο παραγγελίας')};
+ const pricingTable=pricingRows.length?h(L('Recorded UI and API pricing','Καταγεγραμμένες τιμές UI και API'))+table([L('Case / field','Δοκιμή / πεδίο'),L('Profile','Προφίλ'),L('Expected','Αναμεν.'),'UI','API',L('Status','Κατάσταση')],pricingRows.map(r=>[r.id+' · '+(priceLabels[r.field]||r.field),r.project,money(r.expected,r.expectedContext??r),money(r.ui,r.uiContext??r),money(r.api,r.apiContext??r),pricingStatus(r)]),[2,3,4]):'';
  const absent=['vat','discount','shipping','total'].filter(k=>!pricingRows.some(r=>r.field===k&&[r.expected,r.ui,r.api].every(Number.isSafeInteger))).map(k=>[priceLabels[k],'—','—','—','—',notTested]);
  add('financial',L('Financial accuracy','Οικονομική ακρίβεια'),P(L('Recorded financial failures against the approved baseline; difference is actual minus expected.','Καταγεγραμμένες οικονομικές αποτυχίες έναντι της εγκεκριμένης βάσης· διαφορά = πραγματικό μείον αναμενόμενο.'))+table([L('Check','Έλεγχος'),L('Profile','Προφίλ'),L('Expected','Αναμεν.'),L('Actual','Πραγματ.'),L('Diff.','Διαφ.'),L('Status','Κατάσταση')],[...fin,...absent],[2,3,4])+pricingTable+notice(L('Not tested means not established by this checkout evidence. Amount actually charged was not certified.','Δεν ελέγχθηκε σημαίνει ότι δεν τεκμηριώνεται από αυτά τα στοιχεία checkout. Δεν πιστοποιείται η πραγματική χρέωση.')));
  const perScenario=scenarios.map(s=>[s,count(data.coverage.filter(c=>scenario(c)===s))]);

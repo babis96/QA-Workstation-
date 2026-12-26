@@ -112,6 +112,10 @@
     "FIX-007-29": {
       "evidence": "tests/fixture-live-progress.test.mjs",
       "remaining": "Scoped local live progress, failed steps, stop and monitoring restart are tested. Full operator application and safe execution restart remain unverified."
+    },
+    "FIX-007-30": {
+      "evidence": "tests/premium-financial-report.test.mjs",
+      "remaining": "Local bilingual PDFs and monetary contexts are checked. Complete staged browser matrix, every finding and independent report review remain unverified."
     }
   },
   "blocked": {
@@ -182,7 +186,7 @@
     },
     "M-03": {
       "status": "PARTIAL",
-      "reason": "Bilingual fixture reports tested. Full client and developer acceptance remains."
+      "reason": "Local bilingual PDF rendering and monetary context tests pass. Full client and developer acceptance remains."
     },
     "M-04": {
       "status": "PARTIAL",

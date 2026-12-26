@@ -130,10 +130,10 @@ test('empty scope has no invented GO recommendation, score or failure group',()=
 });
 test('actual pricing evidence remains reflected; no false NOT TESTED for a measured field',()=>{
  const {data}=fixture();
- data.pricing=[{site:data.client,id:'tax-case',project:'desktop',rows:[{field:'vat',expected:200,ui:200,api:199}]}];
+ data.pricing=[{site:data.client,id:'tax-case',project:'desktop',rows:[{field:'vat',expected:200,ui:200,api:199,currency:'EUR',precision:2}]}];
  const html=renderPremium(data,'en');
  assert.match(html,/tax-case · VAT/);
- assert.match(html,/2\.00<\/td><td class="num ">2\.00<\/td><td class="num ">1\.99/);
+ assert.match(html,/EUR 2\.00<\/td><td class="num ">EUR 2\.00<\/td><td class="num ">EUR 1\.99/);
  assert.doesNotMatch(html,/<td class="">VAT<\/td>/);
 });
 

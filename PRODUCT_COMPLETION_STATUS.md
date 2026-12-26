@@ -38,6 +38,13 @@ successful, failed and unavailable fixture steps. Stop revokes the exact
 execution approval. Monitoring can restart without sending new traffic.
 Safe execution resumption and the full operator application remain open.
 
+## Financial reports
+
+`FIX-007-30` is partial. Local EL/EN PDFs were checked for printed text,
+page size and the matching evidence image. Expected, UI and API amounts
+retain their own currency and precision. Missing currency or precision is
+explicitly unverified. Full staged browser coverage remains open.
+
 ## Finding evidence
 
 | Checkpoint | Status | Evidence |

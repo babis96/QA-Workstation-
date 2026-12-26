@@ -600,10 +600,12 @@
       "spec_hash": "6dc247da6d885bef82250d26ae7ad7e98c52e0506037f4a4422c75ab11d3cbea",
       "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "Verify causes, reproduction, matching images and amounts in rendered output.",
+      "reason": "Local bilingual PDF tests inspect actual printed text, A4 dimensions and the linked image. Monetary contexts preserve observed currencies and precision. Full staged browser coverage remains.",
       "artifacts": [
         "dashboard/premium-report.mjs",
-        "tests/phase-eh-browser.test.mjs"
+        "dashboard/monetary-value.mjs",
+        "lib/phase-eh-service.mjs",
+        "tests/premium-financial-report.test.mjs"
       ],
       "related_requirements": [
         "RIE-023",
@@ -611,10 +613,12 @@
         "RIE-026",
         "RIE-022"
       ],
-      "mapping_notes": "Verify causes, reproduction, matching images and amounts in rendered output.",
+      "mapping_notes": "Render expected, UI and API amounts using their separate observed contexts. Unknown currency and precision remain unverified. A local Chromium PDF is checked in both languages with an actual linked image.",
       "checks": {
         "AC1": [
-          "h05_bilingual_financial_report"
+          "minor units use observed currency precision without guessing missing currency",
+          "fixture observations retain separate expected and observed monetary contexts",
+          "bilingual printed reports preserve monetary units and the matching evidence image"
         ]
       }
     },
