@@ -1,0 +1,21 @@
+{
+  "t013-product-v1": {
+    "source": "Controlled T013 product contract",
+    "revision": 1,
+    "expected": {
+      "productTitle": "T42",
+      "sku": "T42",
+      "priceMinor": 2400,
+      "currency": "EUR"
+    },
+    "apiPath": "/api/product/t42",
+    "sources": ["ui", "api"]
+  },
+  "cart-quote-v1": {
+    "source": "Controlled cart quote contract",
+    "revision": 1,
+    "expected": {"totalMinor": 2400, "stock": 5},
+    "apiPath": "/api/quote",
+    "sources": ["ui", "api"]
+  }
+}

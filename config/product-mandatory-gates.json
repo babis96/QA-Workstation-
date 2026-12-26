@@ -127,6 +127,19 @@
         "batch budget is scoped and shared by guarded browser contexts",
         "unregistered cases remain blocked without invoking an execution resolver"
       ]
+    },
+    {
+      "file": "tests/fixture-business-oracle.test.mjs",
+      "requiredNames": [
+        "only pinned nonempty oracle contracts can authorize business assertions",
+        "both sources and both repetitions must provide every approved field"
+      ]
+    },
+    {
+      "file": "tests/fixture-outcomes.test.mjs",
+      "requiredNames": [
+        "runner, access and incomplete data failures retain distinct reasons"
+      ]
     }
   ]
 }

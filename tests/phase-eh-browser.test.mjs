@@ -14,7 +14,7 @@ import storeModule from '../lib/qbe-store.cjs';
 import delivery from '../lib/qbe-delivery.cjs';
 const scope={tenantId:'tenant_a',orderId:'order_a',runId:'run_a'};
 const executablePath=process.env.QA_EH_CHROMIUM||undefined;
-const cases=[{id:'cart',path:'/cart',selector:'#total',business:{expected:{totalMinor:2400,stock:5},
+const cases=[{id:'cart',path:'/cart',selector:'#total',business:{oracleRef:'cart-quote-v1',expected:{totalMinor:2400,stock:5},
  uiSelectors:{totalMinor:'#total',stock:'#stock'},apiPath:'/api/quote'}}];
 let root,shop,store,audit,stage,output,oldPolicy;
 // Explicit synthetic reviewer used only by the fixture tests.
