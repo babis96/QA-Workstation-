@@ -10,6 +10,9 @@ The roadmap contains 92 non-overlapping FIX checkpoints across eight groups. The
 | FIX-001-04 | PARTIAL | All 200 canonical rows and planning mappings enumerated. Acceptance evidence is still required per row. |
 | FIX-001-05 | PARTIAL | Six specification tables reconciled against 121 IDs. Direct reusable runner and assertion evidence remains unverified. |
 | FIX-004-01 | VERIFIED | Runtime planner joins six specification tables by unique ID, enforces source and title consistency, rejects malformed or missing rows. Positive and adversarial tests in tests/ecja-specifications.test.mjs. |
+| FIX-004-02 | PARTIAL | Executable registry connects T013 only. Other cases remain blocked pending direct runner certification. |
+| FIX-004-03 | VERIFIED | Runtime execution plan classifies all 121 cases using the specification scope. All 21 prior mappings have explicit review dispositions and reasons; the other 100 retain explicit execution types and blockers. See tests/ecja-execution-plan.test.mjs. |
+| FIX-004-04 | VERIFIED | T013 local fixture tests verify T42 at EUR24 and missing price across three browsers, reject revoked permission before traffic, and inspect screenshot-bearing HTML and PDF reports. See tests/ecja-t013.test.mjs. |
 
 Additional partial work remains open
 
@@ -21,7 +24,7 @@ Additional partial work remains open
 | FIX-002-09 | Pinned mandatory local suite manifest and separate verifier process reject missing, skipped, duplicate and failed results. | Full historical suite and dashboard/CLI integration remain open. |
 | FIX-003-08/09 | Fixture preflight and explicit stored approval, scoped digest, atomic grant and revocation. Direct fixture audit requires the grant. | Real representative authentication, domain control and production activation remain open. |
 
-No release, live customer execution or commercial readiness is certified. The verified count is 2/92 (2.17%).
+No release, live customer execution or commercial readiness is certified. The verified count is 3/92 (3.26%).
 
 ## Reproduce the inventory
 
