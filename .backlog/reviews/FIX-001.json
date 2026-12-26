@@ -6,20 +6,23 @@
       "spec_hash": "0c8d5063fbc3ed855718f92a13b30590b2637b4839c910d9065112e820dfc073",
       "dependency_notes": "QA-0201 must be independently verified before assignment. Reuse source inventory and avoid duplicate work.",
       "disposition": "ready",
-      "reason": "Source comparison and planned per-ID checks require independent review.",
+      "reason": "Pinned baseline and mismatch tests exist. An independent verifier must inspect the Git object and the claimed tree relationship.",
       "artifacts": [
         "config/product-baseline.json",
-        "scripts/audit-product-trace.py"
+        "lib/product_traceability.py",
+        "scripts/audit-product-trace.py",
+        "tests/python/test_product_traceability.py"
       ],
       "related_requirements": [
         "QBE-001",
         "RIE-001",
         "UEA-001"
       ],
-      "mapping_notes": "Source inventory and report/discovery baselines share the pinned tree.",
+      "mapping_notes": "The baseline inventory is shared with the report and discovery requirements. The tests compare the candidate to pinned parent and tree values; the negative fixture uses an all-zero mismatch, not a second known valid commit.",
       "checks": {
         "AC1": [
-          "pinned_tree_parent_and_source_hashes"
+          "ProductTraceabilityTests.test_pinned_candidate_and_generated_file",
+          "ProductTraceabilityTests.test_wrong_parent_and_tree_are_rejected"
         ]
       }
     },

@@ -6,10 +6,11 @@
       "spec_hash": "2323756c45b2a2a99997b2b3ccb439a90f4660325a02f1ca1eddc5d8a636d748",
       "dependency_notes": "Independent QA-0204 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "Specification joins already reject inconsistent IDs. Verify exact source and title agreement.",
+      "reason": "Listed regression checks are local evidence. Independent review must inspect the named tests and verify their scope.",
       "artifacts": [
-        "lib/qbe-execution-plan.mjs",
+        "lib/ecja-specifications.mjs",
         "lib/ecja-specifications.json",
+        "lib/ecja-catalog.json",
         "tests/ecja-specifications.test.mjs"
       ],
       "related_requirements": [
@@ -19,7 +20,8 @@
       "mapping_notes": "Specification joins already reject inconsistent IDs. Verify exact source and title agreement.",
       "checks": {
         "AC1": [
-          "six_tables_unique_ids"
+          "six specification tables join by unique ID independent of row order",
+          "missing, duplicate, mismatched and malformed specification rows are rejected"
         ]
       }
     },
@@ -27,10 +29,12 @@
       "spec_hash": "59f7dca84fd229e6a217393a553f4fe0a5303fb0adf921ff56acedd35c74266b",
       "dependency_notes": "Independent QA-0204 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "T013 has a local runner. Other case IDs must stay visibly blocked until certified.",
+      "reason": "Listed regression checks are local evidence. Independent review must inspect the named tests and verify their scope. The T013 end-to-end check requires the configured browser engines and PDF tools.",
       "artifacts": [
-        "lib/qbe-execution-plan.mjs",
-        "tests/ecja-t013.test.mjs"
+        "lib/ecja-runner-registry.mjs",
+        "lib/ecja-plan.mjs",
+        "tests/ecja-t013.test.mjs",
+        "tests/ecja-batches.test.mjs"
       ],
       "related_requirements": [
         "ECJA-010",
@@ -39,7 +43,8 @@
       "mapping_notes": "T013 has a local runner. Other case IDs must stay visibly blocked until certified.",
       "checks": {
         "AC1": [
-          "registered_runner_only"
+          "T013 verifies title and EUR24, reports missing price and denies unapproved access",
+          "unregistered cases remain blocked without invoking an execution resolver"
         ]
       }
     },
@@ -47,10 +52,10 @@
       "spec_hash": "991d4561f8de4d03cd5aafdf23c3e824a176ebb3c02021cbe0d103bace815c0d",
       "dependency_notes": "Independent QA-0204 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "The plan retains all cases and reviews prior mappings. Preserve separate manual, sandbox and local types.",
+      "reason": "Listed regression checks are local evidence. Independent review must inspect the named tests and verify their scope.",
       "artifacts": [
-        "tests/ecja-execution-plan.test.mjs",
-        "lib/qbe-execution-plan.mjs"
+        "lib/ecja-execution-plan.mjs",
+        "tests/ecja-execution-plan.test.mjs"
       ],
       "related_requirements": [
         "ECJA-009",
@@ -59,7 +64,8 @@
       "mapping_notes": "The plan retains all cases and reviews prior mappings. Preserve separate manual, sandbox and local types.",
       "checks": {
         "AC1": [
-          "classify_all_121_cases"
+          "all 121 cases have an execution type and 21 legacy mappings are reviewed",
+          "unknown scope and duplicate cases fail closed"
         ]
       }
     },
@@ -67,10 +73,11 @@
       "spec_hash": "22e7eb52f83f6cb600f2935099513d0272c56331802066e4555175813142c27e",
       "dependency_notes": "Independent QA-0204 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "Existing local T013 sample covers price, missing price and denied permission.",
+      "reason": "Listed regression checks are local evidence. Independent review must inspect the named tests and verify their scope. The T013 end-to-end check requires the configured browser engines and PDF tools.",
       "artifacts": [
-        "tests/ecja-t013.test.mjs",
-        "lib/fixture-business-oracle.mjs"
+        "lib/ecja-t013-runner.mjs",
+        "lib/ecja-runner-registry.mjs",
+        "tests/ecja-t013.test.mjs"
       ],
       "related_requirements": [
         "ECJA-010",
@@ -79,7 +86,7 @@
       "mapping_notes": "Existing local T013 sample covers price, missing price and denied permission.",
       "checks": {
         "AC1": [
-          "t013_price_missing_and_denied"
+          "T013 verifies title and EUR24, reports missing price and denies unapproved access"
         ]
       }
     },
@@ -87,10 +94,12 @@
       "spec_hash": "ffe08c803ada4850edf4b529b9e39cb64aaa04d861a2dd427282fdc6b4c8ffaf",
       "dependency_notes": "Independent QA-0204 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "Authenticated local receipts feed the planner; absent cases must remain blocked.",
+      "reason": "Listed regression checks are local evidence. Independent review must inspect the named tests and verify their scope. The T013 end-to-end check requires the configured browser engines and PDF tools.",
       "artifacts": [
-        "lib/qbe-execution-plan.mjs",
-        "tests/ecja-t013.test.mjs"
+        "lib/ecja-plan.mjs",
+        "lib/ecja-runner-registry.mjs",
+        "tests/ecja-t013.test.mjs",
+        "tests/ecja-batches.test.mjs"
       ],
       "related_requirements": [
         "ECJA-009",
@@ -99,7 +108,8 @@
       "mapping_notes": "Authenticated local receipts feed the planner; absent cases must remain blocked.",
       "checks": {
         "AC1": [
-          "planner_requires_execution_receipt"
+          "T013 verifies title and EUR24, reports missing price and denies unapproved access",
+          "unregistered cases remain blocked without invoking an execution resolver"
         ]
       }
     },
@@ -107,10 +117,13 @@
       "spec_hash": "583bca606a67f5faeec748f0ab3cc9edb1e4c5a7a6f37cbc16ca1b4e53973ad4",
       "dependency_notes": "Independent QA-0204 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "Signed scoped review and non-applicability are separate from automated success.",
+      "reason": "Listed regression checks are local evidence. Independent review must inspect the named tests and verify their scope.",
       "artifacts": [
+        "lib/ecja-execution-plan.mjs",
+        "lib/ecja-review-evidence.mjs",
+        "lib/ecja-applicability.mjs",
         "tests/ecja-review-evidence.test.mjs",
-        "lib/qbe-execution-plan.mjs"
+        "tests/ecja-applicability.test.mjs"
       ],
       "related_requirements": [
         "ECJA-014",
@@ -119,7 +132,9 @@
       "mapping_notes": "Signed scoped review and non-applicability are separate from automated success.",
       "checks": {
         "AC1": [
-          "manual_requires_scoped_human_review"
+          "execution modes distinguish sandbox, local and automated cases and require all seven reviews",
+          "human review requires trusted role and signature bound to evidence, scope and expiry",
+          "non-applicability requires signed scoped review and actual source bytes"
         ]
       }
     },
@@ -127,10 +142,13 @@
       "spec_hash": "383cc2d91948cf4bd39b5013e96007475f1fe618a73d357da679c283906401f4",
       "dependency_notes": "Independent QA-0204 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "Existing batch tests cover all three sizes and common execution budgets.",
+      "reason": "Listed regression checks are local evidence. Independent review must inspect the named tests and verify their scope. The T013 end-to-end check requires the configured browser engines and PDF tools.",
       "artifacts": [
+        "lib/ecja-batches.mjs",
+        "lib/fixture-batch-budget.mjs",
         "tests/ecja-batches.test.mjs",
-        "tests/shared-browser-budget.test.mjs"
+        "tests/shared-browser-budget.test.mjs",
+        "tests/ecja-t013.test.mjs"
       ],
       "related_requirements": [
         "ECJA-012",
@@ -140,7 +158,10 @@
       "mapping_notes": "Existing batch tests cover all three sizes and common execution budgets.",
       "checks": {
         "AC1": [
-          "batch_10_11_121_shared_limits"
+          "batches preserve all IDs at 10, 11 and 121 and reject duplicates",
+          "batch budget is scoped and shared by guarded browser contexts",
+          "request and byte budgets are shared across browser contexts",
+          "T013 verifies title and EUR24, reports missing price and denies unapproved access"
         ]
       }
     }

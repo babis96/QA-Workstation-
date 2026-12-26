@@ -29,9 +29,11 @@
       "spec_hash": "8d977bc3c1702fcc2e86d0a0c88a2572b4f7c7e0501f9943ae17df711f5bd4e3",
       "dependency_notes": "QA-0203 must be independently verified before assignment. Reuse the related requirement artifacts and preserve their own acceptance gates.",
       "disposition": "ready",
-      "reason": "Existing local browser and validation tests cover preview and limits.",
+      "reason": "Draft quote and limit checks exist. Independent review must inspect preview, validation and acceptance together. Real identity and merchant authorization remain separate.",
       "artifacts": [
         "ui/qbe-intake.html",
+        "lib/qbe-intake.cjs",
+        "tests/qbe-intake-draft.test.mjs",
         "tests/qbe-intake-server.test.mjs"
       ],
       "related_requirements": [
@@ -43,7 +45,10 @@
       "mapping_notes": "Landing and quote requirements overlap on scope and exclusions. Browser form previews the local draft.",
       "checks": {
         "AC1": [
-          "intake browser saves and resumes a localized draft without starting an audit"
+          "intake derives quote from exact scope and rejects excess or mixed domains",
+          "intake HTTP rejects unauthorized origins, missing sessions and stale revisions",
+          "intake browser saves and resumes a localized draft without starting an audit",
+          "intake HTTP accepts only scoped signed evidence and records revocation"
         ]
       }
     },
@@ -72,7 +77,7 @@
       "spec_hash": "56679f5db8ea1aa71e3e49a06f6a2fd1395333c337c4746ea249ca2bc4bc7c35",
       "dependency_notes": "QA-0203 must be independently verified before assignment. Reuse the related requirement artifacts and preserve their own acceptance gates.",
       "disposition": "ready",
-      "reason": "Existing local tests cover persisted revisions, expiry and reapproval.",
+      "reason": "The draft consent store exercises scoped expiry, revocation and reapproval. Connection to an authorized live execution path is still unverified.",
       "artifacts": [
         "lib/qbe-intake-consent.cjs",
         "lib/qbe-store.cjs",
@@ -86,6 +91,7 @@
       "mapping_notes": "Consent revision and order lifecycle share revocation and expiry. Changes invalidate acceptance.",
       "checks": {
         "AC1": [
+          "draft revisions persist per tenant and stale updates cannot overwrite",
           "signed consent expires or revokes and a changed scope requires new approval"
         ]
       }

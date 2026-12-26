@@ -177,9 +177,10 @@
       "spec_hash": "c68cbaa59b53401c3b4095d13b50682944f78adb4e94867aeff0a86455a2b332",
       "dependency_notes": "Independent QA-0202 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "Local migrated restore is tested. Independently review installation boundaries and tenant isolation.",
+      "reason": "The SQLite restore test verifies a separate destination, source hash, migration and tenant boundaries. Independent review remains required.",
       "artifacts": [
         "lib/qbe-sqlite-recovery.cjs",
+        "lib/qbe-store.cjs",
         "tests/sqlite-recovery.test.mjs"
       ],
       "related_requirements": [
@@ -189,7 +190,7 @@
       "mapping_notes": "Local migrated restore is tested. Independently review installation boundaries and tenant isolation.",
       "checks": {
         "AC1": [
-          "sqlite_restore_tenant_isolation"
+          "instance backup and migrated restore verify hash and exact tenant set without overwriting"
         ]
       }
     }

@@ -97,11 +97,14 @@
       "spec_hash": "3b7f9ff04d0ead4d3a6fc0eb2ae4abbe2f1cc83b6c5aa91c7cf260454b86f535",
       "dependency_notes": "Review gate QA-0206 precedes the checkpoint. Reuse the related requirement implementation and its independently reviewed evidence; no separate duplicate execution.",
       "disposition": "ready",
-      "reason": "Existing capture scope and tamper tests cover local fixtures. Test all required export paths.",
+      "reason": "Scope and tampering checks pass locally. The T013 and H-05 browser tests exercise fixture masks, finding capture and missing/duplicate rejection. Independent review and non-fixture export coverage remain.",
       "artifacts": [
         "lib/scoped-evidence.mjs",
         "lib/fixture-screenshot.mjs",
-        "tests/scoped-evidence.test.mjs"
+        "lib/phase-eh-service.mjs",
+        "tests/scoped-evidence.test.mjs",
+        "tests/ecja-t013.test.mjs",
+        "tests/phase-eh-browser.test.mjs"
       ],
       "related_requirements": [
         "RIE-005",
@@ -112,7 +115,10 @@
       "mapping_notes": "Evidence registry and redaction bind capture bytes to findings. Local authenticated captures cover a subset of exports.",
       "checks": {
         "AC1": [
-          "captures bind scope, revision, case, browser, viewport, finding and bytes"
+          "captures bind scope, revision, case, browser, viewport, finding and bytes",
+          "tampering with bytes, metadata or signature is rejected",
+          "T013 verifies title and EUR24, reports missing price and denies unapproved access",
+          "H-05 bilingual PDF and screenshot package is staged privately"
         ]
       }
     },
@@ -143,7 +149,7 @@
       "spec_hash": "4bafba857863183b859d80d8eb80ad0224a849299d02ef0139611b99aaa6f0e6",
       "dependency_notes": "Review gate QA-0206 precedes the checkpoint. Reuse the related requirement implementation and its independently reviewed evidence; no separate duplicate execution.",
       "disposition": "ready",
-      "reason": "Existing E-07 covers rendered PDFs. Add empty, large, mixed and incomplete amount fixtures.",
+      "reason": "E-07 validates physical output for an existing fixture. Empty, large, mixed and incomplete report variants and their amounts remain to be tested.",
       "artifacts": [
         "dashboard/premium-report.mjs",
         "tests/phase-eh-browser.test.mjs"
@@ -159,7 +165,8 @@
       "mapping_notes": "Localization, HTML, PDF and visual QA share fixtures. Existing physical PDF checks are partial.",
       "checks": {
         "AC1": [
-          "E-07 actual EL and EN PDFs pass physical page, font and raster checks"
+          "E-07 actual EL and EN PDFs pass physical page, font and raster checks",
+          "report_empty_large_mixed_incomplete_and_money_reconciliation"
         ]
       }
     },
@@ -183,7 +190,7 @@
       "spec_hash": "6ec2fa966c519ae85ca14edb803cf3aaee8cf70ce82e0b2f344fc883f1a7520f",
       "dependency_notes": "Review gate QA-0206 precedes the checkpoint. Reuse the related requirement implementation and its independently reviewed evidence; no separate duplicate execution.",
       "disposition": "ready",
-      "reason": "Local publication recovery tests exist. Independently review scope and crash boundaries.",
+      "reason": "Local tests cover process termination before and after the folder rename, and concurrent publication. An independent verifier must inspect the tests and results.",
       "artifacts": [
         "lib/phase-eh-service.mjs",
         "lib/qbe-delivery.cjs",
@@ -195,9 +202,11 @@
         "RIE-038",
         "QBE-055"
       ],
-      "mapping_notes": "Atomic export, receipt and idempotency reuse one publication intent. Parallel workers and SIGKILL exercise the rename boundary locally.",
+      "mapping_notes": "Atomic export, receipt and idempotency share one publication intent. Both crash boundaries and parallel publication must be checked together. Power-loss durability and external delivery are outside this local result.",
       "checks": {
         "AC1": [
+          "publication recovers SIGKILL before rename",
+          "publication recovers SIGKILL after rename",
           "parallel publication has one winner and recovery rejects tampered or ambiguous folders"
         ]
       }
@@ -222,10 +231,11 @@
       "spec_hash": "f13efe7e096bafcb43a3a53253d34ef0e0f7db6901d426088b9f657171542fce",
       "dependency_notes": "Review gate QA-0206 precedes the checkpoint. Reuse the related requirement implementation and its independently reviewed evidence; no separate duplicate execution.",
       "disposition": "ready",
-      "reason": "Extend comparison and authorization tests before accepting this checkpoint.",
+      "reason": "Current code compares case-level status and records no store version. A different finding in the same case can be missed, and a resolved result is possible without a distinct store version.",
       "artifacts": [
         "lib/phase-eh-service.mjs",
-        "lib/competitive-retest.mjs"
+        "lib/competitive-retest.mjs",
+        "tests/phase-eh-browser.test.mjs"
       ],
       "related_requirements": [
         "RIE-035",
@@ -234,10 +244,12 @@
         "ECJA-017",
         "QBE-058"
       ],
-      "mapping_notes": "Retest request, comparison and report require the same baseline with a distinct shop version and new authorization. Current fixture comparison is incomplete.",
+      "mapping_notes": "Retest comparison must bind the same case, rule and baseline to a new authorized run and a distinct store version. Compare stable finding identities across the runs, including missing or incomplete observations, which must remain unverified.",
       "checks": {
         "AC1": [
-          "retest_classifies_resolved_open_new_regressed_and_unverified"
+          "retest_compares_each_finding_without_hiding_new_issues",
+          "retest_requires_same_baseline_and_distinct_store_version",
+          "retest_marks_missing_or_incomparable_evidence_unverified"
         ]
       }
     }
