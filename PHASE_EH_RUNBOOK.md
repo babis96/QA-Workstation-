@@ -105,3 +105,12 @@ node --test tests/fixture-order-scenarios.test.mjs for the Chromium observation
 check. H-07 in tests/phase-eh-browser.test.mjs runs the full synthetic order
 and private delivery flow with Chromium, Firefox and WebKit. Each completed
 order logs its expected result, browser outcomes and package digest.
+
+## Fixture audit integrity
+
+Keep the original audit object returned by executeFixtureOrder in the same
+process when calling stageDelivery. The audit is bound to the observed
+results and capture bytes. Copies, altered observations and altered captures
+are rejected. An interrupted or restarted process must perform a separately
+authorized audit. Receipt inspection also checks the result matrix and
+dashboard counts.

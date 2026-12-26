@@ -101,6 +101,10 @@
       "evidence": "lib/fixture-resource-grants.mjs",
       "remaining": "Fixture rejects staging and production. Separate authorized adapters remain."
     },
+    "FIX-006-02": {
+      "evidence": "tests/fixture-audit-integrity.test.mjs",
+      "remaining": "Fixture audit integrity and receipt counts are checked. Other sources and independently extracted PDF and HTML reconciliation remain unverified."
+    },
     "FIX-006-03": {
       "evidence": "tests/fixture-outcomes.test.mjs",
       "remaining": "Fixture findings preserve financial and business causes, source and confidence in results and receipts. Other report sources still need end-to-end verification."
@@ -115,7 +119,7 @@
     },
     "FIX-007-03": {
       "evidence": "tests/qbe-evidence-provenance.test.cjs",
-      "remaining": "Fixture capture provenance is checked at staging and inspection. Other evidence exporters and independently reviewed provenance remain to be verified."
+      "remaining": "Fixture capture and audit provenance are checked at staging and inspection. Other evidence exporters and independently reviewed provenance remain to be verified."
     },
     "FIX-007-05": {
       "evidence": "tests/product-gate-verifier.test.mjs",

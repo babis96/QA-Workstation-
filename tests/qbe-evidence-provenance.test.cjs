@@ -30,6 +30,8 @@ function fixture(t){
   captureProvenance:[{scope,scopeRevision,caseId:'cart',engine:'chromium',viewport,
    findingId:captureId,maskPolicy:'fixture-private-fields-v1',capturedAt:new Date().toISOString(),
    sha256:imageSha,size:image.length}]};
+ manifest.results=manifest.outcomes.map(({id,engine,viewport,identity,status})=>({id,engine,viewport,identity,status}));
+ manifest.reportSummary={total:3,completed:3,counts:{expected:2,unexpected:1,skipped:0}};
  const save=()=>fs.writeFileSync(path.join(dir,'receipt.json'),JSON.stringify(manifest));
  save();return {dir,manifest,save,name,image};
 }
@@ -45,7 +47,8 @@ test('receipt scope identity fingerprint and capture metadata changes fail close
   m=>m.outcomes[0].identity='firefox:cart',m=>m.outcomes[0].fingerprints[0]='0'.repeat(64),
   m=>m.captureProvenance[0].scope.orderId='other',m=>m.captureProvenance[0].engine='firefox',
   m=>m.captureProvenance[0].size++,m=>m.captureProvenance.push(m.captureProvenance[0]),
-  m=>m.evidenceFiles=[],m=>m.outcomes.pop(),m=>delete m.evidenceProvenanceVersion,m=>delete m.synthetic
+  m=>m.evidenceFiles=[],m=>m.outcomes.pop(),m=>m.reportSummary.counts.expected++,
+  m=>m.results[0].status='expected',m=>m.results.pop(),m=>delete m.evidenceProvenanceVersion,m=>delete m.synthetic
  ]){
   const copy=JSON.parse(original);mutate(copy);
   for(const key of Object.keys(manifest))delete manifest[key];

@@ -295,7 +295,7 @@
     {
       "file": "tests/qbe-evidence-rendering.test.mjs",
       "requiredNames": [
-        "rendered fixture packages bind actual screenshot bytes to finding provenance"
+        "unbound fixture audits are rejected and bilingual reports render real PDFs"
       ]
     },
     {
@@ -303,6 +303,12 @@
       "requiredNames": [
         "synthetic order catalog contains 20 distinct scoped scenarios",
         "20 distinct storefront scenarios reproduce their expected browser findings"
+      ]
+    },
+    {
+      "file": "tests/fixture-audit-integrity.test.mjs",
+      "requiredNames": [
+        "actual partial fixture audits reject changed observations and capture bytes"
       ]
     }
   ]

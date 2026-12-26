@@ -196,3 +196,12 @@ the expected findings in all 20 scenarios. H-07 uses the same scenarios
 for the full order and private delivery flow, which still needs the actual
 three-browser environment. See certifications/PRODUCT-INCREMENT-027.md.
 The selected run passed 102/113 named tests and 25/25 Python tests.
+
+## Audit integrity and report counts
+
+The register is 19/92 verified locally, 30 partial, 36 open and 7 blocked.
+FIX-006-02 now checks fixture audit integrity and reconciles the result
+matrix and dashboard counts with the delivery receipt. Altered or copied
+audits cannot be staged. The selected run passed 103/114 named tests and
+25/25 Python tests. The full browser matrix and independent verification
+remain outstanding. See certifications/PRODUCT-INCREMENT-028.md.

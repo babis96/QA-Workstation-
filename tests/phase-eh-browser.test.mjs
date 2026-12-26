@@ -93,6 +93,12 @@ test('H-04 dashboard reports measured progress and browser attribution',()=>{
  assert.equal(snapshot.counts.unexpected,3);assert.equal(new Set(snapshot.results.map(r=>r.engine)).size,3);
 });
 test('H-05 bilingual PDF and screenshot package is staged privately',{timeout:300000},async()=>{
+ const prior=audit.results[0].reason;
+ audit.results[0].reason='FORGED_REASON';
+ try{
+  await assert.rejects(stageDelivery(audit,{directory:path.join(root,'forged.pending'),executablePath}),/BINDING_INVALID/);
+ }finally{audit.results[0].reason=prior;}
+
  await assert.rejects(stageDelivery({...audit,images:audit.images.slice(1)},
   {directory:path.join(root,'missing.pending'),site:'Controlled shop',executablePath}),/MISSING_REQUIRED_CAPTURE/);
  await assert.rejects(stageDelivery({...audit,images:[...audit.images,audit.images[0]]},

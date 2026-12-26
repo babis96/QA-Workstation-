@@ -2,8 +2,8 @@
   "version": 1,
   "checkpointCounts": {
     "VERIFIED": 19,
-    "PARTIAL": 29,
-    "OPEN": 37,
+    "PARTIAL": 30,
+    "OPEN": 36,
     "BLOCKED": 7
   },
   "checkpoints": [
@@ -318,9 +318,9 @@
     {
       "id": "FIX-006-02",
       "description": "Συμφώνησε αριθμούς dashboard, HTML, PDF και receipt ανά ID, επανάληψη και browser. Απόρριψε ελλείψεις και διπλές εγγραφές.",
-      "status": "OPEN",
-      "evidence": "",
-      "remaining": "Acceptance evidence has not been recorded."
+      "status": "PARTIAL",
+      "evidence": "tests/fixture-audit-integrity.test.mjs",
+      "remaining": "Fixture audit integrity and receipt counts are checked. Other sources and independently extracted PDF and HTML reconciliation remain unverified."
     },
     {
       "id": "FIX-006-03",
@@ -404,7 +404,7 @@
       "description": "**E-03** — Έλεγχος βασικών πεδίων scope. **Κλείσιμο** — Επανυπολόγισε digest, ταυτότητα και προέλευση για κάθε πραγματικό τεκμήριο. Αλλαγή bytes μπλοκάρει export.",
       "status": "PARTIAL",
       "evidence": "tests/qbe-evidence-provenance.test.cjs",
-      "remaining": "Fixture capture provenance is checked at staging and inspection. Other evidence exporters and independently reviewed provenance remain to be verified."
+      "remaining": "Fixture capture and audit provenance are checked at staging and inspection. Other evidence exporters and independently reviewed provenance remain to be verified."
     },
     {
       "id": "FIX-007-04",

@@ -29,10 +29,14 @@
       "spec_hash": "5a39b3b9def3beaabffa6d2c597e530f1d7fa8ad70d13d0bdb197cdad15c2061",
       "dependency_notes": "Review gate QA-0206 precedes the checkpoint. Reuse the related requirement implementation and its independently reviewed evidence; no separate duplicate execution.",
       "disposition": "ready",
-      "reason": "Local dashboard and staged reports exist. Independent reconciliation remains.",
+      "reason": "Fixture dashboard, receipt and report counts derive from a bound audit and are checked at package inspection. Other result sources and physical PDF reconciliation remain open.",
       "artifacts": [
         "lib/phase-eh-service.mjs",
-        "dashboard/report-contract.mjs"
+        "dashboard/report-contract.mjs",
+        "lib/phase-eh-service.mjs",
+        "lib/qbe-evidence-provenance.cjs",
+        "tests/fixture-audit-integrity.test.mjs",
+        "tests/qbe-evidence-provenance.test.cjs"
       ],
       "related_requirements": [
         "RIE-004",
@@ -44,7 +48,9 @@
       "mapping_notes": "Case ledger and browser matrix supply counts. HTML, PDF and receipt must be reconciled by repeat and browser.",
       "checks": {
         "AC1": [
-          "report_counts_reject_missing_duplicate_rows"
+          "report_counts_reject_missing_duplicate_rows",
+          "actual partial fixture audits reject changed observations and capture bytes",
+          "receipt scope identity fingerprint and capture metadata changes fail closed"
         ]
       }
     },
