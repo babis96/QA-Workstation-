@@ -162,11 +162,12 @@ test('bilingual report variants retain evidence and monetary states in physical 
    const info=execFileSync('pdfinfo',[pdf],{encoding:'utf8'});
    verifyA4Dimensions(info);
    const pages=Number(/^Pages:\s+(\d+)/m.exec(info)?.[1]);
-   assert.ok(pages>=8,variant+' missing pages');
+   
    const text=execFileSync('pdftotext',['-layout',pdf,'-'],{encoding:'utf8'});
+   assert.ok(pages>=8,variant+' missing pages '+pages+' '+lang+' '+text.slice(0,200));
    const physical=text.split('\f').filter(p=>p.trim());
    assert.equal(physical.length,pages,variant+' page count');
-   assert.ok(physical.every(p=>p.trim().length>=100),variant+' sparse page');
+   assert.ok(physical.every(p=>p.trim().length>=100),variant+' '+lang+' sparse page '+JSON.stringify(physical.map((p,i)=>[i+1,p.trim().length,p.trim().slice(0,120)]).filter(x=>x[1]<100)));
    assert.ok(text.includes('SYNTHETIC DEMO'),variant+' '+lang);
    for(const c of coverage)assert.ok(text.includes(c.name),variant+' missing '+c.name);
    if(observedFindings.length){
