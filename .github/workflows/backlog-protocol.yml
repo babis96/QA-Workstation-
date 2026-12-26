@@ -1,0 +1,30 @@
+name: Backlog protocol checks
+
+on:
+  pull_request:
+    paths:
+      - '.backlog/**'
+      - 'AGENTS.md'
+      - 'PRODUCT_MASTER_BACKLOG.md'
+      - 'config/product-traceability.json'
+      - 'config/product-checkpoints.json'
+      - 'scripts/qbe-pre-commit.cjs'
+      - 'tests/python/test_backlog_protocol.py'
+      - '.github/workflows/backlog-protocol.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate backlog
+        run: python3 .backlog/backlog.py --root . lint
+      - name: Test protocol
+        run: python3 -m unittest discover -s tests/python -p test_backlog_protocol.py -v

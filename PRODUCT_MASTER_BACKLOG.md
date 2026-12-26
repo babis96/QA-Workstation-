@@ -1,5 +1,15 @@
 # PRODUCT MASTER BACKLOG
 
+
+> **Operational backlog** — The current task records are in [`.backlog/tasks/`](.backlog/tasks/).
+> Follow [the backlog protocol](.backlog/README.md) and [agent instructions](AGENTS.md).
+> The source tables and certification notes below are the preserved historical
+> planning snapshot. Their statuses do not certify current execution. The
+> 200 source requirements and 92 FIX checkpoints retain their IDs and pinned
+> provenance in the task records. The ECJA catalog keeps its existing meaning.
+> [The checkpoint register](PRODUCT_CHECKPOINTS.md) remains the evidence index.
+
+
 2026-12-24 — reconciliation baseline; **PARTIAL AUDIT, NOT RELEASE CERTIFICATION**. No main writes, paid services, publication or live customer actions. Original designs remain normative for detailed acceptance. This index does not claim semantic deduplication is complete.
 
 ## Source register

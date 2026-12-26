@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "id": "FIX-003-10",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Πιστοποίησε τον πρώτο πραγματικό adapter σε ανεξάρτητες εγκαταστάσεις και καθόρισε πότε απορρίπτεται μη υποστηριζόμενο κατάστημα.",
+  "outcome": "Verify or complete this checkpoint: Πιστοποίησε τον πρώτο πραγματικό adapter σε ανεξάρτητες εγκαταστάσεις και καθόρισε πότε απορρίπτεται μη υποστηριζόμενο κατάστημα.",
+  "status": "open",
+  "revision": 1,
+  "priority": 1,
+  "required": true,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [
+    "QA-0203"
+  ],
+  "instructions": [
+    "Read FIX-003-10 in config/product-checkpoints.json and the approved FIX-003 review.",
+    "Inspect the existing evidence and implementation. Reuse verified work and implement only the remaining gap.",
+    "Check the reviewed requirement crosswalk before changing code. Do not duplicate work tracked under another ID.",
+    "Record committed artifacts and actual run logs in .backlog/evidence/FIX-003-10.json.",
+    "Submit for the required independent or human verification. Block if authorization or evidence is missing."
+  ],
+  "scope": {
+    "include": [
+      "Πιστοποίησε τον πρώτο πραγματικό adapter σε ανεξάρτητες εγκαταστάσεις και καθόρισε πότε απορρίπτεται μη υποστηριζόμενο κατάστημα."
+    ],
+    "exclude": [
+      "Main branch changes, paid services, publication and live customer actions without explicit authorization."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "config/product-checkpoints.json",
+      "purpose": "Pinned checkpoint and historical status."
+    },
+    {
+      "path": ".backlog/reviews/FIX-003.json",
+      "purpose": "Reviewed scope, requirement mapping and named checks."
+    }
+  ],
+  "outputs": [
+    ".backlog/evidence/FIX-003-10.json"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Satisfy the original checkpoint: Πιστοποίησε τον πρώτο πραγματικό adapter σε ανεξάρτητες εγκαταστάσεις και καθόρισε πότε απορρίπτεται μη υποστηριζόμενο κατάστημα.",
+      "check": {
+        "kind": "report_pass",
+        "path": ".backlog/evidence/FIX-003-10.json"
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798271697,
+      "actor": "migration",
+      "action": "add",
+      "detail": "Imported into backlog protocol v1"
+    }
+  ],
+  "provenance": {
+    "kind": "checkpoint",
+    "group": "003",
+    "source_commit": "e73bef3d66efe177ed2cc25514913d9be5e87c09",
+    "source_blob": "27383f6a055478db581b962a5d8550d85c760265",
+    "source_status": "OPEN",
+    "source_evidence": "",
+    "source_remaining": "Acceptance evidence has not been recorded.",
+    "source_description": "Πιστοποίησε τον πρώτο πραγματικό adapter σε ανεξάρτητες εγκαταστάσεις και καθόρισε πότε απορρίπτεται μη υποστηριζόμενο κατάστημα."
+  }
+}

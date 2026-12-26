@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "id": "QBE-030",
+  "project": "QA",
+  "parent_id": "QA-0006",
+  "level": 2,
+  "title": "Lead lifecycle and source provenance",
+  "outcome": "Deliver QBE-030: Lead lifecycle and source provenance. Original acceptance: Positive fixture plus deliberately failing negative fixture; evidence recorded.",
+  "status": "open",
+  "revision": 1,
+  "priority": 5,
+  "required": true,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [
+    "QA-0106",
+    "QBE-009"
+  ],
+  "instructions": [
+    "Read QBE-030 in config/product-traceability.json and the pinned design at line 121 (see provenance).",
+    "Read the approved phase F review entry for this ID. Reuse the indicated existing components where verified.",
+    "Implement only this outcome: Lead lifecycle and source provenance.",
+    "Run the named checks in the approved review. Record committed artifact hashes and actual run logs in .backlog/evidence/QBE-030.json.",
+    "Submit for the required independent or human verification. Block with a reason if scope or evidence is missing."
+  ],
+  "scope": {
+    "include": [
+      "Lead lifecycle and source provenance",
+      "Inspect reuse anchor: No discovery/outreach implementation verified"
+    ],
+    "exclude": [
+      "Main branch changes, paid services, publication and live customer actions without explicit authorization."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "config/product-traceability.json",
+      "purpose": "Original planning and source mapping."
+    },
+    {
+      "path": "PRODUCT_MASTER_BACKLOG.md",
+      "purpose": "Historical master requirements and evidence."
+    },
+    {
+      "path": ".backlog/reviews/F.json",
+      "purpose": "Approved scope, artifact paths and named checks."
+    }
+  ],
+  "outputs": [
+    ".backlog/evidence/QBE-030.json"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Deliver the scoped outcome: Lead lifecycle and source provenance",
+      "check": {
+        "kind": "report_pass",
+        "path": ".backlog/evidence/QBE-030.json"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Satisfy the original design acceptance: Positive fixture plus deliberately failing negative fixture; evidence recorded",
+      "check": {
+        "kind": "report_pass",
+        "path": ".backlog/evidence/QBE-030.json"
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798271697,
+      "actor": "migration",
+      "action": "add",
+      "detail": "Imported into backlog protocol v1"
+    }
+  ],
+  "provenance": {
+    "phase": "F",
+    "master_commit": "add2e0bf4b2b31b6294550174eb98a73213eeee1",
+    "master_blob": "c2867303abb17e2891b32b9d51dbd463f0f984fa",
+    "master_line": 217,
+    "design_commit": "51c1a7f0da746031a70004956a23ff0dab4468ae",
+    "design_blob": "bcabef4f7f3f3fae4fee36df46ec9d2bd69d5fb7",
+    "design_line": 121,
+    "trace_blob": "7e45f81b86e6733447e77bec7cb8778a7ece0c82",
+    "historical_status": "UNVERIFIED",
+    "reuse_anchor": "No discovery/outreach implementation verified",
+    "original_primary": "QBE-009",
+    "original_acceptance": "Positive fixture plus deliberately failing negative fixture; evidence recorded",
+    "original_deliverable": "Lead lifecycle and source provenance"
+  }
+}

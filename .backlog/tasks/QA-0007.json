@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0007",
+  "project": "QA",
+  "parent_id": "QA-0000",
+  "level": 1,
+  "title": "Product checkpoint execution",
+  "outcome": "Coordinate all required FIX checkpoints and their reviews.",
+  "status": "open",
+  "revision": 1,
+  "priority": 1,
+  "required": true,
+  "required_capability": 2,
+  "risk": "low",
+  "verification": "self",
+  "depends_on": [],
+  "instructions": [
+    "Review each checkpoint group and its required children.",
+    "Close this group only when all required checkpoints are currently verified."
+  ],
+  "scope": {
+    "include": [
+      "The 92 checkpoints in the product checkpoint register."
+    ],
+    "exclude": [
+      "Main branch changes, paid services, publication and live customer actions without explicit authorization."
+    ]
+  },
+  "inputs": [],
+  "outputs": [],
+  "permissions": [
+    "read"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "All required children are currently verified.",
+      "check": {
+        "kind": "children_done"
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798271697,
+      "actor": "migration",
+      "action": "add",
+      "detail": "Imported into backlog protocol v1"
+    }
+  ],
+  "provenance": null
+}

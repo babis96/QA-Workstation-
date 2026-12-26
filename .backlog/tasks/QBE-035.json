@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "id": "QBE-035",
+  "project": "QA",
+  "parent_id": "QA-0002",
+  "level": 2,
+  "title": "Quote generation with scope and price version",
+  "outcome": "Deliver QBE-035: Quote generation with scope and price version. Original acceptance: Operator review of measured output and documented blocked cases.",
+  "status": "open",
+  "revision": 1,
+  "priority": 2,
+  "required": true,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [
+    "QA-0102",
+    "QBE-002"
+  ],
+  "instructions": [
+    "Read QBE-035 in config/product-traceability.json and the pinned design at line 126 (see provenance).",
+    "Read the approved phase B review entry for this ID. Reuse the indicated existing components where verified.",
+    "Implement only this outcome: Quote generation with scope and price version.",
+    "Run the named checks in the approved review. Record committed artifact hashes and actual run logs in .backlog/evidence/QBE-035.json.",
+    "Submit for the required independent or human verification. Block with a reason if scope or evidence is missing."
+  ],
+  "scope": {
+    "include": [
+      "Quote generation with scope and price version",
+      "Inspect reuse anchor: lib/onboarding/*; new-engagement; preflight; client-secrets"
+    ],
+    "exclude": [
+      "Main branch changes, paid services, publication and live customer actions without explicit authorization."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "config/product-traceability.json",
+      "purpose": "Original planning and source mapping."
+    },
+    {
+      "path": "PRODUCT_MASTER_BACKLOG.md",
+      "purpose": "Historical master requirements and evidence."
+    },
+    {
+      "path": ".backlog/reviews/B.json",
+      "purpose": "Approved scope, artifact paths and named checks."
+    }
+  ],
+  "outputs": [
+    ".backlog/evidence/QBE-035.json"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Deliver the scoped outcome: Quote generation with scope and price version",
+      "check": {
+        "kind": "report_pass",
+        "path": ".backlog/evidence/QBE-035.json"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Satisfy the original design acceptance: Operator review of measured output and documented blocked cases",
+      "check": {
+        "kind": "report_pass",
+        "path": ".backlog/evidence/QBE-035.json"
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798271697,
+      "actor": "migration",
+      "action": "add",
+      "detail": "Imported into backlog protocol v1"
+    }
+  ],
+  "provenance": {
+    "phase": "B",
+    "master_commit": "add2e0bf4b2b31b6294550174eb98a73213eeee1",
+    "master_blob": "c2867303abb17e2891b32b9d51dbd463f0f984fa",
+    "master_line": 62,
+    "design_commit": "51c1a7f0da746031a70004956a23ff0dab4468ae",
+    "design_blob": "bcabef4f7f3f3fae4fee36df46ec9d2bd69d5fb7",
+    "design_line": 126,
+    "trace_blob": "7e45f81b86e6733447e77bec7cb8778a7ece0c82",
+    "historical_status": "PARTIAL_FIXTURE",
+    "reuse_anchor": "lib/onboarding/*; new-engagement; preflight; client-secrets",
+    "original_primary": "QBE-002",
+    "original_acceptance": "Operator review of measured output and documented blocked cases",
+    "original_deliverable": "Quote generation with scope and price version"
+  }
+}

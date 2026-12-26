@@ -14,3 +14,23 @@ for(const file of files){
   console.error('QBE_CREDENTIAL_SIGNATURE_BLOCKED');process.exitCode=1;
  }
 }
+
+
+// Validate the local backlog in the existing guard without modifying it.
+const fs=require('node:fs');
+const {spawnSync}=require('node:child_process');
+if(fs.existsSync('.backlog/backlog.py')){
+  if(!ci && files.some(p=>p.startsWith('.backlog/'))){
+    const unstaged=execFileSync('git',['diff','--name-only','--','.backlog'],{encoding:'utf8'}).trim();
+    const untracked=execFileSync('git',['ls-files','--others','--exclude-standard','--','.backlog'],{encoding:'utf8'}).trim();
+    if(unstaged||untracked){
+      console.error('BACKLOG_UNSTAGED_CHANGES: stage the complete backlog change before validation');
+      process.exitCode=1;
+    }
+  }
+  const check=spawnSync('python3',['.backlog/backlog.py','--root','.','lint'],{encoding:'utf8'});
+  if(check.status!==0){
+    console.error('BACKLOG_LINT_FAILED',check.stderr||check.error?.message||'');
+    process.exitCode=1;
+  }
+}

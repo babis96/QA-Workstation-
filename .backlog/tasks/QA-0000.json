@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0000",
+  "project": "QA",
+  "parent_id": null,
+  "level": 0,
+  "title": "Full product roadmap",
+  "outcome": "Complete the required QA Workstation roadmap requirements.",
+  "status": "open",
+  "revision": 1,
+  "priority": 1,
+  "required": true,
+  "required_capability": 3,
+  "risk": "low",
+  "verification": "self",
+  "depends_on": [],
+  "instructions": [
+    "Coordinate the six source phases.",
+    "Verify each required phase before closing the roadmap."
+  ],
+  "scope": {
+    "include": [
+      "The 200 canonical requirements in the pinned product master backlog."
+    ],
+    "exclude": [
+      "Main branch changes, paid services, publication and live customer actions without explicit authorization."
+    ]
+  },
+  "inputs": [],
+  "outputs": [],
+  "permissions": [
+    "read"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "All required phase groups have current verified completion.",
+      "check": {
+        "kind": "children_done"
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798271697,
+      "actor": "migration",
+      "action": "add",
+      "detail": "Imported into backlog protocol v1"
+    }
+  ],
+  "provenance": null
+}

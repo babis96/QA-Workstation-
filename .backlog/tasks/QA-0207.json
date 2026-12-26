@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0207",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Review FIX-007 contracts",
+  "outcome": "Independently review the contracts and requirement crosswalk for FIX-007.",
+  "status": "open",
+  "revision": 1,
+  "priority": 1,
+  "required": true,
+  "required_capability": 3,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Generate checkpoint-review-template 007 and inspect the pinned checkpoint register and current implementation.",
+    "For each checkpoint record its scope, related requirement IDs, dependencies, artifacts and named checks.",
+    "Record blockers and existing coverage. Avoid duplicating work already performed under a requirement.",
+    "Write .backlog/reviews/FIX-007.json and submit for independent review."
+  ],
+  "scope": {
+    "include": [
+      "Contract review for FIX-007; no product execution."
+    ],
+    "exclude": [
+      "Main branch changes, paid services, publication and live customer actions without explicit authorization."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "config/product-checkpoints.json",
+      "purpose": "Pinned checkpoint descriptions, status and evidence."
+    },
+    {
+      "path": "config/product-traceability.json",
+      "purpose": "Separate planning requirement IDs for the crosswalk."
+    },
+    {
+      "path": "PRODUCT_CHECKPOINTS.md",
+      "purpose": "Human-readable checkpoint register."
+    }
+  ],
+  "outputs": [
+    ".backlog/reviews/FIX-007.json"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "The FIX-007 review covers each checkpoint, its requirement crosswalk, scope and named checks.",
+      "check": {
+        "kind": "checkpoint_review",
+        "path": ".backlog/reviews/FIX-007.json",
+        "group": "007"
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798271697,
+      "actor": "migration",
+      "action": "add",
+      "detail": "Imported into backlog protocol v1"
+    }
+  ],
+  "provenance": null
+}

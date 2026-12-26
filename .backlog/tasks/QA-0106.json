@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0106",
+  "project": "QA",
+  "parent_id": "QA-0006",
+  "level": 2,
+  "title": "Review phase F task contracts",
+  "outcome": "Produce and independently review the task contracts for all imported phase F requirements.",
+  "status": "open",
+  "revision": 1,
+  "priority": 5,
+  "required": true,
+  "required_capability": 3,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Generate the phase F review template with review-template.",
+    "Inspect the pinned design and current code for each task. Record secondary dependencies, planned artifact paths and named checks.",
+    "Mark unclear or externally authorized work blocked with a specific reason. Amend task specifications where needed.",
+    "Write .backlog/reviews/F.json and submit for independent review."
+  ],
+  "scope": {
+    "include": [
+      "Contract review for phase F; no product execution."
+    ],
+    "exclude": [
+      "Main branch changes, paid services, publication and live customer actions without explicit authorization."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "PRODUCT_MASTER_BACKLOG.md",
+      "purpose": "Pinned master requirements and status history."
+    },
+    {
+      "path": "config/product-traceability.json",
+      "purpose": "Historical planning crosswalk."
+    },
+    {
+      "path": "config/product-baseline.json",
+      "purpose": "Pinned source commits and trees."
+    }
+  ],
+  "outputs": [
+    ".backlog/reviews/F.json"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "The phase F review covers every imported task, its current specification, dependencies and named checks.",
+      "check": {
+        "kind": "phase_review",
+        "path": ".backlog/reviews/F.json",
+        "phase": "F"
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798271697,
+      "actor": "migration",
+      "action": "add",
+      "detail": "Imported into backlog protocol v1"
+    }
+  ],
+  "provenance": null
+}
