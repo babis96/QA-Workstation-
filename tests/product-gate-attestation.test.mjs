@@ -1,0 +1,30 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {digest,sourceDigest} from '../lib/product-gate-verifier.mjs';
+import {verifyProductAttestation,productGateDecision} from '../lib/product-gate-attestation.mjs';
+test('dashboard and CLI fail closed without independently pinned complete gate evidence',t=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'qa-attestation-')),root=path.join(dir,'root'),out=path.join(dir,'out');
+ t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+ fs.mkdirSync(path.join(root,'config'),{recursive:true});fs.mkdirSync(out);
+ const manifest=JSON.stringify({version:1,scope:'local-test',suites:[{file:'tests/example.test.mjs',requiredNames:['example']}]});
+ fs.writeFileSync(path.join(root,'config/product-mandatory-gates.json'),manifest);
+ const tap='ok 1 - example\n# tests 1\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n';
+ fs.writeFileSync(path.join(out,'0.tap'),tap);fs.writeFileSync(path.join(out,'0.stderr'),'');
+ const manifestSha=digest(manifest),sourceSha=sourceDigest(root);
+ const receipt=JSON.stringify({version:1,scope:'local-test',manifestSha,sourceSha,
+  reports:[{file:'tests/example.test.mjs',names:['example'],tapSha256:digest(tap),stderrSha256:digest('')}]});
+ fs.writeFileSync(path.join(out,'receipt.json'),receipt);
+ const receiptSha=digest(receipt),args={root,directory:out,manifestSha,sourceSha,receiptSha};
+ const env={PRODUCT_GATE_DIRECTORY:out,PRODUCT_MANIFEST_SHA:manifestSha,PRODUCT_SOURCE_SHA:sourceSha,PRODUCT_RECEIPT_SHA:receiptSha};
+ assert.equal(verifyProductAttestation(args).status,'VERIFIED_LOCAL');
+ assert.equal(productGateDecision(env,root).releaseAuthorized,false);
+ assert.equal(productGateDecision({},root).status,'INCOMPLETE');
+ fs.writeFileSync(path.join(out,'0.tap'),tap.replace('ok 1','not ok 1'));
+ assert.equal(productGateDecision(env,root).status,'INCOMPLETE');
+ fs.writeFileSync(path.join(out,'0.tap'),tap);
+ fs.writeFileSync(path.join(out,'receipt.json'),receipt+' ');
+ assert.throws(()=>verifyProductAttestation(args),/RECEIPT_MISMATCH/);
+});

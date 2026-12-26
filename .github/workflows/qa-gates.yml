@@ -55,3 +55,28 @@ jobs:
           name: qa-pipeline-artifacts
           path: artifacts/ci-latest/
           if-no-files-found: ignore
+
+  product-local-gates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    env:
+      PRODUCT_MANIFEST_SHA: ${{ vars.PRODUCT_MANIFEST_SHA }}
+      PRODUCT_SOURCE_SHA: ${{ vars.PRODUCT_SOURCE_SHA }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils fonts-noto-core
+      - name: Verify independently pinned local product gates
+        run: |
+          test -n "$PRODUCT_MANIFEST_SHA" && test -n "$PRODUCT_SOURCE_SHA"
+          node scripts/verify-product-gates.mjs "$PRODUCT_MANIFEST_SHA" "$PRODUCT_SOURCE_SHA" "$RUNNER_TEMP/qa-product-gates"
+          python3 scripts/audit-product-trace.py --check
+          python3 -m unittest discover -s tests/python -v

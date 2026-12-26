@@ -80,6 +80,14 @@ Resource grants apply to the local fixture path.
 
 Backups contain the entire acknowledged instance and must remain private.
 
+## Shared gate decisions
+
+| Checkpoint | Status | Evidence |
+|---|---|---|
+| FIX-002-09 | PARTIAL | CLI, dashboard and the CI job use the mandatory suite manifest. The dashboard rejects missing or altered independently pinned evidence and never authorizes release. CI configuration requires protected source and manifest hashes. The CI job has not run on the protected branch. |
+
+The CI job needs repository variables `PRODUCT_MANIFEST_SHA` and `PRODUCT_SOURCE_SHA` from independent review. Dashboard verification also requires `PRODUCT_GATE_DIRECTORY` and a separately trusted `PRODUCT_RECEIPT_SHA`. Local fixture success does not authorize release.
+
 ## Reproduce the inventory
 
 Run `python3 scripts/audit-product-trace.py --check` and `python3 -m unittest discover -s tests/python -v`. The candidate commit must exist in the local Git object database. For historical source-tree checks, fetch the exact commits listed in the baseline from the repository, then add `--verify-sources`. The script never fetches or writes to GitHub. `--write` regenerates the planning index from the pinned candidate.
