@@ -127,8 +127,8 @@
       "remaining": "Fixture rejects staging and production. Separate authorized adapters remain."
     },
     "FIX-006-11": {
-      "evidence": "tests/fixture-retest-findings.test.mjs",
-      "remaining": "Fixture comparisons and durable claims are tested. A crash before execution resumes once; a running job is blocked as uncertain. Merchant version provenance and full browser coverage remain unverified."
+      "evidence": "tests/fixture-retest-matrix-browser.test.mjs",
+      "remaining": "Local multi-finding comparison across three browsers and durable claim recovery are tested. Merchant version provenance and independently authorized staging retest remain unverified."
     },
     "FIX-007-01": {
       "evidence": "tests/python/test_integrated_git_verifier.py",
@@ -143,8 +143,8 @@
       "remaining": "Local progress, failed steps and stop are tested. A separately approved fresh run can restart a stopped or failed read-only journey. In-place continuation, uncertain actions and the full customer operator application remain unverified."
     },
     "FIX-007-33": {
-      "evidence": "tests/fixture-retest-recovery.test.mjs",
-      "remaining": "Real SIGKILL tests cover claim recovery, completed result replay and refusal to repeat a running job. Actual recipient receipt and the full H-08 browser flow remain unverified."
+      "evidence": "tests/fixture-retest-matrix-browser.test.mjs",
+      "remaining": "The local signed delivery and three-browser retest exercise simultaneous resolved, open and new findings, with duplicate refusal. SIGKILL recovery is separately tested. Actual designated-recipient receipt remains unverified."
     },
     "FIX-007-02": {
       "evidence": "tests/helpers/export-privacy-check.mjs",

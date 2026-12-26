@@ -382,8 +382,8 @@
       "id": "FIX-006-11",
       "description": "Σύγκρινε διορθώσεις ανά εύρημα με ίδια βάση και διακριτή έκδοση καταστήματος. Μη συγκρίσιμο αποτέλεσμα παραμένει unverified.",
       "status": "PARTIAL",
-      "evidence": "tests/fixture-retest-findings.test.mjs",
-      "remaining": "Fixture comparisons and durable claims are tested. A crash before execution resumes once; a running job is blocked as uncertain. Merchant version provenance and full browser coverage remain unverified."
+      "evidence": "tests/fixture-retest-matrix-browser.test.mjs",
+      "remaining": "Local multi-finding comparison across three browsers and durable claim recovery are tested. Merchant version provenance and independently authorized staging retest remain unverified."
     },
     {
       "id": "FIX-007-01",
@@ -613,8 +613,8 @@
       "id": "FIX-007-33",
       "description": "**H-08** — Τοπική παράδοση και μία επιτυχής διόρθωση. **Κλείσιμο** — Έλεγξε πραγματική παραλαβή, πολλαπλά ευρήματα, νέα προβλήματα, διακοπή μετά το claim και ανάκτηση χωρίς διπλό retest.",
       "status": "PARTIAL",
-      "evidence": "tests/fixture-retest-recovery.test.mjs",
-      "remaining": "Real SIGKILL tests cover claim recovery, completed result replay and refusal to repeat a running job. Actual recipient receipt and the full H-08 browser flow remain unverified."
+      "evidence": "tests/fixture-retest-matrix-browser.test.mjs",
+      "remaining": "The local signed delivery and three-browser retest exercise simultaneous resolved, open and new findings, with duplicate refusal. SIGKILL recovery is separately tested. Actual designated-recipient receipt remains unverified."
     },
     {
       "id": "FIX-008-01",

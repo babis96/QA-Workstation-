@@ -6,11 +6,16 @@ const themes=[
  ['prestashop theme-b','PrestaShop'],['storefront-c','unknown']
 ];
 export const shopThemes=themes.map(([,platform])=>platform);
+function normalizeFault(value){
+ if(value===true||value===false)return value;
+ if(!value||typeof value!=='object'||Array.isArray(value)||Object.getPrototypeOf(value)!==Object.prototype||
+  Object.entries(value).some(([k,v])=>!['uiTotal','apiTotal','uiStock','apiStock'].includes(k)||!Number.isSafeInteger(v)||v<0))
+  throw Error('INVALID_FIXTURE_FAULT');
+ return Object.freeze({...value});
+}
 export async function createShop(index,{fault=false}={}){
  if(!themes[index])throw Error('INVALID_THEME');
- if(fault!==true&&fault!==false&&(!fault||typeof fault!=='object'||
-  Object.entries(fault).some(([k,v])=>!['uiTotal','apiTotal','uiStock','apiStock'].includes(k)||!Number.isSafeInteger(v)||v<0)))
-  throw Error('INVALID_FIXTURE_FAULT');
+ fault=normalizeFault(fault);
  const [theme]=themes[index],hits=[];
  const values=()=>({uiTotal:2400,apiTotal:2400,uiStock:5,apiStock:5,
   ...(fault===true?{uiTotal:2398,apiTotal:2398}:fault&&typeof fault==='object'?fault:{})});
@@ -35,6 +40,6 @@ export async function createShop(index,{fault=false}={}){
   res.writeHead(200,{'content-type':'text/html; charset=utf-8'});res.end(html);
  });
  await new Promise((ok,bad)=>{server.once('error',bad);server.listen(0,'127.0.0.1',ok)});
- return {url:'http://127.0.0.1:'+server.address().port+'/',hits,setFault:value=>{fault=value===true;},
+ return {url:'http://127.0.0.1:'+server.address().port+'/',hits,setFault:value=>{fault=normalizeFault(value);},
   close:()=>new Promise(ok=>server.close(ok))};
 }

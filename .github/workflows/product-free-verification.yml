@@ -43,6 +43,7 @@ jobs:
           node --test tests/implementation-trace.test.mjs
           node scripts/audit-implementation-trace.mjs --check
           node --test tests/legacy-crosswalk.test.mjs
+          node --test tests/fixture-retest-matrix-browser.test.mjs
           node scripts/audit-legacy-crosswalk.mjs --check
           python3 -m unittest discover -s tests/python -p 'test_*.py'
       - name: Run mandatory browser and Node gates
