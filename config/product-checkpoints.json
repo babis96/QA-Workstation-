@@ -495,7 +495,7 @@
       "description": "**G-01** — Αριθμητική μονάδων. **Κλείσιμο** — Άλλαξε πραγματική ποσότητα και SKU σε staging, έλεγξε ελάχιστο, μέγιστο, μη έγκυρο και ανανέωση τιμής.",
       "status": "PARTIAL",
       "evidence": "tests/helpers/commerce-sandbox-check.mjs",
-      "remaining": "The isolated API exercises SKU and quantity changes, boundaries and price updates. Authorized staging evidence remains required."
+      "remaining": "The isolated commerce API tests SKU and quantity boundaries. The local financial lab also checks exact integer quantity and price results across three browsers. Authorized staging evidence remains required."
     },
     {
       "id": "FIX-007-17",
@@ -516,7 +516,7 @@
       "description": "**G-04** — Συνθετικά όρια με μηδενικό κουπόνι. **Κλείσιμο** — Επανέλαβε πριν και μετά την έκπτωση με πραγματικά SKU, περιοχή και μεταφορική. Επαλήθευσε UI και API.",
       "status": "PARTIAL",
       "evidence": "tests/helpers/commerce-sandbox-check.mjs",
-      "remaining": "The isolated API tests SKU, region, carrier, coupon and shipping thresholds. Authorized staging UI and API evidence remain required."
+      "remaining": "Local synthetic UI and API checks cover coupon allocation, inclusive and exclusive VAT, rounding, shipping thresholds and five parity fields across three browsers. Authorized merchant staging UI and API evidence remains required."
     },
     {
       "id": "FIX-007-20",
@@ -795,7 +795,7 @@
       "id": "O-01",
       "description": "Για κάθε γραμμή του παραρτήματος Β καταγραφή runner, προϋποθέσεων, έγκρισης, κανόνα, θετικού και αρνητικού fixture, αποδεικτικών και αιτίας αποκλεισμού. Η αρνητική δοκιμή πρέπει να αποτυγχάνει για τον προκαθορισμένο λόγο. Ένα timeout δεν επιβεβαιώνει εμπορικό σφάλμα.",
       "status": "PARTIAL",
-      "reason": "One registered fixture runner; 120 case runners remain."
+      "reason": "One customer-gateway fixture runner is registered. A separate local-only financial lab implements 18 cases and 20 variants. The remaining 120 gateway case runners and independent merchant coverage remain unverified."
     },
     {
       "id": "O-02",

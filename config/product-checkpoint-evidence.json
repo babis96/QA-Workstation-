@@ -158,11 +158,11 @@
     },
     "FIX-007-16": {
       "evidence": "tests/helpers/commerce-sandbox-check.mjs",
-      "remaining": "The isolated API exercises SKU and quantity changes, boundaries and price updates. Authorized staging evidence remains required."
+      "remaining": "The isolated commerce API tests SKU and quantity boundaries. The local financial lab also checks exact integer quantity and price results across three browsers. Authorized staging evidence remains required."
     },
     "FIX-007-19": {
       "evidence": "tests/helpers/commerce-sandbox-check.mjs",
-      "remaining": "The isolated API tests SKU, region, carrier, coupon and shipping thresholds. Authorized staging UI and API evidence remain required."
+      "remaining": "Local synthetic UI and API checks cover coupon allocation, inclusive and exclusive VAT, rounding, shipping thresholds and five parity fields across three browsers. Authorized merchant staging UI and API evidence remains required."
     },
     "FIX-007-25": {
       "evidence": "tests/phase-eh.test.mjs",
@@ -281,7 +281,7 @@
     },
     "O-01": {
       "status": "PARTIAL",
-      "reason": "One registered fixture runner; 120 case runners remain."
+      "reason": "One customer-gateway fixture runner is registered. A separate local-only financial lab implements 18 cases and 20 variants. The remaining 120 gateway case runners and independent merchant coverage remain unverified."
     },
     "O-06": {
       "status": "PARTIAL",
