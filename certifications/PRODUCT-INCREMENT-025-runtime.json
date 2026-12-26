@@ -1,0 +1,62 @@
+{
+  "ready": false,
+  "wsl": false,
+  "node": "24.24.0",
+  "npm": {
+    "version": "11.21.3",
+    "pinned": null
+  },
+  "lock": {
+    "version": 3,
+    "playwright": "1.66.1"
+  },
+  "playwright": {
+    "installed": "1.57.0",
+    "browsers": {
+      "chromium": {
+        "present": false,
+        "launchVerified": false
+      },
+      "firefox": {
+        "present": false,
+        "launchVerified": false
+      },
+      "webkit": {
+        "present": false,
+        "launchVerified": false
+      }
+    }
+  },
+  "pdfTools": {
+    "pdfinfo": {
+      "present": true,
+      "version": "26.05.0"
+    },
+    "pdftotext": {
+      "present": true,
+      "version": "25.03.0"
+    },
+    "pdftoppm": {
+      "present": true,
+      "version": "26.05.0"
+    },
+    "pdffonts": {
+      "present": true,
+      "version": "25.03.0"
+    },
+    "pdfimages": {
+      "present": true,
+      "version": "25.03.0"
+    }
+  },
+  "notoSans": true,
+  "issues": [
+    "PLAYWRIGHT_VERSION_MISMATCH",
+    "BROWSER_MISSING_CHROMIUM",
+    "BROWSER_MISSING_FIREFOX",
+    "BROWSER_MISSING_WEBKIT"
+  ],
+  "warnings": [
+    "POPPLER_MIXED_VERSIONS"
+  ]
+}

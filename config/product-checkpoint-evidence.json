@@ -116,6 +116,14 @@
     "FIX-007-30": {
       "evidence": "tests/premium-financial-report.test.mjs",
       "remaining": "Local bilingual PDFs and monetary contexts are checked. Complete staged browser matrix, every finding and independent report review remain unverified."
+    },
+    "FIX-002-01": {
+      "evidence": "tests/runtime-preflight.test.mjs",
+      "remaining": "A clean shell resolves the newest existing Node 24 under the configured home. The user’s actual WSL installation and a second real shell remain unverified."
+    },
+    "FIX-002-02": {
+      "evidence": "lib/runtime-preflight.mjs",
+      "remaining": "The preflight reports versions and missing dependencies and blocks the full gate. The pinned browser installation and actual WSL audit remain unverified."
     }
   },
   "blocked": {

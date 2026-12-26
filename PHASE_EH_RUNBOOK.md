@@ -69,3 +69,17 @@ currencies are displayed with their recorded precision or the standard
 currency display precision. Missing currency is shown in minor units.
 Unrecorded precision remains unverified. A currency or precision mismatch
 cannot be reported as a successful monetary comparison.
+
+## Runtime preflight
+
+On WSL or Linux, `bash scripts/qa-node.sh --resolve` locates the newest
+existing Node 24 under `~/.local/opt`. The resolver does not install software
+or change shell profiles. Run
+`bash scripts/qa-node.sh scripts/qa-runtime-audit.mjs` to inspect the
+environment with that persistent installation.
+
+The audit records Node, npm, the lockfile, Playwright, browser executable
+presence, Poppler versions and Noto Sans. Missing or mismatched required
+components return a nonzero exit code. Browser presence alone does not
+establish a successful launch. The full product gate runs this preflight before
+starting its suites.

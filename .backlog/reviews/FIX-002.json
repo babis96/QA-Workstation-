@@ -6,13 +6,13 @@
       "spec_hash": "538a5d905e3e7c5a862c2537c22e7ec8b5e11ec011e0653077035484f1adecef",
       "dependency_notes": "Independent QA-0202 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "blocked",
-      "reason": "Clean WSL and a second noninteractive shell require access to the user's installation. The local Linux runtime cannot prove WSL installation persistence.",
+      "reason": "A persistent Node resolver is tested in isolated homes. Actual user WSL installation and a second real shell remain unavailable.",
       "artifacts": [],
       "related_requirements": [
         "QBE-003",
         "UEA-001"
       ],
-      "mapping_notes": "Clean WSL and a second noninteractive shell require access to the user's installation. The local Linux runtime cannot prove WSL installation persistence.",
+      "mapping_notes": "A persistent Node resolver is tested in isolated homes. Actual user WSL installation and a second real shell remain unavailable.",
       "checks": {
         "AC1": []
       }
@@ -21,19 +21,22 @@
       "spec_hash": "017d64cda8b1b0172476d9bcdac46c703b2e5170f343b84da84a02e00ca105b3",
       "dependency_notes": "Independent QA-0202 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "Record Node, npm, lockfile, browser, Poppler and font deviations before tests. The source baseline only covers some hashes.",
+      "reason": "The mandatory gate now checks Node, npm, lockfile, Playwright, browser executable presence, Poppler versions and Noto Sans. Full pinned environment remains unverified.",
       "artifacts": [
-        "config/product-baseline.json",
-        "scripts/audit-product-trace.py"
+        "lib/runtime-preflight.mjs",
+        "scripts/qa-runtime-audit.mjs",
+        "scripts/verify-product-gates.mjs",
+        "tests/runtime-preflight.test.mjs"
       ],
       "related_requirements": [
         "QBE-001",
         "UEA-001"
       ],
-      "mapping_notes": "Record Node, npm, lockfile, browser, Poppler and font deviations before tests. The source baseline only covers some hashes.",
+      "mapping_notes": "The mandatory gate now checks Node, npm, lockfile, Playwright, browser executable presence, Poppler versions and Noto Sans. Full pinned environment remains unverified.",
       "checks": {
         "AC1": [
-          "pinned_runtime_dependency_inventory"
+          "runtime audit records lockfile tools and browser presence without claiming launches",
+          "runtime audit blocks mismatched versions missing tools browsers and fonts"
         ]
       }
     },

@@ -166,3 +166,11 @@ execution, the same approved job can resume once. Completed comparisons can be
 replayed without traffic. A crash after execution starts leaves the job
 uncertain and blocks automatic repetition. Real recipient delivery and the
 full browser matrix remain unverified.
+
+## Runtime preflight
+
+`FIX-002-01/02` are partial. A shell resolver selects the newest existing
+Node 24 under `~/.local/opt`, and isolated clean-shell tests run twice.
+The full gate now rejects missing or mismatched runtime dependencies.
+The local audit correctly reported the Playwright mismatch and missing pinned
+browsers. The user's actual WSL installation remains unverified.

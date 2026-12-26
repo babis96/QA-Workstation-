@@ -274,6 +274,15 @@
         "fixture observations retain separate expected and observed monetary contexts",
         "bilingual printed reports preserve monetary units and the matching evidence image"
       ]
+    },
+    {
+      "file": "tests/runtime-preflight.test.mjs",
+      "requiredNames": [
+        "a clean shell resolves the newest existing Node 24 twice without installation",
+        "a persistent Node can run in a clean shell and a missing installation fails closed",
+        "runtime audit records lockfile tools and browser presence without claiming launches",
+        "runtime audit blocks mismatched versions missing tools browsers and fonts"
+      ]
     }
   ]
 }

@@ -2,8 +2,8 @@
   "version": 1,
   "checkpointCounts": {
     "VERIFIED": 19,
-    "PARTIAL": 24,
-    "OPEN": 42,
+    "PARTIAL": 26,
+    "OPEN": 40,
     "BLOCKED": 7
   },
   "checkpoints": [
@@ -45,16 +45,16 @@
     {
       "id": "FIX-002-01",
       "description": "Βρες το ήδη εγκατεστημένο Node 24 στο ~/.local/opt και σε νέο μη διαδραστικό shell. Δεύτερη εκτέλεση χωρίς επανεγκατάσταση.",
-      "status": "OPEN",
-      "evidence": "",
-      "remaining": "Acceptance evidence has not been recorded."
+      "status": "PARTIAL",
+      "evidence": "tests/runtime-preflight.test.mjs",
+      "remaining": "A clean shell resolves the newest existing Node 24 under the configured home. The user’s actual WSL installation and a second real shell remain unverified."
     },
     {
       "id": "FIX-002-02",
       "description": "Έλεγξε έκδοση npm, lockfile, browser binaries, Poppler και γραμματοσειρές πριν από τα tests. Κατέγραψε αποκλίσεις από pinned εκδόσεις.",
-      "status": "OPEN",
-      "evidence": "",
-      "remaining": "Acceptance evidence has not been recorded."
+      "status": "PARTIAL",
+      "evidence": "lib/runtime-preflight.mjs",
+      "remaining": "The preflight reports versions and missing dependencies and blocks the full gate. The pinned browser installation and actual WSL audit remain unverified."
     },
     {
       "id": "FIX-002-03",

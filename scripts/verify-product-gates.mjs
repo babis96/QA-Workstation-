@@ -2,11 +2,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {digest,sourceDigest,verifySuiteTap} from '../lib/product-gate-verifier.mjs';
+import {auditRuntime} from '../lib/runtime-preflight.mjs';
 const [manifestSha,expectedSource,out]=process.argv.slice(2);
 if(!/^[a-f0-9]{64}$/.test(manifestSha||'')||!/^[a-f0-9]{64}$/.test(expectedSource||'')||!out||!path.isAbsolute(out))
  throw Error('Usage: verify-product-gates.mjs TRUSTED_MANIFEST_SHA TRUSTED_SOURCE_SHA ABSOLUTE_NEW_OUTPUT_DIR');
 const root=process.cwd(),manifestBytes=fs.readFileSync('config/product-mandatory-gates.json');
 if(digest(manifestBytes)!==manifestSha||sourceDigest(root)!==expectedSource)throw Error('UNTRUSTED_INPUT');
+const runtime=auditRuntime({root});
+if(!runtime.ready)throw Error('RUNTIME_PREFLIGHT_FAILED '+JSON.stringify(runtime.issues));
 const manifest=JSON.parse(manifestBytes);
 if(manifest.version!==1||!Array.isArray(manifest.suites)||!manifest.suites.length||
  new Set(manifest.suites.map(s=>s.file)).size!==manifest.suites.length)throw Error('INVALID_MANIFEST');
