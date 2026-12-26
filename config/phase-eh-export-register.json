@@ -532,16 +532,15 @@
   },
   {
     "path": "scripts/compare-runs.mjs",
-    "sha256": "71be94caf84649068ccb16542054f03181a5a6661a08f273cad2f200bb12c633",
+    "sha256": "95a711583caa1b36a178b4b40018c11e93a5506483cf890c8e3bca73694b2ada",
     "assessment": "static",
     "signals": {
       "scope": false,
-      "privacy": false,
+      "privacy": true,
       "approval": false
     },
     "findings": [
       "SCOPE_BINDING_UNCONFIRMED",
-      "PRIVACY_REVIEW_REQUIRED",
       "APPROVAL_BINDING_UNCONFIRMED"
     ],
     "disposition": "internal-review-required"
@@ -639,16 +638,15 @@
   },
   {
     "path": "scripts/notify.mjs",
-    "sha256": "1c3e1f071d1a5df688819d5e2c20a2df3bf6ea447d882e731b4ae6aa9ddb3158",
+    "sha256": "16edd01e0ad144b3cf6fcf6fff7685e68d085859c5dcd3dd33c89fe5d72cd97b",
     "assessment": "static",
     "signals": {
       "scope": false,
-      "privacy": false,
+      "privacy": true,
       "approval": false
     },
     "findings": [
       "SCOPE_BINDING_UNCONFIRMED",
-      "PRIVACY_REVIEW_REQUIRED",
       "APPROVAL_BINDING_UNCONFIRMED"
     ],
     "disposition": "internal-review-required"

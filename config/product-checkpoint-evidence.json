@@ -77,7 +77,7 @@
     },
     "FIX-002-05": {
       "evidence": "tests/privacy-boundary.test.mjs",
-      "remaining": "Selected privacy boundaries are tested. Actual client PDFs are scanned before staging and publication, including recovery. Remaining active outputs still need individual tests or explicit denial. Evidence Markdown and offline triage output now also pass a shared privacy check and seeded file and console canaries."
+      "remaining": "Selected privacy boundaries are tested. Actual client PDFs are scanned before staging and publication, including recovery. Remaining active outputs still need individual tests or explicit denial. Evidence Markdown and offline triage output now also pass a shared privacy check and seeded file and console canaries. Comparison state and notification payloads also use checked redacted values. Remaining legacy routes still require review."
     },
     "FIX-002-06": {
       "evidence": "tests/scoped-evidence.test.mjs",
@@ -149,11 +149,11 @@
     },
     "FIX-007-02": {
       "evidence": "tests/helpers/export-privacy-check.mjs",
-      "remaining": "Client HTML/PDF, evidence Markdown, triage and legacy client audit output are checked with seeded canaries. Other active export routes still need output-level tests or documented exclusions."
+      "remaining": "Client HTML/PDF, evidence Markdown, triage and legacy client audit output are checked with seeded canaries. Other active export routes still need output-level tests or documented exclusions. Comparison state and notification payloads also use checked redacted values. Remaining legacy routes still require review."
     },
     "FIX-007-04": {
       "evidence": "config/phase-eh-export-register.json",
-      "remaining": "An independent inventory audit checks source hashes, candidate paths and recorded signals. Client report, evidence Markdown, triage and legacy client audit output have privacy checks. Remaining active routes still need output-level tests or explicit denial."
+      "remaining": "An independent inventory audit checks source hashes, candidate paths and recorded signals. Client report, evidence Markdown, triage and legacy client audit output have privacy checks. Remaining active routes still need output-level tests or explicit denial. Comparison state and notification payloads also use checked redacted values. Remaining legacy routes still require review."
     },
     "FIX-007-10": {
       "evidence": "tests/phase-eh-browser.test.mjs",

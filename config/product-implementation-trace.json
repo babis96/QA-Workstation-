@@ -1495,7 +1495,7 @@
           "testCandidates": [
             {
               "path": "tests/privacy-boundary.test.mjs",
-              "line": 15,
+              "line": 16,
               "name": "text redacts tokens, credentials and private contact data"
             }
           ]
@@ -1515,8 +1515,8 @@
               "line": 306
             },
             {
-              "path": "scripts/run-ops-pipeline.mjs",
-              "line": 103
+              "path": "scripts/compare-runs.mjs",
+              "line": 20
             }
           ],
           "testCandidates": [
@@ -1527,7 +1527,7 @@
             },
             {
               "path": "tests/privacy-boundary.test.mjs",
-              "line": 11,
+              "line": 12,
               "name": "nested header names, encoded keys, personal data and unknown URL parameters are removed"
             }
           ]
@@ -2380,7 +2380,7 @@
       "links": {}
     },
     "scripts/compare-runs.mjs": {
-      "sha256": "71be94caf84649068ccb16542054f03181a5a6661a08f273cad2f200bb12c633",
+      "sha256": "95a711583caa1b36a178b4b40018c11e93a5506483cf890c8e3bca73694b2ada",
       "exports": [],
       "links": {}
     },
@@ -2417,7 +2417,7 @@
       "links": {}
     },
     "scripts/notify.mjs": {
-      "sha256": "1c3e1f071d1a5df688819d5e2c20a2df3bf6ea447d882e731b4ae6aa9ddb3158",
+      "sha256": "16edd01e0ad144b3cf6fcf6fff7685e68d085859c5dcd3dd33c89fe5d72cd97b",
       "exports": [],
       "links": {}
     },
@@ -2686,7 +2686,7 @@
       "links": {}
     },
     "tests/privacy-boundary.test.mjs": {
-      "sha256": "49588c9dc052af9d64641b9efc6f03a81e74c6b3a36f543ac41243c9c2ee40fd",
+      "sha256": "aa2723344f19ba8c495b25cd9a5d635f1db4e3ae14f8f31909dce3efb19bf3c6",
       "exports": [],
       "links": {}
     },
