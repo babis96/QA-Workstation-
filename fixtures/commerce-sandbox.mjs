@@ -3,20 +3,22 @@ import {createServer} from 'node:http';
 import {randomBytes} from 'node:crypto';
 import sandbox from '../lib/fixture-commerce-sandbox.cjs';
 
-export async function createCommerceFixture({file,scope,clock=Date.now,observe=(_source,q)=>q}){
- const store=sandbox.openCommerceSandbox(file,scope,{clock}),token=randomBytes(24).toString('hex');
+export async function createCommerceFixture({file,scope,clock=Date.now,taxRounding='line',
+ observe=(_source,q)=>q,dropOrderResponse=()=>false}){
+ const store=sandbox.openCommerceSandbox(file,scope,{clock,taxRounding}),token=randomBytes(24).toString('hex');
  const nonce=randomBytes(18).toString('base64');let origin;
  const html=()=>`<!doctype html><html lang="en"><meta charset="utf-8"><title>Commerce sandbox</title>
  <main><h1>Commerce sandbox</h1><nav><a href="/products">Products</a> <a href="/cart">Cart</a> <a href="/checkout">Checkout</a></nav>
  <section id="products" hidden><h2>Products</h2><p>SKU-OPEN · EUR 12.00</p>
  <label>Quantity <input id="product-quantity" type="number" value="1" min="1" max="5"></label><button id="add-product">Add to cart</button></section>
- <section id="checkout" hidden><h2>Checkout preview</h2><p data-checkout-stop>Checkout stops before payment.</p></section>
+ <section id="checkout" hidden><h2>Checkout preview</h2><p data-checkout-stop>Checkout stops before payment.</p>
+ <button id="submit-order">Create sandbox order</button><output data-order-result></output></section>
  <form id="line"><label>SKU <input name="sku"></label><label>Quantity <input name="quantity" type="number"></label><button>Set line</button></form>
  <form id="coupons"><label>Codes <input name="codes"></label><button>Set coupons</button></form>
  <form id="delivery"><label>Region <input name="region"></label><label>Carrier <input name="carrier"></label><button>Set delivery</button></form>
  <section id="quote"></section><output id="error"></output></main>
  <script nonce="${nonce}">
- const token=${JSON.stringify(token)};let revision=0;
+ const token=${JSON.stringify(token)};let revision=0,orderAttempt=null,orderPending=false;
  async function request(url,body){
   const response=await fetch(url,{method:body?'POST':'GET',headers:{'x-fixture-token':token,...(body?{'content-type':'application/json'}:{})},
    ...(body?{body:JSON.stringify(body)}:{})});
@@ -37,6 +39,14 @@ export async function createCommerceFixture({file,scope,clock=Date.now,observe=(
  document.querySelector('#add-product').addEventListener('click',async()=>{
   try{await request('/sandbox/line',{sku:'SKU-OPEN',quantity:Number(document.querySelector('#product-quantity').value),revision});
    location.href='/cart';}catch(error){document.querySelector('#error').textContent=error.message;}
+ });
+ document.querySelector('#submit-order').addEventListener('click',async()=>{
+  if(orderPending)return;
+  orderAttempt??={key:'ui_order_'+revision,revision};orderPending=true;
+  try{const result=await request('/sandbox/order',orderAttempt);
+   document.querySelector('[data-order-result]').textContent=String(result.id);
+  }catch(error){document.querySelector('#error').textContent=error.message;}
+  finally{orderPending=false;}
  });
  for(const name of ['line','coupons','delivery'])document.querySelector('#'+name).addEventListener('submit',async e=>{
   e.preventDefault();const data=Object.fromEntries(new FormData(e.target));data.revision=revision;
@@ -75,7 +85,10 @@ export async function createCommerceFixture({file,scope,clock=Date.now,observe=(
     '/sandbox/order':()=>store.order(body.key,body.revision),
     '/sandbox/refund':()=>store.refund(body.key,body.orderId,body.amount)
    };
-   return reply(200,routes[req.url]());
+   const result=routes[req.url]();
+   // The test harness may simulate a lost response after the transaction commits.
+   if(req.url==='/sandbox/order'&&dropOrderResponse(result)){res.destroy();return;}
+   return reply(200,result);
   }catch(error){return reply(409,{error:/^SANDBOX_[A-Z_]+$/.test(error.message)?error.message:'SANDBOX_REQUEST_INVALID'});}
  });
  try{await new Promise((ok,bad)=>{server.once('error',bad);server.listen(0,'127.0.0.1',ok);});}

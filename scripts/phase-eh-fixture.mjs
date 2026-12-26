@@ -1,11 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import {prepareFixtureOrder,executeFixtureOrder,stageDelivery,publishDelivery,recoverPublication,runRetest} from '../lib/phase-eh-service.mjs';
+import {prepareFixtureOrder,executeFixtureOrder,stageDelivery,reviewDelivery,publishDelivery,recoverPublication,runRetest} from '../lib/phase-eh-service.mjs';
 import storeModule from '../lib/qbe-store.cjs';
 import delivery from '../lib/qbe-delivery.cjs';
 import privatePath from '../lib/qbe-private-path.cjs';
 const [command,configPath,actor,expectedDigest,index,ruleDigest]=process.argv.slice(2);
-if(!['prepare','resolve-run','confirm-rule','approve-run','revoke-run','stage','approve','publish','recover-publish','retest','recover-retest'].includes(command)||!configPath)throw Error('Usage: phase-eh-fixture.mjs prepare|resolve-run|confirm-rule|approve-run|revoke-run|stage|approve|publish|recover-publish|retest|recover-retest PRIVATE_CONFIG [ACTOR SHA256 INDEX RULE_SHA256]');
+if(!['prepare','resolve-run','confirm-rule','approve-run','revoke-run','stage','approve','publish','recover-publish','retest','recover-retest'].includes(command)||!configPath)throw Error('Usage: phase-eh-fixture.mjs prepare|resolve-run|confirm-rule|approve-run|revoke-run|stage|approve|publish|recover-publish|retest|recover-retest PRIVATE_CONFIG [ACTOR_OR_SIGNED_REVIEW_FILE SHA256 INDEX RULE_SHA256]');
 const config=JSON.parse(fs.readFileSync(privatePath.assertPrivatePath(configPath),'utf8'));
 const policy=JSON.parse(fs.readFileSync(privatePath.assertPrivatePath(process.env.QBE_LOCAL_POLICY),'utf8'));
 const store=storeModule.openStore(policy.storePath);
@@ -34,8 +34,12 @@ try{
   const pending=privatePath.assertPrivatePath(config.pending),digest=delivery.inspectPackage(pending);
   const manifest=JSON.parse(fs.readFileSync(path.join(pending,'receipt.json'),'utf8'));
   if(!actor||expectedDigest!==digest||!['tenantId','orderId','runId'].every(k=>manifest.scope?.[k]===config.scope?.[k]))
-   throw Error('EXPLICIT_APPROVAL_AND_MATCHING_DIGEST_REQUIRED');
-  console.log(JSON.stringify({approved:store.approveDelivery(config.scope,digest,actor),digest}));
+   throw Error('SIGNED_REVIEW_AND_MATCHING_DIGEST_REQUIRED');
+  const proofFile=privatePath.assertPrivatePath(actor),stat=fs.statSync(proofFile);
+  if(!stat.isFile()||stat.size>65536)throw Error('INVALID_REVIEW_FILE');
+  const proof=JSON.parse(fs.readFileSync(proofFile,'utf8'));
+  const recorded=reviewDelivery({store,scope:config.scope,pending,scopeDigest:manifest.scopeDigest,proof});
+  console.log(JSON.stringify({recorded,decision:proof.payload.decision,digest}));
  }else if(command==='publish'){
   console.log(JSON.stringify(publishDelivery({store,scope:config.scope,pending:config.pending,
    destination:config.destination,scopeDigest:config.scopeDigest})));

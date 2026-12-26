@@ -18,13 +18,17 @@ import {createDiscoveryCatalog} from '../fixtures/discovery-catalog.mjs';
 import {createOnboardingSample,onboardingSamples} from '../fixtures/onboarding-benchmark.mjs';
 import {findingAssessmentDigest} from '../lib/finding-assessment.mjs';
 import {testFindingReviewer} from './helpers/finding-review.mjs';
+import {testDeliveryReviewer} from './helpers/delivery-review.mjs';
+import {checkCapturePrivacy} from './helpers/capture-privacy.mjs';
 import {checkCommerceBrowser} from './helpers/commerce-sandbox-check.mjs';
 import {checkSelectorBenchmark} from './helpers/selector-benchmark.mjs';
+import {checkIntakeBoundFlow} from './helpers/intake-bound-flow.mjs';
+import {checkJourneyMatrix} from './helpers/journey-matrix.mjs';
 import localPolicy from '../lib/qbe-local-policy.cjs';
 import {discoverFixture,resolveReadSelector,applyCookieDecision} from '../lib/phase-eh-discovery.mjs';
 import {withReservedRunner} from '../lib/qbe-reserved-runner.mjs';
 import {chromium} from 'playwright';
-import {auditFixture,prepareFixtureOrder,assertFixtureOrderAuthorized,executeFixtureOrder,dashboardSnapshot,stageDelivery,publishDelivery,runRetest} from '../lib/phase-eh-service.mjs';
+import {auditFixture,prepareFixtureOrder,assertFixtureOrderAuthorized,executeFixtureOrder,dashboardSnapshot,stageDelivery,reviewDelivery,publishDelivery,runRetest} from '../lib/phase-eh-service.mjs';
 import {checkDeliveryVisual} from '../lib/phase-eh-visual.mjs';
 import storeModule from '../lib/qbe-store.cjs';
 import delivery from '../lib/qbe-delivery.cjs';
@@ -32,7 +36,7 @@ const scope={tenantId:'tenant_a',orderId:'order_a',runId:'run_a'};
 const executablePath=process.env.QA_EH_CHROMIUM||undefined;
 const cases=[{id:'cart',path:'/cart',selector:'#total',business:{oracleRef:'cart-quote-v1',expected:{totalMinor:2400,stock:5},
  uiSelectors:{totalMinor:'#total',stock:'#stock'},apiPath:'/api/quote'}}];
-let root,shop,store,audit,stage,output,oldPolicy;
+let root,shop,store,audit,stage,output,oldPolicy,deliveryReviewer;
 // Explicit synthetic reviewer used only by the fixture tests.
 async function reviewFixture(args){
  const review=await prepareFixtureOrder(args);
@@ -50,11 +54,12 @@ function policy(currentScope=scope){
 }
 before(async()=>{
  root=fs.mkdtempSync(path.join(os.tmpdir(),'qa-eh-browser-'));oldPolicy=process.env.QBE_LOCAL_POLICY;
+ deliveryReviewer=testDeliveryReviewer(path.join(root,'delivery-trust.json'),'tenant_a');
  policy();store=storeModule.openStore(path.join(root,'state.sqlite'));
  shop=await createShop(0,{fault:true});
 });
 after(async()=>{
- await shop?.close();store?.close();
+ await shop?.close();store?.close();deliveryReviewer?.restore();
  if(oldPolicy===undefined)delete process.env.QBE_LOCAL_POLICY;else process.env.QBE_LOCAL_POLICY=oldPolicy;
  if(root)fs.rmSync(root,{recursive:true,force:true});
 });
@@ -171,7 +176,9 @@ test('F-08 ten controlled storefronts are discovered without per-shop code chang
   }finally{await fixture.close();}
  }
 });
-test('H-03 Chromium Firefox and WebKit execute scoped UI and API checks',{timeout:300000},async()=>{
+test('H-03 Chromium Firefox and WebKit execute scoped UI and API checks',{timeout:600000},async()=>{
+ await checkIntakeBoundFlow(executablePath);
+ await checkJourneyMatrix(executablePath);
  const permission={environment:'local-fixture',storeVersionDigest:'a'.repeat(64),resourceGrants:fixtureResourceGrants('cart'),status:'ACTIVE',expiresAt:new Date(Date.now()+300000).toISOString(),
   allowedOrigins:[new URL(shop.url).origin],scope,maxPages:10};
  const args={store,target:shop.url,scope,permission,executablePaths:executablePath?{chromium:executablePath}:{},cases};
@@ -255,16 +262,33 @@ test('H-05 bilingual PDF and screenshot package is staged privately',{timeout:30
  }
  assert.equal(fs.readdirSync(output).filter(n=>n.startsWith('evidence-')).length,3);
 });
-test('H-06 publication requires approval bound to the exact package',()=>{
- assert.throws(()=>publishDelivery({store,scope,pending:output,destination:path.join(root,'published'),scopeDigest:stage.scopeDigest}),/approval_required/);
+test('H-06 publication requires approval bound to the exact package',{timeout:120000},async()=>{
+ await checkCapturePrivacy(executablePath);
+ const publish=()=>publishDelivery({store,scope,pending:output,destination:path.join(root,'published'),scopeDigest:stage.scopeDigest});
+ const review=proof=>reviewDelivery({store,scope,pending:output,scopeDigest:stage.scopeDigest,proof});
+ const info={directory:output,scopeDigest:stage.scopeDigest};
+ assert.throws(publish,/DELIVERY_REVIEW_REQUIRED/);
  assert.equal(store.approveDelivery(scope,stage.digest,'operator_a'),true);
+ assert.throws(publish,/DELIVERY_REVIEW_REQUIRED/);
+ const reject=deliveryReviewer.proof(scope,info,'reject','el');
+ const forged={...reject,signature:Buffer.alloc(64).toString('base64')};
+ assert.throws(()=>review(forged),/SIGNATURE_INVALID/);
+ assert.throws(()=>review({...reject,payload:{...reject.payload,previewSha256:'0'.repeat(64)}}),/SCOPE_INVALID/);
+ assert.equal(review(reject),true);
+ assert.equal(review(reject),false);
+ assert.throws(publish,/DELIVERY_REVIEW_REJECTED/);
  assert.equal(store.getDeliveryApproval({...scope,tenantId:'other'},stage.digest),null);
+ const approve=deliveryReviewer.proof(scope,info,'approve','en');
+ assert.equal(review(approve),true);
+ assert.throws(()=>review(reject),/REVIEW_STALE/);
 });
 test('H-07 private delivery publishes atomically and completes 20 synthetic orders',{timeout:900000},async t=>{
  await checkCommerceBrowser(executablePath);
  const destination=path.join(root,'published');
  assert.throws(()=>publishDelivery({store,scope,pending:output,destination,scopeDigest:'0'.repeat(64)}),/SCOPE_MISMATCH/);
  const result=publishDelivery({store,scope,pending:output,destination,scopeDigest:stage.scopeDigest});
+ assert.throws(()=>reviewDelivery({store,scope,pending:output,scopeDigest:stage.scopeDigest,
+  proof:deliveryReviewer.proof(scope,{directory:output,scopeDigest:stage.scopeDigest},'reject')}),/REVIEW_FROZEN/);
  output=result.destination;assert.equal(fs.existsSync(stage.directory),false);
  assert.equal(delivery.inspectPackage(output),stage.digest);
  assert.throws(()=>publishDelivery({store,scope,pending:output,destination,scopeDigest:stage.scopeDigest}),/DESTINATION/);
@@ -297,7 +321,8 @@ test('H-07 private delivery publishes atomically and completes 20 synthetic orde
     }
     const packageInfo=await stageDelivery(result.audit,{directory:path.join(root,'pilot_'+suffix+'.pending'),
      site:'Controlled shop',executablePath});
-    store.approveDelivery(order,packageInfo.digest,'fixture_operator');
+    assert.equal(reviewDelivery({store,scope:order,pending:packageInfo.directory,scopeDigest:packageInfo.scopeDigest,
+     proof:deliveryReviewer.proof(order,packageInfo)}),true);
     const published=publishDelivery({store,scope:order,pending:packageInfo.directory,
      destination:path.join(root,'pilot_'+suffix+'.delivered'),scopeDigest:packageInfo.scopeDigest});
     assert.equal(delivery.inspectPackage(published.destination),packageInfo.digest);

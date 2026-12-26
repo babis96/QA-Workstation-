@@ -15,7 +15,7 @@ test('instance backup and migrated restore verify hash and exact tenant set with
  store.put(a,{value:'A'});store.put(b,{value:'B'});store.close();
  // Construct a genuine v19 database to exercise migrations on restore.
  const db=new DatabaseSync(source);
- db.exec('DROP TABLE fixture_discovery_pages; DROP TABLE fixture_live_progress; DROP TABLE fixture_retest_jobs; DROP TABLE fixture_resource_usage; DROP TABLE fixture_execution_grants; DROP TABLE publication_intents; PRAGMA user_version=19');
+ db.exec('DROP TABLE delivery_review_events; DROP TABLE fixture_discovery_pages; DROP TABLE fixture_live_progress; DROP TABLE fixture_retest_jobs; DROP TABLE fixture_resource_usage; DROP TABLE fixture_execution_grants; DROP TABLE publication_intents; PRAGMA user_version=19');
  db.close();
  await assert.rejects(recovery.backupInstance({source,destination:snapshot,expectedTenantIds:['tenant_a']}),/TENANT_SET_MISMATCH/);
  assert.equal(fs.existsSync(snapshot),false);
@@ -27,7 +27,7 @@ test('instance backup and migrated restore verify hash and exact tenant set with
   expectedTenantIds:['tenant_a']}),/TENANT_SET_MISMATCH/);
  const restored=recovery.restoreInstance({source:snapshot,destination:dest,expectedSha256:receipt.sha256,
   expectedTenantIds:['tenant_a','tenant_b']});
- assert.equal(restored.beforeVersion,19);assert.equal(restored.version,25);
+ assert.equal(restored.beforeVersion,19);assert.equal(restored.version,26);
  store=storeModule.openStore(dest);
  try{
   assert.deepEqual(store.get(a),{value:'A'});assert.deepEqual(store.get(b),{value:'B'});

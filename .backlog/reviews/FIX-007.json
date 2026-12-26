@@ -151,24 +151,24 @@
       "spec_hash": "f77912ab1f8d1938048d3bd7d103b6eb3dfec25a51ab6bbc61e48c28e6a8202c",
       "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "Physical PDF text, image, layout and raster checks are exercised by the mandatory browser suite. Full same-build CI is pending.",
+      "reason": "The mandatory browser and Node gate checks actual bilingual PDFs, including extracted text, screenshots and pagination. Full candidate CI must pass before independent review.",
       "artifacts": [
         "tests/phase-eh-browser.test.mjs",
         "lib/product-gate-verifier.mjs",
         "lib/phase-eh-visual.mjs",
         "dashboard/premium-report.css",
         "dashboard/premium-report.mjs",
-        ".github/workflows/product-free-verification.yml"
+        ".github/workflows/product-free-verification.yml",
+        "lib/fixture-screenshot.mjs"
       ],
       "related_requirements": [
         "RIE-026",
         "RIE-027",
         "RIE-028"
       ],
-      "mapping_notes": "Physical PDF text, image, layout and raster checks are exercised by the mandatory browser suite. Full same-build CI is pending.",
+      "mapping_notes": "The mandatory browser and Node gate checks actual bilingual PDFs, including extracted text, screenshots and pagination. Full candidate CI must pass before independent review.",
       "checks": {
         "AC1": [
-          "e07_all_suites_and_physical_pdf",
           "E-07 actual EL and EN PDFs pass physical page, font and raster checks"
         ]
       }
@@ -393,7 +393,7 @@
       "spec_hash": "966ca076f54e545b5b3b8f4855c1cc7dbe0de065fafa9de3f9d709522a02c5a3",
       "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "Synthetic API tests exercise percentage and fixed coupons, exclusions, expiry, stacking, order and removal.",
+      "reason": "The isolated sandbox covers percentage and fixed discounts, expiry, exclusions, stacking, removal and excess discounts.",
       "artifacts": [
         "lib/competitive-finance.mjs",
         "lib/fixture-business-oracle.mjs",
@@ -405,10 +405,9 @@
         "APQA-016",
         "QBE-044"
       ],
-      "mapping_notes": "Synthetic API tests exercise percentage and fixed coupons, exclusions, expiry, stacking, order and removal.",
+      "mapping_notes": "The isolated sandbox covers percentage and fixed discounts, expiry, exclusions, stacking, removal and excess discounts.",
       "checks": {
         "AC1": [
-          "g02_coupon_combinations",
           "G-02 coupons and discount bounds are enforced"
         ]
       }
@@ -417,7 +416,7 @@
       "spec_hash": "5133b85aa32c5cc35e3153f95e1c321140bf10084004143af2d2a6e999d9b6fe",
       "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "Synthetic API verifies per-line tax rates, inclusive and exclusive prices, shipping tax and integer rounding.",
+      "reason": "Separate line and order rounding are exercised with mixed rates, inclusive and exclusive tax and taxable shipping. The isolated order policy is bound on reopen.",
       "artifacts": [
         "lib/competitive-finance.mjs",
         "fixtures/business-oracles.json",
@@ -429,10 +428,9 @@
         "UEA-019",
         "QBE-051"
       ],
-      "mapping_notes": "Synthetic API verifies per-line tax rates, inclusive and exclusive prices, shipping tax and integer rounding.",
+      "mapping_notes": "Separate line and order rounding are exercised with mixed rates, inclusive and exclusive tax and taxable shipping. The isolated order policy is bound on reopen.",
       "checks": {
         "AC1": [
-          "g03_tax_rounding_policies",
           "G-03 tax rounding and shipping tax use explicit policies"
         ]
       }
@@ -490,7 +488,7 @@
       "spec_hash": "260bfb86f21eeac13b9f92d2d7ea39a2f47390cfd80f27d360e9862b2aa8ab57",
       "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "A synthetic stock change after cart selection prevents an order, and restoring stock leaves order count unchanged.",
+      "reason": "Stock is changed for two distinct SKUs between cart and order. Invalid orders are rejected and stock is restored in the isolated sandbox.",
       "artifacts": [
         "lib/phase-eh-business.mjs",
         "lib/qbe-order-fixture.cjs",
@@ -502,10 +500,9 @@
         "UEA-017",
         "QBE-053"
       ],
-      "mapping_notes": "A synthetic stock change after cart selection prevents an order, and restoring stock leaves order count unchanged.",
+      "mapping_notes": "Stock is changed for two distinct SKUs between cart and order. Invalid orders are rejected and stock is restored in the isolated sandbox.",
       "checks": {
         "AC1": [
-          "g06_stock_variant_sandbox",
           "G-06 stock and quantity mismatches remain distinct"
         ]
       }
@@ -514,7 +511,7 @@
       "spec_hash": "49743d6ef3417c7a617de989b14124f1dcef58f0f46a7f8102d73ca92e14f574",
       "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "Concurrent synthetic submissions create one order, replay the same key and reject conflicting refunds or amounts. No payment is made.",
+      "reason": "The sandbox tests concurrent submissions, a real browser double-click, a dropped HTTP response after commit, idempotent retry and refund limits. No payment is taken.",
       "artifacts": [
         "lib/qbe-order-fixture.cjs",
         "tests/qbe-payment-plan.test.mjs",
@@ -526,11 +523,11 @@
         "QBE-053",
         "QBE-038"
       ],
-      "mapping_notes": "Concurrent synthetic submissions create one order, replay the same key and reject conflicting refunds or amounts. No payment is made.",
+      "mapping_notes": "The sandbox tests concurrent submissions, a real browser double-click, a dropped HTTP response after commit, idempotent retry and refund limits. No payment is taken.",
       "checks": {
         "AC1": [
-          "g07_duplicate_uncertain_payment",
-          "G-07 duplicate orders and refund limits are detected without real payments"
+          "G-07 duplicate orders and refund limits are detected without real payments",
+          "H-07 private delivery publishes atomically and completes 20 synthetic orders"
         ]
       }
     },
@@ -538,7 +535,7 @@
       "spec_hash": "f3385a8b93a75148913112d6421107f86abfe3d4d76b34be0b7b819b566e5eb3",
       "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "Synthetic observations are collected twice, including browser reloads; inconsistent observations require replay.",
+      "reason": "The isolated SQLite-backed shop is restarted between captures. Identical replay confirms the discrepancy and conflicting observations remain unconfirmed.",
       "artifacts": [
         "lib/phase-eh-business.mjs",
         "lib/phase-eh-service.mjs",
@@ -550,10 +547,9 @@
         "UEA-017",
         "UEA-016"
       ],
-      "mapping_notes": "Synthetic observations are collected twice, including browser reloads; inconsistent observations require replay.",
+      "mapping_notes": "The isolated SQLite-backed shop is restarted between captures. Identical replay confirms the discrepancy and conflicting observations remain unconfirmed.",
       "checks": {
         "AC1": [
-          "g08_clean_replay_conflicting_observations",
           "G-08 replay requires distinct captures and matching scope"
         ]
       }
@@ -614,20 +610,24 @@
       "spec_hash": "19462bd1a2cd57914c05ddccc4b0393aa4ad437dc07cdbf278d8a0686c06ae9d",
       "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "Local form and draft resume exist. Reject ineligible customers before execution.",
+      "reason": "The real intake form saves, restores and accepts signed evidence. Over-limit input is rejected before fixture execution. Accepted scope is checked again during execution.",
       "artifacts": [
         "ui/qbe-intake.html",
-        "tests/qbe-intake-server.test.mjs"
+        "tests/qbe-intake-server.test.mjs",
+        "ui/qbe-intake.js",
+        "lib/fixture-intake-binding.cjs",
+        "tests/helpers/intake-bound-flow.mjs"
       ],
       "related_requirements": [
         "QBE-041",
         "QBE-040",
         "ECJA-004"
       ],
-      "mapping_notes": "Local form and draft resume exist. Reject ineligible customers before execution.",
+      "mapping_notes": "The real intake form saves, restores and accepts signed evidence. Over-limit input is rejected before fixture execution. Accepted scope is checked again during execution.",
       "checks": {
         "AC1": [
-          "h01_form_resume_ineligible_customer"
+          "H-01 onboarding validates scope and keeps live execution disabled",
+          "H-03 Chromium Firefox and WebKit execute scoped UI and API checks"
         ]
       }
     },
@@ -635,20 +635,23 @@
       "spec_hash": "3d1c607759f267f8efd711bbde324720c4ff0719f5ea83b2f222882a8d4e5a63",
       "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "Exercise revocation in flight, open exceptions and direct CLI denial.",
+      "reason": "Signed consent is revoked during an actual browser run. Later requests and direct execution are denied. Existing CLI and open-exception tests remain mandatory.",
       "artifacts": [
         "lib/phase-eh-service.mjs",
-        "tests/fixture-authorization.test.mjs"
+        "tests/fixture-authorization.test.mjs",
+        "lib/fixture-intake-binding.cjs",
+        "tests/helpers/intake-bound-flow.mjs"
       ],
       "related_requirements": [
         "APQA-003",
         "APQA-018",
         "QBE-047"
       ],
-      "mapping_notes": "Exercise revocation in flight, open exceptions and direct CLI denial.",
+      "mapping_notes": "Signed consent is revoked during an actual browser run. Later requests and direct execution are denied. Existing CLI and open-exception tests remain mandatory.",
       "checks": {
         "AC1": [
-          "h02_stop_during_execution"
+          "H-03 Chromium Firefox and WebKit execute scoped UI and API checks",
+          "direct execution requires a stored, matching, non-revoked approval"
         ]
       }
     },
@@ -656,19 +659,23 @@
       "spec_hash": "642cdecd2a1388c6a3b7d647fad010282d68b1bdfa94fb57ef8c3f318babe96d",
       "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "The browser matrix covers fixture cases. Full agreed journeys need explicit coverage.",
+      "reason": "A digest-bound product, cart and checkout journey follows verified links across four viewports in three browsers. The real planner and staged browser reports are checked in CI.",
       "artifacts": [
         "lib/fixture-viewports.mjs",
-        "tests/phase-eh-browser.test.mjs"
+        "tests/phase-eh-browser.test.mjs",
+        "lib/phase-eh-service.mjs",
+        "tests/helpers/journey-matrix.mjs",
+        "tests/fixture-viewports.test.mjs"
       ],
       "related_requirements": [
         "ECJA-012",
         "ECJA-010"
       ],
-      "mapping_notes": "The browser matrix covers fixture cases. Full agreed journeys need explicit coverage.",
+      "mapping_notes": "A digest-bound product, cart and checkout journey follows verified links across four viewports in three browsers. The real planner and staged browser reports are checked in CI.",
       "checks": {
         "AC1": [
-          "h03_full_journey_matrix"
+          "H-03 Chromium Firefox and WebKit execute scoped UI and API checks",
+          "four approved viewports run in three browsers and unavailable engines remain visible"
         ]
       }
     },
@@ -734,20 +741,25 @@
       "spec_hash": "83ee1e80632c77f4240dcded28adbee16b4e7e4f7a589f9b17409639e671fcdb",
       "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "Capture authentication covers local bytes. Review complete privacy chain and reproduction.",
+      "reason": "The staged bilingual report binds capture bytes and reproduction to each finding. A real Chromium privacy test checks overflowing private content and visible public changes.",
       "artifacts": [
         "lib/scoped-evidence.mjs",
-        "tests/scoped-evidence.test.mjs"
+        "tests/scoped-evidence.test.mjs",
+        "lib/fixture-screenshot.mjs",
+        "lib/qbe-evidence-provenance.cjs",
+        "tests/helpers/capture-privacy.mjs",
+        "tests/helpers/printed-finding-check.mjs"
       ],
       "related_requirements": [
         "RIE-005",
         "RIE-006",
         "RIE-008"
       ],
-      "mapping_notes": "Capture authentication covers local bytes. Review complete privacy chain and reproduction.",
+      "mapping_notes": "The staged bilingual report binds capture bytes and reproduction to each finding. A real Chromium privacy test checks overflowing private content and visible public changes.",
       "checks": {
         "AC1": [
-          "h06_capture_chain_no_leak"
+          "H-05 bilingual PDF and screenshot package is staged privately",
+          "H-06 publication requires approval bound to the exact package"
         ]
       }
     },
@@ -755,19 +767,26 @@
       "spec_hash": "c31199149ff83fb6ca75914743051adbb5ba29274615e10dab556a901b0e38c2",
       "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "Final approval requires authenticated human review bound to the exact package.",
+      "reason": "Publication requires a tenant-scoped Ed25519 reviewer decision bound to the exact package, scope and preview. Rejection, stale or forged decisions, frozen intent and crash recovery are tested with ephemeral test keys. An actual independent human review remains required.",
       "artifacts": [
         "lib/qbe-delivery.cjs",
-        "lib/qbe-intake-consent.cjs"
+        "lib/qbe-intake-consent.cjs",
+        "lib/qbe-delivery-reviews.cjs",
+        "lib/phase-eh-service.mjs",
+        "scripts/phase-eh-fixture.mjs",
+        "tests/helpers/delivery-review.mjs",
+        "tests/publication-recovery.test.mjs"
       ],
       "related_requirements": [
         "RIE-031",
         "QBE-056"
       ],
-      "mapping_notes": "Final approval requires authenticated human review bound to the exact package.",
+      "mapping_notes": "Publication requires a tenant-scoped Ed25519 reviewer decision bound to the exact package, scope and preview. Rejection, stale or forged decisions, frozen intent and crash recovery are tested with ephemeral test keys. An actual independent human review remains required.",
       "checks": {
         "AC1": [
-          "h07_human_preview_reject_digest"
+          "H-06 publication requires approval bound to the exact package",
+          "publication recovers SIGKILL before rename",
+          "parallel publication has one winner and recovery rejects tampered or ambiguous folders"
         ]
       }
     },

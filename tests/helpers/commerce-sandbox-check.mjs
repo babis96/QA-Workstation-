@@ -8,20 +8,23 @@ import {detectBusiness,benchmark} from '../../lib/phase-eh-business.mjs';
 import {compareFinancial} from '../../lib/competitive-finance.mjs';
 const scope={tenantId:'tenant_a',orderId:'sandbox_order',runId:'sandbox_run'};
 
-async function withSandbox(check){
- const dir=fs.mkdtempSync(path.join(os.tmpdir(),'qa-commerce-'));let now=Date.now(),fault=null;
- const fixture=await createCommerceFixture({file:path.join(dir,'sandbox.sqlite'),scope,clock:()=>now,
+async function withSandbox(check,{taxRounding='line'}={}){
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'qa-commerce-'));let now=Date.now(),fault=null,drop=false;
+ const options={file:path.join(dir,'sandbox.sqlite'),scope,clock:()=>now,taxRounding,
+  dropOrderResponse:()=>{if(!drop)return false;drop=false;return true;},
   observe:(source,q)=>{
    if(fault?.source===source)q[fault.field]=fault.field==='currency'?'USD':q[fault.field]+1;
    return q;
-  }});
+  }};
+ let fixture=await createCommerceFixture(options);
  const request=async(route,body)=>{
   const response=await fetch(fixture.origin+'/sandbox/'+route,{method:body?'POST':'GET',
    headers:{'x-fixture-token':fixture.token,...(body?{'content-type':'application/json'}:{})},
    ...(body?{body:JSON.stringify(body)}:{})});
   const value=await response.json();if(!response.ok)throw Error(value.error);return value;
  };
- try{return await check({fixture,request,setFault:f=>{fault=f;},advance:n=>{now+=n;}});}
+ try{return await check({fixture,request,setFault:f=>{fault=f;},advance:n=>{now+=n;},dropNextOrderResponse:()=>{drop=true;},
+  reopen:async()=>{await fixture.close();fixture=await createCommerceFixture(options);}});}
  finally{await fixture.close();fs.rmSync(dir,{recursive:true,force:true});}
 }
 const line=(request,sku,quantity,revision)=>request('line',{sku,quantity,revision});
@@ -36,7 +39,7 @@ function observations(first,second){
 async function pair(request){return {ui:(await request('display')).quote,api:(await request('state')).quote};}
 
 export async function checkCommerceSandbox(kind){
- return withSandbox(async({fixture,request,setFault,advance})=>{
+ return withSandbox(async({fixture,request,setFault,advance,dropNextOrderResponse,reopen})=>{
   if(kind==='quantity'){
    let s=await line(request,'SKU-OPEN',2,0);
    assert.equal(s.quote.subtotalMinor,2400);assert.equal(s.quote.quantity,2);
@@ -59,13 +62,23 @@ export async function checkCommerceSandbox(kind){
    advance(60001);await fail(request('state'),'COUPON_INVALID');
    s=await coupons(request,[],s.revision);assert.equal(s.quote.discountMinor,0);
    s=await line(request,'SKU-OPEN',0,s.revision);s=await line(request,'SKU-EXCL',1,s.revision);
-   await fail(coupons(request,['FIX500'],s.revision),'COUPON_EXCLUDED');return;
+   await fail(coupons(request,['FIX500'],s.revision),'COUPON_EXCLUDED');
+   s=await line(request,'SKU-EXCL',0,s.revision);s=await line(request,'SKU-LOW',1,s.revision);
+   await fail(coupons(request,['FIX500'],s.revision),'COUPON_EXCEEDS');return;
   }
   if(kind==='tax'){
    let s=await line(request,'SKU-OPEN',1,0);s=await line(request,'SKU-EXCL',1,s.revision);
    assert.deepEqual([s.quote.subtotalMinor,s.quote.shippingMinor,s.quote.taxMinor,s.quote.totalMinor],[3700,499,624,4823]);
    s=await delivery(request,'GR','standard',s.revision);
    assert.deepEqual([s.quote.taxMode,s.quote.shippingMinor,s.quote.taxMinor,s.quote.totalMinor],['inclusive',599,636,4299]);
+   s=await line(request,'SKU-OPEN',0,s.revision);s=await line(request,'SKU-EXCL',0,s.revision);
+   s=await line(request,'SKU-BELOW',1,s.revision);s=await line(request,'SKU-ABOVE',1,s.revision);
+   assert.equal(s.quote.taxMinor,1936);
+   await withSandbox(async({request:other})=>{
+    let order=await line(other,'SKU-BELOW',1,0);order=await line(other,'SKU-ABOVE',1,order.revision);
+    order=await delivery(other,'GR','standard',order.revision);
+    assert.equal(order.quote.taxMinor,1935);assert.equal(order.quote.totalMinor,10000);
+   },{taxRounding:'order'});
    return;
   }
   if(kind==='shipping'){
@@ -94,6 +107,13 @@ export async function checkCommerceSandbox(kind){
    assert.equal((await request('state')).quote.stock,0);
    fixture.store.stock('SKU-OPEN',5);
    assert.equal((await request('state')).quote.stock,5);
+   let state=await request('state');state=await line(request,'SKU-OPEN',0,state.revision);
+   state=await line(request,'SKU-EXCL',3,state.revision);
+   const changed=fixture.store.stock('SKU-EXCL',1);
+   await fail(request('order',{key:'variant_order',revision:changed}),'STOCK_CHANGED');
+   await fail(line(request,'SKU-EXCL',2,changed),'QUANTITY_INVALID');
+   fixture.store.stock('SKU-EXCL',3);
+   assert.equal((await request('state')).stock['SKU-EXCL'],3);
    assert.equal((await request('state')).orderCount,0);assert.equal(s.quote.quantity,2);return;
   }
   if(kind==='orders'){
@@ -109,12 +129,18 @@ export async function checkCommerceSandbox(kind){
    assert.equal((await request('refund',{key:'refund_a',orderId:values[0].id,amount:amount-1})).replayed,true);
    await fail(request('refund',{key:'refund_b',orderId:values[0].id,amount:2}),'REFUND_EXCEEDS');
    await fail(request('refund',{key:'refund_a',orderId:values[0].id,amount:1}),'IDEMPOTENCY_CONFLICT');
-   await request('refund',{key:'refund_c',orderId:values[0].id,amount:1});return;
+   await request('refund',{key:'refund_c',orderId:values[0].id,amount:1});
+   let next=await line(request,'SKU-EXCL',1,state.revision);
+   const uncertain={key:'uncertain_order',revision:next.revision};dropNextOrderResponse();
+   await assert.rejects(request('order',uncertain),/fetch failed/);
+   const replay=await request('order',uncertain);assert.equal(replay.replayed,true);
+   assert.equal((await request('state')).orderCount,2);return;
   }
   if(kind==='replay'){
    await line(request,'SKU-OPEN',1,0);
    const expected={totalMinor:2073},first=await pair(request);
-   setFault({source:'ui',field:'totalMinor'});const second=await pair(request),third=await pair(request);
+   setFault({source:'ui',field:'totalMinor'});const second=await pair(request);
+   await reopen();const third=await pair(request);assert.deepEqual(second,third);
    const input={scope,scenarioId:'sandbox',expected,observations:observations(second,third)};
    assert.equal(detectBusiness(input).length,1);assert.equal(detectBusiness(input)[0].confirmed,true);
    assert.equal(detectBusiness({...input,observations:observations(first,second)})[0].confirmed,false);
@@ -161,7 +187,7 @@ export async function checkCommerceBrowser(executablePath){
    await context.route('**/*',route=>{
     const url=new URL(route.request().url()),method=route.request().method();
     return url.origin===fixture.origin&&((method==='GET'&&['/','/products','/cart','/checkout','/sandbox/display'].includes(url.pathname))||
-     (method==='POST'&&['/sandbox/line','/sandbox/coupons','/sandbox/delivery'].includes(url.pathname)))?
+     (method==='POST'&&['/sandbox/line','/sandbox/coupons','/sandbox/delivery','/sandbox/order'].includes(url.pathname)))?
      route.continue():route.abort();
    });
    const page=await context.newPage();await page.goto(fixture.origin+'/products');
@@ -185,6 +211,12 @@ export async function checkCommerceBrowser(executablePath){
    }
    const found=detectBusiness({scope,scenarioId:'sandbox',expected:{totalMinor:3244},observations:observations(...captures)});
    assert.equal(found.length,1);assert.equal(found[0].source,'ui');assert.equal(found[0].confirmed,true);
+   setFault(null);
+   await page.getByRole('link',{name:'Checkout'}).click();await page.waitForURL(fixture.origin+'/checkout');
+   await page.waitForFunction(()=>document.querySelector('[data-field=quantity]')?.dataset.value==='2');
+   await page.locator('#submit-order').dblclick();
+   await page.locator('[data-order-result]:not(:empty)').waitFor();
+   assert.equal((await request('state')).orderCount,1);
   }finally{await browser.close();}
  });
 }
