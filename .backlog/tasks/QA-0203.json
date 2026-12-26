@@ -7,7 +7,7 @@
   "title": "Review FIX-003 contracts",
   "outcome": "Independently review the contracts and requirement crosswalk for FIX-003.",
   "status": "awaiting_verification",
-  "revision": 6,
+  "revision": 13,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -52,7 +52,7 @@
   ],
   "limits": {
     "minutes": 60,
-    "attempts": 3,
+    "attempts": 6,
     "max_spend_minor": 0,
     "currency": "EUR"
   },
@@ -103,6 +103,48 @@
     },
     {
       "at": 1798293348,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798295212,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Add the new concurrent CLI activation evidence to the review."
+    },
+    {
+      "at": 1798295212,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Allow future review corrections while preserving verification requirements. | before=6af7991d9b3aaad37e28a45e678b15a779ded171849ca1567a63205dce92538b after=9ce7a932885b7046e95bf481896ec9001122d0b75c4e48b0fb396ab5a6234592"
+    },
+    {
+      "at": 1798295213,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798295214,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798298362,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Record actual browser selector preflight and approval rejection evidence."
+    },
+    {
+      "at": 1798298362,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798298363,
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"

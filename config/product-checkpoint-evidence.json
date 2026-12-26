@@ -66,8 +66,8 @@
       "remaining": "Fixture approval and exceptions enforced. Full product intake remains."
     },
     "FIX-003-09": {
-      "evidence": "tests/fixture-authorization.test.mjs",
-      "remaining": "Stored fixture grant tested. Full concurrent activation certification remains."
+      "evidence": "tests/fixture-activation-concurrency.test.mjs",
+      "remaining": "Eight CLI processes activate one fixture grant after a synthetic preflight record and exception resolution. Real customer identity and full order-to-preflight binding remain."
     },
     "FIX-005-02": {
       "evidence": "lib/fixture-resource-grants.mjs",
@@ -80,6 +80,18 @@
     "FIX-003-03": {
       "evidence": "tests/qbe-intake-draft.test.mjs",
       "remaining": "Signed domain attestations and representative scope checks are implemented. Independent domain verification and real trusted identities remain."
+    },
+    "FIX-006-11": {
+      "evidence": "tests/fixture-retest-findings.test.mjs",
+      "remaining": "Fixture comparisons classify individual findings and reject changed baselines or missing versions. Chromium fixture integration passed. Merchant version provenance, other browsers and interrupted retest recovery remain unverified."
+    },
+    "FIX-007-05": {
+      "evidence": "tests/product-gate-verifier.test.mjs",
+      "remaining": "Local tests reject missing, duplicate or truncated TAP output. Protected CI with an independently pinned manifest remains unverified."
+    },
+    "FIX-003-05": {
+      "evidence": "tests/fixture-selector-preflight.test.mjs",
+      "remaining": "Real Chromium fixture checks unique and ambiguous selectors and denies ambiguous activation. Real customer intake and external environments remain unverified."
     }
   },
   "blocked": {
@@ -158,7 +170,7 @@
     },
     "M-05": {
       "status": "PARTIAL",
-      "reason": "One fixture retest tested. Complete finding lifecycle remains."
+      "reason": "Fixture comparisons classify findings with declared version and baseline checks. Real version provenance, browser integration and recovery after interruption remain."
     },
     "N-01": {
       "status": "BLOCKED",

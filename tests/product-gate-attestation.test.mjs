@@ -11,7 +11,7 @@ test('dashboard and CLI fail closed without independently pinned complete gate e
  fs.mkdirSync(path.join(root,'config'),{recursive:true});fs.mkdirSync(out);
  const manifest=JSON.stringify({version:1,scope:'local-test',suites:[{file:'tests/example.test.mjs',requiredNames:['example']}]});
  fs.writeFileSync(path.join(root,'config/product-mandatory-gates.json'),manifest);
- const tap='ok 1 - example\n# tests 1\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n';
+ const tap='TAP version 13\nok 1 - example\n1..1\n# tests 1\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 1.0\n';
  fs.writeFileSync(path.join(out,'0.tap'),tap);fs.writeFileSync(path.join(out,'0.stderr'),'');
  const manifestSha=digest(manifest),sourceSha=sourceDigest(root);
  const receipt=JSON.stringify({version:1,scope:'local-test',manifestSha,sourceSha,

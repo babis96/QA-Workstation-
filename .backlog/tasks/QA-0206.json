@@ -7,7 +7,7 @@
   "title": "Review FIX-006 contracts",
   "outcome": "Independently review the contracts and requirement crosswalk for FIX-006.",
   "status": "awaiting_verification",
-  "revision": 13,
+  "revision": 19,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -145,6 +145,42 @@
     },
     {
       "at": 1798293540,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798295944,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Record the new finding-level retest implementation and the remaining browser and version-evidence checks."
+    },
+    {
+      "at": 1798295944,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798295945,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798298363,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Record actual Chromium finding comparison and the no-claim regression."
+    },
+    {
+      "at": 1798298364,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798298364,
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"

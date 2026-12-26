@@ -231,11 +231,13 @@
       "spec_hash": "f13efe7e096bafcb43a3a53253d34ef0e0f7db6901d426088b9f657171542fce",
       "dependency_notes": "Review gate QA-0206 precedes the checkpoint. Reuse the related requirement implementation and its independently reviewed evidence; no separate duplicate execution.",
       "disposition": "ready",
-      "reason": "Current code compares case-level status and records no store version. A different finding in the same case can be missed, and a resolved result is possible without a distinct store version.",
+      "reason": "Finding-level fixture comparisons and fail-closed version checks have local tests, including Chromium. Independent store-version provenance, full browser coverage and interrupted retest recovery remain unverified.",
       "artifacts": [
         "lib/phase-eh-service.mjs",
         "lib/competitive-retest.mjs",
-        "tests/phase-eh-browser.test.mjs"
+        "tests/fixture-retest-findings.test.mjs",
+        "tests/phase-eh-browser.test.mjs",
+        "tests/fixture-retest-chromium.test.mjs"
       ],
       "related_requirements": [
         "RIE-035",
@@ -244,12 +246,17 @@
         "ECJA-017",
         "QBE-058"
       ],
-      "mapping_notes": "Retest comparison must bind the same case, rule and baseline to a new authorized run and a distinct store version. Compare stable finding identities across the runs, including missing or incomplete observations, which must remain unverified.",
+      "mapping_notes": "The fixture compares stable finding keys within the same tenant, order, approved cases, target and oracle. The operator-declared version is bound to the fixture approval. Actual merchant version provenance and interrupted retest recovery remain open.",
       "checks": {
         "AC1": [
-          "retest_compares_each_finding_without_hiding_new_issues",
-          "retest_requires_same_baseline_and_distinct_store_version",
-          "retest_marks_missing_or_incomparable_evidence_unverified"
+          "retest classifies each resolved open and new finding in the same case",
+          "retest marks unchanged missing or unrelated versions and observations unverified",
+          "retest refuses duplicate or uncertain findings and detects malformed rows",
+          "fixture store version is part of the approval digest before traffic",
+          "staging rejects an unbound fixture version before creating a package",
+          "incomparable retest does not consume the one available claim",
+          "fixture retest compares actual Chromium observations and leaves missing engines unverified",
+          "H-08 one scoped retest checks fixes after approved delivery"
         ]
       }
     }

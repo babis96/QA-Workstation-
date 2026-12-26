@@ -87,10 +87,11 @@
       "spec_hash": "ec57c84d4643aa0c2ba40ef3cc63e80dd1b390376a93b2af87567c72de34a572",
       "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "Local gate checks named results, skips and duplicates; independently review the manifest.",
+      "reason": "Local tests reject missing or malformed TAP plans, truncated trailers, duplicates and incorrect counts. Independent protected manifest verification still requires a CI run.",
       "artifacts": [
         "lib/product-gate-verifier.mjs",
-        "config/product-mandatory-gates.json"
+        "config/product-mandatory-gates.json",
+        "tests/product-gate-verifier.test.mjs"
       ],
       "related_requirements": [
         "ECJA-021",
@@ -99,7 +100,9 @@
       "mapping_notes": "Local gate checks named results, skips and duplicates; independently review the manifest.",
       "checks": {
         "AC1": [
-          "e05_exact_required_test_set"
+          "mandatory verifier rejects missing, duplicate, skipped and forged summaries",
+          "mandatory verifier rejects missing or misplaced TAP plans and truncated trailers",
+          "independently_pinned_manifest_verified_in_ci"
         ]
       }
     },

@@ -84,7 +84,8 @@
     {
       "file": "tests/product-gate-verifier.test.mjs",
       "requiredNames": [
-        "mandatory verifier rejects missing, duplicate, skipped and forged summaries"
+        "mandatory verifier rejects missing, duplicate, skipped and forged summaries",
+        "mandatory verifier rejects missing or misplaced TAP plans and truncated trailers"
       ]
     },
     {
@@ -203,6 +204,35 @@
         "publication recovers SIGKILL before rename",
         "publication recovers SIGKILL after rename",
         "parallel publication has one winner and recovery rejects tampered or ambiguous folders"
+      ]
+    },
+    {
+      "file": "tests/fixture-activation-concurrency.test.mjs",
+      "requiredNames": [
+        "concurrent CLI approval activates exactly once after preflight and exception resolution"
+      ]
+    },
+    {
+      "file": "tests/fixture-retest-findings.test.mjs",
+      "requiredNames": [
+        "retest classifies each resolved open and new finding in the same case",
+        "retest marks unchanged missing or unrelated versions and observations unverified",
+        "retest refuses duplicate or uncertain findings and detects malformed rows",
+        "fixture store version is part of the approval digest before traffic",
+        "staging rejects an unbound fixture version before creating a package",
+        "incomparable retest does not consume the one available claim"
+      ]
+    },
+    {
+      "file": "tests/fixture-retest-chromium.test.mjs",
+      "requiredNames": [
+        "fixture retest compares actual Chromium observations and leaves missing engines unverified"
+      ]
+    },
+    {
+      "file": "tests/fixture-selector-preflight.test.mjs",
+      "requiredNames": [
+        "preflight checks actual selectors and blocks ambiguous activation"
       ]
     }
   ]

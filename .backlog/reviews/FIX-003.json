@@ -100,10 +100,11 @@
       "spec_hash": "5efcae8fced792f0057c170425902df86be28376bcadd5c420b0c002fd288cb9",
       "dependency_notes": "QA-0203 must be independently verified before assignment. Reuse the related requirement artifacts and preserve their own acceptance gates.",
       "disposition": "ready",
-      "reason": "Review browser preflight against ambiguous and absent selectors.",
+      "reason": "Actual Chromium fixture preflight rejects ambiguous selectors and accepts a unique selector. Real customer intake remains unverified.",
       "artifacts": [
         "lib/phase-eh-service.mjs",
-        "lib/phase-eh-discovery.mjs"
+        "lib/phase-eh-discovery.mjs",
+        "tests/fixture-selector-preflight.test.mjs"
       ],
       "related_requirements": [
         "UEA-012",
@@ -113,7 +114,7 @@
       "mapping_notes": "Locator verification and preflight share selector evidence. Ambiguity must fail before activation.",
       "checks": {
         "AC1": [
-          "preflight_rejects_ambiguous_real_selectors"
+          "preflight checks actual selectors and blocks ambiguous activation"
         ]
       }
     },
@@ -189,20 +190,23 @@
       "spec_hash": "64013d97b548ea512ce15ebd4e5e9df92458b4b2a627d8fbd44f8fd9659dbf72",
       "dependency_notes": "QA-0203 must be independently verified before assignment. Reuse the related requirement artifacts and preserve their own acceptance gates.",
       "disposition": "ready",
-      "reason": "Stored grant exists. Add a dedicated multiprocess activation test.",
+      "reason": "Eight concurrent local CLI processes activate the reviewed fixture scope once. Customer identity and actual preflight-to-order integration remain separate.",
       "artifacts": [
         "lib/qbe-store.cjs",
-        "tests/fixture-authorization.test.mjs"
+        "scripts/phase-eh-fixture.mjs",
+        "tests/fixture-authorization.test.mjs",
+        "tests/fixture-activation-concurrency.test.mjs"
       ],
       "related_requirements": [
         "UEA-025",
         "ECJA-007",
         "QBE-047"
       ],
-      "mapping_notes": "Atomic activation belongs to the existing store grant, not a second order engine.",
+      "mapping_notes": "Atomic fixture activation shares the existing grant. The test persists a synthetic preflight record and verifies exception resolution, concurrency, restart and revocation. A real customer path is not covered.",
       "checks": {
         "AC1": [
-          "concurrent_activation_has_one_grant"
+          "direct execution requires a stored, matching, non-revoked approval",
+          "concurrent CLI approval activates exactly once after preflight and exception resolution"
         ]
       }
     },

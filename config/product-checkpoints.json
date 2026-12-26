@@ -2,8 +2,8 @@
   "version": 1,
   "checkpointCounts": {
     "VERIFIED": 19,
-    "PARTIAL": 15,
-    "OPEN": 51,
+    "PARTIAL": 18,
+    "OPEN": 48,
     "BLOCKED": 7
   },
   "checkpoints": [
@@ -143,9 +143,9 @@
     {
       "id": "FIX-003-05",
       "description": "Έλεγξε πραγματικά selectors πριν από ενεργοποίηση. Ασαφής αντιστοίχιση δημιουργεί εξαίρεση.",
-      "status": "OPEN",
-      "evidence": "",
-      "remaining": "Acceptance evidence has not been recorded."
+      "status": "PARTIAL",
+      "evidence": "tests/fixture-selector-preflight.test.mjs",
+      "remaining": "Real Chromium fixture checks unique and ambiguous selectors and denies ambiguous activation. Real customer intake and external environments remain unverified."
     },
     {
       "id": "FIX-003-06",
@@ -172,8 +172,8 @@
       "id": "FIX-003-09",
       "description": "Ενεργοποίησε μία φορά την εγκεκριμένη ανάθεση μετά το preflight και την επίλυση εξαιρέσεων. Δοκίμασε ταυτόχρονη ενεργοποίηση.",
       "status": "PARTIAL",
-      "evidence": "tests/fixture-authorization.test.mjs",
-      "remaining": "Stored fixture grant tested. Full concurrent activation certification remains."
+      "evidence": "tests/fixture-activation-concurrency.test.mjs",
+      "remaining": "Eight CLI processes activate one fixture grant after a synthetic preflight record and exception resolution. Real customer identity and full order-to-preflight binding remain."
     },
     {
       "id": "FIX-003-10",
@@ -381,9 +381,9 @@
     {
       "id": "FIX-006-11",
       "description": "Σύγκρινε διορθώσεις ανά εύρημα με ίδια βάση και διακριτή έκδοση καταστήματος. Μη συγκρίσιμο αποτέλεσμα παραμένει unverified.",
-      "status": "OPEN",
-      "evidence": "",
-      "remaining": "Acceptance evidence has not been recorded."
+      "status": "PARTIAL",
+      "evidence": "tests/fixture-retest-findings.test.mjs",
+      "remaining": "Fixture comparisons classify individual findings and reject changed baselines or missing versions. Chromium fixture integration passed. Merchant version provenance, other browsers and interrupted retest recovery remain unverified."
     },
     {
       "id": "FIX-007-01",
@@ -416,9 +416,9 @@
     {
       "id": "FIX-007-05",
       "description": "**E-05** — Έλεγχος συνολικών TAP και ονομάτων. **Κλείσιμο** — Έλεγξε ακριβές σύνολο περιπτώσεων και συμφωνία πλήθους με ανεξάρτητο manifest. Απόρριψε περικομμένα ή διπλά αποτελέσματα.",
-      "status": "OPEN",
-      "evidence": "",
-      "remaining": "Acceptance evidence has not been recorded."
+      "status": "PARTIAL",
+      "evidence": "tests/product-gate-verifier.test.mjs",
+      "remaining": "Local tests reject missing, duplicate or truncated TAP output. Protected CI with an independently pinned manifest remains unverified."
     },
     {
       "id": "FIX-007-06",
@@ -765,7 +765,7 @@
       "id": "M-05",
       "description": "Επανέλεγχος ίδιας περίπτωσης και κανόνων με νέα έκδοση καταστήματος και νέα άδεια. Σύγκριση ανά εύρημα με resolved, open, new, regressed, unverified. Επανεκκίνηση μετά από διακοπή χωρίς απώλεια του δικαιώματος επανελέγχου ή διπλή παράδοση.",
       "status": "PARTIAL",
-      "reason": "One fixture retest tested. Complete finding lifecycle remains."
+      "reason": "Fixture comparisons classify findings with declared version and baseline checks. Real version provenance, browser integration and recovery after interruption remain."
     },
     {
       "id": "N-01",

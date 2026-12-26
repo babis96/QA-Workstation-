@@ -128,3 +128,11 @@ FIX-006-09 is verified on local fixture packages. The publication intent is reco
 ## Operational backlog verification
 
 The FIX register records local engineering evidence. The operational source of truth is `.backlog/tasks/*.json`. Its independent and human verification requirements remain separate. All six phase reviews (QA-0101–QA-0106) and eight checkpoint reviews (QA-0201–QA-0208) have been submitted and await independent verification. No imported FIX task has been marked done. The pinned source provenance is checked against its original Git blob.
+
+## Fixture activation and retest comparison
+
+FIX-003-09 now has a multi-process local CLI regression. Eight concurrent approvals produce one activation after a synthetic preflight and exception resolution. The full customer-order path remains open.
+
+FIX-006-11 has a fixture-only finding comparison. It binds the approved, operator-declared store-version digest and oracle digest to each run. Missing versions, changed baselines and uncertain or missing observations are unverified. Incomparable input returns before consuming the single retest claim. A real Chromium fixture was exercised with Chromium 106, while Firefox, WebKit and the pinned browser build remain to be tested. Merchant version provenance and interrupted retest recovery remain open.
+
+The selector preflight was also exercised in Chromium against a local shop with ambiguous and unique selectors. The local engineering register now contains 19 verified, 18 partial, 48 open and 7 blocked checkpoints. The selected run passed 73/88 named tests and 18/18 Python tests. Four suites and the pinned browser matrix remain unverified. See `certifications/PRODUCT-INCREMENT-020.md` for the environment and limits.
