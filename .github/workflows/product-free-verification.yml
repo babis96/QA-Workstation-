@@ -42,6 +42,7 @@ jobs:
           python3 scripts/independent_product_audit.py --check-manifest-only
           python3 scripts/independent_product_audit.py --check-export-inventory
           python3 scripts/legacy_implementation_audit.py
+          python3 scripts/legacy_resolution.py
           node --test tests/implementation-trace.test.mjs
           node scripts/audit-implementation-trace.mjs --check
           node --test tests/legacy-crosswalk.test.mjs

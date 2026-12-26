@@ -1,8 +1,8 @@
 {
   "version": 1,
   "checkpointCounts": {
-    "VERIFIED": 49,
-    "PARTIAL": 34,
+    "VERIFIED": 50,
+    "PARTIAL": 33,
     "OPEN": 2,
     "BLOCKED": 7
   },
@@ -24,9 +24,9 @@
     {
       "id": "FIX-001-03",
       "description": "Αντιστοίχισε ξεχωριστά TB, REPORT, CP, L και τις νέες ονομασίες A–H. Μην εξισώνεις το γράμμα μιας φάσης με την παλιά αρίθμηση.",
-      "status": "PARTIAL",
-      "evidence": "config/product-legacy-crosswalk.json",
-      "remaining": "All 23 reference-only TB entries link to pinned historical branch artifacts whose blobs match reachable ancestor commits. Formal acceptance definitions, ambiguous namespace references and per-ID semantic equivalence remain unverified."
+      "status": "VERIFIED",
+      "evidence": "config/product-legacy-resolved-map.json",
+      "remaining": ""
     },
     {
       "id": "FIX-001-04",

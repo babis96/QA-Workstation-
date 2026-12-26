@@ -32,3 +32,16 @@ is reported as unavailable.
 Run `python3 scripts/legacy_implementation_audit.py` from a full Git checkout.
 These links establish historical artifact identity. They do not establish that
 a current requirement has equivalent behavior or that acceptance has passed.
+
+## Reviewed namespace map
+
+`config/product-legacy-resolved-map.json` records 498 textual references across
+the 200 requirements, 92 decisions and 53 packages. Four references to TB-015
+have two historical namespace candidates. Their source context identifies the
+workstation pilot, delivery and retest, while the competitive entry concerns
+localization. The review records pin each source context by SHA-256.
+
+Legacy namespaces, planning phases, product packages, FIX groups and scenario
+aliases have separate indexes. The mapping establishes which historical
+reference was meant. It does not certify equivalent implementation or real
+customer acceptance. Run `python3 scripts/legacy_resolution.py` to validate it.
