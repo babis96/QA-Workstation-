@@ -140,6 +140,13 @@
       "requiredNames": [
         "runner, access and incomplete data failures retain distinct reasons"
       ]
+    },
+    {
+      "file": "tests/fixture-viewports.test.mjs",
+      "requiredNames": [
+        "viewport dimensions are bounded and uniquely identified",
+        "four approved viewports run in three browsers and unavailable engines remain visible"
+      ]
     }
   ]
 }
