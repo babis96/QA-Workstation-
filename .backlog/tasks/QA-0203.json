@@ -6,8 +6,8 @@
   "level": 2,
   "title": "Review FIX-003 contracts",
   "outcome": "Independently review the contracts and requirement crosswalk for FIX-003.",
-  "status": "open",
-  "revision": 1,
+  "status": "awaiting_verification",
+  "revision": 3,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "worker": null,
+  "worker": "codex",
   "lease": null,
   "result": null,
   "events": [
@@ -76,6 +76,18 @@
       "actor": "migration",
       "action": "add",
       "detail": "Imported into backlog protocol v1"
+    },
+    {
+      "at": 1798273023,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798273051,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
     }
   ],
   "provenance": null

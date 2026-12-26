@@ -1,0 +1,258 @@
+{
+  "group": "003",
+  "unresolved": [],
+  "tasks": {
+    "FIX-003-01": {
+      "spec_hash": "f1f940d24b8ccc23ff869c29118a12a3e6b40afbf003bbc38a7bf3bf26f43ad0",
+      "dependency_notes": "QA-0203 must be independently verified before assignment. Reuse the related requirement artifacts and preserve their own acceptance gates.",
+      "disposition": "ready",
+      "reason": "Existing plan tests bind accepted lists. Authorized execution integration remains.",
+      "artifacts": [
+        "lib/qbe-intake.cjs",
+        "lib/qbe-product-contract.cjs",
+        "tests/qbe-intake-draft.test.mjs"
+      ],
+      "related_requirements": [
+        "ECJA-001",
+        "QBE-002",
+        "QBE-035",
+        "QBE-041"
+      ],
+      "mapping_notes": "SKU contract, quote and questionnaire share the scope. The draft derives counts from customer lists.",
+      "checks": {
+        "AC1": [
+          "accepted_order_plan_binds_actual_scope"
+        ]
+      }
+    },
+    "FIX-003-02": {
+      "spec_hash": "8d977bc3c1702fcc2e86d0a0c88a2572b4f7c7e0501f9943ae17df711f5bd4e3",
+      "dependency_notes": "QA-0203 must be independently verified before assignment. Reuse the related requirement artifacts and preserve their own acceptance gates.",
+      "disposition": "ready",
+      "reason": "Existing local browser and validation tests cover preview and limits.",
+      "artifacts": [
+        "ui/qbe-intake.html",
+        "tests/qbe-intake-server.test.mjs"
+      ],
+      "related_requirements": [
+        "ECJA-001",
+        "ECJA-003",
+        "QBE-002",
+        "QBE-035"
+      ],
+      "mapping_notes": "Landing and quote requirements overlap on scope and exclusions. Browser form previews the local draft.",
+      "checks": {
+        "AC1": [
+          "intake browser saves and resumes a localized draft without starting an audit"
+        ]
+      }
+    },
+    "FIX-003-03": {
+      "spec_hash": "9a83d2833bf636b8aa49bfd54798736e2276036d1112df70e7a42ca7f8793686",
+      "dependency_notes": "QA-0203 must be independently verified before assignment. Reuse the related requirement artifacts and preserve their own acceptance gates.",
+      "disposition": "ready",
+      "reason": "Local signed evidence tests exist. Independent domain verification and trusted identities remain.",
+      "artifacts": [
+        "lib/qbe-intake-consent.cjs",
+        "tests/qbe-intake-server.test.mjs"
+      ],
+      "related_requirements": [
+        "APQA-002",
+        "ECJA-004",
+        "QBE-040"
+      ],
+      "mapping_notes": "Authority verification requires independent domain and representative proof. Test keys do not establish real identity.",
+      "checks": {
+        "AC1": [
+          "intake HTTP accepts only scoped signed evidence and records revocation"
+        ]
+      }
+    },
+    "FIX-003-04": {
+      "spec_hash": "56679f5db8ea1aa71e3e49a06f6a2fd1395333c337c4746ea249ca2bc4bc7c35",
+      "dependency_notes": "QA-0203 must be independently verified before assignment. Reuse the related requirement artifacts and preserve their own acceptance gates.",
+      "disposition": "ready",
+      "reason": "Existing local tests cover persisted revisions, expiry and reapproval.",
+      "artifacts": [
+        "lib/qbe-intake-consent.cjs",
+        "lib/qbe-store.cjs",
+        "tests/qbe-intake-draft.test.mjs"
+      ],
+      "related_requirements": [
+        "APQA-018",
+        "QBE-036",
+        "QBE-040"
+      ],
+      "mapping_notes": "Consent revision and order lifecycle share revocation and expiry. Changes invalidate acceptance.",
+      "checks": {
+        "AC1": [
+          "signed consent expires or revokes and a changed scope requires new approval"
+        ]
+      }
+    },
+    "FIX-003-05": {
+      "spec_hash": "5efcae8fced792f0057c170425902df86be28376bcadd5c420b0c002fd288cb9",
+      "dependency_notes": "QA-0203 must be independently verified before assignment. Reuse the related requirement artifacts and preserve their own acceptance gates.",
+      "disposition": "ready",
+      "reason": "Review browser preflight against ambiguous and absent selectors.",
+      "artifacts": [
+        "lib/phase-eh-service.mjs",
+        "lib/phase-eh-discovery.mjs"
+      ],
+      "related_requirements": [
+        "UEA-012",
+        "QBE-043",
+        "ECJA-005"
+      ],
+      "mapping_notes": "Locator verification and preflight share selector evidence. Ambiguity must fail before activation.",
+      "checks": {
+        "AC1": [
+          "preflight_rejects_ambiguous_real_selectors"
+        ]
+      }
+    },
+    "FIX-003-06": {
+      "spec_hash": "ba2c9141635516c2fb36a5c6a3fa5597367fe112d159277adaa18f031ad52163",
+      "dependency_notes": "QA-0203 must be independently verified before assignment. Reuse the related requirement artifacts and preserve their own acceptance gates.",
+      "disposition": "ready",
+      "reason": "Local oracle checks exist. Add explicit approval and changed-rule tests.",
+      "artifacts": [
+        "lib/fixture-business-oracle.mjs",
+        "fixtures/business-oracles.json"
+      ],
+      "related_requirements": [
+        "UEA-018",
+        "APQA-016",
+        "APQA-017",
+        "QBE-044",
+        "QBE-046"
+      ],
+      "mapping_notes": "Rule registry and questionnaire own approved values. Selector presence cannot authorize business rules.",
+      "checks": {
+        "AC1": [
+          "rule_revision_requires_explicit_approval_per_sku"
+        ]
+      }
+    },
+    "FIX-003-07": {
+      "spec_hash": "aad6614add74ffa09bf441497f1904d21153226251e1c8de83aa15f1e8b6b4b2",
+      "dependency_notes": "QA-0203 must be independently verified before assignment. Reuse the related requirement artifacts and preserve their own acceptance gates.",
+      "disposition": "ready",
+      "reason": "Fixture path checks exist. Full customer order binding remains.",
+      "artifacts": [
+        "lib/fixture-resource-grants.mjs",
+        "lib/qbe-private-path.cjs",
+        "lib/phase-eh-service.mjs"
+      ],
+      "related_requirements": [
+        "APQA-003",
+        "QBE-041",
+        "QBE-045",
+        "QBE-046"
+      ],
+      "mapping_notes": "Scope manifests and secret references must bind to the same order and store path.",
+      "checks": {
+        "AC1": [
+          "order_rejects_mismatched_store_path_and_scope"
+        ]
+      }
+    },
+    "FIX-003-08": {
+      "spec_hash": "caea940815aeb496bf19b93109f45f7c420543d928ea7d7765e80a483f10a808",
+      "dependency_notes": "QA-0203 must be independently verified before assignment. Reuse the related requirement artifacts and preserve their own acceptance gates.",
+      "disposition": "ready",
+      "reason": "Local fixture gate exists. Review the complete customer CLI and identity path.",
+      "artifacts": [
+        "lib/phase-eh-service.mjs",
+        "tests/fixture-authorization.test.mjs"
+      ],
+      "related_requirements": [
+        "ECJA-005",
+        "UEA-024",
+        "UEA-030",
+        "QBE-047"
+      ],
+      "mapping_notes": "Preflight and exception desk share the execution gate. Direct CLI must not bypass mandatory review.",
+      "checks": {
+        "AC1": [
+          "fixture_review_blocks_open_exceptions_and_direct_execution"
+        ]
+      }
+    },
+    "FIX-003-09": {
+      "spec_hash": "64013d97b548ea512ce15ebd4e5e9df92458b4b2a627d8fbd44f8fd9659dbf72",
+      "dependency_notes": "QA-0203 must be independently verified before assignment. Reuse the related requirement artifacts and preserve their own acceptance gates.",
+      "disposition": "ready",
+      "reason": "Stored grant exists. Add a dedicated multiprocess activation test.",
+      "artifacts": [
+        "lib/qbe-store.cjs",
+        "tests/fixture-authorization.test.mjs"
+      ],
+      "related_requirements": [
+        "UEA-025",
+        "ECJA-007",
+        "QBE-047"
+      ],
+      "mapping_notes": "Atomic activation belongs to the existing store grant, not a second order engine.",
+      "checks": {
+        "AC1": [
+          "concurrent_activation_has_one_grant"
+        ]
+      }
+    },
+    "FIX-003-10": {
+      "spec_hash": "52a6a0818482bece175c327d9bef24c0ea8b39ff2e3e222e812745ce4797eef4",
+      "dependency_notes": "QA-0203 must be independently verified before assignment. Reuse the related requirement artifacts and preserve their own acceptance gates.",
+      "disposition": "blocked",
+      "reason": "Independent authorized WooCommerce installations and qualification evidence are required.",
+      "artifacts": [],
+      "related_requirements": [
+        "UEA-032",
+        "ECJA-002",
+        "ECJA-008"
+      ],
+      "mapping_notes": "WooCommerce adapter qualification requires independent installations. Controlled themes cannot certify real stores.",
+      "checks": {
+        "AC1": []
+      }
+    },
+    "FIX-003-11": {
+      "spec_hash": "d425467f872bc6ea50d5f3849514b4baf1024b746002895ccc4061e997d4422e",
+      "dependency_notes": "QA-0203 must be independently verified before assignment. Reuse the related requirement artifacts and preserve their own acceptance gates.",
+      "disposition": "ready",
+      "reason": "Add sandbox or approved manual confirmation checks. No real payment is authorized.",
+      "artifacts": [
+        "lib/qbe-order-fixture.cjs",
+        "tests/qbe-payment-plan.test.mjs"
+      ],
+      "related_requirements": [
+        "QBE-037",
+        "QBE-038",
+        "ECJA-006",
+        "QBE-036"
+      ],
+      "mapping_notes": "Payment adapter, replay and lifecycle overlap. Existing tests use synthetic signed events only.",
+      "checks": {
+        "AC1": [
+          "sandbox_payment_checks_amount_currency_cancel_refund"
+        ]
+      }
+    },
+    "FIX-003-12": {
+      "spec_hash": "153000205dd92d3624e6bf21de62ed542c25fb9d1806afc73c4b534cbbce0bc5",
+      "dependency_notes": "QA-0203 must be independently verified before assignment. Reuse the related requirement artifacts and preserve their own acceptance gates.",
+      "disposition": "blocked",
+      "reason": "External terms, tax, invoice and payment approval is required.",
+      "artifacts": [],
+      "related_requirements": [
+        "QBE-039",
+        "QBE-002",
+        "ECJA-006"
+      ],
+      "mapping_notes": "Tax, invoice and commercial terms require external approval. Sale remains disabled.",
+      "checks": {
+        "AC1": []
+      }
+    }
+  }
+}

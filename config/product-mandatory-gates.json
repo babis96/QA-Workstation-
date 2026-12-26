@@ -196,6 +196,14 @@
         "intake browser saves and resumes a localized draft without starting an audit",
         "intake HTTP accepts only scoped signed evidence and records revocation"
       ]
+    },
+    {
+      "file": "tests/publication-recovery.test.mjs",
+      "requiredNames": [
+        "publication recovers SIGKILL before rename",
+        "publication recovers SIGKILL after rename",
+        "parallel publication has one winner and recovery rejects tampered or ambiguous folders"
+      ]
     }
   ]
 }

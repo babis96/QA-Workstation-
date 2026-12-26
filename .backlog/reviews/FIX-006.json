@@ -1,0 +1,245 @@
+{
+  "group": "006",
+  "unresolved": [],
+  "tasks": {
+    "FIX-006-01": {
+      "spec_hash": "36f7e2d966b736c9081cd2c102972012e4b7bd3c33c09a3eda91facbc04c2f46",
+      "dependency_notes": "Review gate QA-0206 precedes the checkpoint. Reuse the related requirement implementation and its independently reviewed evidence; no separate duplicate execution.",
+      "disposition": "ready",
+      "reason": "Extend the common model across all active source adapters.",
+      "artifacts": [
+        "dashboard/report-contract.mjs",
+        "lib/phase-eh-service.mjs"
+      ],
+      "related_requirements": [
+        "RIE-002",
+        "RIE-003",
+        "RIE-004",
+        "APQA-020",
+        "ECJA-015"
+      ],
+      "mapping_notes": "Canonical model, legacy ingestion, case ledger and report integration overlap. Browser fixture results do not cover all legacy or manual sources.",
+      "checks": {
+        "AC1": [
+          "report_all_sources_normalize_without_loss"
+        ]
+      }
+    },
+    "FIX-006-02": {
+      "spec_hash": "5a39b3b9def3beaabffa6d2c597e530f1d7fa8ad70d13d0bdb197cdad15c2061",
+      "dependency_notes": "Review gate QA-0206 precedes the checkpoint. Reuse the related requirement implementation and its independently reviewed evidence; no separate duplicate execution.",
+      "disposition": "ready",
+      "reason": "Local dashboard and staged reports exist. Independent reconciliation remains.",
+      "artifacts": [
+        "lib/phase-eh-service.mjs",
+        "dashboard/report-contract.mjs"
+      ],
+      "related_requirements": [
+        "RIE-004",
+        "RIE-016",
+        "RIE-025",
+        "RIE-026",
+        "QBE-055"
+      ],
+      "mapping_notes": "Case ledger and browser matrix supply counts. HTML, PDF and receipt must be reconciled by repeat and browser.",
+      "checks": {
+        "AC1": [
+          "report_counts_reject_missing_duplicate_rows"
+        ]
+      }
+    },
+    "FIX-006-03": {
+      "spec_hash": "9b997b852da3cd360a0b668865e6311bba3016a2ad8ba03e51589b46851768f4",
+      "dependency_notes": "Review gate QA-0206 precedes the checkpoint. Reuse the related requirement implementation and its independently reviewed evidence; no separate duplicate execution.",
+      "disposition": "ready",
+      "reason": "Fixture causes are present. Review other finding sources.",
+      "artifacts": [
+        "lib/phase-eh-service.mjs",
+        "lib/fixture-business-oracle.mjs"
+      ],
+      "related_requirements": [
+        "RIE-007",
+        "RIE-010",
+        "RIE-012",
+        "RIE-014",
+        "QBE-054"
+      ],
+      "mapping_notes": "Finding normalization and financial detail own cause propagation. Reuse fixture oracle observations.",
+      "checks": {
+        "AC1": [
+          "report_preserves_financial_and_selector_causes"
+        ]
+      }
+    },
+    "FIX-006-04": {
+      "spec_hash": "a284b8fc26418e37969f0950d1de8eb3c63985cb5d46fbc4c9fc4ce6e54643ca",
+      "dependency_notes": "Review gate QA-0206 precedes the checkpoint. Reuse the related requirement implementation and its independently reviewed evidence; no separate duplicate execution.",
+      "disposition": "ready",
+      "reason": "Existing T013 check covers local finding evidence. Broader source coverage remains.",
+      "artifacts": [
+        "lib/phase-eh-service.mjs",
+        "dashboard/premium-report.mjs",
+        "tests/ecja-t013.test.mjs"
+      ],
+      "related_requirements": [
+        "RIE-008",
+        "RIE-012",
+        "RIE-022"
+      ],
+      "mapping_notes": "Reproduction, business impact and screenshot layout cover finding detail. Fixture T013 exercises a local subset.",
+      "checks": {
+        "AC1": [
+          "T013 verifies title and EUR24, reports missing price and denies unapproved access"
+        ]
+      }
+    },
+    "FIX-006-05": {
+      "spec_hash": "3b7f9ff04d0ead4d3a6fc0eb2ae4abbe2f1cc83b6c5aa91c7cf260454b86f535",
+      "dependency_notes": "Review gate QA-0206 precedes the checkpoint. Reuse the related requirement implementation and its independently reviewed evidence; no separate duplicate execution.",
+      "disposition": "ready",
+      "reason": "Existing capture scope and tamper tests cover local fixtures. Test all required export paths.",
+      "artifacts": [
+        "lib/scoped-evidence.mjs",
+        "lib/fixture-screenshot.mjs",
+        "tests/scoped-evidence.test.mjs"
+      ],
+      "related_requirements": [
+        "RIE-005",
+        "RIE-006",
+        "RIE-022",
+        "UEA-034"
+      ],
+      "mapping_notes": "Evidence registry and redaction bind capture bytes to findings. Local authenticated captures cover a subset of exports.",
+      "checks": {
+        "AC1": [
+          "captures bind scope, revision, case, browser, viewport, finding and bytes"
+        ]
+      }
+    },
+    "FIX-006-06": {
+      "spec_hash": "bf6f8a0647255a59085842669c21f88d6e7f88507a91c0e53d5b6a5e98027bc6",
+      "dependency_notes": "Review gate QA-0206 precedes the checkpoint. Reuse the related requirement implementation and its independently reviewed evidence; no separate duplicate execution.",
+      "disposition": "ready",
+      "reason": "Review every original route and prove denial for unapproved outputs.",
+      "artifacts": [
+        "lib/phase-eh-export-audit.mjs",
+        "config/phase-eh-export-register.json"
+      ],
+      "related_requirements": [
+        "RIE-025",
+        "RIE-026",
+        "RIE-027",
+        "RIE-028",
+        "RIE-006"
+      ],
+      "mapping_notes": "Export inventory and semantic and visual QA share the route audit. Static inventory alone is insufficient.",
+      "checks": {
+        "AC1": [
+          "all_60_legacy_export_routes_tested_or_denied"
+        ]
+      }
+    },
+    "FIX-006-07": {
+      "spec_hash": "4bafba857863183b859d80d8eb80ad0224a849299d02ef0139611b99aaa6f0e6",
+      "dependency_notes": "Review gate QA-0206 precedes the checkpoint. Reuse the related requirement implementation and its independently reviewed evidence; no separate duplicate execution.",
+      "disposition": "ready",
+      "reason": "Existing E-07 covers rendered PDFs. Add empty, large, mixed and incomplete amount fixtures.",
+      "artifacts": [
+        "dashboard/premium-report.mjs",
+        "tests/phase-eh-browser.test.mjs"
+      ],
+      "related_requirements": [
+        "RIE-023",
+        "RIE-025",
+        "RIE-026",
+        "RIE-027",
+        "RIE-028",
+        "ECJA-015"
+      ],
+      "mapping_notes": "Localization, HTML, PDF and visual QA share fixtures. Existing physical PDF checks are partial.",
+      "checks": {
+        "AC1": [
+          "E-07 actual EL and EN PDFs pass physical page, font and raster checks"
+        ]
+      }
+    },
+    "FIX-006-08": {
+      "spec_hash": "b6ce38ee35e592e4778424367870fd080b04151c1775677ddaa2a3bfc589b327",
+      "dependency_notes": "Review gate QA-0206 precedes the checkpoint. Reuse the related requirement implementation and its independently reviewed evidence; no separate duplicate execution.",
+      "disposition": "blocked",
+      "reason": "Real approver identity and role integration is unavailable. Keep blocked pending authorized identity provisioning.",
+      "artifacts": [],
+      "related_requirements": [
+        "RIE-031",
+        "QBE-056",
+        "RIE-030"
+      ],
+      "mapping_notes": "Review desk and human approval need independently trusted identity and role for report approval. Intake signatures do not authenticate report approvers.",
+      "checks": {
+        "AC1": []
+      }
+    },
+    "FIX-006-09": {
+      "spec_hash": "6ec2fa966c519ae85ca14edb803cf3aaee8cf70ce82e0b2f344fc883f1a7520f",
+      "dependency_notes": "Review gate QA-0206 precedes the checkpoint. Reuse the related requirement implementation and its independently reviewed evidence; no separate duplicate execution.",
+      "disposition": "ready",
+      "reason": "Local publication recovery tests exist. Independently review scope and crash boundaries.",
+      "artifacts": [
+        "lib/phase-eh-service.mjs",
+        "lib/qbe-delivery.cjs",
+        "tests/publication-recovery.test.mjs"
+      ],
+      "related_requirements": [
+        "RIE-032",
+        "RIE-033",
+        "RIE-038",
+        "QBE-055"
+      ],
+      "mapping_notes": "Atomic export, receipt and idempotency reuse one publication intent. Parallel workers and SIGKILL exercise the rename boundary locally.",
+      "checks": {
+        "AC1": [
+          "parallel publication has one winner and recovery rejects tampered or ambiguous folders"
+        ]
+      }
+    },
+    "FIX-006-10": {
+      "spec_hash": "b1ae4b4afbae46f9cd746e715c2ca627cda2e38c5dce711f3915f16b2fabc9e8",
+      "dependency_notes": "Review gate QA-0206 precedes the checkpoint. Reuse the related requirement implementation and its independently reviewed evidence; no separate duplicate execution.",
+      "disposition": "blocked",
+      "reason": "External recipient and authorized delivery evidence are required. No live delivery is authorized.",
+      "artifacts": [],
+      "related_requirements": [
+        "QBE-057",
+        "RIE-033",
+        "RIE-034"
+      ],
+      "mapping_notes": "Private delivery and receipt acknowledgement overlap. Local staging cannot prove actual recipient receipt, expiry, revocation and deletion.",
+      "checks": {
+        "AC1": []
+      }
+    },
+    "FIX-006-11": {
+      "spec_hash": "f13efe7e096bafcb43a3a53253d34ef0e0f7db6901d426088b9f657171542fce",
+      "dependency_notes": "Review gate QA-0206 precedes the checkpoint. Reuse the related requirement implementation and its independently reviewed evidence; no separate duplicate execution.",
+      "disposition": "ready",
+      "reason": "Extend comparison and authorization tests before accepting this checkpoint.",
+      "artifacts": [
+        "lib/phase-eh-service.mjs",
+        "lib/competitive-retest.mjs"
+      ],
+      "related_requirements": [
+        "RIE-035",
+        "RIE-036",
+        "RIE-037",
+        "ECJA-017",
+        "QBE-058"
+      ],
+      "mapping_notes": "Retest request, comparison and report require the same baseline with a distinct shop version and new authorization. Current fixture comparison is incomplete.",
+      "checks": {
+        "AC1": [
+          "retest_classifies_resolved_open_new_regressed_and_unverified"
+        ]
+      }
+    }
+  }
+}

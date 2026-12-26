@@ -43,7 +43,7 @@ counts = dict(collections.Counter(r["status"] for r in rows))
 document = {"version": 1, "checkpointCounts": counts, "checkpoints": rows, "packages": packages}
 markdown = ["# Product checkpoint register", "",
     f"Verified FIX checkpoints {counts.get('VERIFIED', 0)}/92. The 53 phase packages are a separate view.",
-    "Verification is limited to the evidence linked for each row. Local fixtures do not certify live customers.", "",
+    "Verification is limited to the local evidence linked for each row. The operational backlog in .backlog/tasks requires separate independent verification. Local fixtures do not certify live customers.", "",
     "| ID | Status | Decision | Evidence or remaining work |", "|---|---|---|---|"]
 def cell(s):
     return str(s).replace("|", "\\|").replace("\n", " ")

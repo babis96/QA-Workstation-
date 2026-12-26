@@ -1,9 +1,9 @@
 {
   "version": 1,
   "checkpointCounts": {
-    "VERIFIED": 18,
+    "VERIFIED": 19,
     "PARTIAL": 15,
-    "OPEN": 52,
+    "OPEN": 51,
     "BLOCKED": 7
   },
   "checkpoints": [
@@ -367,9 +367,9 @@
     {
       "id": "FIX-006-09",
       "description": "Δοκίμασε atomic export με παράλληλες δημοσιεύσεις και διακοπή ανάμεσα σε rename και καταγραφή receipt.",
-      "status": "OPEN",
-      "evidence": "",
-      "remaining": "Acceptance evidence has not been recorded."
+      "status": "VERIFIED",
+      "evidence": "tests/publication-recovery.test.mjs",
+      "remaining": ""
     },
     {
       "id": "FIX-006-10",

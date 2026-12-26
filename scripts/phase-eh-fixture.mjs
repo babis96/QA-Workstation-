@@ -1,11 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import {prepareFixtureOrder,executeFixtureOrder,stageDelivery,publishDelivery,runRetest} from '../lib/phase-eh-service.mjs';
+import {prepareFixtureOrder,executeFixtureOrder,stageDelivery,publishDelivery,recoverPublication,runRetest} from '../lib/phase-eh-service.mjs';
 import storeModule from '../lib/qbe-store.cjs';
 import delivery from '../lib/qbe-delivery.cjs';
 import privatePath from '../lib/qbe-private-path.cjs';
 const [command,configPath,actor,expectedDigest,index]=process.argv.slice(2);
-if(!['prepare','resolve-run','approve-run','revoke-run','stage','approve','publish','retest'].includes(command)||!configPath)throw Error('Usage: phase-eh-fixture.mjs prepare|resolve-run|approve-run|revoke-run|stage|approve|publish|retest PRIVATE_CONFIG [ACTOR SHA256 INDEX]');
+if(!['prepare','resolve-run','approve-run','revoke-run','stage','approve','publish','recover-publish','retest'].includes(command)||!configPath)throw Error('Usage: phase-eh-fixture.mjs prepare|resolve-run|approve-run|revoke-run|stage|approve|publish|recover-publish|retest PRIVATE_CONFIG [ACTOR SHA256 INDEX]');
 const config=JSON.parse(fs.readFileSync(privatePath.assertPrivatePath(configPath),'utf8'));
 const policy=JSON.parse(fs.readFileSync(privatePath.assertPrivatePath(process.env.QBE_LOCAL_POLICY),'utf8'));
 const store=storeModule.openStore(policy.storePath);
@@ -36,6 +36,9 @@ try{
   console.log(JSON.stringify({approved:store.approveDelivery(config.scope,digest,actor),digest}));
  }else if(command==='publish'){
   console.log(JSON.stringify(publishDelivery({store,scope:config.scope,pending:config.pending,
+   destination:config.destination,scopeDigest:config.scopeDigest})));
+ }else if(command==='recover-publish'){
+  console.log(JSON.stringify(recoverPublication({store,scope:config.scope,pending:config.pending,
    destination:config.destination,scopeDigest:config.scopeDigest})));
  }else{
   const {comparison}=await runRetest({store,originalScope:config.scope,originalDirectory:config.destination,

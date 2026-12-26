@@ -29,7 +29,7 @@ Additional partial work remains open
 | FIX-002-09 | Pinned mandatory local suite manifest and separate verifier process reject missing, skipped, duplicate and failed results. | Protected CI execution and complete historical coverage remain open. |
 | FIX-003-08/09 | Fixture preflight and explicit stored approval, scoped digest, atomic grant and revocation. Direct fixture audit requires the grant. | Real representative authentication, domain control and production activation remain open. |
 
-No release, live customer execution or commercial readiness is certified. The verified count is 18/92 (19.57%).
+No release, live customer execution or commercial readiness is certified. The verified count is 19/92 (20.65%).
 
 ## Finding evidence
 
@@ -55,7 +55,7 @@ Limits apply to guarded local fixture execution.
 | FIX-005-06 | VERIFIED | Fixture business rules resolve to separately pinned contracts. Approval binds the contract digest. Empty, unknown or mismatched expectations and incomplete UI/API observations cannot pass. |
 | FIX-005-08 | VERIFIED | Product failure, runner error, access blockage and incomplete data have distinct outcomes. Non-applicability requires signed scoped review of actual source bytes and is counted separately from passes. |
 
-The verified count is 18/92 (19.57%). Oracle contracts cover only the controlled fixture cases.
+The verified count is 19/92 (20.65%). Oracle contracts cover only the controlled fixture cases.
 
 ## Browser and viewport matrix
 
@@ -120,3 +120,11 @@ Consent verification requires an independently provisioned private `QBE_INTAKE_T
 Run `node scripts/qbe-intake-serve.cjs ABS_DATABASE ABS_PRIVATE_SCOPE_JSON ABS_NEW_LINK_FILE` for a loopback-only session. The private link expires after one hour and is removed on clean shutdown. The scope JSON contains a `scope` object with tenantId, orderId and runId. Treat the link as a credential. The form supports Greek and English, resumes drafts and previews the exact quote before signed acceptance. It never starts an audit.
 
 `node scripts/qbe-intake-plan.cjs ABS_DATABASE ABS_PRIVATE_REQUEST_JSON` returns the accepted order scope and deadline for a request containing `scope` and `digest`. Revoked, expired and changed scopes are rejected. The plan does not authorize execution. The session token grants access to the local form only. It does not establish a representative's identity or domain control. External trusted signing and independent verification are still required.
+
+## Interrupted publication recovery
+
+FIX-006-09 is verified on local fixture packages. The publication intent is recorded before rename. Recovery validates the approved package, scope and intent before completing an interrupted receipt. Ambiguous or altered directories are rejected. The regression uses actual SIGKILL before and after rename and three concurrent child processes. This does not certify external recipient delivery or power-loss durability.
+
+## Operational backlog verification
+
+The FIX register records local engineering evidence. The operational source of truth is `.backlog/tasks/*.json`. Its independent and human verification requirements remain separate. Reviews for FIX-003 and FIX-006 have been submitted as QA-0203 and QA-0206 and await independent verification. No imported FIX task has been marked done. The pinned source provenance is checked against its original Git blob.

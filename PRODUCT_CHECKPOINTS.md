@@ -1,7 +1,7 @@
 # Product checkpoint register
 
-Verified FIX checkpoints 18/92. The 53 phase packages are a separate view.
-Verification is limited to the evidence linked for each row. Local fixtures do not certify live customers.
+Verified FIX checkpoints 19/92. The 53 phase packages are a separate view.
+Verification is limited to the local evidence linked for each row. The operational backlog in .backlog/tasks requires separate independent verification. Local fixtures do not certify live customers.
 
 | ID | Status | Decision | Evidence or remaining work |
 |---|---|---|---|
@@ -56,7 +56,7 @@ Verification is limited to the evidence linked for each row. Local fixtures do n
 | FIX-006-06 | OPEN | Έλεγξε όλες τις 60 διαδρομές του Γ και απέκλεισε όσες δεν έχουν εγκεκριμένη έξοδο. | Acceptance evidence has not been recorded. |
 | FIX-006-07 | OPEN | Πιστοποίησε EL/EN και HTML σε άδειο, μεγάλο, μικτό και ελλιπές report με εικόνες και συμφωνία ποσών. | Acceptance evidence has not been recorded. |
 | FIX-006-08 | BLOCKED | Πρόσθεσε έλεγχο ταυτότητας και ρόλου εγκρίνοντος. Αλλαγή οποιουδήποτε αρχείου απαιτεί νέα έγκριση. | Authenticated human approver and role integration are required. |
-| FIX-006-09 | OPEN | Δοκίμασε atomic export με παράλληλες δημοσιεύσεις και διακοπή ανάμεσα σε rename και καταγραφή receipt. | Acceptance evidence has not been recorded. |
+| FIX-006-09 | VERIFIED | Δοκίμασε atomic export με παράλληλες δημοσιεύσεις και διακοπή ανάμεσα σε rename και καταγραφή receipt. | [Evidence](tests/publication-recovery.test.mjs) |
 | FIX-006-10 | BLOCKED | Επιβεβαίωσε πραγματική παραλαβή από ορισμένο παραλήπτη, λήξη, ανάκληση και διαγραφή. | Actual designated-recipient delivery, revocation and deletion evidence are required. |
 | FIX-006-11 | OPEN | Σύγκρινε διορθώσεις ανά εύρημα με ίδια βάση και διακριτή έκδοση καταστήματος. Μη συγκρίσιμο αποτέλεσμα παραμένει unverified. | Acceptance evidence has not been recorded. |
 | FIX-007-01 | OPEN | **E-01** — Το test ελέγχει μορφή SHA και παρουσία αρχείων. **Κλείσιμο** — Σύγκρινε πραγματικό parent, tree και hashes με ανεξάρτητο manifest. Δοκίμασε διαφορετικό έγκυρο SHA. | Acceptance evidence has not been recorded. |

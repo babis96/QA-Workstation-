@@ -117,10 +117,25 @@ class BacklogProtocolTests(unittest.TestCase):
         source = json.loads((ROOT / "config/product-checkpoints.json").read_text())
         imported = {i: t for i, t in self.tasks.items() if bp.checkpoint(t)}
         self.assertEqual(set(imported), {r["id"] for r in source["checkpoints"]})
+        # Provenance describes the pinned import, while the live register can advance.
+        snapshots = {}
         for row in source["checkpoints"]:
             prov = imported[row["id"]]["provenance"]
-            self.assertEqual((prov["source_status"], prov["source_description"], prov["source_remaining"]),
-                             (row["status"], row["description"], row["remaining"]))
+            commit, blob = prov["source_commit"], prov["source_blob"]
+            if commit not in snapshots:
+                object_name = commit + ":config/product-checkpoints.json"
+                actual_blob = subprocess.check_output(
+                    ["git", "-C", str(ROOT), "rev-parse", object_name], text=True).strip()
+                data = subprocess.check_output(["git", "-C", str(ROOT), "show", object_name])
+                snapshots[commit] = (actual_blob, {r["id"]: r for r in json.loads(data)["checkpoints"]})
+            actual_blob, pinned = snapshots[commit]
+            self.assertEqual(blob, actual_blob)
+            original = pinned[row["id"]]
+            self.assertEqual((prov["source_status"], prov["source_description"],
+                              prov["source_remaining"], prov["source_evidence"]),
+                             (original["status"], original["description"],
+                              original["remaining"], original["evidence"]))
+            self.assertEqual(row["description"], original["description"])
         review, _ = self.checkpoint_review()
         ctx = bp.Context(self.project, self.local)
         ctx.validate_checkpoint_review(review, "001")
