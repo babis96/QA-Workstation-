@@ -27,7 +27,16 @@ Additional partial work remains open
 | FIX-002-09 | Pinned mandatory local suite manifest and separate verifier process reject missing, skipped, duplicate and failed results. | Full historical suite and dashboard/CLI integration remain open. |
 | FIX-003-08/09 | Fixture preflight and explicit stored approval, scoped digest, atomic grant and revocation. Direct fixture audit requires the grant. | Real representative authentication, domain control and production activation remain open. |
 
-No release, live customer execution or commercial readiness is certified. The verified count is 8/92 (8.70%).
+No release, live customer execution or commercial readiness is certified. The verified count is 10/92 (10.87%).
+
+## Finding evidence
+
+| Checkpoint | Status | Evidence |
+|---|---|---|
+| FIX-006-04 | VERIFIED | Fixture reports include route and browser reproduction steps, expected and actual values, potential impact and the corresponding finding capture. T013 checks HTML and PDF. |
+| FIX-006-05 | VERIFIED | Each finding has a distinct authenticated capture identity. Explicit private fields are masked and checked against screenshot pixels. Missing, duplicate or invalid captures prevent staging. Tests cover two findings per browser. |
+
+The verified count is 10/92 (10.87%). Capture verification covers explicitly marked private fields and editable controls in local fixtures. It does not certify arbitrary unmarked personal data on live sites.
 
 ## Reproduce the inventory
 

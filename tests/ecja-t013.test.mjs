@@ -64,12 +64,14 @@ test('T013 verifies title and EUR24, reports missing price and denies unapproved
   assert.ok(audit.results.every(r=>r.status===(index?'unexpected':'expected')));
   if(index){
    assert.ok(audit.results.every(r=>r.findings.some(f=>f.field==='priceMinor'&&f.confirmed)));
-   assert.equal(audit.images.length,3);
+   assert.equal(audit.images.length,6);
    const staged=await stageDelivery(audit,{directory:path.join(dir,'pending'),site:'T013 fixture',executablePath});
    const receipt=JSON.parse(fs.readFileSync(path.join(staged.directory,'receipt.json')));
-   assert.equal(receipt.captureProvenance.length,3);
+   assert.equal(receipt.captureProvenance.length,6);
+   assert.ok(receipt.captureProvenance.every(p=>p.maskPolicy==='fixture-private-fields-v1'));
    assert.ok(receipt.results.every(r=>r.status==='unexpected'));
    const html=fs.readFileSync(path.join(staged.directory,'premium-en.html'),'utf8');
+   assert.match(html,/Open \/product\/t42 in chromium/i);assert.match(html,/charged amount was not verified/i);assert.doesNotMatch(html,/PRIVATE_CANARY/);
    assert.match(html,/Product price/i);assert.match(html,/Verified fixture capture/);assert.match(html,/Not observed/);assert.match(html,/data:image\/png;base64,/);
    const pdf=path.join(staged.directory,'premium-en.pdf');
    const text=execFileSync('pdftotext',[pdf,'-'],{encoding:'utf8'});

@@ -83,7 +83,7 @@ test('H-03 Chromium Firefox and WebKit execute scoped UI and API checks',{timeou
  assert.equal(audit.complete,true);assert.equal(audit.results.length,3);
  assert.deepEqual(audit.results.map(r=>r.engine),['chromium','firefox','webkit']);
  assert.ok(audit.results.every(r=>r.status==='unexpected'&&r.findings.length===2&&r.findings.every(f=>f.confirmed)));
- assert.equal(audit.images.length,3);
+ assert.equal(audit.images.length,6);
  assert.ok(shop.hits.every(h=>['GET','HEAD'].includes(h.method)));
 });
 test('H-04 dashboard reports measured progress and browser attribution',()=>{
@@ -91,7 +91,14 @@ test('H-04 dashboard reports measured progress and browser attribution',()=>{
  assert.equal(snapshot.counts.unexpected,3);assert.equal(new Set(snapshot.results.map(r=>r.engine)).size,3);
 });
 test('H-05 bilingual PDF and screenshot package is staged privately',{timeout:300000},async()=>{
+ await assert.rejects(stageDelivery({...audit,images:audit.images.slice(1)},
+  {directory:path.join(root,'missing.pending'),site:'Controlled shop',executablePath}),/MISSING_REQUIRED_CAPTURE/);
+ await assert.rejects(stageDelivery({...audit,images:[...audit.images,audit.images[0]]},
+  {directory:path.join(root,'duplicate.pending'),site:'Controlled shop',executablePath}),/CAPTURE_SCOPE_MISMATCH/);
  stage=await stageDelivery(audit,{directory:path.join(root,'order.pending'),site:'Controlled shop',executablePath});
+ const provenance=JSON.parse(fs.readFileSync(path.join(stage.directory,'receipt.json'))).captureProvenance;
+ assert.equal(provenance.length,6);
+ assert.equal(new Set(provenance.map(p=>p.findingId)).size,6);
  output=stage.directory;
  assert.equal(delivery.inspectPackage(output),stage.digest);
  for(const lang of ['el','en']){

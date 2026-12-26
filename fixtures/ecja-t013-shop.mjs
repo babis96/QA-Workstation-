@@ -11,7 +11,7 @@ export async function createT013Shop({missingPrice=false}={}){
   if(!['/','/product/t42'].includes(req.url)){res.writeHead(404);res.end();return;}
   res.writeHead(200,{'content-type':'text/html; charset=utf-8'});
   res.end('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="generator" content="woocommerce"></head><body>'+
-   '<nav><a href="/product/t42">T42</a></nav><h1 id="product-title" data-value="T42">T42</h1>'+
+   '<nav><a href="/product/t42">T42</a></nav><div data-private style="width:120px;height:24px">PRIVATE_CANARY</div><h1 id="product-title" data-value="T42">T42</h1>'+
    '<span id="sku" data-value="T42">T42</span><span id="currency" data-value="EUR">EUR</span>'+
    (missingPrice?'<span id="price"></span>':'<span id="price" data-value="2400">€24.00</span>')+'</body></html>');
  });
