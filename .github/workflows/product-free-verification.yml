@@ -1,0 +1,62 @@
+name: Product verification on public standard runner
+
+on:
+  push:
+    branches:
+      - implementation/product-completion-20261226
+
+permissions:
+  contents: read
+
+concurrency:
+  group: product-verification-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    # Standard GitHub-hosted runners are free for public repositories.
+    if: github.event.repository.private == false && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/implementation/product-completion-20261226'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install local test dependencies
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          ./node_modules/.bin/playwright install --with-deps chromium firefox webkit
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils fonts-noto-core
+      - name: Verify backlog and planning records
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          python3 .backlog/backlog.py --root . lint
+          python3 scripts/build-product-checkpoints.py --check
+          python3 scripts/audit-product-trace.py --check --verify-sources
+          python3 -m unittest discover -s tests/python -p 'test_*.py'
+      - name: Run mandatory browser and Node gates
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/product-gate-inputs.mjs > "$RUNNER_TEMP/qa-product-inputs.json"
+          manifest=$(node -p "require(process.env.RUNNER_TEMP+'/qa-product-inputs.json').manifestSha")
+          source=$(node -p "require(process.env.RUNNER_TEMP+'/qa-product-inputs.json').sourceSha")
+          node scripts/verify-product-gates.mjs "$manifest" "$source" "$RUNNER_TEMP/qa-product-gates"
+          node -e 'const r=require(process.env.RUNNER_TEMP+"/qa-product-gates/receipt.json"); console.log(JSON.stringify({scope:r.scope,manifestSha:r.manifestSha,sourceSha:r.sourceSha,reports:r.reports},null,2))'
+      - name: Show failing test diagnostics
+        if: failure()
+        shell: bash
+        run: |
+          shopt -s nullglob
+          for file in "$RUNNER_TEMP/qa-product-gates/"*.tap; do
+            if grep -q '^not ok ' "$file"; then
+              echo "Failure in $(basename "$file")"
+              tail -n 100 "$file"
+            fi
+          done

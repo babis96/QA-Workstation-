@@ -85,7 +85,8 @@
       "file": "tests/product-gate-verifier.test.mjs",
       "requiredNames": [
         "mandatory verifier rejects missing, duplicate, skipped and forged summaries",
-        "mandatory verifier rejects missing or misplaced TAP plans and truncated trailers"
+        "mandatory verifier rejects missing or misplaced TAP plans and truncated trailers",
+        "mandatory suite paths accept both module formats and reject traversal"
       ]
     },
     {
@@ -317,13 +318,22 @@
         "common results preserve missing attempts and separate findings from execution",
         "common results reject duplicate unknown and invalid evidence identities",
         "fixture plans retain absent browsers and independently recorded API outcomes",
-        "legacy retries and manual findings keep their actual scope"
+        "legacy retries and manual findings keep their actual scope",
+        "API-only failures preserve a successful browser observation",
+        "legacy view rejects altered retry summaries and preserves expected failures"
       ]
     },
     {
       "file": "tests/result-model-rendering.test.mjs",
       "requiredNames": [
         "legacy dashboard and bilingual PDF retain the same result model and manual scope"
+      ]
+    },
+    {
+      "file": "tests/manual-planner-result-model.test.mjs",
+      "requiredNames": [
+        "discovery plans remain blocked until an authorized execution supplies evidence",
+        "private operator records enter the dashboard with scoped unverified evidence"
       ]
     }
   ]

@@ -313,14 +313,14 @@
       "description": "Ενοποίησε αποτελέσματα από planner, manual QA, API, παλιά reports και browsers σε κοινό μοντέλο.",
       "status": "PARTIAL",
       "evidence": "tests/qa-result-model.test.cjs",
-      "remaining": "Common model and local unit checks exist. Full real report integration, browser matrix and independent verification remain pending."
+      "remaining": "Planner, scoped operator records, legacy attempts, browser and API observations share a model. Full three-browser verification and independent review remain pending."
     },
     {
       "id": "FIX-006-02",
       "description": "Συμφώνησε αριθμούς dashboard, HTML, PDF και receipt ανά ID, επανάληψη και browser. Απόρριψε ελλείψεις και διπλές εγγραφές.",
       "status": "PARTIAL",
       "evidence": "tests/fixture-audit-integrity.test.mjs",
-      "remaining": "Fixture and legacy views reference the model and receipt reconstruction checks it. Full browser and independently extracted PDF and HTML reconciliation remain pending."
+      "remaining": "Chromium checks compare HTML and extracted bilingual PDF counts and digest. Full fixture browser matrix and independent verification remain pending."
     },
     {
       "id": "FIX-006-03",

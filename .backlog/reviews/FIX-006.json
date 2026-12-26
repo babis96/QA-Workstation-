@@ -6,7 +6,7 @@
       "spec_hash": "36f7e2d966b736c9081cd2c102972012e4b7bd3c33c09a3eda91facbc04c2f46",
       "dependency_notes": "Review gate QA-0206 precedes the checkpoint. Reuse the related requirement implementation and its independently reviewed evidence; no separate duplicate execution.",
       "disposition": "ready",
-      "reason": "A common result model now covers planned identities, browser and API observations, legacy attempts and manual findings. Full rendering and independent review remain pending.",
+      "reason": "Common model covers discovery plans, scoped operator records, browser/API observations and legacy attempts. Local rendering passes; full browser matrix and independent review remain pending.",
       "artifacts": [
         "dashboard/report-contract.mjs",
         "lib/phase-eh-service.mjs",
@@ -16,7 +16,10 @@
         "dashboard.mjs",
         "dashboard/premium-report.mjs",
         "tests/qa-result-model.test.cjs",
-        "tests/result-model-rendering.test.mjs"
+        "tests/result-model-rendering.test.mjs",
+        "lib/planner-result-model.cjs",
+        "lib/manual-result-model.cjs",
+        "tests/manual-planner-result-model.test.mjs"
       ],
       "related_requirements": [
         "RIE-002",
@@ -25,14 +28,17 @@
         "APQA-020",
         "ECJA-015"
       ],
-      "mapping_notes": "Canonical model, legacy ingestion, case ledger and report integration overlap. Browser fixture results do not cover all legacy or manual sources.",
+      "mapping_notes": "Discovery and manual records remain unverified until separately authorized. API-only failures preserve browser attribution.",
       "checks": {
         "AC1": [
           "common results preserve missing attempts and separate findings from execution",
           "common results reject duplicate unknown and invalid evidence identities",
           "fixture plans retain absent browsers and independently recorded API outcomes",
           "legacy retries and manual findings keep their actual scope",
-          "legacy dashboard and bilingual PDF retain the same result model and manual scope"
+          "legacy dashboard and bilingual PDF retain the same result model and manual scope",
+          "discovery plans remain blocked until an authorized execution supplies evidence",
+          "private operator records enter the dashboard with scoped unverified evidence",
+          "API-only failures preserve a successful browser observation"
         ]
       }
     },
@@ -40,7 +46,7 @@
       "spec_hash": "5a39b3b9def3beaabffa6d2c597e530f1d7fa8ad70d13d0bdb197cdad15c2061",
       "dependency_notes": "Review gate QA-0206 precedes the checkpoint. Reuse the related requirement implementation and its independently reviewed evidence; no separate duplicate execution.",
       "disposition": "ready",
-      "reason": "Fixture and legacy coverage reference a common result model. Receipt inspection reconstructs it. Full browser and PDF reconciliation and independent review remain pending.",
+      "reason": "Fixture and legacy views reference the model. Chromium verifies bilingual PDF counts and digest. Full fixture browser matrix and independent review remain pending.",
       "artifacts": [
         "lib/phase-eh-service.mjs",
         "dashboard/report-contract.mjs",
@@ -65,7 +71,8 @@
           "report_counts_reject_missing_duplicate_rows",
           "actual partial fixture audits reject changed observations and capture bytes",
           "receipt scope identity fingerprint and capture metadata changes fail closed",
-          "legacy dashboard and bilingual PDF retain the same result model and manual scope"
+          "legacy dashboard and bilingual PDF retain the same result model and manual scope",
+          "legacy view rejects altered retry summaries and preserves expected failures"
         ]
       }
     },

@@ -37,10 +37,10 @@ test('fixture plans retain absent browsers and independently recorded API outcom
  const viewport={width:1280,height:720};
  const input={scopeRevision:scopeDigest,plannedCases:['cart','checkout'],businessCases:['cart'],viewports:[viewport],
   results:[{id:'cart',engine:'chromium',viewport,identity:'chromium:cart',status:'unexpected',
-   reason:'BUSINESS_FIELD_MISMATCH',apiStatus:'failed',
+   reason:'BUSINESS_FIELD_MISMATCH',visibleCount:1,apiStatus:'failed',
    findings:[{fingerprint:'c'.repeat(64),source:'api',confirmed:true}]}]};
  const model=fixtureResultModel(input);
- assert.equal(model.counts.total,9);assert.equal(model.counts.failed,2);
+ assert.equal(model.counts.total,9);assert.equal(model.counts.failed,1);assert.equal(model.counts.passed,1);
  assert.equal(model.counts.untested,7);assert.equal(model.findings[0].origin,'api');
  assert.throws(()=>fixtureResultModel({...input,results:[...input.results,...input.results]}),/INVALID/);
  assert.throws(()=>fixtureResultModel({...input,results:[{...input.results[0],identity:'firefox:cart'}]}),/INVALID/);
@@ -57,4 +57,30 @@ test('legacy retries and manual findings keep their actual scope',()=>{
  assert.equal(model.counts.passed,1);assert.equal(model.counts.untested,1);
  assert.equal(model.findings.filter(f=>f.target!==null).length,1);
  assert.equal(assertResultModel(model),true);
+});
+
+test('API-only failures preserve a successful browser observation',()=>{
+ const input={scopeRevision:scopeDigest,plannedCases:['cart'],businessCases:['cart'],viewports:[{width:1280,height:720}],
+  results:[{id:'cart',engine:'chromium',viewport:{width:1280,height:720},identity:'chromium:cart',
+   status:'unexpected',visibleCount:1,apiStatus:'failed',findings:[{fingerprint:'c'.repeat(64),source:'api',confirmed:true}]}]};
+ const model=fixtureResultModel(input);
+ assert.equal(model.entries.find(r=>r.source==='browser'&&r.profile==='chromium').status,'passed');
+ assert.equal(model.entries.find(r=>r.source==='api'&&r.profile==='chromium').status,'failed');
+ const coverage=model.entries.filter(r=>r.source==='browser').map(r=>({resultRefs:[r],status:r.profile==='chromium'?'unexpected':'skipped'}));
+ assert.equal(assertResultView(model,coverage),true);
+ assert.throws(()=>assertResultView(model,coverage.map(r=>({...r,status:'expected'}))),/INVALID/);
+ assert.throws(()=>fixtureResultModel({...input,results:[{...input.results[0],status:'expected'}]}),/INVALID/);
+});
+
+test('legacy view rejects altered retry summaries and preserves expected failures',()=>{
+ const rows=[{name:'retry',project:'chromium',expectedStatus:'passed',attempts:[{status:'failed'},{status:'passed'}]},
+  {name:'expected failure',project:'chromium',expectedStatus:'failed',attempts:[{status:'failed'}]}];
+ const model=legacyResultModel(scopeDigest,rows);
+ const grouped=[...new Set(model.entries.map(r=>r.caseId))].map(id=>model.entries.filter(r=>r.caseId===id).sort((a,b)=>a.attempt-b.attempt));
+ const coverage=grouped.map(entries=>({resultRefs:entries,attempts:entries.length,
+  status:entries.length===2?'flaky':'expected'}));
+ assert.equal(assertResultView(model,coverage),true);
+ assert.throws(()=>assertResultView(model,coverage.map(r=>({...r,status:'expected'}))),/INVALID/);
+ assert.throws(()=>assertResultView(model,coverage.map(r=>({...r,attempts:0}))),/INVALID/);
+ assert.ok(model.entries.some(r=>r.reason==='EXPECTED_FAILURE'));
 });

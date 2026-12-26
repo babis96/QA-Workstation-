@@ -1,9 +1,11 @@
+import resultModelChecks from './lib/qa-result-model.cjs';
 import legacyModel from './lib/legacy-result-model.cjs';
 import {saveRevision,loadRevision,compareRevisions} from './lib/competitive-retest.mjs';
 import path from 'node:path';
 import {randomUUID} from 'node:crypto';
 import privatePath from './lib/qbe-private-path.cjs';
 import {loadExploratory} from './lib/competitive-exploratory-store.mjs';
+import {exploratoryPlan} from './lib/competitive-exploratory.mjs';
 import {listVerifiedScreenshots} from './lib/competitive-exploratory-evidence.mjs';
 import fs from 'fs';
 import {groupFailures} from './lib/competitive-triage.mjs';
@@ -25,7 +27,7 @@ const walk = (s, path) => {
     const identity = scope && JSON.stringify([scope.client, scope.environment, scope.origin, scope.id, scope.variant, t.projectName]);
     const name = `${p} › ${sp.title} (${t.projectName})`;
     const legacyRow={identity:identity||null,name,specId:sp.id??null,project:t.projectName??null,
-      references:[identity||name],attempts:t.results.map(result=>({status:result.status}))};
+      references:[identity||name],expectedStatus:t.expectedStatus??'passed',attempts:t.results.map(result=>({status:result.status}))};
     legacyRows.push(legacyRow);
     const legacyBase=legacyModel.legacyCase(legacyRow);
     const resultRefs=Array.from({length:Math.max(1,t.results.length)},(_,i)=>({...legacyBase,attempt:i+1}));
@@ -248,13 +250,15 @@ if(process.env.QA_LOCALIZATION_FILE){
  return {route,locale:r.locale,direction:r.direction,findings,translationQuality:r.translationQuality};
  });
 }
-let exploratoryFindings=null;
+let exploratoryFindings=null,manualScopeDigest=null,manualPlan=[];
 const privateReport=process.env.QA_EXPLORATORY_REPORT_ROOT;
 if(privateReport){
  const scope={tenantId:process.env.QA_EXPLORATORY_TENANT,orderId:process.env.QA_EXPLORATORY_ORDER,runId:process.env.QA_EXPLORATORY_RUN};
  const storage=process.env.QA_EXPLORATORY_PRIVATE_ROOT;
  if(!client||scope.tenantId!==client||scope.runId!==runKey||!scope.orderId||!storage||!path.isAbsolute(storage)||!path.isAbsolute(privateReport))throw Error('EXPLORATORY_REPORT_SCOPE_MISMATCH');
  privatePath.assertPrivatePath(privateReport);
+ manualScopeDigest=createHash('sha256').update(JSON.stringify([runKey,scope])).digest('hex');
+ manualPlan=exploratoryPlan();
  exploratoryFindings=loadExploratory(storage,scope).map(record=>({...record,evidence:listVerifiedScreenshots(storage,scope,record.id).map(e=>({sha256:e.sha256,bytes:e.bytes,source:e.source}))}));
 }
 let retestComparison=null;
@@ -271,7 +275,8 @@ if(process.env.QA_RETEST_ROOT){
  saveRevision(process.env.QA_RETEST_ROOT,scope,runKey,rows);
  retestComparison={baseline:process.env.QA_RETEST_BASELINE||null,current:runKey,rows:prior?compareRevisions(prior,rows):[]};
 }
-const resultModel=legacyModel.legacyResultModel(runKey,legacyRows,manual);
+const resultModel=legacyModel.legacyResultModel(manualScopeDigest??runKey,legacyRows,manual,{plan:manualPlan,records:exploratoryFindings??[]});
+resultModelChecks.assertResultView(resultModel,coverage);
 const data = { resultModel, retestComparison, exploratoryFindings, localizationAudits, visualAudits, performanceLab, accessibilityAudits, evidenceMetadata, triageGroups:groupFailures(failures), financialDiscrepancies, competitiveCoverage, schemaVersion: 2, pricing, roadmap: client ? undefined : roadmap, roadmapEvidence: client ? undefined : {commit:'86898411ed69f3494ab2f3f213dedaa76eee570f', run:50445828075, crm:'Τοπικό sandbox CRM και read-only API: επαληθευμένα fixtures, όχι πραγματικός πάροχος'}, runKey, manual, client, coverage, errors: (r.errors || []).map(e => strip(e.message || e.stack || '').slice(0, 500)), history: hist, failures, warns: [...new Set(warns)], repo: process.env.GITHUB_REPOSITORY || '' };
 import {scrub} from './lib/phase-privacy.mjs';
 import {renderPremium} from './dashboard/premium-report.mjs';

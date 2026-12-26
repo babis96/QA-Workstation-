@@ -7,6 +7,7 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright';
+import {verifyPremiumPage} from '../dashboard/premium-quality-gate.mjs';
 import resultModule from '../lib/qa-result-model.cjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const sha=value=>createHash('sha256').update(value).digest('hex');
@@ -48,10 +49,15 @@ test('legacy dashboard and bilingual PDF retain the same result model and manual
    const html=fs.readFileSync(path.join(dir,'docs/premium-'+lang+'.html'),'utf8');
    assert.ok(html.includes('name="qa-result-model" content="'+model.digest+'"'));
    await page.setContent(html);
+   await verifyPremiumPage(page,lang,true);
+   const cells=await page.locator('#result-model tbody tr').first().locator('td').allTextContents();
+   assert.deepEqual(cells,['legacy','1','2','0','0','0','0']);
    const file=path.join(dir,'report-'+lang+'.pdf');
    await page.pdf({path:file,format:'A4',printBackground:true});
-   const text=execFileSync('pdftotext',[file,'-'],{encoding:'utf8'}).replace(/\s+/g,'');
+   const layout=execFileSync('pdftotext',['-layout',file,'-'],{encoding:'utf8'});
+   const text=layout.replace(/\s+/g,'');
    assert.ok(text.includes(model.digest),'PDF must retain the model digest for '+lang);
+   assert.match(layout,/^\s*legacy\s+1\s+2\s+0\s+0\s+0\s+0\s*$/m,'PDF counts must match the model for '+lang);
   }
  }finally{await browser.close();}
 });

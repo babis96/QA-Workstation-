@@ -148,15 +148,16 @@ export function renderPremium(data,lang='en'){
  add('delivery',L('Delivery information','Πληροφορίες παράδοσης'),'<div class="meta"><div>'+label(L('Customer','Πελάτης'))+esc(data.client)+'</div><div>'+label(L('Report','Αναφορά'))+esc(coverTitle)+'</div><div>'+label(L('Reference','Κωδικός'))+esc(ref)+'</div><div>'+label(L('Audit date','Ημερομηνία'))+esc(auditDate)+'</div><div>'+label(L('Profiles','Προφίλ'))+esc(profiles.map(profile).join(', '))+'</div><div>'+label(L('Status','Κατάσταση'))+esc(demo)+'</div></div>');
  const pageGroups=[['cover'],['summary','score','release'],['impact','findings'],['detail'],['compatibility','journey'],['financial','coverage'],['remediation','retest','limitations'],['appendix','conclusion','delivery']];
  if(data.resultModel){
-  const sources=['browser','api','manual','legacy'].filter(source=>data.resultModel.entries.some(r=>r.source===source));
-  add('result-model',L('Execution records','Καταγραφές εκτέλεσης'),
-   P(L('Result model SHA-256','SHA-256 μοντέλου αποτελεσμάτων')+' · '+data.resultModel.digest)+
+  const sources=['planner','browser','api','manual','legacy'].filter(source=>data.resultModel.entries.some(r=>r.source===source));
+  const records=P(L('Result model SHA-256','SHA-256 μοντέλου αποτελεσμάτων')+' · '+data.resultModel.digest)+
+   P(L('Operator-reported results require independent verification.','Οι καταγραφές χειριστή απαιτούν ανεξάρτητη επαλήθευση.'))+
    table([L('Source','Πηγή'),L('Passed','Επιτυχία'),L('Failed','Αποτυχία'),L('Flaky','Ασταθή'),
     L('Skipped','Παράλειψη'),L('Blocked','Μπλοκαρισμένα'),L('Untested','Χωρίς δοκιμή')],
     sources.map(source=>{
      const rows=data.resultModel.entries.filter(r=>r.source===source);
      return [source,...['passed','failed','flaky','skipped','blocked','untested'].map(status=>rows.filter(r=>r.status===status).length)];
-    }),[1,2,3,4,5,6]));
+    }),[1,2,3,4,5,6]);
+  sections.find(s=>s.id==='appendix').body+='<div id="result-model">'+h(L('Execution records','Καταγραφές εκτέλεσης'))+records+'</div>';
  }
  const vars={...Object.fromEntries(Object.entries(tokens.color).filter(([,v])=>typeof v==='string')),...tokens.color.status};
  return '<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8">'+

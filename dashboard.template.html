@@ -72,13 +72,13 @@ h = (D.client ? '<h2>Αναφορά ελέγχου · ' + esc(D.client) + '</h2>
 h += '<p>Εκτελέστηκαν ' + total(L) + ' από ' + (total(L) + (L.skipped || 0)) + ' περιπτώσεις · Παραλείψεις ' + (L.skipped || 0) + '</p>';
 if (D.resultModel) {
  const m=D.resultModel;
- h+='<section><h2>Καταγραφές εκτέλεσης</h2><p>SHA-256 · <code>'+esc(m.digest)+'</code></p><table><thead><tr><th>Πηγή</th><th>Επιτυχία</th><th>Αποτυχία</th><th>Παράλειψη</th><th>Μπλοκαρισμένα</th><th>Χωρίς δοκιμή</th></tr></thead><tbody>';
- for(const source of ['browser','api','manual','legacy']){
+ h+='<section><h2>Καταγραφές εκτέλεσης</h2><p>SHA-256 · <code>'+esc(m.digest)+'</code></p><table><thead><tr><th>Πηγή</th><th>Επιτυχία</th><th>Αποτυχία</th><th>Ασταθή</th><th>Παράλειψη</th><th>Μπλοκαρισμένα</th><th>Χωρίς δοκιμή</th></tr></thead><tbody>';
+ for(const source of ['planner','browser','api','manual','legacy']){
   const rows=m.entries.filter(r=>r.source===source);
   if(!rows.length)continue;
-  h+='<tr><td>'+esc(source)+'</td>'+['passed','failed','skipped','blocked','untested'].map(status=>'<td>'+rows.filter(r=>r.status===status).length+'</td>').join('')+'</tr>';
+  h+='<tr><td>'+esc(source)+'</td>'+['passed','failed','flaky','skipped','blocked','untested'].map(status=>'<td>'+rows.filter(r=>r.status===status).length+'</td>').join('')+'</tr>';
  }
- h+='</tbody></table><p>Χειροκίνητα ευρήματα · '+m.findings.filter(f=>f.origin==='manual').length+'</p></section>';
+ h+='</tbody></table><p>Οι χειροκίνητες καταγραφές χειριστή χρειάζονται ανεξάρτητη επαλήθευση.</p><p>Χειροκίνητα ευρήματα · '+m.findings.filter(f=>f.origin==='manual').length+'</p></section>';
 }
 if (D.errors.length) h += '<h2>Σφάλματα εκτέλεσης</h2><ul>' + D.errors.map(e => '<li>' + esc(e) + '</li>').join('') + '</ul>';
 const browserLabel = p => ({ desktop:'Chromium desktop', mobile:'Chromium Pixel 7', Firefox:'Firefox', WebKit:'WebKit' }[p] || p);

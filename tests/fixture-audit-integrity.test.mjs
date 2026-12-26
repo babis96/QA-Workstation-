@@ -36,9 +36,10 @@ test('actual partial fixture audits reject changed observations and capture byte
  assert.ok(audit.images.length>0);
  const snapshot=dashboardSnapshot(audit);
  assert.equal(snapshot.total,3);assert.equal(snapshot.completed,1);
- assert.equal(snapshot.resultModel.counts.total,6);
+ assert.equal(snapshot.resultModel.entries.filter(r=>r.source==='browser'||r.source==='api').length,6);
+ assert.ok(snapshot.resultModel.entries.some(r=>r.source==='planner'&&r.status==='blocked'));
  assert.equal(snapshot.resultModel.entries.filter(r=>r.source==='api'&&r.status==='failed').length,1);
- assert.equal(snapshot.resultModel.entries.filter(r=>r.status==='blocked').length,2);
+ assert.equal(snapshot.resultModel.entries.filter(r=>r.source==='browser'&&r.status==='blocked').length,2);
 
  assert.equal(assertFixtureAuditIntegrity(audit),true);
  assert.throws(()=>assertFixtureAuditIntegrity({...audit}),/BINDING_INVALID/);

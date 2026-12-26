@@ -209,8 +209,15 @@ remain outstanding. See certifications/PRODUCT-INCREMENT-028.md.
 ## Common result model
 
 The local register is 19/92 verified, 31 partial, 35 open and 7 blocked.
-FIX-006-01 and FIX-006-02 remain partial. The common model preserves planned
-identities, attempts, API and browser observations, and manual findings.
-Legacy and fixture reports reference model entries. The new HTML/PDF
-integration test and full regressions remain to be executed after the local
-executor disconnected. See certifications/PRODUCT-INCREMENT-029.md.
+FIX-006-01 and FIX-006-02 remain partial. Discovery plans, scoped operator
+records, legacy attempts and browser/API observations share a result model.
+Local Chromium checks the bilingual PDF digest and the dashboard validates
+legacy retry summaries. The full browser matrix and independent verification
+remain pending. See certifications/PRODUCT-INCREMENT-029.md.
+
+The selected stable-source run passed 39/42 mandatory suites and 113 named
+tests. The three browser suites remain unverified locally. The alternative
+Chromium executable verified bilingual PDF counts and digests. A public
+standard-runner workflow is configured for the complete pinned browser
+matrix. Its result and the independent review must be checked before
+advancing the register.

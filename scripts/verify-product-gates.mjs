@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {digest,sourceDigest,verifySuiteTap} from '../lib/product-gate-verifier.mjs';
+import {digest,sourceDigest,verifySuiteTap,isProductSuitePath} from '../lib/product-gate-verifier.mjs';
 import {auditRuntime} from '../lib/runtime-preflight.mjs';
 const [manifestSha,expectedSource,out]=process.argv.slice(2);
 if(!/^[a-f0-9]{64}$/.test(manifestSha||'')||!/^[a-f0-9]{64}$/.test(expectedSource||'')||!out||!path.isAbsolute(out))
@@ -16,7 +16,7 @@ if(manifest.version!==1||!Array.isArray(manifest.suites)||!manifest.suites.lengt
 fs.mkdirSync(out,{mode:0o700});
 const reports=[];
 for(const [index,suite] of manifest.suites.entries()){
- if(!/^(?:tests|scripts)\/[a-zA-Z0-9._/-]+\.test\.mjs$/.test(suite.file)||suite.file.includes('..'))throw Error('INVALID_SUITE_PATH');
+ if(!isProductSuitePath(suite.file))throw Error('INVALID_SUITE_PATH');
  const env={...process.env};delete env.NODE_TEST_CONTEXT;
  const run=spawnSync(process.execPath,['--test','--test-reporter=tap','--test-concurrency=1',suite.file],
   {cwd:root,env,encoding:'utf8',timeout:1800000,maxBuffer:32*1024*1024});

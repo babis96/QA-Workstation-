@@ -33,9 +33,9 @@ function fixture(t){
    sha256:imageSha,size:image.length}]};
  manifest.results=manifest.outcomes.map(({id,engine,viewport,identity,status})=>({id,engine,viewport,identity,status}));
  manifest.reportSummary={total:3,completed:3,counts:{expected:2,unexpected:1,skipped:0}};
- manifest.plannedCases=['cart'];manifest.businessCases=['cart'];
+ manifest.plannedCases=['cart'];manifest.businessCases=['cart'];manifest.plannerCases=[];
  for(const row of manifest.outcomes){
-  row.apiStatus='passed';row.modelFindings=row.status==='unexpected'?[{fingerprint,source:'ui',confirmed:true}]:[];
+  row.apiStatus='passed';row.visibleCount=1;row.modelFindings=row.status==='unexpected'?[{fingerprint,source:'ui',confirmed:true}]:[];
   row.reason=row.status==='unexpected'?'SELECTOR_UNRESOLVED':'EXPECTED_OBSERVATIONS';
   row.outcomeKind=row.status==='unexpected'?'runner-error':'passed';
  }
@@ -58,7 +58,7 @@ test('receipt scope identity fingerprint and capture metadata changes fail close
   m=>m.captureProvenance[0].size++,m=>m.captureProvenance.push(m.captureProvenance[0]),
   m=>m.evidenceFiles=[],m=>m.outcomes.pop(),m=>m.reportSummary.counts.expected++,
   m=>m.results[0].status='expected',m=>m.results.pop(),m=>m.resultModel.counts.passed++,
-  m=>m.plannedCases.push('missing'),m=>m.outcomes[0].apiStatus='failed',m=>delete m.evidenceProvenanceVersion,m=>delete m.synthetic
+  m=>m.plannedCases.push('missing'),m=>m.plannerCases.push({testId:'QCA-CART-001',status:'missing-oracle',missingPrerequisites:[],executionAuthorized:false}),m=>m.outcomes[0].apiStatus='failed',m=>delete m.evidenceProvenanceVersion,m=>delete m.synthetic
  ]){
   const copy=JSON.parse(original);mutate(copy);
   for(const key of Object.keys(manifest))delete manifest[key];
