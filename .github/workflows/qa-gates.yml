@@ -78,5 +78,6 @@ jobs:
         run: |
           test -n "$PRODUCT_MANIFEST_SHA" && test -n "$PRODUCT_SOURCE_SHA"
           node scripts/verify-product-gates.mjs "$PRODUCT_MANIFEST_SHA" "$PRODUCT_SOURCE_SHA" "$RUNNER_TEMP/qa-product-gates"
+          python3 scripts/build-product-checkpoints.py --check
           python3 scripts/audit-product-trace.py --check
           python3 -m unittest discover -s tests/python -v

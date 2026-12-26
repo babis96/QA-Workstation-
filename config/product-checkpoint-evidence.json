@@ -1,0 +1,242 @@
+{
+  "verified": {
+    "FIX-001-01": "config/product-baseline.json",
+    "FIX-002-10": "certifications/PRODUCT-INCREMENT-012.md",
+    "FIX-004-01": "tests/ecja-specifications.test.mjs",
+    "FIX-004-02": "tests/ecja-t013.test.mjs",
+    "FIX-004-03": "tests/ecja-execution-plan.test.mjs",
+    "FIX-004-04": "certifications/PRODUCT-INCREMENT-002.md",
+    "FIX-004-05": "certifications/PRODUCT-INCREMENT-003.md",
+    "FIX-004-06": "certifications/PRODUCT-INCREMENT-004.md",
+    "FIX-004-07": "certifications/PRODUCT-INCREMENT-005.md",
+    "FIX-005-03": "certifications/PRODUCT-INCREMENT-010.md",
+    "FIX-005-04": "certifications/PRODUCT-INCREMENT-007.md",
+    "FIX-005-06": "certifications/PRODUCT-INCREMENT-008.md",
+    "FIX-005-07": "certifications/PRODUCT-INCREMENT-009.md",
+    "FIX-005-08": "certifications/PRODUCT-INCREMENT-011.md",
+    "FIX-006-04": "certifications/PRODUCT-INCREMENT-006.md",
+    "FIX-006-05": "certifications/PRODUCT-INCREMENT-006.md",
+    "FIX-003-04": "tests/qbe-intake-draft.test.mjs"
+  },
+  "partial": {
+    "FIX-001-02": {
+      "evidence": "config/product-baseline.json",
+      "remaining": "Pinned branch heads. Per-ID symbol, active call and direct tests remain."
+    },
+    "FIX-001-03": {
+      "evidence": "config/product-traceability.json",
+      "remaining": "Legacy namespaces are distinct. Semantic equivalence remains unverified."
+    },
+    "FIX-001-04": {
+      "evidence": "config/product-traceability.json",
+      "remaining": "200 planning rows enumerated. Acceptance evidence remains per ID."
+    },
+    "FIX-001-05": {
+      "evidence": "lib/ecja-specifications.json",
+      "remaining": "Six tables reconciled. Direct runner evidence remains incomplete."
+    },
+    "FIX-002-04": {
+      "evidence": "tests/privacy-boundary.test.mjs",
+      "remaining": "Structured scrubbing tested. All legacy outputs remain unverified."
+    },
+    "FIX-002-05": {
+      "evidence": "tests/privacy-boundary.test.mjs",
+      "remaining": "Selected privacy boundaries tested. All export types remain unverified."
+    },
+    "FIX-002-06": {
+      "evidence": "tests/scoped-evidence.test.mjs",
+      "remaining": "Fixture screenshot provenance only. Other evidence and durable trust remain."
+    },
+    "FIX-002-07": {
+      "evidence": "tests/scoped-evidence.test.mjs",
+      "remaining": "Fixture capture tampering rejected. Other evidence and restart remain."
+    },
+    "FIX-002-08": {
+      "evidence": "tests/fixture-authorization.test.mjs",
+      "remaining": "Fixture stop and revocation checked. All execution paths remain."
+    },
+    "FIX-002-09": {
+      "evidence": "certifications/PRODUCT-INCREMENT-013.md",
+      "remaining": "CLI, dashboard and CI configuration added. Protected CI run and independent anchors remain."
+    },
+    "FIX-003-08": {
+      "evidence": "tests/fixture-authorization.test.mjs",
+      "remaining": "Fixture approval and exceptions enforced. Full product intake remains."
+    },
+    "FIX-003-09": {
+      "evidence": "tests/fixture-authorization.test.mjs",
+      "remaining": "Stored fixture grant tested. Full concurrent activation certification remains."
+    },
+    "FIX-005-02": {
+      "evidence": "lib/fixture-resource-grants.mjs",
+      "remaining": "Fixture rejects staging and production. Separate authorized adapters remain."
+    },
+    "FIX-003-01": {
+      "evidence": "tests/qbe-intake-draft.test.mjs",
+      "remaining": "Draft quote is derived from exact intake lists. The execution workflow still needs binding to an accepted order."
+    },
+    "FIX-003-02": {
+      "evidence": "tests/qbe-intake-draft.test.mjs",
+      "remaining": "Draft quotes show exact scope, exclusions, price and target start condition. Authenticated client form remains."
+    },
+    "FIX-003-03": {
+      "evidence": "tests/qbe-intake-draft.test.mjs",
+      "remaining": "Signed domain attestations and representative scope checks are implemented. Independent domain verification and real trusted identities remain."
+    }
+  },
+  "blocked": {
+    "FIX-003-12": "External approval of terms, pricing, tax and payment is required.",
+    "FIX-005-01": "Private staging and permission for state changes and cleanup are required.",
+    "FIX-005-09": "External production authorization and independent policy review are required.",
+    "FIX-006-08": "Authenticated human approver and role integration are required.",
+    "FIX-006-10": "Actual designated-recipient delivery, revocation and deletion evidence are required.",
+    "FIX-008-04": "Actual operator time must be measured.",
+    "FIX-008-05": "External pilot and commercial evidence are required."
+  },
+  "phases": {
+    "J-01": {
+      "status": "PARTIAL",
+      "reason": "Pinned source and local Node tests. Clean WSL installation and rollback remain."
+    },
+    "J-02": {
+      "status": "PARTIAL",
+      "reason": "Historical branch heads pinned. Per-ID semantic integration remains."
+    },
+    "J-03": {
+      "status": "PARTIAL",
+      "reason": "Fixture scope and SQLite recovery tested. Full common contract remains."
+    },
+    "J-04": {
+      "status": "PARTIAL",
+      "reason": "Mandatory local verifier and CI configuration added. Protected CI and historical coverage remain."
+    },
+    "J-05": {
+      "status": "PARTIAL",
+      "reason": "Fixture privacy and capture tests pass. All legacy exports remain."
+    },
+    "K-01": {
+      "status": "PARTIAL",
+      "reason": "Draft quote contract exists. Real intake scope binding and commercial approval remain."
+    },
+    "K-02": {
+      "status": "PARTIAL",
+      "reason": "Fixture preflight exists. Representative and domain verification remain."
+    },
+    "K-03": {
+      "status": "PARTIAL",
+      "reason": "Fixture oracle and exception gates exist. Full merchant rule approval remains."
+    },
+    "K-04": {
+      "status": "PARTIAL",
+      "reason": "Fixture budgets and resource grants tested. Other execution environments remain."
+    },
+    "L-01": {
+      "status": "PARTIAL",
+      "reason": "T013 fixture runner and report tested. Full acceptance remains scoped to local fixtures."
+    },
+    "L-04": {
+      "status": "PARTIAL",
+      "reason": "T013 tested in 12 emulated combinations. Full agreed store journey remains."
+    },
+    "L-05": {
+      "status": "PARTIAL",
+      "reason": "20 synthetic orders tested. Distinct full lifecycle scenarios remain."
+    },
+    "M-01": {
+      "status": "PARTIAL",
+      "reason": "Fixture progress snapshot exists. Full operator application and restart remain."
+    },
+    "M-02": {
+      "status": "PARTIAL",
+      "reason": "Fixture findings and screenshots tested. Full manual workflow remains."
+    },
+    "M-03": {
+      "status": "PARTIAL",
+      "reason": "Bilingual fixture reports tested. Full client and developer acceptance remains."
+    },
+    "M-04": {
+      "status": "PARTIAL",
+      "reason": "Local approval and atomic publication tested. Real recipient and identity remain."
+    },
+    "M-05": {
+      "status": "PARTIAL",
+      "reason": "One fixture retest tested. Complete finding lifecycle remains."
+    },
+    "N-01": {
+      "status": "BLOCKED",
+      "reason": "Private staging and written permission required."
+    },
+    "N-02": {
+      "status": "BLOCKED",
+      "reason": "Real consenting merchant and developer verification required."
+    },
+    "N-03": {
+      "status": "BLOCKED",
+      "reason": "External commercial, tax and privacy approval required."
+    },
+    "N-04": {
+      "status": "BLOCKED",
+      "reason": "Real paid order and recipient evidence required."
+    },
+    "O-01": {
+      "status": "PARTIAL",
+      "reason": "One registered fixture runner; 120 case runners remain."
+    },
+    "O-06": {
+      "status": "PARTIAL",
+      "reason": "Coverage ledger and synthetic benchmark exist. Independent blind benchmark remains."
+    },
+    "P-01": {
+      "status": "PARTIAL",
+      "reason": "Fixture discovery exists. Broader independent storefront evidence remains."
+    },
+    "P-02": {
+      "status": "PARTIAL",
+      "reason": "Controlled themes tested. Independent installations and pilot evidence remain."
+    },
+    "Q-01": {
+      "status": "PARTIAL",
+      "reason": "Fixture environment and grants separated. Production policy remains disabled."
+    },
+    "Q-02": {
+      "status": "PARTIAL",
+      "reason": "Exact fixture resource grants and budgets tested. Real production policy remains."
+    },
+    "Q-03": {
+      "status": "BLOCKED",
+      "reason": "Independent review and authorized merchant pilot required."
+    },
+    "S-01": {
+      "status": "PARTIAL",
+      "reason": "Tenant-scoped SQLite tests exist. Authenticated portal roles remain."
+    },
+    "S-02": {
+      "status": "PARTIAL",
+      "reason": "SQLite reservations and instance recovery tested. Full service recovery remains."
+    },
+    "S-04": {
+      "status": "BLOCKED",
+      "reason": "Five recurring clients over two months are required."
+    },
+    "T-03": {
+      "status": "BLOCKED",
+      "reason": "Ten real paid orders and measured operator time are required."
+    },
+    "T-04": {
+      "status": "BLOCKED",
+      "reason": "Three consecutive months of actual revenue and labor measurements are required."
+    },
+    "U-01": {
+      "status": "BLOCKED",
+      "reason": "A clean user WSL installation and recovery test are required."
+    },
+    "U-02": {
+      "status": "BLOCKED",
+      "reason": "Full evidence and real owner and developer reviews are required."
+    },
+    "U-03": {
+      "status": "BLOCKED",
+      "reason": "Full acceptance and commercial evidence are required."
+    }
+  }
+}

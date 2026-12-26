@@ -180,6 +180,14 @@
       "requiredNames": [
         "dashboard and CLI fail closed without independently pinned complete gate evidence"
       ]
+    },
+    {
+      "file": "tests/qbe-intake-draft.test.mjs",
+      "requiredNames": [
+        "intake derives quote from exact scope and rejects excess or mixed domains",
+        "draft revisions persist per tenant and stale updates cannot overwrite",
+        "signed consent expires or revokes and a changed scope requires new approval"
+      ]
     }
   ]
 }

@@ -1,5 +1,7 @@
 # Product completion status
 
+See [the complete checkpoint register](PRODUCT_CHECKPOINTS.md) for all 92 decisions and 53 phase packages. The pinned roadmap is in [docs](docs/QA-Product-Roadmap.md).
+
 The roadmap contains 92 non-overlapping FIX checkpoints across eight groups. The 53 I–U packages, 200 requirements and 121 cases are separate views of the work, not additional completed checkpoints.
 
 | Checkpoint | Status | Evidence |
@@ -24,10 +26,10 @@ Additional partial work remains open
 | FIX-002-04/05 | Structured header, encoded key, URL and contact-data scrubbing; targeted tests. | Every legacy output, unknown fields, traces, PDFs and real screenshots still require independent review. |
 | FIX-002-06/07 | Fixture screenshot bytes authenticated in-process and bound to tenant, order, run, scope revision, case, browser, viewport and finding. Staging rejects tampering and missing captures. | Other evidence types, durable trust across restart and every legacy exporter remain open. |
 | FIX-002-08 | Fixture browser requests check stop/revocation. | Cross-process restart and cancellation of all execution paths remain open. |
-| FIX-002-09 | Pinned mandatory local suite manifest and separate verifier process reject missing, skipped, duplicate and failed results. | Full historical suite and dashboard/CLI integration remain open. |
+| FIX-002-09 | Pinned mandatory local suite manifest and separate verifier process reject missing, skipped, duplicate and failed results. | Protected CI execution and complete historical coverage remain open. |
 | FIX-003-08/09 | Fixture preflight and explicit stored approval, scoped digest, atomic grant and revocation. Direct fixture audit requires the grant. | Real representative authentication, domain control and production activation remain open. |
 
-No release, live customer execution or commercial readiness is certified. The verified count is 16/92 (17.39%).
+No release, live customer execution or commercial readiness is certified. The verified count is 17/92 (18.48%).
 
 ## Finding evidence
 
@@ -53,7 +55,7 @@ Limits apply to guarded local fixture execution.
 | FIX-005-06 | VERIFIED | Fixture business rules resolve to separately pinned contracts. Approval binds the contract digest. Empty, unknown or mismatched expectations and incomplete UI/API observations cannot pass. |
 | FIX-005-08 | VERIFIED | Product failure, runner error, access blockage and incomplete data have distinct outcomes. Non-applicability requires signed scoped review of actual source bytes and is counted separately from passes. |
 
-The verified count is 12/92 (13.04%). Oracle contracts cover only the controlled fixture cases.
+The verified count is 17/92 (18.48%). Oracle contracts cover only the controlled fixture cases.
 
 ## Browser and viewport matrix
 
@@ -104,3 +106,11 @@ This gate covers the named local fixture suites only. The supplied hashes need i
 ## Fixture approval workflow
 
 The fixture CLI supports `prepare`, `resolve-run`, `approve-run`, `revoke-run`, `stage`, `approve`, `publish` and `retest`. Prepare returns a digest and open exceptions. Resolve each exception with its index and the reviewed digest, then explicitly approve the same digest. Stage refuses unapproved or revoked scopes. Retests need a separately prepared and approved run with its own reservation policy. Actor labels are local fixture labels, not authenticated identities. Live execution remains disabled.
+
+## Versioned customer intake
+
+FIX-003-04 stores scoped consent, its expiry and the delivery target, supports revocation, and requires fresh approval after a scope revision. Tests reopen the database and reject expired, altered and cross-scope proofs.
+
+The draft command is `node scripts/qbe-intake-draft.mjs ABS_DATABASE ABS_PRIVATE_INPUT_JSON`. The JSON contains `scope`, `details` and an optional `expectedRevision`. Both files must be outside the Git worktree. Drafts derive scope counts from explicit URL, SKU and journey lists. They do not start traffic or enable a sale.
+
+Consent verification requires an independently provisioned private `QBE_INTAKE_TRUST_PATH` file with domain-verifier and authorized-representative Ed25519 public keys. Tests use synthetic keys and evidence. A real authenticated client form, independently verified domain control and binding to the execution workflow remain open.
