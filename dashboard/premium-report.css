@@ -102,6 +102,8 @@ li{margin:4px 0;orphans:2;widows:2}
  .page-group{margin-bottom:36px}
 }
 @media print{
+ #delivery{break-inside:avoid-page;page-break-inside:avoid}
+ #delivery .meta{break-inside:avoid-page}
  .hero{margin-inline:-15mm;padding-inline:15mm}
  .hero-inner{padding:0}
  .premium-cover{margin-bottom:0}

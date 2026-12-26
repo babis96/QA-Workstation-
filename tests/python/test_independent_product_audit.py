@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.independent_product_audit import verify_tap, order_evidence, verify_manifest_pin
+from scripts.independent_product_audit import verify_tap, order_evidence, verify_manifest_pin, verify_receipt_bytes, sha
 
 
 def tap(names):
@@ -20,6 +20,17 @@ class IndependentAuditTests(unittest.TestCase):
             verify_manifest_pin(raw + b" ", raw)
         with self.assertRaises(ValueError):
             verify_manifest_pin(raw + b" ", raw + b" ")
+
+    def test_simultaneous_report_and_receipt_change_is_rejected(self):
+        import json
+        report = b"ok 1 - original\n"
+        receipt = json.dumps({"tapSha256": sha(report)}).encode()
+        anchor = sha(receipt)
+        self.assertEqual(verify_receipt_bytes(receipt, anchor)["tapSha256"], sha(report))
+        changed_report = b"ok 1 - substituted\n"
+        changed_receipt = json.dumps({"tapSha256": sha(changed_report)}).encode()
+        with self.assertRaisesRegex(ValueError, "RECEIPT_HASH"):
+            verify_receipt_bytes(changed_receipt, anchor)
 
     def test_valid_individual_results(self):
         self.assertEqual(verify_tap(tap(["first", "second"]), ["second", "first"]), ["first", "second"])

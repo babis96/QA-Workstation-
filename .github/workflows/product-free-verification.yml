@@ -49,7 +49,11 @@ jobs:
           manifest=$(node -p "require(process.env.RUNNER_TEMP+'/qa-product-inputs.json').manifestSha")
           source=$(node -p "require(process.env.RUNNER_TEMP+'/qa-product-inputs.json').sourceSha")
           node scripts/verify-product-gates.mjs "$manifest" "$source" "$RUNNER_TEMP/qa-product-gates"
-          python3 scripts/independent_product_audit.py --gate-dir "$RUNNER_TEMP/qa-product-gates" --expected-source "$source" --expected-manifest "$manifest"
+          receipt=$(sha256sum "$RUNNER_TEMP/qa-product-gates/receipt.json" | cut -d ' ' -f 1)
+          after_source=$(node scripts/product-gate-inputs.mjs | node -p "JSON.parse(require('node:fs').readFileSync(0,'utf8')).sourceSha")
+          test "$source" = "$after_source"
+          echo "RECEIPT_SHA256 $receipt"
+          python3 scripts/independent_product_audit.py --gate-dir "$RUNNER_TEMP/qa-product-gates" --expected-source "$source" --expected-manifest "$manifest" --expected-receipt "$receipt"
           node -e 'const r=require(process.env.RUNNER_TEMP+"/qa-product-gates/receipt.json"); console.log(JSON.stringify({scope:r.scope,manifestSha:r.manifestSha,sourceSha:r.sourceSha,reports:r.reports},null,2))'
       - name: Show failing test diagnostics
         if: failure()

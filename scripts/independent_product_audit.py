@@ -156,12 +156,18 @@ def order_evidence(tap):
     return orders
 
 
-def audit_gates(directory, expected_source, expected_manifest):
+def verify_receipt_bytes(raw, expected):
+    require(isinstance(expected, str) and HEX.fullmatch(expected), "RECEIPT_ANCHOR")
+    require(sha(raw) == expected, "RECEIPT_HASH")
+    return json.loads(raw)
+
+
+def audit_gates(directory, expected_source, expected_manifest, expected_receipt):
     require(HEX.fullmatch(expected_source) and HEX.fullmatch(expected_manifest), "EXPECTED_HASH")
     raw = (ROOT / "config/product-mandatory-gates.json").read_bytes()
     require(sha(raw) == expected_manifest, "MANIFEST_HASH")
     manifest = json.loads(raw)
-    receipt = read_json(directory / "receipt.json")
+    receipt = verify_receipt_bytes((directory / "receipt.json").read_bytes(), expected_receipt)
     require(receipt["version"] == manifest["version"] and receipt["scope"] == manifest["scope"] and
             receipt["sourceSha"] == expected_source and receipt["manifestSha"] == expected_manifest, "GATE_RECEIPT")
     suites, reports = manifest["suites"], receipt["reports"]
@@ -189,14 +195,15 @@ def main():
     parser.add_argument("--gate-dir", type=Path)
     parser.add_argument("--expected-source")
     parser.add_argument("--expected-manifest")
+    parser.add_argument("--expected-receipt")
     args = parser.parse_args()
     audit_manifest_pin()
     if args.check_manifest_only:
         print("PINNED_MANDATORY_MANIFEST_VERIFIED " + PINNED_MANIFEST_SHA)
         return
-    require(args.gate_dir and args.expected_source and args.expected_manifest, "MISSING_GATE_ARGUMENTS")
+    require(args.gate_dir and args.expected_source and args.expected_manifest and args.expected_receipt, "MISSING_GATE_ARGUMENTS")
     sources = audit_sources()
-    gates = audit_gates(args.gate_dir, args.expected_source, args.expected_manifest)
+    gates = audit_gates(args.gate_dir, args.expected_source, args.expected_manifest, args.expected_receipt)
     for order in gates.pop("orders"):
         print("ORDER_EVIDENCE " + json.dumps(order, ensure_ascii=False, sort_keys=True))
     print("INDEPENDENT_LOCAL_AUDIT " + json.dumps({"sources": sources, "gates": gates}, sort_keys=True))
