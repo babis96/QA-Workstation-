@@ -25,6 +25,12 @@ p{margin:0 0 8px;orphans:3;widows:3}
 .hero .label,.hero .eyebrow,.hero .caption{color:var(--onNavy)}
 .hero h1{font-size:38px;line-height:1.1;margin:8px 0 18px;font-weight:700}
 .hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:20px;font-size:12px;letter-spacing:1.3px;font-weight:700}
+.brand-lockup{display:inline-flex;align-items:center;gap:8px;letter-spacing:1.1px}
+.brand-mark{height:18px;width:18px;display:inline-flex;align-items:end;gap:2px;padding:2px;border:1px solid currentColor;border-radius:3px}
+.brand-mark i{display:block;width:3px;background:currentColor;border-radius:1px}
+.brand-mark i:nth-child(1){height:5px}.brand-mark i:nth-child(2){height:9px}.brand-mark i:nth-child(3){height:13px}
+.finding-meta{align-items:center}
+.finding-meta .label{font-size:9.5px;line-height:1.2;letter-spacing:.04em}
 .hero-top .demo{border:1px solid var(--onNavy);padding:4px 8px;letter-spacing:.02em;font-size:10.67px}
 .meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;font-size:13px;margin:12px 0}
 .hero .meta{border-bottom:1px solid #526684;padding-bottom:12px}
