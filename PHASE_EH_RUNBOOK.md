@@ -1,0 +1,24 @@
+# QA Workstation Phase E–H
+
+This candidate builds on 266b295 and the A/A1 patches. All execution is restricted to loopback fixtures, zero-cost reservations and a private output directory. It does not enable sales, external customer execution, publication to a public service or changes to main.
+
+## Acceptance and evidence
+
+- E-01 to E-07 cover pinned inputs, private projections, scope-bound evidence, the legacy export inventory, strict mandatory gates, independent receipt verification and physical PDF raster checks.
+- F-01 to F-08 cover platform signals, bounded discovery, test planning, selector candidates, prerequisites, locale and cookie review, bounded recovery and ten controlled storefront fixtures.
+- G-01 to G-10 cover integer money, coupons, VAT, shipping boundaries, UI/API comparison, stock, duplicate orders, replay, a seeded benchmark and impact.
+- H-01 to H-08 cover onboarding, permission checks, three browsers, progress, bilingual reports, explicit approval, private delivery and one scoped retest. The pilot test runs 20 synthetic orders through the fixture payment and delivery lifecycle.
+
+The export register statically inventories potential legacy output paths, records their hashes and flags unconfirmed scope, privacy and approval controls. Its findings require manual review before release. The new service produces synthetic packages only. Selector proposals require review before use outside fixtures. The 100 seeded defects and 100 healthy controls are synthetic and do not establish production precision. The automated pilot measures elapsed time and leaves personal operator time unmeasured.
+
+## Certification
+
+Run `bash scripts/phase-isolate.sh node scripts/phase-eh-certify.mjs artifacts/phase-eh` from the project directory after installing Node 24, project dependencies, Playwright Chromium, Firefox and WebKit, their system dependencies, Poppler tools and Noto Sans. The command prints each passing decision test and its share of the 33 required tests. The final receipt is produced only when all tests pass without skips, todos or cancellations.
+
+Each run stores TAP, stderr and a source-hash receipt under the chosen directory. To recheck a receipt, import `verifyCertification` from `lib/phase-eh-gates.mjs` and pass its run directory and the project root. Hashes detect changes after capture. They do not authenticate the author or replace a trusted external signature.
+
+## Local fixture operations
+
+The CLI `scripts/phase-eh-fixture.mjs` accepts `stage`, `approve`, `publish` and `retest` followed by a private JSON configuration path. Set `QBE_LOCAL_POLICY` to an absolute private policy file with scope, storePath, request and limits as used in `tests/phase-eh-browser.test.mjs`. The configuration supplies target, scope, permission, cases, pending and site. Publication also requires destination and scopeDigest. Approval requires an actor and the exact printed package digest. Retesting requires the original digest, destination and a new run ID, a permission bound to the new scope, and a matching new reservation policy.
+
+The target must be an authorized loopback fixture. The CLI never approves a package automatically. The browser test demonstrates the full lifecycle with a controlled HTTP server, synthetic payments and a simulated operator. No real payment or external customer is involved.

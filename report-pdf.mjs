@@ -1,3 +1,4 @@
+import {verifyPremiumPage} from './dashboard/premium-quality-gate.mjs';
 import { createRequire } from 'module';
 import fs from 'fs';
 import path from 'path';
@@ -24,3 +25,22 @@ await page.pdf({ path: 'docs/report.pdf', format: 'A4', printBackground: true,
   margin: { top: '14mm', bottom: '14mm', left: '12mm', right: '12mm' } });
 } finally { await browser.close(); }
 console.log('PDF: docs/report.pdf');
+
+if (process.env.QA_PREMIUM_REPORT === '1') {
+  const premiumBrowser = await chromium.launch();
+  try {
+    for (const lang of ['el','en']) {
+      const p = await premiumBrowser.newPage({offline:true,serviceWorkers:'block'});
+      try {
+        await p.routeWebSocket('**/*',socket=>socket.close());
+        await p.route('**/*', route => route.request().url()===pathToFileURL(path.resolve('docs/premium-'+lang+'.html')).href ? route.continue() : route.abort());
+        await p.goto(pathToFileURL(path.resolve('docs/premium-'+lang+'.html')).href);
+        if (await p.locator('.premium-page').count() !== 17) throw Error('Incomplete premium report');
+        await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(img=>img.decode()));});
+        await verifyPremiumPage(p,lang,process.env.QA_SYNTHETIC_DEMO==='1');
+        await p.pdf({path:'docs/premium-'+lang+'.pdf',format:'A4',printBackground:true,preferCSSPageSize:true,displayHeaderFooter:false});
+      } finally { await p.close(); }
+    }
+  } finally { await premiumBrowser.close(); }
+}
+

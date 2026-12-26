@@ -17,9 +17,13 @@ const dest = privatePath.assertPrivatePath(path.resolve(destination));
 const lock = dest + '.qa-lock';
 const pending=privatePath.assertPrivatePath(dest+'.pending');
 const publish=process.env.QBE_PUBLISH_APPROVED==='1';
+import {checkScope,checkEvidence,cleanText} from '../lib/phase-privacy.mjs';
+const lang=process.env.QA_REPORT_LANG||'el';
+if(!['el','en'].includes(lang)||cleanText(site)!==site)throw Error('INVALID_REPORT_METADATA');
+const premium=process.env.QA_PREMIUM_REPORT==='1';
 const env = { ...process.env, QA_REPORT_SITE: site };
 delete env.QA_MANUAL_FILE;
-if (notes) env.QA_MANUAL_FILE = path.resolve(notes);
+
 delete env.GITHUB_OUTPUT;
 delete env.GITHUB_SHA;
 let stage;
@@ -69,6 +73,13 @@ try {
   fs.chmodSync(stage, 0o700);
   fs.copyFileSync(input, path.join(stage, 'results.json'));
   fs.copyFileSync(path.join(root, 'dashboard.template.html'), path.join(stage, 'dashboard.template.html'));
+  if(notes){
+    const payload=JSON.parse(fs.readFileSync(privatePath.assertPrivatePath(path.resolve(notes)),'utf8'));
+    checkScope(payload,policy.scope);
+    for(const bug of payload.bugs)checkScope(bug,policy.scope,Boolean(bug.image));
+    env.QA_MANUAL_FILE=path.join(stage,'notes.json');
+    fs.writeFileSync(env.QA_MANUAL_FILE,JSON.stringify(payload),{flag:'wx',mode:0o600});
+  }
   if(policy.financialObservationPath){
     env.QA_FINANCIAL_FILE=path.join(stage,'financial.json');
     execFileSync(process.execPath,[path.join(root,'scripts/competitive-financial-runner.mjs'),path.join(stage,'results.json'),privatePath.assertPrivatePath(policy.financialObservationPath)],{cwd:stage,env,stdio:'inherit',timeout:30000});
@@ -114,6 +125,13 @@ try {
     const source=privatePath.assertPrivatePath(policy.evidenceManifestPath);
     const manifest=JSON.parse(fs.readFileSync(source,'utf8'));
     if(manifest.site!==site||manifest.runKey!==createHash('sha256').update(fs.readFileSync(path.join(stage,'results.json'))).digest('hex'))throw Error('EVIDENCE_SCOPE_MISMATCH');
+    checkEvidence(manifest,policy.scope,site,manifest.runKey);
+    for(const item of manifest.items){
+      if(item.kind!=='trace')continue;
+      const bytes=fs.readFileSync(privatePath.assertPrivatePath(policy.tracePaths?.[item.id]));
+      if(bytes.length!==item.size||bytes.length>50000000||createHash('sha256').update(bytes).digest('hex')!==item.sha256)throw Error('TRACE_CHECKSUM_MISMATCH');
+      item.summary=JSON.parse(execFileSync('python3',['-I',path.join(root,'scripts/phase-trace.py')],{input:bytes,timeout:15000,stdio:['pipe','pipe','ignore']}));
+    }
     env.QA_EVIDENCE_FILE=path.join(stage,'evidence.json');
     fs.writeFileSync(env.QA_EVIDENCE_FILE,JSON.stringify(manifest),{mode:0o600,flag:'wx'});
   }
@@ -124,7 +142,7 @@ try {
   fs.mkdirSync(output, { mode: 0o700 });
   const sha = f => createHash('sha256').update(fs.readFileSync(f)).digest('hex');
   const files = {};
-  for (const file of ['index.html', 'report.pdf']) {
+  for (const file of ['index.html', 'report.pdf',...(premium?['premium-'+lang+'.html','premium-'+lang+'.pdf']:[])]) {
     const source = path.join(stage,'docs',file);
     if (!fs.statSync(source).size) throw Error('Κενό αρχείο παράδοσης: ' + file);
     const target = path.join(output,file);
@@ -133,7 +151,7 @@ try {
     const fd = fs.openSync(target,'r+'); try { fs.fsyncSync(fd); } finally { fs.closeSync(fd); }
     files[file] = sha(target);
   }
-  fs.writeFileSync(path.join(output,'receipt.json'), JSON.stringify({ version:1, scope:policy.scope, scopeDigest, site, run:sha(path.join(stage,'results.json')), files },null,2), {mode:0o600,flag:'wx'});
+  fs.writeFileSync(path.join(output,'receipt.json'), JSON.stringify({ version:1,...(premium?{premiumLanguage:lang}:{}), scope:policy.scope, scopeDigest, site, run:sha(path.join(stage,'results.json')), files },null,2), {mode:0o600,flag:'wx'});
   if (exists(dest)) throw Error('Ο φάκελος παράδοσης υπάρχει ήδη.');
   // Same-filesystem directory rename publishes the completed package in one operation.
   fs.renameSync(output,pending);

@@ -200,7 +200,7 @@ if(process.env.QA_EVIDENCE_FILE){
  evidenceMetadata=manifest.items.map(e=>{
  if(!e||typeof e.id!=='string'||!/^[a-zA-Z0-9_-]{1,100}$/.test(e.id)||ids.has(e.id)||!failures.some(f=>(f.identity||f.name)===e.findingId)||!['screenshot','trace','video'].includes(e.kind)||typeof e.sha256!=='string'||!/^[a-f0-9]{64}$/.test(e.sha256)||!Number.isSafeInteger(e.size)||e.size<=0||e.size>50000000||e.exportStatus!=='private-review-required')throw Error('INVALID_EVIDENCE_METADATA');
  ids.add(e.id);
- return {kind:e.kind,sha256:e.sha256,size:e.size,exportStatus:e.exportStatus};
+ return {...(e.kind==='trace'?{events:Object.values(e.summary||{}).filter(Number.isSafeInteger).reduce((a,b)=>a+b,0)}:{}),kind:e.kind,sha256:e.sha256,size:e.size,exportStatus:e.exportStatus};
  });
 }
 let accessibilityAudits=null;
@@ -266,7 +266,16 @@ if(process.env.QA_RETEST_ROOT){
  retestComparison={baseline:process.env.QA_RETEST_BASELINE||null,current:runKey,rows:prior?compareRevisions(prior,rows):[]};
 }
 const data = { retestComparison, exploratoryFindings, localizationAudits, visualAudits, performanceLab, accessibilityAudits, evidenceMetadata, triageGroups:groupFailures(failures), financialDiscrepancies, competitiveCoverage, schemaVersion: 2, pricing, roadmap: client ? undefined : roadmap, roadmapEvidence: client ? undefined : {commit:'86898411ed69f3494ab2f3f213dedaa76eee570f', run:50445828075, crm:'Τοπικό sandbox CRM και read-only API: επαληθευμένα fixtures, όχι πραγματικός πάροχος'}, runKey, manual, client, coverage, errors: (r.errors || []).map(e => strip(e.message || e.stack || '').slice(0, 500)), history: hist, failures, warns: [...new Set(warns)], repo: process.env.GITHUB_REPOSITORY || '' };
-const json = JSON.stringify(data).replace(/</g, '\\u003c');
+import {scrub} from './lib/phase-privacy.mjs';
+import {renderPremium} from './dashboard/premium-report.mjs';
+const safe=scrub(data);
+if(process.env.QA_PREMIUM_REPORT==='1'&&!privateReport){
+ if(!client)throw Error('Single client required');
+ safe.synthetic=process.env.QA_SYNTHETIC_DEMO==='1';
+ for(const lang of ['el','en'])fs.writeFileSync('docs/premium-'+lang+'.html',renderPremium(safe,lang),{mode:0o600,flag:'wx'});
+ fs.writeFileSync('docs/premium-technical-evidence.json',JSON.stringify(scrub({runKey,client,failures,coverage})),{mode:0o600,flag:'wx'});
+}
+const json = JSON.stringify(safe).replace(/</g, '\\u003c');
 const html = fs.readFileSync('dashboard.template.html', 'utf8').split('__DATA__').join(json);
 if(privateReport){
  fs.mkdirSync(privateReport,{recursive:true,mode:0o700});
@@ -275,7 +284,7 @@ if(privateReport){
  console.log('Private report generated');
  process.exit(0);
 }
-for (const [file, body] of [['docs/index.html', html], ['docs/history.json', JSON.stringify(hist)]]) {
+for (const [file, body] of [['docs/index.html', html], ['docs/history.json', JSON.stringify(scrub(hist))]]) {
   const temp = file + '.' + process.pid + '.tmp';
   try { fs.writeFileSync(temp, body, { flag: 'wx' }); fs.renameSync(temp, file); }
   finally { fs.rmSync(temp, { force: true }); }

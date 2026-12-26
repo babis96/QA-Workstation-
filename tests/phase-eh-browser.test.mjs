@@ -1,0 +1,153 @@
+import test,{before,after} from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import {createHmac} from 'node:crypto';
+import {createShop,shopThemes} from '../fixtures/phase-eh-shops.mjs';
+import {discoverFixture,resolveReadSelector,applyCookieDecision} from '../lib/phase-eh-discovery.mjs';
+import {withReservedRunner} from '../lib/qbe-reserved-runner.mjs';
+import {chromium} from 'playwright';
+import {auditFixture,executeFixtureOrder,dashboardSnapshot,stageDelivery,publishDelivery,runRetest} from '../lib/phase-eh-service.mjs';
+import {checkDeliveryVisual} from '../lib/phase-eh-visual.mjs';
+import storeModule from '../lib/qbe-store.cjs';
+import delivery from '../lib/qbe-delivery.cjs';
+const scope={tenantId:'tenant_a',orderId:'order_a',runId:'run_a'};
+const executablePath=process.env.QA_EH_CHROMIUM||undefined;
+const cases=[{id:'cart',path:'/cart',selector:'#total',business:{expected:{totalMinor:2400,stock:5},
+ uiSelectors:{totalMinor:'#total',stock:'#stock'},apiPath:'/api/quote'}}];
+let root,shop,store,audit,stage,output,oldPolicy;
+function policy(currentScope=scope){
+ const f=path.join(root,'policy.json');
+ fs.writeFileSync(f,JSON.stringify({scope:currentScope,storePath:path.join(root,'state.sqlite'),
+  request:{requests:20,bytes:5000000,costCents:0,freeVerified:true},
+  limits:{requests:10000,bytes:1000000000,active:1}}),{mode:0o600});
+ process.env.QBE_LOCAL_POLICY=f;
+}
+before(async()=>{
+ root=fs.mkdtempSync(path.join(os.tmpdir(),'qa-eh-browser-'));oldPolicy=process.env.QBE_LOCAL_POLICY;
+ policy();store=storeModule.openStore(path.join(root,'state.sqlite'));
+ shop=await createShop(0,{fault:true});
+});
+after(async()=>{
+ await shop?.close();store?.close();
+ if(oldPolicy===undefined)delete process.env.QBE_LOCAL_POLICY;else process.env.QBE_LOCAL_POLICY=oldPolicy;
+ if(root)fs.rmSync(root,{recursive:true,force:true});
+});
+test('F-08 ten controlled storefronts are discovered without per-shop code changes',{timeout:300000},async()=>{
+ assert.equal(shopThemes.length,10);
+ for(let i=0;i<10;i++){
+  const fixture=await createShop(i);
+  try{
+   const r=await discoverFixture(fixture.url,{limit:5,oracles:{product:'Approved product identity'},executablePath});
+   assert.equal(r.platform.platform,shopThemes[i],'platform '+i);
+   assert.equal(r.errors.length,0,'navigation '+i);
+   assert.equal(r.pages.length,5,'pages '+i);
+   assert.ok(r.cases.some(c=>c.id==='product'));
+   assert.ok(r.pages.every(p=>new URL(p.url).origin===new URL(fixture.url).origin));
+   assert.ok(r.pages.every(p=>p.context.automaticConsent===false));
+   assert.ok(fixture.hits.every(h=>['GET','HEAD'].includes(h.method)));
+   if(i===0)await withReservedRunner(fixture.url,async runner=>{
+    const browser=await chromium.launch(executablePath?{executablePath}:{});
+    try{
+     const context=await browser.newContext({serviceWorkers:'block'});await runner.guard(context);
+     const page=await context.newPage();await page.goto(fixture.url);
+     const selector=await resolveReadSelector(page,{primary:'#old-cart',alternatives:['a[data-cart]'],fingerprint:{tag:'a',name:'Cart'}});
+     assert.equal(selector.status,'fallback');assert.equal(selector.executionAuthorized,false);
+     await assert.rejects(applyCookieDecision(page,fixture.url,{selector:'button[data-cookie-reject]',decision:'reject',approved:false}));
+     await applyCookieDecision(page,fixture.url,{selector:'button[data-cookie-reject]',decision:'reject',approved:true});
+     assert.equal(await page.locator('[data-cookie-banner]').count(),0);
+    }finally{await browser.close();}
+   });
+  }finally{await fixture.close();}
+ }
+});
+test('H-03 Chromium Firefox and WebKit execute scoped UI and API checks',{timeout:300000},async()=>{
+ const permission={status:'ACTIVE',expiresAt:new Date(Date.now()+300000).toISOString(),
+  allowedOrigins:[new URL(shop.url).origin],scope,maxPages:10};
+ const result=await executeFixtureOrder({store,target:shop.url,scope,permission,
+  executablePaths:executablePath?{chromium:executablePath}:{},
+  cases});
+ audit=result.audit;assert.equal(result.onboarding.state,'operator_review_required');
+ assert.equal(store.getOnboardingResult(scope).state,'operator_review_required');
+ assert.equal(audit.complete,true);assert.equal(audit.results.length,3);
+ assert.deepEqual(audit.results.map(r=>r.engine),['chromium','firefox','webkit']);
+ assert.ok(audit.results.every(r=>r.status==='unexpected'&&r.findings.length===2&&r.findings.every(f=>f.confirmed)));
+ assert.equal(audit.images.length,3);
+ assert.ok(shop.hits.every(h=>['GET','HEAD'].includes(h.method)));
+});
+test('H-04 dashboard reports measured progress and browser attribution',()=>{
+ const snapshot=dashboardSnapshot(audit);assert.equal(snapshot.percent,100);
+ assert.equal(snapshot.counts.unexpected,3);assert.equal(new Set(snapshot.results.map(r=>r.engine)).size,3);
+});
+test('H-05 bilingual PDF and screenshot package is staged privately',{timeout:300000},async()=>{
+ stage=await stageDelivery(audit,{directory:path.join(root,'order.pending'),site:'Controlled shop',executablePath});
+ output=stage.directory;
+ assert.equal(delivery.inspectPackage(output),stage.digest);
+ for(const lang of ['el','en']){
+  assert.ok(fs.statSync(path.join(output,'premium-'+lang+'.pdf')).size>1000);
+  assert.match(fs.readFileSync(path.join(output,'premium-'+lang+'.html'),'utf8'),/SYNTHETIC DEMO/);
+ }
+ assert.equal(fs.readdirSync(output).filter(n=>n.startsWith('evidence-')).length,3);
+});
+test('H-06 publication requires approval bound to the exact package',()=>{
+ assert.throws(()=>publishDelivery({store,scope,pending:output,destination:path.join(root,'published'),scopeDigest:stage.scopeDigest}),/approval_required/);
+ assert.equal(store.approveDelivery(scope,stage.digest,'operator_a'),true);
+ assert.equal(store.getDeliveryApproval({...scope,tenantId:'other'},stage.digest),null);
+});
+test('H-07 private delivery publishes atomically and completes 20 synthetic orders',{timeout:900000},async t=>{
+ const destination=path.join(root,'published');
+ assert.throws(()=>publishDelivery({store,scope,pending:output,destination,scopeDigest:'0'.repeat(64)}),/SCOPE_MISMATCH/);
+ const result=publishDelivery({store,scope,pending:output,destination,scopeDigest:stage.scopeDigest});
+ output=result.destination;assert.equal(fs.existsSync(stage.directory),false);
+ assert.equal(delivery.inspectPackage(output),stage.digest);
+ assert.throws(()=>publishDelivery({store,scope,pending:output,destination,scopeDigest:stage.scopeDigest}),/DESTINATION/);
+ const started=Date.now();let completed=0;
+ shop.setFault(false);
+ try{
+  for(let i=1;i<=20;i++){
+   const suffix=String(i).padStart(2,'0'),order={tenantId:'tenant_a',orderId:'pilot_'+suffix,runId:'pilot_run_'+suffix};
+   policy(order);
+   assert.equal(store.createFixtureOrder(order),true);
+   store.advanceFixtureOrder(order,'reviewed');
+   const key='0123456789abcdef0123456789abcdef';
+   const raw=JSON.stringify({mode:'fixture',type:'fixture.payment',eventId:'pay_'+suffix,orderId:order.orderId,
+    timestamp:Date.now(),amountCents:9900,currency:'EUR'});
+   assert.equal(store.applyFixturePayment(order,raw,createHmac('sha256',key).update(raw).digest('hex'),key),true);
+   const permission={status:'ACTIVE',expiresAt:new Date(Date.now()+300000).toISOString(),
+    allowedOrigins:[new URL(shop.url).origin],scope:order,maxPages:10};
+   const result=await executeFixtureOrder({store,target:shop.url,scope:order,permission,cases,
+    executablePaths:executablePath?{chromium:executablePath}:{}});
+   assert.ok(result.audit.results.every(r=>r.status==='expected'));
+   const packageInfo=await stageDelivery(result.audit,{directory:path.join(root,'pilot_'+suffix+'.pending'),
+    site:'Controlled shop',executablePath});
+   store.approveDelivery(order,packageInfo.digest,'fixture_operator');
+   const published=publishDelivery({store,scope:order,pending:packageInfo.directory,
+    destination:path.join(root,'pilot_'+suffix+'.delivered'),scopeDigest:packageInfo.scopeDigest});
+   assert.equal(delivery.inspectPackage(published.destination),packageInfo.digest);
+   store.advanceFixtureOrder(order,'fixture-completed');
+   assert.equal(store.getFixturePaymentStatus(order).state,'fixture-completed');completed++;
+  }
+ }finally{policy(scope);shop.setFault(true);}
+ assert.equal(completed,20);t.diagnostic('Synthetic orders '+completed+'/20, elapsed '+(Date.now()-started)+' ms; operator time unmeasured');
+});
+test('H-08 one scoped retest checks fixes after approved delivery',{timeout:300000},async()=>{
+ const nextScope={...scope,runId:'retest_a'};
+ policy(nextScope);shop.setFault(false);
+ const args={store,originalScope:scope,originalDirectory:output,originalDigest:stage.digest,
+  scopeDigest:stage.scopeDigest,retestRun:'retest_a',target:shop.url,cases,
+  permission:{status:'ACTIVE',expiresAt:new Date(Date.now()+300000).toISOString(),
+   allowedOrigins:[new URL(shop.url).origin],scope:nextScope,maxPages:10},
+  executablePaths:executablePath?{chromium:executablePath}:{}};
+ const result=await runRetest(args);
+ assert.ok(result.comparison.every(r=>r.status==='resolved'));
+ assert.ok(result.audit.results.every(r=>r.status==='expected'));
+ await assert.rejects(runRetest(args),/RETEST_ALREADY_USED/);
+ assert.throws(()=>store.claimRetest({...scope,tenantId:'other'},stage.digest,'retest_b',stage.scopeDigest),/not_eligible/);
+});
+test('E-07 actual EL and EN PDFs pass physical page, font and raster checks',{timeout:300000},()=>{
+ for(const lang of ['el','en']){
+  const visual=checkDeliveryVisual(path.join(output,'premium-'+lang+'.pdf'),lang,path.join(root,'visual-'+lang));
+  assert.ok(visual.pages>=1);
+ }
+});

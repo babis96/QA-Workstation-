@@ -10,7 +10,7 @@ export default defineConfig({
   expect: { timeout: 10000 },
   fullyParallel: true,
   reporter: [['html', { open: 'never', outputFolder: runFile('playwright-report') }], ['json', { outputFile: runFile('results.json') }], ['list']],
-  use: { trace: 'retain-on-failure', video: 'retain-on-failure', screenshot: 'only-on-failure' },
+  use: { trace: 'off', video: 'retain-on-failure', screenshot: 'only-on-failure' },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
     { name: 'Firefox', testMatch: ['**/checkout.spec.ts', '**/pricing.spec.ts'], use: { ...devices['Desktop Firefox'] } },

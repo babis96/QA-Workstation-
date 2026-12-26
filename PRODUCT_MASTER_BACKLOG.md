@@ -810,3 +810,15 @@ Next: inspect actual source and tests in each group against canonical acceptance
 - Added `scripts/check-phase-b-d.integration.test.mjs`: signed synthetic order/payment with replay and event-collision checks, review-only onboarding, loopback GET admission, POST blocked before server dispatch, approval-gated private report delivery and cross-tenant delivery rejection through the real exporter.
 - Offline regression: 17/17 passed across the new vertical test and existing onboarding, privacy, production-policy and ECJA security controls. `node scripts/verify-d01-d12.mjs`: 9 checks passed.
 - This is a verified synthetic vertical slice across B/C/D, not completion or release certification of the full phase tables. Platform adapters, complete ECJA case execution, production authorization, physical EL/EN PDFs and consenting-customer pilot remain separate gates.
+
+
+### Unified A–D bootstrap candidate
+- A integrates privacy/export controls, queued cancellation tests, isolated test execution and the opt-in Premium V4 renderer. T119/T120 remain partial for unknown secret forms, complete provenance and all legacy exports.
+- B–D build on checkpoint 266b295: permission, production and privacy policies and one synthetic order-to-delivery fixture. These are partial fixture increments, not full B–D task acceptance or production authorization.
+- This local bootstrap records its actual regression and EL/EN PDF outputs in the run directory. Publication, real customer execution and commercial readiness require separate review.
+
+### Phase E–H local candidate
+
+Decision tests E-01–E-07, F-01–F-08, G-01–G-10 and H-01–H-08 are implemented in the local candidate. Run scripts/phase-eh-certify.mjs for current evidence. The browser suite includes ten controlled storefronts, 20 synthetic orders and a scoped retest. The seeded benchmark uses synthetic faults and healthy controls.
+
+The legacy export register requires review before release. Live customer execution, real payments, commercial terms and public publication remain disabled. Operator labor time requires measurement during an actual pilot. See PHASE_EH_RUNBOOK.md for local operation and limits.
