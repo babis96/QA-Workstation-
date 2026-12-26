@@ -1,0 +1,19 @@
+# Historical decision crosswalk
+
+The pinned source inventory is in `config/product-legacy-sources.json`. The
+generated crosswalk is in `config/product-legacy-crosswalk.json`. It keeps
+workstation TB and competitive TB, REPORT-TB, the two CP streams and launch L
+separate. Planning phases, product phases and FIX scenario aliases have
+separate indexes. An identical number or letter does not establish equivalence.
+
+The report records 114 source-defined entries and 23 reference-only TB entries.
+Links to the 200 current requirements and 92 FIX decisions are textual
+candidates. Multiple possible targets are marked ambiguous. Review original
+acceptance criteria before treating any candidate as an equivalent decision.
+The source definitions and their line numbers are pinned to Git commits and
+checked by SHA-256. Three sources from divergent history have byte-identical
+tracked snapshots, checked against the original hashes.
+
+Run `node scripts/audit-legacy-crosswalk.mjs --check` to validate the report.
+Use `--print` to emit a fresh report for review. The check needs the pinned
+Git history. The standard verification workflow checks out full history.

@@ -25,8 +25,8 @@
       "id": "FIX-001-03",
       "description": "Αντιστοίχισε ξεχωριστά TB, REPORT, CP, L και τις νέες ονομασίες A–H. Μην εξισώνεις το γράμμα μιας φάσης με την παλιά αρίθμηση.",
       "status": "PARTIAL",
-      "evidence": "config/product-traceability.json",
-      "remaining": "Legacy namespaces are distinct. Semantic equivalence remains unverified."
+      "evidence": "config/product-legacy-crosswalk.json",
+      "remaining": "Historical namespace collisions and 23 reference-only TB entries require primary definitions or semantic review. Textual links to current requirements and FIX decisions are candidates."
     },
     {
       "id": "FIX-001-04",

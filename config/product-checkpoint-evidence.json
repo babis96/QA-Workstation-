@@ -55,8 +55,8 @@
       "remaining": "The 200-row register records static symbol, caller and test candidates. 123 rows have a linked caller and test candidate. Per-ID semantic matching and independent execution evidence remain unverified."
     },
     "FIX-001-03": {
-      "evidence": "config/product-traceability.json",
-      "remaining": "Legacy namespaces are distinct. Semantic equivalence remains unverified."
+      "evidence": "config/product-legacy-crosswalk.json",
+      "remaining": "Historical namespace collisions and 23 reference-only TB entries require primary definitions or semantic review. Textual links to current requirements and FIX decisions are candidates."
     },
     "FIX-001-05": {
       "evidence": "lib/ecja-specifications.json",

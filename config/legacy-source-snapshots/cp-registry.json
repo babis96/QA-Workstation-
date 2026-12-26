@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "policy": {
+    "paid": false,
+    "mainWrites": false,
+    "customerData": false
+  },
+  "tasks": [
+    {
+      "id": "CP-001",
+      "title": "Integrated CI acceptance",
+      "acceptance": "All regression and guarded checkout gates pass",
+      "status": "pending"
+    },
+    {
+      "id": "CP-002",
+      "title": "Onboarding discovery",
+      "acceptance": "Unknown fixture shop yields validated selectors and explicit unknowns",
+      "status": "pending"
+    },
+    {
+      "id": "CP-003",
+      "title": "Platform adapters",
+      "acceptance": "WooCommerce Shopify PrestaShop Magento fixture contracts",
+      "status": "pending"
+    },
+    {
+      "id": "CP-004",
+      "title": "API contracts",
+      "acceptance": "OpenAPI negative and authentication sandbox tests",
+      "status": "pending"
+    },
+    {
+      "id": "CP-005",
+      "title": "Payment and email",
+      "acceptance": "Approved sandbox only; no live writes",
+      "status": "pending"
+    },
+    {
+      "id": "CP-006",
+      "title": "Accessibility and performance",
+      "acceptance": "Measured coverage and repeatable fixtures",
+      "status": "completed"
+    },
+    {
+      "id": "CP-007",
+      "title": "Client portal",
+      "acceptance": "Tenant isolation and approval tests",
+      "status": "completed"
+    },
+    {
+      "id": "CP-008",
+      "title": "Competitive benchmark",
+      "acceptance": "Dated sourced feature matrix and reproducible comparisons",
+      "status": "completed"
+    },
+    {
+      "id": "CP-009",
+      "title": "Customer pilot",
+      "acceptance": "Actual consent and developer reproduction; human gate",
+      "status": "pending"
+    }
+  ]
+}
