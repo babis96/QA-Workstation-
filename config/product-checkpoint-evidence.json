@@ -73,11 +73,11 @@
     },
     "FIX-002-04": {
       "evidence": "tests/privacy-boundary.test.mjs",
-      "remaining": "Structured scrubbing tested. Client PDF text now has a fail-closed check before rendering and publication. Remaining active outputs still need individual tests or explicit denial."
+      "remaining": "Structured scrubbing and client HTML/PDF privacy checks are tested in the legacy and current delivery paths. Remaining output routes need individual tests or explicit denial."
     },
     "FIX-002-05": {
       "evidence": "tests/privacy-boundary.test.mjs",
-      "remaining": "Selected privacy boundaries tested. Client PDF text now has a fail-closed check before rendering and publication. Remaining active outputs still need individual tests or explicit denial."
+      "remaining": "Selected privacy boundaries are tested. Actual client PDFs are scanned before staging and publication, including recovery. Remaining active outputs still need individual tests or explicit denial."
     },
     "FIX-002-06": {
       "evidence": "tests/scoped-evidence.test.mjs",
@@ -149,11 +149,11 @@
     },
     "FIX-007-02": {
       "evidence": "tests/helpers/export-privacy-check.mjs",
-      "remaining": "Actual client HTML and PDF, evidence Markdown and triage output now reject the controlled secret canary. Other active export routes still need output-level tests or documented exclusions."
+      "remaining": "Actual client HTML and PDF, evidence Markdown and triage output are checked for a controlled secret canary. The current delivery service also scans staged and published PDF bytes. Other active export routes still need output-level tests or documented exclusions."
     },
     "FIX-007-04": {
       "evidence": "config/phase-eh-export-register.json",
-      "remaining": "Inventory and source hashes are updated. Actual client report, evidence Markdown and triage output are checked for a canary. Client PDF text now has a fail-closed check before rendering and publication. Remaining active outputs still need individual tests or explicit denial."
+      "remaining": "An independent inventory audit checks source hashes, candidate paths and recorded signals. Actual client report, evidence Markdown and triage output are checked for a canary. Remaining active routes still need output-level tests or explicit denial."
     },
     "FIX-007-10": {
       "evidence": "tests/phase-eh-browser.test.mjs",
@@ -177,11 +177,15 @@
     },
     "FIX-006-06": {
       "evidence": "tests/private-render-stage.test.mjs",
-      "remaining": "Client dashboard rendering now requires a private bound stage, with a restricted loopback demo path. Other legacy export routes still require individual output tests or explicit denial."
+      "remaining": "Client dashboard rendering requires a private bound stage. Legacy and current client PDFs are checked before publication. Other export routes still require individual output tests or explicit denial."
     },
     "FIX-005-05": {
       "evidence": "tests/discovery-family-corpus-browser.test.mjs",
       "remaining": "Twenty synthetic orders and their forbidden-effect policy checks are covered. The separate 30-family, 60-page discovery corpus is split by family. Independent source-row acceptance and real installation evidence remain unverified."
+    },
+    "FIX-008-03": {
+      "evidence": "scripts/independent_product_audit.py",
+      "remaining": "The independent audit checks all 200 requirement records, 121 catalog rows, 92 checkpoints and the static export inventory. Per-ID semantic acceptance and output-level verification or explicit denial for every active route remain outstanding."
     }
   },
   "blocked": {

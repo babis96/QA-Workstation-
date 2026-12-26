@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import os
 import re
 import subprocess
 from collections import Counter
@@ -49,6 +50,55 @@ def audit_manifest_pin():
     path = "config/product-mandatory-gates.json"
     pinned = original(PINNED_MANIFEST_COMMIT, path).encode("utf-8")
     verify_manifest_pin((ROOT / path).read_bytes(), pinned)
+
+def audit_export_inventory(root=ROOT):
+    """Independently verify the static writer inventory without certifying output."""
+    register = read_json(root / "config/phase-eh-export-register.json")
+    require(isinstance(register, list), "EXPORT_REGISTER_TYPE")
+    indexed = {}
+    for row in register:
+        require(isinstance(row, dict) and isinstance(row.get("path"), str) and
+                row["path"] not in indexed, "EXPORT_DUPLICATE_OR_INVALID")
+        indexed[row["path"]] = row
+    actual = {}
+    for current, dirs, names in os.walk(root, followlinks=False):
+        directory = Path(current)
+        at_root = directory == root
+        dirs[:] = [d for d in dirs if d not in {".git", "node_modules", "artifacts"}
+                   and (not at_root or d in {"scripts", "dashboard", "lib"})
+                   and not (directory / d).is_symlink()]
+        for name in names:
+            file = directory / name
+            if file.is_symlink() or file.suffix not in {".mjs", ".cjs"} or name.endswith(("test.mjs", "test.cjs")):
+                continue
+            raw = file.read_bytes()
+            source = raw.decode("utf-8")
+            if not re.search(r"writeFile|copyFile|createWriteStream|\.pdf\(|printToPDF", source):
+                continue
+            rel = file.relative_to(root).as_posix()
+            signals = {
+                "scope": bool(re.search(r"scope|tenantId|runKey", source, re.I)),
+                "privacy": bool(re.search(r"scrub|redact|privacy|privatePath|assertPrivatePath", source, re.I)),
+                "approval": bool(re.search(r"requireApproval|approveDelivery|PUBLISH_APPROVED", source, re.I)),
+            }
+            findings = []
+            if not signals["scope"]:
+                findings.append("SCOPE_BINDING_UNCONFIRMED")
+            if not signals["privacy"]:
+                findings.append("PRIVACY_REVIEW_REQUIRED")
+            if not signals["approval"]:
+                findings.append("APPROVAL_BINDING_UNCONFIRMED")
+            guarded = rel in {"scripts/client-report.mjs", "lib/phase-eh-service.mjs"}
+            actual[rel] = {"path": rel, "sha256": sha(raw), "assessment": "static", "signals": signals,
+                           "findings": findings,
+                           "disposition": "guarded-path-review" if guarded else "internal-review-required"}
+    require(set(indexed) == set(actual), "EXPORT_INVENTORY_PATHS")
+    for path, row in actual.items():
+        require(indexed[path] == row, "EXPORT_INVENTORY_ROW_" + path)
+    guarded = sum(r["disposition"] == "guarded-path-review" for r in actual.values())
+    return {"candidates": len(actual), "guardedPathReviews": guarded,
+            "remainingPathReviews": len(actual) - guarded}
+
 
 def audit_sources():
     baseline = read_json(ROOT / "config/product-baseline.json")
@@ -98,7 +148,8 @@ def audit_sources():
     for key, _ in fixes:
         require(read_json(ROOT / ".backlog/tasks" / (key + ".json"))["id"] == key, "TASK_ID_" + key)
     return {"requirements": len(rows), "planningMappings": mapping_count, "catalogRows": len(catalog),
-            "specificationRows": sum(map(len, tables)), "checkpoints": len(fixes)}
+            "specificationRows": sum(map(len, tables)), "checkpoints": len(fixes),
+            "exportInventory": audit_export_inventory()}
 
 
 def verify_tap(text, required):
@@ -192,12 +243,16 @@ def audit_gates(directory, expected_source, expected_manifest, expected_receipt)
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--check-manifest-only", action="store_true")
+    parser.add_argument("--check-export-inventory", action="store_true")
     parser.add_argument("--gate-dir", type=Path)
     parser.add_argument("--expected-source")
     parser.add_argument("--expected-manifest")
     parser.add_argument("--expected-receipt")
     args = parser.parse_args()
     audit_manifest_pin()
+    if args.check_export_inventory:
+        print("INDEPENDENT_EXPORT_INVENTORY " + json.dumps(audit_export_inventory(), sort_keys=True))
+        return
     if args.check_manifest_only:
         print("PINNED_MANDATORY_MANIFEST_VERIFIED " + PINNED_MANIFEST_SHA)
         return

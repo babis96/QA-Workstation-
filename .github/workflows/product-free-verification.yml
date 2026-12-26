@@ -40,13 +40,14 @@ jobs:
           python3 scripts/build-product-checkpoints.py --check
           python3 scripts/audit-product-trace.py --check --verify-sources
           python3 scripts/independent_product_audit.py --check-manifest-only
+          python3 scripts/independent_product_audit.py --check-export-inventory
           node --test tests/implementation-trace.test.mjs
           node scripts/audit-implementation-trace.mjs --check
           node --test tests/legacy-crosswalk.test.mjs
           node --test tests/fixture-retest-matrix-browser.test.mjs
           node --test tests/private-render-stage.test.mjs
           node --test tests/client-artifact-privacy.test.mjs scripts/check-phase-b-d.integration.test.mjs
-          node --test tests/phase-eh.test.mjs
+          node --test tests/phase-eh.test.mjs tests/publication-recovery.test.mjs
           node --test tests/fixture-policy-matrix.test.mjs tests/discovery-family-corpus-browser.test.mjs
           node scripts/audit-legacy-crosswalk.mjs --check
           python3 -m unittest discover -s tests/python -p 'test_*.py'

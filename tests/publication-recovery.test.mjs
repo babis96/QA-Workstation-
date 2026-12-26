@@ -7,12 +7,13 @@ import {createHash} from 'node:crypto';
 import {spawn} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {testDeliveryReviewer} from './helpers/delivery-review.mjs';
+import {fixturePdf} from './helpers/fixture-pdf.mjs';
 import {recoverPublication,reviewDelivery,publishDelivery} from '../lib/phase-eh-service.mjs';
 import storeModule from '../lib/qbe-store.cjs';
 import delivery from '../lib/qbe-delivery.cjs';
 const worker=fileURLToPath(new URL('./helpers/publication-worker.mjs',import.meta.url));
 const sha=b=>createHash('sha256').update(b).digest('hex');
-function setup(t){
+function setup(t,pdfText='Synthetic report'){
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'qa-publication-'));
  const scope={tenantId:'tenant_a',orderId:'order_a',runId:'run_a'};
  const config={scope,database:path.join(dir,'state.sqlite'),pending:path.join(dir,'pending'),
@@ -21,7 +22,8 @@ function setup(t){
  fs.mkdirSync(config.pending);
  const files={};
  for(const n of ['index.html','report.pdf','premium-el.html','premium-el.pdf','premium-en.html','premium-en.pdf']){
-  const bytes=Buffer.from('synthetic '+n);fs.writeFileSync(path.join(config.pending,n),bytes);files[n]=sha(bytes);
+  const bytes=n.endsWith('.pdf')?fixturePdf(pdfText):Buffer.from('synthetic '+n);
+  fs.writeFileSync(path.join(config.pending,n),bytes);files[n]=sha(bytes);
  }
  fs.writeFileSync(path.join(config.pending,'receipt.json'),JSON.stringify({version:1,scope,scopeDigest:config.scopeDigest,premiumLanguages:['el','en'],files}));
  const digest=delivery.inspectPackage(config.pending);
@@ -84,5 +86,16 @@ test('parallel publication has one winner and recovery rejects tampered or ambig
   fs.writeFileSync(path.join(config.destination,'report.pdf'),'tampered');
   assert.throws(()=>recoverPublication({...config,store}),/checksum_mismatch/);
   assert.throws(()=>recoverPublication({...config,scope:{...config.scope,tenantId:'other'},store}),/INTENT_REQUIRED/);
+ }finally{store.close();}
+});
+
+test('approved publication still rejects a PDF containing credentials',t=>{
+ const {config}=setup(t,'Authorization: Bearer CANARY_119');
+ const store=storeModule.openStore(config.database);
+ try{
+  assert.throws(()=>publishDelivery({...config,store}),/CLIENT_ARTIFACT_PRIVACY_REVIEW_REQUIRED/);
+  assert.equal(fs.existsSync(config.pending),true);
+  assert.equal(fs.existsSync(config.destination),false);
+  assert.equal(store.getPublicationIntent(config.scope),null);
  }finally{store.close();}
 });

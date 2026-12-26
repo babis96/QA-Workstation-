@@ -2,8 +2,8 @@
   "version": 1,
   "checkpointCounts": {
     "VERIFIED": 49,
-    "PARTIAL": 33,
-    "OPEN": 3,
+    "PARTIAL": 34,
+    "OPEN": 2,
     "BLOCKED": 7
   },
   "checkpoints": [
@@ -68,14 +68,14 @@
       "description": "T119 — Έλεγξε headers, cookies, nested JSON, κωδικοποιημένες URL, προσωπικά δεδομένα και άγνωστα πεδία με μοναδικούς συνθετικούς δείκτες.",
       "status": "PARTIAL",
       "evidence": "tests/privacy-boundary.test.mjs",
-      "remaining": "Structured scrubbing tested. Client PDF text now has a fail-closed check before rendering and publication. Remaining active outputs still need individual tests or explicit denial."
+      "remaining": "Structured scrubbing and client HTML/PDF privacy checks are tested in the legacy and current delivery paths. Remaining output routes need individual tests or explicit denial."
     },
     {
       "id": "FIX-002-05",
       "description": "T119 — Έλεγξε χωριστά traces, screenshots, logs, clipboard, προσωρινά αρχεία και τελικό PDF. Μπλόκαρε μη ελεγμένες εξόδους.",
       "status": "PARTIAL",
       "evidence": "tests/privacy-boundary.test.mjs",
-      "remaining": "Selected privacy boundaries tested. Client PDF text now has a fail-closed check before rendering and publication. Remaining active outputs still need individual tests or explicit denial."
+      "remaining": "Selected privacy boundaries are tested. Actual client PDFs are scanned before staging and publication, including recovery. Remaining active outputs still need individual tests or explicit denial."
     },
     {
       "id": "FIX-002-06",
@@ -348,7 +348,7 @@
       "description": "Έλεγξε όλες τις 60 διαδρομές του Γ και απέκλεισε όσες δεν έχουν εγκεκριμένη έξοδο.",
       "status": "PARTIAL",
       "evidence": "tests/private-render-stage.test.mjs",
-      "remaining": "Client dashboard rendering now requires a private bound stage, with a restricted loopback demo path. Other legacy export routes still require individual output tests or explicit denial."
+      "remaining": "Client dashboard rendering requires a private bound stage. Legacy and current client PDFs are checked before publication. Other export routes still require individual output tests or explicit denial."
     },
     {
       "id": "FIX-006-07",
@@ -397,7 +397,7 @@
       "description": "**E-02** — Επιλεγμένα μυστικά και μικρό σχήμα metadata. **Κλείσιμο** — Τρέξε το T119 σε κάθε ενεργό exporter με ελεγχόμενα δεδομένα και έλεγξε το παραγόμενο αρχείο.",
       "status": "PARTIAL",
       "evidence": "tests/helpers/export-privacy-check.mjs",
-      "remaining": "Actual client HTML and PDF, evidence Markdown and triage output now reject the controlled secret canary. Other active export routes still need output-level tests or documented exclusions."
+      "remaining": "Actual client HTML and PDF, evidence Markdown and triage output are checked for a controlled secret canary. The current delivery service also scans staged and published PDF bytes. Other active export routes still need output-level tests or documented exclusions."
     },
     {
       "id": "FIX-007-03",
@@ -411,7 +411,7 @@
       "description": "**E-04** — Στατική απογραφή και hashes. **Κλείσιμο** — Κλείσε με δοκιμή ή τεκμηριωμένη εξαίρεση κάθε διαδρομή Γ. Η ενημέρωση hash μόνη της δεν αρκεί.",
       "status": "PARTIAL",
       "evidence": "config/phase-eh-export-register.json",
-      "remaining": "Inventory and source hashes are updated. Actual client report, evidence Markdown and triage output are checked for a canary. Client PDF text now has a fail-closed check before rendering and publication. Remaining active outputs still need individual tests or explicit denial."
+      "remaining": "An independent inventory audit checks source hashes, candidate paths and recorded signals. Actual client report, evidence Markdown and triage output are checked for a canary. Remaining active routes still need output-level tests or explicit denial."
     },
     {
       "id": "FIX-007-05",
@@ -633,9 +633,9 @@
     {
       "id": "FIX-008-03",
       "description": "Επανέλεγξε ανεξάρτητα κάθε αρχικό ID, κάθε γραμμή καταλόγου και κάθε ενεργή έξοδο. Κανένα υποχρεωτικό skip ως επιτυχία.",
-      "status": "OPEN",
-      "evidence": "",
-      "remaining": "Acceptance evidence has not been recorded."
+      "status": "PARTIAL",
+      "evidence": "scripts/independent_product_audit.py",
+      "remaining": "The independent audit checks all 200 requirement records, 121 catalog rows, 92 checkpoints and the static export inventory. Per-ID semantic acceptance and output-level verification or explicit denial for every active route remain outstanding."
     },
     {
       "id": "FIX-008-04",
