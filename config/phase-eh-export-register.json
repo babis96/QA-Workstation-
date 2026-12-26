@@ -201,7 +201,7 @@
   },
   {
     "path": "scripts/build-client-handoff.mjs",
-    "sha256": "6a795b79eb1f4ccd5b000ef1aa186300d9ba0ec46af1f6fc03c27539e27da89c",
+    "sha256": "72d35f6e77a3d8a5b2d10577c19945202aba821dfa1f4299ec001707cf0dcca1",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -215,7 +215,7 @@
   },
   {
     "path": "scripts/build-evidence-report.mjs",
-    "sha256": "9b57a9633ea55098d7d58740d3d59c927f13bbe5525c3b53c67be4a8c0a43989",
+    "sha256": "f48db4b9cdbcab206de0d03d3e2aa7364e72bf1eb15dd4e9584778ea4f80abe9",
     "assessment": "static",
     "signals": {
       "scope": false,
@@ -782,15 +782,14 @@
   },
   {
     "path": "scripts/run-ops-pipeline.mjs",
-    "sha256": "3ed9bb5b9f72c6225c52cd567a0ca142f66bd825c70f0d48e43eefbc71828a42",
+    "sha256": "dbb877004b52f931ae74e5d22b5b4adc8b9029370f66fb5735f022c4ba684e7c",
     "assessment": "static",
     "signals": {
       "scope": true,
-      "privacy": false,
+      "privacy": true,
       "approval": false
     },
     "findings": [
-      "PRIVACY_REVIEW_REQUIRED",
       "APPROVAL_BINDING_UNCONFIRMED"
     ],
     "disposition": "internal-review-required"
@@ -937,16 +936,15 @@
   },
   {
     "path": "triage.mjs",
-    "sha256": "a488666d2d3d3af209bac445a3f9abdd0e28010d8f5c7b39a355db03967c0832",
+    "sha256": "6fc3bd85985947b632bbaab24e25bfebf7969aed4c959f10f53eb5af1a1ddfe5",
     "assessment": "static",
     "signals": {
       "scope": false,
-      "privacy": false,
+      "privacy": true,
       "approval": false
     },
     "findings": [
       "SCOPE_BINDING_UNCONFIRMED",
-      "PRIVACY_REVIEW_REQUIRED",
       "APPROVAL_BINDING_UNCONFIRMED"
     ],
     "disposition": "internal-review-required"

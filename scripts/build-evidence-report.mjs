@@ -17,6 +17,7 @@ try {
 
 let md = '';
 import {decision,read} from '../lib/pipeline-proof.mjs';
+import {publicMarkdownText,publicCount,publicGateId} from '../lib/public-report-text.mjs';
 const summary=read(summaryPath);
 const verdict=decision(summary);
   md = [
@@ -25,12 +26,12 @@ const verdict=decision(summary);
     `- **Commit:** \`${commit}\``,
     `- **Generated:** ${new Date().toISOString()}`,
     `- **Verdict:** **${verdict}**`,
-    `- **Summary:** ${summary.passed ?? 0} PASS / ${summary.skipped ?? 0} SKIP_ENV / ${summary.failed ?? 0} FAIL`,
+    `- **Summary:** ${publicCount(summary.passed)} PASS / ${publicCount(summary.skipped)} SKIP_ENV / ${publicCount(summary.failed)} FAIL`,
     '',
     '| Gate | Check | Status | Mode | Notes |',
     '|---|---|---|---|---|',
     ...(Array.isArray(summary.gates)?summary.gates.filter(Boolean):[]).map(
-      (g) => `| ${g.id} | ${g.name} | ${g.status} | ${g.mode || '-'} | ${g.reason || '-'} |`
+      (g) => `| ${publicGateId(g.id)} | ${publicMarkdownText(g.name)} | ${['PASS','SKIP_ENV','FAIL'].includes(g.status)?g.status:'FAIL'} | ${publicMarkdownText(g.mode)} | ${publicMarkdownText(g.reason)} |`
     ),
     '',
   ].join('\n');

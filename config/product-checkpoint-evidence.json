@@ -26,7 +26,27 @@
     "FIX-006-03": "certifications/PRODUCT-INCREMENT-039.md",
     "FIX-007-05": "certifications/PRODUCT-INCREMENT-041.md",
     "FIX-007-30": "certifications/PRODUCT-INCREMENT-041.md",
-    "FIX-003-11": "certifications/PRODUCT-INCREMENT-042.md"
+    "FIX-003-11": "certifications/PRODUCT-INCREMENT-042.md",
+    "FIX-007-06": "certifications/PRODUCT-INCREMENT-043.md",
+    "FIX-007-07": "certifications/PRODUCT-INCREMENT-043.md",
+    "FIX-007-08": "certifications/PRODUCT-INCREMENT-043.md",
+    "FIX-007-09": "certifications/PRODUCT-INCREMENT-043.md",
+    "FIX-007-11": "certifications/PRODUCT-INCREMENT-043.md",
+    "FIX-007-12": "certifications/PRODUCT-INCREMENT-043.md",
+    "FIX-007-13": "certifications/PRODUCT-INCREMENT-043.md",
+    "FIX-007-14": "certifications/PRODUCT-INCREMENT-043.md",
+    "FIX-007-15": "certifications/PRODUCT-INCREMENT-043.md",
+    "FIX-007-17": "certifications/PRODUCT-INCREMENT-043.md",
+    "FIX-007-18": "certifications/PRODUCT-INCREMENT-043.md",
+    "FIX-007-20": "certifications/PRODUCT-INCREMENT-043.md",
+    "FIX-007-21": "certifications/PRODUCT-INCREMENT-043.md",
+    "FIX-007-22": "certifications/PRODUCT-INCREMENT-043.md",
+    "FIX-007-23": "certifications/PRODUCT-INCREMENT-043.md",
+    "FIX-007-24": "certifications/PRODUCT-INCREMENT-043.md",
+    "FIX-007-26": "certifications/PRODUCT-INCREMENT-043.md",
+    "FIX-007-27": "certifications/PRODUCT-INCREMENT-043.md",
+    "FIX-007-28": "certifications/PRODUCT-INCREMENT-043.md",
+    "FIX-007-31": "certifications/PRODUCT-INCREMENT-043.md"
   },
   "partial": {
     "FIX-001-02": {
@@ -128,6 +148,34 @@
     "FIX-007-33": {
       "evidence": "tests/fixture-retest-recovery.test.mjs",
       "remaining": "Real SIGKILL tests cover claim recovery, completed result replay and refusal to repeat a running job. Actual recipient receipt and the full H-08 browser flow remain unverified."
+    },
+    "FIX-007-02": {
+      "evidence": "tests/helpers/export-privacy-check.mjs",
+      "remaining": "Actual client HTML and PDF, evidence Markdown and triage output now reject the controlled secret canary. Other active export routes still need output-level tests or documented exclusions."
+    },
+    "FIX-007-04": {
+      "evidence": "config/phase-eh-export-register.json",
+      "remaining": "Inventory and source hashes are updated. Actual client report, evidence Markdown and triage output are checked for a canary. Every remaining active route still needs a test or a documented exclusion."
+    },
+    "FIX-007-10": {
+      "evidence": "tests/phase-eh-browser.test.mjs",
+      "remaining": "A controlled checkout stop is tested. Authorized private staging and cleanup evidence remain required."
+    },
+    "FIX-007-16": {
+      "evidence": "tests/helpers/commerce-sandbox-check.mjs",
+      "remaining": "The isolated API exercises SKU and quantity changes, boundaries and price updates. Authorized staging evidence remains required."
+    },
+    "FIX-007-19": {
+      "evidence": "tests/helpers/commerce-sandbox-check.mjs",
+      "remaining": "The isolated API tests SKU, region, carrier, coupon and shipping thresholds. Authorized staging UI and API evidence remain required."
+    },
+    "FIX-007-25": {
+      "evidence": "tests/phase-eh.test.mjs",
+      "remaining": "Signed fixture reviews bind severity, confidence and bilingual impact to the finding and capture. A real independent operator approval remains required."
+    },
+    "FIX-007-32": {
+      "evidence": "tests/phase-eh-browser.test.mjs",
+      "remaining": "Signed test-key approval, rejection, preview binding and recovery are exercised. An actual independent human review remains required."
     }
   },
   "blocked": {

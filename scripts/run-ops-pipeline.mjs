@@ -3,6 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import {scrub} from '../lib/phase-privacy.mjs';
+import {publicMarkdownText} from '../lib/public-report-text.mjs';
 
 const require = createRequire(import.meta.url);
 const repoRoot = fileURLToPath(new URL('..', import.meta.url));
@@ -97,12 +99,12 @@ for (const step of steps) {
   }
 }
 
-const summary = {
+const summary = scrub({
   revision: revision(),
   scope: 'Technical verification only. Skipped capabilities are not certified.',
   timestamp: new Date().toISOString(),
   ...summarizeGates(results),
-};
+});
 if (summary.failed > 0) summary.overallStatus = 'NO-GO';
 else if (summary.skipped > 0) summary.overallStatus = 'INCOMPLETE';
 
@@ -118,7 +120,7 @@ const mdLines = [
   '| Gate | Check | Status | Mode | Duration (ms) | Artifacts | Notes |',
   '|---|---|---|---|---:|---|---|',
   ...summary.gates.map(
-    (g) => `| ${g.id} | ${g.name} | ${g.status} | ${g.mode} | ${g.durationMs} | ${(g.artifacts || []).join(', ') || '-'} | ${g.reason || '-'} |`
+    (g) => `| ${publicMarkdownText(g.id)} | ${publicMarkdownText(g.name)} | ${g.status} | ${publicMarkdownText(g.mode)} | ${g.durationMs} | ${publicMarkdownText((g.artifacts || []).join(', '))} | ${publicMarkdownText(g.reason)} |`
   ),
   '',
 ];

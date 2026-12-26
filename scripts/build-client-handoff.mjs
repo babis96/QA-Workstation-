@@ -32,6 +32,7 @@ try {
 
 const summaryPath = path.join(repoRoot, 'artifacts/pipeline-latest/summary.json');
 import {read,handoff} from '../lib/pipeline-proof.mjs';
+import {publicCount,publicDecision} from '../lib/public-report-text.mjs';
 const summary=read(summaryPath);
 const readiness=read(path.join(repoRoot,'artifacts/tb055-readiness.json'));
 const verdict=handoff(summary,readiness,secretsStatus==='PASS');
@@ -40,13 +41,13 @@ const payload = {
   commit: sha,
   verdict,
   secretsStatus,
-  pipelineStatus: summary.overallStatus,
-  readiness: readiness.readiness,
+  pipelineStatus: publicDecision(summary.overallStatus),
+  readiness: publicDecision(readiness.readiness),
   counts: {
-    passed: summary.passed ?? 0,
-    skipped: summary.skipped ?? 0,
-    failed: summary.failed ?? 0,
-    total: summary.total ?? 0,
+    passed: publicCount(summary.passed),
+    skipped: publicCount(summary.skipped),
+    failed: publicCount(summary.failed),
+    total: publicCount(summary.total),
   },
 };
 
@@ -59,7 +60,7 @@ const md = [
   `- **Generated:** ${payload.generatedAt}`,
   `- **Release Verdict:** **${verdict}**`,
   `- **Secrets Guard:** ${secretsStatus}`,
-  `- **Readiness Gate:** ${readiness.readiness}`,
+  `- **Readiness Gate:** ${payload.readiness}`,
   `- **Pipeline Counts:** ${payload.counts.passed} PASS / ${payload.counts.skipped} SKIP_ENV / ${payload.counts.failed} FAIL`,
   '',
   '## Scope & Caveats',

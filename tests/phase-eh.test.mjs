@@ -9,6 +9,7 @@ import {DatabaseSync} from 'node:sqlite';
 import {findingAssessmentDigest,verifyFindingAssessment} from '../lib/finding-assessment.mjs';
 import {testFindingReviewer} from './helpers/finding-review.mjs';
 import {checkCommerceSandbox} from './helpers/commerce-sandbox-check.mjs';
+import {checkExportPrivacy} from './helpers/export-privacy-check.mjs';
 import storeModule from '../lib/qbe-store.cjs';
 import {canonicalDiscoveryUrl,normalizeDiscoveryFacts,discoveryInventory} from '../lib/fixture-discovery-facts.mjs';
 import {platformSamples} from '../fixtures/platform-benchmark.mjs';
@@ -36,6 +37,7 @@ test('E-01 pinned checkpoint and all 33 decision identifiers',()=>{
  assert.equal(decisions.length,33);assert.equal(new Set(decisions).size,33);
 });
 test('E-02 private trace and public metadata have separate boundaries',()=>{
+ checkExportPrivacy();
  const raw={headers:[{name:'Authorization',value:'Bearer CANARY'}],url:'https://demo.invalid/?access_token=CANARY',password:'CANARY'};
  assert.doesNotMatch(JSON.stringify(scrub(raw)),/CANARY/);
  assert.deepEqual(assertPublicMetadata({caseId:'cart',engine:'chromium',status:'expected'}),{caseId:'cart',engine:'chromium',status:'expected'});

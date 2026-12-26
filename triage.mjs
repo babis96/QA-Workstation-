@@ -1,5 +1,7 @@
 import fs from 'fs';
 import {classifyFailure} from './lib/competitive-triage.mjs';
+import {scrub,cleanText} from './lib/phase-privacy.mjs';
+import {publicCount,publicMarkdownText} from './lib/public-report-text.mjs';
 
 const r = JSON.parse(fs.readFileSync('results.json', 'utf8'));
 const fails = [];
@@ -16,7 +18,8 @@ const walk = s => {
   for (const c of s.suites || []) walk(c);
 };
 for (const s of r.suites || []) walk(s);
-const shown = fails.slice(0, 20);
+// Local output and opted-in analysis share the same redacted observations.
+const shown = scrub(fails.slice(0, 20));
 
 async function ai(items) {
   const key = process.env.ANTHROPIC_API_KEY;
@@ -32,16 +35,16 @@ async function ai(items) {
     });
     const j = await res.json();
     const text = j.content.map(c => c.text || '').join('');
-    return JSON.parse(text.replace(/```json|```/g, '').trim());
+    return scrub(JSON.parse(text.replace(/```json|```/g, '').trim()));
   } catch (e) { console.log('AI triage skipped:', e.message); return null; }
 }
 
 const analysis = await ai(shown);
 const st = r.stats || {};
-let md = `## Αποτέλεσμα QA\n\nΠέρασαν: ${st.expected ?? '?'} · Απέτυχαν: ${st.unexpected ?? fails.filter(f => f.status === 'unexpected').length} · Ασταθή: ${st.flaky ?? 0} · Παραλείφθηκαν: ${st.skipped ?? 0}\n\n`;
+let md = `## Αποτέλεσμα QA\n\nΠέρασαν: ${publicCount(st.expected)} · Απέτυχαν: ${publicCount(st.unexpected ?? fails.filter(f => f.status === 'unexpected').length)} · Ασταθή: ${publicCount(st.flaky)} · Παραλείφθηκαν: ${publicCount(st.skipped)}\n\n`;
 shown.forEach((f, i) => {
   const a = analysis?.find(x => x.index === i);
-  md += `### ${f.status === 'flaky' ? '⚠️ Ασταθές' : '❌ Αποτυχία'}: ${f.title} (${f.project})\n`;
+  md += `### ${f.status === 'flaky' ? '⚠️ Ασταθές' : '❌ Αποτυχία'}: ${publicMarkdownText(f.title)} (${publicMarkdownText(f.project)})\n`;
   const local=classifyFailure(f);
   md += 'Offline υπόθεση: '+local.category+' · '+local.severity+' · '+local.reason+' (μη επιβεβαιωμένη)\n\n';
   if (a) {
@@ -49,11 +52,11 @@ shown.forEach((f, i) => {
     if (a.steps?.length) md += a.steps.map((s, n) => `${n + 1}. ${s}`).join('\n') + '\n\n';
     md += `Αναμενόμενο: ${a.expected}\nΠραγματικό: ${a.actual}\nΥπόδειξη: ${a.hint}\n\n`;
   }
-  md += '```\n' + f.err + '\n```\n';
+  md += '```\n' + cleanText(f.err).replace(/```/g,'[REDACTED]') + '\n```\n';
 });
 if (warns.length) {
   md += '\n### ⚠️ Προειδοποιήσεις (δεν μετρούν ως αποτυχία)\n';
-  for (const w of [...new Map(warns.map(w => [w.title + w.text, w])).values()]) md += `- ${w.title} (${w.project}): ${w.text}\n`;
+  for (const w of [...new Map(warns.map(w => [w.title + w.text, w])).values()]) md += `- ${publicMarkdownText(w.title)} (${publicMarkdownText(w.project)}): ${publicMarkdownText(w.text)}\n`;
 }
 if (fails.length > shown.length) md += `\n...και ${fails.length - shown.length} ακόμα.\n`;
 md += '\nΒίντεο, screenshots και trace: δες το artifact "playwright-report" στο run.\n';
