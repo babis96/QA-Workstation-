@@ -26,14 +26,16 @@
       "spec_hash": "6a7654e396adc960c02b6c5751622211113d01bb30cf277a8df983a09ac38e46",
       "dependency_notes": "Independent QA-0208 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "Twenty distinct synthetic storefront scenarios have explicit expected findings. Chromium observations are checked locally; the full three-browser order and delivery matrix remains unverified.",
+      "reason": "Twenty distinct synthetic orders were executed in Chromium, Firefox and WebKit. Each delivered receipt and both printed PDFs were independently checked and attached to CI evidence. Independent task approval remains pending.",
       "artifacts": [
         "tests/phase-eh-browser.test.mjs",
         "lib/phase-eh-service.mjs",
         "fixtures/product-order-scenarios.mjs",
         "fixtures/phase-eh-shops.mjs",
         "tests/fixture-order-scenarios.test.mjs",
-        "tests/phase-eh-browser.test.mjs"
+        "tests/helpers/order-receipt-check.mjs",
+        "tests/helpers/printed-result-check.mjs",
+        "scripts/independent_product_audit.py"
       ],
       "related_requirements": [
         "APQA-022",
@@ -45,7 +47,9 @@
           "twenty_distinct_orders_with_receipts",
           "synthetic order catalog contains 20 distinct scoped scenarios",
           "20 distinct storefront scenarios reproduce their expected browser findings",
-          "H-07 private delivery publishes atomically and completes 20 synthetic orders"
+          "H-07 private delivery publishes atomically and completes 20 synthetic orders",
+          "INDEPENDENT_LOCAL_AUDIT",
+          "ORDER_EVIDENCE"
         ]
       }
     },

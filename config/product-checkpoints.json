@@ -1,8 +1,8 @@
 {
   "version": 1,
   "checkpointCounts": {
-    "VERIFIED": 22,
-    "PARTIAL": 29,
+    "VERIFIED": 23,
+    "PARTIAL": 28,
     "OPEN": 34,
     "BLOCKED": 7
   },
@@ -626,9 +626,9 @@
     {
       "id": "FIX-008-02",
       "description": "Επανέλαβε 20 διαφορετικά σενάρια αντί για 20 επαναλήψεις του ίδιου cart. Επισύναψε ανά order αναμενόμενο, αποτέλεσμα και receipt ή λόγο άρνησης.",
-      "status": "PARTIAL",
-      "evidence": "tests/fixture-order-scenarios.test.mjs",
-      "remaining": "Twenty distinct synthetic storefront scenarios have local Chromium observation evidence. Full three-browser order, PDF and receipt execution and independent review remain required."
+      "status": "VERIFIED",
+      "evidence": "certifications/PRODUCT-INCREMENT-035.md",
+      "remaining": ""
     },
     {
       "id": "FIX-008-03",

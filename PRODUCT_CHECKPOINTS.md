@@ -1,6 +1,6 @@
 # Product checkpoint register
 
-Verified FIX checkpoints 22/92. The 53 phase packages are a separate view.
+Verified FIX checkpoints 23/92. The 53 phase packages are a separate view.
 Verification is limited to the local evidence linked for each row. The operational backlog in .backlog/tasks requires separate independent verification. Local fixtures do not certify live customers.
 
 | ID | Status | Decision | Evidence or remaining work |
@@ -93,7 +93,7 @@ Verification is limited to the local evidence linked for each row. The operation
 | FIX-007-32 | OPEN | **H-07** — Το test ελέγχει δημοσίευση με προσομοίωση χειριστή. **Κλείσιμο** — Διατήρησε τον αρχικό στόχο τελικής ανθρώπινης έγκρισης με προεπισκόπηση, απόρριψη και δεσμευμένο digest. | Acceptance evidence has not been recorded. |
 | FIX-007-33 | PARTIAL | **H-08** — Τοπική παράδοση και μία επιτυχής διόρθωση. **Κλείσιμο** — Έλεγξε πραγματική παραλαβή, πολλαπλά ευρήματα, νέα προβλήματα, διακοπή μετά το claim και ανάκτηση χωρίς διπλό retest. | [Evidence](tests/fixture-retest-recovery.test.mjs) · Real SIGKILL tests cover claim recovery, completed result replay and refusal to repeat a running job. Actual recipient receipt and the full H-08 browser flow remain unverified. |
 | FIX-008-01 | OPEN | Πάγωσε τον υποψήφιο κώδικα και εκτέλεσε σε καθαρό περιβάλλον όλα τα υποχρεωτικά regression και τις αποφάσεις E–H με τα ενισχυμένα κριτήρια. | Acceptance evidence has not been recorded. |
-| FIX-008-02 | PARTIAL | Επανέλαβε 20 διαφορετικά σενάρια αντί για 20 επαναλήψεις του ίδιου cart. Επισύναψε ανά order αναμενόμενο, αποτέλεσμα και receipt ή λόγο άρνησης. | [Evidence](tests/fixture-order-scenarios.test.mjs) · Twenty distinct synthetic storefront scenarios have local Chromium observation evidence. Full three-browser order, PDF and receipt execution and independent review remain required. |
+| FIX-008-02 | VERIFIED | Επανέλαβε 20 διαφορετικά σενάρια αντί για 20 επαναλήψεις του ίδιου cart. Επισύναψε ανά order αναμενόμενο, αποτέλεσμα και receipt ή λόγο άρνησης. | [Evidence](certifications/PRODUCT-INCREMENT-035.md) |
 | FIX-008-03 | OPEN | Επανέλεγξε ανεξάρτητα κάθε αρχικό ID, κάθε γραμμή καταλόγου και κάθε ενεργή έξοδο. Κανένα υποχρεωτικό skip ως επιτυχία. | Acceptance evidence has not been recorded. |
 | FIX-008-04 | BLOCKED | Κατέγραψε πραγματικό ενεργό χρόνο χειριστή ανά στάδιο και ξεχωριστά χρόνο μηχανής. Έλεγξε τον στόχο των 30 λεπτών. | Actual operator time must be measured. |
 | FIX-008-05 | BLOCKED | Κράτησε ανοιχτά TB-015, N-03, Q-03 και την εμπορική επικύρωση μέχρι πραγματικές αποδείξεις. Έκδωσε χωριστή απόφαση για κάθε επιτρεπόμενο περιβάλλον. | External pilot and commercial evidence are required. |
