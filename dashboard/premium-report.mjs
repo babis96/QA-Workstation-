@@ -174,8 +174,8 @@ export function renderPremium(data,lang='en'){
    ).join('')+'</tbody></table>':empty();
   const failures=data.resultModel.entries.filter(r=>r.reason&&['failed','blocked'].includes(r.status));
   const reasons=failures.length?'<div id="result-reasons">'+h(L('Recorded failure reasons','Καταγεγραμμένες αιτίες αποτυχίας'))+
-   table([L('Case ID','Κωδικός δοκιμής'),L('Attempt','Προσπάθεια'),L('Profile','Προφίλ'),L('Source','Πηγή'),L('Reason','Αιτία')],
-    failures.map(r=>[r.caseId,r.attempt,r.profile,r.source,r.reason]),[1])+'</div>':'';
+   failures.map(r=>'<div class="result-reason"><p><strong style="white-space:nowrap;overflow-wrap:normal">'+esc(r.reason)+'</strong></p>'+
+    P([r.caseId,r.attempt,r.profile,r.source].join(' · '))+'</div>').join('')+'</div>':'';
   sections.find(s=>s.id==='appendix').body+='<div id="result-model">'+h(L('Execution records','Καταγραφές εκτέλεσης'))+
    records+h(L('Results by case and attempt','Αποτελέσματα ανά δοκιμή και προσπάθεια'))+details+reasons+'</div>';
  }

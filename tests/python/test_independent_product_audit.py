@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.independent_product_audit import verify_tap, order_evidence
+from scripts.independent_product_audit import verify_tap, order_evidence, verify_manifest_pin
 
 
 def tap(names):
@@ -12,6 +12,15 @@ def tap(names):
 
 
 class IndependentAuditTests(unittest.TestCase):
+    def test_pinned_manifest_rejects_modified_and_replaced_inputs(self):
+        from pathlib import Path
+        raw = Path("config/product-mandatory-gates.json").read_bytes()
+        verify_manifest_pin(raw, raw)
+        with self.assertRaises(ValueError):
+            verify_manifest_pin(raw + b" ", raw)
+        with self.assertRaises(ValueError):
+            verify_manifest_pin(raw + b" ", raw + b" ")
+
     def test_valid_individual_results(self):
         self.assertEqual(verify_tap(tap(["first", "second"]), ["second", "first"]), ["first", "second"])
 

@@ -11,6 +11,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ID = re.compile(r"(?:QBE|APQA|UEA|ECJA|RIE)-\d{3}\Z")
 HEX = re.compile(r"[a-f0-9]{64}\Z")
+PINNED_MANIFEST_COMMIT = "ead91e5fd182e96b58b082add2eb71a6798c7ec4"
+PINNED_MANIFEST_SHA = "5a447511f3de0fb1a427eda8fc7d940769c6bd6e2c66ffd40674e50404538584"
 SUITE = re.compile(r"(?:tests|scripts)/(?:[A-Za-z0-9._-]+/)*[A-Za-z0-9._-]+\.test\.(?:mjs|cjs)\Z")
 
 
@@ -37,6 +39,16 @@ def columns(line):
         return []
     return [x.strip() for x in line[1:-1].split("|")]
 
+
+def verify_manifest_pin(current, pinned):
+    require(sha(pinned) == PINNED_MANIFEST_SHA, "HISTORICAL_MANIFEST_HASH")
+    require(current == pinned, "MANDATORY_MANIFEST_CHANGED")
+
+
+def audit_manifest_pin():
+    path = "config/product-mandatory-gates.json"
+    pinned = original(PINNED_MANIFEST_COMMIT, path).encode("utf-8")
+    verify_manifest_pin((ROOT / path).read_bytes(), pinned)
 
 def audit_sources():
     baseline = read_json(ROOT / "config/product-baseline.json")
@@ -167,10 +179,16 @@ def audit_gates(directory, expected_source, expected_manifest):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--gate-dir", type=Path, required=True)
-    parser.add_argument("--expected-source", required=True)
-    parser.add_argument("--expected-manifest", required=True)
+    parser.add_argument("--check-manifest-only", action="store_true")
+    parser.add_argument("--gate-dir", type=Path)
+    parser.add_argument("--expected-source")
+    parser.add_argument("--expected-manifest")
     args = parser.parse_args()
+    audit_manifest_pin()
+    if args.check_manifest_only:
+        print("PINNED_MANDATORY_MANIFEST_VERIFIED " + PINNED_MANIFEST_SHA)
+        return
+    require(args.gate_dir and args.expected_source and args.expected_manifest, "MISSING_GATE_ARGUMENTS")
     sources = audit_sources()
     gates = audit_gates(args.gate_dir, args.expected_source, args.expected_manifest)
     for order in gates.pop("orders"):

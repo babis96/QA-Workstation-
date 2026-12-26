@@ -77,7 +77,9 @@ test('legacy dashboard and bilingual PDF retain the same result model and manual
    checkPrintedResults(layout,model,lang);
    const text=layout.replace(/\s+/g,'');
    assert.ok(text.includes(model.digest),'PDF must retain the model digest for '+lang);
-   assert.ok(text.includes('REPORTED_CART_SUBTOTAL')&&text.includes('REPORTED_CART_QUANTITY'));
+   const raw=execFileSync('pdftotext',['-raw',file,'-'],{encoding:'utf8'}).replace(/\s+/g,'');
+   assert.ok(raw.includes('REPORTED_CART_SUBTOTAL')&&raw.includes('REPORTED_CART_QUANTITY'),
+    'Printed causes missing for '+lang+' '+raw.slice(-2500));
    for(const id of new Set(model.entries.map(r=>r.caseId)))
     assert.ok(text.includes(id),'PDF must retain the full case ID '+id+' in '+lang);
    assert.match(layout,/^\s*legacy\s+1\s+2\s+0\s+0\s+0\s+0\s*$/m,'PDF counts must match the model for '+lang);
