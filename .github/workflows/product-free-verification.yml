@@ -51,37 +51,6 @@ jobs:
           node scripts/verify-product-gates.mjs "$manifest" "$source" "$RUNNER_TEMP/qa-product-gates"
           python3 scripts/independent_product_audit.py --gate-dir "$RUNNER_TEMP/qa-product-gates" --expected-source "$source" --expected-manifest "$manifest"
           node -e 'const r=require(process.env.RUNNER_TEMP+"/qa-product-gates/receipt.json"); console.log(JSON.stringify({scope:r.scope,manifestSha:r.manifestSha,sourceSha:r.sourceSha,reports:r.reports},null,2))'
-      - name: Prepare review submission in runner
-        run: |
-          python3 - <<'PY'
-          import json, subprocess, tempfile
-          from pathlib import Path
-          p=Path(".backlog/tasks/QA-0206.json")
-          review_path=Path(".backlog/reviews/FIX-006.json")
-          review=json.loads(review_path.read_text())
-          item=review["tasks"]["FIX-006-03"]
-          item["reason"]="Fixture and legacy reports preserve reported financial and business assertion causes. The bilingual printed report and dashboard retain the reason for each failed attempt. Unknown errors remain unclassified. Independent task approval remains pending."
-          item["artifacts"]=list(dict.fromkeys(item["artifacts"]+["lib/legacy-failure-cause.cjs","lib/legacy-result-model.cjs","dashboard.mjs","dashboard/report-intelligence.mjs","dashboard/premium-report.mjs","dashboard.template.html","tests/qa-result-model.test.cjs","tests/result-model-rendering.test.mjs"]))
-          item["checks"]["AC1"]=list(dict.fromkeys(item["checks"]["AC1"]+["legacy retries and manual findings keep their actual scope","legacy dashboard and bilingual PDF retain the same result model and manual scope"]))
-          def command(*args):
-              return subprocess.check_output(["python3",".backlog/backlog.py","--root",".",*map(str,args)],text=True)
-          def rev():
-              return json.loads(p.read_text())["revision"]
-          command("reopen","QA-0206","--rev",rev(),"--actor","codex","--reason","Review the tested legacy failure cause reporting and bilingual output.")
-          review_path.write_text(json.dumps(review,indent=2,ensure_ascii=False)+"\n")
-          task=json.loads(p.read_text())
-          task["limits"]["attempts"]+=1
-          with tempfile.NamedTemporaryFile(mode="w",suffix=".json") as f:
-              json.dump(task,f,ensure_ascii=False)
-              f.flush()
-              command("amend","QA-0206","--rev",rev(),"--actor","codex","--reason","Permit one further evidence review. Acceptance and independent verification remain unchanged.","--file",f.name)
-          command("next","--capability",3,"--actions","read,edit,test")
-          claimed=json.loads(command("claim","QA-0206","--rev",rev(),"--actor","codex","--capability",3,"--actions","read,edit,test","--seconds",600))
-          command("submit","QA-0206","--rev",rev(),"--actor","codex","--token",claimed["lease"]["token"])
-          command("lint")
-          print("QA_PREPARED_TASK "+json.dumps(json.loads(p.read_text()),ensure_ascii=True,separators=(",",":")))
-          
-          PY
       - name: Show failing test diagnostics
         if: failure()
         shell: bash

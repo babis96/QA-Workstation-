@@ -7,7 +7,7 @@
   "title": "Review FIX-006 contracts",
   "outcome": "Independently review the contracts and requirement crosswalk for FIX-006.",
   "status": "awaiting_verification",
-  "revision": 66,
+  "revision": 70,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -52,7 +52,7 @@
   ],
   "limits": {
     "minutes": 60,
-    "attempts": 19,
+    "attempts": 20,
     "max_spend_minor": 0,
     "currency": "EUR"
   },
@@ -463,6 +463,30 @@
     },
     {
       "at": 1798308273,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798311435,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Review the tested legacy failure cause reporting and bilingual output."
+    },
+    {
+      "at": 1798311435,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Permit one further evidence review. Acceptance and independent verification remain unchanged. | before=fb5f6bf6b30f5a72646d1dd807c88b40b28ba9228823c80b8e886dc5fd292040 after=454a76224584c65662ef22ccd53ad88366992936d0d19ece993dc4f32b92fe1c"
+    },
+    {
+      "at": 1798311436,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798311436,
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"

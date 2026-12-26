@@ -1,8 +1,8 @@
 {
   "version": 1,
   "checkpointCounts": {
-    "VERIFIED": 23,
-    "PARTIAL": 28,
+    "VERIFIED": 24,
+    "PARTIAL": 27,
     "OPEN": 34,
     "BLOCKED": 7
   },
@@ -325,9 +325,9 @@
     {
       "id": "FIX-006-03",
       "description": "Διατήρησε πραγματική αιτία αποτυχίας αντί του γενικού selector visibility mismatch σε οικονομικά και άλλα ευρήματα.",
-      "status": "PARTIAL",
-      "evidence": "tests/qbe-evidence-provenance.test.cjs",
-      "remaining": "Fixture receipts independently check financial and business cause, source and confidence. Other report sources and full browser verification remain pending."
+      "status": "VERIFIED",
+      "evidence": "certifications/PRODUCT-INCREMENT-039.md",
+      "remaining": ""
     },
     {
       "id": "FIX-006-04",

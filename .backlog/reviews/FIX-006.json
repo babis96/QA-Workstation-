@@ -80,14 +80,22 @@
       "spec_hash": "9b997b852da3cd360a0b668865e6311bba3016a2ad8ba03e51589b46851768f4",
       "dependency_notes": "Review gate QA-0206 precedes the checkpoint. Reuse the related requirement implementation and its independently reviewed evidence; no separate duplicate execution.",
       "disposition": "ready",
-      "reason": "Fixture receipts retain and independently reconstruct financial and business causes, their source and confidence. Other report sources and the full browser gate remain unverified.",
+      "reason": "Fixture and legacy reports preserve reported financial and business assertion causes. The bilingual printed report and dashboard retain the reason for each failed attempt. Unknown errors remain unclassified. Independent task approval remains pending.",
       "artifacts": [
         "lib/fixture-outcomes.mjs",
         "lib/phase-eh-service.mjs",
         "tests/fixture-outcomes.test.mjs",
         "tests/fixture-retest-chromium.test.mjs",
         "lib/qbe-evidence-provenance.cjs",
-        "tests/qbe-evidence-provenance.test.cjs"
+        "tests/qbe-evidence-provenance.test.cjs",
+        "lib/legacy-failure-cause.cjs",
+        "lib/legacy-result-model.cjs",
+        "dashboard.mjs",
+        "dashboard/report-intelligence.mjs",
+        "dashboard/premium-report.mjs",
+        "dashboard.template.html",
+        "tests/qa-result-model.test.cjs",
+        "tests/result-model-rendering.test.mjs"
       ],
       "related_requirements": [
         "RIE-007",
@@ -101,7 +109,9 @@
         "AC1": [
           "observed financial and business causes retain their source and confidence",
           "failure classification preserves capture selector and invalid rule causes",
-          "fixture retest compares actual Chromium observations and leaves missing engines unverified"
+          "fixture retest compares actual Chromium observations and leaves missing engines unverified",
+          "legacy retries and manual findings keep their actual scope",
+          "legacy dashboard and bilingual PDF retain the same result model and manual scope"
         ]
       }
     },

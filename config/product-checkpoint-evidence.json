@@ -22,7 +22,8 @@
     "FIX-006-07": "tests/premium-financial-report.test.mjs",
     "FIX-006-01": "certifications/PRODUCT-INCREMENT-031.md",
     "FIX-006-02": "certifications/PRODUCT-INCREMENT-033.md",
-    "FIX-008-02": "certifications/PRODUCT-INCREMENT-035.md"
+    "FIX-008-02": "certifications/PRODUCT-INCREMENT-035.md",
+    "FIX-006-03": "certifications/PRODUCT-INCREMENT-039.md"
   },
   "partial": {
     "FIX-001-02": {
@@ -104,10 +105,6 @@
     "FIX-005-02": {
       "evidence": "lib/fixture-resource-grants.mjs",
       "remaining": "Fixture rejects staging and production. Separate authorized adapters remain."
-    },
-    "FIX-006-03": {
-      "evidence": "tests/qbe-evidence-provenance.test.cjs",
-      "remaining": "Fixture receipts independently check financial and business cause, source and confidence. Other report sources and full browser verification remain pending."
     },
     "FIX-006-11": {
       "evidence": "tests/fixture-retest-findings.test.mjs",

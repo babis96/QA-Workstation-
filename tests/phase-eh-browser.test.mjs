@@ -11,6 +11,7 @@ import {execFileSync} from 'node:child_process';
 import {checkPrintedResults} from './helpers/printed-result-check.mjs';
 import {verifyPrintedCaptures} from './helpers/pdf-capture-check.mjs';
 import {checkOrderReceipt} from './helpers/order-receipt-check.mjs';
+import {checkPrintedFindings} from './helpers/printed-finding-check.mjs';
 import {createShop,shopThemes} from '../fixtures/phase-eh-shops.mjs';
 import {discoverFixture,resolveReadSelector,applyCookieDecision} from '../lib/phase-eh-discovery.mjs';
 import {withReservedRunner} from '../lib/qbe-reserved-runner.mjs';
@@ -132,6 +133,8 @@ test('H-05 bilingual PDF and screenshot package is staged privately',{timeout:30
   checkPrintedResults(raw,receipt.resultModel,lang);
   const matches=await verifyPrintedCaptures({pdf:path.join(output,'premium-'+lang+'.pdf'),directory:output,provenance,executablePath});
   assert.equal(matches.length,new Set(provenance.map(c=>c.sha256)).size);
+  const printedFindings=execFileSync('pdftotext',['-raw',path.join(output,'premium-'+lang+'.pdf'),'-'],{encoding:'utf8',maxBuffer:24*1024*1024});
+  checkPrintedFindings({raw:printedFindings,html,audit,provenance,lang});
   const printed=raw.replace(/\s+/g,'');
   assert.ok(printed.includes(receipt.resultModel.digest));
   for(const entry of receipt.resultModel.entries)for(const value of [entry.caseId,entry.profile,entry.source]){
