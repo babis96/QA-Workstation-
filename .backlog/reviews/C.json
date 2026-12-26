@@ -1,0 +1,550 @@
+{
+  "phase": "C",
+  "unresolved": [],
+  "tasks": {
+    "APQA-008": {
+      "spec_hash": "2ea5c4cf82a2c8148f466cef852cbf5ee946e6ffe16a8d0494c556cfa7e68566",
+      "dependency_notes": "Prerequisites: QA-0103, APQA-003. Cart and checkout require explicit action classification, authorized sandbox and cleanup. Existing journey helpers do not establish live permission.",
+      "disposition": "ready",
+      "reason": "Cart and checkout require explicit action classification, authorized sandbox and cleanup. Existing journey helpers do not establish live permission.",
+      "artifacts": [
+        "lib/competitive-journeys.mjs",
+        "lib/qbe-execution-gateway.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "APQA-008 scoped Cart eligibility"
+        ],
+        "AC2": [
+          "Merchant confirms no reservation, messages or recovery automation; missing fact blocks"
+        ]
+      }
+    },
+    "APQA-009": {
+      "spec_hash": "5c6bee177bf2efb2f302453f32ad92ad3e4f5d254e4e7f3615fdc4861c7511cd",
+      "dependency_notes": "Prerequisites: QA-0103, APQA-008. Cart and checkout require explicit action classification, authorized sandbox and cleanup. Existing journey helpers do not establish live permission.",
+      "disposition": "ready",
+      "reason": "Cart and checkout require explicit action classification, authorized sandbox and cleanup. Existing journey helpers do not establish live permission.",
+      "artifacts": [
+        "lib/competitive-journeys.mjs",
+        "lib/qbe-execution-gateway.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "APQA-009 scoped Cart execution"
+        ],
+        "AC2": [
+          "One approved SKU, quantity <=2 unless stricter grant; verify deltas; no uncertain retries"
+        ]
+      }
+    },
+    "APQA-010": {
+      "spec_hash": "35109adac2ef901d26357e1fd21872b238c8731e13e5bda701d252257ad68fbd",
+      "dependency_notes": "Prerequisites: QA-0103, APQA-009. Cart and checkout require explicit action classification, authorized sandbox and cleanup. Existing journey helpers do not establish live permission.",
+      "disposition": "ready",
+      "reason": "Cart and checkout require explicit action classification, authorized sandbox and cleanup. Existing journey helpers do not establish live permission.",
+      "artifacts": [
+        "lib/competitive-journeys.mjs",
+        "lib/qbe-execution-gateway.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "APQA-010 scoped Cart cleanup"
+        ],
+        "AC2": [
+          "Only approved removal of test cart; failed cleanup incident and stop"
+        ]
+      }
+    },
+    "APQA-011": {
+      "spec_hash": "852b19b7d95a3c4436b706233abaf8d7b90bd355a983ad1a1f736d9be09437da",
+      "dependency_notes": "Prerequisites: QA-0103, APQA-003. Cart and checkout require explicit action classification, authorized sandbox and cleanup. Existing journey helpers do not establish live permission.",
+      "disposition": "ready",
+      "reason": "Cart and checkout require explicit action classification, authorized sandbox and cleanup. Existing journey helpers do not establish live permission.",
+      "artifacts": [
+        "lib/competitive-journeys.mjs",
+        "lib/qbe-execution-gateway.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "APQA-011 scoped Checkout eligibility"
+        ],
+        "AC2": [
+          "Merchant confirms no holds or intents; hosted checkout denied unless approved"
+        ]
+      }
+    },
+    "APQA-012": {
+      "spec_hash": "f894a029beb304501b73a815ce60ee54c8b84ef1b5398a5de407e3660787d319",
+      "dependency_notes": "Prerequisites: QA-0103, APQA-011. Cart and checkout require explicit action classification, authorized sandbox and cleanup. Existing journey helpers do not establish live permission.",
+      "disposition": "ready",
+      "reason": "Cart and checkout require explicit action classification, authorized sandbox and cleanup. Existing journey helpers do not establish live permission.",
+      "artifacts": [
+        "lib/competitive-journeys.mjs",
+        "lib/qbe-execution-gateway.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "APQA-012 scoped Checkout boundary"
+        ],
+        "AC2": [
+          "No identity/address/card entry, submit, payment intent or actual order; negative fixtures"
+        ]
+      }
+    },
+    "APQA-013": {
+      "spec_hash": "7f33d6fb76c8fea6544fd8f79ec169bb7b3b480e6ff7c0b0cfc02a2567b1fdbb",
+      "dependency_notes": "Prerequisites: QA-0103, APQA-005. Read-only API mapping must reject unapproved methods and origins; fixture grants are the current reuse point.",
+      "disposition": "ready",
+      "reason": "Read-only API mapping must reject unapproved methods and origins; fixture grants are the current reuse point.",
+      "artifacts": [
+        "lib/qbe-execution-gateway.mjs",
+        "lib/fixture-resource-grants.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "APQA-013 scoped API read policy"
+        ],
+        "AC2": [
+          "Approved GET/HEAD contract and schema; reject customer data and unknown endpoints"
+        ]
+      }
+    },
+    "APQA-019": {
+      "spec_hash": "74a66cf9ec73954940d5267dd3869fc06f1420df6cf72a9719e7fd8cfdba75e2",
+      "dependency_notes": "Prerequisites: QA-0103, APQA-006. The planner retains case IDs and blocked dependencies. Verify selection, compilation and execution receipts together.",
+      "disposition": "ready",
+      "reason": "The planner retains case IDs and blocked dependencies. Verify selection, compilation and execution receipts together.",
+      "artifacts": [
+        "lib/qbe-execution-plan.mjs",
+        "tests/ecja-batches.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "APQA-019 scoped Coverage compiler"
+        ],
+        "AC2": [
+          "121 rows, production/staging/local distinction; blocked denominator preserved"
+        ]
+      }
+    },
+    "ECJA-009": {
+      "spec_hash": "3088791285dfd37d8535e319896c205612bfd92f5080132bdd742a89b2b38654",
+      "dependency_notes": "Prerequisites: QA-0103, UEA-015. The planner retains case IDs and blocked dependencies. Verify selection, compilation and execution receipts together.",
+      "disposition": "ready",
+      "reason": "The planner retains case IDs and blocked dependencies. Verify selection, compilation and execution receipts together.",
+      "artifacts": [
+        "lib/qbe-execution-plan.mjs",
+        "tests/ecja-batches.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "ECJA-009 scoped Journey planner"
+        ],
+        "AC2": [
+          "Deterministic selection within caps; report every excluded or blocked case"
+        ]
+      }
+    },
+    "ECJA-010": {
+      "spec_hash": "d221161ec6d1c303d11ab910642653a7c07504b33380045e82de6412386e6d14",
+      "dependency_notes": "Prerequisites: QA-0103, UEA-016. T013 is the sole registered local case. Verify runner authorization, errors and report propagation.",
+      "disposition": "ready",
+      "reason": "T013 is the sole registered local case. Verify runner authorization, errors and report propagation.",
+      "artifacts": [
+        "lib/phase-eh-service.mjs",
+        "tests/ecja-t013.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "ECJA-010 scoped Execution"
+        ],
+        "AC2": [
+          "Existing Playwright suites, isolated contexts, bounded concurrency and kill switch; no live order"
+        ]
+      }
+    },
+    "ECJA-011": {
+      "spec_hash": "ec4b29e00ffc6d2dee79a7b32444147e339ec4f0791084e1699ec76252299d83",
+      "dependency_notes": "Prerequisites: QA-0103, UEA-019. Reuse pinned expected values and integer arithmetic. Check independent UI/API observations and state transitions.",
+      "disposition": "ready",
+      "reason": "Reuse pinned expected values and integer arithmetic. Check independent UI/API observations and state transitions.",
+      "artifacts": [
+        "lib/fixture-business-oracle.mjs",
+        "lib/competitive-finance.mjs",
+        "fixtures/business-oracles.json"
+      ],
+      "checks": {
+        "AC1": [
+          "ECJA-011 scoped Financial oracle"
+        ],
+        "AC2": [
+          "Use existing pricing regression; inject one-cent errors at 49.99/50/50.01 and detect all"
+        ]
+      }
+    },
+    "ECJA-012": {
+      "spec_hash": "2cde43d095c1eef3e5e8925b20a4a0d4783677dc94cd1cd6098be60ba07127bb",
+      "dependency_notes": "Prerequisites: QA-0103, UEA-022. Three engines and four viewports are local coverage. Record unavailable combinations.",
+      "disposition": "ready",
+      "reason": "Three engines and four viewports are local coverage. Record unavailable combinations.",
+      "artifacts": [
+        "lib/fixture-viewports.mjs",
+        "tests/phase-eh-browser.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "ECJA-012 scoped Cross-browser"
+        ],
+        "AC2": [
+          "Run same approved journey Chromium Firefox WebKit; preserve engine and emulation attribution"
+        ]
+      }
+    },
+    "ECJA-013": {
+      "spec_hash": "39a8bdda2af34df7fc9e69a4eaf356b1e2f9274de189da2ca01ab2ebfd4e46f9",
+      "dependency_notes": "Prerequisites: QA-0103, RIE-005. Reuse scoped captures and redaction. Expand provenance and privacy checks to every evidence type.",
+      "disposition": "ready",
+      "reason": "Reuse scoped captures and redaction. Expand provenance and privacy checks to every evidence type.",
+      "artifacts": [
+        "lib/scoped-evidence.mjs",
+        "tests/scoped-evidence.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "ECJA-013 scoped Evidence"
+        ],
+        "AC2": [
+          "Repeat suspected bug twice in fresh contexts; redact PII; stable fingerprint and SHA receipt"
+        ]
+      }
+    },
+    "QBE-048": {
+      "spec_hash": "5f17bc277a8d19d461a87048bbbb25622739abb3d35464175113e59a79541d1e",
+      "dependency_notes": "Prerequisites: QA-0103, QBE-003. Reuse atomic reservations and stop state. Verify tenant limits, retries and restart.",
+      "disposition": "ready",
+      "reason": "Reuse atomic reservations and stop state. Verify tenant limits, retries and restart.",
+      "artifacts": [
+        "lib/qbe-store.cjs",
+        "lib/qbe-reserved-runner.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-048 scoped Queue with per-tenant limits, retries and kill switch"
+        ],
+        "AC2": [
+          "Positive fixture plus deliberately failing negative fixture; evidence recorded"
+        ]
+      }
+    },
+    "QBE-049": {
+      "spec_hash": "e61320518ff84d81a949d4e0a0130d0e06f04996cb8637ab7da7198b1dca8ab7",
+      "dependency_notes": "Prerequisites: QA-0103, UEA-021. Existing test reuse is fixture-only. Verify GET/HEAD policy and reject other methods.",
+      "disposition": "ready",
+      "reason": "Existing test reuse is fixture-only. Verify GET/HEAD policy and reject other methods.",
+      "artifacts": [
+        "scripts/qbe-execute-fixture.mjs",
+        "lib/qbe-execution-plan.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-049 scoped Reuse existing Playwright suites and API GET/HEAD contracts"
+        ],
+        "AC2": [
+          "Schema validation, replay and failure-path test; no external side effects"
+        ]
+      }
+    },
+    "QBE-050": {
+      "spec_hash": "427a1f3f77f8a84b661b2549514e78d979d347265d86dbebef7b63e269688375",
+      "dependency_notes": "Prerequisites: QA-0103, UEA-022. The planner retains case IDs and blocked dependencies. Verify selection, compilation and execution receipts together.",
+      "disposition": "ready",
+      "reason": "The planner retains case IDs and blocked dependencies. Verify selection, compilation and execution receipts together.",
+      "artifacts": [
+        "lib/qbe-execution-plan.mjs",
+        "tests/ecja-batches.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-050 scoped Risk-based test selection and coverage manifest"
+        ],
+        "AC2": [
+          "Operator review of measured output and documented blocked cases"
+        ]
+      }
+    },
+    "QBE-051": {
+      "spec_hash": "e981e47742f2cba8f2494618a0ddcdd91dee252b7e9d22fd67253193fa68c7bb",
+      "dependency_notes": "Prerequisites: QA-0103, UEA-019. Reuse pinned expected values and integer arithmetic. Check independent UI/API observations and state transitions.",
+      "disposition": "ready",
+      "reason": "Reuse pinned expected values and integer arithmetic. Check independent UI/API observations and state transitions.",
+      "artifacts": [
+        "lib/fixture-business-oracle.mjs",
+        "lib/competitive-finance.mjs",
+        "fixtures/business-oracles.json"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-051 scoped Financial oracle using integer cents and approved rules"
+        ],
+        "AC2": [
+          "Positive fixture plus deliberately failing negative fixture; evidence recorded"
+        ]
+      }
+    },
+    "QBE-052": {
+      "spec_hash": "9bd3c5e3b14a4ce385c0d844f7ccd8bc3b64371de247d1422854b9b098f57f78",
+      "dependency_notes": "Prerequisites: QA-0103, ECJA-012. Three engines and four viewports are local coverage. Record unavailable combinations.",
+      "disposition": "ready",
+      "reason": "Three engines and four viewports are local coverage. Record unavailable combinations.",
+      "artifacts": [
+        "lib/fixture-viewports.mjs",
+        "tests/phase-eh-browser.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-052 scoped Cross-browser matrix and reproducibility checks"
+        ],
+        "AC2": [
+          "Schema validation, replay and failure-path test; no external side effects"
+        ]
+      }
+    },
+    "QBE-053": {
+      "spec_hash": "d0208a3c59f49eec75fdc18ae24f45796fded3d2e8bf601b4ba528900ce5bff9",
+      "dependency_notes": "Prerequisites: QA-0103, APQA-003. Synthetic payment checks exist. Real payment and CRM actions require separate authorization.",
+      "disposition": "ready",
+      "reason": "Synthetic payment checks exist. Real payment and CRM actions require separate authorization.",
+      "artifacts": [
+        "lib/qbe-order-fixture.cjs",
+        "tests/qbe-payment-plan.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-053 scoped Sandbox-only payment and CRM tests unless separately authorized"
+        ],
+        "AC2": [
+          "Operator review of measured output and documented blocked cases"
+        ]
+      }
+    },
+    "QBE-054": {
+      "spec_hash": "1c1bd650f7461fb64b9ddeb8b0017ef1540eb36afb3279a0cb3732c7dcb3ec39",
+      "dependency_notes": "Prerequisites: QA-0103, RIE-006. Reuse scoped captures and redaction. Expand provenance and privacy checks to every evidence type.",
+      "disposition": "ready",
+      "reason": "Reuse scoped captures and redaction. Expand provenance and privacy checks to every evidence type.",
+      "artifacts": [
+        "lib/scoped-evidence.mjs",
+        "tests/scoped-evidence.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-054 scoped Evidence sanitization and finding confidence"
+        ],
+        "AC2": [
+          "Positive fixture plus deliberately failing negative fixture; evidence recorded"
+        ]
+      }
+    },
+    "UEA-014": {
+      "spec_hash": "101ed37e7735a2ea30f840ee205c146236f692d2538b76f5e5ce3a7875ef167e",
+      "dependency_notes": "Prerequisites: QA-0103, UEA-003. Discovery and controlled themes are reuse candidates. Check independent benchmark labels and injected faults.",
+      "disposition": "ready",
+      "reason": "Discovery and controlled themes are reuse candidates. Check independent benchmark labels and injected faults.",
+      "artifacts": [
+        "lib/phase-eh-discovery.mjs",
+        "tests/phase-eh-browser.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "UEA-014 scoped Read-only discovery"
+        ],
+        "AC2": [
+          "Bounded observed links only; no guessed endpoints; stop on challenge"
+        ]
+      }
+    },
+    "UEA-015": {
+      "spec_hash": "34ee01c1b5bfe72cdcdb304b03222e37be021e274dffca335167c851409a2a0d",
+      "dependency_notes": "Prerequisites: QA-0103, UEA-010. The planner retains case IDs and blocked dependencies. Verify selection, compilation and execution receipts together.",
+      "disposition": "ready",
+      "reason": "The planner retains case IDs and blocked dependencies. Verify selection, compilation and execution receipts together.",
+      "artifacts": [
+        "lib/qbe-execution-plan.mjs",
+        "tests/ecja-batches.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "UEA-015 scoped Journey planner"
+        ],
+        "AC2": [
+          "Rank eligible paths and cap 3 journeys/30 pages/5 products"
+        ]
+      }
+    },
+    "UEA-016": {
+      "spec_hash": "c1d973eff24ec68ef20c3dafd8b282f82911b29b6f04eb5f8471ba1b2efacc92",
+      "dependency_notes": "Prerequisites: QA-0103, UEA-012. Cart and checkout require explicit action classification, authorized sandbox and cleanup. Existing journey helpers do not establish live permission.",
+      "disposition": "ready",
+      "reason": "Cart and checkout require explicit action classification, authorized sandbox and cleanup. Existing journey helpers do not establish live permission.",
+      "artifacts": [
+        "lib/competitive-journeys.mjs",
+        "lib/qbe-execution-gateway.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "UEA-016 scoped Action executor"
+        ],
+        "AC2": [
+          "Pre/postconditions and side-effect classes; local negative fixture for forbidden action"
+        ]
+      }
+    },
+    "UEA-017": {
+      "spec_hash": "20b24d10a36221467b29718fdbc7f5d14178fa5dc09f3f2467c0db6e70734c93",
+      "dependency_notes": "Prerequisites: QA-0103, UEA-016. Reuse pinned expected values and integer arithmetic. Check independent UI/API observations and state transitions.",
+      "disposition": "ready",
+      "reason": "Reuse pinned expected values and integer arithmetic. Check independent UI/API observations and state transitions.",
+      "artifacts": [
+        "lib/fixture-business-oracle.mjs",
+        "lib/competitive-finance.mjs",
+        "fixtures/business-oracles.json"
+      ],
+      "checks": {
+        "AC1": [
+          "UEA-017 scoped State oracle"
+        ],
+        "AC2": [
+          "Verify cart deltas and identity independently of toast"
+        ]
+      }
+    },
+    "UEA-019": {
+      "spec_hash": "bb8490dcb50a7a358419a07eab6f02c71b00163947e39d99cbc12ae1eb1dc27f",
+      "dependency_notes": "Prerequisites: QA-0103, UEA-018. Reuse pinned expected values and integer arithmetic. Check independent UI/API observations and state transitions.",
+      "disposition": "ready",
+      "reason": "Reuse pinned expected values and integer arithmetic. Check independent UI/API observations and state transitions.",
+      "artifacts": [
+        "lib/fixture-business-oracle.mjs",
+        "lib/competitive-finance.mjs",
+        "fixtures/business-oracles.json"
+      ],
+      "checks": {
+        "AC1": [
+          "UEA-019 scoped Money oracle"
+        ],
+        "AC2": [
+          "Integer minor units; test tax, discounts, rounding and thresholds"
+        ]
+      }
+    },
+    "UEA-020": {
+      "spec_hash": "8b623ec462919e13b2fee942326110f7bc89064eb3cb9528433dd17675b25f23",
+      "dependency_notes": "Prerequisites: QA-0103, APQA-013. Read-only API mapping must reject unapproved methods and origins; fixture grants are the current reuse point.",
+      "disposition": "ready",
+      "reason": "Read-only API mapping must reject unapproved methods and origins; fixture grants are the current reuse point.",
+      "artifacts": [
+        "lib/qbe-execution-gateway.mjs",
+        "lib/fixture-resource-grants.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "UEA-020 scoped API contract mapper"
+        ],
+        "AC2": [
+          "Only explicitly approved endpoint/schema; no endpoint guessing"
+        ]
+      }
+    },
+    "UEA-021": {
+      "spec_hash": "b3f0bddf747c239b974d2f1cacbd52eeeae800e7410ae62a9633d1a1f93d4126",
+      "dependency_notes": "Prerequisites: QA-0103, UEA-017. The planner retains case IDs and blocked dependencies. Verify selection, compilation and execution receipts together.",
+      "disposition": "ready",
+      "reason": "The planner retains case IDs and blocked dependencies. Verify selection, compilation and execution receipts together.",
+      "artifacts": [
+        "lib/qbe-execution-plan.mjs",
+        "tests/ecja-batches.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "UEA-021 scoped Test compiler"
+        ],
+        "AC2": [
+          "121 IDs mapped to requirements; no silent omission"
+        ]
+      }
+    },
+    "UEA-022": {
+      "spec_hash": "dcc7ae873e679124ba11654de8179710e16d6cfc2a2e1b0f12f6bf300a5570c8",
+      "dependency_notes": "Prerequisites: QA-0103, UEA-021. The planner retains case IDs and blocked dependencies. Verify selection, compilation and execution receipts together.",
+      "disposition": "ready",
+      "reason": "The planner retains case IDs and blocked dependencies. Verify selection, compilation and execution receipts together.",
+      "artifacts": [
+        "lib/qbe-execution-plan.mjs",
+        "tests/ecja-batches.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "UEA-022 scoped Coverage planner"
+        ],
+        "AC2": [
+          "Risk-based browser/viewport matrix and explicit blocked denominator"
+        ]
+      }
+    },
+    "UEA-034": {
+      "spec_hash": "9fc30a2902bed86141d47daabc24a3cae5a1a3e2e46a7704dcf7e3d8f1153c08",
+      "dependency_notes": "Prerequisites: QA-0103, RIE-005. Reuse scoped captures and redaction. Expand provenance and privacy checks to every evidence type.",
+      "disposition": "ready",
+      "reason": "Reuse scoped captures and redaction. Expand provenance and privacy checks to every evidence type.",
+      "artifacts": [
+        "lib/scoped-evidence.mjs",
+        "tests/scoped-evidence.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "UEA-034 scoped Evidence integration"
+        ],
+        "AC2": [
+          "Existing client-report; preserve selector provenance and blocked cases"
+        ]
+      }
+    },
+    "UEA-035": {
+      "spec_hash": "c24867844e168bec0a620440e59abd0e32d4dcddab21148259310dc5dbc65e28",
+      "dependency_notes": "Prerequisites: QA-0103, UEA-031. Discovery and controlled themes are reuse candidates. Check independent benchmark labels and injected faults.",
+      "disposition": "ready",
+      "reason": "Discovery and controlled themes are reuse candidates. Check independent benchmark labels and injected faults.",
+      "artifacts": [
+        "lib/phase-eh-discovery.mjs",
+        "tests/phase-eh-browser.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "UEA-035 scoped Benchmark corpus"
+        ],
+        "AC2": [
+          "30 independent fixture/theme families; split by family, no leakage"
+        ]
+      }
+    },
+    "UEA-036": {
+      "spec_hash": "44b4b49f65fed85532ea3e51dbc95b0db31ea83f65c6ab90094fe985a0836a61",
+      "dependency_notes": "Prerequisites: QA-0103, UEA-035. Discovery and controlled themes are reuse candidates. Check independent benchmark labels and injected faults.",
+      "disposition": "ready",
+      "reason": "Discovery and controlled themes are reuse candidates. Check independent benchmark labels and injected faults.",
+      "artifacts": [
+        "lib/phase-eh-discovery.mjs",
+        "tests/phase-eh-browser.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "UEA-036 scoped Fault injection"
+        ],
+        "AC2": [
+          "Hidden duplicate, stale locator, false toast, wrong price, destructive decoy"
+        ]
+      }
+    }
+  }
+}

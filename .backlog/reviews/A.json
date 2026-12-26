@@ -1,0 +1,394 @@
+{
+  "phase": "A",
+  "unresolved": [],
+  "tasks": {
+    "APQA-001": {
+      "spec_hash": "24e9d8b1eaa2929d7cc063635690d66ac77d7225c993bd078e9dd72fb43267cd",
+      "dependency_notes": "Separate fixture and live policy; reuse QBE-003 architecture before enabling any runner.",
+      "disposition": "ready",
+      "reason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "artifacts": [
+        "lib/qbe-execution-gateway.mjs",
+        "lib/fixture-resource-grants.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "policy_separation"
+        ],
+        "AC2": [
+          "deny_unknown_environment"
+        ]
+      }
+    },
+    "APQA-005": {
+      "spec_hash": "699db9fae9f065ed6e2843b58f2926542840511392a4a1d0f846bcac40115bae",
+      "dependency_notes": "Depends on UEA-003 network boundary. Fixture guards do not establish production DNS controls.",
+      "disposition": "ready",
+      "reason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "artifacts": [
+        "lib/qbe-execution-gateway.mjs",
+        "lib/fixture-resource-grants.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "readonly_egress"
+        ],
+        "AC2": [
+          "redirect_frame_worker_denial"
+        ]
+      }
+    },
+    "APQA-006": {
+      "spec_hash": "cbf56bbab214ae35ad1ce4a17144027a48317b222d3e10e864bfcbd2146ee1bb",
+      "dependency_notes": "Depends on APQA-003 scope. Explicit action classification must reject ambiguous controls.",
+      "disposition": "ready",
+      "reason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "artifacts": [
+        "lib/fixture-resource-grants.mjs",
+        "lib/phase-eh-service.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "action_classification"
+        ],
+        "AC2": [
+          "reject_buy_now_and_submit_decoys"
+        ]
+      }
+    },
+    "APQA-007": {
+      "spec_hash": "5f342dfb06a446b98249d8993054f4a67dce5017bfef5ac3d7d8a3aef27a557a",
+      "dependency_notes": "Depends on APQA-005; browser contexts require tenant isolation and no retained credentials.",
+      "disposition": "ready",
+      "reason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "artifacts": [
+        "lib/qbe-reserved-runner.mjs",
+        "lib/phase-eh-service.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "browser_context_isolation"
+        ],
+        "AC2": [
+          "fresh_context_no_stored_credentials"
+        ]
+      }
+    },
+    "APQA-014": {
+      "spec_hash": "e504eaf2439e81f72291d338af1bcf65bec5f2f8c29a442a7f4acc63c439b887",
+      "dependency_notes": "Depends on APQA-005; reuse the shared browser budget and cancellation guards.",
+      "disposition": "ready",
+      "reason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "artifacts": [
+        "lib/fixture-batch-budget.mjs",
+        "lib/qbe-reserved-runner.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "traffic_governor"
+        ],
+        "AC2": [
+          "stop_on_401_403_429"
+        ]
+      }
+    },
+    "APQA-015": {
+      "spec_hash": "0a84d0e41b0798259b97eb07fbaecd9f8febc844d54f94eefa9efe69cfd1adcc",
+      "dependency_notes": "Depends on APQA-007. Existing redaction tests cover selected fields; retention requires separate checks.",
+      "disposition": "ready",
+      "reason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "artifacts": [
+        "lib/phase-privacy.mjs",
+        "lib/scoped-evidence.mjs",
+        "tests/privacy-boundary.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "privacy_telemetry"
+        ],
+        "AC2": [
+          "redaction_consent_retention_boundaries"
+        ]
+      }
+    },
+    "APQA-021": {
+      "spec_hash": "5b4ed38adf45e8bf8404d8b6a6703d0bbb6921bcca8ee4b744261c1d0985b573",
+      "dependency_notes": "Depends on APQA-014. Stop and quarantine can be tested locally; an agreed notification channel and human review remain external.",
+      "disposition": "ready",
+      "reason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "artifacts": [
+        "lib/qbe-store.cjs",
+        "lib/qbe-delivery.cjs"
+      ],
+      "checks": {
+        "AC1": [
+          "incident_response"
+        ],
+        "AC2": [
+          "kill_quarantine_and_reviewed_notification"
+        ]
+      }
+    },
+    "APQA-022": {
+      "spec_hash": "766f9677283c9b1bb59aae7be513e35d1bedfa5b97d282b8d97171bdbc55476c",
+      "dependency_notes": "Depends on APQA-021. Existing synthetic orders are relevant; adversarial forbidden-effect assertions require review.",
+      "disposition": "ready",
+      "reason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "artifacts": [
+        "tests/phase-eh-browser.test.mjs",
+        "lib/phase-eh-service.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "synthetic_benchmark"
+        ],
+        "AC2": [
+          "twenty_orders_and_forbidden_effects"
+        ]
+      }
+    },
+    "ECJA-021": {
+      "spec_hash": "ecea9e43c78635f3f52810f271e0ca5bfadf819ffb667cd9250d983500db2ca6",
+      "dependency_notes": "Depends on ECJA-020 and all prior release gates. Release and operator rollback require authorization.",
+      "disposition": "blocked",
+      "reason": "Depends on ECJA-020 and all prior release gates. Release and operator rollback require authorization.",
+      "artifacts": [],
+      "checks": {
+        "AC1": [],
+        "AC2": []
+      }
+    },
+    "QBE-001": {
+      "spec_hash": "07a87b1fa9c81e1eaf6d576c00895de1264ed1ac52203deb3157f9558873d825",
+      "dependency_notes": "Baseline and traceability already inventory source commits. Verify overlaps against the original interfaces.",
+      "disposition": "ready",
+      "reason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "artifacts": [
+        "config/product-baseline.json",
+        "config/product-traceability.json",
+        "scripts/audit-product-trace.py"
+      ],
+      "checks": {
+        "AC1": [
+          "inventory_source_interfaces"
+        ],
+        "AC2": [
+          "inventory_duplicate_rejection"
+        ]
+      }
+    },
+    "QBE-003": {
+      "spec_hash": "ee5cd4ac15f6e83d39f4c63c4a38e98b2c64f2d59e8583f24dc30b1d4b8d59af",
+      "dependency_notes": "Depends on QBE-001 inventory. Architecture must identify trust boundaries and local-first failure modes.",
+      "disposition": "ready",
+      "reason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "artifacts": [
+        "lib/qbe-execution-gateway.mjs",
+        "lib/qbe-store.cjs"
+      ],
+      "checks": {
+        "AC1": [
+          "local_first_threat_model"
+        ],
+        "AC2": [
+          "operator_review_of_threats"
+        ]
+      }
+    },
+    "QBE-004": {
+      "spec_hash": "c9aac80b1380ef1538c9a17b0b3ece2ee6380e05a59e92b1d84f1bd2dad1af07",
+      "dependency_notes": "Depends on QBE-003. Reuse scoped SQLite migration and restore tests.",
+      "disposition": "ready",
+      "reason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "artifacts": [
+        "lib/qbe-store.cjs",
+        "lib/qbe-sqlite-recovery.cjs",
+        "tests/sqlite-recovery.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "tenant_data_model"
+        ],
+        "AC2": [
+          "migration_and_tenant_isolation"
+        ]
+      }
+    },
+    "QBE-005": {
+      "spec_hash": "36844b185fee50c3404fb52b9f0b30f594f1fa6ad2403acabdc273ba0d250c0c",
+      "dependency_notes": "Depends on QBE-003. Shared limits and zero-spend reservations must cover failure and replay.",
+      "disposition": "ready",
+      "reason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "artifacts": [
+        "lib/fixture-batch-budget.mjs",
+        "lib/qbe-reserved-runner.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "zero_spend_capacity"
+        ],
+        "AC2": [
+          "budget_replay_and_failure"
+        ]
+      }
+    },
+    "QBE-069": {
+      "spec_hash": "7617680bdbafb56c3f1c535a2736a0db0701982e84e5a7b1abe6424b30c58ac6",
+      "dependency_notes": "Depends on UEA-003. Privacy and scope checks exist; network boundary attacks require separate adversarial fixtures.",
+      "disposition": "ready",
+      "reason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "artifacts": [
+        "tests/privacy-boundary.test.mjs",
+        "tests/scoped-evidence.test.mjs",
+        "lib/qbe-execution-gateway.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "adversarial_boundaries"
+        ],
+        "AC2": [
+          "privacy_tenant_ssrf_denial"
+        ]
+      }
+    },
+    "QBE-070": {
+      "spec_hash": "4ff70737053b4f2eb2b44554705b9025f914ec5b6392d886e59a65faca196c6d",
+      "dependency_notes": "Depends on QBE-004. SQLite restore and publication crash tests overlap; operator drill evidence remains.",
+      "disposition": "ready",
+      "reason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "artifacts": [
+        "lib/qbe-sqlite-recovery.cjs",
+        "tests/sqlite-recovery.test.mjs",
+        "tests/publication-recovery.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "crash_recovery_drill"
+        ],
+        "AC2": [
+          "operator_restore_review"
+        ]
+      }
+    },
+    "RIE-001": {
+      "spec_hash": "98c7c9784b068cc412cfeff2c4ab35ddec2a438b994b526cdef8be8a2ff2e7f1",
+      "dependency_notes": "Depends on QBE-001. Pin report source blobs and record existing golden tests.",
+      "disposition": "ready",
+      "reason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "artifacts": [
+        "config/phase-eh-baseline.json",
+        "config/product-baseline.json"
+      ],
+      "checks": {
+        "AC1": [
+          "report_source_baseline"
+        ],
+        "AC2": [
+          "four_blobs_and_golden_inventory"
+        ]
+      }
+    },
+    "RIE-029": {
+      "spec_hash": "ee3c07582609a680cd5842f1f94c47f08bf6581608a794f750b2f57408adb235",
+      "dependency_notes": "Depends on RIE-006. Review HTML escaping, PDF content and secret-bearing links.",
+      "disposition": "ready",
+      "reason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "artifacts": [
+        "dashboard/privacy-guard.mjs",
+        "dashboard/premium-report.mjs",
+        "tests/privacy-boundary.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "report_security"
+        ],
+        "AC2": [
+          "escape_and_external_link_denial"
+        ]
+      }
+    },
+    "RIE-039": {
+      "spec_hash": "4e88847c09e201f5ed2f1ce4dbcc8819b284ea262c88fc7cfa25c6f95b111c6f",
+      "dependency_notes": "Depends on QBE-025. Retention and deletion require an agreed policy and minimal receipt specification.",
+      "disposition": "blocked",
+      "reason": "Depends on QBE-025. Retention and deletion require an agreed policy and minimal receipt specification.",
+      "artifacts": [],
+      "checks": {
+        "AC1": [],
+        "AC2": []
+      }
+    },
+    "UEA-001": {
+      "spec_hash": "2592fed112f81e770ebe8865555024308488fe364c897c537bde89184ffe09fe",
+      "dependency_notes": "Depends on QBE-001. Snapshot discovery, preflight and scaffold behavior without changing outputs.",
+      "disposition": "ready",
+      "reason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "artifacts": [
+        "lib/phase-eh-discovery.mjs",
+        "config/product-baseline.json"
+      ],
+      "checks": {
+        "AC1": [
+          "discovery_baseline"
+        ],
+        "AC2": [
+          "snapshot_todo_and_regression"
+        ]
+      }
+    },
+    "UEA-002": {
+      "spec_hash": "a922266d44ba1d0c1c51cb3c2865b85403ad8a8e41addf7320792ff6cf28a32c",
+      "dependency_notes": "Depends on APQA-001. Reuse policy scope, environment and budget validation.",
+      "disposition": "ready",
+      "reason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "artifacts": [
+        "lib/qbe-execution-gateway.mjs",
+        "lib/fixture-resource-grants.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "versioned_policy_model"
+        ],
+        "AC2": [
+          "deny_unknown_policy_actions"
+        ]
+      }
+    },
+    "UEA-003": {
+      "spec_hash": "304ba1c9a990020de0a37d3ba8944860ae994d78ba07fa2218389e1437a077b9",
+      "dependency_notes": "Depends on UEA-002. Loopback fixture guards cover a subset; production DNS and redirect controls need tests.",
+      "disposition": "ready",
+      "reason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "artifacts": [
+        "lib/qbe-execution-gateway.mjs",
+        "lib/qbe-reserved-runner.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "network_boundary"
+        ],
+        "AC2": [
+          "dns_redirect_private_subresource_denial"
+        ]
+      }
+    },
+    "UEA-037": {
+      "spec_hash": "be679e3f162643ee752e02adddcb39bf6cb2cede572bb5b284e4d1d9b761c57d",
+      "dependency_notes": "Depends on UEA-003. Shared request and byte budgets exist; CPU, memory and elapsed-time caps remain.",
+      "disposition": "ready",
+      "reason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "artifacts": [
+        "lib/fixture-batch-budget.mjs",
+        "lib/qbe-reserved-runner.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "resource_budget"
+        ],
+        "AC2": [
+          "cancel_and_zero_paid_usage"
+        ]
+      }
+    }
+  }
+}

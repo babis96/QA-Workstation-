@@ -1,0 +1,112 @@
+{
+  "group": "001",
+  "unresolved": [],
+  "tasks": {
+    "FIX-001-01": {
+      "spec_hash": "0c8d5063fbc3ed855718f92a13b30590b2637b4839c910d9065112e820dfc073",
+      "dependency_notes": "QA-0201 must be independently verified before assignment. Reuse source inventory and avoid duplicate work.",
+      "disposition": "ready",
+      "reason": "Source comparison and planned per-ID checks require independent review.",
+      "artifacts": [
+        "config/product-baseline.json",
+        "scripts/audit-product-trace.py"
+      ],
+      "related_requirements": [
+        "QBE-001",
+        "RIE-001",
+        "UEA-001"
+      ],
+      "mapping_notes": "Source inventory and report/discovery baselines share the pinned tree.",
+      "checks": {
+        "AC1": [
+          "pinned_tree_parent_and_source_hashes"
+        ]
+      }
+    },
+    "FIX-001-02": {
+      "spec_hash": "7b7b9eb9b5575435fabc2570d01e590cb57e95dc4b0b4d1081247e800f296623",
+      "dependency_notes": "QA-0201 must be independently verified before assignment. Reuse source inventory and avoid duplicate work.",
+      "disposition": "ready",
+      "reason": "Source comparison and planned per-ID checks require independent review.",
+      "artifacts": [
+        "config/product-baseline.json",
+        "config/product-traceability.json"
+      ],
+      "related_requirements": [
+        "QBE-001",
+        "RIE-001",
+        "UEA-001",
+        "ECJA-021"
+      ],
+      "mapping_notes": "Historical branch heads are pinned. Symbol, active call and direct test must be reviewed per original ID.",
+      "checks": {
+        "AC1": [
+          "per_id_symbol_active_call_and_test"
+        ]
+      }
+    },
+    "FIX-001-03": {
+      "spec_hash": "eebb90e70f3f16e8fefeb82faad52f36140f625a8a82d87561cd74d5ab173605",
+      "dependency_notes": "QA-0201 must be independently verified before assignment. Reuse source inventory and avoid duplicate work.",
+      "disposition": "ready",
+      "reason": "Source comparison and planned per-ID checks require independent review.",
+      "artifacts": [
+        "config/product-traceability.json",
+        "scripts/audit-product-trace.py"
+      ],
+      "related_requirements": [
+        "QBE-001",
+        "RIE-001",
+        "UEA-001"
+      ],
+      "mapping_notes": "Legacy reference namespaces must remain distinct. Semantic equivalence requires review.",
+      "checks": {
+        "AC1": [
+          "legacy_namespaces_do_not_alias"
+        ]
+      }
+    },
+    "FIX-001-04": {
+      "spec_hash": "a789bad5689d5bbed4c5224331085e67d2ee8b22b80ff6d6f7487f997dd52136",
+      "dependency_notes": "QA-0201 must be independently verified before assignment. Reuse source inventory and avoid duplicate work.",
+      "disposition": "ready",
+      "reason": "Source comparison and planned per-ID checks require independent review.",
+      "artifacts": [
+        "config/product-traceability.json",
+        "tests/python/test_product_traceability.py"
+      ],
+      "related_requirements": [
+        "QBE-001",
+        "RIE-001",
+        "UEA-001"
+      ],
+      "mapping_notes": "Inventory covers all 200 requirements. Record evidence or precise blockers per ID; planning mappings alone are not acceptance.",
+      "checks": {
+        "AC1": [
+          "two_hundred_ids_evidence_or_blocker"
+        ]
+      }
+    },
+    "FIX-001-05": {
+      "spec_hash": "c6a2c9b0e6fd4bdcac029cd06b314f5433c3b13073789ae2338b8141eb5d2b37",
+      "dependency_notes": "QA-0201 must be independently verified before assignment. Reuse source inventory and avoid duplicate work.",
+      "disposition": "ready",
+      "reason": "Source comparison and planned per-ID checks require independent review.",
+      "artifacts": [
+        "lib/qbe-execution-plan.mjs",
+        "lib/phase-eh-service.mjs"
+      ],
+      "related_requirements": [
+        "UEA-021",
+        "APQA-019",
+        "QBE-001"
+      ],
+      "mapping_notes": "Test compiler and coverage planner are the reuse candidates. Check active code outside the central planner for each source entry.",
+      "checks": {
+        "AC1": [
+          "reusable_implementations_per_source_id"
+        ]
+      }
+    }
+  }
+}

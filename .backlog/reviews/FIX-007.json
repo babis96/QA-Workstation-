@@ -1,0 +1,674 @@
+{
+  "group": "007",
+  "unresolved": [],
+  "tasks": {
+    "FIX-007-01": {
+      "spec_hash": "dddddf65c67c42eac856808203082fe0be7f614a78e8f0363e86fb591977d214",
+      "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Compare pinned parent and tree against an independent manifest, including a different valid SHA.",
+      "artifacts": [
+        "config/product-baseline.json",
+        "scripts/audit-product-trace.py"
+      ],
+      "related_requirements": [
+        "QBE-001",
+        "RIE-001"
+      ],
+      "mapping_notes": "Compare pinned parent and tree against an independent manifest, including a different valid SHA.",
+      "checks": {
+        "AC1": [
+          "e01_independent_tree_parent_hash"
+        ]
+      }
+    },
+    "FIX-007-02": {
+      "spec_hash": "b8f3167d8e0c68c72683c168c12e433a4daa13112ba9e3dc7023c5999b223119",
+      "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Selected redaction tests need unique markers in every active exporter.",
+      "artifacts": [
+        "lib/phase-privacy.mjs",
+        "tests/privacy-boundary.test.mjs"
+      ],
+      "related_requirements": [
+        "RIE-006",
+        "APQA-015"
+      ],
+      "mapping_notes": "Selected redaction tests need unique markers in every active exporter.",
+      "checks": {
+        "AC1": [
+          "e02_all_exporters_t119"
+        ]
+      }
+    },
+    "FIX-007-03": {
+      "spec_hash": "0d552d665efc47d3f76a77a970218ef8253ceb0905599ce37f0702ca68252f15",
+      "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Capture bytes are authenticated locally. Extend to every evidence type.",
+      "artifacts": [
+        "lib/scoped-evidence.mjs",
+        "tests/scoped-evidence.test.mjs"
+      ],
+      "related_requirements": [
+        "RIE-005",
+        "UEA-034"
+      ],
+      "mapping_notes": "Capture bytes are authenticated locally. Extend to every evidence type.",
+      "checks": {
+        "AC1": [
+          "e03_actual_bytes_provenance"
+        ]
+      }
+    },
+    "FIX-007-04": {
+      "spec_hash": "ae956948e711b0a0badeae826b4333609795c5f1fcc0a58d0d11e35db1daa4cb",
+      "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Static inventory is not proof of safe output. Test or deny every route.",
+      "artifacts": [
+        "lib/phase-eh-export-audit.mjs",
+        "config/phase-eh-export-register.json"
+      ],
+      "related_requirements": [
+        "RIE-006",
+        "RIE-027",
+        "RIE-028"
+      ],
+      "mapping_notes": "Static inventory is not proof of safe output. Test or deny every route.",
+      "checks": {
+        "AC1": [
+          "e04_all_routes_reviewed"
+        ]
+      }
+    },
+    "FIX-007-05": {
+      "spec_hash": "ec57c84d4643aa0c2ba40ef3cc63e80dd1b390376a93b2af87567c72de34a572",
+      "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Local gate checks named results, skips and duplicates; independently review the manifest.",
+      "artifacts": [
+        "lib/product-gate-verifier.mjs",
+        "config/product-mandatory-gates.json"
+      ],
+      "related_requirements": [
+        "ECJA-021",
+        "QBE-005"
+      ],
+      "mapping_notes": "Local gate checks named results, skips and duplicates; independently review the manifest.",
+      "checks": {
+        "AC1": [
+          "e05_exact_required_test_set"
+        ]
+      }
+    },
+    "FIX-007-06": {
+      "spec_hash": "6e6e9795ec8e582843000ed6fd405f2e5a6affdccb9911d99f0181224ac906b5",
+      "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Separate verifier uses pinned hashes. Protected external trust anchors remain.",
+      "artifacts": [
+        "lib/product-gate-attestation.mjs",
+        "scripts/verify-product-gates.mjs"
+      ],
+      "related_requirements": [
+        "ECJA-021",
+        "QBE-005"
+      ],
+      "mapping_notes": "Separate verifier uses pinned hashes. Protected external trust anchors remain.",
+      "checks": {
+        "AC1": [
+          "e06_independent_report_receipt_tampering"
+        ]
+      }
+    },
+    "FIX-007-07": {
+      "spec_hash": "f77912ab1f8d1938048d3bd7d103b6eb3dfec25a51ab6bbc61e48c28e6a8202c",
+      "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Local browser and PDF checks exist. Verify complete output scenarios in one build.",
+      "artifacts": [
+        "tests/phase-eh-browser.test.mjs",
+        "lib/product-gate-verifier.mjs"
+      ],
+      "related_requirements": [
+        "RIE-026",
+        "RIE-027",
+        "RIE-028"
+      ],
+      "mapping_notes": "Local browser and PDF checks exist. Verify complete output scenarios in one build.",
+      "checks": {
+        "AC1": [
+          "e07_all_suites_and_physical_pdf"
+        ]
+      }
+    },
+    "FIX-007-08": {
+      "spec_hash": "7cab9ef0fcff6cf9b56474cb3399e5d545b1c1538868642157ddccc931f3177f",
+      "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Ten controlled themes are not independent platform qualification. Measure unknown and negative samples.",
+      "artifacts": [
+        "lib/phase-eh-discovery.mjs",
+        "lib/competitive-adapters.mjs"
+      ],
+      "related_requirements": [
+        "UEA-005",
+        "ECJA-002"
+      ],
+      "mapping_notes": "Ten controlled themes are not independent platform qualification. Measure unknown and negative samples.",
+      "checks": {
+        "AC1": [
+          "f01_unknown_theme_precision"
+        ]
+      }
+    },
+    "FIX-007-09": {
+      "spec_hash": "236e61a639de46c8493ac1b7f1e8598d9f1a59a90762d7328a4dcde9d12fe9df",
+      "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Discovery must retain real category, pagination and variation provenance.",
+      "artifacts": [
+        "lib/phase-eh-discovery.mjs",
+        "lib/competitive-discovery.mjs"
+      ],
+      "related_requirements": [
+        "UEA-004",
+        "UEA-008",
+        "UEA-009"
+      ],
+      "mapping_notes": "Discovery must retain real category, pagination and variation provenance.",
+      "checks": {
+        "AC1": [
+          "f02_category_sku_variant_dedup"
+        ]
+      }
+    },
+    "FIX-007-10": {
+      "spec_hash": "3b5ebae76d783c7462a143dee0e612a7a15134df8adc83c4d279d63af44ce128",
+      "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "blocked",
+      "reason": "State-changing checkout flow needs authorized private staging and cleanup.",
+      "artifacts": [],
+      "related_requirements": [
+        "UEA-016",
+        "ECJA-010"
+      ],
+      "mapping_notes": "State-changing checkout flow needs authorized private staging and cleanup.",
+      "checks": {
+        "AC1": []
+      }
+    },
+    "FIX-007-11": {
+      "spec_hash": "5e6854446117902db291cbdfe4970f9bbb30ca112a046c1d7edba5eacfd864d1",
+      "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Read fallback must reject ambiguity and never trigger a wrong action.",
+      "artifacts": [
+        "lib/qbe-selector-verification.mjs",
+        "lib/competitive-selectors.mjs"
+      ],
+      "related_requirements": [
+        "UEA-011",
+        "UEA-012"
+      ],
+      "mapping_notes": "Read fallback must reject ambiguity and never trigger a wrong action.",
+      "checks": {
+        "AC1": [
+          "f04_changed_dom_and_decoys"
+        ]
+      }
+    },
+    "FIX-007-12": {
+      "spec_hash": "1f143a4acdda19e7fbae7110b413194d2951d18ea941122740368251da17c52d",
+      "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Planner and runner coverage must reconcile all 121 cases and unavailable rules.",
+      "artifacts": [
+        "lib/qbe-execution-plan.mjs",
+        "tests/ecja-batches.test.mjs"
+      ],
+      "related_requirements": [
+        "UEA-015",
+        "UEA-021",
+        "QBE-050"
+      ],
+      "mapping_notes": "Planner and runner coverage must reconcile all 121 cases and unavailable rules.",
+      "checks": {
+        "AC1": [
+          "f05_approved_plan_full_ledger"
+        ]
+      }
+    },
+    "FIX-007-13": {
+      "spec_hash": "02dfd96a029c8bf8e1791975ea57ba33d901bad18134b7621b7fae7ae02e863d",
+      "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Check popup actions against consent and localized money and text.",
+      "artifacts": [
+        "lib/competitive-localization.mjs",
+        "lib/phase-eh-discovery.mjs"
+      ],
+      "related_requirements": [
+        "UEA-006",
+        "UEA-007"
+      ],
+      "mapping_notes": "Check popup actions against consent and localized money and text.",
+      "checks": {
+        "AC1": [
+          "f06_locale_cookie_permission"
+        ]
+      }
+    },
+    "FIX-007-14": {
+      "spec_hash": "a7da881e1e77be50dd62e7465ba44ba7e751bcb6a80fbb55aea213fda20be755",
+      "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Persist completed steps and bound retries; uncertain mutations cannot be repeated.",
+      "artifacts": [
+        "lib/qbe-store.cjs",
+        "lib/qbe-reserved-runner.mjs"
+      ],
+      "related_requirements": [
+        "UEA-016",
+        "QBE-048"
+      ],
+      "mapping_notes": "Persist completed steps and bound retries; uncertain mutations cannot be repeated.",
+      "checks": {
+        "AC1": [
+          "f07_durable_step_recovery"
+        ]
+      }
+    },
+    "FIX-007-15": {
+      "spec_hash": "9675f97f8be1e85040c63967d536e75cb0a9bdf09e9646e7e324e1d9e3e26d1f",
+      "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Ten generated themes exist. Independent configurations and approved onboarding are required.",
+      "artifacts": [
+        "fixtures/phase-eh-shops.mjs",
+        "tests/phase-eh-browser.test.mjs"
+      ],
+      "related_requirements": [
+        "ECJA-002",
+        "UEA-035"
+      ],
+      "mapping_notes": "Ten generated themes exist. Independent configurations and approved onboarding are required.",
+      "checks": {
+        "AC1": [
+          "f08_independent_onboarding_benchmark"
+        ]
+      }
+    },
+    "FIX-007-16": {
+      "spec_hash": "237f8261d92ef4230912612566155ec7c78670ab172365dc3c47caa1263c2a53",
+      "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Validate quantity and SKU transitions in authorized staging or a controlled sandbox.",
+      "artifacts": [
+        "lib/fixture-business-oracle.mjs",
+        "fixtures/business-oracles.json"
+      ],
+      "related_requirements": [
+        "UEA-017",
+        "QBE-051"
+      ],
+      "mapping_notes": "Validate quantity and SKU transitions in authorized staging or a controlled sandbox.",
+      "checks": {
+        "AC1": [
+          "g01_quantity_sku_boundaries"
+        ]
+      }
+    },
+    "FIX-007-17": {
+      "spec_hash": "966ca076f54e545b5b3b8f4855c1cc7dbe0de065fafa9de3f9d709522a02c5a3",
+      "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Check percent, expiry, exclusions, order and removal against approved rules.",
+      "artifacts": [
+        "lib/competitive-finance.mjs",
+        "lib/fixture-business-oracle.mjs"
+      ],
+      "related_requirements": [
+        "APQA-016",
+        "QBE-044"
+      ],
+      "mapping_notes": "Check percent, expiry, exclusions, order and removal against approved rules.",
+      "checks": {
+        "AC1": [
+          "g02_coupon_combinations"
+        ]
+      }
+    },
+    "FIX-007-18": {
+      "spec_hash": "5133b85aa32c5cc35e3153f95e1c321140bf10084004143af2d2a6e999d9b6fe",
+      "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Check line and order rounding, tax rates, inclusive prices and shipping.",
+      "artifacts": [
+        "lib/competitive-finance.mjs",
+        "fixtures/business-oracles.json"
+      ],
+      "related_requirements": [
+        "UEA-019",
+        "QBE-051"
+      ],
+      "mapping_notes": "Check line and order rounding, tax rates, inclusive prices and shipping.",
+      "checks": {
+        "AC1": [
+          "g03_tax_rounding_policies"
+        ]
+      }
+    },
+    "FIX-007-19": {
+      "spec_hash": "0ad9e657d47003d22924a38300ba64930b2c501d185aa681975c8b731a5b9543",
+      "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Synthetic thresholds exist. Check real scoped SKU and region in an authorized environment.",
+      "artifacts": [
+        "lib/competitive-finance.mjs",
+        "tests/phase-eh.test.mjs"
+      ],
+      "related_requirements": [
+        "UEA-019",
+        "QBE-051"
+      ],
+      "mapping_notes": "Synthetic thresholds exist. Check real scoped SKU and region in an authorized environment.",
+      "checks": {
+        "AC1": [
+          "g04_shipping_discount_thresholds"
+        ]
+      }
+    },
+    "FIX-007-20": {
+      "spec_hash": "dc297c5806f663bc8a12356bea9c1544003b82a1b3364f0541afc3b8960691a5",
+      "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "UI and API must be independently observed; missing source is incomplete.",
+      "artifacts": [
+        "lib/phase-eh-business.mjs",
+        "lib/fixture-business-oracle.mjs"
+      ],
+      "related_requirements": [
+        "UEA-020",
+        "ECJA-011"
+      ],
+      "mapping_notes": "UI and API must be independently observed; missing source is incomplete.",
+      "checks": {
+        "AC1": [
+          "g05_independent_ui_api_discrepancies"
+        ]
+      }
+    },
+    "FIX-007-21": {
+      "spec_hash": "260bfb86f21eeac13b9f92d2d7ea39a2f47390cfd80f27d360e9862b2aa8ab57",
+      "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Exercise stock transitions and restoration only in an authorized sandbox.",
+      "artifacts": [
+        "lib/phase-eh-business.mjs",
+        "lib/qbe-order-fixture.cjs"
+      ],
+      "related_requirements": [
+        "UEA-017",
+        "QBE-053"
+      ],
+      "mapping_notes": "Exercise stock transitions and restoration only in an authorized sandbox.",
+      "checks": {
+        "AC1": [
+          "g06_stock_variant_sandbox"
+        ]
+      }
+    },
+    "FIX-007-22": {
+      "spec_hash": "49743d6ef3417c7a617de989b14124f1dcef58f0f46a7f8102d73ca92e14f574",
+      "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Synthetic payment replay exists. Concurrent uncertain submissions need a sandbox test.",
+      "artifacts": [
+        "lib/qbe-order-fixture.cjs",
+        "tests/qbe-payment-plan.test.mjs"
+      ],
+      "related_requirements": [
+        "QBE-053",
+        "QBE-038"
+      ],
+      "mapping_notes": "Synthetic payment replay exists. Concurrent uncertain submissions need a sandbox test.",
+      "checks": {
+        "AC1": [
+          "g07_duplicate_uncertain_payment"
+        ]
+      }
+    },
+    "FIX-007-23": {
+      "spec_hash": "f3385a8b93a75148913112d6421107f86abfe3d4d76b34be0b7b819b566e5eb3",
+      "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Use distinct captures and clean restart. Conflicting observations remain unresolved.",
+      "artifacts": [
+        "lib/phase-eh-business.mjs",
+        "lib/phase-eh-service.mjs"
+      ],
+      "related_requirements": [
+        "UEA-017",
+        "UEA-016"
+      ],
+      "mapping_notes": "Use distinct captures and clean restart. Conflicting observations remain unresolved.",
+      "checks": {
+        "AC1": [
+          "g08_clean_replay_conflicting_observations"
+        ]
+      }
+    },
+    "FIX-007-24": {
+      "spec_hash": "0bbaeb46404fef5c8453ec7cf0d26f5b37f273efd01632d3646c5cbe1f0a8af0",
+      "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Validate end-to-end blind faults and healthy controls by source and category.",
+      "artifacts": [
+        "lib/competitive-triage.mjs",
+        "tests/phase-eh.test.mjs"
+      ],
+      "related_requirements": [
+        "UEA-035",
+        "UEA-036",
+        "APQA-022"
+      ],
+      "mapping_notes": "Validate end-to-end blind faults and healthy controls by source and category.",
+      "checks": {
+        "AC1": [
+          "g09_blind_seeded_benchmark"
+        ]
+      }
+    },
+    "FIX-007-25": {
+      "spec_hash": "378791b539ac6f445bfc3440281ee3bdcc789c84300e1f80c2b62ef8647d2e0d",
+      "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Severity, confidence and impact require concrete evidence and operator approval.",
+      "artifacts": [
+        "dashboard/report-intelligence.mjs",
+        "lib/phase-eh-service.mjs"
+      ],
+      "related_requirements": [
+        "RIE-010",
+        "RIE-011",
+        "RIE-012"
+      ],
+      "mapping_notes": "Severity, confidence and impact require concrete evidence and operator approval.",
+      "checks": {
+        "AC1": [
+          "g10_evidence_based_impact_review"
+        ]
+      }
+    },
+    "FIX-007-26": {
+      "spec_hash": "19462bd1a2cd57914c05ddccc4b0393aa4ad437dc07cdbf278d8a0686c06ae9d",
+      "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Local form and draft resume exist. Reject ineligible customers before execution.",
+      "artifacts": [
+        "ui/qbe-intake.html",
+        "tests/qbe-intake-server.test.mjs"
+      ],
+      "related_requirements": [
+        "QBE-041",
+        "QBE-040",
+        "ECJA-004"
+      ],
+      "mapping_notes": "Local form and draft resume exist. Reject ineligible customers before execution.",
+      "checks": {
+        "AC1": [
+          "h01_form_resume_ineligible_customer"
+        ]
+      }
+    },
+    "FIX-007-27": {
+      "spec_hash": "3d1c607759f267f8efd711bbde324720c4ff0719f5ea83b2f222882a8d4e5a63",
+      "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Exercise revocation in flight, open exceptions and direct CLI denial.",
+      "artifacts": [
+        "lib/phase-eh-service.mjs",
+        "tests/fixture-authorization.test.mjs"
+      ],
+      "related_requirements": [
+        "APQA-003",
+        "APQA-018",
+        "QBE-047"
+      ],
+      "mapping_notes": "Exercise revocation in flight, open exceptions and direct CLI denial.",
+      "checks": {
+        "AC1": [
+          "h02_stop_during_execution"
+        ]
+      }
+    },
+    "FIX-007-28": {
+      "spec_hash": "642cdecd2a1388c6a3b7d647fad010282d68b1bdfa94fb57ef8c3f318babe96d",
+      "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "The browser matrix covers fixture cases. Full agreed journeys need explicit coverage.",
+      "artifacts": [
+        "lib/fixture-viewports.mjs",
+        "tests/phase-eh-browser.test.mjs"
+      ],
+      "related_requirements": [
+        "ECJA-012",
+        "ECJA-010"
+      ],
+      "mapping_notes": "The browser matrix covers fixture cases. Full agreed journeys need explicit coverage.",
+      "checks": {
+        "AC1": [
+          "h03_full_journey_matrix"
+        ]
+      }
+    },
+    "FIX-007-29": {
+      "spec_hash": "902fe22c2e99daf703e89044c43045f36d2805f4e080ed4f532844bd94b04f35",
+      "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Dashboard snapshots exist. Failed steps, recovery and stop must update the live view.",
+      "artifacts": [
+        "lib/phase-eh-service.mjs",
+        "dashboard/report-view.mjs"
+      ],
+      "related_requirements": [
+        "RIE-004",
+        "ECJA-014"
+      ],
+      "mapping_notes": "Dashboard snapshots exist. Failed steps, recovery and stop must update the live view.",
+      "checks": {
+        "AC1": [
+          "h04_live_progress_recovery_stop"
+        ]
+      }
+    },
+    "FIX-007-30": {
+      "spec_hash": "6dc247da6d885bef82250d26ae7ad7e98c52e0506037f4a4422c75ab11d3cbea",
+      "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Verify causes, reproduction, matching images and amounts in rendered output.",
+      "artifacts": [
+        "dashboard/premium-report.mjs",
+        "tests/phase-eh-browser.test.mjs"
+      ],
+      "related_requirements": [
+        "RIE-023",
+        "RIE-025",
+        "RIE-026",
+        "RIE-022"
+      ],
+      "mapping_notes": "Verify causes, reproduction, matching images and amounts in rendered output.",
+      "checks": {
+        "AC1": [
+          "h05_bilingual_financial_report"
+        ]
+      }
+    },
+    "FIX-007-31": {
+      "spec_hash": "83ee1e80632c77f4240dcded28adbee16b4e7e4f7a589f9b17409639e671fcdb",
+      "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Capture authentication covers local bytes. Review complete privacy chain and reproduction.",
+      "artifacts": [
+        "lib/scoped-evidence.mjs",
+        "tests/scoped-evidence.test.mjs"
+      ],
+      "related_requirements": [
+        "RIE-005",
+        "RIE-006",
+        "RIE-008"
+      ],
+      "mapping_notes": "Capture authentication covers local bytes. Review complete privacy chain and reproduction.",
+      "checks": {
+        "AC1": [
+          "h06_capture_chain_no_leak"
+        ]
+      }
+    },
+    "FIX-007-32": {
+      "spec_hash": "c31199149ff83fb6ca75914743051adbb5ba29274615e10dab556a901b0e38c2",
+      "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Final approval requires authenticated human review bound to the exact package.",
+      "artifacts": [
+        "lib/qbe-delivery.cjs",
+        "lib/qbe-intake-consent.cjs"
+      ],
+      "related_requirements": [
+        "RIE-031",
+        "QBE-056"
+      ],
+      "mapping_notes": "Final approval requires authenticated human review bound to the exact package.",
+      "checks": {
+        "AC1": [
+          "h07_human_preview_reject_digest"
+        ]
+      }
+    },
+    "FIX-007-33": {
+      "spec_hash": "2dfca6d9c024d5d76ec784fb2166014cb6ac7d02ff5bb2e9ffb563a39d2e0bb2",
+      "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Local recovery exists. Actual recipient receipt and multi-finding retest remain external and incomplete.",
+      "artifacts": [
+        "lib/phase-eh-service.mjs",
+        "tests/publication-recovery.test.mjs"
+      ],
+      "related_requirements": [
+        "RIE-035",
+        "RIE-036",
+        "QBE-057",
+        "QBE-058"
+      ],
+      "mapping_notes": "Local recovery exists. Actual recipient receipt and multi-finding retest remain external and incomplete.",
+      "checks": {
+        "AC1": [
+          "h08_recipient_retest_recovery"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "group": "008",
+  "unresolved": [],
+  "tasks": {
+    "FIX-008-01": {
+      "spec_hash": "008305757eeefa27deddaf1fc032ea181b455ba538505f44c9e3607b781ef2ee",
+      "dependency_notes": "Independent QA-0208 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Pin the candidate and run all applicable regression gates in a clean environment.",
+      "artifacts": [
+        "lib/product-gate-verifier.mjs",
+        "scripts/verify-product-gates.mjs"
+      ],
+      "related_requirements": [
+        "ECJA-021",
+        "QBE-001"
+      ],
+      "mapping_notes": "Pin the candidate and run all applicable regression gates in a clean environment.",
+      "checks": {
+        "AC1": [
+          "clean_pinned_mandatory_regression"
+        ]
+      }
+    },
+    "FIX-008-02": {
+      "spec_hash": "6a7654e396adc960c02b6c5751622211113d01bb30cf277a8df983a09ac38e46",
+      "dependency_notes": "Independent QA-0208 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Twenty synthetic orders are relevant. Review scenario diversity and per-order refusal or receipt.",
+      "artifacts": [
+        "tests/phase-eh-browser.test.mjs",
+        "lib/phase-eh-service.mjs"
+      ],
+      "related_requirements": [
+        "APQA-022",
+        "UEA-035"
+      ],
+      "mapping_notes": "Twenty synthetic orders are relevant. Review scenario diversity and per-order refusal or receipt.",
+      "checks": {
+        "AC1": [
+          "twenty_distinct_orders_with_receipts"
+        ]
+      }
+    },
+    "FIX-008-03": {
+      "spec_hash": "7b321035afce0cf17cc3db610f1b4de1f963f23e59c4e1dc085faa448e114a66",
+      "dependency_notes": "Independent QA-0208 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Recheck original IDs, active outputs and cases. Required skips cannot pass.",
+      "artifacts": [
+        "config/product-traceability.json",
+        "config/product-checkpoints.json"
+      ],
+      "related_requirements": [
+        "APQA-019",
+        "RIE-028",
+        "ECJA-009"
+      ],
+      "mapping_notes": "Recheck original IDs, active outputs and cases. Required skips cannot pass.",
+      "checks": {
+        "AC1": [
+          "independent_all_ids_and_outputs"
+        ]
+      }
+    },
+    "FIX-008-04": {
+      "spec_hash": "f12da1989905fe6a83e548e683462924041b09e61b8a63f7a0206811d1df0c0b",
+      "dependency_notes": "Independent QA-0208 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "blocked",
+      "reason": "Actual operator time per stage requires measured operator participation. Synthetic counters cannot certify the 30-minute target.",
+      "artifacts": [],
+      "related_requirements": [
+        "QBE-071"
+      ],
+      "mapping_notes": "Actual operator time per stage requires measured operator participation. Synthetic counters cannot certify the 30-minute target.",
+      "checks": {
+        "AC1": []
+      }
+    },
+    "FIX-008-05": {
+      "spec_hash": "aa7e9e4bddf1381c8edd49b156f3ad1a78c8a948305e9a015bd4886574b0f4cb",
+      "dependency_notes": "Independent QA-0208 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "blocked",
+      "reason": "Commercial validation, pilot and environment-specific decisions require authorized external evidence. Sales remain disabled.",
+      "artifacts": [],
+      "related_requirements": [
+        "ECJA-021",
+        "QBE-072"
+      ],
+      "mapping_notes": "Commercial validation, pilot and environment-specific decisions require authorized external evidence. Sales remain disabled.",
+      "checks": {
+        "AC1": []
+      }
+    }
+  }
+}

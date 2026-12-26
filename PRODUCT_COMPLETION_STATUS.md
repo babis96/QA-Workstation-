@@ -127,4 +127,4 @@ FIX-006-09 is verified on local fixture packages. The publication intent is reco
 
 ## Operational backlog verification
 
-The FIX register records local engineering evidence. The operational source of truth is `.backlog/tasks/*.json`. Its independent and human verification requirements remain separate. Reviews for FIX-003 and FIX-006 have been submitted as QA-0203 and QA-0206 and await independent verification. No imported FIX task has been marked done. The pinned source provenance is checked against its original Git blob.
+The FIX register records local engineering evidence. The operational source of truth is `.backlog/tasks/*.json`. Its independent and human verification requirements remain separate. All six phase reviews (QA-0101–QA-0106) and eight checkpoint reviews (QA-0201–QA-0208) have been submitted and await independent verification. No imported FIX task has been marked done. The pinned source provenance is checked against its original Git blob.

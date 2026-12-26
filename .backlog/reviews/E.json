@@ -1,0 +1,195 @@
+{
+  "phase": "E",
+  "unresolved": [],
+  "tasks": {
+    "APQA-023": {
+      "spec_hash": "b1f5cb7eb8beafbd05ff69e475580479447b8fc7138533072b273fc93003edc7",
+      "dependency_notes": "Prerequisites: QA-0105, APQA-022. Real pilot, operator time, paid conversion and release decisions require external authorization and measured evidence. Synthetic orders cannot certify them.",
+      "disposition": "blocked",
+      "reason": "Real pilot, operator time, paid conversion and release decisions require external authorization and measured evidence. Synthetic orders cannot certify them.",
+      "artifacts": [],
+      "checks": {
+        "AC1": [],
+        "AC2": []
+      }
+    },
+    "APQA-024": {
+      "spec_hash": "6bf437e6c88712d5173393a0e8fe1a2b7b732f5a095cad6babe11e0d9d31a03f",
+      "dependency_notes": "Prerequisites: QA-0105, APQA-023. Real pilot, operator time, paid conversion and release decisions require external authorization and measured evidence. Synthetic orders cannot certify them.",
+      "disposition": "blocked",
+      "reason": "Real pilot, operator time, paid conversion and release decisions require external authorization and measured evidence. Synthetic orders cannot certify them.",
+      "artifacts": [],
+      "checks": {
+        "AC1": [],
+        "AC2": []
+      }
+    },
+    "APQA-025": {
+      "spec_hash": "27721ad94c650bc970728af589a8441860af94565d41c728dfad2d0643478509",
+      "dependency_notes": "Prerequisites: QA-0105, APQA-024. Real pilot, operator time, paid conversion and release decisions require external authorization and measured evidence. Synthetic orders cannot certify them.",
+      "disposition": "blocked",
+      "reason": "Real pilot, operator time, paid conversion and release decisions require external authorization and measured evidence. Synthetic orders cannot certify them.",
+      "artifacts": [],
+      "checks": {
+        "AC1": [],
+        "AC2": []
+      }
+    },
+    "ECJA-018": {
+      "spec_hash": "ac0c362d9c197bdea41162b288a2bb0a4f754c191981099aae20bbeba1403df9",
+      "dependency_notes": "Prerequisites: QA-0105, QBE-066. Real pilot, operator time, paid conversion and release decisions require external authorization and measured evidence. Synthetic orders cannot certify them.",
+      "disposition": "blocked",
+      "reason": "Real pilot, operator time, paid conversion and release decisions require external authorization and measured evidence. Synthetic orders cannot certify them.",
+      "artifacts": [],
+      "checks": {
+        "AC1": [],
+        "AC2": []
+      }
+    },
+    "ECJA-019": {
+      "spec_hash": "fe9c90ff4692ba9a25ac12bfe6e8ca1ebe2212771e7da8a740cff3eaa5e72fdf",
+      "dependency_notes": "Prerequisites: QA-0105, QBE-059. Real pilot, operator time, paid conversion and release decisions require external authorization and measured evidence. Synthetic orders cannot certify them.",
+      "disposition": "blocked",
+      "reason": "Real pilot, operator time, paid conversion and release decisions require external authorization and measured evidence. Synthetic orders cannot certify them.",
+      "artifacts": [],
+      "checks": {
+        "AC1": [],
+        "AC2": []
+      }
+    },
+    "ECJA-020": {
+      "spec_hash": "37905ef13df7db1403b588353bc3ef248ab36f37cbbb87dadc04b6cedf639402",
+      "dependency_notes": "Prerequisites: QA-0105, ECJA-019. Real pilot, operator time, paid conversion and release decisions require external authorization and measured evidence. Synthetic orders cannot certify them.",
+      "disposition": "blocked",
+      "reason": "Real pilot, operator time, paid conversion and release decisions require external authorization and measured evidence. Synthetic orders cannot certify them.",
+      "artifacts": [],
+      "checks": {
+        "AC1": [],
+        "AC2": []
+      }
+    },
+    "QBE-059": {
+      "spec_hash": "90a27565f56be00db99e11371d8ae03bfa0f0634834029c4656f0aeb8331f0d6",
+      "dependency_notes": "Prerequisites: QA-0105, ECJA-016. Real pilot, operator time, paid conversion and release decisions require external authorization and measured evidence. Synthetic orders cannot certify them.",
+      "disposition": "blocked",
+      "reason": "Real pilot, operator time, paid conversion and release decisions require external authorization and measured evidence. Synthetic orders cannot certify them.",
+      "artifacts": [],
+      "checks": {
+        "AC1": [],
+        "AC2": []
+      }
+    },
+    "QBE-066": {
+      "spec_hash": "08cbbaa5a9b72d60f74b8a02cee9e60bd9b56444e71595a9c6af420d97cceddb",
+      "dependency_notes": "Prerequisites: QA-0105, QBE-005. Local economics events can track costs and labor. Actual operator measurements and capacity validation remain.",
+      "disposition": "ready",
+      "reason": "Local economics events can track costs and labor. Actual operator measurements and capacity validation remain.",
+      "artifacts": [
+        "lib/qbe-store.cjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-066 scoped Capacity planning, time tracking and unit economics"
+        ],
+        "AC2": [
+          "Positive fixture plus deliberately failing negative fixture; evidence recorded"
+        ]
+      }
+    },
+    "QBE-068": {
+      "spec_hash": "fa797f73fc1318f3453326e70fe572d712caf777e805caa9d7973c2a76e16dbf",
+      "dependency_notes": "Prerequisites: QA-0105, ECJA-006. Twenty synthetic order scenarios and fake payment are local evidence only. Check distinct outcomes and zero forbidden effects.",
+      "disposition": "ready",
+      "reason": "Twenty synthetic order scenarios and fake payment are local evidence only. Check distinct outcomes and zero forbidden effects.",
+      "artifacts": [
+        "tests/phase-eh-browser.test.mjs",
+        "lib/phase-eh-service.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-068 scoped End-to-end local fake merchant, fake payment and fake inbox scenario"
+        ],
+        "AC2": [
+          "Positive fixture plus deliberately failing negative fixture; evidence recorded"
+        ]
+      }
+    },
+    "QBE-071": {
+      "spec_hash": "3daf23296a02264e3dc0bd8d0ae1eb8018062f32c71421ccb07178a448969c50",
+      "dependency_notes": "Prerequisites: QA-0105, QBE-059. Real pilot, operator time, paid conversion and release decisions require external authorization and measured evidence. Synthetic orders cannot certify them.",
+      "disposition": "blocked",
+      "reason": "Real pilot, operator time, paid conversion and release decisions require external authorization and measured evidence. Synthetic orders cannot certify them.",
+      "artifacts": [],
+      "checks": {
+        "AC1": [],
+        "AC2": []
+      }
+    },
+    "QBE-072": {
+      "spec_hash": "560159a13a818cd39120ca1e7c7cff91f08d5db8a8a642f7896aa709ef9a0d19",
+      "dependency_notes": "Prerequisites: QA-0105, QBE-059. Real pilot, operator time, paid conversion and release decisions require external authorization and measured evidence. Synthetic orders cannot certify them.",
+      "disposition": "blocked",
+      "reason": "Real pilot, operator time, paid conversion and release decisions require external authorization and measured evidence. Synthetic orders cannot certify them.",
+      "artifacts": [],
+      "checks": {
+        "AC1": [],
+        "AC2": []
+      }
+    },
+    "RIE-041": {
+      "spec_hash": "ca9a0206e53080181cd2afb193c9f0259eef701b348c9264e98b297b49201fa3",
+      "dependency_notes": "Prerequisites: QA-0105, RIE-040. Real pilot, operator time, paid conversion and release decisions require external authorization and measured evidence. Synthetic orders cannot certify them.",
+      "disposition": "blocked",
+      "reason": "Real pilot, operator time, paid conversion and release decisions require external authorization and measured evidence. Synthetic orders cannot certify them.",
+      "artifacts": [],
+      "checks": {
+        "AC1": [],
+        "AC2": []
+      }
+    },
+    "RIE-042": {
+      "spec_hash": "808c81993f66cdc3daa6d266a2b3c6a61fab3e67a594bd4dada067ee4ddbe2de",
+      "dependency_notes": "Prerequisites: QA-0105, ECJA-018. Real pilot, operator time, paid conversion and release decisions require external authorization and measured evidence. Synthetic orders cannot certify them.",
+      "disposition": "blocked",
+      "reason": "Real pilot, operator time, paid conversion and release decisions require external authorization and measured evidence. Synthetic orders cannot certify them.",
+      "artifacts": [],
+      "checks": {
+        "AC1": [],
+        "AC2": []
+      }
+    },
+    "RIE-043": {
+      "spec_hash": "3518b84193d4e319d1d8eb9eef5281d4bd91cdec29f6f8d081778da62092909a",
+      "dependency_notes": "Prerequisites: QA-0105, RIE-041. Real pilot, operator time, paid conversion and release decisions require external authorization and measured evidence. Synthetic orders cannot certify them.",
+      "disposition": "blocked",
+      "reason": "Real pilot, operator time, paid conversion and release decisions require external authorization and measured evidence. Synthetic orders cannot certify them.",
+      "artifacts": [],
+      "checks": {
+        "AC1": [],
+        "AC2": []
+      }
+    },
+    "UEA-038": {
+      "spec_hash": "c2f02a7b2a70e8c74468b601b4f8f3cdb079602014d312440a2d0ca5a4fded04",
+      "dependency_notes": "Prerequisites: QA-0105, UEA-035. Real pilot, operator time, paid conversion and release decisions require external authorization and measured evidence. Synthetic orders cannot certify them.",
+      "disposition": "blocked",
+      "reason": "Real pilot, operator time, paid conversion and release decisions require external authorization and measured evidence. Synthetic orders cannot certify them.",
+      "artifacts": [],
+      "checks": {
+        "AC1": [],
+        "AC2": []
+      }
+    },
+    "UEA-039": {
+      "spec_hash": "30fd23333ef6787680f622425a0fb4d588c1277e530b9f559dced6990825db5d",
+      "dependency_notes": "Prerequisites: QA-0105, UEA-038. Real pilot, operator time, paid conversion and release decisions require external authorization and measured evidence. Synthetic orders cannot certify them.",
+      "disposition": "blocked",
+      "reason": "Real pilot, operator time, paid conversion and release decisions require external authorization and measured evidence. Synthetic orders cannot certify them.",
+      "artifacts": [],
+      "checks": {
+        "AC1": [],
+        "AC2": []
+      }
+    }
+  }
+}

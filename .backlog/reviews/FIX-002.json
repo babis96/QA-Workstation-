@@ -1,0 +1,197 @@
+{
+  "group": "002",
+  "unresolved": [],
+  "tasks": {
+    "FIX-002-01": {
+      "spec_hash": "538a5d905e3e7c5a862c2537c22e7ec8b5e11ec011e0653077035484f1adecef",
+      "dependency_notes": "Independent QA-0202 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "blocked",
+      "reason": "Clean WSL and a second noninteractive shell require access to the user's installation. The local Linux runtime cannot prove WSL installation persistence.",
+      "artifacts": [],
+      "related_requirements": [
+        "QBE-003",
+        "UEA-001"
+      ],
+      "mapping_notes": "Clean WSL and a second noninteractive shell require access to the user's installation. The local Linux runtime cannot prove WSL installation persistence.",
+      "checks": {
+        "AC1": []
+      }
+    },
+    "FIX-002-02": {
+      "spec_hash": "017d64cda8b1b0172476d9bcdac46c703b2e5170f343b84da84a02e00ca105b3",
+      "dependency_notes": "Independent QA-0202 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Record Node, npm, lockfile, browser, Poppler and font deviations before tests. The source baseline only covers some hashes.",
+      "artifacts": [
+        "config/product-baseline.json",
+        "scripts/audit-product-trace.py"
+      ],
+      "related_requirements": [
+        "QBE-001",
+        "UEA-001"
+      ],
+      "mapping_notes": "Record Node, npm, lockfile, browser, Poppler and font deviations before tests. The source baseline only covers some hashes.",
+      "checks": {
+        "AC1": [
+          "pinned_runtime_dependency_inventory"
+        ]
+      }
+    },
+    "FIX-002-03": {
+      "spec_hash": "52a3398426f99d536b22725958771ca99b0425b316ed766d8fdc1b1661686c17",
+      "dependency_notes": "Independent QA-0202 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "blocked",
+      "reason": "SQLite recovery has local tests. A clean WSL interruption and restore drill requires an accessible WSL installation.",
+      "artifacts": [],
+      "related_requirements": [
+        "QBE-070",
+        "QBE-004"
+      ],
+      "mapping_notes": "SQLite recovery has local tests. A clean WSL interruption and restore drill requires an accessible WSL installation.",
+      "checks": {
+        "AC1": []
+      }
+    },
+    "FIX-002-04": {
+      "spec_hash": "beb3a735ffe90b981da4538bbaaa5a8ea59d3e67f6a0644c5de41d255809c688",
+      "dependency_notes": "Independent QA-0202 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Structured redaction tests cover selected values. Add unknown fields and unique markers per source.",
+      "artifacts": [
+        "tests/privacy-boundary.test.mjs",
+        "lib/phase-privacy.mjs"
+      ],
+      "related_requirements": [
+        "RIE-006",
+        "APQA-015"
+      ],
+      "mapping_notes": "Structured redaction tests cover selected values. Add unknown fields and unique markers per source.",
+      "checks": {
+        "AC1": [
+          "t119_nested_headers_and_urls"
+        ]
+      }
+    },
+    "FIX-002-05": {
+      "spec_hash": "ab25af3a135452eece264b4e2ef8416d41dc3586fca4e2cb8e22a5a11b1597a6",
+      "dependency_notes": "Independent QA-0202 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Inventory and privacy tests cover selected paths. Verify traces, clipboard, temporary files, screenshots and PDF individually.",
+      "artifacts": [
+        "tests/privacy-boundary.test.mjs",
+        "lib/phase-eh-export-audit.mjs"
+      ],
+      "related_requirements": [
+        "RIE-006",
+        "RIE-029",
+        "APQA-015"
+      ],
+      "mapping_notes": "Inventory and privacy tests cover selected paths. Verify traces, clipboard, temporary files, screenshots and PDF individually.",
+      "checks": {
+        "AC1": [
+          "t119_every_output_marker_denied"
+        ]
+      }
+    },
+    "FIX-002-06": {
+      "spec_hash": "f0c9bfa6e4c1ceccdb5359b70ba65110819415d2235aad30949ae056364bd13d",
+      "dependency_notes": "Independent QA-0202 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Fixture capture receipts bind identity and bytes. Other evidence types and time provenance require review.",
+      "artifacts": [
+        "lib/scoped-evidence.mjs",
+        "tests/scoped-evidence.test.mjs"
+      ],
+      "related_requirements": [
+        "RIE-005",
+        "UEA-034"
+      ],
+      "mapping_notes": "Fixture capture receipts bind identity and bytes. Other evidence types and time provenance require review.",
+      "checks": {
+        "AC1": [
+          "t120_bytes_scope_and_time_bound"
+        ]
+      }
+    },
+    "FIX-002-07": {
+      "spec_hash": "386a4a427e8f38bdae76bd9c8403544c61c8c5769d220531f71aa61ac06e4c33",
+      "dependency_notes": "Independent QA-0202 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Fixture staging rejects altered captures. Verify approval and delivery paths reject mixed origin as well.",
+      "artifacts": [
+        "lib/scoped-evidence.mjs",
+        "lib/phase-eh-service.mjs"
+      ],
+      "related_requirements": [
+        "RIE-005",
+        "RIE-031"
+      ],
+      "mapping_notes": "Fixture staging rejects altered captures. Verify approval and delivery paths reject mixed origin as well.",
+      "checks": {
+        "AC1": [
+          "t120_reject_mixed_and_old_runs"
+        ]
+      }
+    },
+    "FIX-002-08": {
+      "spec_hash": "662f04bd2d72cfa2ddbe5dc8bfa19b763e741154f5d64de652f5ec11b5e03512",
+      "dependency_notes": "Independent QA-0202 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Fixture stop checks exist. Exercise claim, in-flight cancellation and restart across all runners.",
+      "artifacts": [
+        "lib/qbe-reserved-runner.mjs",
+        "lib/fixture-batch-budget.mjs"
+      ],
+      "related_requirements": [
+        "APQA-014",
+        "UEA-037"
+      ],
+      "mapping_notes": "Fixture stop checks exist. Exercise claim, in-flight cancellation and restart across all runners.",
+      "checks": {
+        "AC1": [
+          "t121_stop_before_during_and_after_restart"
+        ]
+      }
+    },
+    "FIX-002-09": {
+      "spec_hash": "9600b20b21f1645f3dd417ea9a7cd4ff7160c3b3ee411a10a75cbf385fcf1a88",
+      "dependency_notes": "Independent QA-0202 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "CLI and dashboard use the local manifest. Protected CI requires independent anchors and a real run.",
+      "artifacts": [
+        "lib/product-gate-attestation.mjs",
+        "scripts/verify-product-gates.mjs"
+      ],
+      "related_requirements": [
+        "ECJA-021",
+        "QBE-005"
+      ],
+      "mapping_notes": "CLI and dashboard use the local manifest. Protected CI requires independent anchors and a real run.",
+      "checks": {
+        "AC1": [
+          "shared_gate_rejects_missing_evidence"
+        ]
+      }
+    },
+    "FIX-002-10": {
+      "spec_hash": "c68cbaa59b53401c3b4095d13b50682944f78adb4e94867aeff0a86455a2b332",
+      "dependency_notes": "Independent QA-0202 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Local migrated restore is tested. Independently review installation boundaries and tenant isolation.",
+      "artifacts": [
+        "lib/qbe-sqlite-recovery.cjs",
+        "tests/sqlite-recovery.test.mjs"
+      ],
+      "related_requirements": [
+        "QBE-004",
+        "QBE-070"
+      ],
+      "mapping_notes": "Local migrated restore is tested. Independently review installation boundaries and tenant isolation.",
+      "checks": {
+        "AC1": [
+          "sqlite_restore_tenant_isolation"
+        ]
+      }
+    }
+  }
+}

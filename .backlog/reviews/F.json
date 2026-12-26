@@ -1,0 +1,677 @@
+{
+  "phase": "F",
+  "unresolved": [],
+  "tasks": {
+    "QBE-006": {
+      "spec_hash": "e91fcea4ba798e2c657fa240f33ab48ca49edcf09ab8afb38a6f2d44b26396be",
+      "dependency_notes": "Prerequisites: QA-0106, QBE-014. Archive imports require reviewed source terms and a verified free-query budget. No paid queries are authorized.",
+      "disposition": "blocked",
+      "reason": "Archive imports require reviewed source terms and a verified free-query budget. No paid queries are authorized.",
+      "artifacts": [],
+      "checks": {
+        "AC1": [],
+        "AC2": []
+      }
+    },
+    "QBE-007": {
+      "spec_hash": "8f2aaf9052d83358c14cae615665d0d99b6d59bdb9034704dd4c2fb2a6c13d2a",
+      "dependency_notes": "Prerequisites: QA-0106, QBE-005. Archive imports require reviewed source terms and a verified free-query budget. No paid queries are authorized.",
+      "disposition": "blocked",
+      "reason": "Archive imports require reviewed source terms and a verified free-query budget. No paid queries are authorized.",
+      "artifacts": [],
+      "checks": {
+        "AC1": [],
+        "AC2": []
+      }
+    },
+    "QBE-008": {
+      "spec_hash": "721d6667e040340145a76a5c4016893b164556309eb5443c5f858ffe7a28ceff",
+      "dependency_notes": "Prerequisites: QA-0106, QBE-025. Directory import requires verified licenses and opt-in evidence for each source.",
+      "disposition": "blocked",
+      "reason": "Directory import requires verified licenses and opt-in evidence for each source.",
+      "artifacts": [],
+      "checks": {
+        "AC1": [],
+        "AC2": []
+      }
+    },
+    "QBE-009": {
+      "spec_hash": "78073c7abb72b463698d59a6aaea2e57f4595029c322b52585201d5a1b7fe01b",
+      "dependency_notes": "Prerequisites: QA-0106, QBE-006. Reuse canonicalization, platform inference and freshness checks. Unknown and duplicate observations must stay explicit.",
+      "disposition": "ready",
+      "reason": "Reuse canonicalization, platform inference and freshness checks. Unknown and duplicate observations must stay explicit.",
+      "artifacts": [
+        "lib/qbe-domain-intelligence.cjs",
+        "lib/qbe-discovery-quality.cjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-009 scoped Canonical domain deduplication and redirect normalization"
+        ],
+        "AC2": [
+          "Positive fixture plus deliberately failing negative fixture; evidence recorded"
+        ]
+      }
+    },
+    "QBE-010": {
+      "spec_hash": "6502a0fe552c65ff89b7e46ce29b7cf9d00b6f18696b8bba52773b8d3c60d87d",
+      "dependency_notes": "Prerequisites: QA-0106, UEA-005. Reuse canonicalization, platform inference and freshness checks. Unknown and duplicate observations must stay explicit.",
+      "disposition": "ready",
+      "reason": "Reuse canonicalization, platform inference and freshness checks. Unknown and duplicate observations must stay explicit.",
+      "artifacts": [
+        "lib/qbe-domain-intelligence.cjs",
+        "lib/qbe-discovery-quality.cjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-010 scoped Shopify/WooCommerce/PrestaShop detection with confidence"
+        ],
+        "AC2": [
+          "Schema validation, replay and failure-path test; no external side effects"
+        ]
+      }
+    },
+    "QBE-011": {
+      "spec_hash": "5a6336de80a6b29d8ff4b12d34c8cdccbc30f33ce9cb143e09ced25af0d43e58",
+      "dependency_notes": "Prerequisites: QA-0106, QBE-010. Reuse canonicalization, platform inference and freshness checks. Unknown and duplicate observations must stay explicit.",
+      "disposition": "ready",
+      "reason": "Reuse canonicalization, platform inference and freshness checks. Unknown and duplicate observations must stay explicit.",
+      "artifacts": [
+        "lib/qbe-domain-intelligence.cjs",
+        "lib/qbe-discovery-quality.cjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-011 scoped Country and language inference with unknown state"
+        ],
+        "AC2": [
+          "Operator review of measured output and documented blocked cases"
+        ]
+      }
+    },
+    "QBE-012": {
+      "spec_hash": "8176695eaf73890725409441c464dfa49dc70b1bd58aa6c5123f1d47e8a7b82d",
+      "dependency_notes": "Prerequisites: QA-0106, QBE-009. Reuse canonicalization, platform inference and freshness checks. Unknown and duplicate observations must stay explicit.",
+      "disposition": "ready",
+      "reason": "Reuse canonicalization, platform inference and freshness checks. Unknown and duplicate observations must stay explicit.",
+      "artifacts": [
+        "lib/qbe-domain-intelligence.cjs",
+        "lib/qbe-discovery-quality.cjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-012 scoped Domain freshness, closed-store and duplicate rejection"
+        ],
+        "AC2": [
+          "Positive fixture plus deliberately failing negative fixture; evidence recorded"
+        ]
+      }
+    },
+    "QBE-013": {
+      "spec_hash": "49b10357c72cbdb414c8c7e2c1516fbee801baf7994beff6025836e03d176350",
+      "dependency_notes": "Prerequisites: QA-0106, QBE-006. An offline benchmark needs 100 independently labelled examples among 1000 domains. Labels remain unverified.",
+      "disposition": "ready",
+      "reason": "An offline benchmark needs 100 independently labelled examples among 1000 domains. Labels remain unverified.",
+      "artifacts": [
+        "lib/qbe-discovery-quality.cjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-013 scoped Offline benchmark of 1000 domains with 100 manually labelled examples"
+        ],
+        "AC2": [
+          "Schema validation, replay and failure-path test; no external side effects"
+        ]
+      }
+    },
+    "QBE-014": {
+      "spec_hash": "1d1dd12b1ce2ba6e9415134284536f8a482db63181ea267f0e7a67fe6852b906",
+      "dependency_notes": "Prerequisites: QA-0106, QBE-003. Archive analysis must remain separate from authorized live access. Verify permission, robots, bounded methods and stop conditions.",
+      "disposition": "ready",
+      "reason": "Archive analysis must remain separate from authorized live access. Verify permission, robots, bounded methods and stop conditions.",
+      "artifacts": [
+        "lib/qbe-discovery-admission.cjs",
+        "lib/qbe-execution-gateway.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-014 scoped Separate archive-only analysis from authorized live QA"
+        ],
+        "AC2": [
+          "Positive fixture plus deliberately failing negative fixture; evidence recorded"
+        ]
+      }
+    },
+    "QBE-015": {
+      "spec_hash": "c725c3fc0c33fb2183fbc049d1f050f301533071297c59da6b231f680de780d6",
+      "dependency_notes": "Prerequisites: QA-0106, APQA-003. Archive analysis must remain separate from authorized live access. Verify permission, robots, bounded methods and stop conditions.",
+      "disposition": "ready",
+      "reason": "Archive analysis must remain separate from authorized live access. Verify permission, robots, bounded methods and stop conditions.",
+      "artifacts": [
+        "lib/qbe-discovery-admission.cjs",
+        "lib/qbe-execution-gateway.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-015 scoped Permission and robots policy gate for any live automated access"
+        ],
+        "AC2": [
+          "Schema validation, replay and failure-path test; no external side effects"
+        ]
+      }
+    },
+    "QBE-016": {
+      "spec_hash": "932ed1825c37444379aa6ab78172a9a6ca6b692346898362f305177a014904b7",
+      "dependency_notes": "Prerequisites: QA-0106, APQA-005. Archive analysis must remain separate from authorized live access. Verify permission, robots, bounded methods and stop conditions.",
+      "disposition": "ready",
+      "reason": "Archive analysis must remain separate from authorized live access. Verify permission, robots, bounded methods and stop conditions.",
+      "artifacts": [
+        "lib/qbe-discovery-admission.cjs",
+        "lib/qbe-execution-gateway.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-016 scoped Bounded public-page GET/HEAD adapter with stop on 401/403/429"
+        ],
+        "AC2": [
+          "Operator review of measured output and documented blocked cases"
+        ]
+      }
+    },
+    "QBE-017": {
+      "spec_hash": "ba997ebbb155a26fbab5ad9af1e2b9d59655631a4fc58bf4d65d05dc451debcd",
+      "dependency_notes": "Prerequisites: QA-0106, QBE-016. Reuse permitted page observations for link and accessibility signals. No live access is authorized by this review.",
+      "disposition": "ready",
+      "reason": "Reuse permitted page observations for link and accessibility signals. No live access is authorized by this review.",
+      "artifacts": [
+        "lib/competitive-discovery.mjs",
+        "lib/competitive-accessibility.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-017 scoped Detect broken same-origin links and image failures from permitted pages"
+        ],
+        "AC2": [
+          "Positive fixture plus deliberately failing negative fixture; evidence recorded"
+        ]
+      }
+    },
+    "QBE-018": {
+      "spec_hash": "3c9d802e5b787d59e22dccecb35bf25ca91a7c120421da0d47b715d2b54a9602",
+      "dependency_notes": "Prerequisites: QA-0106, QBE-016. Reuse permitted page observations for link and accessibility signals. No live access is authorized by this review.",
+      "disposition": "ready",
+      "reason": "Reuse permitted page observations for link and accessibility signals. No live access is authorized by this review.",
+      "artifacts": [
+        "lib/competitive-discovery.mjs",
+        "lib/competitive-accessibility.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-018 scoped Detect layout overflow and public-page accessibility signals"
+        ],
+        "AC2": [
+          "Schema validation, replay and failure-path test; no external side effects"
+        ]
+      }
+    },
+    "QBE-019": {
+      "spec_hash": "4c41b5175a9382dfd99149096b901077c9c0125c3ae596b9c579cab6fc3014ea",
+      "dependency_notes": "Prerequisites: QA-0106, RIE-005. Evidence sanitization, duplicate verification and lead scoring need positive and negative fixtures with provenance.",
+      "disposition": "ready",
+      "reason": "Evidence sanitization, duplicate verification and lead scoring need positive and negative fixtures with provenance.",
+      "artifacts": [
+        "lib/qbe-private-evidence.cjs",
+        "lib/qbe-finding-clusters.cjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-019 scoped Capture reproducible evidence, redact identifiers and expire stale evidence"
+        ],
+        "AC2": [
+          "Operator review of measured output and documented blocked cases"
+        ]
+      }
+    },
+    "QBE-020": {
+      "spec_hash": "77f21dbda333bcbf9f45ad374b740eac43af7db2e4fd699373667fa2bd2228a5",
+      "dependency_notes": "Prerequisites: QA-0106, QBE-019. Evidence sanitization, duplicate verification and lead scoring need positive and negative fixtures with provenance.",
+      "disposition": "ready",
+      "reason": "Evidence sanitization, duplicate verification and lead scoring need positive and negative fixtures with provenance.",
+      "artifacts": [
+        "lib/qbe-private-evidence.cjs",
+        "lib/qbe-finding-clusters.cjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-020 scoped False-positive verification and duplicate finding clustering"
+        ],
+        "AC2": [
+          "Positive fixture plus deliberately failing negative fixture; evidence recorded"
+        ]
+      }
+    },
+    "QBE-021": {
+      "spec_hash": "c7bbf5e7c2969343be3b761d34113cffc02a7f6b5c2bd53e67b23c96fb4478fd",
+      "dependency_notes": "Prerequisites: QA-0106, QBE-020. Evidence sanitization, duplicate verification and lead scoring need positive and negative fixtures with provenance.",
+      "disposition": "ready",
+      "reason": "Evidence sanitization, duplicate verification and lead scoring need positive and negative fixtures with provenance.",
+      "artifacts": [
+        "lib/qbe-private-evidence.cjs",
+        "lib/qbe-finding-clusters.cjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-021 scoped Lead score based on verified issue, fit, freshness and delivery effort"
+        ],
+        "AC2": [
+          "Schema validation, replay and failure-path test; no external side effects"
+        ]
+      }
+    },
+    "QBE-022": {
+      "spec_hash": "02fbab266a546eb3f6c1eb3f89f6709c88395a7110db7966f2655d879498787a",
+      "dependency_notes": "Prerequisites: QA-0106, QBE-025. Country and channel decisions require current official sources and designated legal review. No legal approval is available.",
+      "disposition": "blocked",
+      "reason": "Country and channel decisions require current official sources and designated legal review. No legal approval is available.",
+      "artifacts": [],
+      "checks": {
+        "AC1": [],
+        "AC2": []
+      }
+    },
+    "QBE-023": {
+      "spec_hash": "54f6fa1ae5620045d0309d3e0d264c7dcf774b2fcb86738014d6e6693adc13c3",
+      "dependency_notes": "Prerequisites: QA-0106, QBE-025. Consent and suppression need purpose, channel, proof and withdrawal propagation. Deny unapproved outreach.",
+      "disposition": "ready",
+      "reason": "Consent and suppression need purpose, channel, proof and withdrawal propagation. Deny unapproved outreach.",
+      "artifacts": [
+        "lib/qbe-store.cjs",
+        "lib/qbe-lead-policy.cjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-023 scoped Consent ledger with purpose, channel, recipient and proof"
+        ],
+        "AC2": [
+          "Schema validation, replay and failure-path test; no external side effects"
+        ]
+      }
+    },
+    "QBE-024": {
+      "spec_hash": "1c2288ee4e085100d91fa908de6ade07489312eefd0f90b579aeb7e0b4c9053f",
+      "dependency_notes": "Prerequisites: QA-0106, QBE-023. Consent and suppression need purpose, channel, proof and withdrawal propagation. Deny unapproved outreach.",
+      "disposition": "ready",
+      "reason": "Consent and suppression need purpose, channel, proof and withdrawal propagation. Deny unapproved outreach.",
+      "artifacts": [
+        "lib/qbe-store.cjs",
+        "lib/qbe-lead-policy.cjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-024 scoped Suppression list and withdrawal propagation"
+        ],
+        "AC2": [
+          "Operator review of measured output and documented blocked cases"
+        ]
+      }
+    },
+    "QBE-025": {
+      "spec_hash": "38b0e21cc126814970ee9423db5d8e2e235057dcf5eb5e6bf08281586df52d0c",
+      "dependency_notes": "Prerequisites: QA-0106, QBE-003. Country and channel decisions require current official sources and designated legal review. No legal approval is available.",
+      "disposition": "blocked",
+      "reason": "Country and channel decisions require current official sources and designated legal review. No legal approval is available.",
+      "artifacts": [],
+      "checks": {
+        "AC1": [],
+        "AC2": []
+      }
+    },
+    "QBE-026": {
+      "spec_hash": "c5bbe27eb414dd7f92f854d688c917481fcd4d352b600c5231820a9ea3cd70a0",
+      "dependency_notes": "Prerequisites: QA-0106, QBE-022. Country and channel decisions require current official sources and designated legal review. No legal approval is available.",
+      "disposition": "blocked",
+      "reason": "Country and channel decisions require current official sources and designated legal review. No legal approval is available.",
+      "artifacts": [],
+      "checks": {
+        "AC1": [],
+        "AC2": []
+      }
+    },
+    "QBE-027": {
+      "spec_hash": "b924e582dfabde33db18b0dce9367fb6ad96b01145b59ab99d75668bbe8b2fab",
+      "dependency_notes": "Prerequisites: QA-0106, QBE-026. Country and channel decisions require current official sources and designated legal review. No legal approval is available.",
+      "disposition": "blocked",
+      "reason": "Country and channel decisions require current official sources and designated legal review. No legal approval is available.",
+      "artifacts": [],
+      "checks": {
+        "AC1": [],
+        "AC2": []
+      }
+    },
+    "QBE-028": {
+      "spec_hash": "254bc194a0b243e8d491867d6d226c00db8dd4ce489c5fa7397e5c7b81df28b1",
+      "dependency_notes": "Prerequisites: QA-0106, QBE-026. Consent and suppression need purpose, channel, proof and withdrawal propagation. Deny unapproved outreach.",
+      "disposition": "ready",
+      "reason": "Consent and suppression need purpose, channel, proof and withdrawal propagation. Deny unapproved outreach.",
+      "artifacts": [
+        "lib/qbe-store.cjs",
+        "lib/qbe-lead-policy.cjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-028 scoped No tracking pixels, guessed addresses, scraped personal emails or unsolicited bulk messaging"
+        ],
+        "AC2": [
+          "Positive fixture plus deliberately failing negative fixture; evidence recorded"
+        ]
+      }
+    },
+    "QBE-029": {
+      "spec_hash": "a0cf9b1aeb7e7deed23676b248497469c75f4351d74aea3eea283dc82ba1c2f2",
+      "dependency_notes": "Prerequisites: QA-0106, QBE-022. Country and channel decisions require current official sources and designated legal review. No legal approval is available.",
+      "disposition": "blocked",
+      "reason": "Country and channel decisions require current official sources and designated legal review. No legal approval is available.",
+      "artifacts": [],
+      "checks": {
+        "AC1": [],
+        "AC2": []
+      }
+    },
+    "QBE-030": {
+      "spec_hash": "db942b70c3279317386ac785b59d052eba45c59f909d49d7e7ff31bed265033a",
+      "dependency_notes": "Prerequisites: QA-0106, QBE-009. Reuse lead lifecycle storage. Verify source provenance and invalid transitions.",
+      "disposition": "ready",
+      "reason": "Reuse lead lifecycle storage. Verify source provenance and invalid transitions.",
+      "artifacts": [
+        "lib/qbe-lead-lifecycle.cjs",
+        "lib/qbe-store.cjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-030 scoped Lead lifecycle and source provenance"
+        ],
+        "AC2": [
+          "Positive fixture plus deliberately failing negative fixture; evidence recorded"
+        ]
+      }
+    },
+    "QBE-031": {
+      "spec_hash": "9ddba922e12dc5dd2047cb5ba0f533c52be2c495e47e527b241e8a9883deb5b4",
+      "dependency_notes": "Prerequisites: QA-0106, QBE-002. Localized drafts remain unsent. Eligibility and approval must be checked before any future external action.",
+      "disposition": "ready",
+      "reason": "Localized drafts remain unsent. Eligibility and approval must be checked before any future external action.",
+      "artifacts": [
+        "lib/qbe-offer-draft.cjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-031 scoped Offer templates localized to Greek, English and Italian"
+        ],
+        "AC2": [
+          "Schema validation, replay and failure-path test; no external side effects"
+        ]
+      }
+    },
+    "QBE-032": {
+      "spec_hash": "794e09a3332ef1974622da4ebdae9956893bbef525c3e12a6340b4a9b4c4ab9d",
+      "dependency_notes": "Prerequisites: QA-0106, QBE-026. Localized drafts remain unsent. Eligibility and approval must be checked before any future external action.",
+      "disposition": "ready",
+      "reason": "Localized drafts remain unsent. Eligibility and approval must be checked before any future external action.",
+      "artifacts": [
+        "lib/qbe-offer-draft.cjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-032 scoped Evidence-linked draft only; no automatic sending until eligibility and approval"
+        ],
+        "AC2": [
+          "Operator review of measured output and documented blocked cases"
+        ]
+      }
+    },
+    "QBE-033": {
+      "spec_hash": "5f4b56e20daaaf8f2a1e8daefdd05cf12645519f6429478bf87f4449210473cc",
+      "dependency_notes": "Prerequisites: QA-0106, ECJA-003. Local intake is a reuse candidate for inbound requests. Consent and attribution need separate validation.",
+      "disposition": "ready",
+      "reason": "Local intake is a reuse candidate for inbound requests. Consent and attribution need separate validation.",
+      "artifacts": [
+        "ui/qbe-intake.html",
+        "lib/qbe-intake-server.cjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-033 scoped Inbound free audit request form and consent capture"
+        ],
+        "AC2": [
+          "Positive fixture plus deliberately failing negative fixture; evidence recorded"
+        ]
+      }
+    },
+    "QBE-034": {
+      "spec_hash": "9bd4a3fe57b08186b02b340307a7ef42bc04854713b1c3551bfb0760f01dd2bb",
+      "dependency_notes": "Prerequisites: QA-0106, QBE-023. Referral and newsletter use require permission and an approved external channel.",
+      "disposition": "blocked",
+      "reason": "Referral and newsletter use require permission and an approved external channel.",
+      "artifacts": [],
+      "checks": {
+        "AC1": [],
+        "AC2": []
+      }
+    },
+    "QBE-060": {
+      "spec_hash": "0e381ccd2bc27fb0eb32474995beae667adc0847a86f0b7022b29e95df787f18",
+      "dependency_notes": "Prerequisites: QA-0106, QBE-036. Reuse recurring scope, expiry and state. Verify cancellation, baseline changes and alert deduplication.",
+      "disposition": "ready",
+      "reason": "Reuse recurring scope, expiry and state. Verify cancellation, baseline changes and alert deduplication.",
+      "artifacts": [
+        "lib/qbe-recurring.cjs",
+        "lib/qbe-store.cjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-060 scoped Subscription consent, renewal terms and cancellation"
+        ],
+        "AC2": [
+          "Positive fixture plus deliberately failing negative fixture; evidence recorded"
+        ]
+      }
+    },
+    "QBE-061": {
+      "spec_hash": "e4b2d8a03f6d54c9ed0b7c638a3c9ba0099a3ef81dae03874205b78fa3a4b12a",
+      "dependency_notes": "Prerequisites: QA-0106, QBE-060. Reuse recurring scope, expiry and state. Verify cancellation, baseline changes and alert deduplication.",
+      "disposition": "ready",
+      "reason": "Reuse recurring scope, expiry and state. Verify cancellation, baseline changes and alert deduplication.",
+      "artifacts": [
+        "lib/qbe-recurring.cjs",
+        "lib/qbe-store.cjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-061 scoped Scheduled regression with approved scope and expiry"
+        ],
+        "AC2": [
+          "Schema validation, replay and failure-path test; no external side effects"
+        ]
+      }
+    },
+    "QBE-062": {
+      "spec_hash": "7ed4fd2c0f1adc685bdab446b9ee060114cc6d7c93b53e42ff7fa2261d857ee4",
+      "dependency_notes": "Prerequisites: QA-0106, RIE-034. Reuse recurring scope, expiry and state. Verify cancellation, baseline changes and alert deduplication.",
+      "disposition": "ready",
+      "reason": "Reuse recurring scope, expiry and state. Verify cancellation, baseline changes and alert deduplication.",
+      "artifacts": [
+        "lib/qbe-recurring.cjs",
+        "lib/qbe-store.cjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-062 scoped Change detection and baseline versioning"
+        ],
+        "AC2": [
+          "Operator review of measured output and documented blocked cases"
+        ]
+      }
+    },
+    "QBE-063": {
+      "spec_hash": "38e412abed527198aa29a75bcb134bede5509d1387588963952c6c8feb27571c",
+      "dependency_notes": "Prerequisites: QA-0106, QBE-061. Reuse recurring scope, expiry and state. Verify cancellation, baseline changes and alert deduplication.",
+      "disposition": "ready",
+      "reason": "Reuse recurring scope, expiry and state. Verify cancellation, baseline changes and alert deduplication.",
+      "artifacts": [
+        "lib/qbe-recurring.cjs",
+        "lib/qbe-store.cjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-063 scoped Alert deduplication and monthly summary"
+        ],
+        "AC2": [
+          "Positive fixture plus deliberately failing negative fixture; evidence recorded"
+        ]
+      }
+    },
+    "QBE-064": {
+      "spec_hash": "f00fa1fe9329ef658ba9b459673e8a70c21ba602f97fef9b77662879b5f252bd",
+      "dependency_notes": "Prerequisites: QA-0106, QBE-060. Payment failure and pause are sandbox-only until an approved provider is available.",
+      "disposition": "ready",
+      "reason": "Payment failure and pause are sandbox-only until an approved provider is available.",
+      "artifacts": [
+        "lib/qbe-order-fixture.cjs",
+        "lib/qbe-recurring.cjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-064 scoped Payment failure and pause workflow"
+        ],
+        "AC2": [
+          "Schema validation, replay and failure-path test; no external side effects"
+        ]
+      }
+    },
+    "QBE-065": {
+      "spec_hash": "b1309cd322fecb6b2e5ee90e094559132a0a6dca0208f22f091a191fe8cd17d1",
+      "dependency_notes": "Prerequisites: QA-0106, QBE-026. Retention and referral requests require permission and suppression checks. External sending remains disabled.",
+      "disposition": "ready",
+      "reason": "Retention and referral requests require permission and suppression checks. External sending remains disabled.",
+      "artifacts": [
+        "lib/qbe-lead-lifecycle.cjs",
+        "lib/qbe-lead-policy.cjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-065 scoped Client retention and referral requests only when permitted"
+        ],
+        "AC2": [
+          "Operator review of measured output and documented blocked cases"
+        ]
+      }
+    },
+    "QBE-067": {
+      "spec_hash": "5dc0e348314eac0a1511cfb600c0ff05744db0ec3eb94bdd6562449900498099",
+      "dependency_notes": "Prerequisites: QA-0106, UEA-030. Recurring exceptions may generate a reviewed backlog, with no autonomous promotion.",
+      "disposition": "ready",
+      "reason": "Recurring exceptions may generate a reviewed backlog, with no autonomous promotion.",
+      "artifacts": [
+        "lib/qbe-improvement.cjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-067 scoped Self-improvement backlog based on recurring manual exceptions"
+        ],
+        "AC2": [
+          "Schema validation, replay and failure-path test; no external side effects"
+        ]
+      }
+    },
+    "UEA-026": {
+      "spec_hash": "e12ddbebbd9786671b85e433908628c5b226cc5195cd0e97f9f116868436395c",
+      "dependency_notes": "Prerequisites: QA-0106, UEA-012. Healing candidates need evidence, ranking and validation before reviewed promotion. Ambiguous changes must abstain.",
+      "disposition": "ready",
+      "reason": "Healing candidates need evidence, ranking and validation before reviewed promotion. Ambiguous changes must abstain.",
+      "artifacts": [
+        "lib/competitive-selectors.mjs",
+        "lib/qbe-selector-verification.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "UEA-026 scoped Healing detector"
+        ],
+        "AC2": [
+          "Separate locator drift from actual functional failure"
+        ]
+      }
+    },
+    "UEA-027": {
+      "spec_hash": "3606bb41840af8229facd044aa6f432cfa0db1a7eb043f8535e2184b0c1a4a39",
+      "dependency_notes": "Prerequisites: QA-0106, UEA-026. Healing candidates need evidence, ranking and validation before reviewed promotion. Ambiguous changes must abstain.",
+      "disposition": "ready",
+      "reason": "Healing candidates need evidence, ranking and validation before reviewed promotion. Ambiguous changes must abstain.",
+      "artifacts": [
+        "lib/competitive-selectors.mjs",
+        "lib/qbe-selector-verification.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "UEA-027 scoped Healing candidate ranking"
+        ],
+        "AC2": [
+          "Re-identify same semantic target; reject similar destructive button"
+        ]
+      }
+    },
+    "UEA-028": {
+      "spec_hash": "1c0950567182ca33db5df2f0e51e70c690aff61db7541e91d1dd41ec982e6eda",
+      "dependency_notes": "Prerequisites: QA-0106, UEA-027. Healing candidates need evidence, ranking and validation before reviewed promotion. Ambiguous changes must abstain.",
+      "disposition": "ready",
+      "reason": "Healing candidates need evidence, ranking and validation before reviewed promotion. Ambiguous changes must abstain.",
+      "artifacts": [
+        "lib/competitive-selectors.mjs",
+        "lib/qbe-selector-verification.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "UEA-028 scoped Healing validation"
+        ],
+        "AC2": [
+          "Fresh read-only context; no replay of uncertain writes; bounded attempts"
+        ]
+      }
+    },
+    "UEA-029": {
+      "spec_hash": "1b0efc0a5eaeeb7186f97829f7d953236e630c76b718756da3cc6a9189b9651d",
+      "dependency_notes": "Prerequisites: QA-0106, UEA-028. Healing candidates need evidence, ranking and validation before reviewed promotion. Ambiguous changes must abstain.",
+      "disposition": "ready",
+      "reason": "Healing candidates need evidence, ranking and validation before reviewed promotion. Ambiguous changes must abstain.",
+      "artifacts": [
+        "lib/competitive-selectors.mjs",
+        "lib/qbe-selector-verification.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "UEA-029 scoped Healing promotion"
+        ],
+        "AC2": [
+          "Versioned evidence and approval for material changes; preserve original failure"
+        ]
+      }
+    },
+    "UEA-033": {
+      "spec_hash": "b98e2c444f1854726800e7512caa2012f7bacab52c410b7e2837fbe13e2106c8",
+      "dependency_notes": "Prerequisites: QA-0106, UEA-031. Adapter extension needs versioned contracts, isolation and qualification tests.",
+      "disposition": "ready",
+      "reason": "Adapter extension needs versioned contracts, isolation and qualification tests.",
+      "artifacts": [
+        "lib/competitive-adapters.mjs",
+        "lib/phase-eh-discovery.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "UEA-033 scoped Adapter extension SDK"
+        ],
+        "AC2": [
+          "Contract tests for future platforms; unknown fallback read-only"
+        ]
+      }
+    }
+  }
+}
