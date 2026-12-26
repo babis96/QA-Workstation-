@@ -48,6 +48,7 @@ jobs:
           manifest=$(node -p "require(process.env.RUNNER_TEMP+'/qa-product-inputs.json').manifestSha")
           source=$(node -p "require(process.env.RUNNER_TEMP+'/qa-product-inputs.json').sourceSha")
           node scripts/verify-product-gates.mjs "$manifest" "$source" "$RUNNER_TEMP/qa-product-gates"
+          python3 scripts/independent_product_audit.py --gate-dir "$RUNNER_TEMP/qa-product-gates" --expected-source "$source" --expected-manifest "$manifest"
           node -e 'const r=require(process.env.RUNNER_TEMP+"/qa-product-gates/receipt.json"); console.log(JSON.stringify({scope:r.scope,manifestSha:r.manifestSha,sourceSha:r.sourceSha,reports:r.reports},null,2))'
       - name: Show failing test diagnostics
         if: failure()

@@ -1,0 +1,182 @@
+#!/usr/bin/env python3
+"""Read pinned source rows and mandatory gate receipts independently."""
+import argparse
+import hashlib
+import json
+import re
+import subprocess
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+ID = re.compile(r"(?:QBE|APQA|UEA|ECJA|RIE)-\d{3}\Z")
+HEX = re.compile(r"[a-f0-9]{64}\Z")
+SUITE = re.compile(r"(?:tests|scripts)/(?:[A-Za-z0-9._-]+/)*[A-Za-z0-9._-]+\.test\.(?:mjs|cjs)\Z")
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def original(commit, path):
+    require(re.fullmatch(r"[a-f0-9]{40}", commit) is not None, "INVALID_COMMIT")
+    return subprocess.check_output(["git", "show", commit + ":" + path], cwd=ROOT, text=True, encoding="utf-8")
+
+
+def columns(line):
+    if not (line.startswith("|") and line.endswith("|")):
+        return []
+    return [x.strip() for x in line[1:-1].split("|")]
+
+
+def audit_sources():
+    baseline = read_json(ROOT / "config/product-baseline.json")
+    commit = baseline["candidate"]["commit"]
+    trace = read_json(ROOT / "config/product-traceability.json")
+    require(trace["sourceCommit"] == commit, "TRACE_COMMIT")
+    backlog = original(commit, "PRODUCT_MASTER_BACKLOG.md").splitlines()
+    design = original(commit, "design/QA_BUSINESS_ENGINE_MASTER_DESIGN.md").splitlines()
+    source_rows = {}
+    for number, line in enumerate(backlog, 1):
+        c = columns(line)
+        if len(c) == 8 and c[0].isdigit() and ID.fullmatch(c[1]):
+            require(c[1] not in source_rows, "DUPLICATE_SOURCE_ID")
+            source_rows[c[1]] = (number, c[1:])
+    rows = trace["requirements"]
+    require(len(source_rows) == len(rows) == len({r["id"] for r in rows}) == 200, "REQUIREMENT_COUNT")
+    mapping_count = 0
+    for row in rows:
+        number, fields = source_rows[row["id"]]
+        actual = [row[k] for k in ("id", "phase", "prerequisite", "deliverable", "reuseAnchor",
+                                   "sourceDisposition", "historicalStatus")]
+        require(row["backlogLine"] == number and actual == fields, "REQUIREMENT_SOURCE_" + row["id"])
+        require(row["planningMappings"], "MISSING_MAPPING_" + row["id"])
+        for mapping in row["planningMappings"]:
+            c = columns(design[mapping["designLine"] - 1])
+            require(c == [row["id"]] + mapping["columns"], "DESIGN_SOURCE_" + row["id"])
+            mapping_count += 1
+        task = read_json(ROOT / ".backlog/tasks" / (row["id"] + ".json"))
+        require(task["id"] == row["id"], "TASK_ID_" + row["id"])
+    catalog = json.loads(original(commit, "lib/ecja-catalog.json"))["cases"]
+    tables = json.loads(original(commit, "lib/ecja-specifications.json"))["tables"]
+    ids = ["ECJA-T%03d" % i for i in range(1, 122)]
+    require([c["id"] for c in catalog] == ids and len(tables) == 6, "CATALOG_SOURCE")
+    indexed = []
+    for table in tables:
+        require(len(table) == 121 and {r["id"] for r in table} == set(ids), "SPEC_IDS")
+        indexed.append({r["id"]: r["fields"] for r in table})
+    require([c["id"] for c in trace["cases"]] == ids, "CATALOG_IDS")
+    for row, source in zip(trace["cases"], catalog):
+        require(row["title"] == source["title"] and row["executionStatus"] == "UNVERIFIED", "CATALOG_ROW_" + row["id"])
+        require(row["specificationFields"] == [t[row["id"]] for t in indexed], "SPEC_ROW_" + row["id"])
+    roadmap = (ROOT / "docs/QA-Product-Roadmap.md").read_text(encoding="utf-8")
+    fixes = re.findall(r"^- \[ \] \*\*(FIX-\d{3}-\d{2})\*\*\s*(.*)$", roadmap, re.M)
+    checkpoint_rows = read_json(ROOT / "config/product-checkpoints.json")["checkpoints"]
+    require(len(fixes) == len(dict(fixes)) == len(checkpoint_rows) == 92, "FIX_COUNT")
+    require([(r["id"], r["description"]) for r in checkpoint_rows] == fixes, "FIX_SOURCE")
+    for key, _ in fixes:
+        require(read_json(ROOT / ".backlog/tasks" / (key + ".json"))["id"] == key, "TASK_ID_" + key)
+    return {"requirements": len(rows), "planningMappings": mapping_count, "catalogRows": len(catalog),
+            "specificationRows": sum(map(len, tables)), "checkpoints": len(fixes)}
+
+
+def verify_tap(text, required):
+    require(required and len(required) == len(set(required)), "REQUIRED_NAMES")
+    lines = text.splitlines()
+    require(text.endswith("\n") and lines and lines[0] == "TAP version 13", "TAP_HEADER")
+    plans = [(i, int(m.group(1))) for i, line in enumerate(lines) if (m := re.fullmatch(r"1\.\.(\d+)\s*", line))]
+    require(len(plans) == 1 and plans[0][1] == len(required), "TAP_PLAN")
+    plan = plans[0][0]
+    results = []
+    for i, line in enumerate(lines):
+        m = re.fullmatch(r"(ok|not ok) (\d+) - (.*)", line)
+        if m:
+            require(i < plan and m[1] == "ok" and not re.search(r"#\s*(SKIP|TODO)\b", m[3], re.I), "TAP_NONPASS")
+            results.append((int(m[2]), m[3]))
+    require([n for n, _ in results] == list(range(1, len(required) + 1)), "TAP_NUMBERS")
+    names = [name for _, name in results]
+    require(len(set(names)) == len(names) and set(names) == set(required), "TAP_NAMES")
+    for label, count in (("tests", len(required)), ("pass", len(required)), ("fail", 0),
+                         ("cancelled", 0), ("skipped", 0), ("todo", 0)):
+        values = [(i, int(m[1])) for i, line in enumerate(lines)
+                  if (m := re.fullmatch(r"# " + label + r" (\d+)\s*", line))]
+        require(len(values) == 1 and values[0][0] > plan and values[0][1] == count, "TAP_SUMMARY_" + label)
+    require(re.fullmatch(r"# duration_ms \d+(?:\.\d+)?\s*", lines[-1]) is not None, "TAP_TRAILER")
+    return names
+
+
+def order_evidence(tap):
+    orders = []
+    for line in tap.splitlines():
+        if not line.startswith("# {"):
+            continue
+        try:
+            row = json.loads(line[2:])
+        except json.JSONDecodeError:
+            continue
+        if not all(k in row for k in ("scenario", "scope", "expected", "actual", "receipt", "printed")):
+            continue
+        require(HEX.fullmatch(row["receipt"]) and all(HEX.fullmatch(row["printed"].get(k, "")) for k in ("el", "en")),
+                "ORDER_DIGEST")
+        require(sorted(r["engine"] for r in row["actual"]) == ["chromium", "firefox", "webkit"], "ORDER_BROWSERS")
+        for actual in row["actual"]:
+            require(actual["status"] == row["expected"]["status"] and
+                    sorted(actual["findings"]) == sorted(row["expected"]["findings"]), "ORDER_EXPECTATION")
+        orders.append(row)
+    require(len(orders) == len({r["scenario"] for r in orders}) == 20, "ORDER_COUNT")
+    require(len({r["scope"]["orderId"] for r in orders}) == 20 and len({r["receipt"] for r in orders}) == 20,
+            "ORDER_IDENTITY")
+    return orders
+
+
+def audit_gates(directory, expected_source, expected_manifest):
+    require(HEX.fullmatch(expected_source) and HEX.fullmatch(expected_manifest), "EXPECTED_HASH")
+    raw = (ROOT / "config/product-mandatory-gates.json").read_bytes()
+    require(sha(raw) == expected_manifest, "MANIFEST_HASH")
+    manifest = json.loads(raw)
+    receipt = read_json(directory / "receipt.json")
+    require(receipt["version"] == manifest["version"] and receipt["scope"] == manifest["scope"] and
+            receipt["sourceSha"] == expected_source and receipt["manifestSha"] == expected_manifest, "GATE_RECEIPT")
+    suites, reports = manifest["suites"], receipt["reports"]
+    require(len(suites) == len(reports) > 0 and len({s["file"] for s in suites}) == len(suites), "SUITE_COUNT")
+    total, orders = 0, []
+    for index, (suite, report) in enumerate(zip(suites, reports)):
+        file = suite["file"]
+        require(SUITE.fullmatch(file) and ".." not in file.split("/") and (ROOT / file).is_file()
+                and report["file"] == file, "SUITE_PATH")
+        tap = (directory / (str(index) + ".tap")).read_bytes()
+        stderr = (directory / (str(index) + ".stderr")).read_bytes()
+        require(sha(tap) == report["tapSha256"] and sha(stderr) == report["stderrSha256"], "SUITE_HASH_" + file)
+        names = verify_tap(tap.decode(), suite["requiredNames"])
+        require(names == report["names"], "SUITE_NAMES_" + file)
+        total += len(names)
+        if file == "tests/phase-eh-browser.test.mjs":
+            orders = order_evidence(tap.decode())
+    require(len(orders) == 20, "MISSING_ORDER_EVIDENCE")
+    return {"suites": len(suites), "namedTests": total, "orders": orders}
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--gate-dir", type=Path, required=True)
+    parser.add_argument("--expected-source", required=True)
+    parser.add_argument("--expected-manifest", required=True)
+    args = parser.parse_args()
+    sources = audit_sources()
+    gates = audit_gates(args.gate_dir, args.expected_source, args.expected_manifest)
+    for order in gates.pop("orders"):
+        print("ORDER_EVIDENCE " + json.dumps(order, ensure_ascii=False, sort_keys=True))
+    print("INDEPENDENT_LOCAL_AUDIT " + json.dumps({"sources": sources, "gates": gates}, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()
