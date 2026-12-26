@@ -1,3 +1,4 @@
+import legacyModel from './lib/legacy-result-model.cjs';
 import {saveRevision,loadRevision,compareRevisions} from './lib/competitive-retest.mjs';
 import path from 'node:path';
 import {randomUUID} from 'node:crypto';
@@ -13,7 +14,7 @@ const r = JSON.parse(fs.readFileSync('results.json', 'utf8'));
 const strip = s => String(s || '').replace(/\u001b\[[0-9;]*m/g, '');
 const runKey = createHash('sha256').update(fs.readFileSync('results.json')).digest('hex');
 const failures = [], warns = [], perf = {}, crawl = {}, slow = {};
-const coverage = [], pricing = [], performance = [];
+const coverage = [], pricing = [], performance = [], legacyRows=[];
 const passed = new Set();
 const walk = (s, path) => {
   const p = s.title && !s.title.endsWith('.ts') ? s.title : path;
@@ -23,8 +24,13 @@ const walk = (s, path) => {
     const scope = annotation && JSON.parse(annotation.description);
     const identity = scope && JSON.stringify([scope.client, scope.environment, scope.origin, scope.id, scope.variant, t.projectName]);
     const name = `${p} › ${sp.title} (${t.projectName})`;
+    const legacyRow={identity:identity||null,name,specId:sp.id??null,project:t.projectName??null,
+      references:[identity||name],attempts:t.results.map(result=>({status:result.status}))};
+    legacyRows.push(legacyRow);
+    const legacyBase=legacyModel.legacyCase(legacyRow);
+    const resultRefs=Array.from({length:Math.max(1,t.results.length)},(_,i)=>({...legacyBase,attempt:i+1}));
     const reason = (t.annotations || []).find(a => a.type === 'skip' || a.type === 'fixme')?.description;
-    coverage.push({ scope, identity, site: p.split(' · ')[0], project: t.projectName, name, status: t.status, reason, attempts: t.results.length });
+    coverage.push({ resultRefs,scope, identity, site: p.split(' · ')[0], project: t.projectName, name, status: t.status, reason, attempts: t.results.length });
     if (t.status === 'expected' && last.status === 'passed') passed.add(identity || name);
     if (t.status === 'unexpected' || t.status === 'flaky') {
       const attempt = t.results.findLast(result => result.error || result.errors?.length) || last;
@@ -265,7 +271,8 @@ if(process.env.QA_RETEST_ROOT){
  saveRevision(process.env.QA_RETEST_ROOT,scope,runKey,rows);
  retestComparison={baseline:process.env.QA_RETEST_BASELINE||null,current:runKey,rows:prior?compareRevisions(prior,rows):[]};
 }
-const data = { retestComparison, exploratoryFindings, localizationAudits, visualAudits, performanceLab, accessibilityAudits, evidenceMetadata, triageGroups:groupFailures(failures), financialDiscrepancies, competitiveCoverage, schemaVersion: 2, pricing, roadmap: client ? undefined : roadmap, roadmapEvidence: client ? undefined : {commit:'86898411ed69f3494ab2f3f213dedaa76eee570f', run:50445828075, crm:'Τοπικό sandbox CRM και read-only API: επαληθευμένα fixtures, όχι πραγματικός πάροχος'}, runKey, manual, client, coverage, errors: (r.errors || []).map(e => strip(e.message || e.stack || '').slice(0, 500)), history: hist, failures, warns: [...new Set(warns)], repo: process.env.GITHUB_REPOSITORY || '' };
+const resultModel=legacyModel.legacyResultModel(runKey,legacyRows,manual);
+const data = { resultModel, retestComparison, exploratoryFindings, localizationAudits, visualAudits, performanceLab, accessibilityAudits, evidenceMetadata, triageGroups:groupFailures(failures), financialDiscrepancies, competitiveCoverage, schemaVersion: 2, pricing, roadmap: client ? undefined : roadmap, roadmapEvidence: client ? undefined : {commit:'86898411ed69f3494ab2f3f213dedaa76eee570f', run:50445828075, crm:'Τοπικό sandbox CRM και read-only API: επαληθευμένα fixtures, όχι πραγματικός πάροχος'}, runKey, manual, client, coverage, errors: (r.errors || []).map(e => strip(e.message || e.stack || '').slice(0, 500)), history: hist, failures, warns: [...new Set(warns)], repo: process.env.GITHUB_REPOSITORY || '' };
 import {scrub} from './lib/phase-privacy.mjs';
 import {renderPremium} from './dashboard/premium-report.mjs';
 const safe=scrub(data);

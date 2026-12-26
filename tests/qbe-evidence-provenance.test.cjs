@@ -4,6 +4,7 @@ const fs=require('node:fs');
 const os=require('node:os');
 const path=require('node:path');
 const {createHash}=require('node:crypto');
+const {fixtureResultModel}=require('../lib/fixture-result-model.cjs');
 const {inspectPackage,canonicalScopeDigest}=require('../lib/qbe-delivery.cjs');
 const sha=value=>createHash('sha256').update(value).digest('hex');
 function fixture(t){
@@ -32,6 +33,14 @@ function fixture(t){
    sha256:imageSha,size:image.length}]};
  manifest.results=manifest.outcomes.map(({id,engine,viewport,identity,status})=>({id,engine,viewport,identity,status}));
  manifest.reportSummary={total:3,completed:3,counts:{expected:2,unexpected:1,skipped:0}};
+ manifest.plannedCases=['cart'];manifest.businessCases=['cart'];
+ for(const row of manifest.outcomes){
+  row.apiStatus='passed';row.modelFindings=row.status==='unexpected'?[{fingerprint,source:'ui',confirmed:true}]:[];
+  row.reason=row.status==='unexpected'?'SELECTOR_UNRESOLVED':'EXPECTED_OBSERVATIONS';
+  row.outcomeKind=row.status==='unexpected'?'runner-error':'passed';
+ }
+ manifest.resultModel=fixtureResultModel({scopeRevision,plannedCases:manifest.plannedCases,
+  businessCases:manifest.businessCases,viewports:manifest.viewports,results:manifest.outcomes});
  const save=()=>fs.writeFileSync(path.join(dir,'receipt.json'),JSON.stringify(manifest));
  save();return {dir,manifest,save,name,image};
 }
@@ -48,7 +57,8 @@ test('receipt scope identity fingerprint and capture metadata changes fail close
   m=>m.captureProvenance[0].scope.orderId='other',m=>m.captureProvenance[0].engine='firefox',
   m=>m.captureProvenance[0].size++,m=>m.captureProvenance.push(m.captureProvenance[0]),
   m=>m.evidenceFiles=[],m=>m.outcomes.pop(),m=>m.reportSummary.counts.expected++,
-  m=>m.results[0].status='expected',m=>m.results.pop(),m=>delete m.evidenceProvenanceVersion,m=>delete m.synthetic
+  m=>m.results[0].status='expected',m=>m.results.pop(),m=>m.resultModel.counts.passed++,
+  m=>m.plannedCases.push('missing'),m=>m.outcomes[0].apiStatus='failed',m=>delete m.evidenceProvenanceVersion,m=>delete m.synthetic
  ]){
   const copy=JSON.parse(original);mutate(copy);
   for(const key of Object.keys(manifest))delete manifest[key];

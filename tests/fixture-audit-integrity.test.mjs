@@ -6,7 +6,7 @@ import path from 'node:path';
 import {createShop} from '../fixtures/phase-eh-shops.mjs';
 import {fixtureResourceGrants} from '../fixtures/fixture-resource-grants.mjs';
 import {confirmTestFixtureReview} from './helpers/fixture-review.mjs';
-import {prepareFixtureOrder,executeFixtureOrder,assertFixtureAuditIntegrity,stageDelivery} from '../lib/phase-eh-service.mjs';
+import {prepareFixtureOrder,executeFixtureOrder,assertFixtureAuditIntegrity,stageDelivery,dashboardSnapshot} from '../lib/phase-eh-service.mjs';
 import storeModule from '../lib/qbe-store.cjs';
 
 test('actual partial fixture audits reject changed observations and capture bytes',{timeout:120000},async t=>{
@@ -34,6 +34,12 @@ test('actual partial fixture audits reject changed observations and capture byte
  assert.equal(audit.complete,false);
  assert.equal(audit.results.filter(r=>r.status==='skipped').length,2);
  assert.ok(audit.images.length>0);
+ const snapshot=dashboardSnapshot(audit);
+ assert.equal(snapshot.total,3);assert.equal(snapshot.completed,1);
+ assert.equal(snapshot.resultModel.counts.total,6);
+ assert.equal(snapshot.resultModel.entries.filter(r=>r.source==='api'&&r.status==='failed').length,1);
+ assert.equal(snapshot.resultModel.entries.filter(r=>r.status==='blocked').length,2);
+
  assert.equal(assertFixtureAuditIntegrity(audit),true);
  assert.throws(()=>assertFixtureAuditIntegrity({...audit}),/BINDING_INVALID/);
  const reason=audit.results[0].reason;

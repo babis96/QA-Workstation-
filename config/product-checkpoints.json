@@ -2,8 +2,8 @@
   "version": 1,
   "checkpointCounts": {
     "VERIFIED": 19,
-    "PARTIAL": 30,
-    "OPEN": 36,
+    "PARTIAL": 31,
+    "OPEN": 35,
     "BLOCKED": 7
   },
   "checkpoints": [
@@ -311,16 +311,16 @@
     {
       "id": "FIX-006-01",
       "description": "Ενοποίησε αποτελέσματα από planner, manual QA, API, παλιά reports και browsers σε κοινό μοντέλο.",
-      "status": "OPEN",
-      "evidence": "",
-      "remaining": "Acceptance evidence has not been recorded."
+      "status": "PARTIAL",
+      "evidence": "tests/qa-result-model.test.cjs",
+      "remaining": "Common model and local unit checks exist. Full real report integration, browser matrix and independent verification remain pending."
     },
     {
       "id": "FIX-006-02",
       "description": "Συμφώνησε αριθμούς dashboard, HTML, PDF και receipt ανά ID, επανάληψη και browser. Απόρριψε ελλείψεις και διπλές εγγραφές.",
       "status": "PARTIAL",
       "evidence": "tests/fixture-audit-integrity.test.mjs",
-      "remaining": "Fixture audit integrity and receipt counts are checked. Other sources and independently extracted PDF and HTML reconciliation remain unverified."
+      "remaining": "Fixture and legacy views reference the model and receipt reconstruction checks it. Full browser and independently extracted PDF and HTML reconciliation remain pending."
     },
     {
       "id": "FIX-006-03",

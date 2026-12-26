@@ -205,3 +205,12 @@ matrix and dashboard counts with the delivery receipt. Altered or copied
 audits cannot be staged. The selected run passed 103/114 named tests and
 25/25 Python tests. The full browser matrix and independent verification
 remain outstanding. See certifications/PRODUCT-INCREMENT-028.md.
+
+## Common result model
+
+The local register is 19/92 verified, 31 partial, 35 open and 7 blocked.
+FIX-006-01 and FIX-006-02 remain partial. The common model preserves planned
+identities, attempts, API and browser observations, and manual findings.
+Legacy and fixture reports reference model entries. The new HTML/PDF
+integration test and full regressions remain to be executed after the local
+executor disconnected. See certifications/PRODUCT-INCREMENT-029.md.

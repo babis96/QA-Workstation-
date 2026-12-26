@@ -310,6 +310,21 @@
       "requiredNames": [
         "actual partial fixture audits reject changed observations and capture bytes"
       ]
+    },
+    {
+      "file": "tests/qa-result-model.test.cjs",
+      "requiredNames": [
+        "common results preserve missing attempts and separate findings from execution",
+        "common results reject duplicate unknown and invalid evidence identities",
+        "fixture plans retain absent browsers and independently recorded API outcomes",
+        "legacy retries and manual findings keep their actual scope"
+      ]
+    },
+    {
+      "file": "tests/result-model-rendering.test.mjs",
+      "requiredNames": [
+        "legacy dashboard and bilingual PDF retain the same result model and manual scope"
+      ]
     }
   ]
 }

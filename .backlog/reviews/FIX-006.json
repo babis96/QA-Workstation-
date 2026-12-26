@@ -6,10 +6,17 @@
       "spec_hash": "36f7e2d966b736c9081cd2c102972012e4b7bd3c33c09a3eda91facbc04c2f46",
       "dependency_notes": "Review gate QA-0206 precedes the checkpoint. Reuse the related requirement implementation and its independently reviewed evidence; no separate duplicate execution.",
       "disposition": "ready",
-      "reason": "Extend the common model across all active source adapters.",
+      "reason": "A common result model now covers planned identities, browser and API observations, legacy attempts and manual findings. Full rendering and independent review remain pending.",
       "artifacts": [
         "dashboard/report-contract.mjs",
-        "lib/phase-eh-service.mjs"
+        "lib/phase-eh-service.mjs",
+        "lib/qa-result-model.cjs",
+        "lib/fixture-result-model.cjs",
+        "lib/legacy-result-model.cjs",
+        "dashboard.mjs",
+        "dashboard/premium-report.mjs",
+        "tests/qa-result-model.test.cjs",
+        "tests/result-model-rendering.test.mjs"
       ],
       "related_requirements": [
         "RIE-002",
@@ -21,7 +28,11 @@
       "mapping_notes": "Canonical model, legacy ingestion, case ledger and report integration overlap. Browser fixture results do not cover all legacy or manual sources.",
       "checks": {
         "AC1": [
-          "report_all_sources_normalize_without_loss"
+          "common results preserve missing attempts and separate findings from execution",
+          "common results reject duplicate unknown and invalid evidence identities",
+          "fixture plans retain absent browsers and independently recorded API outcomes",
+          "legacy retries and manual findings keep their actual scope",
+          "legacy dashboard and bilingual PDF retain the same result model and manual scope"
         ]
       }
     },
@@ -29,14 +40,17 @@
       "spec_hash": "5a39b3b9def3beaabffa6d2c597e530f1d7fa8ad70d13d0bdb197cdad15c2061",
       "dependency_notes": "Review gate QA-0206 precedes the checkpoint. Reuse the related requirement implementation and its independently reviewed evidence; no separate duplicate execution.",
       "disposition": "ready",
-      "reason": "Fixture dashboard, receipt and report counts derive from a bound audit and are checked at package inspection. Other result sources and physical PDF reconciliation remain open.",
+      "reason": "Fixture and legacy coverage reference a common result model. Receipt inspection reconstructs it. Full browser and PDF reconciliation and independent review remain pending.",
       "artifacts": [
         "lib/phase-eh-service.mjs",
         "dashboard/report-contract.mjs",
-        "lib/phase-eh-service.mjs",
         "lib/qbe-evidence-provenance.cjs",
         "tests/fixture-audit-integrity.test.mjs",
-        "tests/qbe-evidence-provenance.test.cjs"
+        "tests/qbe-evidence-provenance.test.cjs",
+        "lib/qa-result-model.cjs",
+        "lib/fixture-result-model.cjs",
+        "dashboard/premium-report.mjs",
+        "tests/result-model-rendering.test.mjs"
       ],
       "related_requirements": [
         "RIE-004",
@@ -50,7 +64,8 @@
         "AC1": [
           "report_counts_reject_missing_duplicate_rows",
           "actual partial fixture audits reject changed observations and capture bytes",
-          "receipt scope identity fingerprint and capture metadata changes fail closed"
+          "receipt scope identity fingerprint and capture metadata changes fail closed",
+          "legacy dashboard and bilingual PDF retain the same result model and manual scope"
         ]
       }
     },

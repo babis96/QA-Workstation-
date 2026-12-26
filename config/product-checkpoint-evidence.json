@@ -101,9 +101,13 @@
       "evidence": "lib/fixture-resource-grants.mjs",
       "remaining": "Fixture rejects staging and production. Separate authorized adapters remain."
     },
+    "FIX-006-01": {
+      "evidence": "tests/qa-result-model.test.cjs",
+      "remaining": "Common model and local unit checks exist. Full real report integration, browser matrix and independent verification remain pending."
+    },
     "FIX-006-02": {
       "evidence": "tests/fixture-audit-integrity.test.mjs",
-      "remaining": "Fixture audit integrity and receipt counts are checked. Other sources and independently extracted PDF and HTML reconciliation remain unverified."
+      "remaining": "Fixture and legacy views reference the model and receipt reconstruction checks it. Full browser and independently extracted PDF and HTML reconciliation remain pending."
     },
     "FIX-006-03": {
       "evidence": "tests/fixture-outcomes.test.mjs",

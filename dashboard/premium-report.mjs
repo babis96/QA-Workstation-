@@ -1,3 +1,4 @@
+import resultModelModule from '../lib/qa-result-model.cjs';
 import { buildReportIntelligence } from './report-intelligence.mjs';
 import {formatMinor,resolveMonetaryContext} from './monetary-value.mjs';
 import fs from 'node:fs';
@@ -26,6 +27,7 @@ function decimalDifference(actual,expected){
  return (d<0n?'-':d>0n?'+':'')+abs.slice(0,-scale)+'.'+abs.slice(-scale);
 }
 export function renderPremium(data,lang='en'){
+ if(data.resultModel)resultModelModule.assertResultView(data.resultModel,data.coverage);
  if(!['en','el'].includes(lang)||!data.client||!Array.isArray(data.coverage)||!Array.isArray(data.failures)||!Array.isArray(data.manual)||!data.history?.length) throw Error('Invalid report input');
  const el=lang==='el', L=(en,gr)=>el?gr:en;
  if(data.coverage.some(c=>c.site!==data.client))throw Error('Foreign client coverage');
@@ -145,6 +147,18 @@ export function renderPremium(data,lang='en'){
  add('conclusion',L('Conclusions and next steps','Συμπεράσματα και επόμενα βήματα'),'<ul>'+[L('Fix and retest recorded failures.','Διορθώστε και επανελέγξτε τις καταγεγραμμένες αποτυχίες.'),L('Review findings and assign severity before release.','Αξιολογήστε τα ευρήματα και αποδώστε σοβαρότητα πριν την κυκλοφορία.'),L('Extend scope only with agreed evidence.','Επεκτείνετε την κάλυψη μόνο με συμφωνημένη τεκμηρίωση.')].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+notice(limitation,true));
  add('delivery',L('Delivery information','Πληροφορίες παράδοσης'),'<div class="meta"><div>'+label(L('Customer','Πελάτης'))+esc(data.client)+'</div><div>'+label(L('Report','Αναφορά'))+esc(coverTitle)+'</div><div>'+label(L('Reference','Κωδικός'))+esc(ref)+'</div><div>'+label(L('Audit date','Ημερομηνία'))+esc(auditDate)+'</div><div>'+label(L('Profiles','Προφίλ'))+esc(profiles.map(profile).join(', '))+'</div><div>'+label(L('Status','Κατάσταση'))+esc(demo)+'</div></div>');
  const pageGroups=[['cover'],['summary','score','release'],['impact','findings'],['detail'],['compatibility','journey'],['financial','coverage'],['remediation','retest','limitations'],['appendix','conclusion','delivery']];
+ if(data.resultModel){
+  const sources=['browser','api','manual','legacy'].filter(source=>data.resultModel.entries.some(r=>r.source===source));
+  add('result-model',L('Execution records','Καταγραφές εκτέλεσης'),
+   P(L('Result model SHA-256','SHA-256 μοντέλου αποτελεσμάτων')+' · '+data.resultModel.digest)+
+   table([L('Source','Πηγή'),L('Passed','Επιτυχία'),L('Failed','Αποτυχία'),L('Flaky','Ασταθή'),
+    L('Skipped','Παράλειψη'),L('Blocked','Μπλοκαρισμένα'),L('Untested','Χωρίς δοκιμή')],
+    sources.map(source=>{
+     const rows=data.resultModel.entries.filter(r=>r.source===source);
+     return [source,...['passed','failed','flaky','skipped','blocked','untested'].map(status=>rows.filter(r=>r.status===status).length)];
+    }),[1,2,3,4,5,6]));
+ }
  const vars={...Object.fromEntries(Object.entries(tokens.color).filter(([,v])=>typeof v==='string')),...tokens.color.status};
- return '<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; img-src data:; font-src data:"><title>'+esc(coverTitle)+'</title><style>:root{'+Object.entries(vars).map(([k,v])=>'--'+k+':'+v).join(';')+'}'+css+printMetadata+'</style></head><body data-premium-version="4">'+pageGroups.map(ids=>'<div class="page-group">'+ids.map(id=>{const s=sections.find(x=>x.id===id);return '<section id="'+id+'" class="premium-page'+(s.cover?' premium-cover':'')+'">'+(s.cover?'':'<h1>'+esc(s.title)+'</h1>')+s.body+'</section>';}).join('')+'</div>').join('')+'</body></html>';
+ return '<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8">'+
+  (data.resultModel?'<meta name="qa-result-model" content="'+data.resultModel.digest+'">':'')+'<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; img-src data:; font-src data:"><title>'+esc(coverTitle)+'</title><style>:root{'+Object.entries(vars).map(([k,v])=>'--'+k+':'+v).join(';')+'}'+css+printMetadata+'</style></head><body data-premium-version="4">'+pageGroups.map(ids=>'<div class="page-group">'+ids.map(id=>{const s=sections.find(x=>x.id===id);return '<section id="'+id+'" class="premium-page'+(s.cover?' premium-cover':'')+'">'+(s.cover?'':'<h1>'+esc(s.title)+'</h1>')+s.body+'</section>';}).join('')+'</div>').join('')+'</body></html>';
 }
