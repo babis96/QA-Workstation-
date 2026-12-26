@@ -287,9 +287,10 @@ test('H-07 private delivery publishes atomically and completes 20 synthetic orde
  const destination=path.join(root,'published');
  assert.throws(()=>publishDelivery({store,scope,pending:output,destination,scopeDigest:'0'.repeat(64)}),/SCOPE_MISMATCH/);
  const result=publishDelivery({store,scope,pending:output,destination,scopeDigest:stage.scopeDigest});
+ output=result.destination;assert.equal(fs.existsSync(stage.directory),false);
  assert.throws(()=>reviewDelivery({store,scope,pending:output,scopeDigest:stage.scopeDigest,
   proof:deliveryReviewer.proof(scope,{directory:output,scopeDigest:stage.scopeDigest},'reject')}),/REVIEW_FROZEN/);
- output=result.destination;assert.equal(fs.existsSync(stage.directory),false);
+
  assert.equal(delivery.inspectPackage(output),stage.digest);
  assert.throws(()=>publishDelivery({store,scope,pending:output,destination,scopeDigest:stage.scopeDigest}),/DESTINATION/);
  const started=Date.now();let completed=0;

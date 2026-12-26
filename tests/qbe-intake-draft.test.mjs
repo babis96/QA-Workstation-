@@ -7,6 +7,7 @@ import {generateKeyPairSync,sign,createHash} from 'node:crypto';
 import consent from '../lib/qbe-intake-consent.cjs';
 import storeModule from '../lib/qbe-store.cjs';
 import intake from '../lib/qbe-intake.cjs';
+import {checkFixtureBilling} from './helpers/fixture-billing-check.mjs';
 const details={domain:'https://shop.example/',urls:['https://shop.example/product'],
  skus:['T42'],journeys:['checkout'],language:'el',currency:'EUR',environment:'staging',retests:1,secretReference:'secret:demo'};
 test('intake derives quote from exact scope and rejects excess or mixed domains',()=>{
@@ -46,14 +47,14 @@ test('signed consent expires or revokes and a changed scope requires new approva
  t.after(()=>{store.close();fs.rmSync(dir,{recursive:true,force:true});if(old===undefined)delete process.env.QBE_INTAKE_TRUST_PATH;else process.env.QBE_INTAKE_TRUST_PATH=old;});
  const sha=b=>createHash('sha256').update(b).digest('hex');
  const signed=(payload,key)=>({payload,signature:sign(null,consent.signingBytes(payload),key.privateKey).toString('base64')});
- function proofs(draft){
-  const now=Date.now(),base={scope,digest:draft.digest,domain:draft.domain,revision:draft.revision,issuedAt:now-1,expiresAt:now+60000};
+ function proofs(draft,current=scope){
+  const now=Date.now(),base={scope:current,digest:draft.digest,domain:draft.domain,revision:draft.revision,issuedAt:now-1,expiresAt:now+60000};
   const source=Buffer.from('synthetic domain verification evidence');
   const domain=signed({...base,actorId:'domain_check',decision:'verified',sourceSha256:sha(source)},dns);
   const representative=signed({...base,actorId:'representative',decision:'accept',sourceSha256:sha(consent.signingBytes(domain.payload))},rep);
   return {domainSource:source,domainProof:domain,representative};
  }
- const draft=store.saveIntakeDraft(scope,details);
+ const draft=store.saveIntakeDraft(scope,{...details,environment:'local-fixture'});
  assert.throws(()=>store.requireIntakeConsent(scope,draft.digest),/CONSENT_REQUIRED/);
  const p=proofs(draft);
  assert.throws(()=>store.acceptIntake(scope,{...p,domainSource:Buffer.from('changed')}),/SOURCE_MISMATCH/);
@@ -64,6 +65,10 @@ test('signed consent expires or revokes and a changed scope requires new approva
  assert.deepEqual(plan.urls,details.urls);assert.equal(plan.scope.orderId,scope.orderId);
  assert.equal(plan.quote.scope.urls,1);assert.equal(plan.executionAuthorized,false);assert.equal(plan.dueAt,accepted.dueAt);
  assert.throws(()=>store.planAcceptedIntake(scope,'wrong'),/CONSENT_REQUIRED/);
+ checkFixtureBilling({store,scope,draft,dir,makeAccepted(other){
+  const next=store.saveIntakeDraft(other,{...details,environment:'local-fixture'});
+  store.acceptIntake(other,proofs(next,other));return next;
+ }});
  const clock=t.mock.method(Date,'now',()=>accepted.expiresAt);
  assert.throws(()=>store.requireIntakeConsent(scope,draft.digest),/CONSENT_REQUIRED/);clock.mock.restore();
  const reopen=storeModule.openStore(path.join(dir,'state.sqlite'));

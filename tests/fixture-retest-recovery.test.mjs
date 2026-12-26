@@ -103,7 +103,7 @@ test('v22 migration preserves legacy claims and refuses to resume them',t=>{
   assert.equal(store.claimRetest(scope,digest,'second',scopeDigest),true);
  }finally{store.close();}
  const old=new DatabaseSync(database);
- try{old.exec('DROP TABLE delivery_review_events; DROP TABLE fixture_discovery_pages; DROP TABLE fixture_live_progress; DROP TABLE fixture_retest_jobs; PRAGMA user_version=22');}finally{old.close();}
+ try{old.exec('DROP TABLE fixture_billing_events; DROP TABLE fixture_billing_accounts; DROP TABLE delivery_review_events; DROP TABLE fixture_discovery_pages; DROP TABLE fixture_live_progress; DROP TABLE fixture_retest_jobs; PRAGMA user_version=22');}finally{old.close();}
  store=storeModule.openStore(database);
  try{
   assert.throws(()=>store.claimFixtureRetest(scope,digest,'second',scopeDigest,execution),/RETEST_ALREADY_USED/);

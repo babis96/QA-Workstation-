@@ -20,7 +20,7 @@ test('failed v19 upgrade rolls back DDL, version and evidence cleanup before ret
     try { fn(db); } finally { db.close(); }
   }
   inspect(db => db.exec(`
-    DROP TABLE delivery_review_events; DROP TABLE fixture_discovery_pages; DROP TABLE fixture_live_progress; DROP TABLE fixture_retest_jobs; DROP TABLE fixture_resource_usage; DROP TABLE fixture_execution_grants; DROP TABLE publication_intents;
+    DROP TABLE fixture_billing_events; DROP TABLE fixture_billing_accounts; DROP TABLE delivery_review_events; DROP TABLE fixture_discovery_pages; DROP TABLE fixture_live_progress; DROP TABLE fixture_retest_jobs; DROP TABLE fixture_resource_usage; DROP TABLE fixture_execution_grants; DROP TABLE publication_intents;
     PRAGMA user_version=19;
     INSERT INTO fixture_evidence(tenant,ord,run,evidence_id,expires_at,payload)
       VALUES ('fixture','legacy','run','expired','2000-01-01','{}'),
@@ -39,7 +39,7 @@ test('failed v19 upgrade rolls back DDL, version and evidence cleanup before ret
   try { assert.ok(recovered.getDeliveryApproval(scope, digest)); }
   finally { recovered.close(); }
   inspect(db => {
-    assert.equal(db.prepare('PRAGMA user_version').get().user_version, 26);
+    assert.equal(db.prepare('PRAGMA user_version').get().user_version, 27);
     assert.equal(db.prepare('SELECT count(*) AS n FROM publication_intents').get().n, 0);
     assert.deepEqual(db.prepare('SELECT evidence_id FROM fixture_evidence').all().map(row => row.evidence_id), ['active']);
     assert.equal(db.prepare('PRAGMA integrity_check').get().integrity_check, 'ok');

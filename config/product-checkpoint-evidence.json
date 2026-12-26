@@ -25,7 +25,8 @@
     "FIX-008-02": "certifications/PRODUCT-INCREMENT-035.md",
     "FIX-006-03": "certifications/PRODUCT-INCREMENT-039.md",
     "FIX-007-05": "certifications/PRODUCT-INCREMENT-041.md",
-    "FIX-007-30": "certifications/PRODUCT-INCREMENT-041.md"
+    "FIX-007-30": "certifications/PRODUCT-INCREMENT-041.md",
+    "FIX-003-11": "certifications/PRODUCT-INCREMENT-042.md"
   },
   "partial": {
     "FIX-001-02": {
@@ -77,8 +78,8 @@
       "remaining": "CLI, dashboard and CI configuration added. Protected CI run and independent anchors remain."
     },
     "FIX-003-01": {
-      "evidence": "tests/qbe-intake-server.test.mjs",
-      "remaining": "Scoped form, quote and accepted order plan use actual lists. Binding the plan to authorized execution remains."
+      "evidence": "tests/phase-eh-browser.test.mjs",
+      "remaining": "Accepted intake lists bind to the local fixture execution, quote and signed sandbox billing. External adapters remain unverified."
     },
     "FIX-003-03": {
       "evidence": "tests/qbe-intake-draft.test.mjs",
@@ -93,16 +94,16 @@
       "remaining": "Pinned fixture rules require separate versioned confirmations. Real merchant rule approval and authenticated reviewer identity remain unverified."
     },
     "FIX-003-07": {
-      "evidence": "tests/fixture-policy-binding.test.mjs",
-      "remaining": "Fixture approval binds the actual database, target, scope and exact reservation policy. Changed policies stop transport. Binding an accepted customer order to an authorized external adapter remains."
+      "evidence": "tests/phase-eh-browser.test.mjs",
+      "remaining": "The accepted local intake, target, database and reservation policy are bound before and during execution. An authorized external adapter remains unverified."
     },
     "FIX-003-08": {
-      "evidence": "tests/fixture-authorization.test.mjs",
-      "remaining": "Fixture approval and exceptions enforced. Full product intake remains."
+      "evidence": "tests/phase-eh-browser.test.mjs",
+      "remaining": "Local CLI requires an intake binding and execution rejects open exceptions, revoked consent and unpaid accounts. External execution and trusted operator identity remain unverified."
     },
     "FIX-003-09": {
-      "evidence": "tests/fixture-activation-concurrency.test.mjs",
-      "remaining": "Eight CLI processes activate one fixture grant after a synthetic preflight record and exception resolution. Real customer identity and full order-to-preflight binding remain."
+      "evidence": "tests/phase-eh-browser.test.mjs",
+      "remaining": "Local preflight, scoped consent and sandbox payment precede execution. Concurrent activation is tested separately. Real customer activation remains unverified."
     },
     "FIX-005-02": {
       "evidence": "lib/fixture-resource-grants.mjs",

@@ -11,6 +11,8 @@ const policy=JSON.parse(fs.readFileSync(privatePath.assertPrivatePath(process.en
 const store=storeModule.openStore(policy.storePath);
 const progress=p=>console.log(p.engine+' '+p.caseId+' '+p.percent+'%');
 try{
+ if(['prepare','stage','retest','recover-retest'].includes(command)&&!config.permission?.intakeBinding)
+  throw Error('ACCEPTED_INTAKE_BINDING_REQUIRED');
  if(command==='prepare'){
   const review=await prepareFixtureOrder({store,target:config.target,scope:config.scope,permission:config.permission,cases:config.cases});
   console.log(JSON.stringify({state:review.state,digest:review.authorizationDigest,exceptions:review.exceptions}));

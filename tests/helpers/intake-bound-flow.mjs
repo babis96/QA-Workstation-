@@ -3,8 +3,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {createHash,generateKeyPairSync,sign} from 'node:crypto';
+import {spawnSync} from 'node:child_process';
 import {chromium} from 'playwright';
 import consent from '../../lib/qbe-intake-consent.cjs';
+import billing from '../../lib/qbe-fixture-billing.cjs';
 import intakeServer from '../../lib/qbe-intake-server.cjs';
 import storeModule from '../../lib/qbe-store.cjs';
 import {fixtureResourceGrants} from '../../fixtures/fixture-resource-grants.mjs';
@@ -17,7 +19,8 @@ export async function checkIntakeBoundFlow(executablePath){
  const scope={tenantId:'tenant_a',orderId:'bound_order',runId:'bound_run'},file=path.join(dir,'state.sqlite');
  const store=storeModule.openStore(file),shop=await createShop(0);
  const oldPolicy=process.env.QBE_LOCAL_POLICY,oldTrust=process.env.QBE_INTAKE_TRUST_PATH;
- const rep=generateKeyPairSync('ed25519'),dns=generateKeyPairSync('ed25519');
+ const oldBillingTrust=process.env.QBE_FIXTURE_BILLING_TRUST_PATH;
+ const rep=generateKeyPairSync('ed25519'),dns=generateKeyPairSync('ed25519'),operator=generateKeyPairSync('ed25519');
  const trust=path.join(dir,'trust.json'),policy=path.join(dir,'policy.json'),token='a'.repeat(64);
  const publicKey=k=>k.publicKey.export({type:'spki',format:'pem'});
  const signed=(payload,k)=>({payload,signature:sign(null,consent.signingBytes(payload),k.privateKey).toString('base64')});
@@ -25,15 +28,26 @@ export async function checkIntakeBoundFlow(executablePath){
   {id:'rep',role:'authorized-representative',tenantId:scope.tenantId,domain:'https://shop.example',publicKey:publicKey(rep)},
   {id:'dns',role:'domain-verifier',tenantId:scope.tenantId,domain:'https://shop.example',publicKey:publicKey(dns)}
  ]}),{mode:0o600});
+ const billingTrust=path.join(dir,'billing-trust.json');
+ fs.writeFileSync(billingTrust,JSON.stringify({actors:[
+  {id:'operator',role:'fixture-billing-operator',tenantId:scope.tenantId,publicKey:publicKey(operator)}
+ ]}),{mode:0o600});
  fs.writeFileSync(policy,JSON.stringify({scope,storePath:file,request:{requests:30,bytes:5000000,costCents:0,freeVerified:true},
   limits:{requests:10000,bytes:1000000000,active:1}}),{mode:0o600});
  process.env.QBE_INTAKE_TRUST_PATH=trust;process.env.QBE_LOCAL_POLICY=policy;
+ process.env.QBE_FIXTURE_BILLING_TRUST_PATH=billingTrust;
  const server=intakeServer.createIntakeServer({store,scope,token,expiresAt:Date.now()+60000});
  await new Promise((ok,bad)=>{server.once('error',bad);server.listen(0,'127.0.0.1',ok);});
  const origin='http://127.0.0.1:'+server.address().port;
  const send=(route,method,body)=>fetch(origin+route,{method,headers:{Authorization:'Bearer '+token,Origin:origin,
   'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});
  try{
+  const unboundConfig=path.join(dir,'unbound.json');
+  fs.writeFileSync(unboundConfig,JSON.stringify({scope,target:shop.url,permission:{}}),{mode:0o600});
+  for(const command of ['prepare','stage','retest','recover-retest']){
+   const cli=spawnSync(process.execPath,['scripts/phase-eh-fixture.mjs',command,unboundConfig],{encoding:'utf8'});
+   assert.notEqual(cli.status,0);assert.match(cli.stderr,/ACCEPTED_INTAKE_BINDING_REQUIRED/);
+  }
   const details={domain:'https://shop.example/',urls:['https://shop.example/cart'],skus:['T42'],journeys:['cart'],
    language:'en',currency:'EUR',environment:'local-fixture',retests:0};
   assert.equal((await send('/api/intake','PUT',{details:{...details,skus:['a','b','c','d','e','f']},expectedRevision:0})).status,400);
@@ -77,6 +91,15 @@ export async function checkIntakeBoundFlow(executablePath){
    ...permission.intakeBinding,cases:[{id:'cart',sku:'OTHER',journey:'cart'}]}}}),/INTAKE_SCOPE_MISMATCH/);
   const review=await prepareFixtureOrder(args);
   store.approveFixtureExecution(scope,review.authorizationDigest,'fixture_reviewer');
+  const beforePayment=shop.hits.length;
+  await assert.rejects(executeFixtureOrder(args),/FIXTURE_BILLING_REQUIRED/);
+  assert.equal(shop.hits.length,beforePayment);
+  const account=store.openFixtureBilling(scope,saved.draft.digest);
+  const payment={mode:'fixture',scope,intakeDigest:account.intakeDigest,quoteDigest:account.quoteDigest,
+   eventId:'payment',action:'confirm',amountCents:account.amountCents,currency:account.currency,
+   source:'manual',actorId:'operator',issuedAt:Date.now()-1000,expiresAt:Date.now()+60000};
+  assert.equal(store.applyFixtureBillingEvent(scope,{payload:payment,
+   signature:sign(null,billing.fixtureBillingSigningBytes(payment),operator.privateKey).toString('base64')}).state,'paid');
   let stoppedAt=null;
   const revoke=signed({...representative.payload,decision:'revoke'},rep);
   await assert.rejects(executeFixtureOrder({...args,onProgress(){
@@ -89,6 +112,7 @@ export async function checkIntakeBoundFlow(executablePath){
   await new Promise(ok=>server.close(ok));await shop.close();store.close();
   if(oldPolicy===undefined)delete process.env.QBE_LOCAL_POLICY;else process.env.QBE_LOCAL_POLICY=oldPolicy;
   if(oldTrust===undefined)delete process.env.QBE_INTAKE_TRUST_PATH;else process.env.QBE_INTAKE_TRUST_PATH=oldTrust;
+  if(oldBillingTrust===undefined)delete process.env.QBE_FIXTURE_BILLING_TRUST_PATH;else process.env.QBE_FIXTURE_BILLING_TRUST_PATH=oldBillingTrust;
   fs.rmSync(dir,{recursive:true,force:true});
  }
 }

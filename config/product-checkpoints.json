@@ -1,9 +1,9 @@
 {
   "version": 1,
   "checkpointCounts": {
-    "VERIFIED": 26,
+    "VERIFIED": 27,
     "PARTIAL": 25,
-    "OPEN": 34,
+    "OPEN": 33,
     "BLOCKED": 7
   },
   "checkpoints": [
@@ -116,8 +116,8 @@
       "id": "FIX-003-01",
       "description": "Σύνδεσε φόρμα πελάτη και παραγγελία με πραγματικά όρια ανάθεσης αντί της σταθερής contract.limits.",
       "status": "PARTIAL",
-      "evidence": "tests/qbe-intake-server.test.mjs",
-      "remaining": "Scoped form, quote and accepted order plan use actual lists. Binding the plan to authorized execution remains."
+      "evidence": "tests/phase-eh-browser.test.mjs",
+      "remaining": "Accepted intake lists bind to the local fixture execution, quote and signed sandbox billing. External adapters remain unverified."
     },
     {
       "id": "FIX-003-02",
@@ -158,22 +158,22 @@
       "id": "FIX-003-07",
       "description": "Δέσμευσε αποθήκη, URL, πολιτική και scope στην ίδια παραγγελία και απόρριψε διαφορετικό storePath.",
       "status": "PARTIAL",
-      "evidence": "tests/fixture-policy-binding.test.mjs",
-      "remaining": "Fixture approval binds the actual database, target, scope and exact reservation policy. Changed policies stop transport. Binding an accepted customer order to an authorized external adapter remains."
+      "evidence": "tests/phase-eh-browser.test.mjs",
+      "remaining": "The accepted local intake, target, database and reservation policy are bound before and during execution. An authorized external adapter remains unverified."
     },
     {
       "id": "FIX-003-08",
       "description": "Σταμάτησε την εκτέλεση όταν υπάρχει operator_review_required ή ανοικτή υποχρεωτική εξαίρεση. Έλεγξε και την απευθείας είσοδο CLI.",
       "status": "PARTIAL",
-      "evidence": "tests/fixture-authorization.test.mjs",
-      "remaining": "Fixture approval and exceptions enforced. Full product intake remains."
+      "evidence": "tests/phase-eh-browser.test.mjs",
+      "remaining": "Local CLI requires an intake binding and execution rejects open exceptions, revoked consent and unpaid accounts. External execution and trusted operator identity remain unverified."
     },
     {
       "id": "FIX-003-09",
       "description": "Ενεργοποίησε μία φορά την εγκεκριμένη ανάθεση μετά το preflight και την επίλυση εξαιρέσεων. Δοκίμασε ταυτόχρονη ενεργοποίηση.",
       "status": "PARTIAL",
-      "evidence": "tests/fixture-activation-concurrency.test.mjs",
-      "remaining": "Eight CLI processes activate one fixture grant after a synthetic preflight record and exception resolution. Real customer identity and full order-to-preflight binding remain."
+      "evidence": "tests/phase-eh-browser.test.mjs",
+      "remaining": "Local preflight, scoped consent and sandbox payment precede execution. Concurrent activation is tested separately. Real customer activation remains unverified."
     },
     {
       "id": "FIX-003-10",
@@ -185,9 +185,9 @@
     {
       "id": "FIX-003-11",
       "description": "Σύνδεσε χειροκίνητη επιβεβαίωση είσπραξης ή εγκεκριμένο πάροχο με έλεγχο ποσού, νομίσματος, ακύρωσης και επιστροφής σε sandbox.",
-      "status": "OPEN",
-      "evidence": "",
-      "remaining": "Acceptance evidence has not been recorded."
+      "status": "VERIFIED",
+      "evidence": "certifications/PRODUCT-INCREMENT-042.md",
+      "remaining": ""
     },
     {
       "id": "FIX-003-12",

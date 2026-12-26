@@ -6,11 +6,14 @@
       "spec_hash": "f1f940d24b8ccc23ff869c29118a12a3e6b40afbf003bbc38a7bf3bf26f43ad0",
       "dependency_notes": "QA-0203 must be independently verified before assignment. Reuse the related requirement artifacts and preserve their own acceptance gates.",
       "disposition": "ready",
-      "reason": "Existing plan tests bind accepted lists. Authorized execution integration remains.",
+      "reason": "Accepted scope binds to local fixture execution and signed sandbox billing. External adapters remain unverified.",
       "artifacts": [
         "lib/qbe-intake.cjs",
         "lib/qbe-product-contract.cjs",
-        "tests/qbe-intake-draft.test.mjs"
+        "tests/qbe-intake-draft.test.mjs",
+        "lib/fixture-intake-binding.cjs",
+        "lib/phase-eh-service.mjs",
+        "tests/phase-eh-browser.test.mjs"
       ],
       "related_requirements": [
         "ECJA-001",
@@ -18,10 +21,11 @@
         "QBE-035",
         "QBE-041"
       ],
-      "mapping_notes": "SKU contract, quote and questionnaire share the scope. The draft derives counts from customer lists.",
+      "mapping_notes": "The same accepted lists drive the quote and local execution, with revocation checked during transport.",
       "checks": {
         "AC1": [
-          "accepted_order_plan_binds_actual_scope"
+          "accepted_order_plan_binds_actual_scope",
+          "H-03 Chromium Firefox and WebKit execute scoped UI and API checks"
         ]
       }
     },
@@ -148,13 +152,15 @@
       "spec_hash": "aad6614add74ffa09bf441497f1904d21153226251e1c8de83aa15f1e8b6b4b2",
       "dependency_notes": "QA-0203 must be independently verified before assignment. Reuse the related requirement artifacts and preserve their own acceptance gates.",
       "disposition": "ready",
-      "reason": "Fixture approval binds the actual store path, scope, target, cases and exact reservation policy. Changed policies stop transport. Customer order binding remains unverified.",
+      "reason": "The local adapter binds the accepted intake, target, database and reservation policy. External adapters remain unverified.",
       "artifacts": [
         "lib/qbe-local-policy.cjs",
         "lib/qbe-store.cjs",
         "lib/qbe-reserved-runner.mjs",
         "lib/phase-eh-service.mjs",
-        "tests/fixture-policy-binding.test.mjs"
+        "tests/fixture-policy-binding.test.mjs",
+        "lib/fixture-intake-binding.cjs",
+        "tests/phase-eh-browser.test.mjs"
       ],
       "related_requirements": [
         "APQA-003",
@@ -162,11 +168,12 @@
         "QBE-045",
         "QBE-046"
       ],
-      "mapping_notes": "The policy snapshot binds the same database used by the approval and reservation ledger. A changed target, scope, policy or store is denied before traffic. The accepted customer order still needs a separate binding.",
+      "mapping_notes": "The fixture gate checks the persisted consent before each request and at completion.",
       "checks": {
         "AC1": [
           "fixture approval binds the database scope target and exact reservation policy",
-          "a changed reservation policy blocks the running transport before fetch"
+          "a changed reservation policy blocks the running transport before fetch",
+          "H-03 Chromium Firefox and WebKit execute scoped UI and API checks"
         ]
       }
     },
@@ -174,10 +181,13 @@
       "spec_hash": "caea940815aeb496bf19b93109f45f7c420543d928ea7d7765e80a483f10a808",
       "dependency_notes": "QA-0203 must be independently verified before assignment. Reuse the related requirement artifacts and preserve their own acceptance gates.",
       "disposition": "ready",
-      "reason": "Local fixture gate exists. Review the complete customer CLI and identity path.",
+      "reason": "Local CLI bypass, missing sandbox payment and revoked consent are rejected. External execution remains unverified.",
       "artifacts": [
         "lib/phase-eh-service.mjs",
-        "tests/fixture-authorization.test.mjs"
+        "tests/fixture-authorization.test.mjs",
+        "scripts/phase-eh-fixture.mjs",
+        "tests/helpers/intake-bound-flow.mjs",
+        "tests/phase-eh-browser.test.mjs"
       ],
       "related_requirements": [
         "ECJA-005",
@@ -185,10 +195,11 @@
         "UEA-030",
         "QBE-047"
       ],
-      "mapping_notes": "Preflight and exception desk share the execution gate. Direct CLI must not bypass mandatory review.",
+      "mapping_notes": "The existing mandatory browser case invokes the intake-bound flow and checks real CLI rejection.",
       "checks": {
         "AC1": [
-          "fixture_review_blocks_open_exceptions_and_direct_execution"
+          "fixture_review_blocks_open_exceptions_and_direct_execution",
+          "H-03 Chromium Firefox and WebKit execute scoped UI and API checks"
         ]
       }
     },
@@ -196,23 +207,26 @@
       "spec_hash": "64013d97b548ea512ce15ebd4e5e9df92458b4b2a627d8fbd44f8fd9659dbf72",
       "dependency_notes": "QA-0203 must be independently verified before assignment. Reuse the related requirement artifacts and preserve their own acceptance gates.",
       "disposition": "ready",
-      "reason": "Eight concurrent local CLI processes activate the reviewed fixture scope once. Customer identity and actual preflight-to-order integration remain separate.",
+      "reason": "Local preflight and signed sandbox payment are bound to execution. Real customer activation remains unverified.",
       "artifacts": [
         "lib/qbe-store.cjs",
         "scripts/phase-eh-fixture.mjs",
         "tests/fixture-authorization.test.mjs",
-        "tests/fixture-activation-concurrency.test.mjs"
+        "tests/fixture-activation-concurrency.test.mjs",
+        "tests/helpers/intake-bound-flow.mjs",
+        "tests/phase-eh-browser.test.mjs"
       ],
       "related_requirements": [
         "UEA-025",
         "ECJA-007",
         "QBE-047"
       ],
-      "mapping_notes": "Atomic fixture activation shares the existing grant. The test persists a synthetic preflight record and verifies exception resolution, concurrency, restart and revocation. A real customer path is not covered.",
+      "mapping_notes": "The concurrent activation test covers atomic grants; the browser flow covers the accepted local intake.",
       "checks": {
         "AC1": [
           "direct execution requires a stored, matching, non-revoked approval",
-          "concurrent CLI approval activates exactly once after preflight and exception resolution"
+          "concurrent CLI approval activates exactly once after preflight and exception resolution",
+          "H-03 Chromium Firefox and WebKit execute scoped UI and API checks"
         ]
       }
     },
@@ -236,10 +250,13 @@
       "spec_hash": "d425467f872bc6ea50d5f3849514b4baf1024b746002895ccc4061e997d4422e",
       "dependency_notes": "QA-0203 must be independently verified before assignment. Reuse the related requirement artifacts and preserve their own acceptance gates.",
       "disposition": "ready",
-      "reason": "Add sandbox or approved manual confirmation checks. No real payment is authorized.",
+      "reason": "Signed manual and provider-sandbox events enforce the quote, currency, scope, cancellation and partial or full refund. No live payment is enabled.",
       "artifacts": [
-        "lib/qbe-order-fixture.cjs",
-        "tests/qbe-payment-plan.test.mjs"
+        "lib/qbe-fixture-billing.cjs",
+        "lib/qbe-store.cjs",
+        "scripts/qbe-fixture-billing.mjs",
+        "tests/helpers/fixture-billing-check.mjs",
+        "tests/qbe-intake-draft.test.mjs"
       ],
       "related_requirements": [
         "QBE-037",
@@ -247,10 +264,10 @@
         "ECJA-006",
         "QBE-036"
       ],
-      "mapping_notes": "Payment adapter, replay and lifecycle overlap. Existing tests use synthetic signed events only.",
+      "mapping_notes": "The fixture billing ledger is transactional and signed by scoped test authorities. External financial approval remains a separate blocked decision.",
       "checks": {
         "AC1": [
-          "sandbox_payment_checks_amount_currency_cancel_refund"
+          "signed consent expires or revokes and a changed scope requires new approval"
         ]
       }
     },
