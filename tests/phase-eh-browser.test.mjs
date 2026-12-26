@@ -8,6 +8,7 @@ import path from 'node:path';
 import os from 'node:os';
 import {createHmac} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
+import {checkPrintedResults} from './helpers/printed-result-check.mjs';
 import {createShop,shopThemes} from '../fixtures/phase-eh-shops.mjs';
 import {discoverFixture,resolveReadSelector,applyCookieDecision} from '../lib/phase-eh-discovery.mjs';
 import {withReservedRunner} from '../lib/qbe-reserved-runner.mjs';
@@ -125,7 +126,9 @@ test('H-05 bilingual PDF and screenshot package is staged privately',{timeout:30
   const html=fs.readFileSync(path.join(output,'premium-'+lang+'.html'),'utf8');
   assert.match(html,/SYNTHETIC DEMO/);
   assert.ok(html.includes(receipt.resultModel.digest));
-  const printed=execFileSync('pdftotext',['-layout',path.join(output,'premium-'+lang+'.pdf'),'-'],{encoding:'utf8'}).replace(/\s+/g,'');
+  const raw=execFileSync('pdftotext',['-layout',path.join(output,'premium-'+lang+'.pdf'),'-'],{encoding:'utf8'});
+  checkPrintedResults(raw,receipt.resultModel,lang);
+  const printed=raw.replace(/\s+/g,'');
   assert.ok(printed.includes(receipt.resultModel.digest));
   for(const entry of receipt.resultModel.entries)for(const value of [entry.caseId,entry.profile,entry.source]){
    assert.ok(html.includes(value),'Missing HTML value '+value);

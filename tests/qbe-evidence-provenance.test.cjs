@@ -22,7 +22,7 @@ function fixture(t){
  for(const [file,bytes] of [['index.html',Buffer.from('dashboard')],['report.pdf',Buffer.from('pdf')],[name,image]]){
   fs.writeFileSync(path.join(dir,file),bytes);files[file]=sha(bytes);
  }
- const manifest={version:1,synthetic:true,evidenceProvenanceVersion:1,scope,scopeRevision,scopeDigest,
+ const manifest={version:1,synthetic:true,evidenceProvenanceVersion:2,scope,scopeRevision,scopeDigest,
   caseDigest,targetDigest,site,viewports:[viewport],files,evidenceFiles:[name],
   outcomes:[{id:'cart',engine:'chromium',viewport,identity:'chromium:cart',status:'unexpected',
    findingId,fingerprints:[fingerprint]},
@@ -35,9 +35,10 @@ function fixture(t){
  manifest.reportSummary={total:3,completed:3,counts:{expected:2,unexpected:1,skipped:0}};
  manifest.plannedCases=['cart'];manifest.businessCases=['cart'];manifest.plannerCases=[];
  for(const row of manifest.outcomes){
-  row.apiStatus='passed';row.visibleCount=1;row.modelFindings=row.status==='unexpected'?[{fingerprint,source:'ui',confirmed:true}]:[];
-  row.reason=row.status==='unexpected'?'SELECTOR_UNRESOLVED':'EXPECTED_OBSERVATIONS';
-  row.outcomeKind=row.status==='unexpected'?'runner-error':'passed';
+  row.apiStatus='passed';row.visibleCount=1;row.modelFindings=row.status==='unexpected'?[{field:'priceMinor',fingerprint,source:'ui',confirmed:true}]:[];
+  row.reason=row.status==='unexpected'?'FINANCIAL_FIELD_MISMATCH':'EXPECTED_OBSERVATIONS';
+  row.outcomeKind=row.status==='unexpected'?'product-failure':'passed';
+  row.causes=row.modelFindings.map(f=>({outcomeKind:'product-failure',reason:'FINANCIAL_FIELD_MISMATCH',...f}));
  }
  manifest.resultModel=fixtureResultModel({scopeRevision,plannedCases:manifest.plannedCases,
   businessCases:manifest.businessCases,viewports:manifest.viewports,results:manifest.outcomes});
@@ -58,7 +59,11 @@ test('receipt scope identity fingerprint and capture metadata changes fail close
   m=>m.captureProvenance[0].size++,m=>m.captureProvenance.push(m.captureProvenance[0]),
   m=>m.evidenceFiles=[],m=>m.outcomes.pop(),m=>m.reportSummary.counts.expected++,
   m=>m.results[0].status='expected',m=>m.results.pop(),m=>m.resultModel.counts.passed++,
-  m=>m.plannedCases.push('missing'),m=>m.plannerCases.push({testId:'QCA-CART-001',status:'missing-oracle',missingPrerequisites:[],executionAuthorized:false}),m=>m.outcomes[0].apiStatus='failed',m=>delete m.evidenceProvenanceVersion,m=>delete m.synthetic
+  m=>m.plannedCases.push('missing'),m=>m.plannerCases.push({testId:'QCA-CART-001',status:'missing-oracle',missingPrerequisites:[],executionAuthorized:false}),m=>m.outcomes[0].apiStatus='failed',
+  m=>m.outcomes[0].causes[0].reason='SELECTOR_UNRESOLVED',m=>m.outcomes[0].causes[0].field='stock',
+  m=>m.outcomes[0].modelFindings[0].field='stock',m=>m.outcomes[0].outcomeKind='runner-error',
+  m=>m.outcomes[0].causes[0].source='api',m=>m.outcomes[0].visibleCount=0,
+  m=>delete m.evidenceProvenanceVersion,m=>delete m.synthetic
  ]){
   const copy=JSON.parse(original);mutate(copy);
   for(const key of Object.keys(manifest))delete manifest[key];

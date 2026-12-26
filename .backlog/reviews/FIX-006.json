@@ -80,12 +80,14 @@
       "spec_hash": "9b997b852da3cd360a0b668865e6311bba3016a2ad8ba03e51589b46851768f4",
       "dependency_notes": "Review gate QA-0206 precedes the checkpoint. Reuse the related requirement implementation and its independently reviewed evidence; no separate duplicate execution.",
       "disposition": "ready",
-      "reason": "Fixture reports retain confirmed financial and business causes, their sources and confidence. Other report inputs remain unverified.",
+      "reason": "Fixture receipts retain and independently reconstruct financial and business causes, their source and confidence. Other report sources and the full browser gate remain unverified.",
       "artifacts": [
         "lib/fixture-outcomes.mjs",
         "lib/phase-eh-service.mjs",
         "tests/fixture-outcomes.test.mjs",
-        "tests/fixture-retest-chromium.test.mjs"
+        "tests/fixture-retest-chromium.test.mjs",
+        "lib/qbe-evidence-provenance.cjs",
+        "tests/qbe-evidence-provenance.test.cjs"
       ],
       "related_requirements": [
         "RIE-007",

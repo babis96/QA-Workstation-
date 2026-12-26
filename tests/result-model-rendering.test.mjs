@@ -9,6 +9,7 @@ import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright';
 import {verifyPremiumPage} from '../dashboard/premium-quality-gate.mjs';
 import {renderPremium} from '../dashboard/premium-report.mjs';
+import {checkPrintedResults} from './helpers/printed-result-check.mjs';
 import resultModule from '../lib/qa-result-model.cjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const sha=value=>createHash('sha256').update(value).digest('hex');
@@ -69,6 +70,7 @@ test('legacy dashboard and bilingual PDF retain the same result model and manual
    const file=path.join(dir,'report-'+lang+'.pdf');
    await page.pdf({path:file,format:'A4',printBackground:true});
    const layout=execFileSync('pdftotext',['-layout',file,'-'],{encoding:'utf8'});
+   checkPrintedResults(layout,model,lang);
    const text=layout.replace(/\s+/g,'');
    assert.ok(text.includes(model.digest),'PDF must retain the model digest for '+lang);
    for(const id of new Set(model.entries.map(r=>r.caseId)))
@@ -116,7 +118,9 @@ test('bilingual case details preserve source profile and attempt identities',{ti
    model.entries.map(r=>[r.caseId,r.attempt,r.profile,r.source,labels[r.status]].join('|')).sort());
   const pdf=path.join(dir,lang+'.pdf');
   await page.pdf({path:pdf,format:'A4',printBackground:true,preferCSSPageSize:true});
-  const text=execFileSync('pdftotext',['-layout',pdf,'-'],{encoding:'utf8'}).replace(/\s+/g,'');
+  const raw=execFileSync('pdftotext',['-layout',pdf,'-'],{encoding:'utf8'});
+  checkPrintedResults(raw,model,lang);
+  const text=raw.replace(/\s+/g,'');
   for(const entry of model.entries)for(const value of [entry.caseId,entry.profile,entry.source])
    assert.ok(text.includes(value),'Missing printed '+value+' in '+lang);
  }

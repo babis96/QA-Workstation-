@@ -235,3 +235,9 @@ reviewed. See certifications/PRODUCT-INCREMENT-030.md.
 ## Case-level report reconciliation
 
 FIX-006-01 and FIX-006-07 are locally verified. FIX-006-02 now prints case, attempt, profile, source and status in both languages and remains partial pending the full browser gate. The stable local selection passed 115 named tests across 39/42 suites. See certifications/PRODUCT-INCREMENT-031.md.
+
+GitHub Actions run 51985512693 passed 42/42 mandatory suites and 126 named
+tests for b6f26fc. Subsequent changes independently check receipt cause
+classifications and compare printed case rows with the model. The next
+full browser run and independent review remain pending. See
+certifications/PRODUCT-INCREMENT-032.md.
