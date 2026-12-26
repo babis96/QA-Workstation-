@@ -7,7 +7,7 @@
   "title": "Review FIX-006 contracts",
   "outcome": "Independently review the contracts and requirement crosswalk for FIX-006.",
   "status": "awaiting_verification",
-  "revision": 42,
+  "revision": 46,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -52,7 +52,7 @@
   ],
   "limits": {
     "minutes": 60,
-    "attempts": 13,
+    "attempts": 14,
     "max_spend_minor": 0,
     "currency": "EUR"
   },
@@ -319,6 +319,30 @@
     },
     {
       "at": 1798306345,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798306825,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Record physical report variants and the stricter audit binding checks found by the public browser gate."
+    },
+    {
+      "at": 1798306825,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Allow one further evidence review after the browser-gate failure. Acceptance and independent verification remain unchanged. | before=6326cda96757a7ba02cb78b4bc2af40e67d5971a335a69c2239c3fcc671f4878 after=dce7c9137e37dcefaf34f5a268cab639b171d0680ac24798375f93d7298d45b0"
+    },
+    {
+      "at": 1798306826,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798306826,
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"

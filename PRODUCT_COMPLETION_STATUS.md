@@ -221,3 +221,11 @@ Chromium executable verified bilingual PDF counts and digests. A public
 standard-runner workflow is configured for the complete pinned browser
 matrix. Its result and the independent review must be checked before
 advancing the register.
+
+## Browser gate follow-up
+
+GitHub run 51983638607 failed in the fixture delivery sequence. The H-05
+binding assertions were updated and bilingual synthetic report variants
+were checked in Chromium. The stable local selection passed 114 named tests
+across 39/42 suites. The full browser gate must be rerun and independently
+reviewed. See certifications/PRODUCT-INCREMENT-030.md.

@@ -95,3 +95,60 @@ test('bilingual printed reports preserve monetary units and the matching evidenc
   assert.match(execFileSync('pdfimages',['-list',pdf],{encoding:'utf8'}),/image\s+640\s+320\b/);
  }
 });
+
+test('bilingual report variants retain evidence and monetary states in physical PDFs',{timeout:180000},async t=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'qa-report-variants-'));
+ const browser=await chromium.launch(process.env.QA_EH_CHROMIUM?{executablePath:process.env.QA_EH_CHROMIUM}:{});
+ t.after(async()=>{await browser.close();fs.rmSync(dir,{recursive:true,force:true});});
+ const context=await browser.newContext({offline:true,serviceWorkers:'block',viewport:{width:640,height:320},deviceScaleFactor:1});
+ await context.route('**/*',route=>route.abort());
+ const page=await context.newPage();
+ await page.setContent('<html><body style="background:#e8f2ff;color:#12233b"><h1>Controlled cart</h1><p>Total EUR 23.98</p></body></html>');
+ const image='data:image/png;base64,'+(await page.screenshot()).toString('base64');
+ const site='Controlled shop',runKey='b'.repeat(64);
+ for(const [variant,size] of [['empty',0],['large',36],['mixed',4],['incomplete',2]]){
+  const coverage=Array.from({length:size},(_,i)=>{
+   const id='CASE-'+String(i+1).padStart(3,'0');
+   const status=variant==='incomplete'?'skipped':i%4===0?'unexpected':i%4===1?'flaky':i%4===2?'expected':'skipped';
+   return {identity:id,name:id,scope:{id,subtotal:'24.00',currency:'EUR'},site,project:i%2?'firefox':'chromium',status,attempts:status==='skipped'?0:status==='flaky'?2:1};
+  });
+  const failures=coverage.filter(c=>['unexpected','flaky'].includes(c.status)).map(c=>({
+   identity:c.identity,status:c.status,error:'CART-SUBTOTAL\nReceived: "23.98"'
+  }));
+  const observedFindings=variant==='large'||variant==='mixed'?[{
+   kind:'automated',title:'EVIDENCE-MARKER',steps:'Open cart',context:'Controlled cart',
+   expected:'EUR 24.00',actual:'EUR 23.98',impact:'Displayed total differs',evidenceApproved:true,image
+  }]:[];
+  const pricing=variant==='empty'?[]:[{site,id:'cart',project:'chromium',rows:[
+   {field:'total',expected:2400,ui:variant==='incomplete'?null:2398,api:2400,
+    expectedContext:{currency:'EUR',precision:2},uiContext:{currency:'EUR',precision:2},apiContext:{currency:'EUR',precision:2}},
+   {field:'vat',expected:null,ui:null,api:null,currency:'EUR',precision:2}
+  ]}];
+  const history=[{runKey,t:'2026-12-26T12:00:00Z',
+   passed:coverage.filter(c=>c.status==='expected').length,failed:coverage.filter(c=>c.status==='unexpected').length,
+   skipped:coverage.filter(c=>c.status==='skipped').length,flaky:coverage.filter(c=>c.status==='flaky').length}];
+  const data={client:site,synthetic:true,runKey,coverage,failures,manual:[],observedFindings,pricing,history};
+  for(const lang of ['el','en']){
+   const html=renderPremium(data,lang);
+   await page.setContent(html,{waitUntil:'load'});
+   await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()));});
+   await verifyPremiumPage(page,lang,true);
+   assert.equal(await page.locator('#detail figure img').count(),observedFindings.length);
+   const pdf=path.join(dir,variant+'-'+lang+'.pdf');
+   await page.pdf({path:pdf,format:'A4',printBackground:true,preferCSSPageSize:true});
+   verifyA4Dimensions(execFileSync('pdfinfo',[pdf],{encoding:'utf8'}));
+   const text=execFileSync('pdftotext',['-layout',pdf,'-'],{encoding:'utf8'});
+   assert.ok(text.includes('SYNTHETIC DEMO'),variant+' '+lang);
+   if(size)assert.ok(text.includes('CASE-'+String(size).padStart(3,'0')),variant+' missing final case');
+   if(observedFindings.length){
+    assert.ok(text.includes('EVIDENCE-MARKER'),variant+' missing finding');
+    assert.match(execFileSync('pdfimages',['-list',pdf],{encoding:'utf8'}),/image\s+640\s+320\b/);
+    assert.ok(text.includes(lang==='el'?'EUR 23,98':'EUR 23.98'),variant+' missing UI amount');
+   }
+   if(variant==='incomplete'){
+    const row=await page.locator('#financial tr').filter({hasText:lang==='el'?'cart · Σύνολο παραγγελίας':'cart · Order total'}).innerText();
+    assert.ok(row.includes(lang==='el'?'ΔΕΝ ΕΛΕΓΧΘΗΚΕ':'NOT TESTED'),row);
+   }
+  }
+ }
+});

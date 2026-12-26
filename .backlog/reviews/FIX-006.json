@@ -181,10 +181,11 @@
       "spec_hash": "4bafba857863183b859d80d8eb80ad0224a849299d02ef0139611b99aaa6f0e6",
       "dependency_notes": "Review gate QA-0206 precedes the checkpoint. Reuse the related requirement implementation and its independently reviewed evidence; no separate duplicate execution.",
       "disposition": "ready",
-      "reason": "E-07 validates physical output for an existing fixture. Empty, large, mixed and incomplete report variants and their amounts remain to be tested.",
+      "reason": "Synthetic empty, large, mixed and incomplete bilingual PDFs now have physical A4, image and monetary-state checks in Chromium. Full browser execution and independent review remain pending.",
       "artifacts": [
         "dashboard/premium-report.mjs",
-        "tests/phase-eh-browser.test.mjs"
+        "tests/phase-eh-browser.test.mjs",
+        "tests/premium-financial-report.test.mjs"
       ],
       "related_requirements": [
         "RIE-023",

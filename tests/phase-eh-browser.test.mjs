@@ -82,7 +82,8 @@ test('H-03 Chromium Firefox and WebKit execute scoped UI and API checks',{timeou
  const result=await executeFixtureOrder(args);
  audit=result.audit;assert.equal(result.onboarding.state,'fixture_execution_approved');
  assert.equal(store.getOnboardingResult(scope).state,'fixture_execution_approved');
- assert.equal(audit.complete,true);assert.equal(audit.results.length,3);
+ assert.equal(audit.complete,true,JSON.stringify(audit.results.map(({engine,status,reason})=>({engine,status,reason}))));
+ assert.equal(audit.results.length,3);
  assert.deepEqual(audit.results.map(r=>r.engine),['chromium','firefox','webkit']);
  assert.ok(audit.results.every(r=>r.status==='unexpected'&&r.findings.length===2&&r.findings.every(f=>f.confirmed)));
  assert.equal(audit.images.length,6);
@@ -100,9 +101,16 @@ test('H-05 bilingual PDF and screenshot package is staged privately',{timeout:30
  }finally{audit.results[0].reason=prior;}
 
  await assert.rejects(stageDelivery({...audit,images:audit.images.slice(1)},
-  {directory:path.join(root,'missing.pending'),site:'Controlled shop',executablePath}),/MISSING_REQUIRED_CAPTURE/);
+  {directory:path.join(root,'missing.pending'),site:'Controlled shop',executablePath}),/FIXTURE_RETEST_BINDING_INVALID/);
  await assert.rejects(stageDelivery({...audit,images:[...audit.images,audit.images[0]]},
-  {directory:path.join(root,'duplicate.pending'),site:'Controlled shop',executablePath}),/CAPTURE_SCOPE_MISMATCH/);
+  {directory:path.join(root,'duplicate.pending'),site:'Controlled shop',executablePath}),/FIXTURE_RETEST_BINDING_INVALID/);
+ const images=audit.images;
+ try{
+  audit.images=images.slice(1);
+  await assert.rejects(stageDelivery(audit,{directory:path.join(root,'missing-bound.pending'),executablePath}),/FIXTURE_RETEST_BINDING_INVALID/);
+  audit.images=[...images,images[0]];
+  await assert.rejects(stageDelivery(audit,{directory:path.join(root,'duplicate-bound.pending'),executablePath}),/FIXTURE_RETEST_BINDING_INVALID/);
+ }finally{audit.images=images;}
  stage=await stageDelivery(audit,{directory:path.join(root,'order.pending'),site:'Controlled shop',executablePath});
  const provenance=JSON.parse(fs.readFileSync(path.join(stage.directory,'receipt.json'))).captureProvenance;
  assert.equal(provenance.length,6);
