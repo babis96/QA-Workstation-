@@ -12,6 +12,7 @@ The roadmap contains 92 non-overlapping FIX checkpoints across eight groups. The
 | FIX-004-01 | VERIFIED | Runtime planner joins six specification tables by unique ID, enforces source and title consistency, rejects malformed or missing rows. Positive and adversarial tests in tests/ecja-specifications.test.mjs. |
 | FIX-004-02 | VERIFIED | Registered T013 is the sole locally tested runner. Unregistered IDs return no runner and execution is denied. Other cases remain blocked. |
 | FIX-004-03 | VERIFIED | Runtime execution plan classifies all 121 cases using the specification scope. All 21 prior mappings have explicit review dispositions and reasons; the other 100 retain explicit execution types and blockers. See tests/ecja-execution-plan.test.mjs. |
+| FIX-004-07 | VERIFIED | Plans of 10, 11 and 121 IDs retain every case. Registered executions share a scoped request, byte and time budget across batches and browsers. Unregistered cases remain blocked. See tests/ecja-batches.test.mjs and tests/ecja-t013.test.mjs. |
 | FIX-004-06 | VERIFIED | All 121 cases distinguish automated, sandbox and local execution. Seven require additional human review. Review signatures bind the reviewer role, tenant, scope, revision, browser and exact observation digest. Missing or rejected review cannot pass. Operator trust must be provisioned separately. |
 | FIX-004-05 | VERIFIED | Registered execution feeds the planner through process-local authenticated receipts bound to scope, revision and browser. Missing cases remain blocked; tampered, duplicate and cross-scope receipts are rejected. See tests/ecja-t013.test.mjs. |
 | FIX-004-04 | VERIFIED | T013 local fixture tests verify T42 at EUR24 and missing price across three browsers, reject revoked permission before traffic, and inspect screenshot-bearing HTML and PDF reports. See tests/ecja-t013.test.mjs. |
@@ -26,7 +27,7 @@ Additional partial work remains open
 | FIX-002-09 | Pinned mandatory local suite manifest and separate verifier process reject missing, skipped, duplicate and failed results. | Full historical suite and dashboard/CLI integration remain open. |
 | FIX-003-08/09 | Fixture preflight and explicit stored approval, scoped digest, atomic grant and revocation. Direct fixture audit requires the grant. | Real representative authentication, domain control and production activation remain open. |
 
-No release, live customer execution or commercial readiness is certified. The verified count is 7/92 (7.61%).
+No release, live customer execution or commercial readiness is certified. The verified count is 8/92 (8.70%).
 
 ## Reproduce the inventory
 

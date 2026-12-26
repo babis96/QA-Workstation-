@@ -10,7 +10,8 @@ const prepareT013=args=>prepareEcjaCase('ECJA-T013',args);
 const runT013=args=>runEcjaCase('ECJA-T013',args);
 import {stageDelivery} from '../lib/phase-eh-service.mjs';
 import storeModule from '../lib/qbe-store.cjs';
-import {planEcja,executePlannedEcjaCase} from '../lib/ecja-plan.mjs';
+import {executeEcjaBatches} from '../lib/ecja-batches.mjs';
+import {planEcja,catalog,executePlannedEcjaCase} from '../lib/ecja-plan.mjs';
 test('T013 verifies title and EUR24, reports missing price and denies unapproved access',{timeout:300000},async t=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'qa-t013-')),prior=process.env.QBE_LOCAL_POLICY;
  const store=storeModule.openStore(path.join(dir,'state.sqlite'));
@@ -35,7 +36,19 @@ test('T013 verifies title and EUR24, reports missing price and denies unapproved
    store.resolveOnboardingException(scope,exception.index,'fixture_reviewer');
   store.approveFixtureExecution(scope,review.authorizationDigest,'fixture_reviewer');
   const observation={adapter:'Shopify',capabilities:[],selectors:{}};
-  const {audit,executionReceipts,plan}=await executePlannedEcjaCase('ECJA-T013',args,observation,'chromium');
+  let result;
+  if(index){
+   const batch=await executeEcjaBatches({ids:catalog.map(c=>c.id),scope,
+    limits:{requests:100,bytes:5000000,durationMs:300000},resolveArgs:()=>args});
+   assert.equal(batch.results.length,121);
+   assert.equal(batch.results.filter(r=>r.reason==='RUNNER_UNAVAILABLE').length,120);
+   const executed=batch.results.find(r=>r.id==='ECJA-T013');
+   assert.equal(executed.status,'executed');
+   assert.ok(batch.budget.requests>0);
+   result={...executed,plan:planEcja(observation,'chromium',{scope,scopeRevision:executed.audit.scopeRevision,
+    receipts:executed.executionReceipts.filter(r=>r.payload.project==='chromium')})};
+  }else result=await executePlannedEcjaCase('ECJA-T013',args,observation,'chromium');
+  const {audit,executionReceipts,plan}=result;
   assert.equal(plan.coverage.counts[index?'failed':'passed'],1);
   assert.equal(plan.coverage.counts.blocked,120,'missing cases stay visible');
   assert.equal(plan.cases.find(c=>c.id==='ECJA-T013').status,index?'failed':'passed');

@@ -118,6 +118,14 @@
         "execution modes distinguish sandbox, local and automated cases and require all seven reviews",
         "human review requires trusted role and signature bound to evidence, scope and expiry"
       ]
+    },
+    {
+      "file": "tests/ecja-batches.test.mjs",
+      "requiredNames": [
+        "batches preserve all IDs at 10, 11 and 121 and reject duplicates",
+        "batch budget is scoped and shared by guarded browser contexts",
+        "unregistered cases remain blocked without invoking an execution resolver"
+      ]
     }
   ]
 }
