@@ -15,7 +15,7 @@
   },
   {
     "path": "dashboard/report-evidence.mjs",
-    "sha256": "94ef6f5178bf90d0c3a2dda21605dc4cc38e9d01f81d1538e9065cf1f2557b19",
+    "sha256": "a363c338a64fa1958961de2954a4e7a316224522b3a89a177f3a8e22ade1764a",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -749,15 +749,14 @@
   },
   {
     "path": "scripts/run-client-audit.mjs",
-    "sha256": "ba5a4d419060f75b31b2989f14ec156773ec95292f396c3a11ea3db5f9c226c8",
+    "sha256": "dc1e9ea94dc5d63ade8a9e189b2999ce97dbb6f0b4d1e6c0f5d1b3d588ff576e",
     "assessment": "static",
     "signals": {
       "scope": true,
-      "privacy": false,
+      "privacy": true,
       "approval": false
     },
     "findings": [
-      "PRIVACY_REVIEW_REQUIRED",
       "APPROVAL_BINDING_UNCONFIRMED"
     ],
     "disposition": "internal-review-required"

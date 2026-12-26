@@ -4,15 +4,18 @@ import { randomUUID } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { evaluateReportContract } from '../dashboard/report-contract.mjs';
+import {assertClientArtifactValues,assertClientArtifactText} from '../lib/client-artifact-privacy.mjs';
+import {publicMarkdownText} from '../lib/public-report-text.mjs';
 import { digest } from '../dashboard/report-view.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 const cfgPath = process.argv[2];
 if (!cfgPath || !fs.existsSync(cfgPath)) { console.error('Usage: node scripts/run-client-audit.mjs <client-config.json>'); process.exit(1); }
 const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8').replace(/^\uFEFF/,''));
-assertFixtureTarget(cfg.baseUrl);
+const target=assertFixtureTarget(cfg.baseUrl);
+if(target.search||target.hash)throw Error('QBE_BASE_URL_COMPONENT_BLOCKED');
 const outDir = path.join(path.dirname(cfgPath), 'reports');
-fs.mkdirSync(outDir, { recursive: true });
+fs.mkdirSync(outDir, { recursive: true, mode:0o700 });
 let prior;
 try { prior=JSON.parse(fs.readFileSync(path.join(outDir,'client-summary.json'),'utf8')); } catch {}
 if(process.argv[3]){
@@ -23,7 +26,7 @@ if(process.argv[3]){
     throw Error('Run does not match the selected client');
 }
 // An interrupted rerun must never leave the previous result marked as current.
-fs.writeFileSync(path.join(outDir,'client-summary.json'),JSON.stringify({rows:[],decision:'INCOMPLETE'}));
+fs.writeFileSync(path.join(outDir,'client-summary.json'),JSON.stringify({rows:[],decision:'INCOMPLETE'}),{mode:0o600});
 fs.rmSync(path.join(outDir,'CLIENT_REPORT.md'),{force:true});
 const REQ = ['content-security-policy','strict-transport-security','x-content-type-options','x-frame-options','referrer-policy'];
 const url = p => {
@@ -130,8 +133,10 @@ if (!contract.exportAllowed) {
   console.error('Audit blocked:',contract.blockers.join(', '));
   process.exit(2);
 }
+const md = ['# Client Audit: ' + publicMarkdownText(cfg.name), '', '- **Decision:** **' + decision + '**', '- **Blockers:** ' + blockers + ' | **Conditions:** ' + conditions, '', '|ID|Status|Impact|HTTP|ms|Details|','|---|---|---|---:|---:|---|',...rows.map(r => '|'+[r.id,r.status,r.level,r.http,r.ms,r.details].map(v=>publicMarkdownText(v==null?'':String(v))).join('|')+'|')].join('\n');
+assertClientArtifactValues(summary);
+assertClientArtifactText(md);
 archiveRun(outDir,summary);
-fs.writeFileSync(path.join(outDir, 'client-summary.json'), JSON.stringify(summary, null, 2) + '\n', 'utf8');
-const md = ['# Client Audit: ' + cfg.name, '', '- **Decision:** **' + decision + '**', '- **Blockers:** ' + blockers + ' | **Conditions:** ' + conditions, '', '|ID|Status|Impact|HTTP|ms|Details|','|---|---|---|---:|---:|---|',...rows.map(r => '|'+r.id+'|**'+r.status+'**|'+r.level+'|'+r.http+'|'+r.ms+'|'+r.details+'|')].join('\n');
-fs.writeFileSync(path.join(outDir, 'CLIENT_REPORT.md'), md + '\n', 'utf8');
+fs.writeFileSync(path.join(outDir, 'client-summary.json'), JSON.stringify(summary, null, 2) + '\n', {mode:0o600});
+fs.writeFileSync(path.join(outDir, 'CLIENT_REPORT.md'), md + '\n', {mode:0o600});
 console.log(md);

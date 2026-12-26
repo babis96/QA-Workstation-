@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { inspectExportPrivacy } from './privacy-guard.mjs';
+import {assertClientArtifactValues} from '../lib/client-artifact-privacy.mjs';
 
 export function cleanPath(value,base) {
   if (!value) return undefined;
@@ -53,6 +54,7 @@ export function evidenceContext(cfg,rows,prior) {
 
 export function archiveRun(dir,summary) {
   if (!/^[a-f0-9-]{36}$/.test(summary.runId)) throw Error('Invalid run ID');
+  assertClientArtifactValues(summary);
   const data=JSON.stringify(summary,null,2);
   if (!inspectExportPrivacy({text:data}).safe) throw Error('Export privacy review required');
   const folder=path.join(dir,'runs');
