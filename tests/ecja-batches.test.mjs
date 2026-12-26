@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {catalog} from '../lib/ecja-plan.mjs';
-import {planEcjaBatches,executeEcjaBatches} from '../lib/ecja-batches.mjs';
+import {planEcjaBatches,executeEcjaBatches,validateApprovedEcjaPlan} from '../lib/ecja-batches.mjs';
 import {createFixtureBatchBudget,fixtureBatchBudgetSnapshot,withFixtureBatchBudget} from '../lib/fixture-batch-budget.mjs';
 import {installFixtureBrowserGuard} from '../lib/qbe-execution-gateway.mjs';
 const scope={tenantId:'tenant_a',orderId:'order_a',runId:'run_a'};
@@ -44,4 +44,16 @@ test('unregistered cases remain blocked without invoking an execution resolver',
  const ids=['ECJA-T001','ECJA-T002'];
  const result=await executeEcjaBatches({ids,scope,limits,resolveArgs(){throw Error('must not run');}});
  assert.deepEqual(result.results.map(r=>r.reason),['RUNNER_UNAVAILABLE','RUNNER_UNAVAILABLE']);
+ const digest='a'.repeat(64),entries=[{id:ids[0],authorizationDigest:digest,requires:[]},
+  {id:ids[1],authorizationDigest:digest,requires:[ids[0]]}];
+ assert.equal(validateApprovedEcjaPlan(entries,'chromium').length,2);
+ assert.throws(()=>validateApprovedEcjaPlan([...entries].reverse(),'chromium'),/APPROVED_PLAN_INVALID/);
+ assert.throws(()=>validateApprovedEcjaPlan([{...entries[0],authorizationDigest:'bad'}],'chromium'),/APPROVED_PLAN_INVALID/);
+ const gated=await executeEcjaBatches({ids,scope,limits,approvedPlan:entries,project:'chromium',
+  resolveArgs(){throw Error('must not run');}});
+ assert.deepEqual(gated.results.map(r=>r.reason),['RUNNER_UNAVAILABLE','PREREQUISITE_NOT_PASSED']);
+ const denied=await executeEcjaBatches({ids:['ECJA-T013'],scope,limits,
+  approvedPlan:[{id:'ECJA-T013',authorizationDigest:digest,requires:[]}],
+  resolveArgs:()=>({scope,store:{getOnboardingResult:()=>({authorizationDigest:'b'.repeat(64)})}})});
+ assert.equal(denied.results[0].reason,'EXECUTION_OR_APPROVAL_BLOCKED');
 });

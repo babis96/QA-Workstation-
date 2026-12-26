@@ -127,19 +127,23 @@
       "spec_hash": "6e6e9795ec8e582843000ed6fd405f2e5a6affdccb9911d99f0181224ac906b5",
       "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "Separate verifier uses pinned hashes. Protected external trust anchors remain.",
+      "reason": "Independent receipt and report checks are implemented. Protected external trust and the full clean-run result remain separate.",
       "artifacts": [
         "lib/product-gate-attestation.mjs",
-        "scripts/verify-product-gates.mjs"
+        "scripts/verify-product-gates.mjs",
+        "scripts/independent_product_audit.py",
+        "tests/product-gate-attestation.test.mjs",
+        "tests/python/test_independent_product_audit.py"
       ],
       "related_requirements": [
         "ECJA-021",
         "QBE-005"
       ],
-      "mapping_notes": "Separate verifier uses pinned hashes. Protected external trust anchors remain.",
+      "mapping_notes": "Independent receipt and report checks are implemented. Protected external trust and the full clean-run result remain separate.",
       "checks": {
         "AC1": [
-          "e06_independent_report_receipt_tampering"
+          "e06_independent_report_receipt_tampering",
+          "INDEPENDENT_LOCAL_AUDIT"
         ]
       }
     },
@@ -147,20 +151,25 @@
       "spec_hash": "f77912ab1f8d1938048d3bd7d103b6eb3dfec25a51ab6bbc61e48c28e6a8202c",
       "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "Local browser and PDF checks exist. Verify complete output scenarios in one build.",
+      "reason": "Physical PDF text, image, layout and raster checks are exercised by the mandatory browser suite. Full same-build CI is pending.",
       "artifacts": [
         "tests/phase-eh-browser.test.mjs",
-        "lib/product-gate-verifier.mjs"
+        "lib/product-gate-verifier.mjs",
+        "lib/phase-eh-visual.mjs",
+        "dashboard/premium-report.css",
+        "dashboard/premium-report.mjs",
+        ".github/workflows/product-free-verification.yml"
       ],
       "related_requirements": [
         "RIE-026",
         "RIE-027",
         "RIE-028"
       ],
-      "mapping_notes": "Local browser and PDF checks exist. Verify complete output scenarios in one build.",
+      "mapping_notes": "Physical PDF text, image, layout and raster checks are exercised by the mandatory browser suite. Full same-build CI is pending.",
       "checks": {
         "AC1": [
-          "e07_all_suites_and_physical_pdf"
+          "e07_all_suites_and_physical_pdf",
+          "E-07 actual EL and EN PDFs pass physical page, font and raster checks"
         ]
       }
     },
@@ -168,19 +177,23 @@
       "spec_hash": "7cab9ef0fcff6cf9b56474cb3399e5d545b1c1538868642157ddccc931f3177f",
       "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "Ten controlled themes are not independent platform qualification. Measure unknown and negative samples.",
+      "reason": "Twenty controlled positive, ambiguous and negative themes are evaluated. Independent external platform qualification remains separate.",
       "artifacts": [
         "lib/phase-eh-discovery.mjs",
-        "lib/competitive-adapters.mjs"
+        "lib/competitive-adapters.mjs",
+        "lib/competitive-discovery.mjs",
+        "fixtures/platform-benchmark.mjs",
+        "tests/phase-eh-browser.test.mjs"
       ],
       "related_requirements": [
         "UEA-005",
         "ECJA-002"
       ],
-      "mapping_notes": "Ten controlled themes are not independent platform qualification. Measure unknown and negative samples.",
+      "mapping_notes": "Twenty controlled positive, ambiguous and negative themes are evaluated. Independent external platform qualification remains separate.",
       "checks": {
         "AC1": [
-          "f01_unknown_theme_precision"
+          "f01_unknown_theme_precision",
+          "F-08 ten controlled storefronts are discovered without per-shop code changes"
         ]
       }
     },
@@ -188,20 +201,24 @@
       "spec_hash": "236e61a639de46c8493ac1b7f1e8598d9f1a59a90762d7328a4dcde9d12fe9df",
       "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "Discovery must retain real category, pagination and variation provenance.",
+      "reason": "Read-only discovery extracts and deduplicates bounded categories, products, SKUs, variants and pagination. The browser test checks a five-page catalog and replay.",
       "artifacts": [
         "lib/phase-eh-discovery.mjs",
-        "lib/competitive-discovery.mjs"
+        "lib/competitive-discovery.mjs",
+        "lib/fixture-discovery-facts.mjs",
+        "fixtures/discovery-catalog.mjs",
+        "tests/phase-eh-browser.test.mjs"
       ],
       "related_requirements": [
         "UEA-004",
         "UEA-008",
         "UEA-009"
       ],
-      "mapping_notes": "Discovery must retain real category, pagination and variation provenance.",
+      "mapping_notes": "Read-only discovery extracts and deduplicates bounded categories, products, SKUs, variants and pagination. The browser test checks a five-page catalog and replay.",
       "checks": {
         "AC1": [
-          "f02_category_sku_variant_dedup"
+          "f02_category_sku_variant_dedup",
+          "F-08 ten controlled storefronts are discovered without per-shop code changes"
         ]
       }
     },
@@ -224,19 +241,23 @@
       "spec_hash": "5e6854446117902db291cbdfe4970f9bbb30ca112a046c1d7edba5eacfd864d1",
       "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "Read fallback must reject ambiguity and never trigger a wrong action.",
+      "reason": "Read fallback checks visibility, uniqueness and semantic fingerprints. Ambiguous or changed primary selectors cannot authorize actions.",
       "artifacts": [
         "lib/qbe-selector-verification.mjs",
-        "lib/competitive-selectors.mjs"
+        "lib/competitive-selectors.mjs",
+        "lib/phase-eh-discovery.mjs",
+        "tests/phase-eh-browser.test.mjs",
+        "tests/phase-eh.test.mjs"
       ],
       "related_requirements": [
         "UEA-011",
         "UEA-012"
       ],
-      "mapping_notes": "Read fallback must reject ambiguity and never trigger a wrong action.",
+      "mapping_notes": "Read fallback checks visibility, uniqueness and semantic fingerprints. Ambiguous or changed primary selectors cannot authorize actions.",
       "checks": {
         "AC1": [
-          "f04_changed_dom_and_decoys"
+          "f04_changed_dom_and_decoys",
+          "F-04 selector alternatives are bounded and ambiguous candidates cannot authorize actions"
         ]
       }
     },
@@ -244,20 +265,24 @@
       "spec_hash": "1f143a4acdda19e7fbae7110b413194d2951d18ea941122740368251da17c52d",
       "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "Planner and runner coverage must reconcile all 121 cases and unavailable rules.",
+      "reason": "Approved digest-bound plans enforce ordered dependencies. A real T013 execution rebuilds the 121-case ledger; unavailable runners remain blocked.",
       "artifacts": [
         "lib/qbe-execution-plan.mjs",
-        "tests/ecja-batches.test.mjs"
+        "tests/ecja-batches.test.mjs",
+        "lib/ecja-batches.mjs",
+        "lib/ecja-plan.mjs",
+        "tests/ecja-t013.test.mjs"
       ],
       "related_requirements": [
         "UEA-015",
         "UEA-021",
         "QBE-050"
       ],
-      "mapping_notes": "Planner and runner coverage must reconcile all 121 cases and unavailable rules.",
+      "mapping_notes": "Approved digest-bound plans enforce ordered dependencies. A real T013 execution rebuilds the 121-case ledger; unavailable runners remain blocked.",
       "checks": {
         "AC1": [
-          "f05_approved_plan_full_ledger"
+          "f05_approved_plan_full_ledger",
+          "T013 verifies title and EUR24, reports missing price and denies unapproved access"
         ]
       }
     },
@@ -265,19 +290,23 @@
       "spec_hash": "02dfd96a029c8bf8e1791975ea57ba33d901bad18134b7621b7fae7ae02e863d",
       "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "Check popup actions against consent and localized money and text.",
+      "reason": "Locale and monetary context remain separate. Explicit cookie choice is scoped to the approved plan and consumed before the browser action.",
       "artifacts": [
         "lib/competitive-localization.mjs",
-        "lib/phase-eh-discovery.mjs"
+        "lib/phase-eh-discovery.mjs",
+        "lib/phase-eh-service.mjs",
+        "tests/phase-eh-browser.test.mjs",
+        "tests/phase-eh.test.mjs"
       ],
       "related_requirements": [
         "UEA-006",
         "UEA-007"
       ],
-      "mapping_notes": "Check popup actions against consent and localized money and text.",
+      "mapping_notes": "Locale and monetary context remain separate. Explicit cookie choice is scoped to the approved plan and consumed before the browser action.",
       "checks": {
         "AC1": [
-          "f06_locale_cookie_permission"
+          "f06_locale_cookie_permission",
+          "F-06 locale and cookie handling require consent review"
         ]
       }
     },
@@ -285,19 +314,25 @@
       "spec_hash": "a7da881e1e77be50dd62e7465ba44ba7e751bcb6a80fbb55aea213fda20be755",
       "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "Persist completed steps and bound retries; uncertain mutations cannot be repeated.",
+      "reason": "Durable page claims use fenced leases, bounded attempts and integrity checks. SIGKILL and replay are tested; uncertain cookie actions cannot be repeated.",
       "artifacts": [
         "lib/qbe-store.cjs",
-        "lib/qbe-reserved-runner.mjs"
+        "lib/qbe-reserved-runner.mjs",
+        "lib/qbe-discovery-journal.cjs",
+        "lib/phase-eh-discovery.mjs",
+        "lib/phase-eh-service.mjs",
+        "tests/phase-eh.test.mjs",
+        "tests/phase-eh-browser.test.mjs"
       ],
       "related_requirements": [
         "UEA-016",
         "QBE-048"
       ],
-      "mapping_notes": "Persist completed steps and bound retries; uncertain mutations cannot be repeated.",
+      "mapping_notes": "Durable page claims use fenced leases, bounded attempts and integrity checks. SIGKILL and replay are tested; uncertain cookie actions cannot be repeated.",
       "checks": {
         "AC1": [
-          "f07_durable_step_recovery"
+          "f07_durable_step_recovery",
+          "F-07 recovery excludes completed pages and bounds retry queue"
         ]
       }
     },
@@ -305,19 +340,22 @@
       "spec_hash": "9675f97f8be1e85040c63967d536e75cb0a9bdf09e9646e7e324e1d9e3e26d1f",
       "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "Ten generated themes exist. Independent configurations and approved onboarding are required.",
+      "reason": "Ten separately specified synthetic storefronts reach scoped approval using actual preflight. This does not establish independent live installation qualification.",
       "artifacts": [
         "fixtures/phase-eh-shops.mjs",
-        "tests/phase-eh-browser.test.mjs"
+        "tests/phase-eh-browser.test.mjs",
+        "fixtures/onboarding-benchmark.mjs",
+        "lib/phase-eh-service.mjs"
       ],
       "related_requirements": [
         "ECJA-002",
         "UEA-035"
       ],
-      "mapping_notes": "Ten generated themes exist. Independent configurations and approved onboarding are required.",
+      "mapping_notes": "Ten separately specified synthetic storefronts reach scoped approval using actual preflight. This does not establish independent live installation qualification.",
       "checks": {
         "AC1": [
-          "f08_independent_onboarding_benchmark"
+          "f08_independent_onboarding_benchmark",
+          "F-08 ten controlled storefronts are discovered without per-shop code changes"
         ]
       }
     },
@@ -506,20 +544,26 @@
       "spec_hash": "378791b539ac6f445bfc3440281ee3bdcc789c84300e1f80c2b62ef8647d2e0d",
       "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "Severity, confidence and impact require concrete evidence and operator approval.",
+      "reason": "Signed reviews bind severity, confidence and bilingual impact to the exact finding and capture. Only trusted tenant reviewers can approve; unreviewed findings remain unassessed. Test keys are synthetic.",
       "artifacts": [
         "dashboard/report-intelligence.mjs",
-        "lib/phase-eh-service.mjs"
+        "lib/phase-eh-service.mjs",
+        "lib/finding-assessment.mjs",
+        "dashboard/premium-report.mjs",
+        "tests/helpers/finding-review.mjs",
+        "tests/phase-eh.test.mjs",
+        "tests/phase-eh-browser.test.mjs"
       ],
       "related_requirements": [
         "RIE-010",
         "RIE-011",
         "RIE-012"
       ],
-      "mapping_notes": "Severity, confidence and impact require concrete evidence and operator approval.",
+      "mapping_notes": "Signed reviews bind severity, confidence and bilingual impact to the exact finding and capture. Only trusted tenant reviewers can approve; unreviewed findings remain unassessed. Test keys are synthetic.",
       "checks": {
         "AC1": [
-          "g10_evidence_based_impact_review"
+          "g10_evidence_based_impact_review",
+          "G-10 impact avoids claiming a charge or severity without evidence"
         ]
       }
     },

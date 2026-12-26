@@ -3,6 +3,14 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
+import {spawn} from 'node:child_process';
+import {once} from 'node:events';
+import {DatabaseSync} from 'node:sqlite';
+import {findingAssessmentDigest,verifyFindingAssessment} from '../lib/finding-assessment.mjs';
+import {testFindingReviewer} from './helpers/finding-review.mjs';
+import storeModule from '../lib/qbe-store.cjs';
+import {canonicalDiscoveryUrl,normalizeDiscoveryFacts,discoveryInventory} from '../lib/fixture-discovery-facts.mjs';
+import {platformSamples} from '../fixtures/platform-benchmark.mjs';
 import {decisions,inspectTap,runCertification,verifyCertification,sha} from '../lib/phase-eh-gates.mjs';
 import {scrub,checkEvidence} from '../lib/phase-privacy.mjs';
 import {binaryEvidence} from '../lib/competitive-evidence.mjs';
@@ -74,6 +82,11 @@ test('F-01 detect platform from observed signals and preserve ambiguity',()=>{
  assert.equal(detectPlatform(['Magento_Ui']).platform,'Magento');
  assert.equal(detectPlatform(['prestashop']).platform,'PrestaShop');
  assert.equal(detectPlatform(['shopify-section','woocommerce']).platform,'unknown');
+ for(const sample of platformSamples){
+  const found=detectPlatform([sample.body]);
+  assert.equal(found.platform,sample.expected);
+  if(sample.matches)assert.deepEqual([...found.matches].sort(),[...sample.matches].sort());
+ }
 });
 test('F-02 discovery graph bounds scope and rejects external links',()=>{
  const root='http://127.0.0.1:3210/';
@@ -82,6 +95,16 @@ test('F-02 discovery graph bounds scope and rejects external links',()=>{
  const plan=discoverPlan(root,[{url:root,links:[root+'product'],capabilities:['search']}],[]);
  assert.equal(plan.graph.nodes.length,2);assert.equal(plan.graph.nodes[1].observed,false);
  assert.equal(plan.executionAuthorized,false);
+ assert.equal(normalizeLink('/category?page=2#top',root),root+'category?page=2');
+ for(const url of ['/category?page=0','/category?page=2&token=x','/category?page=10000','//example.invalid/'])
+  assert.equal(canonicalDiscoveryUrl(url,root),null);
+ const facts=normalizeDiscoveryFacts({categories:[{url:'/category'},{url:'/category'}],
+  products:[{url:'/products/a',sku:'SKU-A'},{url:'https://example.invalid/',sku:'secret'}],
+  variants:[{url:'/products/a',id:'red',sku:'SKU-A-RED'},{url:'/products/a',id:'bad@id'}],
+  pagination:['/category?page=2','/category?page=2','/category?token=secret']},root);
+ const inventory=discoveryInventory([{facts},{facts}]);
+ assert.equal(inventory.categories.length,1);assert.equal(inventory.products.length,1);
+ assert.equal(inventory.variants.length,1);assert.equal(inventory.pagination.length,1);
 });
 test('F-03 plans derive from observed capabilities and approved oracles',()=>{
  const plan=discoverPlan('http://127.0.0.1:3210/',[{url:'http://127.0.0.1:3210/',links:[],capabilities:['product','cart']}],[],{product:'Expected SKU'});
@@ -104,10 +127,48 @@ test('F-06 locale and cookie handling require consent review',()=>{
  assert.equal(assessPageContext({locale:'el-GR',cookieBanner:true}).language,'el-GR');
  assert.equal(assessPageContext({locale:'bad_locale',cookieBanner:true}).language,null);
  assert.equal(assessPageContext({locale:'en',cookieBanner:true}).automaticConsent,false);
+ assert.equal(assessPageContext({locale:'el-GR',cookieBanner:true}).monetary,null);
+ assert.deepEqual(assessPageContext({locale:'el-GR',cookieBanner:true,currency:'EUR',precision:2}).monetary,
+  {currency:'EUR',precision:2});
+ assert.equal(assessPageContext({locale:'en',currency:'INVALID',precision:2}).monetary,null);
 });
-test('F-07 recovery excludes completed pages and bounds retry queue',()=>{
+test('F-07 recovery excludes completed pages and bounds retry queue',{timeout:30000},async t=>{
  assert.deepEqual(recoveryPlan([{url:'a'}],[{url:'a'},{url:'b'},{url:'b'},{url:'c'}],1),['b']);
  assert.throws(()=>recoveryPlan([],[],0));
+ const dir=temp(t),file=path.join(dir,'state.sqlite'),url='http://127.0.0.1:3210/',request='a'.repeat(64);
+ const code="const {openStore}=require(process.argv[1]),s=openStore(process.argv[2]);"+
+  "const claim=s.claimDiscoveryPage(JSON.parse(process.argv[3]),process.argv[4],process.argv[5]);"+
+  "process.stdout.write(JSON.stringify(claim)+'\\n');setInterval(()=>{},1000);";
+ const child=spawn(process.execPath,['-e',code,path.resolve('lib/qbe-store.cjs'),file,JSON.stringify(scope),request,url],
+  {stdio:['ignore','pipe','pipe']});
+ const closed=once(child,'close');let output='';
+ const first=await new Promise((resolve,reject)=>{
+  child.stdout.on('data',v=>{output+=v;if(output.includes('\n')){try{resolve(JSON.parse(output.trim()));}catch(e){reject(e);}}});
+  child.once('error',reject);child.once('close',code=>reject(Error('worker exited '+code)));
+ });
+ child.kill('SIGKILL');assert.equal((await closed)[1],'SIGKILL');
+ const db=new DatabaseSync(file);
+ db.prepare('UPDATE fixture_discovery_pages SET lease_until=0').run();db.close();
+ const store=storeModule.openStore(file);
+ try{
+  const resumed=store.claimDiscoveryPage(scope,request,url,{resume:true});
+  assert.equal(resumed.attempts,2);assert.notEqual(resumed.token,first.token);
+  const record={page:{url,links:[]},signals:['shopify-section']};
+  assert.throws(()=>store.finishDiscoveryPage(scope,request,url,first.token,record),/LEASE_LOST/);
+  store.finishDiscoveryPage(scope,request,url,resumed.token,record);
+  assert.deepEqual(store.claimDiscoveryPage(scope,request,url,{resume:true}).record,record);
+  assert.throws(()=>store.claimDiscoveryPage(scope,'b'.repeat(64),url,{resume:true}),/SCOPE_CHANGED/);
+  const other=url+'other';
+  for(let i=0;i<3;i++){
+   const attempt=store.claimDiscoveryPage(scope,request,other,{resume:true});
+   assert.equal(store.failDiscoveryPage(scope,request,other,attempt.token),true);
+  }
+  assert.throws(()=>store.claimDiscoveryPage(scope,request,other,{resume:true}),/ATTEMPTS_EXHAUSTED/);
+  assert.throws(()=>store.claimDiscoveryPage(scope,request,'http://127.0.0.1:3210/?token=secret'),/JOURNAL_INVALID/);
+  const tamper=new DatabaseSync(file);
+  tamper.prepare("UPDATE fixture_discovery_pages SET payload='{}' WHERE url=?").run(url);tamper.close();
+  assert.throws(()=>store.claimDiscoveryPage(scope,request,url,{resume:true}),/JOURNAL_CORRUPT/);
+ }finally{store.close();}
 });
 test('G-01 quantities and integer minor units preserve totals',()=>{
  const a=financialOracle({...rules,lines:[{unitMinor:1200,quantity:3}]});
@@ -164,9 +225,28 @@ test('G-09 seeded benchmark measures recall and precision with healthy controls'
  const result=benchmark(cases);assert.equal(result.tp,100);assert.equal(result.tn,100);
  assert.ok(result.recall>=.90&&result.precision>=.95);
 });
-test('G-10 impact avoids claiming a charge or severity without evidence',()=>{
+test('G-10 impact avoids claiming a charge or severity without evidence',t=>{
  assert.equal(impactFor('total').chargedAmountVerified,false);assert.equal(impactFor('total').severity,'unassessed');
  assert.equal(impactFor('unknown').description,'requires review');
+ const dir=temp(t),reviewer=testFindingReviewer(path.join(dir,'trust.json'),scope.tenantId);
+ try{
+  const finding=detect({totalMinor:2400},{totalMinor:2398})[0],scopeRevision='b'.repeat(64),findingId='d'.repeat(64);
+  const input={scope,scopeRevision,findingId,finding,captureSha256:'c'.repeat(64)};
+  const evidenceSha256=findingAssessmentDigest(input);
+  assert.notEqual(findingAssessmentDigest({...input,captureSha256:'e'.repeat(64)}),evidenceSha256);
+  assert.throws(()=>findingAssessmentDigest({...input,finding:{...finding,confirmed:false}}),/EVIDENCE_INVALID/);
+  const expected={scope,scopeRevision,findingId,evidenceSha256},now=Date.now();
+  const payload={...expected,reviewerId:'reviewer_a',decision:'approved',severity:'high',confidence:'high',
+   impact:{en:'Displayed total differs from the approved expectation.',el:'Το εμφανιζόμενο σύνολο διαφέρει από το εγκεκριμένο.'},
+   issuedAt:now-1000,expiresAt:now+60000};
+  const signed=reviewer.sign(payload);
+  assert.equal(verifyFindingAssessment(signed,expected,{now}).severity,'high');
+  assert.equal(verifyFindingAssessment(reviewer.sign({...payload,decision:'rejected'}),expected,{now}),null);
+  assert.throws(()=>verifyFindingAssessment({...signed,payload:{...payload,severity:'critical'}},expected,{now}),/SIGNATURE_INVALID/);
+  assert.throws(()=>verifyFindingAssessment(signed,{...expected,evidenceSha256:'e'.repeat(64)},{now}),/SCOPE_INVALID/);
+  assert.throws(()=>verifyFindingAssessment(signed,expected,{now:now+60001}),/SCOPE_INVALID/);
+  assert.throws(()=>verifyFindingAssessment(reviewer.sign({...payload,reviewerId:'other'}),expected,{now}),/UNTRUSTED/);
+ }finally{reviewer.restore();}
 });
 test('H-01 onboarding validates scope and keeps live execution disabled',()=>{
  const r=prepareOnboarding({scope:contract.limits,authorityVerified:true,preflightPassed:true,selectorsVerified:true,businessRulesVerified:true});

@@ -14,10 +14,15 @@ import {checkOrderReceipt} from './helpers/order-receipt-check.mjs';
 import {checkPrintedFindings} from './helpers/printed-finding-check.mjs';
 import {createShop,shopThemes} from '../fixtures/phase-eh-shops.mjs';
 import {createPlatformBenchmark,platformSamples} from '../fixtures/platform-benchmark.mjs';
+import {createDiscoveryCatalog} from '../fixtures/discovery-catalog.mjs';
+import {createOnboardingSample,onboardingSamples} from '../fixtures/onboarding-benchmark.mjs';
+import {findingAssessmentDigest} from '../lib/finding-assessment.mjs';
+import {testFindingReviewer} from './helpers/finding-review.mjs';
+import localPolicy from '../lib/qbe-local-policy.cjs';
 import {discoverFixture,resolveReadSelector,applyCookieDecision} from '../lib/phase-eh-discovery.mjs';
 import {withReservedRunner} from '../lib/qbe-reserved-runner.mjs';
 import {chromium} from 'playwright';
-import {auditFixture,prepareFixtureOrder,executeFixtureOrder,dashboardSnapshot,stageDelivery,publishDelivery,runRetest} from '../lib/phase-eh-service.mjs';
+import {auditFixture,prepareFixtureOrder,assertFixtureOrderAuthorized,executeFixtureOrder,dashboardSnapshot,stageDelivery,publishDelivery,runRetest} from '../lib/phase-eh-service.mjs';
 import {checkDeliveryVisual} from '../lib/phase-eh-visual.mjs';
 import storeModule from '../lib/qbe-store.cjs';
 import delivery from '../lib/qbe-delivery.cjs';
@@ -64,6 +69,66 @@ test('F-08 ten controlled storefronts are discovered without per-shop code chang
   assert.equal(platformSamples.length,20);
   console.log('PLATFORM_BENCHMARK '+JSON.stringify(matrix));
  }finally{await benchmark.close();}
+ const catalog=await createDiscoveryCatalog();
+ const journalScope={tenantId:'tenant_a',orderId:'discovery_a',runId:'discovery_run'};
+ try{
+  policy(journalScope);
+  const policyDigest=localPolicy.bindFixturePolicy(journalScope,store).digest;
+  const journal={store,scope:journalScope,bindingDigest:'c'.repeat(64),resume:true};
+  const found=await discoverFixture(catalog.url,{limit:5,executablePath,policyDigest,journal});
+  assert.equal(found.errors.length,0);assert.equal(found.pages.length,5);
+  assert.deepEqual(found.inventory.products.map(p=>p.sku).sort(),['SKU-A','SKU-B']);
+  assert.deepEqual(found.inventory.variants.map(p=>p.id).sort(),['blue','red']);
+  assert.equal(found.inventory.categories.length,1);assert.equal(found.inventory.pagination.length,1);
+  assert.ok(found.pages.every(p=>p.context.monetary?.currency==='EUR'));
+  const requests=catalog.hits.length;
+  const replay=await discoverFixture(catalog.url,{limit:5,executablePath,policyDigest,journal});
+  assert.deepEqual(replay.inventory,found.inventory);assert.equal(catalog.hits.length,requests);
+  await assert.rejects(discoverFixture(catalog.url,{limit:5,executablePath,policyDigest,
+   journal:{...journal,bindingDigest:'d'.repeat(64)}}),/JOURNAL_SCOPE_CHANGED/);
+ }finally{policy(scope);await catalog.close();}
+ // Each separately specified shop must reach a real, scoped fixture approval.
+ let approved=0;
+ for(let i=0;i<onboardingSamples.length;i++){
+  const fixture=await createOnboardingSample(i),sampleScope={tenantId:'tenant_a',orderId:'sample_'+i,runId:'sample_run_'+i};
+  try{
+   policy(sampleScope);
+   const resourceGrants=['preflight','execution'].flatMap(purpose=>['/',fixture.sample.path].map((path,index)=>({
+    id:purpose+'_page_'+index,purpose,kind:'page',path,methods:['GET'],maxUses:20
+   })));
+   const permission={environment:'local-fixture',resourceGrants,status:'ACTIVE',expiresAt:new Date(Date.now()+300000).toISOString(),
+    allowedOrigins:[new URL(fixture.url).origin],scope:sampleScope,maxPages:10};
+   const args={store,target:fixture.url,scope:sampleScope,permission,
+    cases:[{id:'product',path:fixture.sample.path,selector:fixture.sample.selector}],
+    executablePaths:executablePath?{chromium:executablePath}:{}};
+   const review=await reviewFixture(args);
+   assert.equal(store.getOnboardingResult(sampleScope).state,'fixture_execution_approved');
+   assert.equal(assertFixtureOrderAuthorized(args),review.authorizationDigest);
+   assert.throws(()=>assertFixtureOrderAuthorized({...args,cases:[{...args.cases[0],selector:'#different'}]}),/approval_required/);
+   assert.ok(fixture.hits.length>=2&&fixture.hits.every(h=>h.method==='GET'));
+   approved++;
+  }finally{policy(scope);await fixture.close();}
+ }
+ assert.equal(onboardingSamples.length,10);assert.ok(approved>=9);
+ console.log('SYNTHETIC_ONBOARDING '+approved+'/'+onboardingSamples.length);
+ // The approved cookie choice is bound to the fixture grant and consumed once.
+ const cookieShop=await createShop(0),cookieScope={tenantId:'tenant_a',orderId:'cookie_order',runId:'cookie_run'};
+ try{
+  policy(cookieScope);
+  const permission={environment:'local-fixture',resourceGrants:fixtureResourceGrants('cart'),status:'ACTIVE',
+   expiresAt:new Date(Date.now()+300000).toISOString(),allowedOrigins:[new URL(cookieShop.url).origin],scope:cookieScope,maxPages:10};
+  const cookieCases=[{id:'cart',path:'/cart',selector:'#total',
+   cookieDecision:{selector:'button[data-cookie-reject]',decision:'reject'}}];
+  const args={store,target:cookieShop.url,scope:cookieScope,permission,cases:cookieCases,
+   executablePaths:executablePath?{chromium:executablePath}:{}};
+  await reviewFixture(args);
+  await assert.rejects(executeFixtureOrder({...args,cases:[{...cookieCases[0],
+   cookieDecision:{...cookieCases[0].cookieDecision,decision:'accept'}}]}),/approval_required/);
+  const first=await executeFixtureOrder(args);
+  assert.ok(first.audit.results.every(r=>r.status==='expected'),JSON.stringify(first.audit.results.map(({engine,status,reason})=>({engine,status,reason}))));
+  const replay=await executeFixtureOrder(args);
+  assert.ok(replay.audit.results.every(r=>r.status==='skipped'&&r.reason==='COOKIE_DECISION_ALREADY_CLAIMED'));
+ }finally{policy(scope);await cookieShop.close();}
  assert.equal(shopThemes.length,10);
  for(let i=0;i<10;i++){
   const fixture=await createShop(i);
@@ -84,8 +149,16 @@ test('F-08 ten controlled storefronts are discovered without per-shop code chang
      const selector=await resolveReadSelector(page,{primary:'#old-cart',alternatives:['a[data-cart]'],fingerprint:{tag:'a',name:'Cart'}});
      assert.equal(selector.status,'fallback');assert.equal(selector.executionAuthorized,false);
      await assert.rejects(applyCookieDecision(page,fixture.url,{selector:'button[data-cookie-reject]',decision:'reject',approved:false}));
+     await assert.rejects(applyCookieDecision(page,fixture.url,{selector:'button[data-cookie-reject]',decision:'accept',approved:true}),/MISMATCH/);
      await applyCookieDecision(page,fixture.url,{selector:'button[data-cookie-reject]',decision:'reject',approved:true});
      assert.equal(await page.locator('[data-cookie-banner]').count(),0);
+     await page.setContent('<a id="stale">Account</a><a id="cart">Cart</a><a class="dup">Cart</a>');
+     const fingerprint={tag:'a',name:'Cart'};
+     assert.equal((await resolveReadSelector(page,{primary:'#old',alternatives:['#cart'],fingerprint})).status,'blocked');
+     await page.locator('.dup').evaluate(e=>e.remove());
+     assert.equal((await resolveReadSelector(page,{primary:'#stale',alternatives:['#cart'],fingerprint})).status,'blocked');
+     assert.equal((await resolveReadSelector(page,{primary:'a',alternatives:['#cart'],fingerprint})).status,'blocked');
+     assert.equal((await resolveReadSelector(page,{primary:'#old',alternatives:['#cart'],fingerprint})).status,'fallback');
     }finally{await browser.close();}
    });
   }finally{await fixture.close();}
@@ -129,7 +202,23 @@ test('H-05 bilingual PDF and screenshot package is staged privately',{timeout:30
   audit.images=[...images,images[0]];
   await assert.rejects(stageDelivery(audit,{directory:path.join(root,'duplicate-bound.pending'),executablePath}),/FIXTURE_RETEST_BINDING_INVALID/);
  }finally{audit.images=images;}
- stage=await stageDelivery(audit,{directory:path.join(root,'order.pending'),site:'Controlled shop',executablePath});
+ const row=audit.results[0],finding=row.findings[0];
+ const capture=audit.images.find(x=>x.record.caseId===row.id&&x.record.engine===row.engine);
+ assert.ok(capture);
+ const actualId=capture.record.findingId;
+ const evidenceSha256=findingAssessmentDigest({scope:audit.scope,scopeRevision:audit.scopeRevision,
+  findingId:actualId,finding,captureSha256:capture.record.sha256});
+ const reviewer=testFindingReviewer(path.join(root,'finding-trust.json'),scope.tenantId);
+ try{
+  const now=Date.now(),assessment=reviewer.sign({scope:audit.scope,scopeRevision:audit.scopeRevision,
+   findingId:actualId,evidenceSha256,reviewerId:'reviewer_a',decision:'approved',severity:'high',confidence:'high',
+   impact:{en:'Reviewed displayed total mismatch.',el:'Ελεγμένη διαφορά εμφανιζόμενου συνόλου.'},
+   issuedAt:now-1000,expiresAt:now+60000});
+  await assert.rejects(stageDelivery(audit,{directory:path.join(root,'forged-review.pending'),executablePath,
+   assessments:[{...assessment,payload:{...assessment.payload,severity:'critical'}}]}),/SIGNATURE_INVALID/);
+  stage=await stageDelivery(audit,{directory:path.join(root,'order.pending'),site:'Controlled shop',executablePath,
+   assessments:[assessment]});
+ }finally{reviewer.restore();}
  const receipt=JSON.parse(fs.readFileSync(path.join(stage.directory,'receipt.json')));
  const provenance=receipt.captureProvenance;
  assert.equal(provenance.length,6);
@@ -142,6 +231,8 @@ test('H-05 bilingual PDF and screenshot package is staged privately',{timeout:30
   const html=fs.readFileSync(path.join(output,'premium-'+lang+'.html'),'utf8');
   assert.match(html,/SYNTHETIC DEMO/);
   assert.ok(html.includes(receipt.resultModel.digest));
+  assert.ok(html.includes(lang==='el'?'Ελεγμένη διαφορά εμφανιζόμενου συνόλου.':'Reviewed displayed total mismatch.'));
+  assert.ok(html.includes(lang==='el'?'Σοβαρότητα · Υψηλή':'Severity · High'));
   const raw=execFileSync('pdftotext',['-layout',path.join(output,'premium-'+lang+'.pdf'),'-'],{encoding:'utf8'});
   checkPrintedResults(raw,receipt.resultModel,lang);
   const matches=await verifyPrintedCaptures({pdf:path.join(output,'premium-'+lang+'.pdf'),directory:output,provenance,executablePath});

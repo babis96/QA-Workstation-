@@ -13,7 +13,7 @@ const runT013=args=>runEcjaCase('ECJA-T013',args);
 import {stageDelivery} from '../lib/phase-eh-service.mjs';
 import storeModule from '../lib/qbe-store.cjs';
 import {executeEcjaBatches} from '../lib/ecja-batches.mjs';
-import {planEcja,catalog,executePlannedEcjaCase} from '../lib/ecja-plan.mjs';
+import {planEcja,catalog,executeApprovedEcjaPlan} from '../lib/ecja-plan.mjs';
 test('T013 verifies title and EUR24, reports missing price and denies unapproved access',{timeout:300000},async t=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'qa-t013-')),prior=process.env.QBE_LOCAL_POLICY;
  const store=storeModule.openStore(path.join(dir,'state.sqlite'));
@@ -48,7 +48,12 @@ test('T013 verifies title and EUR24, reports missing price and denies unapproved
    assert.ok(batch.budget.requests>0);
    result={...executed,plan:planEcja(observation,'chromium',{scope,scopeRevision:executed.audit.scopeRevision,
     receipts:executed.executionReceipts.filter(r=>r.payload.project==='chromium')})};
-  }else result=await executePlannedEcjaCase('ECJA-T013',args,observation,'chromium');
+  }else{
+   const approved=await executeApprovedEcjaPlan({entries:[{id:'ECJA-T013',authorizationDigest:review.authorizationDigest,requires:[]}],
+    scope,project:'chromium',observation,limits:{requests:100,bytes:5000000,durationMs:300000},resolveArgs:()=>args});
+   assert.equal(approved.execution.results[0].status,'executed');
+   result={...approved.execution.results[0],plan:approved.plan};
+  }
   const {audit,executionReceipts,plan}=result;
   assert.equal(plan.coverage.counts[index?'failed':'passed'],1);
   assert.equal(plan.coverage.counts.blocked,120,'missing cases stay visible');
