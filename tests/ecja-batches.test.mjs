@@ -25,7 +25,7 @@ test('batch budget is scoped and shared by guarded browser contexts',async()=>{
  function context(){const c={async routeWebSocket(){},async route(_,h){c.handler=h;}};return c;}
  async function request(c){
   let fetched=false,fulfilled=false;
-  await c.handler({request:()=>({url:()=> 'http://127.0.0.1:1234/x',method:()=> 'GET'}),
+  await c.handler({request:()=>({url:()=> 'http://127.0.0.1:1234/x',method:()=> 'GET',isNavigationRequest:()=>false}),
    async fetch(){fetched=true;return {status:()=>200,body:async()=>Buffer.from('abc'),dispose:async()=>{}};},
    async abort(){},async fulfill(){fulfilled=true;}});
   return {fetched,fulfilled};

@@ -77,7 +77,8 @@
       "file": "tests/shared-browser-budget.test.mjs",
       "requiredNames": [
         "request and byte budgets are shared across browser contexts",
-        "revocation and elapsed time block requests before fetch"
+        "revocation and elapsed time block requests before fetch",
+        "page budget counts navigation across browsers and stops midway without another fetch"
       ]
     },
     {

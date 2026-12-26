@@ -61,6 +61,7 @@ test('T013 verifies title and EUR24, reports missing price and denies unapproved
   const forged=structuredClone(receipt);forged.payload.status=index?'expected':'unexpected';
   assert.throws(()=>planEcja(observation,'chromium',{...context,receipts:[forged]}),/SIGNATURE_INVALID/);
   assert.equal(audit.results.length,3);
+  assert.equal(audit.usage.pages,6);assert.ok(audit.usage.requests>=6&&audit.usage.bytes>0);
   assert.ok(audit.results.every(r=>r.status===(index?'unexpected':'expected')));
   if(index){
    assert.ok(audit.results.every(r=>r.findings.some(f=>f.field==='priceMinor'&&f.confirmed)));

@@ -29,3 +29,21 @@ test('revocation and elapsed time block requests before fetch',async()=>{
  usage.startedAt=Date.now();revoked=true;
  assert.equal((await request(c)).fetched,undefined);
 });
+test('page budget counts navigation across browsers and stops midway without another fetch',async()=>{
+ const usage={requests:0,bytes:0,pages:0,startedAt:Date.now()},a=context(),b=context();
+ const budget={requests:10,bytes:100,pages:2,durationMs:60000};
+ await installFixtureBrowserGuard(a,'http://127.0.0.1:1234',budget,()=>false,usage);
+ await installFixtureBrowserGuard(b,'http://127.0.0.1:1234',budget,()=>false,usage);
+ async function navigate(c){
+  let fetched=false,fulfilled=false;
+  await c.handler({request:()=>({url:()=> 'http://127.0.0.1:1234/x',method:()=> 'GET',isNavigationRequest:()=>true}),
+   async fetch(){fetched=true;return {status:()=>200,body:async()=>Buffer.from('abc'),dispose:async()=>{}};},
+   async abort(){},async fulfill(){fulfilled=true;}});
+  return {fetched,fulfilled};
+ }
+ assert.deepEqual(await navigate(a),{fetched:true,fulfilled:true});
+ assert.deepEqual(await navigate(b),{fetched:true,fulfilled:true});
+ assert.deepEqual(await navigate(a),{fetched:false,fulfilled:false});
+ assert.equal(usage.pages,2);assert.equal(usage.requests,2);assert.equal(usage.bytes,6);
+ assert.equal(usage.exhausted,true);
+});
