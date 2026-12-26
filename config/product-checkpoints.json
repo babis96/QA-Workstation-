@@ -586,7 +586,7 @@
       "description": "**H-04** — Τελικό snapshot και callback CLI. **Κλείσιμο** — Ζωντανή οθόνη με πρόοδο, εμπόδια, επανεκκίνηση και stop. Τα αποτυχημένα βήματα πρέπει επίσης να ενημερώνουν την οθόνη.",
       "status": "PARTIAL",
       "evidence": "tests/fixture-live-progress.test.mjs",
-      "remaining": "Scoped local live progress, failed steps, stop and monitoring restart are tested. Full operator application and safe execution restart remain unverified."
+      "remaining": "Local progress, failed steps and stop are tested. A separately approved fresh run can restart a stopped or failed read-only journey. In-place continuation, uncertain actions and the full customer operator application remain unverified."
     },
     {
       "id": "FIX-007-30",

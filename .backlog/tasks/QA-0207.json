@@ -7,7 +7,7 @@
   "title": "Review FIX-007 contracts",
   "outcome": "Independently review the contracts and requirement crosswalk for FIX-007.",
   "status": "awaiting_verification",
-  "revision": 34,
+  "revision": 37,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -271,6 +271,24 @@
     },
     {
       "at": 1798319615,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798320237,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Record separately approved read-only restart controls and the remaining in-place recovery limitations."
+    },
+    {
+      "at": 1798320237,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798320237,
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"

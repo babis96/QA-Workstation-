@@ -143,7 +143,7 @@
     },
     "FIX-007-29": {
       "evidence": "tests/fixture-live-progress.test.mjs",
-      "remaining": "Scoped local live progress, failed steps, stop and monitoring restart are tested. Full operator application and safe execution restart remain unverified."
+      "remaining": "Local progress, failed steps and stop are tested. A separately approved fresh run can restart a stopped or failed read-only journey. In-place continuation, uncertain actions and the full customer operator application remain unverified."
     },
     "FIX-007-33": {
       "evidence": "tests/fixture-retest-recovery.test.mjs",

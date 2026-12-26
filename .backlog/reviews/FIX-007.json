@@ -691,7 +691,7 @@
       "spec_hash": "902fe22c2e99daf703e89044c43045f36d2805f4e080ed4f532844bd94b04f35",
       "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "Scoped live fixture progress persists successful, failed and unavailable steps. Stop revokes the exact approved execution. Monitoring can restart; safe execution resumption and the full operator application remain.",
+      "reason": "Local progress, failed steps and stop are tested. A separately approved fresh run can restart a stopped or failed read-only journey. In-place continuation, uncertain actions and the full customer operator application remain unverified.",
       "artifacts": [
         "lib/phase-eh-service.mjs",
         "lib/qbe-live-progress.cjs",
@@ -699,13 +699,15 @@
         "scripts/phase-eh-live.mjs",
         "ui/fixture-live.html",
         "ui/fixture-live.js",
-        "tests/fixture-live-progress.test.mjs"
+        "tests/fixture-live-progress.test.mjs",
+        "lib/fixture-live-restart.mjs",
+        "tests/helpers/fixture-live-restart-check.mjs"
       ],
       "related_requirements": [
         "RIE-004",
         "ECJA-014"
       ],
-      "mapping_notes": "SQLite persists scoped progress and rejects duplicate or out-of-order events. A local token protects the view and stop revokes the bound execution. Restarting monitoring does not restart traffic. Full operator application and safe execution resumption remain.",
+      "mapping_notes": "Local progress, failed steps and stop are tested. A separately approved fresh run can restart a stopped or failed read-only journey. In-place continuation, uncertain actions and the full customer operator application remain unverified.",
       "checks": {
         "AC1": [
           "live progress persists and stop revokes only the scoped execution",

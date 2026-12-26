@@ -25,12 +25,20 @@ function render(p){
  }));
 }
 async function refresh(){
- try{render((await request('/api/progress')).progress);}catch(e){el('status').textContent=e.message;el('stop').disabled=true;}
+ try{const data=await request('/api/progress');render(data.progress);el('restart').hidden=!data.restartAvailable;}catch(e){el('status').textContent=e.message;el('stop').disabled=true;el('restart').hidden=true;}
 }
 el('stop').onclick=async()=>{
  el('stop').disabled=true;
  try{const r=await request('/api/stop',{method:'POST',headers:{'content-type':'application/json'},body:'{}'});
   el('message').textContent=r.stopped?'Η άδεια αυτού του ελέγχου ανακλήθηκε.':'Ο έλεγχος είχε ήδη σταματήσει.';await refresh();
  }catch(e){el('message').textContent=e.message;await refresh();}
+};
+el('restart').onclick=async()=>{
+ el('restart').disabled=true;
+ try{
+  const result=await request('/api/restart',{method:'POST',headers:{'content-type':'application/json'},body:'{}'});
+  if(!/^http:\/\/127\.0\.0\.1:[1-9]\d{0,4}\/#token=[a-f0-9]{64}$/.test(result.url))throw Error('Μη έγκυρη τοπική συνεδρία');
+  location.assign(result.url);
+ }catch(e){el('message').textContent='Η νέα εκτέλεση δεν ξεκίνησε. Απαιτείται έγκυρη ξεχωριστή έγκριση.';el('restart').disabled=false;await refresh();}
 };
 await refresh();setInterval(refresh,1000);

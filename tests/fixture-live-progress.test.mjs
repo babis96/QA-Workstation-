@@ -1,3 +1,4 @@
+import {checkFixtureLiveRestart} from './helpers/fixture-live-restart-check.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -89,7 +90,8 @@ test('actual fixture execution reports successful and unavailable browser steps'
  assert.equal(store.getFixtureProgress(scope).state,'completed_with_gaps');
 });
 
-test('live CLI run and watch restore the same persisted progress without new traffic',{timeout:120000},async t=>{
+test('live CLI run and watch restore the same persisted progress without new traffic',{timeout:300000},async t=>{
+ await checkFixtureLiveRestart();
  const {dir,file,store}=database(t),prior=process.env.QBE_LOCAL_POLICY,shop=await createShop(0);
  t.after(async()=>{await shop.close();if(prior===undefined)delete process.env.QBE_LOCAL_POLICY;else process.env.QBE_LOCAL_POLICY=prior;});
  const policy=path.join(dir,'policy.json'),config=path.join(dir,'config.json');
