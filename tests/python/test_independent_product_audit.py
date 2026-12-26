@@ -46,7 +46,8 @@ class IndependentAuditTests(unittest.TestCase):
                          "expected": {"status": "expected", "findings": []},
                          "actual": [{"engine": e, "status": "expected", "findings": []}
                                     for e in ("chromium", "firefox", "webkit")],
-                         "receipt": f"{i:064x}", "printed": {"el": "a" * 64, "en": "b" * 64}})
+                         "receipt": f"{i:064x}", "printed": {"el": "a" * 64, "en": "b" * 64},
+                         "visual": {lang: {"pages": 2, "embeddedCaptures": 0} for lang in ("el", "en")}})
         text = "\n".join("# " + json.dumps(row) for row in rows)
         self.assertEqual(len(order_evidence(text)), 20)
         rows[0]["actual"][0]["status"] = "unexpected"

@@ -139,6 +139,12 @@ def order_evidence(tap):
             continue
         require(HEX.fullmatch(row["receipt"]) and all(HEX.fullmatch(row["printed"].get(k, "")) for k in ("el", "en")),
                 "ORDER_DIGEST")
+        require(set(row["visual"]) == {"el", "en"}, "ORDER_VISUAL_LANGUAGES")
+        for lang in ("el", "en"):
+            visual = row["visual"][lang]
+            require(type(visual["pages"]) is int and 1 <= visual["pages"] <= 100 and
+                    type(visual["embeddedCaptures"]) is int and visual["embeddedCaptures"] >= 0 and
+                    (not row["expected"]["findings"] or visual["embeddedCaptures"] > 0), "ORDER_VISUAL")
         require(sorted(r["engine"] for r in row["actual"]) == ["chromium", "firefox", "webkit"], "ORDER_BROWSERS")
         for actual in row["actual"]:
             require(actual["status"] == row["expected"]["status"] and

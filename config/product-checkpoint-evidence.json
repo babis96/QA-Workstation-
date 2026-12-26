@@ -23,7 +23,9 @@
     "FIX-006-01": "certifications/PRODUCT-INCREMENT-031.md",
     "FIX-006-02": "certifications/PRODUCT-INCREMENT-033.md",
     "FIX-008-02": "certifications/PRODUCT-INCREMENT-035.md",
-    "FIX-006-03": "certifications/PRODUCT-INCREMENT-039.md"
+    "FIX-006-03": "certifications/PRODUCT-INCREMENT-039.md",
+    "FIX-007-05": "certifications/PRODUCT-INCREMENT-041.md",
+    "FIX-007-30": "certifications/PRODUCT-INCREMENT-041.md"
   },
   "partial": {
     "FIX-001-02": {
@@ -118,17 +120,9 @@
       "evidence": "tests/qbe-evidence-provenance.test.cjs",
       "remaining": "Fixture capture and audit provenance are checked at staging and inspection. Other evidence exporters and independently reviewed provenance remain to be verified."
     },
-    "FIX-007-05": {
-      "evidence": "tests/product-gate-verifier.test.mjs",
-      "remaining": "Local tests reject missing, duplicate or truncated TAP output. Protected CI with an independently pinned manifest remains unverified."
-    },
     "FIX-007-29": {
       "evidence": "tests/fixture-live-progress.test.mjs",
       "remaining": "Scoped local live progress, failed steps, stop and monitoring restart are tested. Full operator application and safe execution restart remain unverified."
-    },
-    "FIX-007-30": {
-      "evidence": "tests/premium-financial-report.test.mjs",
-      "remaining": "Local bilingual PDFs and monetary contexts are checked. Complete staged browser matrix, every finding and independent report review remain unverified."
     },
     "FIX-007-33": {
       "evidence": "tests/fixture-retest-recovery.test.mjs",

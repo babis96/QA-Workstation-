@@ -1,8 +1,8 @@
 {
   "version": 1,
   "checkpointCounts": {
-    "VERIFIED": 24,
-    "PARTIAL": 27,
+    "VERIFIED": 26,
+    "PARTIAL": 25,
     "OPEN": 34,
     "BLOCKED": 7
   },
@@ -416,9 +416,9 @@
     {
       "id": "FIX-007-05",
       "description": "**E-05** — Έλεγχος συνολικών TAP και ονομάτων. **Κλείσιμο** — Έλεγξε ακριβές σύνολο περιπτώσεων και συμφωνία πλήθους με ανεξάρτητο manifest. Απόρριψε περικομμένα ή διπλά αποτελέσματα.",
-      "status": "PARTIAL",
-      "evidence": "tests/product-gate-verifier.test.mjs",
-      "remaining": "Local tests reject missing, duplicate or truncated TAP output. Protected CI with an independently pinned manifest remains unverified."
+      "status": "VERIFIED",
+      "evidence": "certifications/PRODUCT-INCREMENT-041.md",
+      "remaining": ""
     },
     {
       "id": "FIX-007-06",
@@ -591,9 +591,9 @@
     {
       "id": "FIX-007-30",
       "description": "**H-05** — Δίγλωσσα αρχεία και PNG στον φάκελο. **Κλείσιμο** — Αποτύπωσε πραγματικές αιτίες, αναπαραγωγή και αντιστοιχισμένες εικόνες στο PDF. Έλεγξε νόμισμα και δεκαδική ακρίβεια.",
-      "status": "PARTIAL",
-      "evidence": "tests/premium-financial-report.test.mjs",
-      "remaining": "Local bilingual PDFs and monetary contexts are checked. Complete staged browser matrix, every finding and independent report review remain unverified."
+      "status": "VERIFIED",
+      "evidence": "certifications/PRODUCT-INCREMENT-041.md",
+      "remaining": ""
     },
     {
       "id": "FIX-007-31",

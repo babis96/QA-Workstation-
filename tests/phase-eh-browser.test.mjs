@@ -189,7 +189,7 @@ test('H-07 private delivery publishes atomically and completes 20 synthetic orde
     const published=publishDelivery({store,scope:order,pending:packageInfo.directory,
      destination:path.join(root,'pilot_'+suffix+'.delivered'),scopeDigest:packageInfo.scopeDigest});
     assert.equal(delivery.inspectPackage(published.destination),packageInfo.digest);
-    const orderEvidence=checkOrderReceipt({scenario,scope:order,directory:published.destination,digest:packageInfo.digest});
+    const orderEvidence=await checkOrderReceipt({scenario,scope:order,directory:published.destination,digest:packageInfo.digest,executablePath});
     store.advanceFixtureOrder(order,'fixture-completed');
     assert.equal(store.getFixturePaymentStatus(order).state,'fixture-completed');
     t.diagnostic(JSON.stringify(orderEvidence));

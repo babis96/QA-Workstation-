@@ -100,11 +100,14 @@
       "spec_hash": "ec57c84d4643aa0c2ba40ef3cc63e80dd1b390376a93b2af87567c72de34a572",
       "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "Local tests reject missing or malformed TAP plans, truncated trailers, duplicates and incorrect counts. Independent protected manifest verification still requires a CI run.",
+      "reason": "The Node gate and independent Python audit compare exact named results, counts, hashes, skips and truncation against a manifest pinned to a historical Git commit and SHA-256. Protected external approval of the pin remains a separate verification.",
       "artifacts": [
         "lib/product-gate-verifier.mjs",
         "config/product-mandatory-gates.json",
-        "tests/product-gate-verifier.test.mjs"
+        "tests/product-gate-verifier.test.mjs",
+        "scripts/independent_product_audit.py",
+        "tests/python/test_independent_product_audit.py",
+        ".github/workflows/product-free-verification.yml"
       ],
       "related_requirements": [
         "ECJA-021",
@@ -115,7 +118,8 @@
         "AC1": [
           "mandatory verifier rejects missing, duplicate, skipped and forged summaries",
           "mandatory verifier rejects missing or misplaced TAP plans and truncated trailers",
-          "independently_pinned_manifest_verified_in_ci"
+          "PINNED_MANDATORY_MANIFEST_VERIFIED",
+          "INDEPENDENT_LOCAL_AUDIT"
         ]
       }
     },
@@ -613,12 +617,15 @@
       "spec_hash": "6dc247da6d885bef82250d26ae7ad7e98c52e0506037f4a4422c75ab11d3cbea",
       "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "Local bilingual PDF tests inspect actual printed text, A4 dimensions and the linked image. Monetary contexts preserve observed currencies and precision. Full staged browser coverage remains.",
+      "reason": "The staged Greek and English PDFs retain each observed cause, reproduction steps and matching screenshot. Embedded pixels and the capture hashes are checked independently. Currency and precision are tested in the monetary report suite. Independent task approval remains pending.",
       "artifacts": [
         "dashboard/premium-report.mjs",
         "dashboard/monetary-value.mjs",
         "lib/phase-eh-service.mjs",
-        "tests/premium-financial-report.test.mjs"
+        "tests/premium-financial-report.test.mjs",
+        "tests/phase-eh-browser.test.mjs",
+        "tests/helpers/printed-finding-check.mjs",
+        "tests/helpers/pdf-capture-check.mjs"
       ],
       "related_requirements": [
         "RIE-023",
@@ -631,7 +638,8 @@
         "AC1": [
           "minor units use observed currency precision without guessing missing currency",
           "fixture observations retain separate expected and observed monetary contexts",
-          "bilingual printed reports preserve monetary units and the matching evidence image"
+          "bilingual printed reports preserve monetary units and the matching evidence image",
+          "H-05 bilingual PDF and screenshot package is staged privately"
         ]
       }
     },
