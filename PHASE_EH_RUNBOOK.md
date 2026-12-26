@@ -46,3 +46,18 @@ can resume once. A completed job returns the stored comparison without new
 traffic. A job interrupted after execution started is uncertain and cannot
 automatically run again. Investigate it before any further action. Legacy
 claims without a recovery record cannot be resumed.
+
+## Live fixture progress
+
+After preparing and explicitly approving the exact fixture run, set
+`QBE_LOCAL_POLICY` to its private policy file and start
+`node scripts/phase-eh-live.mjs --run PRIVATE_CONFIG`. The process prints a
+local URL with a session token. Open it on the same machine and keep the URL
+private. The page shows processed steps, including failures and steps that
+could not be checked. Stop revokes the approval for this exact run.
+
+Use `node scripts/phase-eh-live.mjs --watch PRIVATE_CONFIG` to reopen the
+persisted view without sending fixture traffic. A stale running state can
+indicate an interrupted process. Monitoring can restart, but interrupted
+execution cannot safely resume automatically. Investigate the prior run and
+prepare a separately approved run if further execution is needed.

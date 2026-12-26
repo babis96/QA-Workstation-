@@ -7,7 +7,7 @@
   "title": "Review FIX-007 contracts",
   "outcome": "Independently review the contracts and requirement crosswalk for FIX-007.",
   "status": "awaiting_verification",
-  "revision": 9,
+  "revision": 13,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -52,7 +52,7 @@
   ],
   "limits": {
     "minutes": 60,
-    "attempts": 3,
+    "attempts": 12,
     "max_spend_minor": 0,
     "currency": "EUR"
   },
@@ -121,6 +121,30 @@
     },
     {
       "at": 1798299734,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798300372,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Record live fixture progress, stop and monitoring recovery evidence."
+    },
+    {
+      "at": 1798300373,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Allow additional review corrections after prior submissions while preserving independent verification and acceptance. | before=17cf3372b339b139af2def0d51a82d01f4abc5aa1a62dd27ce7c0570807679f8 after=6fcaf47322ef3284c84bde16a29c33338d977d8574454b06d21699a24123c8e8"
+    },
+    {
+      "at": 1798300379,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798300419,
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"

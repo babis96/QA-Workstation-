@@ -572,19 +572,27 @@
       "spec_hash": "902fe22c2e99daf703e89044c43045f36d2805f4e080ed4f532844bd94b04f35",
       "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "Dashboard snapshots exist. Failed steps, recovery and stop must update the live view.",
+      "reason": "Scoped live fixture progress persists successful, failed and unavailable steps. Stop revokes the exact approved execution. Monitoring can restart; safe execution resumption and the full operator application remain.",
       "artifacts": [
         "lib/phase-eh-service.mjs",
-        "dashboard/report-view.mjs"
+        "lib/qbe-live-progress.cjs",
+        "lib/fixture-live-server.mjs",
+        "scripts/phase-eh-live.mjs",
+        "ui/fixture-live.html",
+        "ui/fixture-live.js",
+        "tests/fixture-live-progress.test.mjs"
       ],
       "related_requirements": [
         "RIE-004",
         "ECJA-014"
       ],
-      "mapping_notes": "Dashboard snapshots exist. Failed steps, recovery and stop must update the live view.",
+      "mapping_notes": "SQLite persists scoped progress and rejects duplicate or out-of-order events. A local token protects the view and stop revokes the bound execution. Restarting monitoring does not restart traffic. Full operator application and safe execution resumption remain.",
       "checks": {
         "AC1": [
-          "h04_live_progress_recovery_stop"
+          "live progress persists and stop revokes only the scoped execution",
+          "actual fixture execution reports successful and unavailable browser steps",
+          "live CLI run and watch restore the same persisted progress without new traffic",
+          "a confirmed product failure is recorded in live progress"
         ]
       }
     },

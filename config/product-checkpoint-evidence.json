@@ -108,6 +108,10 @@
     "FIX-007-33": {
       "evidence": "tests/fixture-retest-recovery.test.mjs",
       "remaining": "Real SIGKILL tests cover claim recovery, completed result replay and refusal to repeat a running job. Actual recipient receipt and the full H-08 browser flow remain unverified."
+    },
+    "FIX-007-29": {
+      "evidence": "tests/fixture-live-progress.test.mjs",
+      "remaining": "Scoped local live progress, failed steps, stop and monitoring restart are tested. Full operator application and safe execution restart remain unverified."
     }
   },
   "blocked": {
@@ -170,7 +174,7 @@
     },
     "M-01": {
       "status": "PARTIAL",
-      "reason": "Fixture progress snapshot exists. Full operator application and restart remain."
+      "reason": "Scoped local live progress, failed steps, stop and monitoring restart are tested. Full operator application and safe execution restart remain."
     },
     "M-02": {
       "status": "PARTIAL",
@@ -186,7 +190,7 @@
     },
     "M-05": {
       "status": "PARTIAL",
-      "reason": "Fixture comparisons classify findings with declared version and baseline checks. Real version provenance, browser integration and recovery after interruption remain."
+      "reason": "Fixture comparisons and durable retest claims cover interruption and refuse uncertain repeats. Real version provenance and full browser integration remain."
     },
     "N-01": {
       "status": "BLOCKED",

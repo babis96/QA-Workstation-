@@ -2,8 +2,8 @@
   "version": 1,
   "checkpointCounts": {
     "VERIFIED": 19,
-    "PARTIAL": 22,
-    "OPEN": 44,
+    "PARTIAL": 23,
+    "OPEN": 43,
     "BLOCKED": 7
   },
   "checkpoints": [
@@ -584,9 +584,9 @@
     {
       "id": "FIX-007-29",
       "description": "**H-04** — Τελικό snapshot και callback CLI. **Κλείσιμο** — Ζωντανή οθόνη με πρόοδο, εμπόδια, επανεκκίνηση και stop. Τα αποτυχημένα βήματα πρέπει επίσης να ενημερώνουν την οθόνη.",
-      "status": "OPEN",
-      "evidence": "",
-      "remaining": "Acceptance evidence has not been recorded."
+      "status": "PARTIAL",
+      "evidence": "tests/fixture-live-progress.test.mjs",
+      "remaining": "Scoped local live progress, failed steps, stop and monitoring restart are tested. Full operator application and safe execution restart remain unverified."
     },
     {
       "id": "FIX-007-30",
@@ -741,7 +741,7 @@
       "id": "M-01",
       "description": "Κεντρική οθόνη πελατών, ουρά, ζωντανή κατάσταση ανά βήμα, τελευταία ενημέρωση, χρόνος, υπόλοιπο ορίου, pause/stop/resume και ιστορικό. Μετά από restart η εικόνα συμφωνεί με τη βάση. Ο χειριστής ολοκληρώνει παραγγελία χωρίς JSON ή τερματικό.",
       "status": "PARTIAL",
-      "reason": "Fixture progress snapshot exists. Full operator application and restart remain."
+      "reason": "Scoped local live progress, failed steps, stop and monitoring restart are tested. Full operator application and safe execution restart remain."
     },
     {
       "id": "M-02",
@@ -765,7 +765,7 @@
       "id": "M-05",
       "description": "Επανέλεγχος ίδιας περίπτωσης και κανόνων με νέα έκδοση καταστήματος και νέα άδεια. Σύγκριση ανά εύρημα με resolved, open, new, regressed, unverified. Επανεκκίνηση μετά από διακοπή χωρίς απώλεια του δικαιώματος επανελέγχου ή διπλή παράδοση.",
       "status": "PARTIAL",
-      "reason": "Fixture comparisons classify findings with declared version and baseline checks. Real version provenance, browser integration and recovery after interruption remain."
+      "reason": "Fixture comparisons and durable retest claims cover interruption and refuse uncertain repeats. Real version provenance and full browser integration remain."
     },
     {
       "id": "N-01",

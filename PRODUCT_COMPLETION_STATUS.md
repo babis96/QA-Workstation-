@@ -31,6 +31,13 @@ Additional partial work remains open
 
 No release, live customer execution or commercial readiness is certified. The verified count is 19/92 (20.65%).
 
+## Live progress and recovery
+
+`FIX-007-29` is partial. A local, token-protected view displays persisted
+successful, failed and unavailable fixture steps. Stop revokes the exact
+execution approval. Monitoring can restart without sending new traffic.
+Safe execution resumption and the full operator application remain open.
+
 ## Finding evidence
 
 | Checkpoint | Status | Evidence |
