@@ -10,7 +10,7 @@ const prepareT013=args=>prepareEcjaCase('ECJA-T013',args);
 const runT013=args=>runEcjaCase('ECJA-T013',args);
 import {stageDelivery} from '../lib/phase-eh-service.mjs';
 import storeModule from '../lib/qbe-store.cjs';
-import {planEcja} from '../lib/ecja-plan.mjs';
+import {planEcja,executePlannedEcjaCase} from '../lib/ecja-plan.mjs';
 test('T013 verifies title and EUR24, reports missing price and denies unapproved access',{timeout:300000},async t=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'qa-t013-')),prior=process.env.QBE_LOCAL_POLICY;
  const store=storeModule.openStore(path.join(dir,'state.sqlite'));
@@ -34,7 +34,19 @@ test('T013 verifies title and EUR24, reports missing price and denies unapproved
   for(const exception of store.pendingOnboardingExceptions(scope))
    store.resolveOnboardingException(scope,exception.index,'fixture_reviewer');
   store.approveFixtureExecution(scope,review.authorizationDigest,'fixture_reviewer');
-  const {audit}=await runT013(args);
+  const observation={adapter:'Shopify',capabilities:[],selectors:{}};
+  const {audit,executionReceipts,plan}=await executePlannedEcjaCase('ECJA-T013',args,observation,'chromium');
+  assert.equal(plan.coverage.counts[index?'failed':'passed'],1);
+  assert.equal(plan.coverage.counts.blocked,120,'missing cases stay visible');
+  assert.equal(plan.cases.find(c=>c.id==='ECJA-T013').status,index?'failed':'passed');
+  const receipt=executionReceipts.find(r=>r.payload.project==='chromium');
+  const context={scope,scopeRevision:audit.scopeRevision,receipts:[receipt]};
+  assert.throws(()=>planEcja(observation,'firefox',context),/RECEIPT_SCOPE_MISMATCH/);
+  assert.throws(()=>planEcja(observation,'chromium',{...context,scope:{...scope,tenantId:'tenant_b'}}),/RECEIPT_SCOPE_MISMATCH/);
+  assert.throws(()=>planEcja(observation,'chromium',{...context,scopeRevision:'other'}),/RECEIPT_SCOPE_MISMATCH/);
+  assert.throws(()=>planEcja(observation,'chromium',{...context,receipts:[receipt,receipt]}),/DUPLICATE_RECEIPT/);
+  const forged=structuredClone(receipt);forged.payload.status=index?'expected':'unexpected';
+  assert.throws(()=>planEcja(observation,'chromium',{...context,receipts:[forged]}),/SIGNATURE_INVALID/);
   assert.equal(audit.results.length,3);
   assert.ok(audit.results.every(r=>r.status===(index?'unexpected':'expected')));
   if(index){
