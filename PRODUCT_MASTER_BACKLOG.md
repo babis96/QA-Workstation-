@@ -27,6 +27,8 @@
 
 Each ID occurs once in this table; source disposition is historical, not integrated PASS. Secondary dependencies and original acceptance remain in the source.
 
+Integrated status `PARTIAL_FIXTURE` means the listed behavior passed the isolated offline/synthetic checks named in the increment record; it does not certify the full task acceptance.
+
 | Order | ID | Phase | Primary prerequisite | Deliverable | Reuse anchor | Source disposition | Integrated status |
 |---|---|---|---|---|---|---|---|
 | 1 | QBE-001 | A | none | Inventory existing master design, branches and interfaces; map overlaps, never duplicate QA execution | TB059–061 / package.json / gate-runner | extend | UNVERIFIED |
@@ -48,7 +50,7 @@ Each ID occurs once in this table; source disposition is historical, not integra
 | 17 | QBE-069 | A | UEA-003 | Adversarial privacy, cross-tenant and SSRF tests | service-kpi; gate-runner; QA_WORKSTATION_TB_059_068 | extend | UNVERIFIED |
 | 18 | UEA-037 | A | UEA-003 | Resource budget | existing fixture and gate scripts; new benchmark | extend | UNVERIFIED |
 | 19 | APQA-002 | B | UEA-002 | Authority verification | prod-guard; permission-guard | extend | UNVERIFIED |
-| 20 | APQA-003 | B | APQA-002 | Scope manifest | prod-guard; permission-guard | extend | UNVERIFIED |
+| 20 | APQA-003 | B | APQA-002 | Scope manifest | prod-guard; permission-guard | extend | PARTIAL_FIXTURE |
 | 21 | APQA-006 | A | APQA-003 | Action classification | prod-guard; permission-guard | extend | UNVERIFIED |
 | 22 | APQA-004 | B | APQA-003 | Prepayment eligibility | prod-guard; permission-guard | extend | UNVERIFIED |
 | 23 | APQA-018 | B | APQA-003 | Consent revision | permission-guard; onboarding models; pricing-rules | extend | UNVERIFIED |
@@ -57,11 +59,11 @@ Each ID occurs once in this table; source disposition is historical, not integra
 | 26 | ECJA-004 | B | APQA-002 | Authority and consent | QBE order/onboarding + permission-guard | shared | UNVERIFIED |
 | 27 | ECJA-005 | B | APQA-004 | Preflight | QBE order/onboarding + permission-guard | shared | UNVERIFIED |
 | 28 | QBE-002 | B | ECJA-001 | Define SKU scope, exclusions, delivery promise and refund terms | TB059–061 / package.json / gate-runner | extend | UNVERIFIED |
-| 29 | QBE-035 | B | QBE-002 | Quote generation with scope and price version | lib/onboarding/*; new-engagement; preflight; client-secrets | extend | UNVERIFIED |
+| 29 | QBE-035 | B | QBE-002 | Quote generation with scope and price version | lib/onboarding/*; new-engagement; preflight; client-secrets | extend | PARTIAL_FIXTURE |
 | 30 | QBE-036 | B | QBE-035 | Order state machine and cancellation/refund policy | lib/onboarding/*; new-engagement; preflight; client-secrets | extend | UNVERIFIED |
-| 31 | ECJA-006 | B | QBE-036 | Order and payment | QBE order/onboarding + permission-guard | shared | UNVERIFIED |
+| 31 | ECJA-006 | B | QBE-036 | Order and payment | QBE order/onboarding + permission-guard | shared | PARTIAL_FIXTURE |
 | 32 | QBE-037 | B | QBE-036 | Hosted payment link adapter with manual bank-transfer fallback | lib/onboarding/*; new-engagement; preflight; client-secrets | extend | UNVERIFIED |
-| 33 | QBE-038 | B | QBE-037 | Signed webhook verification, replay protection and idempotency | lib/onboarding/*; new-engagement; preflight; client-secrets | extend | UNVERIFIED |
+| 33 | QBE-038 | B | QBE-037 | Signed webhook verification, replay protection and idempotency | lib/onboarding/*; new-engagement; preflight; client-secrets | extend | PARTIAL_FIXTURE |
 | 34 | QBE-039 | B | QBE-036 | Invoice and tax metadata export; accountant approval gate | lib/onboarding/*; new-engagement; preflight; client-secrets | extend | UNVERIFIED |
 | 35 | QBE-040 | B | APQA-002 | Customer identity and domain authority verification | lib/onboarding/*; new-engagement; preflight; client-secrets | extend | UNVERIFIED |
 | 36 | QBE-041 | B | APQA-003 | Scope questionnaire and staging/production permissions | lib/onboarding/*; new-engagement; preflight; client-secrets | extend | UNVERIFIED |
@@ -93,7 +95,7 @@ Each ID occurs once in this table; source disposition is historical, not integra
 | 62 | APQA-013 | C | APQA-005 | API read policy | prod-guard currently forbids cart/checkout writes/routes | new gated profile | UNVERIFIED |
 | 63 | APQA-019 | C | APQA-006 | Coverage compiler | report-contract; RIE canonical ledger | shared | UNVERIFIED |
 | 64 | QBE-048 | C | QBE-003 | Queue with per-tenant limits, retries and kill switch | Playwright; api-contract; prod-guard; money-check; evidence | extend | UNVERIFIED |
-| 65 | QBE-053 | C | APQA-003 | Sandbox-only payment and CRM tests unless separately authorized | Playwright; api-contract; prod-guard; money-check; evidence | extend | UNVERIFIED |
+| 65 | QBE-053 | C | APQA-003 | Sandbox-only payment and CRM tests unless separately authorized | Playwright; api-contract; prod-guard; money-check; evidence | extend | PARTIAL_FIXTURE |
 | 66 | UEA-014 | C | UEA-003 | Read-only discovery | discover-site (legacy); semantic engine not verified | new/extend | UNVERIFIED |
 | 67 | UEA-015 | C | UEA-010 | Journey planner | discover-site (legacy); semantic engine not verified | new/extend | UNVERIFIED |
 | 68 | ECJA-009 | C | UEA-015 | Journey planner | UEA/APQA + existing Playwright | shared | UNVERIFIED |
@@ -157,17 +159,17 @@ Each ID occurs once in this table; source disposition is historical, not integra
 | 126 | RIE-031 | D | RIE-004 | Approval gate | assisted-triage; client-report; report-contract | extend | UNVERIFIED |
 | 127 | QBE-056 | D | RIE-031 | Human approval of findings and screenshot publication | client-report; report-contract; report-evidence; compare-runs | extend | UNVERIFIED |
 | 128 | RIE-030 | D | RIE-031 | Review desk | assisted-triage; client-report; report-contract | extend | UNVERIFIED |
-| 129 | RIE-032 | D | RIE-031 | Atomic export | assisted-triage; client-report; report-contract | extend | UNVERIFIED |
-| 130 | QBE-055 | D | RIE-032 | Reuse atomic client-report exporter and SHA-256 receipt | client-report; report-contract; report-evidence; compare-runs | extend | UNVERIFIED |
+| 129 | RIE-032 | D | RIE-031 | Atomic export | assisted-triage; client-report; report-contract | extend | PARTIAL_FIXTURE |
+| 130 | QBE-055 | D | RIE-032 | Reuse atomic client-report exporter and SHA-256 receipt | client-report; report-contract; report-evidence; compare-runs | extend | PARTIAL_FIXTURE |
 | 131 | RIE-033 | D | RIE-032 | Receipt v2 | assisted-triage; client-report; report-contract | extend | UNVERIFIED |
-| 132 | QBE-057 | D | RIE-033 | Private delivery and receipt acknowledgement | client-report; report-contract; report-evidence; compare-runs | extend | UNVERIFIED |
+| 132 | QBE-057 | D | RIE-033 | Private delivery and receipt acknowledgement | client-report; report-contract; report-evidence; compare-runs | extend | PARTIAL_FIXTURE |
 | 133 | RIE-034 | D | RIE-005 | Persistent history | report-evidence archiveRun; compare-runs; VERIFIED_RETESTS | extend | UNVERIFIED |
 | 134 | RIE-035 | D | RIE-034 | Retest request | report-evidence archiveRun; compare-runs; VERIFIED_RETESTS | extend | UNVERIFIED |
 | 135 | RIE-036 | D | RIE-034 | Retest comparison | report-evidence archiveRun; compare-runs; VERIFIED_RETESTS | extend | UNVERIFIED |
 | 136 | ECJA-017 | D | RIE-036 | Retest | RIE + report-contract/report-evidence | shared | UNVERIFIED |
 | 137 | QBE-058 | D | RIE-036 | Retest workflow with baseline comparison | client-report; report-contract; report-evidence; compare-runs | extend | UNVERIFIED |
 | 138 | RIE-037 | D | RIE-036 | Retest report | report-evidence archiveRun; compare-runs; VERIFIED_RETESTS | extend | UNVERIFIED |
-| 139 | RIE-038 | D | RIE-033 | Delivery idempotency | report-evidence archiveRun; compare-runs; VERIFIED_RETESTS | extend | UNVERIFIED |
+| 139 | RIE-038 | D | RIE-033 | Delivery idempotency | report-evidence archiveRun; compare-runs; VERIFIED_RETESTS | extend | PARTIAL_FIXTURE |
 | 140 | ECJA-016 | D | RIE-038 | Delivery | RIE + report-contract/report-evidence | shared | UNVERIFIED |
 | 141 | RIE-040 | D | RIE-028 | Benchmark | REPORT-TB024–030; TB066–068; pilot protocol | extend/real gate | UNVERIFIED |
 | 142 | APQA-023 | E | APQA-022 | Real pilot | gate-runner; pilot protocol; service-kpi | extend/real gate | UNVERIFIED |
