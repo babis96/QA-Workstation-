@@ -8,7 +8,7 @@ import {createShop,shopThemes} from '../fixtures/phase-eh-shops.mjs';
 import {discoverFixture,resolveReadSelector,applyCookieDecision} from '../lib/phase-eh-discovery.mjs';
 import {withReservedRunner} from '../lib/qbe-reserved-runner.mjs';
 import {chromium} from 'playwright';
-import {auditFixture,executeFixtureOrder,dashboardSnapshot,stageDelivery,publishDelivery,runRetest} from '../lib/phase-eh-service.mjs';
+import {auditFixture,prepareFixtureOrder,executeFixtureOrder,dashboardSnapshot,stageDelivery,publishDelivery,runRetest} from '../lib/phase-eh-service.mjs';
 import {checkDeliveryVisual} from '../lib/phase-eh-visual.mjs';
 import storeModule from '../lib/qbe-store.cjs';
 import delivery from '../lib/qbe-delivery.cjs';
@@ -17,6 +17,15 @@ const executablePath=process.env.QA_EH_CHROMIUM||undefined;
 const cases=[{id:'cart',path:'/cart',selector:'#total',business:{expected:{totalMinor:2400,stock:5},
  uiSelectors:{totalMinor:'#total',stock:'#stock'},apiPath:'/api/quote'}}];
 let root,shop,store,audit,stage,output,oldPolicy;
+// Explicit synthetic reviewer used only by the fixture tests.
+async function reviewFixture(args){
+ const review=await prepareFixtureOrder(args);
+ for(const exception of store.pendingOnboardingExceptions(args.scope))
+  store.resolveOnboardingException(args.scope,exception.index,'fixture_reviewer');
+ assert.equal(store.approveFixtureExecution(args.scope,review.authorizationDigest,'fixture_reviewer'),true);
+ return review;
+}
+
 function policy(currentScope=scope){
  const f=path.join(root,'policy.json');
  fs.writeFileSync(f,JSON.stringify({scope:currentScope,storePath:path.join(root,'state.sqlite'),
@@ -65,11 +74,12 @@ test('F-08 ten controlled storefronts are discovered without per-shop code chang
 test('H-03 Chromium Firefox and WebKit execute scoped UI and API checks',{timeout:300000},async()=>{
  const permission={status:'ACTIVE',expiresAt:new Date(Date.now()+300000).toISOString(),
   allowedOrigins:[new URL(shop.url).origin],scope,maxPages:10};
- const result=await executeFixtureOrder({store,target:shop.url,scope,permission,
-  executablePaths:executablePath?{chromium:executablePath}:{},
-  cases});
- audit=result.audit;assert.equal(result.onboarding.state,'operator_review_required');
- assert.equal(store.getOnboardingResult(scope).state,'operator_review_required');
+ const args={store,target:shop.url,scope,permission,executablePaths:executablePath?{chromium:executablePath}:{},cases};
+ await assert.rejects(executeFixtureOrder(args),/approval_required/);
+ await reviewFixture(args);
+ const result=await executeFixtureOrder(args);
+ audit=result.audit;assert.equal(result.onboarding.state,'fixture_execution_approved');
+ assert.equal(store.getOnboardingResult(scope).state,'fixture_execution_approved');
  assert.equal(audit.complete,true);assert.equal(audit.results.length,3);
  assert.deepEqual(audit.results.map(r=>r.engine),['chromium','firefox','webkit']);
  assert.ok(audit.results.every(r=>r.status==='unexpected'&&r.findings.length===2&&r.findings.every(f=>f.confirmed)));
@@ -116,8 +126,9 @@ test('H-07 private delivery publishes atomically and completes 20 synthetic orde
    assert.equal(store.applyFixturePayment(order,raw,createHmac('sha256',key).update(raw).digest('hex'),key),true);
    const permission={status:'ACTIVE',expiresAt:new Date(Date.now()+300000).toISOString(),
     allowedOrigins:[new URL(shop.url).origin],scope:order,maxPages:10};
-   const result=await executeFixtureOrder({store,target:shop.url,scope:order,permission,cases,
-    executablePaths:executablePath?{chromium:executablePath}:{}});
+   const args={store,target:shop.url,scope:order,permission,cases,executablePaths:executablePath?{chromium:executablePath}:{}};
+   await reviewFixture(args);
+   const result=await executeFixtureOrder(args);
    assert.ok(result.audit.results.every(r=>r.status==='expected'));
    const packageInfo=await stageDelivery(result.audit,{directory:path.join(root,'pilot_'+suffix+'.pending'),
     site:'Controlled shop',executablePath});
@@ -139,6 +150,7 @@ test('H-08 one scoped retest checks fixes after approved delivery',{timeout:3000
   permission:{status:'ACTIVE',expiresAt:new Date(Date.now()+300000).toISOString(),
    allowedOrigins:[new URL(shop.url).origin],scope:nextScope,maxPages:10},
   executablePaths:executablePath?{chromium:executablePath}:{}};
+ await reviewFixture({store,target:shop.url,scope:nextScope,permission:args.permission,cases,executablePaths:args.executablePaths});
  const result=await runRetest(args);
  assert.ok(result.comparison.every(r=>r.status==='resolved'));
  assert.ok(result.audit.results.every(r=>r.status==='expected'));

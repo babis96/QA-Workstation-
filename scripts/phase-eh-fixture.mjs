@@ -1,17 +1,29 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import {executeFixtureOrder,stageDelivery,publishDelivery,runRetest} from '../lib/phase-eh-service.mjs';
+import {prepareFixtureOrder,executeFixtureOrder,stageDelivery,publishDelivery,runRetest} from '../lib/phase-eh-service.mjs';
 import storeModule from '../lib/qbe-store.cjs';
 import delivery from '../lib/qbe-delivery.cjs';
 import privatePath from '../lib/qbe-private-path.cjs';
-const [command,configPath,actor,expectedDigest]=process.argv.slice(2);
-if(!['stage','approve','publish','retest'].includes(command)||!configPath)throw Error('Usage: phase-eh-fixture.mjs stage|approve|publish|retest PRIVATE_CONFIG [ACTOR SHA256]');
+const [command,configPath,actor,expectedDigest,index]=process.argv.slice(2);
+if(!['prepare','resolve-run','approve-run','revoke-run','stage','approve','publish','retest'].includes(command)||!configPath)throw Error('Usage: phase-eh-fixture.mjs prepare|resolve-run|approve-run|revoke-run|stage|approve|publish|retest PRIVATE_CONFIG [ACTOR SHA256 INDEX]');
 const config=JSON.parse(fs.readFileSync(privatePath.assertPrivatePath(configPath),'utf8'));
 const policy=JSON.parse(fs.readFileSync(privatePath.assertPrivatePath(process.env.QBE_LOCAL_POLICY),'utf8'));
 const store=storeModule.openStore(policy.storePath);
 const progress=p=>console.log(p.engine+' '+p.caseId+' '+p.percent+'%');
 try{
- if(command==='stage'){
+ if(command==='prepare'){
+  const review=await prepareFixtureOrder({store,target:config.target,scope:config.scope,permission:config.permission,cases:config.cases});
+  console.log(JSON.stringify({state:review.state,digest:review.authorizationDigest,exceptions:review.exceptions}));
+ }else if(command==='resolve-run'||command==='approve-run'){
+  const review=store.getOnboardingResult(config.scope);
+  if(!actor||!review||expectedDigest!==review.authorizationDigest)throw Error('EXPLICIT_REVIEW_AND_MATCHING_DIGEST_REQUIRED');
+  if(command==='resolve-run'){
+   if(!/^\d+$/.test(index||''))throw Error('EXCEPTION_INDEX_REQUIRED');
+   console.log(JSON.stringify({resolved:store.resolveOnboardingException(config.scope,Number(index),actor)}));
+  }else console.log(JSON.stringify({approved:store.approveFixtureExecution(config.scope,expectedDigest,actor)}));
+ }else if(command==='revoke-run'){
+  console.log(JSON.stringify({revoked:store.revokeFixtureExecution(config.scope)}));
+ }else if(command==='stage'){
   const {audit,onboarding}=await executeFixtureOrder({store,target:config.target,scope:config.scope,
    permission:config.permission,cases:config.cases,onProgress:progress});
   const result=await stageDelivery(audit,{directory:config.pending,site:config.site});

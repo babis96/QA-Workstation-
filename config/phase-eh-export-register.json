@@ -128,7 +128,7 @@
   },
   {
     "path": "lib/phase-eh-service.mjs",
-    "sha256": "38f694b646dfdd0e3671418f43e9046217c80fcc5c8316d9638d70dc88bc02dc",
+    "sha256": "decbbf99fe11211b4cfdb033c5ec60f70c44a4e02f69fc80bda1e4d1847d4ca6",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -871,6 +871,21 @@
     },
     "findings": [
       "SCOPE_BINDING_UNCONFIRMED",
+      "PRIVACY_REVIEW_REQUIRED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/verify-product-gates.mjs",
+    "sha256": "6856ca47acac3d443a37858cbab56f4f592ce1388d1d48398c46373f8cdf24dd",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": false,
+      "approval": false
+    },
+    "findings": [
       "PRIVACY_REVIEW_REQUIRED",
       "APPROVAL_BINDING_UNCONFIRMED"
     ],

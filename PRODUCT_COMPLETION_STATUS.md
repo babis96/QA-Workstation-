@@ -1,6 +1,6 @@
 # Product completion status
 
-The roadmap contains 92 non-overlapping FIX checkpoints across eight groups. The 53 J–U packages, 200 requirements and 121 cases are separate views of the work, not additional completed checkpoints.
+The roadmap contains 92 non-overlapping FIX checkpoints across eight groups. The 53 I–U packages, 200 requirements and 121 cases are separate views of the work, not additional completed checkpoints.
 
 | Checkpoint | Status | Evidence |
 |---|---|---|
@@ -9,11 +9,33 @@ The roadmap contains 92 non-overlapping FIX checkpoints across eight groups. The
 | FIX-001-03 | PARTIAL | Source-specific legacy references retained. Semantic equivalence across namespaces remains unverified. |
 | FIX-001-04 | PARTIAL | All 200 canonical rows and planning mappings enumerated. Acceptance evidence is still required per row. |
 | FIX-001-05 | PARTIAL | Six specification tables reconciled against 121 IDs. Direct reusable runner and assertion evidence remains unverified. |
+| FIX-004-01 | VERIFIED | Runtime planner joins six specification tables by unique ID, enforces source and title consistency, rejects malformed or missing rows. Positive and adversarial tests in tests/ecja-specifications.test.mjs. |
 
-All other FIX checkpoints remain open. No release, live customer execution or commercial readiness is certified.
+Additional partial work remains open
+
+| Checkpoint | Implemented scope | Remaining |
+|---|---|---|
+| FIX-002-04/05 | Structured header, encoded key, URL and contact-data scrubbing; targeted tests. | Every legacy output, unknown fields, traces, PDFs and real screenshots still require independent review. |
+| FIX-002-06/07 | Fixture screenshot bytes authenticated in-process and bound to tenant, order, run, scope revision, case, browser, viewport and finding. Staging rejects tampering and missing captures. | Other evidence types, durable trust across restart and every legacy exporter remain open. |
+| FIX-002-08 | Fixture browser requests check stop/revocation. | Cross-process restart and cancellation of all execution paths remain open. |
+| FIX-002-09 | Pinned mandatory local suite manifest and separate verifier process reject missing, skipped, duplicate and failed results. | Full historical suite and dashboard/CLI integration remain open. |
+| FIX-003-08/09 | Fixture preflight and explicit stored approval, scoped digest, atomic grant and revocation. Direct fixture audit requires the grant. | Real representative authentication, domain control and production activation remain open. |
+
+No release, live customer execution or commercial readiness is certified. The verified count is 2/92 (2.17%).
 
 ## Reproduce the inventory
 
 Run `python3 scripts/audit-product-trace.py --check` and `python3 -m unittest discover -s tests/python -v`. The candidate commit must exist in the local Git object database. For historical source-tree checks, fetch the exact commits listed in the baseline from the repository, then add `--verify-sources`. The script never fetches or writes to GitHub. `--write` regenerates the planning index from the pinned candidate.
 
 Text references and historical planning mappings do not prove execution. The index deliberately marks all cases UNVERIFIED. Changes to the candidate require a new pinned baseline and regenerated index.
+
+
+## Local fixture gate verification
+
+Run `node scripts/product-gate-inputs.mjs` to display the manifest and source hashes. Retain independently reviewed hashes, then run `node scripts/verify-product-gates.mjs MANIFEST_SHA SOURCE_SHA /absolute/new/output`. The verifier runs each listed suite itself and rejects missing, duplicate, skipped, cancelled or failed results. Browser suites require the Playwright engines and PDF tools. For an alternate Chromium executable set `QA_EH_CHROMIUM`. The output directory must be new.
+
+This gate covers the named local fixture suites only. The supplied hashes need independent review to serve as trust anchors. It does not certify external infrastructure or customer authorization.
+
+## Fixture approval workflow
+
+The fixture CLI supports `prepare`, `resolve-run`, `approve-run`, `revoke-run`, `stage`, `approve`, `publish` and `retest`. Prepare returns a digest and open exceptions. Resolve each exception with its index and the reviewed digest, then explicitly approve the same digest. Stage refuses unapproved or revoked scopes. Retests need a separately prepared and approved run with its own reservation policy. Actor labels are local fixture labels, not authenticated identities. Live execution remains disabled.

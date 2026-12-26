@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "scope": "local-fixture-increment",
+  "suites": [
+    {
+      "file": "tests/phase-eh.test.mjs",
+      "requiredNames": [
+        "E-01 pinned checkpoint and all 33 decision identifiers",
+        "E-02 private trace and public metadata have separate boundaries",
+        "E-03 binary evidence requires matching tenant, order and run",
+        "E-04 legacy export inventory detects changes and public schema rejects extra fields",
+        "E-05 skipped, todo, duplicate and missing mandatory gates cannot pass",
+        "E-06 independent receipt verification detects output and source tampering",
+        "F-01 detect platform from observed signals and preserve ambiguity",
+        "F-02 discovery graph bounds scope and rejects external links",
+        "F-03 plans derive from observed capabilities and approved oracles",
+        "F-04 selector alternatives are bounded and ambiguous candidates cannot authorize actions",
+        "F-05 missing prerequisites and oracles remain visible in generated plans",
+        "F-06 locale and cookie handling require consent review",
+        "F-07 recovery excludes completed pages and bounds retry queue",
+        "G-01 quantities and integer minor units preserve totals",
+        "G-02 coupons and discount bounds are enforced",
+        "G-03 tax rounding and shipping tax use explicit policies",
+        "G-04 shipping boundaries cover below, at and above threshold",
+        "G-05 UI and API discrepancies are attributed independently",
+        "G-06 stock and quantity mismatches remain distinct",
+        "G-07 duplicate orders and refund limits are detected without real payments",
+        "G-08 replay requires distinct captures and matching scope",
+        "G-09 seeded benchmark measures recall and precision with healthy controls",
+        "G-10 impact avoids claiming a charge or severity without evidence",
+        "H-01 onboarding validates scope and keeps live execution disabled",
+        "H-02 permissions expire and deny other tenants and write actions"
+      ]
+    },
+    {
+      "file": "tests/phase-eh-browser.test.mjs",
+      "requiredNames": [
+        "F-08 ten controlled storefronts are discovered without per-shop code changes",
+        "H-03 Chromium Firefox and WebKit execute scoped UI and API checks",
+        "H-04 dashboard reports measured progress and browser attribution",
+        "H-05 bilingual PDF and screenshot package is staged privately",
+        "H-06 publication requires approval bound to the exact package",
+        "H-07 private delivery publishes atomically and completes 20 synthetic orders",
+        "H-08 one scoped retest checks fixes after approved delivery",
+        "E-07 actual EL and EN PDFs pass physical page, font and raster checks"
+      ]
+    },
+    {
+      "file": "scripts/check-phase-b-d.integration.test.mjs",
+      "requiredNames": [
+        "Phase B-C permission and production policies fail closed on invalid budgets and scope",
+        "Phase D privacy inspection scans nested exports and permits explicit redaction markers",
+        "Phase B-D fixture flow binds quote, guarded execution and approved delivery to one scope"
+      ]
+    },
+    {
+      "file": "tests/scoped-evidence.test.mjs",
+      "requiredNames": [
+        "captures bind scope, revision, case, browser, viewport, finding and bytes",
+        "tampering with bytes, metadata or signature is rejected"
+      ]
+    },
+    {
+      "file": "tests/privacy-boundary.test.mjs",
+      "requiredNames": [
+        "nested header names, encoded keys, personal data and unknown URL parameters are removed",
+        "text redacts tokens, credentials and private contact data"
+      ]
+    },
+    {
+      "file": "tests/fixture-authorization.test.mjs",
+      "requiredNames": [
+        "direct execution requires a stored, matching, non-revoked approval"
+      ]
+    },
+    {
+      "file": "tests/shared-browser-budget.test.mjs",
+      "requiredNames": [
+        "request and byte budgets are shared across browser contexts",
+        "revocation and elapsed time block requests before fetch"
+      ]
+    },
+    {
+      "file": "tests/product-gate-verifier.test.mjs",
+      "requiredNames": [
+        "mandatory verifier rejects missing, duplicate, skipped and forged summaries"
+      ]
+    },
+    {
+      "file": "tests/ecja-specifications.test.mjs",
+      "requiredNames": [
+        "six specification tables join by unique ID independent of row order",
+        "missing, duplicate, mismatched and malformed specification rows are rejected"
+      ]
+    },
+    {
+      "file": "scripts/check-competitive-ecja-plan.test.mjs",
+      "requiredNames": [
+        "normative catalog retained and discovery cannot manufacture execution coverage"
+      ]
+    }
+  ]
+}

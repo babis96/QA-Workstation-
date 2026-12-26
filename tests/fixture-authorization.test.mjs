@@ -1,0 +1,33 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import storeModule from '../lib/qbe-store.cjs';
+import {executeFixtureOrder,auditFixture} from '../lib/phase-eh-service.mjs';
+test('direct execution requires a stored, matching, non-revoked approval',async t=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'qa-grant-'));
+ const store=storeModule.openStore(path.join(dir,'state.sqlite'));
+ const scope={tenantId:'tenant_a',orderId:'order_a',runId:'run_a'};
+ const policy=path.join(dir,'policy.json'),old=process.env.QBE_LOCAL_POLICY;
+ fs.writeFileSync(policy,JSON.stringify({scope}),{mode:0o600});process.env.QBE_LOCAL_POLICY=policy;
+ t.after(()=>{store.close();fs.rmSync(dir,{recursive:true,force:true});if(old===undefined)delete process.env.QBE_LOCAL_POLICY;else process.env.QBE_LOCAL_POLICY=old;});
+ const digest='a'.repeat(64),args={store,scope,target:'http://127.0.0.1:12345/',permission:{status:'ACTIVE'},cases:[{id:'cart',path:'/cart',selector:'#total'}]};
+ await assert.rejects(executeFixtureOrder(args),/approval_required/);
+ await assert.rejects(auditFixture(args),/approval_required/);
+ assert.throws(()=>store.approveFixtureExecution(scope,digest,'reviewer'),/review_required/);
+ store.saveOnboardingResult(scope,{state:'operator_review_required',liveAuthorized:false,executionAuthorized:false,
+  authorizationDigest:digest,preflightVerified:true,exceptions:[{code:'review',status:'open'}]});
+ assert.throws(()=>store.approveFixtureExecution(scope,digest,'reviewer'),/exceptions_open/);
+ store.resolveOnboardingException(scope,0,'reviewer');
+ assert.equal(store.approveFixtureExecution(scope,digest,'reviewer'),true);
+ assert.equal(store.requireFixtureExecution(scope,digest),true);
+ assert.equal(store.getOnboardingResult(scope).state,'fixture_execution_approved');
+ assert.throws(()=>store.requireFixtureExecution({...scope,tenantId:'other'},digest),/approval_required/);
+ assert.throws(()=>store.requireFixtureExecution(scope,'b'.repeat(64)),/approval_required/);
+ store.setExecutionStop(true);assert.throws(()=>store.requireFixtureExecution(scope,digest),/stopped/);
+ store.setExecutionStop(false);assert.equal(store.revokeFixtureExecution(scope),true);
+ assert.equal(store.getOnboardingResult(scope).state,'fixture_execution_revoked');
+ assert.throws(()=>store.requireFixtureExecution(scope,digest),/approval_required/);
+ assert.throws(()=>store.approveFixtureExecution(scope,digest,'reviewer'),/collision/);
+});
