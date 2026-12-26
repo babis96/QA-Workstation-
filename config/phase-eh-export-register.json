@@ -688,6 +688,20 @@
     "disposition": "internal-review-required"
   },
   {
+    "path": "scripts/qbe-intake-serve.cjs",
+    "sha256": "f30300fb4e814e8aa7112c6b284e8cf7361ddebd1ba971aa068e9dd6307f4a06",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
     "path": "scripts/record-manual-qa.mjs",
     "sha256": "c0be8772791e840ee8ec3697a86529045bb1f4ccf6d1e6b218aecec2ec44263f",
     "assessment": "static",

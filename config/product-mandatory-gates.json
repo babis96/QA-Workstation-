@@ -188,6 +188,14 @@
         "draft revisions persist per tenant and stale updates cannot overwrite",
         "signed consent expires or revokes and a changed scope requires new approval"
       ]
+    },
+    {
+      "file": "tests/qbe-intake-server.test.mjs",
+      "requiredNames": [
+        "intake HTTP rejects unauthorized origins, missing sessions and stale revisions",
+        "intake browser saves and resumes a localized draft without starting an audit",
+        "intake HTTP accepts only scoped signed evidence and records revocation"
+      ]
     }
   ]
 }

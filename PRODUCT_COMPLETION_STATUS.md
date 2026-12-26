@@ -29,7 +29,7 @@ Additional partial work remains open
 | FIX-002-09 | Pinned mandatory local suite manifest and separate verifier process reject missing, skipped, duplicate and failed results. | Protected CI execution and complete historical coverage remain open. |
 | FIX-003-08/09 | Fixture preflight and explicit stored approval, scoped digest, atomic grant and revocation. Direct fixture audit requires the grant. | Real representative authentication, domain control and production activation remain open. |
 
-No release, live customer execution or commercial readiness is certified. The verified count is 17/92 (18.48%).
+No release, live customer execution or commercial readiness is certified. The verified count is 18/92 (19.57%).
 
 ## Finding evidence
 
@@ -55,7 +55,7 @@ Limits apply to guarded local fixture execution.
 | FIX-005-06 | VERIFIED | Fixture business rules resolve to separately pinned contracts. Approval binds the contract digest. Empty, unknown or mismatched expectations and incomplete UI/API observations cannot pass. |
 | FIX-005-08 | VERIFIED | Product failure, runner error, access blockage and incomplete data have distinct outcomes. Non-applicability requires signed scoped review of actual source bytes and is counted separately from passes. |
 
-The verified count is 17/92 (18.48%). Oracle contracts cover only the controlled fixture cases.
+The verified count is 18/92 (19.57%). Oracle contracts cover only the controlled fixture cases.
 
 ## Browser and viewport matrix
 
@@ -113,4 +113,10 @@ FIX-003-04 stores scoped consent, its expiry and the delivery target, supports r
 
 The draft command is `node scripts/qbe-intake-draft.mjs ABS_DATABASE ABS_PRIVATE_INPUT_JSON`. The JSON contains `scope`, `details` and an optional `expectedRevision`. Both files must be outside the Git worktree. Drafts derive scope counts from explicit URL, SKU and journey lists. They do not start traffic or enable a sale.
 
-Consent verification requires an independently provisioned private `QBE_INTAKE_TRUST_PATH` file with domain-verifier and authorized-representative Ed25519 public keys. Tests use synthetic keys and evidence. A real authenticated client form, independently verified domain control and binding to the execution workflow remain open.
+Consent verification requires an independently provisioned private `QBE_INTAKE_TRUST_PATH` file with domain-verifier and authorized-representative Ed25519 public keys. Tests use synthetic keys and evidence. A loopback capability-scoped bilingual form now supports draft resume and signed acceptance and revocation. Independently verified domain control, external identity provisioning and binding to authorized execution remain open.
+
+## Local intake form and accepted order plan
+
+Run `node scripts/qbe-intake-serve.cjs ABS_DATABASE ABS_PRIVATE_SCOPE_JSON ABS_NEW_LINK_FILE` for a loopback-only session. The private link expires after one hour and is removed on clean shutdown. The scope JSON contains a `scope` object with tenantId, orderId and runId. Treat the link as a credential. The form supports Greek and English, resumes drafts and previews the exact quote before signed acceptance. It never starts an audit.
+
+`node scripts/qbe-intake-plan.cjs ABS_DATABASE ABS_PRIVATE_REQUEST_JSON` returns the accepted order scope and deadline for a request containing `scope` and `digest`. Revoked, expired and changed scopes are rejected. The plan does not authorize execution. The session token grants access to the local form only. It does not establish a representative's identity or domain control. External trusted signing and independent verification are still required.

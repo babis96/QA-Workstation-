@@ -16,7 +16,8 @@
     "FIX-005-08": "certifications/PRODUCT-INCREMENT-011.md",
     "FIX-006-04": "certifications/PRODUCT-INCREMENT-006.md",
     "FIX-006-05": "certifications/PRODUCT-INCREMENT-006.md",
-    "FIX-003-04": "tests/qbe-intake-draft.test.mjs"
+    "FIX-003-04": "tests/qbe-intake-draft.test.mjs",
+    "FIX-003-02": "tests/qbe-intake-server.test.mjs"
   },
   "partial": {
     "FIX-001-02": {
@@ -72,12 +73,8 @@
       "remaining": "Fixture rejects staging and production. Separate authorized adapters remain."
     },
     "FIX-003-01": {
-      "evidence": "tests/qbe-intake-draft.test.mjs",
-      "remaining": "Draft quote is derived from exact intake lists. The execution workflow still needs binding to an accepted order."
-    },
-    "FIX-003-02": {
-      "evidence": "tests/qbe-intake-draft.test.mjs",
-      "remaining": "Draft quotes show exact scope, exclusions, price and target start condition. Authenticated client form remains."
+      "evidence": "tests/qbe-intake-server.test.mjs",
+      "remaining": "Scoped form, quote and accepted order plan use actual lists. Binding the plan to authorized execution remains."
     },
     "FIX-003-03": {
       "evidence": "tests/qbe-intake-draft.test.mjs",
@@ -116,11 +113,11 @@
     },
     "K-01": {
       "status": "PARTIAL",
-      "reason": "Draft quote contract exists. Real intake scope binding and commercial approval remain."
+      "reason": "Scoped intake form, draft, signed consent and accepted plan exist. Execution binding and commercial approval remain."
     },
     "K-02": {
       "status": "PARTIAL",
-      "reason": "Fixture preflight exists. Representative and domain verification remain."
+      "reason": "Local capability-scoped bilingual form, persistence and signed attestations exist. External identity and independent domain verification remain."
     },
     "K-03": {
       "status": "PARTIAL",

@@ -60,6 +60,10 @@ test('signed consent expires or revokes and a changed scope requires new approva
  const expired=signed({...p.representative.payload,issuedAt:Date.now()-2000,expiresAt:Date.now()-1000},rep);
  assert.throws(()=>store.acceptIntake(scope,{...p,representative:expired}),/SCOPE_INVALID/);
  const accepted=store.acceptIntake(scope,p);assert.ok(accepted.dueAt);assert.equal(store.requireIntakeConsent(scope,draft.digest).revision,1);
+ const plan=store.planAcceptedIntake(scope,draft.digest);
+ assert.deepEqual(plan.urls,details.urls);assert.equal(plan.scope.orderId,scope.orderId);
+ assert.equal(plan.quote.scope.urls,1);assert.equal(plan.executionAuthorized,false);assert.equal(plan.dueAt,accepted.dueAt);
+ assert.throws(()=>store.planAcceptedIntake(scope,'wrong'),/CONSENT_REQUIRED/);
  const clock=t.mock.method(Date,'now',()=>accepted.expiresAt);
  assert.throws(()=>store.requireIntakeConsent(scope,draft.digest),/CONSENT_REQUIRED/);clock.mock.restore();
  const reopen=storeModule.openStore(path.join(dir,'state.sqlite'));

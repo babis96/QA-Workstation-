@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA Workstation · Intake</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#182338;font:16px/1.5 system-ui,sans-serif}
+main{max-width:760px;margin:2rem auto;padding:1.5rem;background:white;border-radius:12px}
+h1,h2{line-height:1.2}label{display:block;font-weight:600;margin-top:1rem}
+input,select,textarea,button{font:inherit}input,select,textarea{width:100%;padding:.55rem;border:1px solid #8793a7;border-radius:5px}
+textarea{min-height:5rem}button{padding:.65rem 1rem;margin-top:1rem;background:#1746a2;color:white;border:0;border-radius:6px;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f3f8;padding:1rem}
+.note{color:#46556e}#message{min-height:1.5em}section{border-top:1px solid #cbd2de;margin-top:1.5rem}
+</style>
+<script src="/qbe-intake.js" defer></script>
+</head>
+<body><main>
+<h1>QA Workstation</h1>
+<label for="displayLanguage" data-text="displayLanguage">Γλώσσα οθόνης</label>
+<select id="displayLanguage"><option value="el">Ελληνικά</option><option value="en">English</option></select>
+<h2 data-text="title">Στοιχεία ανάθεσης</h2>
+<p class="note" data-text="intro">Η αποθήκευση δεν ξεκινά έλεγχο. Κάθε αλλαγή απαιτεί νέα έγκριση.</p>
+<form id="intake">
+<label for="domain" data-text="domain">Domain</label><input id="domain" type="url" required placeholder="https://shop.example/">
+<label for="urls" data-text="urls">URLs, ένα ανά γραμμή (έως 30)</label><textarea id="urls" required></textarea>
+<label for="skus" data-text="skus">SKU, ένα ανά γραμμή (έως 5)</label><textarea id="skus" required></textarea>
+<label for="journeys" data-text="journeys">Διαδρομές, ένα ID ανά γραμμή (έως 3)</label><textarea id="journeys" required></textarea>
+<label for="language" data-text="language">Γλώσσα ελέγχου</label>
+<select id="language"><option value="el">Ελληνικά</option><option value="en">English</option></select>
+<label for="currency" data-text="currency">Νόμισμα</label><select id="currency"><option value="EUR">EUR</option></select>
+<label for="environment" data-text="environment">Περιβάλλον</label>
+<select id="environment"><option value="staging" data-text="staging">Staging</option><option value="local-fixture" data-text="local">Τοπικό δοκιμαστικό</option><option value="production" data-text="production">Παραγωγή</option></select>
+<label for="retests" data-text="retests">Επανέλεγχοι</label><select id="retests"><option value="0">0</option><option value="1">1</option></select>
+<label for="secretReference" data-text="secret">Αναφορά secret (προαιρετική)</label><input id="secretReference" placeholder="secret:demo" autocomplete="off">
+<button type="submit" id="save" data-text="save">Αποθήκευση προσχεδίου</button>
+</form>
+<section><h2 data-text="preview">Προεπισκόπηση προσφοράς</h2>
+<p class="note" data-text="terms">Προτεινόμενη τιμή €99. Στόχος παράδοσης 72 ώρες μετά την αποδοχή πλήρων στοιχείων και άδειας. Ένας επανέλεγχος εντός 30 ημερών εφόσον περιλαμβάνεται. Εξαιρούνται πραγματικές πληρωμές και παραγγελίες, penetration testing, πιστοποίηση συμμόρφωσης, διορθώσεις, απεριόριστες αναθεωρήσεις και εγγυήσεις βελτίωσης ή πλήθους ευρημάτων.</p>
+<pre id="quote" data-text="noDraft">Δεν υπάρχει ακόμη προσχέδιο.</pre>
+<label for="proof" data-text="proof">Υπογεγραμμένα αποδεικτικά JSON</label><input type="file" id="proof" accept="application/json,.json">
+<button id="accept" type="button" disabled data-text="accept">Υποβολή υπογεγραμμένης αποδοχής</button>
+<label for="revocation" data-text="revocation">Υπογεγραμμένη ανάκληση JSON</label><input type="file" id="revocation" accept="application/json,.json">
+<button id="revoke" type="button" disabled data-text="revoke">Υποβολή ανάκλησης</button>
+<p id="status" role="status"></p>
+</section>
+<p id="message" role="status" aria-live="polite"></p>
+</main></body></html>

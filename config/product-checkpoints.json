@@ -1,8 +1,8 @@
 {
   "version": 1,
   "checkpointCounts": {
-    "VERIFIED": 17,
-    "PARTIAL": 16,
+    "VERIFIED": 18,
+    "PARTIAL": 15,
     "OPEN": 52,
     "BLOCKED": 7
   },
@@ -116,15 +116,15 @@
       "id": "FIX-003-01",
       "description": "Σύνδεσε φόρμα πελάτη και παραγγελία με πραγματικά όρια ανάθεσης αντί της σταθερής contract.limits.",
       "status": "PARTIAL",
-      "evidence": "tests/qbe-intake-draft.test.mjs",
-      "remaining": "Draft quote is derived from exact intake lists. The execution workflow still needs binding to an accepted order."
+      "evidence": "tests/qbe-intake-server.test.mjs",
+      "remaining": "Scoped form, quote and accepted order plan use actual lists. Binding the plan to authorized execution remains."
     },
     {
       "id": "FIX-003-02",
       "description": "Δείξε την ακριβή κάλυψη, εξαιρέσεις, προθεσμία και τιμή πριν από αποδοχή. Απόρριψε 31ο URL και 6ο SKU.",
-      "status": "PARTIAL",
-      "evidence": "tests/qbe-intake-draft.test.mjs",
-      "remaining": "Draft quotes show exact scope, exclusions, price and target start condition. Authenticated client form remains."
+      "status": "VERIFIED",
+      "evidence": "tests/qbe-intake-server.test.mjs",
+      "remaining": ""
     },
     {
       "id": "FIX-003-03",
@@ -687,13 +687,13 @@
       "id": "K-01",
       "description": "Ένα προϊόν ECJA-099 με προτεινόμενη τιμή €99. Όρια ενός domain, γλώσσας, νομίσματος και περιβάλλοντος, έως 30 URLs, 5 SKU, 3 διαδρομές και 1 retest εντός 30 ημερών. Ο στόχος 72 ωρών αρχίζει μετά την αποδοχή πλήρων στοιχείων και άδειας. Καταγραφή αλλαγών εύρους και εξαιρέσεων πριν από χρέωση.",
       "status": "PARTIAL",
-      "reason": "Draft quote contract exists. Real intake scope binding and commercial approval remain."
+      "reason": "Scoped intake form, draft, signed consent and accepted plan exist. Execution binding and commercial approval remain."
     },
     {
       "id": "K-02",
       "description": "Φόρμα εισαγωγής EL/EN, αποθήκευση προόδου, λογαριασμός δοκιμών μέσω αναφοράς σε secret, ταυτότητα εκπροσώπου, έλεγχος domain και επιβεβαίωση εξουσίας. Μόνη η εισαγωγή URL δεν ξεκινά traffic. Έλεγχοι λήξης, ανάκλησης και άλλου domain.",
       "status": "PARTIAL",
-      "reason": "Fixture preflight exists. Representative and domain verification remain."
+      "reason": "Local capability-scoped bilingual form, persistence and signed attestations exist. External identity and independent domain verification remain."
     },
     {
       "id": "K-03",
