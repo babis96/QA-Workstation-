@@ -1,3 +1,4 @@
+import {orderScenarios,scenarioCase,scenarioResourceGrants} from '../fixtures/product-order-scenarios.mjs';
 import {confirmTestFixtureReview} from './helpers/fixture-review.mjs';
 import {fixtureResourceGrants} from '../fixtures/fixture-resource-grants.mjs';
 import test,{before,after} from 'node:test';
@@ -123,29 +124,42 @@ test('H-07 private delivery publishes atomically and completes 20 synthetic orde
  const started=Date.now();let completed=0;
  shop.setFault(false);
  try{
-  for(let i=1;i<=20;i++){
-   const suffix=String(i).padStart(2,'0'),order={tenantId:'tenant_a',orderId:'pilot_'+suffix,runId:'pilot_run_'+suffix};
-   policy(order);
-   assert.equal(store.createFixtureOrder(order),true);
-   store.advanceFixtureOrder(order,'reviewed');
-   const key='0123456789abcdef0123456789abcdef';
-   const raw=JSON.stringify({mode:'fixture',type:'fixture.payment',eventId:'pay_'+suffix,orderId:order.orderId,
-    timestamp:Date.now(),amountCents:9900,currency:'EUR'});
-   assert.equal(store.applyFixturePayment(order,raw,createHmac('sha256',key).update(raw).digest('hex'),key),true);
-   const permission={environment:'local-fixture',resourceGrants:fixtureResourceGrants('cart'),status:'ACTIVE',expiresAt:new Date(Date.now()+300000).toISOString(),
-    allowedOrigins:[new URL(shop.url).origin],scope:order,maxPages:10};
-   const args={store,target:shop.url,scope:order,permission,cases,executablePaths:executablePath?{chromium:executablePath}:{}};
-   await reviewFixture(args);
-   const result=await executeFixtureOrder(args);
-   assert.ok(result.audit.results.every(r=>r.status==='expected'));
-   const packageInfo=await stageDelivery(result.audit,{directory:path.join(root,'pilot_'+suffix+'.pending'),
-    site:'Controlled shop',executablePath});
-   store.approveDelivery(order,packageInfo.digest,'fixture_operator');
-   const published=publishDelivery({store,scope:order,pending:packageInfo.directory,
-    destination:path.join(root,'pilot_'+suffix+'.delivered'),scopeDigest:packageInfo.scopeDigest});
-   assert.equal(delivery.inspectPackage(published.destination),packageInfo.digest);
-   store.advanceFixtureOrder(order,'fixture-completed');
-   assert.equal(store.getFixturePaymentStatus(order).state,'fixture-completed');completed++;
+  for(const [index,scenario] of orderScenarios.entries()){
+   const suffix=String(index+1).padStart(2,'0'),order={tenantId:'tenant_a',orderId:'pilot_'+suffix,runId:'pilot_run_'+suffix};
+   const fixture=await createShop(scenario.theme,{fault:scenario.fault});
+   try{
+    policy(order);
+    assert.equal(store.createFixtureOrder(order),true);
+    store.advanceFixtureOrder(order,'reviewed');
+    const key='0123456789abcdef0123456789abcdef';
+    const raw=JSON.stringify({mode:'fixture',type:'fixture.payment',eventId:'pay_'+suffix,orderId:order.orderId,
+     timestamp:Date.now(),amountCents:9900,currency:'EUR'});
+    assert.equal(store.applyFixturePayment(order,raw,createHmac('sha256',key).update(raw).digest('hex'),key),true);
+    const permission={environment:'local-fixture',resourceGrants:scenarioResourceGrants(scenario.path),
+     status:'ACTIVE',expiresAt:new Date(Date.now()+300000).toISOString(),
+     allowedOrigins:[new URL(fixture.url).origin],scope:order,maxPages:10};
+    const args={store,target:fixture.url,scope:order,permission,cases:[scenarioCase(scenario)],
+     executablePaths:executablePath?{chromium:executablePath}:{}};
+    await reviewFixture(args);
+    const result=await executeFixtureOrder(args);
+    assert.equal(result.audit.complete,true,scenario.id);
+    for(const row of result.audit.results){
+     assert.equal(row.status,scenario.status,scenario.id+' '+row.engine);
+     assert.deepEqual(row.findings.map(f=>f.source+':'+f.field).sort(),[...scenario.findings].sort(),scenario.id);
+     assert.ok(row.findings.every(f=>f.confirmed),scenario.id);
+    }
+    const packageInfo=await stageDelivery(result.audit,{directory:path.join(root,'pilot_'+suffix+'.pending'),
+     site:'Controlled shop',executablePath});
+    store.approveDelivery(order,packageInfo.digest,'fixture_operator');
+    const published=publishDelivery({store,scope:order,pending:packageInfo.directory,
+     destination:path.join(root,'pilot_'+suffix+'.delivered'),scopeDigest:packageInfo.scopeDigest});
+    assert.equal(delivery.inspectPackage(published.destination),packageInfo.digest);
+    store.advanceFixtureOrder(order,'fixture-completed');
+    assert.equal(store.getFixturePaymentStatus(order).state,'fixture-completed');
+    t.diagnostic(JSON.stringify({scenario:scenario.id,expected:scenario.status,
+     actual:result.audit.results.map(r=>({engine:r.engine,status:r.status})),receipt:packageInfo.digest}));
+    completed++;
+   }finally{await fixture.close();}
   }
  }finally{policy(scope);shop.setFault(true);}
  assert.equal(completed,20);t.diagnostic('Synthetic orders '+completed+'/20, elapsed '+(Date.now()-started)+' ms; operator time unmeasured');

@@ -8,13 +8,18 @@ const themes=[
 export const shopThemes=themes.map(([,platform])=>platform);
 export async function createShop(index,{fault=false}={}){
  if(!themes[index])throw Error('INVALID_THEME');
+ if(fault!==true&&fault!==false&&(!fault||typeof fault!=='object'||
+  Object.entries(fault).some(([k,v])=>!['uiTotal','apiTotal','uiStock','apiStock'].includes(k)||!Number.isSafeInteger(v)||v<0)))
+  throw Error('INVALID_FIXTURE_FAULT');
  const [theme]=themes[index],hits=[];
+ const values=()=>({uiTotal:2400,apiTotal:2400,uiStock:5,apiStock:5,
+  ...(fault===true?{uiTotal:2398,apiTotal:2398}:fault&&typeof fault==='object'?fault:{})});
  const server=createServer((req,res)=>{
   hits.push({method:req.method,path:req.url});
   if(!['GET','HEAD'].includes(req.method)){res.writeHead(405);res.end();return;}
   if(req.url==='/api/quote'){
    res.writeHead(200,{'content-type':'application/json'});
-   res.end(JSON.stringify({totalMinor:fault?2398:2400,stock:5}));return;
+   res.end(JSON.stringify({totalMinor:values().apiTotal,stock:values().apiStock}));return;
   }
   if(!['/','/product','/cart','/checkout','/category'].includes(req.url)){res.writeHead(404);res.end();return;}
   const search=index%2?'<input name="s" type="search">':'<form><input type="search" name="q"></form>';
@@ -26,7 +31,7 @@ export async function createShop(index,{fault=false}={}){
    '<h1>Controlled shop '+index+'</h1>'+search+product+cart+
    '<select name="filter" data-filter><option>All</option></select><a data-checkout href="/checkout">Checkout</a>'+
    '<a href="/product">Product</a><a href="/category">Category</a><a href="https://example.invalid/blocked">External</a>'+
-   '<span id="total" data-value="'+(fault?2398:2400)+'">Total</span><span id="stock" data-value="5">Stock</span>'+banner+'</body></html>';
+   '<span id="total" data-value="'+values().uiTotal+'">Total</span><span id="stock" data-value="'+values().uiStock+'">Stock</span>'+banner+'</body></html>';
   res.writeHead(200,{'content-type':'text/html; charset=utf-8'});res.end(html);
  });
  await new Promise((ok,bad)=>{server.once('error',bad);server.listen(0,'127.0.0.1',ok)});

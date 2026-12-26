@@ -187,3 +187,12 @@ The selected run passed 100/111 named tests, 25/25 Python tests and 9/9 addition
 SQLite and delivery tests. Three browser suites were not run. Independent
 manifest approval, CI configuration and full browser verification remain
 outstanding. See certifications/PRODUCT-INCREMENT-026.md.
+
+## Distinct synthetic orders
+
+FIX-008-02 is partial. Twenty scenarios across ten themes and four routes
+now specify independent UI/API total and stock faults. Chromium reproduced
+the expected findings in all 20 scenarios. H-07 uses the same scenarios
+for the full order and private delivery flow, which still needs the actual
+three-browser environment. See certifications/PRODUCT-INCREMENT-027.md.
+The selected run passed 102/113 named tests and 25/25 Python tests.

@@ -132,6 +132,10 @@
     "FIX-007-33": {
       "evidence": "tests/fixture-retest-recovery.test.mjs",
       "remaining": "Real SIGKILL tests cover claim recovery, completed result replay and refusal to repeat a running job. Actual recipient receipt and the full H-08 browser flow remain unverified."
+    },
+    "FIX-008-02": {
+      "evidence": "tests/fixture-order-scenarios.test.mjs",
+      "remaining": "Twenty distinct synthetic storefront scenarios have local Chromium observation evidence. Full three-browser order, PDF and receipt execution and independent review remain required."
     }
   },
   "blocked": {

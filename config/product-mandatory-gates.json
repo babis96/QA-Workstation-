@@ -297,6 +297,13 @@
       "requiredNames": [
         "rendered fixture packages bind actual screenshot bytes to finding provenance"
       ]
+    },
+    {
+      "file": "tests/fixture-order-scenarios.test.mjs",
+      "requiredNames": [
+        "synthetic order catalog contains 20 distinct scoped scenarios",
+        "20 distinct storefront scenarios reproduce their expected browser findings"
+      ]
     }
   ]
 }

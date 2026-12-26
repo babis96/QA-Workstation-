@@ -96,3 +96,12 @@ checks the complete browser and viewport matrix, each finding's capture
 identity, scope and exported PNG bytes. Recreate older synthetic packages that
 lack this provenance before approval. An approved receipt digest remains
 necessary for publication.
+
+## Distinct synthetic order scenarios
+
+The catalog in fixtures/product-order-scenarios.mjs specifies 20 distinct
+scenarios and expected UI/API findings. Run
+node --test tests/fixture-order-scenarios.test.mjs for the Chromium observation
+check. H-07 in tests/phase-eh-browser.test.mjs runs the full synthetic order
+and private delivery flow with Chromium, Firefox and WebKit. Each completed
+order logs its expected result, browser outcomes and package digest.
