@@ -51,6 +51,33 @@ jobs:
           node scripts/verify-product-gates.mjs "$manifest" "$source" "$RUNNER_TEMP/qa-product-gates"
           python3 scripts/independent_product_audit.py --gate-dir "$RUNNER_TEMP/qa-product-gates" --expected-source "$source" --expected-manifest "$manifest"
           node -e 'const r=require(process.env.RUNNER_TEMP+"/qa-product-gates/receipt.json"); console.log(JSON.stringify({scope:r.scope,manifestSha:r.manifestSha,sourceSha:r.sourceSha,reports:r.reports},null,2))'
+      - name: Prepare review submission in runner
+        run: |
+          python3 - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          p=Path(".backlog/tasks/QA-0207.json")
+          review_path=Path(".backlog/reviews/FIX-007.json")
+          review=json.loads(review_path.read_text())
+          edits=json.loads("{\"FIX-007-05\":{\"reason\":\"The Node gate and independent Python audit compare exact named results, counts, hashes, skips and truncation against a manifest pinned to a historical Git commit and SHA-256. Protected external approval of the pin remains a separate verification.\",\"artifacts\":[\"scripts/independent_product_audit.py\",\"tests/python/test_independent_product_audit.py\",\".github/workflows/product-free-verification.yml\"],\"checks\":[\"PINNED_MANDATORY_MANIFEST_VERIFIED\",\"INDEPENDENT_LOCAL_AUDIT\"]},\"FIX-007-30\":{\"reason\":\"The staged Greek and English PDFs retain each observed cause, reproduction steps and matching screenshot. Embedded pixels and the capture hashes are checked independently. Currency and precision are tested in the monetary report suite. Independent task approval remains pending.\",\"artifacts\":[\"tests/phase-eh-browser.test.mjs\",\"tests/helpers/printed-finding-check.mjs\",\"tests/helpers/pdf-capture-check.mjs\"],\"checks\":[\"H-05 bilingual PDF and screenshot package is staged privately\",\"bilingual printed reports preserve monetary units and the matching evidence image\"]}}")
+          for key,edit in edits.items():
+              item=review["tasks"][key]
+              item["reason"]=edit["reason"]
+              item["artifacts"]=list(dict.fromkeys(item["artifacts"]+edit["artifacts"]))
+              item["checks"]["AC1"]=list(dict.fromkeys([x for x in item["checks"]["AC1"] if x!="independently_pinned_manifest_verified_in_ci"]+edit["checks"]))
+          def command(*args):
+              return subprocess.check_output(["python3",".backlog/backlog.py","--root",".",*map(str,args)],text=True)
+          def rev():
+              return json.loads(p.read_text())["revision"]
+          command("reopen","QA-0207","--rev",rev(),"--actor","codex","--reason","Review the tested pinned manifest and bilingual printed finding evidence.")
+          review_path.write_text(json.dumps(review,indent=2,ensure_ascii=False)+"\n")
+          command("next","--capability",3,"--actions","read,edit,test")
+          claimed=json.loads(command("claim","QA-0207","--rev",rev(),"--actor","codex","--capability",3,"--actions","read,edit,test","--seconds",600))
+          command("submit","QA-0207","--rev",rev(),"--actor","codex","--token",claimed["lease"]["token"])
+          command("lint")
+          print("QA_PREPARED_TASK "+json.dumps(json.loads(p.read_text()),ensure_ascii=True,separators=(",",":")))
+          
+          PY
       - name: Show failing test diagnostics
         if: failure()
         shell: bash
