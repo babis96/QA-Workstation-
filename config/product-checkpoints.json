@@ -2,8 +2,8 @@
   "version": 1,
   "checkpointCounts": {
     "VERIFIED": 48,
-    "PARTIAL": 31,
-    "OPEN": 6,
+    "PARTIAL": 32,
+    "OPEN": 5,
     "BLOCKED": 7
   },
   "checkpoints": [
@@ -346,9 +346,9 @@
     {
       "id": "FIX-006-06",
       "description": "Έλεγξε όλες τις 60 διαδρομές του Γ και απέκλεισε όσες δεν έχουν εγκεκριμένη έξοδο.",
-      "status": "OPEN",
-      "evidence": "",
-      "remaining": "Acceptance evidence has not been recorded."
+      "status": "PARTIAL",
+      "evidence": "tests/private-render-stage.test.mjs",
+      "remaining": "Client dashboard rendering now requires a private bound stage, with a restricted loopback demo path. Other legacy export routes still require individual output tests or explicit denial."
     },
     {
       "id": "FIX-006-07",

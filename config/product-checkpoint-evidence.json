@@ -173,6 +173,10 @@
     "FIX-007-32": {
       "evidence": "tests/phase-eh-browser.test.mjs",
       "remaining": "Signed test-key approval, rejection, preview binding and recovery are exercised. An actual independent human review remains required."
+    },
+    "FIX-006-06": {
+      "evidence": "tests/private-render-stage.test.mjs",
+      "remaining": "Client dashboard rendering now requires a private bound stage, with a restricted loopback demo path. Other legacy export routes still require individual output tests or explicit denial."
     }
   },
   "blocked": {

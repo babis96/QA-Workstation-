@@ -4,6 +4,7 @@ import {saveRevision,loadRevision,compareRevisions} from './lib/competitive-rete
 import path from 'node:path';
 import {randomUUID} from 'node:crypto';
 import privatePath from './lib/qbe-private-path.cjs';
+import {requirePrivateClientRender} from './lib/private-render-stage.mjs';
 import {loadExploratory} from './lib/competitive-exploratory-store.mjs';
 import {exploratoryPlan} from './lib/competitive-exploratory.mjs';
 import {listVerifiedScreenshots} from './lib/competitive-exploratory-evidence.mjs';
@@ -64,6 +65,7 @@ const walk = (s, path) => {
 for (const s of r.suites || []) walk(s, '');
 
 const client = process.env.QA_REPORT_SITE;
+const privateReport=process.env.QA_EXPLORATORY_REPORT_ROOT;
 if (client && (!coverage.length || coverage.some(c => c.site !== client))) {
   throw Error('Το αρχείο αποτελεσμάτων πρέπει να περιέχει αποκλειστικά το επιλεγμένο site.');
 }
@@ -71,6 +73,9 @@ if (client && new Set(coverage.filter(c => c.scope).map(c => JSON.stringify([c.s
   throw Error('Ανάμειξη πελατών ή περιβαλλόντων με ίδιο όνομα site.');
 const st = r.stats || {};
 if (client && !Number.isFinite(Date.parse(st.startTime))) throw Error('Λείπει η ώρα της εκτέλεσης.');
+// Client data may only be rendered in an approved private staging directory.
+if(client&&!privateReport)requirePrivateClientRender({cwd:process.cwd(),site:client,runKey,
+ scopes:coverage.map(c=>c.scope).filter(Boolean)});
 
 const run = { schemaVersion: 2, runKey, t: new Date(st.startTime ?? Date.now()).toISOString(), sha: (process.env.GITHUB_SHA || '').slice(0, 7),
   passed: st.expected || 0, failed: st.unexpected || 0, flaky: st.flaky || 0, skipped: st.skipped || 0,
@@ -253,7 +258,7 @@ if(process.env.QA_LOCALIZATION_FILE){
  });
 }
 let exploratoryFindings=null,manualScopeDigest=null,manualPlan=[];
-const privateReport=process.env.QA_EXPLORATORY_REPORT_ROOT;
+
 if(privateReport){
  const scope={tenantId:process.env.QA_EXPLORATORY_TENANT,orderId:process.env.QA_EXPLORATORY_ORDER,runId:process.env.QA_EXPLORATORY_RUN};
  const storage=process.env.QA_EXPLORATORY_PRIVATE_ROOT;

@@ -53,7 +53,7 @@ Verification is limited to the local evidence linked for each row. The operation
 | FIX-006-03 | VERIFIED | Διατήρησε πραγματική αιτία αποτυχίας αντί του γενικού selector visibility mismatch σε οικονομικά και άλλα ευρήματα. | [Evidence](certifications/PRODUCT-INCREMENT-039.md) |
 | FIX-006-04 | VERIFIED | Πρόσθεσε βήματα αναπαραγωγής, αναμενόμενο, πραγματικό, επίπτωση και ορατή αναφορά στην αντίστοιχη εικόνα ανά εύρημα. | [Evidence](certifications/PRODUCT-INCREMENT-006.md) |
 | FIX-006-05 | VERIFIED | Σύνδεσε κάθε εικόνα με την ταυτότητα ευρήματος και έλεγξε απόκρυψη πριν από εξαγωγή. Αποτυχία λήψης απαιτούμενης εικόνας εμποδίζει παράδοση. | [Evidence](certifications/PRODUCT-INCREMENT-006.md) |
-| FIX-006-06 | OPEN | Έλεγξε όλες τις 60 διαδρομές του Γ και απέκλεισε όσες δεν έχουν εγκεκριμένη έξοδο. | Acceptance evidence has not been recorded. |
+| FIX-006-06 | PARTIAL | Έλεγξε όλες τις 60 διαδρομές του Γ και απέκλεισε όσες δεν έχουν εγκεκριμένη έξοδο. | [Evidence](tests/private-render-stage.test.mjs) · Client dashboard rendering now requires a private bound stage, with a restricted loopback demo path. Other legacy export routes still require individual output tests or explicit denial. |
 | FIX-006-07 | VERIFIED | Πιστοποίησε EL/EN και HTML σε άδειο, μεγάλο, μικτό και ελλιπές report με εικόνες και συμφωνία ποσών. | [Evidence](tests/premium-financial-report.test.mjs) |
 | FIX-006-08 | BLOCKED | Πρόσθεσε έλεγχο ταυτότητας και ρόλου εγκρίνοντος. Αλλαγή οποιουδήποτε αρχείου απαιτεί νέα έγκριση. | Authenticated human approver and role integration are required. |
 | FIX-006-09 | VERIFIED | Δοκίμασε atomic export με παράλληλες δημοσιεύσεις και διακοπή ανάμεσα σε rename και καταγραφή receipt. | [Evidence](tests/publication-recovery.test.mjs) |

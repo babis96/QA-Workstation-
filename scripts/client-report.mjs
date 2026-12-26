@@ -70,6 +70,9 @@ try {
   }else{
   if(exists(pending))throw Error('pending_delivery_exists');
   stage = fs.mkdtempSync(path.join(path.dirname(dest), '.qa-export-'));
+  env.QA_PRIVATE_RENDER_ROOT=stage;
+  env.QA_PRIVATE_RENDER_SCOPE_DIGEST=scopeDigest;
+  delete env.QA_EXPLORATORY_REPORT_ROOT;
   fs.chmodSync(stage, 0o700);
   fs.copyFileSync(input, path.join(stage, 'results.json'));
   fs.copyFileSync(path.join(root, 'dashboard.template.html'), path.join(stage, 'dashboard.template.html'));
