@@ -57,7 +57,7 @@
     },
     "FIX-001-03": {
       "evidence": "config/product-legacy-crosswalk.json",
-      "remaining": "Historical namespace collisions and 23 reference-only TB entries require primary definitions or semantic review. Textual links to current requirements and FIX decisions are candidates."
+      "remaining": "All 23 reference-only TB entries link to pinned historical branch artifacts whose blobs match reachable ancestor commits. Formal acceptance definitions, ambiguous namespace references and per-ID semantic equivalence remain unverified."
     },
     "FIX-001-05": {
       "evidence": "lib/ecja-specifications.json",
@@ -204,7 +204,7 @@
     },
     "J-02": {
       "status": "PARTIAL",
-      "reason": "Historical branch heads pinned. Per-ID semantic integration remains."
+      "reason": "Historical branch artifacts for TB-036–058 now match reachable ancestor blobs. Per-ID semantic integration and ambiguous references remain unverified."
     },
     "J-03": {
       "status": "PARTIAL",

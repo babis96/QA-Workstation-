@@ -17,3 +17,18 @@ tracked snapshots, checked against the original hashes.
 Run `node scripts/audit-legacy-crosswalk.mjs --check` to validate the report.
 Use `--print` to emit a fresh report for review. The check needs the pinned
 Git history. The standard verification workflow checks out full history.
+
+## Historical implementation evidence
+
+The 23 workstation entries TB-036 through TB-058 remain reference-only as
+acceptance definitions. `config/product-legacy-implementation.json` separately
+links each entry to the branch and commit named in the pinned business design.
+Each observed source blob matches a file in a reachable ancestor commit.
+The independent audit verifies the design hash, branch reference, Git blob
+SHA-1, SHA-256 and ancestry. When the original branch commit is available in
+the checkout, it also compares that source blob. An unavailable branch object
+is reported as unavailable.
+
+Run `python3 scripts/legacy_implementation_audit.py` from a full Git checkout.
+These links establish historical artifact identity. They do not establish that
+a current requirement has equivalent behavior or that acceptance has passed.

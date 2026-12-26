@@ -26,7 +26,7 @@
       "description": "Αντιστοίχισε ξεχωριστά TB, REPORT, CP, L και τις νέες ονομασίες A–H. Μην εξισώνεις το γράμμα μιας φάσης με την παλιά αρίθμηση.",
       "status": "PARTIAL",
       "evidence": "config/product-legacy-crosswalk.json",
-      "remaining": "Historical namespace collisions and 23 reference-only TB entries require primary definitions or semantic review. Textual links to current requirements and FIX decisions are candidates."
+      "remaining": "All 23 reference-only TB entries link to pinned historical branch artifacts whose blobs match reachable ancestor commits. Formal acceptance definitions, ambiguous namespace references and per-ID semantic equivalence remain unverified."
     },
     {
       "id": "FIX-001-04",
@@ -663,7 +663,7 @@
       "id": "J-02",
       "description": "Ενοποίηση σε ιδιωτικό branch εργασίας. Σύγκριση launch, competitive, development, report και τοπικών patches ανά λειτουργία. Αντιστοίχιση των παλαιών TB, REPORT, CP, L01–04 και E–H στα αρχικά IDs. Διατήρηση του αυστηρότερου συμβατού ελέγχου. Καμία αλλαγή στο main.",
       "status": "PARTIAL",
-      "reason": "Historical branch heads pinned. Per-ID semantic integration remains."
+      "reason": "Historical branch artifacts for TB-036–058 now match reachable ancestor blobs. Per-ID semantic integration and ambiguous references remain unverified."
     },
     {
       "id": "J-03",
