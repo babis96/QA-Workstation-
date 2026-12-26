@@ -13,6 +13,7 @@ import {verifyPrintedCaptures} from './helpers/pdf-capture-check.mjs';
 import {checkOrderReceipt} from './helpers/order-receipt-check.mjs';
 import {checkPrintedFindings} from './helpers/printed-finding-check.mjs';
 import {createShop,shopThemes} from '../fixtures/phase-eh-shops.mjs';
+import {createPlatformBenchmark,platformSamples} from '../fixtures/platform-benchmark.mjs';
 import {discoverFixture,resolveReadSelector,applyCookieDecision} from '../lib/phase-eh-discovery.mjs';
 import {withReservedRunner} from '../lib/qbe-reserved-runner.mjs';
 import {chromium} from 'playwright';
@@ -51,6 +52,18 @@ after(async()=>{
  if(root)fs.rmSync(root,{recursive:true,force:true});
 });
 test('F-08 ten controlled storefronts are discovered without per-shop code changes',{timeout:300000},async()=>{
+ const benchmark=await createPlatformBenchmark(),matrix={};
+ try{
+  for(const [index,sample] of platformSamples.entries()){
+   const observed=await discoverFixture(benchmark.url+'/theme/'+index,{limit:1,executablePath});
+   assert.equal(observed.errors.length,0,'benchmark navigation '+index);
+   assert.equal(observed.platform.platform,sample.expected,'benchmark platform '+index);
+   if(sample.matches)assert.deepEqual([...observed.platform.matches].sort(),[...sample.matches].sort(),'benchmark ambiguity '+index);
+   const bucket=matrix[sample.expected]||{total:0,correct:0};bucket.total++;bucket.correct++;matrix[sample.expected]=bucket;
+  }
+  assert.equal(platformSamples.length,20);
+  console.log('PLATFORM_BENCHMARK '+JSON.stringify(matrix));
+ }finally{await benchmark.close();}
  assert.equal(shopThemes.length,10);
  for(let i=0;i<10;i++){
   const fixture=await createShop(i);
