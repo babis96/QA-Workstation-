@@ -241,23 +241,28 @@
       "spec_hash": "5e6854446117902db291cbdfe4970f9bbb30ca112a046c1d7edba5eacfd864d1",
       "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "Read fallback checks visibility, uniqueness and semantic fingerprints. Ambiguous or changed primary selectors cannot authorize actions.",
+      "reason": "A 100-case browser benchmark checks recoverable, unchanged, ambiguous and stale DOM controls. Versioned read-only adapters require a signed review and can be rolled back.",
       "artifacts": [
         "lib/qbe-selector-verification.mjs",
         "lib/competitive-selectors.mjs",
         "lib/phase-eh-discovery.mjs",
         "tests/phase-eh-browser.test.mjs",
-        "tests/phase-eh.test.mjs"
+        "tests/phase-eh.test.mjs",
+        "lib/qbe-adapter-registry.cjs",
+        "lib/competitive-adapters.mjs",
+        "tests/helpers/selector-benchmark.mjs",
+        "tests/helpers/adapter-review-check.mjs"
       ],
       "related_requirements": [
         "UEA-011",
         "UEA-012"
       ],
-      "mapping_notes": "Read fallback checks visibility, uniqueness and semantic fingerprints. Ambiguous or changed primary selectors cannot authorize actions.",
+      "mapping_notes": "A 100-case browser benchmark checks recoverable, unchanged, ambiguous and stale DOM controls. Versioned read-only adapters require a signed review and can be rolled back.",
       "checks": {
         "AC1": [
           "f04_changed_dom_and_decoys",
-          "F-04 selector alternatives are bounded and ambiguous candidates cannot authorize actions"
+          "F-04 selector alternatives are bounded and ambiguous candidates cannot authorize actions",
+          "F-08 ten controlled storefronts are discovered without per-shop code changes"
         ]
       }
     },
@@ -363,19 +368,24 @@
       "spec_hash": "237f8261d92ef4230912612566155ec7c78670ab172365dc3c47caa1263c2a53",
       "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "Validate quantity and SKU transitions in authorized staging or a controlled sandbox.",
+      "reason": "An isolated synthetic commerce API checks SKU and quantity transitions and stock limits. Authorized staging remains separate.",
       "artifacts": [
         "lib/fixture-business-oracle.mjs",
-        "fixtures/business-oracles.json"
+        "fixtures/business-oracles.json",
+        "lib/fixture-commerce-sandbox.cjs",
+        "fixtures/commerce-sandbox.mjs",
+        "tests/helpers/commerce-sandbox-check.mjs",
+        "tests/phase-eh.test.mjs"
       ],
       "related_requirements": [
         "UEA-017",
         "QBE-051"
       ],
-      "mapping_notes": "Validate quantity and SKU transitions in authorized staging or a controlled sandbox.",
+      "mapping_notes": "An isolated synthetic commerce API checks SKU and quantity transitions and stock limits. Authorized staging remains separate.",
       "checks": {
         "AC1": [
-          "g01_quantity_sku_boundaries"
+          "g01_quantity_sku_boundaries",
+          "G-01 quantities and integer minor units preserve totals"
         ]
       }
     },
@@ -383,19 +393,23 @@
       "spec_hash": "966ca076f54e545b5b3b8f4855c1cc7dbe0de065fafa9de3f9d709522a02c5a3",
       "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "Check percent, expiry, exclusions, order and removal against approved rules.",
+      "reason": "Synthetic API tests exercise percentage and fixed coupons, exclusions, expiry, stacking, order and removal.",
       "artifacts": [
         "lib/competitive-finance.mjs",
-        "lib/fixture-business-oracle.mjs"
+        "lib/fixture-business-oracle.mjs",
+        "lib/fixture-commerce-sandbox.cjs",
+        "tests/helpers/commerce-sandbox-check.mjs",
+        "tests/phase-eh.test.mjs"
       ],
       "related_requirements": [
         "APQA-016",
         "QBE-044"
       ],
-      "mapping_notes": "Check percent, expiry, exclusions, order and removal against approved rules.",
+      "mapping_notes": "Synthetic API tests exercise percentage and fixed coupons, exclusions, expiry, stacking, order and removal.",
       "checks": {
         "AC1": [
-          "g02_coupon_combinations"
+          "g02_coupon_combinations",
+          "G-02 coupons and discount bounds are enforced"
         ]
       }
     },
@@ -403,19 +417,23 @@
       "spec_hash": "5133b85aa32c5cc35e3153f95e1c321140bf10084004143af2d2a6e999d9b6fe",
       "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "Check line and order rounding, tax rates, inclusive prices and shipping.",
+      "reason": "Synthetic API verifies per-line tax rates, inclusive and exclusive prices, shipping tax and integer rounding.",
       "artifacts": [
         "lib/competitive-finance.mjs",
-        "fixtures/business-oracles.json"
+        "fixtures/business-oracles.json",
+        "lib/fixture-commerce-sandbox.cjs",
+        "tests/helpers/commerce-sandbox-check.mjs",
+        "tests/phase-eh.test.mjs"
       ],
       "related_requirements": [
         "UEA-019",
         "QBE-051"
       ],
-      "mapping_notes": "Check line and order rounding, tax rates, inclusive prices and shipping.",
+      "mapping_notes": "Synthetic API verifies per-line tax rates, inclusive and exclusive prices, shipping tax and integer rounding.",
       "checks": {
         "AC1": [
-          "g03_tax_rounding_policies"
+          "g03_tax_rounding_policies",
+          "G-03 tax rounding and shipping tax use explicit policies"
         ]
       }
     },
@@ -423,19 +441,23 @@
       "spec_hash": "0ad9e657d47003d22924a38300ba64930b2c501d185aa681975c8b731a5b9543",
       "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "Synthetic thresholds exist. Check real scoped SKU and region in an authorized environment.",
+      "reason": "Synthetic SKU, region, carrier, coupon and shipping threshold cases pass locally. Real staging evidence remains separate.",
       "artifacts": [
         "lib/competitive-finance.mjs",
-        "tests/phase-eh.test.mjs"
+        "tests/phase-eh.test.mjs",
+        "lib/fixture-commerce-sandbox.cjs",
+        "fixtures/commerce-sandbox.mjs",
+        "tests/helpers/commerce-sandbox-check.mjs"
       ],
       "related_requirements": [
         "UEA-019",
         "QBE-051"
       ],
-      "mapping_notes": "Synthetic thresholds exist. Check real scoped SKU and region in an authorized environment.",
+      "mapping_notes": "Synthetic SKU, region, carrier, coupon and shipping threshold cases pass locally. Real staging evidence remains separate.",
       "checks": {
         "AC1": [
-          "g04_shipping_discount_thresholds"
+          "g04_shipping_discount_thresholds",
+          "G-04 shipping boundaries cover below, at and above threshold"
         ]
       }
     },
@@ -443,19 +465,24 @@
       "spec_hash": "dc297c5806f663bc8a12356bea9c1544003b82a1b3364f0541afc3b8960691a5",
       "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "UI and API must be independently observed; missing source is incomplete.",
+      "reason": "The isolated API and browser fixture inject distinct UI and API discrepancies and retain source attribution.",
       "artifacts": [
         "lib/phase-eh-business.mjs",
-        "lib/fixture-business-oracle.mjs"
+        "lib/fixture-business-oracle.mjs",
+        "lib/fixture-commerce-sandbox.cjs",
+        "fixtures/commerce-sandbox.mjs",
+        "tests/helpers/commerce-sandbox-check.mjs",
+        "tests/phase-eh-browser.test.mjs"
       ],
       "related_requirements": [
         "UEA-020",
         "ECJA-011"
       ],
-      "mapping_notes": "UI and API must be independently observed; missing source is incomplete.",
+      "mapping_notes": "The isolated API and browser fixture inject distinct UI and API discrepancies and retain source attribution.",
       "checks": {
         "AC1": [
-          "g05_independent_ui_api_discrepancies"
+          "g05_independent_ui_api_discrepancies",
+          "G-05 UI and API discrepancies are attributed independently"
         ]
       }
     },
@@ -463,19 +490,23 @@
       "spec_hash": "260bfb86f21eeac13b9f92d2d7ea39a2f47390cfd80f27d360e9862b2aa8ab57",
       "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "Exercise stock transitions and restoration only in an authorized sandbox.",
+      "reason": "A synthetic stock change after cart selection prevents an order, and restoring stock leaves order count unchanged.",
       "artifacts": [
         "lib/phase-eh-business.mjs",
-        "lib/qbe-order-fixture.cjs"
+        "lib/qbe-order-fixture.cjs",
+        "lib/fixture-commerce-sandbox.cjs",
+        "tests/helpers/commerce-sandbox-check.mjs",
+        "tests/phase-eh.test.mjs"
       ],
       "related_requirements": [
         "UEA-017",
         "QBE-053"
       ],
-      "mapping_notes": "Exercise stock transitions and restoration only in an authorized sandbox.",
+      "mapping_notes": "A synthetic stock change after cart selection prevents an order, and restoring stock leaves order count unchanged.",
       "checks": {
         "AC1": [
-          "g06_stock_variant_sandbox"
+          "g06_stock_variant_sandbox",
+          "G-06 stock and quantity mismatches remain distinct"
         ]
       }
     },
@@ -483,19 +514,23 @@
       "spec_hash": "49743d6ef3417c7a617de989b14124f1dcef58f0f46a7f8102d73ca92e14f574",
       "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "Synthetic payment replay exists. Concurrent uncertain submissions need a sandbox test.",
+      "reason": "Concurrent synthetic submissions create one order, replay the same key and reject conflicting refunds or amounts. No payment is made.",
       "artifacts": [
         "lib/qbe-order-fixture.cjs",
-        "tests/qbe-payment-plan.test.mjs"
+        "tests/qbe-payment-plan.test.mjs",
+        "lib/fixture-commerce-sandbox.cjs",
+        "fixtures/commerce-sandbox.mjs",
+        "tests/helpers/commerce-sandbox-check.mjs"
       ],
       "related_requirements": [
         "QBE-053",
         "QBE-038"
       ],
-      "mapping_notes": "Synthetic payment replay exists. Concurrent uncertain submissions need a sandbox test.",
+      "mapping_notes": "Concurrent synthetic submissions create one order, replay the same key and reject conflicting refunds or amounts. No payment is made.",
       "checks": {
         "AC1": [
-          "g07_duplicate_uncertain_payment"
+          "g07_duplicate_uncertain_payment",
+          "G-07 duplicate orders and refund limits are detected without real payments"
         ]
       }
     },
@@ -503,19 +538,23 @@
       "spec_hash": "f3385a8b93a75148913112d6421107f86abfe3d4d76b34be0b7b819b566e5eb3",
       "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "Use distinct captures and clean restart. Conflicting observations remain unresolved.",
+      "reason": "Synthetic observations are collected twice, including browser reloads; inconsistent observations require replay.",
       "artifacts": [
         "lib/phase-eh-business.mjs",
-        "lib/phase-eh-service.mjs"
+        "lib/phase-eh-service.mjs",
+        "fixtures/commerce-sandbox.mjs",
+        "tests/helpers/commerce-sandbox-check.mjs",
+        "tests/phase-eh-browser.test.mjs"
       ],
       "related_requirements": [
         "UEA-017",
         "UEA-016"
       ],
-      "mapping_notes": "Use distinct captures and clean restart. Conflicting observations remain unresolved.",
+      "mapping_notes": "Synthetic observations are collected twice, including browser reloads; inconsistent observations require replay.",
       "checks": {
         "AC1": [
-          "g08_clean_replay_conflicting_observations"
+          "g08_clean_replay_conflicting_observations",
+          "G-08 replay requires distinct captures and matching scope"
         ]
       }
     },
@@ -523,20 +562,24 @@
       "spec_hash": "0bbaeb46404fef5c8453ec7cf0d26f5b37f273efd01632d3646c5cbe1f0a8af0",
       "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "Validate end-to-end blind faults and healthy controls by source and category.",
+      "reason": "A seeded HTTP benchmark compares 200 injected source-specific faults and 200 healthy controls against a separately calculated oracle. Results remain synthetic.",
       "artifacts": [
         "lib/competitive-triage.mjs",
-        "tests/phase-eh.test.mjs"
+        "tests/phase-eh.test.mjs",
+        "lib/fixture-commerce-sandbox.cjs",
+        "fixtures/commerce-sandbox.mjs",
+        "tests/helpers/commerce-sandbox-check.mjs"
       ],
       "related_requirements": [
         "UEA-035",
         "UEA-036",
         "APQA-022"
       ],
-      "mapping_notes": "Validate end-to-end blind faults and healthy controls by source and category.",
+      "mapping_notes": "A seeded HTTP benchmark compares 200 injected source-specific faults and 200 healthy controls against a separately calculated oracle. Results remain synthetic.",
       "checks": {
         "AC1": [
-          "g09_blind_seeded_benchmark"
+          "g09_blind_seeded_benchmark",
+          "G-09 seeded benchmark measures recall and precision with healthy controls"
         ]
       }
     },

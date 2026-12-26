@@ -18,6 +18,8 @@ import {createDiscoveryCatalog} from '../fixtures/discovery-catalog.mjs';
 import {createOnboardingSample,onboardingSamples} from '../fixtures/onboarding-benchmark.mjs';
 import {findingAssessmentDigest} from '../lib/finding-assessment.mjs';
 import {testFindingReviewer} from './helpers/finding-review.mjs';
+import {checkCommerceBrowser} from './helpers/commerce-sandbox-check.mjs';
+import {checkSelectorBenchmark} from './helpers/selector-benchmark.mjs';
 import localPolicy from '../lib/qbe-local-policy.cjs';
 import {discoverFixture,resolveReadSelector,applyCookieDecision} from '../lib/phase-eh-discovery.mjs';
 import {withReservedRunner} from '../lib/qbe-reserved-runner.mjs';
@@ -57,6 +59,11 @@ after(async()=>{
  if(root)fs.rmSync(root,{recursive:true,force:true});
 });
 test('F-08 ten controlled storefronts are discovered without per-shop code changes',{timeout:300000},async()=>{
+ const adapterScope={tenantId:'tenant_a',orderId:'adapter_order',runId:'adapter_run'};
+ try{
+  policy(adapterScope);
+  await checkSelectorBenchmark(executablePath,{store,scope:adapterScope,policyDigest:localPolicy.bindFixturePolicy(adapterScope,store).digest});
+ }finally{policy(scope);}
  const benchmark=await createPlatformBenchmark(),matrix={};
  try{
   for(const [index,sample] of platformSamples.entries()){
@@ -254,6 +261,7 @@ test('H-06 publication requires approval bound to the exact package',()=>{
  assert.equal(store.getDeliveryApproval({...scope,tenantId:'other'},stage.digest),null);
 });
 test('H-07 private delivery publishes atomically and completes 20 synthetic orders',{timeout:900000},async t=>{
+ await checkCommerceBrowser(executablePath);
  const destination=path.join(root,'published');
  assert.throws(()=>publishDelivery({store,scope,pending:output,destination,scopeDigest:'0'.repeat(64)}),/SCOPE_MISMATCH/);
  const result=publishDelivery({store,scope,pending:output,destination,scopeDigest:stage.scopeDigest});

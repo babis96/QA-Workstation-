@@ -8,6 +8,7 @@ import {once} from 'node:events';
 import {DatabaseSync} from 'node:sqlite';
 import {findingAssessmentDigest,verifyFindingAssessment} from '../lib/finding-assessment.mjs';
 import {testFindingReviewer} from './helpers/finding-review.mjs';
+import {checkCommerceSandbox} from './helpers/commerce-sandbox-check.mjs';
 import storeModule from '../lib/qbe-store.cjs';
 import {canonicalDiscoveryUrl,normalizeDiscoveryFacts,discoveryInventory} from '../lib/fixture-discovery-facts.mjs';
 import {platformSamples} from '../fixtures/platform-benchmark.mjs';
@@ -170,51 +171,59 @@ test('F-07 recovery excludes completed pages and bounds retry queue',{timeout:30
   assert.throws(()=>store.claimDiscoveryPage(scope,request,url,{resume:true}),/JOURNAL_CORRUPT/);
  }finally{store.close();}
 });
-test('G-01 quantities and integer minor units preserve totals',()=>{
+test('G-01 quantities and integer minor units preserve totals',async()=>{
  const a=financialOracle({...rules,lines:[{unitMinor:1200,quantity:3}]});
  assert.equal(a.subtotalMinor,3600);assert.equal(a.taxMinor,792);assert.equal(a.totalMinor,4591);
  assert.throws(()=>financialOracle({...rules,lines:[{unitMinor:1,quantity:0}]}));
+ await checkCommerceSandbox('quantity');
 });
-test('G-02 coupons and discount bounds are enforced',()=>{
+test('G-02 coupons and discount bounds are enforced',async()=>{
  const a=financialOracle({...rules,lines:[{unitMinor:1000,quantity:2}],couponMinor:300});
  assert.equal(a.discountMinor,300);assert.equal(a.subtotalMinor,2000);
  assert.throws(()=>financialOracle({...rules,lines:[{unitMinor:1,quantity:1}],couponMinor:2}),/COUPON/);
+ await checkCommerceSandbox('coupons');
 });
-test('G-03 tax rounding and shipping tax use explicit policies',()=>{
+test('G-03 tax rounding and shipping tax use explicit policies',async()=>{
  const input={currency:'EUR',precision:2,lines:[{unitMinor:5,quantity:1}],taxBps:1000,shippingMinor:5,taxShipping:false};
  assert.equal(financialOracle({...input,rounding:'half-up'}).taxMinor,1);
  assert.equal(financialOracle({...input,rounding:'half-even'}).taxMinor,0);
  assert.equal(financialOracle({...input,taxShipping:true}).taxMinor,1);
+ await checkCommerceSandbox('tax');
 });
-test('G-04 shipping boundaries cover below, at and above threshold',()=>{
+test('G-04 shipping boundaries cover below, at and above threshold',async()=>{
  const cases=boundaryCases({...rules,couponMinor:0});
  for(const n of [4999,5000,5001]){
   const c=cases.find(x=>x.expected.subtotalMinor===n);assert.ok(c);
   assert.equal(c.expected.shippingMinor,n<5000?499:0);
  }
+ await checkCommerceSandbox('shipping');
 });
-test('G-05 UI and API discrepancies are attributed independently',()=>{
+test('G-05 UI and API discrepancies are attributed independently',async()=>{
  const expected=financialOracle({...rules,couponMinor:0,lines:[{unitMinor:100,quantity:1}]});
  const diff=compareFinancial(expected,{...expected,totalMinor:1},{...expected,taxMinor:0});
  assert.deepEqual(diff.map(x=>[x.field,x.source]),[['taxMinor','api'],['totalMinor','ui']]);
+ await checkCommerceSandbox('sources');
 });
-test('G-06 stock and quantity mismatches remain distinct',()=>{
+test('G-06 stock and quantity mismatches remain distinct',async()=>{
  const d=detect({stock:5,quantity:2},{stock:0,quantity:1});
  assert.deepEqual([...new Set(d.map(x=>x.rule))].sort(),['quantity','stock']);assert.ok(d.every(x=>x.confirmed));
+ await checkCommerceSandbox('stock');
 });
-test('G-07 duplicate orders and refund limits are detected without real payments',()=>{
+test('G-07 duplicate orders and refund limits are detected without real payments',async()=>{
  assert.equal(detect({orderCount:1},{orderCount:2})[0].rule,'duplicate-order');
  assert.equal(simulateRefund(9900,300,100).remainingMinor,9500);
  assert.throws(()=>simulateRefund(100,50,51),/REFUND/);
+ await checkCommerceSandbox('orders');
 });
-test('G-08 replay requires distinct captures and matching scope',()=>{
+test('G-08 replay requires distinct captures and matching scope',async()=>{
  const input={scope,scenarioId:'case_a',expected:{totalMinor:2400},observations:observations({}, {totalMinor:2398})};
  assert.ok(detectBusiness(input).every(x=>x.confirmed));
  assert.equal(detectBusiness({...input,observations:input.observations.slice(0,1)})[0].confirmed,false);
  assert.throws(()=>detectBusiness({...input,observations:[input.observations[0],input.observations[0]]}));
  assert.throws(()=>detectBusiness({...input,observations:[{...input.observations[0],scope:{...scope,tenantId:'other'}}]}));
+ await checkCommerceSandbox('replay');
 });
-test('G-09 seeded benchmark measures recall and precision with healthy controls',()=>{
+test('G-09 seeded benchmark measures recall and precision with healthy controls',async()=>{
  const fields=['currency','precision','subtotalMinor','discountMinor','shippingMinor','taxMinor','totalMinor','stock','orderCount','quantity'];
  const cases=[];
  for(const field of fields)for(let i=1;i<=10;i++){
@@ -224,6 +233,7 @@ test('G-09 seeded benchmark measures recall and precision with healthy controls'
  }
  const result=benchmark(cases);assert.equal(result.tp,100);assert.equal(result.tn,100);
  assert.ok(result.recall>=.90&&result.precision>=.95);
+ await checkCommerceSandbox('benchmark');
 });
 test('G-10 impact avoids claiming a charge or severity without evidence',t=>{
  assert.equal(impactFor('total').chargedAmountVerified,false);assert.equal(impactFor('total').severity,'unassessed');
