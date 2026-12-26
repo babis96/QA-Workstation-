@@ -801,3 +801,10 @@ Next: inspect actual source and tests in each group against canonical acceptance
 - CI 51853837074: 155 pass zero fail; 51853824130: 154 pass zero fail. Cancellation CI 51854152711 and 51854166800 still running at retrieval.
 - dd89029 adds real scheduler subprocess cancellation fixture with persistent SQLite state, due positive control, IDLE after cancellation and zero loopback requests. CI pending; no full T121 certification yet.
 - T119/T120 inspection: privacy guard detects secret patterns and cross-client slug, but this alone does not certify trace redaction or mixed evidence export. Remain open.
+
+### Phase B–D implementation increment 001 · isolated offline fixture · 2026-12-26
+- Hardened onboarding permission admission: malformed page/rate budgets, invalid methods, stop state, credentials in URLs and cross-scope actions fail closed. Production read-only policy rejects invalid quota inputs and always sends the analytics opt-out header.
+- Expanded export privacy inspection across nested report data for credential assignments, bearer/basic credentials, URL userinfo, cross-client slugs and PII; explicit redaction markers remain accepted.
+- Added `scripts/check-phase-b-d.integration.test.mjs`: signed synthetic order/payment with replay and event-collision checks, review-only onboarding, loopback GET admission, POST blocked before server dispatch, approval-gated private report delivery and cross-tenant delivery rejection through the real exporter.
+- Offline regression: 17/17 passed across the new vertical test and existing onboarding, privacy, production-policy and ECJA security controls. `node scripts/verify-d01-d12.mjs`: 9 checks passed.
+- This is a verified synthetic vertical slice across B/C/D, not completion or release certification of the full phase tables. Platform adapters, complete ECJA case execution, production authorization, physical EL/EN PDFs and consenting-customer pilot remain separate gates.

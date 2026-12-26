@@ -13,7 +13,8 @@
     "check:ops:contracts": "node scripts/check-ops-lib-contracts.mjs",
     "check:fault-injection": "node scripts/check-fault-injection.mjs",
     "trust:snapshot": "node scripts/build-trust-snapshot.mjs",
-    "ops:pipeline": "node scripts/run-ops-pipeline.mjs"
+    "ops:pipeline": "node scripts/run-ops-pipeline.mjs",
+    "check:phase-b-d": "node --test scripts/check-phase-b-d.integration.test.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
