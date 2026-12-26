@@ -144,3 +144,11 @@ FIX-003-07 binds the database used for approval and reservations to the exact po
 FIX-006-03 preserves financial and business observation causes, their sources and confidence in fixture results and receipts. Runner, selector, capture and incomplete-data errors remain distinct. Other report sources remain unverified.
 
 Each pinned fixture business rule now requires an explicit `confirm-rule` action with the reviewed authorization digest, exception index and rule digest. Generic exception resolution cannot approve a rule. The confirmation records the actor and time in the scoped store. Fixture actor labels do not establish a real merchant's identity.
+
+## Fixture retest recovery
+
+A SQLite claim and recovery record are committed together. After a crash before
+execution, the same approved job can resume once. Completed comparisons can be
+replayed without traffic. A crash after execution starts leaves the job
+uncertain and blocks automatic repetition. Real recipient delivery and the
+full browser matrix remain unverified.

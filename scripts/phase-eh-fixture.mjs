@@ -5,7 +5,7 @@ import storeModule from '../lib/qbe-store.cjs';
 import delivery from '../lib/qbe-delivery.cjs';
 import privatePath from '../lib/qbe-private-path.cjs';
 const [command,configPath,actor,expectedDigest,index,ruleDigest]=process.argv.slice(2);
-if(!['prepare','resolve-run','confirm-rule','approve-run','revoke-run','stage','approve','publish','recover-publish','retest'].includes(command)||!configPath)throw Error('Usage: phase-eh-fixture.mjs prepare|resolve-run|confirm-rule|approve-run|revoke-run|stage|approve|publish|recover-publish|retest PRIVATE_CONFIG [ACTOR SHA256 INDEX RULE_SHA256]');
+if(!['prepare','resolve-run','confirm-rule','approve-run','revoke-run','stage','approve','publish','recover-publish','retest','recover-retest'].includes(command)||!configPath)throw Error('Usage: phase-eh-fixture.mjs prepare|resolve-run|confirm-rule|approve-run|revoke-run|stage|approve|publish|recover-publish|retest|recover-retest PRIVATE_CONFIG [ACTOR SHA256 INDEX RULE_SHA256]');
 const config=JSON.parse(fs.readFileSync(privatePath.assertPrivatePath(configPath),'utf8'));
 const policy=JSON.parse(fs.readFileSync(privatePath.assertPrivatePath(process.env.QBE_LOCAL_POLICY),'utf8'));
 const store=storeModule.openStore(policy.storePath);
@@ -43,9 +43,9 @@ try{
   console.log(JSON.stringify(recoverPublication({store,scope:config.scope,pending:config.pending,
    destination:config.destination,scopeDigest:config.scopeDigest})));
  }else{
-  const {comparison}=await runRetest({store,originalScope:config.scope,originalDirectory:config.destination,
+  const {comparison,recovered}=await runRetest({store,originalScope:config.scope,originalDirectory:config.destination,
    originalDigest:config.digest,scopeDigest:config.scopeDigest,retestRun:config.retestRun,
-   target:config.target,permission:config.permission,cases:config.cases});
-  console.log(JSON.stringify({comparison},null,2));
+   target:config.target,permission:config.permission,cases:config.cases,recover:command==='recover-retest'});
+  console.log(JSON.stringify({comparison,recovered},null,2));
  }
 }finally{store.close();}

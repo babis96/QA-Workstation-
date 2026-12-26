@@ -249,6 +249,14 @@
       "requiredNames": [
         "each versioned business rule requires an explicit matching confirmation"
       ]
+    },
+    {
+      "file": "tests/fixture-retest-recovery.test.mjs",
+      "requiredNames": [
+        "a killed worker after claim resumes once and replays the stored comparison",
+        "a killed worker after starting cannot repeat an uncertain retest",
+        "v22 migration preserves legacy claims and refuses to resume them"
+      ]
     }
   ]
 }

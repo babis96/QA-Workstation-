@@ -655,10 +655,13 @@
       "spec_hash": "2dfca6d9c024d5d76ec784fb2166014cb6ac7d02ff5bb2e9ffb563a39d2e0bb2",
       "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "Local recovery exists. Actual recipient receipt and multi-finding retest remain external and incomplete.",
+      "reason": "Local fixture retest claims persist across interruption. A claim before execution can resume once; an interrupted running job is blocked as uncertain. Actual recipient delivery and merchant version provenance remain unverified.",
       "artifacts": [
         "lib/phase-eh-service.mjs",
-        "tests/publication-recovery.test.mjs"
+        "tests/publication-recovery.test.mjs",
+        "lib/qbe-retest-jobs.cjs",
+        "lib/qbe-store.cjs",
+        "tests/fixture-retest-recovery.test.mjs"
       ],
       "related_requirements": [
         "RIE-035",
@@ -666,10 +669,15 @@
         "QBE-057",
         "QBE-058"
       ],
-      "mapping_notes": "Local recovery exists. Actual recipient receipt and multi-finding retest remain external and incomplete.",
+      "mapping_notes": "SQLite binds the claim to the approved execution digest and stores the comparison. Recovery replays a completed result without traffic. A running job cannot be safely repeated after a crash. Real delivery and a complete browser matrix remain open.",
       "checks": {
         "AC1": [
-          "h08_recipient_retest_recovery"
+          "H-08 one scoped retest checks fixes after approved delivery",
+          "publication recovers SIGKILL before rename",
+          "publication recovers SIGKILL after rename",
+          "a killed worker after claim resumes once and replays the stored comparison",
+          "a killed worker after starting cannot repeat an uncertain retest",
+          "v22 migration preserves legacy claims and refuses to resume them"
         ]
       }
     }

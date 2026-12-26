@@ -235,13 +235,16 @@
       "spec_hash": "f13efe7e096bafcb43a3a53253d34ef0e0f7db6901d426088b9f657171542fce",
       "dependency_notes": "Review gate QA-0206 precedes the checkpoint. Reuse the related requirement implementation and its independently reviewed evidence; no separate duplicate execution.",
       "disposition": "ready",
-      "reason": "Finding-level fixture comparisons and fail-closed version checks have local tests, including Chromium. Independent store-version provenance, full browser coverage and interrupted retest recovery remain unverified.",
+      "reason": "Local fixture retest claims persist across interruption. A claim before execution can resume once; an interrupted running job is blocked as uncertain. Actual recipient delivery and merchant version provenance remain unverified.",
       "artifacts": [
         "lib/phase-eh-service.mjs",
         "lib/competitive-retest.mjs",
         "tests/fixture-retest-findings.test.mjs",
         "tests/phase-eh-browser.test.mjs",
-        "tests/fixture-retest-chromium.test.mjs"
+        "tests/fixture-retest-chromium.test.mjs",
+        "lib/qbe-retest-jobs.cjs",
+        "lib/qbe-store.cjs",
+        "tests/fixture-retest-recovery.test.mjs"
       ],
       "related_requirements": [
         "RIE-035",
@@ -250,7 +253,7 @@
         "ECJA-017",
         "QBE-058"
       ],
-      "mapping_notes": "The fixture compares stable finding keys within the same tenant, order, approved cases, target and oracle. The operator-declared version is bound to the fixture approval. Actual merchant version provenance and interrupted retest recovery remain open.",
+      "mapping_notes": "SQLite binds the claim to the approved execution digest and stores the comparison. Recovery replays a completed result without traffic. A running job cannot be safely repeated after a crash. Real delivery and a complete browser matrix remain open.",
       "checks": {
         "AC1": [
           "retest classifies each resolved open and new finding in the same case",
@@ -260,7 +263,10 @@
           "staging rejects an unbound fixture version before creating a package",
           "incomparable retest does not consume the one available claim",
           "fixture retest compares actual Chromium observations and leaves missing engines unverified",
-          "H-08 one scoped retest checks fixes after approved delivery"
+          "H-08 one scoped retest checks fixes after approved delivery",
+          "a killed worker after claim resumes once and replays the stored comparison",
+          "a killed worker after starting cannot repeat an uncertain retest",
+          "v22 migration preserves legacy claims and refuses to resume them"
         ]
       }
     }

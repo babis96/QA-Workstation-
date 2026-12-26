@@ -37,3 +37,12 @@ Use the rule digest and index from the reviewed entry. A generic
 been confirmed and other exceptions resolved, use `approve-run` with the
 authorization digest. Fixture actor names are local labels and do not establish
 a real merchant's identity.
+
+## Interrupted fixture retests
+
+Use `recover-retest` with the same private configuration and reservation
+policy as the original `retest`. A claim that was committed before execution
+can resume once. A completed job returns the stored comparison without new
+traffic. A job interrupted after execution started is uncertain and cannot
+automatically run again. Investigate it before any further action. Legacy
+claims without a recovery record cannot be resumed.

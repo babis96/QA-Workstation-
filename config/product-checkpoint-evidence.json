@@ -83,7 +83,7 @@
     },
     "FIX-006-11": {
       "evidence": "tests/fixture-retest-findings.test.mjs",
-      "remaining": "Fixture comparisons classify individual findings and reject changed baselines or missing versions. Chromium fixture integration passed. Merchant version provenance, other browsers and interrupted retest recovery remain unverified."
+      "remaining": "Fixture comparisons and durable claims are tested. A crash before execution resumes once; a running job is blocked as uncertain. Merchant version provenance and full browser coverage remain unverified."
     },
     "FIX-007-05": {
       "evidence": "tests/product-gate-verifier.test.mjs",
@@ -104,6 +104,10 @@
     "FIX-003-06": {
       "evidence": "tests/fixture-rule-confirmation.test.mjs",
       "remaining": "Pinned fixture rules require separate versioned confirmations. Real merchant rule approval and authenticated reviewer identity remain unverified."
+    },
+    "FIX-007-33": {
+      "evidence": "tests/fixture-retest-recovery.test.mjs",
+      "remaining": "Real SIGKILL tests cover claim recovery, completed result replay and refusal to repeat a running job. Actual recipient receipt and the full H-08 browser flow remain unverified."
     }
   },
   "blocked": {
