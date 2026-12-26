@@ -1,6 +1,6 @@
 # Product completion status
 
-Current engineering register: **21/92 locally verified (22.8%)**, 30 partial, 34 open and 7 blocked. Imported FIX tasks still require separate independent or human verification.
+Current engineering register: **22/92 locally verified (23.9%)**, 29 partial, 34 open and 7 blocked. Imported FIX tasks still require separate independent or human verification.
 
 See [the complete checkpoint register](PRODUCT_CHECKPOINTS.md) for all 92 decisions and 53 phase packages. The pinned roadmap is in [docs](docs/QA-Product-Roadmap.md).
 
@@ -241,3 +241,7 @@ tests for b6f26fc. Subsequent changes independently check receipt cause
 classifications and compare printed case rows with the model. The next
 full browser run and independent review remain pending. See
 certifications/PRODUCT-INCREMENT-032.md.
+
+## Full browser reconciliation
+
+FIX-006-02 is locally verified after GitHub run 51986488652 passed 42/42 suites and 126 named tests. The imported FIX task still requires independent verification. See certifications/PRODUCT-INCREMENT-033.md.

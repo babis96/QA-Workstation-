@@ -1,8 +1,8 @@
 {
   "version": 1,
   "checkpointCounts": {
-    "VERIFIED": 21,
-    "PARTIAL": 30,
+    "VERIFIED": 22,
+    "PARTIAL": 29,
     "OPEN": 34,
     "BLOCKED": 7
   },
@@ -318,9 +318,9 @@
     {
       "id": "FIX-006-02",
       "description": "Συμφώνησε αριθμούς dashboard, HTML, PDF και receipt ανά ID, επανάληψη και browser. Απόρριψε ελλείψεις και διπλές εγγραφές.",
-      "status": "PARTIAL",
-      "evidence": "tests/fixture-audit-integrity.test.mjs",
-      "remaining": "Chromium checks compare HTML and extracted bilingual PDF counts and digest. Full fixture browser matrix and independent verification remain pending."
+      "status": "VERIFIED",
+      "evidence": "certifications/PRODUCT-INCREMENT-033.md",
+      "remaining": ""
     },
     {
       "id": "FIX-006-03",

@@ -34,3 +34,8 @@ Node 24 and alternative Chromium 158 were used locally. The three
 Firefox/WebKit-dependent suites were excluded from the local selection.
 The public standard-runner workflow must verify the new receipt version
 and printed-row checks on the complete pinned browser matrix.
+
+GitHub Actions run 51986488652 completed successfully for commit
+5805e6924ca791e554659d837be64b7e72ccd26f. All 42 mandatory suites and
+126 named tests passed on the pinned browser matrix. This certifies the
+local fixture gate only.

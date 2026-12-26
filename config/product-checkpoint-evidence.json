@@ -20,7 +20,8 @@
     "FIX-003-02": "tests/qbe-intake-server.test.mjs",
     "FIX-006-09": "tests/publication-recovery.test.mjs",
     "FIX-006-07": "tests/premium-financial-report.test.mjs",
-    "FIX-006-01": "certifications/PRODUCT-INCREMENT-031.md"
+    "FIX-006-01": "certifications/PRODUCT-INCREMENT-031.md",
+    "FIX-006-02": "certifications/PRODUCT-INCREMENT-033.md"
   },
   "partial": {
     "FIX-001-02": {
@@ -102,10 +103,6 @@
     "FIX-005-02": {
       "evidence": "lib/fixture-resource-grants.mjs",
       "remaining": "Fixture rejects staging and production. Separate authorized adapters remain."
-    },
-    "FIX-006-02": {
-      "evidence": "tests/fixture-audit-integrity.test.mjs",
-      "remaining": "Chromium checks compare HTML and extracted bilingual PDF counts and digest. Full fixture browser matrix and independent verification remain pending."
     },
     "FIX-006-03": {
       "evidence": "tests/qbe-evidence-provenance.test.cjs",

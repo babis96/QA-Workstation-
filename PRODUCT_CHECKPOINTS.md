@@ -1,6 +1,6 @@
 # Product checkpoint register
 
-Verified FIX checkpoints 21/92. The 53 phase packages are a separate view.
+Verified FIX checkpoints 22/92. The 53 phase packages are a separate view.
 Verification is limited to the local evidence linked for each row. The operational backlog in .backlog/tasks requires separate independent verification. Local fixtures do not certify live customers.
 
 | ID | Status | Decision | Evidence or remaining work |
@@ -49,7 +49,7 @@ Verification is limited to the local evidence linked for each row. The operation
 | FIX-005-08 | VERIFIED | Τεκμηρίωσε χωριστά σφάλμα προϊόντος, σφάλμα runner, αδυναμία πρόσβασης, ελλιπή δεδομένα και μη εφαρμοσιμότητα. | [Evidence](certifications/PRODUCT-INCREMENT-011.md) |
 | FIX-005-09 | BLOCKED | Πιστοποίησε μεμονωμένα τις επιτρεπόμενες λειτουργίες παραγωγής μόνο μετά από εξωτερική άδεια και έλεγχο Q. | External production authorization and independent policy review are required. |
 | FIX-006-01 | VERIFIED | Ενοποίησε αποτελέσματα από planner, manual QA, API, παλιά reports και browsers σε κοινό μοντέλο. | [Evidence](certifications/PRODUCT-INCREMENT-031.md) |
-| FIX-006-02 | PARTIAL | Συμφώνησε αριθμούς dashboard, HTML, PDF και receipt ανά ID, επανάληψη και browser. Απόρριψε ελλείψεις και διπλές εγγραφές. | [Evidence](tests/fixture-audit-integrity.test.mjs) · Chromium checks compare HTML and extracted bilingual PDF counts and digest. Full fixture browser matrix and independent verification remain pending. |
+| FIX-006-02 | VERIFIED | Συμφώνησε αριθμούς dashboard, HTML, PDF και receipt ανά ID, επανάληψη και browser. Απόρριψε ελλείψεις και διπλές εγγραφές. | [Evidence](certifications/PRODUCT-INCREMENT-033.md) |
 | FIX-006-03 | PARTIAL | Διατήρησε πραγματική αιτία αποτυχίας αντί του γενικού selector visibility mismatch σε οικονομικά και άλλα ευρήματα. | [Evidence](tests/qbe-evidence-provenance.test.cjs) · Fixture receipts independently check financial and business cause, source and confidence. Other report sources and full browser verification remain pending. |
 | FIX-006-04 | VERIFIED | Πρόσθεσε βήματα αναπαραγωγής, αναμενόμενο, πραγματικό, επίπτωση και ορατή αναφορά στην αντίστοιχη εικόνα ανά εύρημα. | [Evidence](certifications/PRODUCT-INCREMENT-006.md) |
 | FIX-006-05 | VERIFIED | Σύνδεσε κάθε εικόνα με την ταυτότητα ευρήματος και έλεγξε απόκρυψη πριν από εξαγωγή. Αποτυχία λήψης απαιτούμενης εικόνας εμποδίζει παράδοση. | [Evidence](certifications/PRODUCT-INCREMENT-006.md) |

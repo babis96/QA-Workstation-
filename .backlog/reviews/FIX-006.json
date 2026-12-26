@@ -46,7 +46,7 @@
       "spec_hash": "5a39b3b9def3beaabffa6d2c597e530f1d7fa8ad70d13d0bdb197cdad15c2061",
       "dependency_notes": "Review gate QA-0206 precedes the checkpoint. Reuse the related requirement implementation and its independently reviewed evidence; no separate duplicate execution.",
       "disposition": "ready",
-      "reason": "Case IDs, attempts, profiles, sources and statuses are printed and compared in HTML/PDF; fixture receipts reconstruct the model. The full browser gate and independent review remain required.",
+      "reason": "GitHub run 51986488652 passed the full browser gate, including extracted per-case PDF rows and receipt reconciliation. Independent review remains required.",
       "artifacts": [
         "lib/phase-eh-service.mjs",
         "dashboard/report-contract.mjs",
