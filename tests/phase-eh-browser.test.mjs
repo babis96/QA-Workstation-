@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import {createHmac} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
 import {createShop,shopThemes} from '../fixtures/phase-eh-shops.mjs';
 import {discoverFixture,resolveReadSelector,applyCookieDecision} from '../lib/phase-eh-discovery.mjs';
 import {withReservedRunner} from '../lib/qbe-reserved-runner.mjs';
@@ -112,14 +113,24 @@ test('H-05 bilingual PDF and screenshot package is staged privately',{timeout:30
   await assert.rejects(stageDelivery(audit,{directory:path.join(root,'duplicate-bound.pending'),executablePath}),/FIXTURE_RETEST_BINDING_INVALID/);
  }finally{audit.images=images;}
  stage=await stageDelivery(audit,{directory:path.join(root,'order.pending'),site:'Controlled shop',executablePath});
- const provenance=JSON.parse(fs.readFileSync(path.join(stage.directory,'receipt.json'))).captureProvenance;
+ const receipt=JSON.parse(fs.readFileSync(path.join(stage.directory,'receipt.json')));
+ const provenance=receipt.captureProvenance;
  assert.equal(provenance.length,6);
  assert.equal(new Set(provenance.map(p=>p.findingId)).size,6);
+ assert.deepEqual(receipt.resultModel, dashboardSnapshot(audit).resultModel);
  output=stage.directory;
  assert.equal(delivery.inspectPackage(output),stage.digest);
  for(const lang of ['el','en']){
   assert.ok(fs.statSync(path.join(output,'premium-'+lang+'.pdf')).size>1000);
-  assert.match(fs.readFileSync(path.join(output,'premium-'+lang+'.html'),'utf8'),/SYNTHETIC DEMO/);
+  const html=fs.readFileSync(path.join(output,'premium-'+lang+'.html'),'utf8');
+  assert.match(html,/SYNTHETIC DEMO/);
+  assert.ok(html.includes(receipt.resultModel.digest));
+  const printed=execFileSync('pdftotext',['-layout',path.join(output,'premium-'+lang+'.pdf'),'-'],{encoding:'utf8'}).replace(/\s+/g,'');
+  assert.ok(printed.includes(receipt.resultModel.digest));
+  for(const entry of receipt.resultModel.entries)for(const value of [entry.caseId,entry.profile,entry.source]){
+   assert.ok(html.includes(value),'Missing HTML value '+value);
+   assert.ok(printed.includes(value),'Missing printed value '+value);
+  }
  }
  assert.equal(fs.readdirSync(output).filter(n=>n.startsWith('evidence-')).length,3);
 });

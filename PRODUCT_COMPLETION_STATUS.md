@@ -1,5 +1,7 @@
 # Product completion status
 
+Current engineering register: **21/92 locally verified (22.8%)**, 30 partial, 34 open and 7 blocked. Imported FIX tasks still require separate independent or human verification.
+
 See [the complete checkpoint register](PRODUCT_CHECKPOINTS.md) for all 92 decisions and 53 phase packages. The pinned roadmap is in [docs](docs/QA-Product-Roadmap.md).
 
 The roadmap contains 92 non-overlapping FIX checkpoints across eight groups. The 53 I–U packages, 200 requirements and 121 cases are separate views of the work, not additional completed checkpoints.
@@ -229,3 +231,7 @@ binding assertions were updated and bilingual synthetic report variants
 were checked in Chromium. The stable local selection passed 114 named tests
 across 39/42 suites. The full browser gate must be rerun and independently
 reviewed. See certifications/PRODUCT-INCREMENT-030.md.
+
+## Case-level report reconciliation
+
+FIX-006-01 and FIX-006-07 are locally verified. FIX-006-02 now prints case, attempt, profile, source and status in both languages and remains partial pending the full browser gate. The stable local selection passed 115 named tests across 39/42 suites. See certifications/PRODUCT-INCREMENT-031.md.

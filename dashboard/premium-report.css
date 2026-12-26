@@ -69,6 +69,8 @@ thead{display:table-header-group;background:var(--tint)}
 th{font-size:11.33px;line-height:1.3;font-weight:700;color:var(--muted)}
 th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--hair);vertical-align:top;overflow-wrap:anywhere}
 tr{break-inside:avoid}
+#result-model .result-case{break-after:avoid}
+#result-model .result-case td{background:var(--tint);overflow-wrap:anywhere}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .pass{color:var(--pass);background:var(--passTint);font-weight:600}
 .fail{color:var(--fail);background:var(--failTint);font-weight:600}

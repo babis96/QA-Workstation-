@@ -157,7 +157,23 @@ export function renderPremium(data,lang='en'){
      const rows=data.resultModel.entries.filter(r=>r.source===source);
      return [source,...['passed','failed','flaky','skipped','blocked','untested'].map(status=>rows.filter(r=>r.status===status).length)];
     }),[1,2,3,4,5,6]);
-  sections.find(s=>s.id==='appendix').body+='<div id="result-model">'+h(L('Execution records','Καταγραφές εκτέλεσης'))+records+'</div>';
+  // Keep the full case ID on its own row so printed reports retain it intact.
+  const cases=new Map();
+  for(const entry of data.resultModel.entries){
+   if(!cases.has(entry.caseId))cases.set(entry.caseId,[]);
+   cases.get(entry.caseId).push(entry);
+  }
+  const resultStatus={passed:L('Passed','Επιτυχία'),failed:L('Failed','Αποτυχία'),
+   flaky:L('Flaky','Ασταθές'),skipped:L('Skipped','Παράλειψη'),
+   blocked:L('Blocked','Μπλοκαρισμένο'),untested:L('Untested','Χωρίς δοκιμή')};
+  const details=cases.size?'<table class="result-details"><thead><tr>'+
+   [L('Attempt','Προσπάθεια'),L('Profile','Προφίλ'),L('Source','Πηγή'),L('Status','Κατάσταση')].map(x=>'<th>'+esc(x)+'</th>').join('')+
+   '</tr></thead><tbody>'+[...cases].map(([id,rows])=>
+    '<tr class="result-case"><td colspan="4"><strong>'+esc(L('Case ID','Κωδικός δοκιμής'))+' · '+esc(id)+'</strong></td></tr>'+
+    rows.map(r=>'<tr>'+[r.attempt,r.profile,r.source,resultStatus[r.status]].map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')
+   ).join('')+'</tbody></table>':empty();
+  sections.find(s=>s.id==='appendix').body+='<div id="result-model">'+h(L('Execution records','Καταγραφές εκτέλεσης'))+
+   records+h(L('Results by case and attempt','Αποτελέσματα ανά δοκιμή και προσπάθεια'))+details+'</div>';
  }
  const vars={...Object.fromEntries(Object.entries(tokens.color).filter(([,v])=>typeof v==='string')),...tokens.color.status};
  return '<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8">'+

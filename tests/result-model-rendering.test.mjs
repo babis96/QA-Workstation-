@@ -8,6 +8,7 @@ import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright';
 import {verifyPremiumPage} from '../dashboard/premium-quality-gate.mjs';
+import {renderPremium} from '../dashboard/premium-report.mjs';
 import resultModule from '../lib/qa-result-model.cjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const sha=value=>createHash('sha256').update(value).digest('hex');
@@ -52,12 +53,71 @@ test('legacy dashboard and bilingual PDF retain the same result model and manual
    await verifyPremiumPage(page,lang,true);
    const cells=await page.locator('#result-model tbody tr').first().locator('td').allTextContents();
    assert.deepEqual(cells,['legacy','1','2','0','0','0','0']);
+   const detailRows=await page.locator('#result-model .result-details tbody tr').evaluateAll(rows=>{
+    let id='';const results=[];
+    for(const row of rows){
+     const cells=[...row.querySelectorAll('td')].map(c=>c.textContent.trim());
+     if(row.classList.contains('result-case')){id=cells[0].split(' · ')[1];continue;}
+     results.push([id,...cells]);
+    }
+    return results;
+   });
+   const status=lang==='el'?{passed:'Επιτυχία',failed:'Αποτυχία',flaky:'Ασταθές',skipped:'Παράλειψη',blocked:'Μπλοκαρισμένο',untested:'Χωρίς δοκιμή'}:
+    {passed:'Passed',failed:'Failed',flaky:'Flaky',skipped:'Skipped',blocked:'Blocked',untested:'Untested'};
+   const expectedRows=model.entries.map(r=>[r.caseId,String(r.attempt),r.profile,r.source,status[r.status]].join('|')).sort();
+   assert.deepEqual(detailRows.map(r=>r.join('|')).sort(),expectedRows);
    const file=path.join(dir,'report-'+lang+'.pdf');
    await page.pdf({path:file,format:'A4',printBackground:true});
    const layout=execFileSync('pdftotext',['-layout',file,'-'],{encoding:'utf8'});
    const text=layout.replace(/\s+/g,'');
    assert.ok(text.includes(model.digest),'PDF must retain the model digest for '+lang);
+   for(const id of new Set(model.entries.map(r=>r.caseId)))
+    assert.ok(text.includes(id),'PDF must retain the full case ID '+id+' in '+lang);
    assert.match(layout,/^\s*legacy\s+1\s+2\s+0\s+0\s+0\s+0\s*$/m,'PDF counts must match the model for '+lang);
   }
  }finally{await browser.close();}
+});
+
+test('bilingual case details preserve source profile and attempt identities',{timeout:120000},async t=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'qa-result-details-'));
+ const browser=await chromium.launch(process.env.QA_EH_CHROMIUM?{executablePath:process.env.QA_EH_CHROMIUM}:{});
+ t.after(async()=>{await browser.close();fs.rmSync(dir,{recursive:true,force:true});});
+ const page=await browser.newPage({offline:true,serviceWorkers:'block'});
+ await page.route('**/*',route=>route.abort());
+ const chrome={caseId:'cart-total',attempt:1,profile:'chromium',source:'browser'};
+ const firefox={...chrome,profile:'firefox'},api={...chrome,source:'api'},otherApi={...firefox,source:'api'};
+ const manual={caseId:'charter-cart',attempt:2,profile:'operator-reported',source:'manual'};
+ const planner={caseId:'QCA-CART-001',attempt:1,profile:'discovery',source:'planner'};
+ const model=resultModule.buildResultModel({scopeDigest:'a'.repeat(64),plan:[chrome,firefox,api,otherApi,manual,planner],
+  observations:[{...chrome,status:'passed'},{...firefox,status:'failed'},{...api,status:'failed'},
+   {...manual,status:'blocked',reason:'OPERATOR_REPORTED_UNVERIFIED'},{...planner,status:'blocked',reason:'PLANNER_REVIEW_REQUIRED'}],
+  findings:[{id:'b'.repeat(64),origin:'api',decision:'confirmed',target:api}]});
+ const site='Controlled shop',runKey='c'.repeat(64);
+ const coverage=[chrome,firefox].map(ref=>({identity:ref.profile+':cart-total',name:'cart-total',scope:{id:'cart-total'},
+  site,project:ref.profile,status:'unexpected',resultRefs:[ref]}));
+ const failures=coverage.map(r=>({identity:r.identity,status:r.status,error:'Controlled failure'}));
+ const data={client:site,synthetic:true,runKey,resultModel:model,coverage,failures,manual:[],
+  history:[{runKey,t:'2026-12-26T12:00:00Z',passed:0,failed:2,skipped:0,flaky:0}]};
+ for(const lang of ['el','en']){
+  await page.setContent(renderPremium(data,lang));
+  await verifyPremiumPage(page,lang,true);
+  const rows=await page.locator('#result-model .result-details tbody tr').evaluateAll(elements=>{
+   let id='';const out=[];
+   for(const row of elements){
+    const cells=[...row.querySelectorAll('td')].map(c=>c.textContent.trim());
+    if(row.classList.contains('result-case')){id=cells[0].split(' · ')[1];continue;}
+    out.push([id,...cells]);
+   }
+   return out;
+  });
+  const labels=lang==='el'?{passed:'Επιτυχία',failed:'Αποτυχία',flaky:'Ασταθές',skipped:'Παράλειψη',blocked:'Μπλοκαρισμένο',untested:'Χωρίς δοκιμή'}:
+   {passed:'Passed',failed:'Failed',flaky:'Flaky',skipped:'Skipped',blocked:'Blocked',untested:'Untested'};
+  assert.deepEqual(rows.map(r=>r.join('|')).sort(),
+   model.entries.map(r=>[r.caseId,r.attempt,r.profile,r.source,labels[r.status]].join('|')).sort());
+  const pdf=path.join(dir,lang+'.pdf');
+  await page.pdf({path:pdf,format:'A4',printBackground:true,preferCSSPageSize:true});
+  const text=execFileSync('pdftotext',['-layout',pdf,'-'],{encoding:'utf8'}).replace(/\s+/g,'');
+  for(const entry of model.entries)for(const value of [entry.caseId,entry.profile,entry.source])
+   assert.ok(text.includes(value),'Missing printed '+value+' in '+lang);
+ }
 });

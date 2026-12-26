@@ -1,9 +1,9 @@
 {
   "version": 1,
   "checkpointCounts": {
-    "VERIFIED": 19,
-    "PARTIAL": 31,
-    "OPEN": 35,
+    "VERIFIED": 21,
+    "PARTIAL": 30,
+    "OPEN": 34,
     "BLOCKED": 7
   },
   "checkpoints": [
@@ -311,9 +311,9 @@
     {
       "id": "FIX-006-01",
       "description": "Ενοποίησε αποτελέσματα από planner, manual QA, API, παλιά reports και browsers σε κοινό μοντέλο.",
-      "status": "PARTIAL",
-      "evidence": "tests/qa-result-model.test.cjs",
-      "remaining": "Planner, scoped operator records, legacy attempts, browser and API observations share a model. Full three-browser verification and independent review remain pending."
+      "status": "VERIFIED",
+      "evidence": "certifications/PRODUCT-INCREMENT-031.md",
+      "remaining": ""
     },
     {
       "id": "FIX-006-02",
@@ -353,9 +353,9 @@
     {
       "id": "FIX-006-07",
       "description": "Πιστοποίησε EL/EN και HTML σε άδειο, μεγάλο, μικτό και ελλιπές report με εικόνες και συμφωνία ποσών.",
-      "status": "OPEN",
-      "evidence": "",
-      "remaining": "Acceptance evidence has not been recorded."
+      "status": "VERIFIED",
+      "evidence": "tests/premium-financial-report.test.mjs",
+      "remaining": ""
     },
     {
       "id": "FIX-006-08",

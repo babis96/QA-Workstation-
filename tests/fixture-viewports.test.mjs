@@ -51,9 +51,10 @@ test('four approved viewports run in three browsers and unavailable engines rema
  assert.throws(()=>planEcja({adapter:'Shopify',capabilities:[],selectors:{}},'chromium',
   {...context,viewport:STANDARD_VIEWPORTS[0]}),/SCOPE_MISMATCH/);
  await assert.rejects(stageDelivery({...audit,results:audit.results.slice(1)},
-  {directory:path.join(dir,'missing')}),/INCOMPLETE_FIXTURE_AUDIT/);
+  {directory:path.join(dir,'missing')}),/FIXTURE_RETEST_BINDING_INVALID/);
  const missing=await runEcjaCase('ECJA-T013',{...args,executablePaths:{...args.executablePaths,firefox:path.join(dir,'missing-firefox')}});
  assert.equal(missing.audit.complete,false);
  assert.equal(missing.audit.results.filter(r=>r.reason==='ENGINE_UNAVAILABLE').length,4);
  assert.equal(missing.audit.results.filter(r=>r.status==='skipped').length,4);
+ await assert.rejects(stageDelivery(missing.audit,{directory:path.join(dir,'incomplete')}) ,/INCOMPLETE_FIXTURE_AUDIT/);
 });

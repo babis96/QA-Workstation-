@@ -134,16 +134,31 @@ test('bilingual report variants retain evidence and monetary states in physical 
    await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()));});
    await verifyPremiumPage(page,lang,true);
    assert.equal(await page.locator('#detail figure img').count(),observedFindings.length);
+   if(size){
+    const total=await page.locator('#financial tr').filter({hasText:lang==='el'?'cart · Σύνολο παραγγελίας':'cart · Order total'}).locator('td').allTextContents();
+    const expected=lang==='el'?'EUR 24,00':'EUR 24.00';
+    const ui=variant==='incomplete'?'—':lang==='el'?'EUR 23,98':'EUR 23.98';
+    const status=variant==='incomplete'?(lang==='el'?'ΔΕΝ ΕΛΕΓΧΘΗΚΕ':'NOT TESTED'):(lang==='el'?'ΑΠΟΤΥΧΙΑ':'FAIL');
+    assert.deepEqual(total.slice(2),[expected,ui,expected,status],variant+' '+lang+' monetary row');
+   }
    const pdf=path.join(dir,variant+'-'+lang+'.pdf');
    await page.pdf({path:pdf,format:'A4',printBackground:true,preferCSSPageSize:true});
-   verifyA4Dimensions(execFileSync('pdfinfo',[pdf],{encoding:'utf8'}));
+   const info=execFileSync('pdfinfo',[pdf],{encoding:'utf8'});
+   verifyA4Dimensions(info);
+   const pages=Number(/^Pages:\s+(\d+)/m.exec(info)?.[1]);
+   assert.ok(pages>=8,variant+' missing pages');
    const text=execFileSync('pdftotext',['-layout',pdf,'-'],{encoding:'utf8'});
+   const physical=text.split('\f').filter(p=>p.trim());
+   assert.equal(physical.length,pages,variant+' page count');
+   assert.ok(physical.every(p=>p.trim().length>=100),variant+' sparse page');
    assert.ok(text.includes('SYNTHETIC DEMO'),variant+' '+lang);
-   if(size)assert.ok(text.includes('CASE-'+String(size).padStart(3,'0')),variant+' missing final case');
+   for(const c of coverage)assert.ok(text.includes(c.name),variant+' missing '+c.name);
    if(observedFindings.length){
     assert.ok(text.includes('EVIDENCE-MARKER'),variant+' missing finding');
     assert.match(execFileSync('pdfimages',['-list',pdf],{encoding:'utf8'}),/image\s+640\s+320\b/);
     assert.ok(text.includes(lang==='el'?'EUR 23,98':'EUR 23.98'),variant+' missing UI amount');
+    const amount=lang==='el'?'EUR 24,00':'EUR 24.00';
+    assert.ok(text.split(amount).length>=3,variant+' expected and API amounts missing');
    }
    if(variant==='incomplete'){
     const row=await page.locator('#financial tr').filter({hasText:lang==='el'?'cart · Σύνολο παραγγελίας':'cart · Order total'}).innerText();
