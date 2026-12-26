@@ -111,6 +111,13 @@
         "all 121 cases have an execution type and 21 legacy mappings are reviewed",
         "unknown scope and duplicate cases fail closed"
       ]
+    },
+    {
+      "file": "tests/ecja-review-evidence.test.mjs",
+      "requiredNames": [
+        "execution modes distinguish sandbox, local and automated cases and require all seven reviews",
+        "human review requires trusted role and signature bound to evidence, scope and expiry"
+      ]
     }
   ]
 }
