@@ -283,6 +283,20 @@
         "runtime audit records lockfile tools and browser presence without claiming launches",
         "runtime audit blocks mismatched versions missing tools browsers and fonts"
       ]
+    },
+    {
+      "file": "tests/qbe-evidence-provenance.test.cjs",
+      "requiredNames": [
+        "exported capture bytes are checked against finding scope and provenance",
+        "receipt scope identity fingerprint and capture metadata changes fail closed",
+        "replacing image and its file checksum cannot bypass capture provenance"
+      ]
+    },
+    {
+      "file": "tests/qbe-evidence-rendering.test.mjs",
+      "requiredNames": [
+        "rendered fixture packages bind actual screenshot bytes to finding provenance"
+      ]
     }
   ]
 }

@@ -83,3 +83,16 @@ presence, Poppler versions and Noto Sans. Missing or mismatched required
 components return a nonzero exit code. Browser presence alone does not
 establish a successful launch. The full product gate runs this preflight before
 starting its suites.
+
+## Integration and fixture evidence verification
+
+Run scripts/verify-integrated-candidate.py with --manifest-sha256 supplied by
+an independently controlled source. A locally generated digest verifies
+integrity only. The product CI gate reads PRODUCT_INTEGRATED_MANIFEST_SHA.
+A different valid commit can be checked with --candidate and is rejected.
+
+New synthetic fixture packages contain evidence provenance version 1. Inspection
+checks the complete browser and viewport matrix, each finding's capture
+identity, scope and exported PNG bytes. Recreate older synthetic packages that
+lack this provenance before approval. An approved receipt digest remains
+necessary for publication.

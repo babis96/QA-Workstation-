@@ -174,3 +174,16 @@ Node 24 under `~/.local/opt`, and isolated clean-shell tests run twice.
 The full gate now rejects missing or mismatched runtime dependencies.
 The local audit correctly reported the Playwright mismatch and missing pinned
 browsers. The user's actual WSL installation remains unverified.
+
+## Integration objects and capture provenance
+
+The local register is 19/92 verified, 28 partial, 38 open and 7 blocked.
+FIX-007-01 checks the actual Git objects and changed blob hashes against a
+separately supplied manifest digest. FIX-007-03 checks the staged fixture
+capture scope, finding identity, browser, viewport and bytes during package
+inspection. Other evidence routes still require review.
+
+The selected run passed 100/111 named tests, 25/25 Python tests and 9/9 additional
+SQLite and delivery tests. Three browser suites were not run. Independent
+manifest approval, CI configuration and full browser verification remain
+outstanding. See certifications/PRODUCT-INCREMENT-026.md.

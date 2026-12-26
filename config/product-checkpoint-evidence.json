@@ -37,6 +37,14 @@
       "evidence": "lib/ecja-specifications.json",
       "remaining": "Six tables reconciled. Direct runner evidence remains incomplete."
     },
+    "FIX-002-01": {
+      "evidence": "tests/runtime-preflight.test.mjs",
+      "remaining": "A clean shell resolves the newest existing Node 24 under the configured home. The user’s actual WSL installation and a second real shell remain unverified."
+    },
+    "FIX-002-02": {
+      "evidence": "lib/runtime-preflight.mjs",
+      "remaining": "The preflight reports versions and missing dependencies and blocks the full gate. The pinned browser installation and actual WSL audit remain unverified."
+    },
     "FIX-002-04": {
       "evidence": "tests/privacy-boundary.test.mjs",
       "remaining": "Structured scrubbing tested. All legacy outputs remain unverified."
@@ -61,6 +69,26 @@
       "evidence": "certifications/PRODUCT-INCREMENT-013.md",
       "remaining": "CLI, dashboard and CI configuration added. Protected CI run and independent anchors remain."
     },
+    "FIX-003-01": {
+      "evidence": "tests/qbe-intake-server.test.mjs",
+      "remaining": "Scoped form, quote and accepted order plan use actual lists. Binding the plan to authorized execution remains."
+    },
+    "FIX-003-03": {
+      "evidence": "tests/qbe-intake-draft.test.mjs",
+      "remaining": "Signed domain attestations and representative scope checks are implemented. Independent domain verification and real trusted identities remain."
+    },
+    "FIX-003-05": {
+      "evidence": "tests/fixture-selector-preflight.test.mjs",
+      "remaining": "Real Chromium fixture checks unique and ambiguous selectors and denies ambiguous activation. Real customer intake and external environments remain unverified."
+    },
+    "FIX-003-06": {
+      "evidence": "tests/fixture-rule-confirmation.test.mjs",
+      "remaining": "Pinned fixture rules require separate versioned confirmations. Real merchant rule approval and authenticated reviewer identity remain unverified."
+    },
+    "FIX-003-07": {
+      "evidence": "tests/fixture-policy-binding.test.mjs",
+      "remaining": "Fixture approval binds the actual database, target, scope and exact reservation policy. Changed policies stop transport. Binding an accepted customer order to an authorized external adapter remains."
+    },
     "FIX-003-08": {
       "evidence": "tests/fixture-authorization.test.mjs",
       "remaining": "Fixture approval and exceptions enforced. Full product intake remains."
@@ -73,41 +101,25 @@
       "evidence": "lib/fixture-resource-grants.mjs",
       "remaining": "Fixture rejects staging and production. Separate authorized adapters remain."
     },
-    "FIX-003-01": {
-      "evidence": "tests/qbe-intake-server.test.mjs",
-      "remaining": "Scoped form, quote and accepted order plan use actual lists. Binding the plan to authorized execution remains."
-    },
-    "FIX-003-03": {
-      "evidence": "tests/qbe-intake-draft.test.mjs",
-      "remaining": "Signed domain attestations and representative scope checks are implemented. Independent domain verification and real trusted identities remain."
+    "FIX-006-03": {
+      "evidence": "tests/fixture-outcomes.test.mjs",
+      "remaining": "Fixture findings preserve financial and business causes, source and confidence in results and receipts. Other report sources still need end-to-end verification."
     },
     "FIX-006-11": {
       "evidence": "tests/fixture-retest-findings.test.mjs",
       "remaining": "Fixture comparisons and durable claims are tested. A crash before execution resumes once; a running job is blocked as uncertain. Merchant version provenance and full browser coverage remain unverified."
     },
+    "FIX-007-01": {
+      "evidence": "tests/python/test_integrated_git_verifier.py",
+      "remaining": "Local Git object and manifest checks pass. A protected independently approved manifest digest and independent CI verification are still required."
+    },
+    "FIX-007-03": {
+      "evidence": "tests/qbe-evidence-provenance.test.cjs",
+      "remaining": "Fixture capture provenance is checked at staging and inspection. Other evidence exporters and independently reviewed provenance remain to be verified."
+    },
     "FIX-007-05": {
       "evidence": "tests/product-gate-verifier.test.mjs",
       "remaining": "Local tests reject missing, duplicate or truncated TAP output. Protected CI with an independently pinned manifest remains unverified."
-    },
-    "FIX-003-05": {
-      "evidence": "tests/fixture-selector-preflight.test.mjs",
-      "remaining": "Real Chromium fixture checks unique and ambiguous selectors and denies ambiguous activation. Real customer intake and external environments remain unverified."
-    },
-    "FIX-003-07": {
-      "evidence": "tests/fixture-policy-binding.test.mjs",
-      "remaining": "Fixture approval binds the actual database, target, scope and exact reservation policy. Changed policies stop transport. Binding an accepted customer order to an authorized external adapter remains."
-    },
-    "FIX-006-03": {
-      "evidence": "tests/fixture-outcomes.test.mjs",
-      "remaining": "Fixture findings preserve financial and business causes, source and confidence in results and receipts. Other report sources still need end-to-end verification."
-    },
-    "FIX-003-06": {
-      "evidence": "tests/fixture-rule-confirmation.test.mjs",
-      "remaining": "Pinned fixture rules require separate versioned confirmations. Real merchant rule approval and authenticated reviewer identity remain unverified."
-    },
-    "FIX-007-33": {
-      "evidence": "tests/fixture-retest-recovery.test.mjs",
-      "remaining": "Real SIGKILL tests cover claim recovery, completed result replay and refusal to repeat a running job. Actual recipient receipt and the full H-08 browser flow remain unverified."
     },
     "FIX-007-29": {
       "evidence": "tests/fixture-live-progress.test.mjs",
@@ -117,13 +129,9 @@
       "evidence": "tests/premium-financial-report.test.mjs",
       "remaining": "Local bilingual PDFs and monetary contexts are checked. Complete staged browser matrix, every finding and independent report review remain unverified."
     },
-    "FIX-002-01": {
-      "evidence": "tests/runtime-preflight.test.mjs",
-      "remaining": "A clean shell resolves the newest existing Node 24 under the configured home. The user’s actual WSL installation and a second real shell remain unverified."
-    },
-    "FIX-002-02": {
-      "evidence": "lib/runtime-preflight.mjs",
-      "remaining": "The preflight reports versions and missing dependencies and blocks the full gate. The pinned browser installation and actual WSL audit remain unverified."
+    "FIX-007-33": {
+      "evidence": "tests/fixture-retest-recovery.test.mjs",
+      "remaining": "Real SIGKILL tests cover claim recovery, completed result replay and refusal to repeat a running job. Actual recipient receipt and the full H-08 browser flow remain unverified."
     }
   },
   "blocked": {

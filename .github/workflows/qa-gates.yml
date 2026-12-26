@@ -64,6 +64,7 @@ jobs:
     env:
       PRODUCT_MANIFEST_SHA: ${{ vars.PRODUCT_MANIFEST_SHA }}
       PRODUCT_SOURCE_SHA: ${{ vars.PRODUCT_SOURCE_SHA }}
+      PRODUCT_INTEGRATED_MANIFEST_SHA: ${{ vars.PRODUCT_INTEGRATED_MANIFEST_SHA }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -74,6 +75,10 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: sudo apt-get update && sudo apt-get install -y poppler-utils fonts-noto-core
+      - name: Verify independently pinned integration objects
+        run: |
+          test -n "$PRODUCT_INTEGRATED_MANIFEST_SHA"
+          python3 scripts/verify-integrated-candidate.py --manifest-sha256 "$PRODUCT_INTEGRATED_MANIFEST_SHA"
       - name: Verify independently pinned local product gates
         run: |
           test -n "$PRODUCT_MANIFEST_SHA" && test -n "$PRODUCT_SOURCE_SHA"

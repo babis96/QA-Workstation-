@@ -6,10 +6,13 @@
       "spec_hash": "dddddf65c67c42eac856808203082fe0be7f614a78e8f0363e86fb591977d214",
       "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "Compare pinned parent and tree against an independent manifest, including a different valid SHA.",
+      "reason": "Git objects and changed blob hashes are checked against a separately supplied manifest digest. Protected independent pin and CI review remain required.",
       "artifacts": [
         "config/product-baseline.json",
-        "scripts/audit-product-trace.py"
+        "config/integrated-git-manifest.json",
+        "lib/integrated_git_verifier.py",
+        "scripts/verify-integrated-candidate.py",
+        "tests/python/test_integrated_git_verifier.py"
       ],
       "related_requirements": [
         "QBE-001",
@@ -18,7 +21,9 @@
       "mapping_notes": "Compare pinned parent and tree against an independent manifest, including a different valid SHA.",
       "checks": {
         "AC1": [
-          "e01_independent_tree_parent_hash"
+          "test_pinned_git_objects_match_manifest",
+          "test_valid_but_different_commit_is_rejected",
+          "test_forged_manifest_with_matching_digest_still_fails_object_comparison"
         ]
       }
     },
@@ -46,10 +51,15 @@
       "spec_hash": "0d552d665efc47d3f76a77a970218ef8253ceb0905599ce37f0702ca68252f15",
       "dependency_notes": "Independent QA-0207 review is required before assignment. Reuse the mapped requirements and their evidence.",
       "disposition": "ready",
-      "reason": "Capture bytes are authenticated locally. Extend to every evidence type.",
+      "reason": "Staged capture bytes now bind to finding, browser, viewport, scope and receipt. Independent review of all other evidence exporters remains required.",
       "artifacts": [
         "lib/scoped-evidence.mjs",
-        "tests/scoped-evidence.test.mjs"
+        "tests/scoped-evidence.test.mjs",
+        "lib/qbe-evidence-provenance.cjs",
+        "lib/qbe-delivery.cjs",
+        "lib/phase-eh-service.mjs",
+        "tests/qbe-evidence-provenance.test.cjs",
+        "tests/qbe-evidence-rendering.test.mjs"
       ],
       "related_requirements": [
         "RIE-005",
@@ -58,7 +68,10 @@
       "mapping_notes": "Capture bytes are authenticated locally. Extend to every evidence type.",
       "checks": {
         "AC1": [
-          "e03_actual_bytes_provenance"
+          "e03_actual_bytes_provenance",
+          "exported capture bytes are checked against finding scope and provenance",
+          "replacing image and its file checksum cannot bypass capture provenance",
+          "rendered fixture packages bind actual screenshot bytes to finding provenance"
         ]
       }
     },
