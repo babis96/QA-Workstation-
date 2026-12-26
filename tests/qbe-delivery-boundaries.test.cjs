@@ -21,8 +21,8 @@ test('v19 upgrade preserves receipts and requires intent for new deliveries', t 
   db.recordDelivery(legacy, digest, scope);
   db.close();
   db = new DatabaseSync(file);
-  // Reverse only the additive v20 migration.
-  db.exec('DROP TABLE publication_intents; PRAGMA user_version=19');
+  // Restore the v19 schema by removing later additive tables.
+  db.exec('DROP TABLE fixture_resource_usage; DROP TABLE fixture_execution_grants; DROP TABLE publication_intents; PRAGMA user_version=19');
   db.close();
   db = openStore(file);
   assert.equal(db.recordDelivery(legacy, digest, scope, {requireIntent:true}), false);
@@ -32,7 +32,7 @@ test('v19 upgrade preserves receipts and requires intent for new deliveries', t 
   const started = db.beginPublication(next, digest, scope);
   db.close();
   db = new DatabaseSync(file);
-  assert.equal(db.prepare('PRAGMA user_version').get().user_version, 20);
+  assert.equal(db.prepare('PRAGMA user_version').get().user_version, 22);
   assert.deepEqual(db.prepare('SELECT ord FROM publication_intents').all().map(row => row.ord), ['next']);
   db.close();
   db = openStore(file);

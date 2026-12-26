@@ -147,6 +147,21 @@
         "viewport dimensions are bounded and uniquely identified",
         "four approved viewports run in three browsers and unavailable engines remain visible"
       ]
+    },
+    {
+      "file": "tests/fixture-resource-grants.test.mjs",
+      "requiredNames": [
+        "exact resource grants bind purpose, method, origin, attempts and durable scope"
+      ]
+    },
+    {
+      "file": "tests/sqlite-migration-gate.test.mjs",
+      "requiredNames": [
+        "v1 migration preserves records and fails closed on legacy reservations",
+        "failed v19 upgrade rolls back DDL, version and evidence cleanup before retry",
+        "v19 upgrade preserves receipts and requires intent for new deliveries",
+        "PDF renderer completes while denying HTTP and WebSocket traffic"
+      ]
     }
   ]
 }

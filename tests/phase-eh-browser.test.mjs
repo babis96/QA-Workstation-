@@ -1,3 +1,4 @@
+import {fixtureResourceGrants} from '../fixtures/fixture-resource-grants.mjs';
 import test,{before,after} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -72,7 +73,7 @@ test('F-08 ten controlled storefronts are discovered without per-shop code chang
  }
 });
 test('H-03 Chromium Firefox and WebKit execute scoped UI and API checks',{timeout:300000},async()=>{
- const permission={status:'ACTIVE',expiresAt:new Date(Date.now()+300000).toISOString(),
+ const permission={environment:'local-fixture',resourceGrants:fixtureResourceGrants('cart'),status:'ACTIVE',expiresAt:new Date(Date.now()+300000).toISOString(),
   allowedOrigins:[new URL(shop.url).origin],scope,maxPages:10};
  const args={store,target:shop.url,scope,permission,executablePaths:executablePath?{chromium:executablePath}:{},cases};
  await assert.rejects(executeFixtureOrder(args),/approval_required/);
@@ -131,7 +132,7 @@ test('H-07 private delivery publishes atomically and completes 20 synthetic orde
    const raw=JSON.stringify({mode:'fixture',type:'fixture.payment',eventId:'pay_'+suffix,orderId:order.orderId,
     timestamp:Date.now(),amountCents:9900,currency:'EUR'});
    assert.equal(store.applyFixturePayment(order,raw,createHmac('sha256',key).update(raw).digest('hex'),key),true);
-   const permission={status:'ACTIVE',expiresAt:new Date(Date.now()+300000).toISOString(),
+   const permission={environment:'local-fixture',resourceGrants:fixtureResourceGrants('cart'),status:'ACTIVE',expiresAt:new Date(Date.now()+300000).toISOString(),
     allowedOrigins:[new URL(shop.url).origin],scope:order,maxPages:10};
    const args={store,target:shop.url,scope:order,permission,cases,executablePaths:executablePath?{chromium:executablePath}:{}};
    await reviewFixture(args);
@@ -154,7 +155,7 @@ test('H-08 one scoped retest checks fixes after approved delivery',{timeout:3000
  policy(nextScope);shop.setFault(false);
  const args={store,originalScope:scope,originalDirectory:output,originalDigest:stage.digest,
   scopeDigest:stage.scopeDigest,retestRun:'retest_a',target:shop.url,cases,
-  permission:{status:'ACTIVE',expiresAt:new Date(Date.now()+300000).toISOString(),
+  permission:{environment:'local-fixture',resourceGrants:fixtureResourceGrants('cart'),status:'ACTIVE',expiresAt:new Date(Date.now()+300000).toISOString(),
    allowedOrigins:[new URL(shop.url).origin],scope:nextScope,maxPages:10},
   executablePaths:executablePath?{chromium:executablePath}:{}};
  await reviewFixture({store,target:shop.url,scope:nextScope,permission:args.permission,cases,executablePaths:args.executablePaths});

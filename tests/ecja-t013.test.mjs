@@ -1,3 +1,4 @@
+import {fixtureResourceGrants} from '../fixtures/fixture-resource-grants.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -25,7 +26,7 @@ test('T013 verifies title and EUR24, reports missing price and denies unapproved
    request:{requests:30,bytes:5000000,costCents:0,freeVerified:true},
    limits:{requests:10000,bytes:1000000000,active:1}}),{mode:0o600});
   process.env.QBE_LOCAL_POLICY=policy;
-  const permission={status:'ACTIVE',expiresAt:new Date(Date.now()+300000).toISOString(),
+  const permission={environment:'local-fixture',resourceGrants:fixtureResourceGrants('t013'),status:'ACTIVE',expiresAt:new Date(Date.now()+300000).toISOString(),
    allowedOrigins:[new URL(shop.url).origin],scope,maxPages:10};
   const args={store,scope,target:shop.url,permission,executablePaths:executablePath?{chromium:executablePath}:{}};
   await assert.rejects(prepareT013({...args,permission:{...permission,status:'REVOKED'}}),/PERMISSION_DENIED/);

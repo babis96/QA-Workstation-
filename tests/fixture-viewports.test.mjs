@@ -1,3 +1,4 @@
+import {fixtureResourceGrants} from '../fixtures/fixture-resource-grants.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -26,7 +27,7 @@ test('four approved viewports run in three browsers and unavailable engines rema
   request:{requests:1000,bytes:20000000,costCents:0,freeVerified:true},
   limits:{requests:100000,bytes:2000000000,active:1}}),{mode:0o600});
  process.env.QBE_LOCAL_POLICY=policy;
- const permission={status:'ACTIVE',expiresAt:new Date(Date.now()+300000).toISOString(),
+ const permission={environment:'local-fixture',resourceGrants:fixtureResourceGrants('t013'),status:'ACTIVE',expiresAt:new Date(Date.now()+300000).toISOString(),
   allowedOrigins:[new URL(shop.url).origin],scope,maxPages:30};
  const chromium=process.env.QA_EH_CHROMIUM;
  const args={store,scope,target:shop.url,permission,viewports:STANDARD_VIEWPORTS,executablePaths:chromium?{chromium}:{}};

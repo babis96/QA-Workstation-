@@ -8,7 +8,7 @@ const { chromium } = createRequire(import.meta.url)('@playwright/test');
 
 // Φτιάχνει docs/report.pdf από το dashboard, ώστε να το στέλνεις ως αναφορά στον πελάτη.
 if (!fs.existsSync('docs/index.html')) { console.log('δεν υπάρχει docs/index.html'); process.exit(1); }
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.QA_EH_CHROMIUM?{executablePath:process.env.QA_EH_CHROMIUM}:{});
 try {
 const context=await browser.newContext({serviceWorkers:'block',offline:true});
 const documentUrl=pathToFileURL(path.resolve('docs/index.html')).href;
