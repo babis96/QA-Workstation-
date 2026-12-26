@@ -27,7 +27,7 @@ Additional partial work remains open
 | FIX-002-09 | Pinned mandatory local suite manifest and separate verifier process reject missing, skipped, duplicate and failed results. | Full historical suite and dashboard/CLI integration remain open. |
 | FIX-003-08/09 | Fixture preflight and explicit stored approval, scoped digest, atomic grant and revocation. Direct fixture audit requires the grant. | Real representative authentication, domain control and production activation remain open. |
 
-No release, live customer execution or commercial readiness is certified. The verified count is 14/92 (15.22%).
+No release, live customer execution or commercial readiness is certified. The verified count is 15/92 (16.30%).
 
 ## Finding evidence
 
@@ -51,7 +51,7 @@ Limits apply to guarded local fixture execution.
 | Checkpoint | Status | Evidence |
 |---|---|---|
 | FIX-005-06 | VERIFIED | Fixture business rules resolve to separately pinned contracts. Approval binds the contract digest. Empty, unknown or mismatched expectations and incomplete UI/API observations cannot pass. |
-| FIX-005-08 | PARTIAL | Product failure, runner error, access blockage and incomplete data have distinct outcomes. Approved non-applicability evidence is not yet integrated. |
+| FIX-005-08 | VERIFIED | Product failure, runner error, access blockage and incomplete data have distinct outcomes. Non-applicability requires signed scoped review of actual source bytes and is counted separately from passes. |
 
 The verified count is 12/92 (13.04%). Oracle contracts cover only the controlled fixture cases.
 

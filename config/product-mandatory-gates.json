@@ -162,6 +162,12 @@
         "v19 upgrade preserves receipts and requires intent for new deliveries",
         "PDF renderer completes while denying HTTP and WebSocket traffic"
       ]
+    },
+    {
+      "file": "tests/ecja-applicability.test.mjs",
+      "requiredNames": [
+        "non-applicability requires signed scoped review and actual source bytes"
+      ]
     }
   ]
 }
