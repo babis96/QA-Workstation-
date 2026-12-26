@@ -2,9 +2,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import {assertClientArtifactText,assertClientPdfPrivacy} from '../lib/client-artifact-privacy.mjs';
+import {cleanText} from '../lib/phase-privacy.mjs';
 
 test('client artifact text rejects credentials and personal information',()=>{
  assert.equal(assertClientArtifactText('QA report · total 24 EUR · Authorization: [REDACTED]'),true);
+ assert.equal(assertClientArtifactText('password=[REDACTED] next sentence'),true);
+ assert.throws(()=>assertClientArtifactText('password=[REDACTED] Authorization: Bearer abcdef123456'),/PRIVACY_REVIEW_REQUIRED/);
+ for(const raw of ['password=secret-value','access_token=secret-value','Authorization: Bearer secret-value']){
+  const once=cleanText(raw);assert.equal(cleanText(once),once);assert.doesNotMatch(once,/secret-value/);
+ }
  for(const text of ['Authorization: Bearer abcdef123456','password=secret-value','buyer@merchant.test',
   '123-45-6789','+39 333 123 4567','token=secret-value','eyJhbGciOiJIUzI1NiJ9.abc.xyz'])
   assert.throws(()=>assertClientArtifactText(text),/CLIENT_ARTIFACT_PRIVACY_REVIEW_REQUIRED/);
