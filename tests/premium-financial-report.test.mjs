@@ -1,3 +1,5 @@
+import {createHash} from 'node:crypto';
+import {verifyPrintedCaptures} from './helpers/pdf-capture-check.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -59,7 +61,11 @@ test('bilingual printed reports preserve monetary units and the matching evidenc
  const context=await browser.newContext({offline:true,serviceWorkers:'block',viewport:{width:640,height:320},deviceScaleFactor:1});await context.route('**/*',r=>r.abort());
  const page=await context.newPage();
  await page.setContent('<html><body style="background:#e8f2ff;color:#12233b"><h1>Controlled cart</h1><p>Total EUR 23.98</p></body></html>');
- const image='data:image/png;base64,'+(await page.screenshot()).toString('base64');
+ const captureBytes=await page.screenshot();
+ const captureHash=createHash('sha256').update(captureBytes).digest('hex');
+ fs.writeFileSync(path.join(dir,'evidence-'+captureHash+'.png'),captureBytes);
+ const provenance=[{sha256:captureHash,size:captureBytes.length}];
+ const image='data:image/png;base64,'+captureBytes.toString('base64');
  const runKey='a'.repeat(64),site='Controlled shop';
  const data={client:site,synthetic:true,runKey,coverage:[{identity:'cart:chromium',name:'cart',scope:{id:'cart'},site,project:'chromium',status:'expected'}],
   failures:[],manual:[],history:[{runKey,t:'2026-12-26T12:00:00Z',passed:1,failed:0,skipped:0,flaky:0}],
@@ -93,6 +99,16 @@ test('bilingual printed reports preserve monetary units and the matching evidenc
   assert.ok(text.includes(lang==='el'?'EUR 23,98':'EUR 23.98'));
   assert.ok(text.includes(lang==='el'?'KWD 1,234':'KWD 1.234'));
   assert.match(execFileSync('pdfimages',['-list',pdf],{encoding:'utf8'}),/image\s+640\s+320\b/);
+  const options={pdf,directory:dir,provenance,executablePath:process.env.QA_EH_CHROMIUM};
+  assert.equal((await verifyPrintedCaptures(options)).length,1);
+  const tampered=Buffer.from(captureBytes);tampered[tampered.length-1]^=1;
+  fs.writeFileSync(path.join(dir,'evidence-'+captureHash+'.png'),tampered);
+  await assert.rejects(verifyPrintedCaptures(options),/CAPTURE_HASH_MISMATCH/);
+  fs.writeFileSync(path.join(dir,'evidence-'+captureHash+'.png'),captureBytes);
+  await page.setContent('<html><body style="background:#000;color:#fff"><h1>Different image</h1></body></html>');
+  const other=await page.screenshot(),otherHash=createHash('sha256').update(other).digest('hex');
+  fs.writeFileSync(path.join(dir,'evidence-'+otherHash+'.png'),other);
+  await assert.rejects(verifyPrintedCaptures({...options,provenance:[{sha256:otherHash,size:other.length}]}),/PRINTED_CAPTURE_MISMATCH/);
  }
 });
 

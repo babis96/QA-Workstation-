@@ -1,0 +1,44 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {checkPrintedResults} from './printed-result-check.mjs';
+const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
+
+// Independent assertions against the delivered receipt, using the catalog's
+// expected findings rather than the runner's classification functions.
+export function checkScenarioOutcomes(scenario,outcomes){
+ assert.ok(Array.isArray(outcomes));
+ assert.deepEqual(outcomes.map(r=>r.engine).sort(),['chromium','firefox','webkit']);
+ for(const row of outcomes){
+  assert.equal(row.id,scenario.id);
+  assert.equal(row.status,scenario.status,scenario.id+' '+row.engine);
+  assert.ok(Array.isArray(row.modelFindings));
+  assert.deepEqual(row.modelFindings.map(f=>f.source+':'+f.field).sort(),[...scenario.findings].sort(),
+   scenario.id+' '+row.engine+' findings');
+  assert.ok(row.modelFindings.every(f=>f.confirmed===true));
+ }
+}
+export function checkOrderReceipt({scenario,scope,directory,digest}){
+ const bytes=fs.readFileSync(path.join(directory,'receipt.json'));
+ assert.equal(sha(bytes),digest,'Receipt digest');
+ const receipt=JSON.parse(bytes);
+ assert.equal(receipt.synthetic,true);
+ assert.deepEqual(receipt.scope,scope);
+ checkScenarioOutcomes(scenario,receipt.outcomes);
+ assert.equal(receipt.captureProvenance.length,scenario.findings.length*3);
+ assert.equal(new Set(receipt.captureProvenance.map(c=>c.findingId)).size,receipt.captureProvenance.length);
+ const printed={};
+ for(const lang of ['el','en']){
+  const name='premium-'+lang+'.pdf',file=path.join(directory,name);
+  const pdf=fs.readFileSync(file);
+  assert.equal(sha(pdf),receipt.files[name],name+' digest');
+  const text=execFileSync('pdftotext',['-layout',file,'-'],{encoding:'utf8',maxBuffer:24*1024*1024});
+  checkPrintedResults(text,receipt.resultModel,lang);
+  printed[lang]=sha(pdf);
+ }
+ return {scenario:scenario.id,scope,expected:{status:scenario.status,findings:scenario.findings},
+  actual:receipt.outcomes.map(r=>({engine:r.engine,status:r.status,
+   findings:r.modelFindings.map(f=>f.source+':'+f.field)})),receipt:digest,printed};
+}

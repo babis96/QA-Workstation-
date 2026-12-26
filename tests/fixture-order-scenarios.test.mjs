@@ -1,3 +1,4 @@
+import {checkScenarioOutcomes} from './helpers/order-receipt-check.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
@@ -17,6 +18,17 @@ test('synthetic order catalog contains 20 distinct scoped scenarios',()=>{
   assert.ok(scenarioResourceGrants(scenario.path).some(g=>g.path===scenario.path));
  }
  assert.throws(()=>scenarioResourceGrants('/outside'),/INVALID_SCENARIO_PATH/);
+ // Verify the independent receipt checker rejects missing browsers and altered findings.
+ const scenario=orderScenarios[1],outcomes=['chromium','firefox','webkit'].map(engine=>({
+  id:scenario.id,engine,status:scenario.status,modelFindings:[{source:'ui',field:'totalMinor',confirmed:true}]
+ }));
+ checkScenarioOutcomes(scenario,outcomes);
+ assert.throws(()=>checkScenarioOutcomes(scenario,outcomes.slice(1)));
+ assert.throws(()=>checkScenarioOutcomes(scenario,[outcomes[0],outcomes[0],outcomes[2]]));
+ const changed=structuredClone(outcomes);changed[0].modelFindings[0].source='api';
+ assert.throws(()=>checkScenarioOutcomes(scenario,changed));
+ const unconfirmed=structuredClone(outcomes);unconfirmed[0].modelFindings[0].confirmed=false;
+ assert.throws(()=>checkScenarioOutcomes(scenario,unconfirmed));
 });
 
 // Chromium-only observation check. The full order, three-browser report and
