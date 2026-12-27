@@ -1,8 +1,8 @@
 {
   "version": 1,
   "checkpointCounts": {
-    "VERIFIED": 50,
-    "PARTIAL": 33,
+    "VERIFIED": 51,
+    "PARTIAL": 32,
     "OPEN": 2,
     "BLOCKED": 7
   },
@@ -38,9 +38,9 @@
     {
       "id": "FIX-001-05",
       "description": "Κατέγραψε για κάθε εγγραφή του Β αν υπάρχει επαναχρησιμοποιήσιμος κώδικας εκτός κεντρικού planner.",
-      "status": "PARTIAL",
-      "evidence": "lib/ecja-specifications.json",
-      "remaining": "Six tables reconciled. Direct runner evidence remains incomplete."
+      "status": "VERIFIED",
+      "evidence": "config/product-ecja-reuse.json",
+      "remaining": ""
     },
     {
       "id": "FIX-002-01",

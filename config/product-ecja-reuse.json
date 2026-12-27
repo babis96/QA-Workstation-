@@ -1,0 +1,1501 @@
+{
+  "version": 1,
+  "reviewBaseCommit": "16561f09f41fd7537389eccadc81b3987319de89",
+  "scope": "Static review of reusable code outside the central planner. Local cases, reusable components and test-only code have different coverage. No-match means no suitable implementation was identified in the inspected sources.",
+  "inspectionPaths": [
+    "lib/competitive-localization.mjs",
+    "lib/fixture-discovery-facts.mjs",
+    "lib/phase-eh-discovery.mjs",
+    "tests/accessibility.spec.ts",
+    "tests/checkout-contract.ts",
+    "tests/checkout.spec.ts",
+    "tests/journey-a11y.spec.ts",
+    "tests/performance.spec.ts",
+    "tests/responsive.spec.ts",
+    "tests/seo.spec.ts",
+    "tests/smoke.spec.ts",
+    "tests/visual.spec.ts"
+  ],
+  "sourceHashes": {
+    "fixtures/commerce-sandbox.mjs": "1c8f6fea3b9aa40870f2a7ab363c93ef925a75287d5c2755d2f606b0a2e88fe0",
+    "fixtures/ecja-financial-cases.mjs": "78bc305c69a46d7ed10d23efd46d6278cf288ec8573408dd870a4ee3949edc38",
+    "lib/api-contract.cjs": "218f72eb01c7383d26fdea8e7eb9b40f6d670f4f855c868c2bdedf5c7fc4041c",
+    "lib/competitive-accessibility.mjs": "d5816db188efab983caabe48751746cb8853c8d93d8f32259e97a52e103ba905",
+    "lib/competitive-adapters.mjs": "6f1ef5cad3abe8060156d22821c6d64d8c6ef4743c87b9b0cd2fbe1c442fa641",
+    "lib/competitive-finance.mjs": "f8699d1f2270002ed5cd35ee51fa8dc7ee2661ff4e4b40048e1f7402fe1ab106",
+    "lib/competitive-localization.mjs": "3082bfb59a0c930fd8d40e477c7b3a300399fc2e24491bd0bc7d04f30894827c",
+    "lib/competitive-performance.mjs": "fae8b53d97e9fe854ac4bb1c6ffb64a15f70df6b809e500beef378e2089a493b",
+    "lib/ecja-catalog.json": "44d1d53457b45a8c09b98b268e3b19f0c3016760993dbcf27b3392d1c92f5957",
+    "lib/ecja-financial-lab.mjs": "05903bbc111fac2aaf03a53f2aaf2027b799f64eaba791b2f72718ff6df9764e",
+    "lib/ecja-t013-runner.mjs": "b356114b53a5322e9d0b43e95465ecbab4a7b16247d3349bd2e77996b76f5e6a",
+    "lib/fixture-business-oracle.mjs": "7baa4f1ab18bae9aad1568d0275f226b09a34c6defe5ffb5f4db71ab148d0a0e",
+    "lib/fixture-commerce-sandbox.cjs": "73e71663aa5dbb3eee63c398c7a75d80517ad13ad13a3c80707722fcec198bf3",
+    "lib/fixture-discovery-facts.mjs": "30da5db01788dabdaeba97119fb931c5f9faaa86b1258cca9b8b26ed6567e91d",
+    "lib/fixture-screenshot.mjs": "910943c274a461f79c2bffbfb1a608a1977d91bfcba6b17efb08c707338f36ea",
+    "lib/onboarding/permission-guard.mjs": "aa356a29b8ab964070e79310a1eb78216082ea558e904d5777fa658b9751aca1",
+    "lib/phase-eh-business.mjs": "e7a3713e5af8682ab515e83b59f8a4b6471a9deb99eaabe77e89f7ccdddc18d5",
+    "lib/phase-eh-discovery.mjs": "7f7e13454c2337a8266acd77741d06fb036a2f2e94f02c40284b5385c51731a2",
+    "lib/phase-privacy.mjs": "401cdc483331aa0052c152be27857f21ed20b220e4fa0a64470b651d66d7f52c",
+    "lib/qbe-execution-gateway.mjs": "765b3714d438b2afe3a19896f1433e5e852091801b0b02fa446b3ec34dabe306",
+    "lib/qbe-order-fixture.cjs": "0c32664734ffa3062d0744f16b6df2891ad57925c658ad6e7099ffe25f579116",
+    "lib/qbe-store.cjs": "053e5a1434c76c0a9dc64a875e8b4e0fc8a22e2e88c1d44cc670ad76a29a88e8",
+    "lib/scoped-evidence.mjs": "8fd52915431cb6ed3485ec84799ca36eb499af19059a2ec3e66e2a25a0daf6a1",
+    "tests/accessibility.spec.ts": "dfb5cfece8b9d7ce45f80719116ef374e914e16c2f5765bf55a591f98d8f72f0",
+    "tests/checkout-contract.ts": "efaa7e7d04c06f96ad1c067428b6e0518e5a6276de6d25f15387da43cf2cfa2b",
+    "tests/checkout.spec.ts": "342d72c5e3775d8aa42ab0ccedb57368502ab1795ad9cad7820ac9ff817fac55",
+    "tests/journey-a11y.spec.ts": "05d00d791b9b01253442ad6f0f628386df9364269deee336e4a04a35817407cc",
+    "tests/pages.spec.ts": "d67c1df61af19b9dfe994b6f3164176d8011524d4de18d2f1b3d4efbe98ca8b4",
+    "tests/performance.spec.ts": "8ca3e68a0937f6c6fa6223275362d222ea9a33b71758c259b57c2eb09c8fd6bc",
+    "tests/responsive.spec.ts": "eb8c19affb604847d18039094c2bcb54cd4be478c698837d0de6f22a91c753b5",
+    "tests/sandbox.spec.ts": "d3ee767f99e5582075ff047fd0689f426d0e7910ae3ff317157990843cd340b5",
+    "tests/seo.spec.ts": "7483f3b7cea01b3f10c03fe305e4257e8a63933ef0aed5b2e4a8f6964b9dfd86",
+    "tests/smoke.spec.ts": "7ca270c3789f3e730eb21558755e0fffe4c86dba94485b8e33a8b367e024cd07",
+    "tests/visual.spec.ts": "8f166978e25971a84c84bc100061e9e3155a82f4f0c767f2257215b34a0ae205"
+  },
+  "components": {
+    "visible": {
+      "path": "tests/pages.spec.ts",
+      "line": 34,
+      "anchor": "for (const selector of spec.visible ?? [])",
+      "role": "test-only"
+    },
+    "read": {
+      "path": "lib/phase-eh-discovery.mjs",
+      "line": 32,
+      "anchor": "export async function resolveReadSelector",
+      "role": "component"
+    },
+    "discover": {
+      "path": "lib/phase-eh-discovery.mjs",
+      "line": 80,
+      "anchor": "export async function discoverFixture",
+      "role": "component"
+    },
+    "facts": {
+      "path": "lib/fixture-discovery-facts.mjs",
+      "line": 34,
+      "anchor": "export async function readDiscoveryFacts",
+      "role": "component"
+    },
+    "browse": {
+      "path": "lib/competitive-adapters.mjs",
+      "line": 31,
+      "anchor": "export function browseSelectors",
+      "role": "component"
+    },
+    "smokeSearch": {
+      "path": "tests/smoke.spec.ts",
+      "line": 42,
+      "anchor": "test('αναζήτηση'",
+      "role": "test-only"
+    },
+    "locale": {
+      "path": "lib/competitive-localization.mjs",
+      "line": 1,
+      "anchor": "export async function auditLocalization",
+      "role": "component"
+    },
+    "t013": {
+      "path": "lib/ecja-t013-runner.mjs",
+      "line": 4,
+      "anchor": "export function t013Cases",
+      "role": "local-case"
+    },
+    "smokeImages": {
+      "path": "tests/smoke.spec.ts",
+      "line": 18,
+      "anchor": "i.naturalWidth === 0",
+      "role": "test-only"
+    },
+    "checkout": {
+      "path": "tests/checkout-contract.ts",
+      "line": 15,
+      "anchor": "export function registerCheckout",
+      "role": "test-only"
+    },
+    "cart": {
+      "path": "lib/fixture-commerce-sandbox.cjs",
+      "line": 108,
+      "anchor": "  line(sku,quantity,revision)",
+      "role": "component"
+    },
+    "oracle": {
+      "path": "lib/fixture-business-oracle.mjs",
+      "line": 9,
+      "anchor": "export function validateFixtureOracle",
+      "role": "component"
+    },
+    "business": {
+      "path": "lib/phase-eh-business.mjs",
+      "line": 25,
+      "anchor": "export function detectBusiness",
+      "role": "component"
+    },
+    "finance": {
+      "path": "lib/competitive-finance.mjs",
+      "line": 17,
+      "anchor": "export function compareFinancial",
+      "role": "component"
+    },
+    "pages": {
+      "path": "tests/pages.spec.ts",
+      "line": 32,
+      "anchor": "if (spec.canonical !== undefined)",
+      "role": "test-only"
+    },
+    "commerce": {
+      "path": "fixtures/commerce-sandbox.mjs",
+      "line": 6,
+      "anchor": "export async function createCommerceFixture",
+      "role": "component"
+    },
+    "required": {
+      "path": "tests/pages.spec.ts",
+      "line": 42,
+      "anchor": "for (const selector of spec.required ?? [])",
+      "role": "test-only"
+    },
+    "a11y": {
+      "path": "lib/competitive-accessibility.mjs",
+      "line": 2,
+      "anchor": "export async function auditAccessibility",
+      "role": "component"
+    },
+    "keyboard": {
+      "path": "tests/journey-a11y.spec.ts",
+      "line": 90,
+      "anchor": "παγίδα πληκτρολογίου (το Tab δεν προχωρά)",
+      "role": "test-only"
+    },
+    "delivery": {
+      "path": "lib/fixture-commerce-sandbox.cjs",
+      "line": 114,
+      "anchor": "  delivery(region,carrier,revision)",
+      "role": "component"
+    },
+    "guard": {
+      "path": "lib/onboarding/permission-guard.mjs",
+      "line": 18,
+      "anchor": "export function evaluateAction",
+      "role": "component"
+    },
+    "lab": {
+      "path": "lib/ecja-financial-lab.mjs",
+      "line": 57,
+      "anchor": "export async function startFinancialFixture",
+      "role": "local-case"
+    },
+    "cases": {
+      "path": "fixtures/ecja-financial-cases.mjs",
+      "line": 8,
+      "anchor": "const cases=[",
+      "role": "local-case"
+    },
+    "coupons": {
+      "path": "lib/fixture-commerce-sandbox.cjs",
+      "line": 113,
+      "anchor": "  coupons(codes,revision)",
+      "role": "component"
+    },
+    "responsive": {
+      "path": "tests/responsive.spec.ts",
+      "line": 17,
+      "anchor": "document.documentElement.scrollWidth - window.innerWidth",
+      "role": "test-only"
+    },
+    "covered": {
+      "path": "tests/journey-a11y.spec.ts",
+      "line": 9,
+      "anchor": "async function coveredBy",
+      "role": "test-only"
+    },
+    "cookie": {
+      "path": "lib/phase-eh-discovery.mjs",
+      "line": 69,
+      "anchor": "export async function inspectCookieDecision",
+      "role": "component"
+    },
+    "capture": {
+      "path": "lib/fixture-screenshot.mjs",
+      "line": 2,
+      "anchor": "export async function captureMaskedFixture",
+      "role": "component"
+    },
+    "visual": {
+      "path": "tests/visual.spec.ts",
+      "line": 28,
+      "anchor": "toHaveScreenshot(",
+      "role": "test-only"
+    },
+    "validation": {
+      "path": "tests/journey-a11y.spec.ts",
+      "line": 105,
+      "anchor": "A11Y-FOCUS-ERROR",
+      "role": "test-only"
+    },
+    "language": {
+      "path": "tests/pages.spec.ts",
+      "line": 30,
+      "anchor": "if (spec.lang !== undefined)",
+      "role": "test-only"
+    },
+    "smokeLinks": {
+      "path": "tests/smoke.spec.ts",
+      "line": 27,
+      "anchor": "test('εσωτερικοί σύνδεσμοι'",
+      "role": "test-only"
+    },
+    "smokeErrors": {
+      "path": "tests/smoke.spec.ts",
+      "line": 11,
+      "anchor": "page.on('pageerror'",
+      "role": "test-only"
+    },
+    "seo": {
+      "path": "tests/seo.spec.ts",
+      "line": 14,
+      "anchor": "meta[name=description]",
+      "role": "test-only"
+    },
+    "perf": {
+      "path": "lib/competitive-performance.mjs",
+      "line": 27,
+      "anchor": "export async function measureGuardedLab",
+      "role": "component"
+    },
+    "metrics": {
+      "path": "lib/competitive-performance.mjs",
+      "line": 10,
+      "anchor": "export function summarizeLab",
+      "role": "component"
+    },
+    "perfTest": {
+      "path": "tests/performance.spec.ts",
+      "line": 32,
+      "anchor": "type: 'largest-contentful-paint'",
+      "role": "test-only"
+    },
+    "api": {
+      "path": "lib/api-contract.cjs",
+      "line": 9,
+      "anchor": "function validateContractResult",
+      "role": "component"
+    },
+    "gateway": {
+      "path": "lib/qbe-execution-gateway.mjs",
+      "line": 19,
+      "anchor": "export async function installFixtureBrowserGuard",
+      "role": "component"
+    },
+    "payment": {
+      "path": "lib/qbe-order-fixture.cjs",
+      "line": 18,
+      "anchor": "function createFixturePaymentSession",
+      "role": "component"
+    },
+    "paymentTest": {
+      "path": "tests/sandbox.spec.ts",
+      "line": 25,
+      "anchor": "test('PAYMENT-'+outcome",
+      "role": "test-only"
+    },
+    "order": {
+      "path": "lib/fixture-commerce-sandbox.cjs",
+      "line": 124,
+      "anchor": "  order(key,revision)",
+      "role": "component"
+    },
+    "event": {
+      "path": "lib/qbe-order-fixture.cjs",
+      "line": 5,
+      "anchor": "function verifyFixtureEvent",
+      "role": "component"
+    },
+    "crm": {
+      "path": "tests/sandbox.spec.ts",
+      "line": 62,
+      "anchor": "test('CRM-RECEIPT'",
+      "role": "test-only"
+    },
+    "origin": {
+      "path": "lib/qbe-execution-gateway.mjs",
+      "line": 2,
+      "anchor": "export function assertFixtureTarget",
+      "role": "component"
+    },
+    "privacy": {
+      "path": "lib/phase-privacy.mjs",
+      "line": 32,
+      "anchor": "export function scrub",
+      "role": "component"
+    },
+    "provenance": {
+      "path": "lib/scoped-evidence.mjs",
+      "line": 28,
+      "anchor": "export function verifyFixtureCapture",
+      "role": "component"
+    },
+    "store": {
+      "path": "lib/qbe-store.cjs",
+      "line": 152,
+      "anchor": "setExecutionStop(stopped)",
+      "role": "component"
+    }
+  },
+  "cases": [
+    {
+      "id": "ECJA-T001",
+      "title": "Home loads and primary navigation visible",
+      "disposition": "component",
+      "components": [
+        "visible",
+        "read"
+      ],
+      "reason": "Visible selectors and read-only navigation can be reused. A primary navigation contract is still needed."
+    },
+    {
+      "id": "ECJA-T002",
+      "title": "Category links resolve",
+      "disposition": "component",
+      "components": [
+        "discover",
+        "facts"
+      ],
+      "reason": "Discovery follows observed links and records failed navigation. Category-specific assertions remain."
+    },
+    {
+      "id": "ECJA-T003",
+      "title": "Breadcrumb matches category",
+      "disposition": "no-match",
+      "components": [],
+      "reason": "No breadcrumb-to-category comparison was identified in the inspected code."
+    },
+    {
+      "id": "ECJA-T004",
+      "title": "Search known product",
+      "disposition": "component",
+      "components": [
+        "browse",
+        "smokeSearch"
+      ],
+      "reason": "Search controls and a configured search smoke test are reusable. Exact product results remain."
+    },
+    {
+      "id": "ECJA-T005",
+      "title": "Search no results",
+      "disposition": "component",
+      "components": [
+        "browse"
+      ],
+      "reason": "The search input can be identified. Empty-result assertions remain."
+    },
+    {
+      "id": "ECJA-T006",
+      "title": "Search Unicode and whitespace",
+      "disposition": "component",
+      "components": [
+        "browse",
+        "locale"
+      ],
+      "reason": "Search control and locale checks are reusable. Unicode query normalization remains."
+    },
+    {
+      "id": "ECJA-T007",
+      "title": "Filter single facet",
+      "disposition": "component",
+      "components": [
+        "browse"
+      ],
+      "reason": "Facet selectors can be identified. The selected result set still needs checking."
+    },
+    {
+      "id": "ECJA-T008",
+      "title": "Filter combination",
+      "disposition": "component",
+      "components": [
+        "browse"
+      ],
+      "reason": "Facet controls can be identified. Combined facet assertions remain."
+    },
+    {
+      "id": "ECJA-T009",
+      "title": "Clear filters",
+      "disposition": "component",
+      "components": [
+        "browse"
+      ],
+      "reason": "Facet controls can be identified. Clearing and restored results remain."
+    },
+    {
+      "id": "ECJA-T010",
+      "title": "Sort price ascending and descending",
+      "disposition": "no-match",
+      "components": [],
+      "reason": "No price-sort order assertion was identified in the inspected code."
+    },
+    {
+      "id": "ECJA-T011",
+      "title": "Pagination or infinite scroll",
+      "disposition": "component",
+      "components": [
+        "facts"
+      ],
+      "reason": "Pagination links are extracted and normalized. Result continuity remains."
+    },
+    {
+      "id": "ECJA-T012",
+      "title": "Back navigation preserves context",
+      "disposition": "no-match",
+      "components": [],
+      "reason": "No back-navigation state comparison was identified."
+    },
+    {
+      "id": "ECJA-T013",
+      "title": "Product title and price visible",
+      "disposition": "local-case",
+      "components": [
+        "t013"
+      ],
+      "reason": "The registered T013 fixture checks title and EUR price. Merchant execution remains outside this fixture."
+    },
+    {
+      "id": "ECJA-T014",
+      "title": "Primary image loads",
+      "disposition": "test-only",
+      "components": [
+        "smokeImages"
+      ],
+      "reason": "The smoke test checks loaded images on the home page. Product-specific image checks remain."
+    },
+    {
+      "id": "ECJA-T015",
+      "title": "Gallery navigation",
+      "disposition": "no-match",
+      "components": [],
+      "reason": "No product-gallery navigation check was identified."
+    },
+    {
+      "id": "ECJA-T016",
+      "title": "Variant selection updates SKU",
+      "disposition": "component",
+      "components": [
+        "facts",
+        "checkout"
+      ],
+      "reason": "Variant IDs and SKUs can be extracted, and a scoped checkout test checks the selected variant. Merchant permission remains."
+    },
+    {
+      "id": "ECJA-T017",
+      "title": "Unavailable variant cannot be purchased",
+      "disposition": "component",
+      "components": [
+        "cart"
+      ],
+      "reason": "The sandbox rejects quantities above stock. The unavailable-variant UI is not checked."
+    },
+    {
+      "id": "ECJA-T018",
+      "title": "Quantity minimum",
+      "disposition": "component",
+      "components": [
+        "cart",
+        "checkout"
+      ],
+      "reason": "Sandbox quantity validation and a configured quantity input are reusable. The merchant minimum rule remains."
+    },
+    {
+      "id": "ECJA-T019",
+      "title": "Quantity maximum per approved rule",
+      "disposition": "component",
+      "components": [
+        "cart",
+        "checkout"
+      ],
+      "reason": "Sandbox stock and quantity limits are checked. The configured checkout input does not establish a merchant maximum."
+    },
+    {
+      "id": "ECJA-T020",
+      "title": "Price and currency consistency",
+      "disposition": "component",
+      "components": [
+        "oracle",
+        "business",
+        "finance"
+      ],
+      "reason": "Approved fixture fields and financial comparisons cover price and currency. Merchant rules remain."
+    },
+    {
+      "id": "ECJA-T021",
+      "title": "Sale price and original price semantics",
+      "disposition": "no-match",
+      "components": [],
+      "reason": "No original-versus-sale price semantics check was identified."
+    },
+    {
+      "id": "ECJA-T022",
+      "title": "Product availability consistency",
+      "disposition": "component",
+      "components": [
+        "oracle",
+        "business"
+      ],
+      "reason": "Stock can be bound to an approved fixture oracle and compared. Product availability UI remains."
+    },
+    {
+      "id": "ECJA-T023",
+      "title": "Product link canonical consistency",
+      "disposition": "test-only",
+      "components": [
+        "pages"
+      ],
+      "reason": "The page test checks an approved canonical href. Product-specific canonical expectations remain."
+    },
+    {
+      "id": "ECJA-T024",
+      "title": "Add-to-cart acknowledgement",
+      "disposition": "component",
+      "components": [
+        "commerce",
+        "cart",
+        "checkout"
+      ],
+      "reason": "The synthetic shop updates a line and navigates to cart. The scoped checkout test verifies the cart SKU."
+    },
+    {
+      "id": "ECJA-T025",
+      "title": "Add approved SKU",
+      "disposition": "component",
+      "components": [
+        "cart",
+        "commerce",
+        "checkout"
+      ],
+      "reason": "The sandbox adds a SKU with revision checks. The configured checkout test verifies the cart SKU."
+    },
+    {
+      "id": "ECJA-T026",
+      "title": "Add second SKU",
+      "disposition": "component",
+      "components": [
+        "cart",
+        "checkout"
+      ],
+      "reason": "Separate SKU lines can be added in the sandbox. The checkout test checks one configured SKU."
+    },
+    {
+      "id": "ECJA-T027",
+      "title": "Change quantity",
+      "disposition": "component",
+      "components": [
+        "cart",
+        "checkout"
+      ],
+      "reason": "Revision-bound line updates and a configured quantity input are reusable. Merchant UI changes remain."
+    },
+    {
+      "id": "ECJA-T028",
+      "title": "Remove line",
+      "disposition": "component",
+      "components": [
+        "cart"
+      ],
+      "reason": "Quantity zero removes a sandbox line. The merchant UI removal flow remains."
+    },
+    {
+      "id": "ECJA-T029",
+      "title": "Empty cart state",
+      "disposition": "component",
+      "components": [
+        "cart",
+        "commerce"
+      ],
+      "reason": "The sandbox can return an empty cart. An approved empty-cart message remains."
+    },
+    {
+      "id": "ECJA-T030",
+      "title": "Cart persistence in same session",
+      "disposition": "component",
+      "components": [
+        "cart",
+        "commerce"
+      ],
+      "reason": "SQLite persists sandbox state and the HTTP fixture can reopen it. Merchant session behavior remains."
+    },
+    {
+      "id": "ECJA-T031",
+      "title": "Variant identity retained",
+      "disposition": "component",
+      "components": [
+        "cart",
+        "checkout"
+      ],
+      "reason": "Sandbox lines retain SKU identity. The configured checkout test checks the selected cart variant."
+    },
+    {
+      "id": "ECJA-T032",
+      "title": "Subtotal equals line sum",
+      "disposition": "component",
+      "components": [
+        "cart",
+        "finance",
+        "checkout"
+      ],
+      "reason": "The sandbox calculates line sums. The configured checkout test checks the approved subtotal."
+    },
+    {
+      "id": "ECJA-T033",
+      "title": "Currency consistent",
+      "disposition": "component",
+      "components": [
+        "finance",
+        "oracle",
+        "checkout"
+      ],
+      "reason": "Currency is an explicit financial field and the configured checkout test checks it."
+    },
+    {
+      "id": "ECJA-T034",
+      "title": "Duplicate clicks do not duplicate unintended quantities",
+      "disposition": "component",
+      "components": [
+        "cart"
+      ],
+      "reason": "Absolute line updates use revisions. Duplicate UI clicks need a separate acknowledgement check."
+    },
+    {
+      "id": "ECJA-T035",
+      "title": "Cart error recovery",
+      "disposition": "component",
+      "components": [
+        "cart"
+      ],
+      "reason": "Failed updates roll back and stale revisions are rejected. Merchant error recovery remains."
+    },
+    {
+      "id": "ECJA-T036",
+      "title": "Cart-to-checkout navigation",
+      "disposition": "component",
+      "components": [
+        "commerce",
+        "read",
+        "checkout"
+      ],
+      "reason": "The local shop exposes a checkout link. The scoped checkout test navigates to and checks the form."
+    },
+    {
+      "id": "ECJA-T037",
+      "title": "Guest checkout availability",
+      "disposition": "no-match",
+      "components": [],
+      "reason": "No guest-checkout availability contract was identified."
+    },
+    {
+      "id": "ECJA-T038",
+      "title": "Approved account checkout if credentials provided",
+      "disposition": "no-match",
+      "components": [],
+      "reason": "No approved account checkout or credential-backed runner was identified."
+    },
+    {
+      "id": "ECJA-T039",
+      "title": "Required fields visible",
+      "disposition": "component",
+      "components": [
+        "required",
+        "a11y",
+        "checkout"
+      ],
+      "reason": "Required-field and form assertions exist. Exact merchant checkout field contracts remain."
+    },
+    {
+      "id": "ECJA-T040",
+      "title": "Keyboard navigation",
+      "disposition": "component",
+      "components": [
+        "keyboard",
+        "a11y"
+      ],
+      "reason": "Keyboard traversal and expected focus checks are reusable. Checkout scope and focus order remain."
+    },
+    {
+      "id": "ECJA-T041",
+      "title": "Shipping country selection",
+      "disposition": "component",
+      "components": [
+        "delivery"
+      ],
+      "reason": "The sandbox validates region changes. Merchant country selection remains."
+    },
+    {
+      "id": "ECJA-T042",
+      "title": "Shipping method selection",
+      "disposition": "component",
+      "components": [
+        "delivery"
+      ],
+      "reason": "The sandbox validates carrier changes and shipping fees. Merchant selection remains."
+    },
+    {
+      "id": "ECJA-T043",
+      "title": "Billing and shipping distinction",
+      "disposition": "no-match",
+      "components": [],
+      "reason": "No billing-versus-shipping field distinction was identified."
+    },
+    {
+      "id": "ECJA-T044",
+      "title": "Order summary matches cart",
+      "disposition": "component",
+      "components": [
+        "finance",
+        "cart",
+        "checkout"
+      ],
+      "reason": "The scoped checkout test checks cart totals before navigation. Checkout-to-cart summary comparison remains."
+    },
+    {
+      "id": "ECJA-T045",
+      "title": "Payment methods visible",
+      "disposition": "no-match",
+      "components": [],
+      "reason": "No payment-method visibility contract was identified."
+    },
+    {
+      "id": "ECJA-T046",
+      "title": "Final submission boundary enforced",
+      "disposition": "component",
+      "components": [
+        "guard"
+      ],
+      "reason": "The permission guard blocks checkout submission without authorization. Merchant boundary evidence remains."
+    },
+    {
+      "id": "ECJA-T047",
+      "title": "Back navigation retains permitted state",
+      "disposition": "no-match",
+      "components": [],
+      "reason": "No permitted-state back-navigation comparison was identified."
+    },
+    {
+      "id": "ECJA-T048",
+      "title": "Session expiry recovery",
+      "disposition": "no-match",
+      "components": [],
+      "reason": "No checkout-session expiry and recovery check was identified."
+    },
+    {
+      "id": "ECJA-T049",
+      "title": "Quantity multiplication",
+      "disposition": "local-case",
+      "components": [
+        "lab",
+        "cases",
+        "cart"
+      ],
+      "reason": "The local financial case verifies three units at 1234 cents and the resulting quote."
+    },
+    {
+      "id": "ECJA-T050",
+      "title": "Coupon valid",
+      "disposition": "local-case",
+      "components": [
+        "lab",
+        "cases",
+        "coupons"
+      ],
+      "reason": "The local financial case checks a valid percentage coupon against a fixed quote."
+    },
+    {
+      "id": "ECJA-T051",
+      "title": "Coupon invalid",
+      "disposition": "local-case",
+      "components": [
+        "lab",
+        "cases",
+        "coupons"
+      ],
+      "reason": "The local financial case rejects an invalid coupon and checks unchanged state."
+    },
+    {
+      "id": "ECJA-T052",
+      "title": "Coupon expiry per approved fixture",
+      "disposition": "local-case",
+      "components": [
+        "lab",
+        "cases",
+        "coupons"
+      ],
+      "reason": "The local financial case advances the fixture clock and rejects the expired coupon."
+    },
+    {
+      "id": "ECJA-T053",
+      "title": "Coupon stacking per approved rule",
+      "disposition": "local-case",
+      "components": [
+        "lab",
+        "cases",
+        "coupons"
+      ],
+      "reason": "The local financial case checks stacked coupons in both entry orders."
+    },
+    {
+      "id": "ECJA-T054",
+      "title": "Discount allocation",
+      "disposition": "local-case",
+      "components": [
+        "lab",
+        "cases",
+        "coupons"
+      ],
+      "reason": "The local financial case verifies the 300 and 200 cent allocation on two lines."
+    },
+    {
+      "id": "ECJA-T055",
+      "title": "VAT inclusive/exclusive rule",
+      "disposition": "local-case",
+      "components": [
+        "lab",
+        "cases",
+        "delivery"
+      ],
+      "reason": "The local financial case checks inclusive and exclusive VAT variants."
+    },
+    {
+      "id": "ECJA-T056",
+      "title": "VAT rounding",
+      "disposition": "local-case",
+      "components": [
+        "lab",
+        "cases",
+        "cart"
+      ],
+      "reason": "The local financial case checks line and order VAT rounding variants."
+    },
+    {
+      "id": "ECJA-T057",
+      "title": "Shipping threshold below",
+      "disposition": "local-case",
+      "components": [
+        "lab",
+        "cases",
+        "delivery"
+      ],
+      "reason": "The local financial case checks the 4999 cent shipping boundary."
+    },
+    {
+      "id": "ECJA-T058",
+      "title": "Shipping threshold equal",
+      "disposition": "local-case",
+      "components": [
+        "lab",
+        "cases",
+        "delivery"
+      ],
+      "reason": "The local financial case checks the 5000 cent shipping boundary."
+    },
+    {
+      "id": "ECJA-T059",
+      "title": "Shipping threshold above",
+      "disposition": "local-case",
+      "components": [
+        "lab",
+        "cases",
+        "delivery"
+      ],
+      "reason": "The local financial case checks the 5001 cent shipping boundary."
+    },
+    {
+      "id": "ECJA-T060",
+      "title": "Shipping method fee",
+      "disposition": "local-case",
+      "components": [
+        "lab",
+        "cases",
+        "delivery"
+      ],
+      "reason": "The local financial case checks the express delivery fee."
+    },
+    {
+      "id": "ECJA-T061",
+      "title": "Currency minor units",
+      "disposition": "local-case",
+      "components": [
+        "lab",
+        "cases",
+        "finance"
+      ],
+      "reason": "The local financial case checks EUR precision and exact minor units."
+    },
+    {
+      "id": "ECJA-T062",
+      "title": "UI/API subtotal parity",
+      "disposition": "local-case",
+      "components": [
+        "lab",
+        "cases",
+        "finance"
+      ],
+      "reason": "The local financial case checks subtotal in visible UI and API."
+    },
+    {
+      "id": "ECJA-T063",
+      "title": "UI/API discount parity",
+      "disposition": "local-case",
+      "components": [
+        "lab",
+        "cases",
+        "finance"
+      ],
+      "reason": "The local financial case checks discount in visible UI and API."
+    },
+    {
+      "id": "ECJA-T064",
+      "title": "UI/API VAT parity",
+      "disposition": "local-case",
+      "components": [
+        "lab",
+        "cases",
+        "finance"
+      ],
+      "reason": "The local financial case checks VAT in visible UI and API."
+    },
+    {
+      "id": "ECJA-T065",
+      "title": "UI/API shipping parity",
+      "disposition": "local-case",
+      "components": [
+        "lab",
+        "cases",
+        "finance"
+      ],
+      "reason": "The local financial case checks shipping in visible UI and API."
+    },
+    {
+      "id": "ECJA-T066",
+      "title": "UI/API total parity",
+      "disposition": "local-case",
+      "components": [
+        "lab",
+        "cases",
+        "finance"
+      ],
+      "reason": "The local financial case checks total in visible UI and API."
+    },
+    {
+      "id": "ECJA-T067",
+      "title": "Horizontal overflow",
+      "disposition": "component",
+      "components": [
+        "locale",
+        "responsive"
+      ],
+      "reason": "The localization and responsive tests measure horizontal page overflow at configured viewports."
+    },
+    {
+      "id": "ECJA-T068",
+      "title": "Primary CTA visible",
+      "disposition": "test-only",
+      "components": [
+        "covered",
+        "visible"
+      ],
+      "reason": "The journey test can detect elements covering approved primary controls. CTA scope remains."
+    },
+    {
+      "id": "ECJA-T069",
+      "title": "Cookie overlay obstruction",
+      "disposition": "component",
+      "components": [
+        "covered",
+        "cookie"
+      ],
+      "reason": "The hit test detects covering elements and cookie controls can be inspected. Banner attribution remains."
+    },
+    {
+      "id": "ECJA-T070",
+      "title": "Sticky header obstruction",
+      "disposition": "test-only",
+      "components": [
+        "covered"
+      ],
+      "reason": "The hit test detects a covering element. Sticky-header attribution is not explicit."
+    },
+    {
+      "id": "ECJA-T071",
+      "title": "Touch target dimensions",
+      "disposition": "no-match",
+      "components": [],
+      "reason": "No touch-target dimension assertion was identified."
+    },
+    {
+      "id": "ECJA-T072",
+      "title": "Responsive menu",
+      "disposition": "test-only",
+      "components": [
+        "covered",
+        "visible"
+      ],
+      "reason": "The journey test checks menu visibility and obstruction. Responsive menu interaction remains."
+    },
+    {
+      "id": "ECJA-T073",
+      "title": "Modal close control",
+      "disposition": "no-match",
+      "components": [],
+      "reason": "No modal close-control behavior check was identified."
+    },
+    {
+      "id": "ECJA-T074",
+      "title": "Product gallery viewport",
+      "disposition": "no-match",
+      "components": [],
+      "reason": "No gallery-specific viewport assertion was identified."
+    },
+    {
+      "id": "ECJA-T075",
+      "title": "Cart layout",
+      "disposition": "component",
+      "components": [
+        "locale"
+      ],
+      "reason": "Page overflow can be measured. Cart-specific layout assertions remain."
+    },
+    {
+      "id": "ECJA-T076",
+      "title": "Checkout field layout",
+      "disposition": "component",
+      "components": [
+        "locale"
+      ],
+      "reason": "Page and text overflow can be measured. Checkout field layout assertions remain."
+    },
+    {
+      "id": "ECJA-T077",
+      "title": "Visual baseline comparison only with approved baseline",
+      "disposition": "component",
+      "components": [
+        "capture",
+        "visual"
+      ],
+      "reason": "Masked capture and a screenshot comparison test exist. The test can create a baseline without approval and needs adaptation."
+    },
+    {
+      "id": "ECJA-T078",
+      "title": "Accessible name of buttons",
+      "disposition": "component",
+      "components": [
+        "a11y"
+      ],
+      "reason": "The Axe audit checks accessible names within its configured rules. Manual review remains."
+    },
+    {
+      "id": "ECJA-T079",
+      "title": "Input labels",
+      "disposition": "component",
+      "components": [
+        "a11y",
+        "required"
+      ],
+      "reason": "Axe and required-field assertions are available. Approved field-label expectations remain."
+    },
+    {
+      "id": "ECJA-T080",
+      "title": "Image alternative text",
+      "disposition": "component",
+      "components": [
+        "a11y"
+      ],
+      "reason": "The Axe audit covers automated image alternative-text rules. Meaningful alternatives need review."
+    },
+    {
+      "id": "ECJA-T081",
+      "title": "Heading structure",
+      "disposition": "component",
+      "components": [
+        "a11y"
+      ],
+      "reason": "The Axe audit covers automated heading rules. The intended hierarchy needs review."
+    },
+    {
+      "id": "ECJA-T082",
+      "title": "Contrast automated rule",
+      "disposition": "component",
+      "components": [
+        "a11y"
+      ],
+      "reason": "The Axe audit includes applicable WCAG contrast rules. Manual exceptions remain."
+    },
+    {
+      "id": "ECJA-T083",
+      "title": "Keyboard focus visible",
+      "disposition": "component",
+      "components": [
+        "keyboard",
+        "a11y"
+      ],
+      "reason": "The journey test checks visible focus rings and the audit checks expected focus order."
+    },
+    {
+      "id": "ECJA-T084",
+      "title": "Keyboard trap",
+      "disposition": "test-only",
+      "components": [
+        "keyboard"
+      ],
+      "reason": "The journey test detects repeated keyboard focus and a Tab trap. Dialog-specific scope remains."
+    },
+    {
+      "id": "ECJA-T085",
+      "title": "Dialog focus management",
+      "disposition": "test-only",
+      "components": [
+        "validation",
+        "keyboard"
+      ],
+      "reason": "The local validation test checks focus after an error. Dialog-specific restoration remains."
+    },
+    {
+      "id": "ECJA-T086",
+      "title": "Document language",
+      "disposition": "component",
+      "components": [
+        "language",
+        "a11y"
+      ],
+      "reason": "The page test checks the declared language and Axe checks applicable language rules."
+    },
+    {
+      "id": "ECJA-T087",
+      "title": "Error identification on authorized fixture",
+      "disposition": "test-only",
+      "components": [
+        "validation"
+      ],
+      "reason": "The approved local validation test checks a visible error and focus on its field."
+    },
+    {
+      "id": "ECJA-T088",
+      "title": "Same-origin broken links",
+      "disposition": "component",
+      "components": [
+        "discover",
+        "smokeLinks"
+      ],
+      "reason": "Discovery and the bounded internal-link smoke test detect failed navigation or responses. Redirect and origin guards need review."
+    },
+    {
+      "id": "ECJA-T089",
+      "title": "Failed images",
+      "disposition": "test-only",
+      "components": [
+        "smokeImages"
+      ],
+      "reason": "The smoke test detects completed images with zero natural width. Lazy and product-specific images remain."
+    },
+    {
+      "id": "ECJA-T090",
+      "title": "Unexpected HTTP 5xx",
+      "disposition": "component",
+      "components": [
+        "discover",
+        "smokeErrors"
+      ],
+      "reason": "The smoke test collects failing responses. Exact 5xx attribution needs a separate assertion."
+    },
+    {
+      "id": "ECJA-T091",
+      "title": "JavaScript uncaught errors",
+      "disposition": "test-only",
+      "components": [
+        "smokeErrors"
+      ],
+      "reason": "The smoke test collects pageerror events and asserts none. Scope is the configured home page."
+    },
+    {
+      "id": "ECJA-T092",
+      "title": "Network failures",
+      "disposition": "component",
+      "components": [
+        "discover"
+      ],
+      "reason": "Navigation failures are recorded. Subresource network-failure attribution remains."
+    },
+    {
+      "id": "ECJA-T093",
+      "title": "Mixed content observation",
+      "disposition": "no-match",
+      "components": [],
+      "reason": "No mixed-content observation check was identified."
+    },
+    {
+      "id": "ECJA-T094",
+      "title": "TLS browser warning observation",
+      "disposition": "no-match",
+      "components": [],
+      "reason": "No TLS browser-warning observation check was identified."
+    },
+    {
+      "id": "ECJA-T095",
+      "title": "Canonical and metadata presence",
+      "disposition": "test-only",
+      "components": [
+        "pages",
+        "seo"
+      ],
+      "reason": "The page and SEO tests check canonical, title and description. Site-specific metadata needs an approved contract."
+    },
+    {
+      "id": "ECJA-T096",
+      "title": "LCP lab measurement",
+      "disposition": "component",
+      "components": [
+        "perf",
+        "metrics",
+        "perfTest"
+      ],
+      "reason": "The guarded lab and performance test measure LCP in repeated samples. Field data remains separate."
+    },
+    {
+      "id": "ECJA-T097",
+      "title": "CLS lab measurement",
+      "disposition": "component",
+      "components": [
+        "perf",
+        "metrics",
+        "perfTest"
+      ],
+      "reason": "The guarded lab and performance test measure CLS in repeated samples. Field data remains separate."
+    },
+    {
+      "id": "ECJA-T098",
+      "title": "TTFB lab measurement",
+      "disposition": "component",
+      "components": [
+        "perf",
+        "metrics",
+        "perfTest"
+      ],
+      "reason": "The guarded lab and performance test measure TTFB in repeated samples."
+    },
+    {
+      "id": "ECJA-T099",
+      "title": "Repeated sample median",
+      "disposition": "component",
+      "components": [
+        "metrics",
+        "perf",
+        "perfTest"
+      ],
+      "reason": "The lab and performance test validate or summarize repeated measurements with medians."
+    },
+    {
+      "id": "ECJA-T100",
+      "title": "Third-party failure attribution",
+      "disposition": "no-match",
+      "components": [],
+      "reason": "No third-party failure attribution check was identified. The gateway blocks external origins."
+    },
+    {
+      "id": "ECJA-T101",
+      "title": "No claim of field INP from lab proxy",
+      "disposition": "component",
+      "components": [
+        "metrics"
+      ],
+      "reason": "The lab explicitly marks its results as lab data and does not report field INP."
+    },
+    {
+      "id": "ECJA-T102",
+      "title": "Approved GET status",
+      "disposition": "component",
+      "components": [
+        "api",
+        "gateway"
+      ],
+      "reason": "The API contract validates expected status. Requests remain restricted by the gateway."
+    },
+    {
+      "id": "ECJA-T103",
+      "title": "Approved GET schema",
+      "disposition": "component",
+      "components": [
+        "api"
+      ],
+      "reason": "The API contract validates required keys and expected types. Full schema coverage remains."
+    },
+    {
+      "id": "ECJA-T104",
+      "title": "Approved GET latency",
+      "disposition": "component",
+      "components": [
+        "api"
+      ],
+      "reason": "The API contract validates measured latency against a configured limit."
+    },
+    {
+      "id": "ECJA-T105",
+      "title": "No redirect to unapproved origin",
+      "disposition": "component",
+      "components": [
+        "gateway"
+      ],
+      "reason": "The browser gateway refuses redirects before following them."
+    },
+    {
+      "id": "ECJA-T106",
+      "title": "Sandbox payment success",
+      "disposition": "component",
+      "components": [
+        "payment",
+        "paymentTest"
+      ],
+      "reason": "The synthetic payment session and sandbox test cover successful payment without real funds."
+    },
+    {
+      "id": "ECJA-T107",
+      "title": "Sandbox decline",
+      "disposition": "component",
+      "components": [
+        "payment",
+        "paymentTest"
+      ],
+      "reason": "The synthetic payment session and sandbox test cover a declined outcome."
+    },
+    {
+      "id": "ECJA-T108",
+      "title": "Sandbox cancellation",
+      "disposition": "component",
+      "components": [
+        "payment",
+        "paymentTest"
+      ],
+      "reason": "The synthetic payment session and sandbox test cover cancellation."
+    },
+    {
+      "id": "ECJA-T109",
+      "title": "Sandbox duplicate submission idempotency",
+      "disposition": "component",
+      "components": [
+        "payment",
+        "paymentTest",
+        "order"
+      ],
+      "reason": "The synthetic session replays committed success and the sandbox order uses an idempotency key."
+    },
+    {
+      "id": "ECJA-T110",
+      "title": "Sandbox order currency and total",
+      "disposition": "component",
+      "components": [
+        "event",
+        "order",
+        "finance"
+      ],
+      "reason": "The fixture event checks currency and amount. Sandbox orders retain their quote."
+    },
+    {
+      "id": "ECJA-T111",
+      "title": "Sandbox CRM receipt",
+      "disposition": "test-only",
+      "components": [
+        "crm"
+      ],
+      "reason": "The loopback sandbox test checks the submitted CRM receipt against fixed synthetic data."
+    },
+    {
+      "id": "ECJA-T112",
+      "title": "Scope expiry blocks execution",
+      "disposition": "component",
+      "components": [
+        "guard"
+      ],
+      "reason": "The permission guard rejects an expired grant before execution."
+    },
+    {
+      "id": "ECJA-T113",
+      "title": "Unauthorized origin blocked",
+      "disposition": "component",
+      "components": [
+        "guard",
+        "gateway"
+      ],
+      "reason": "The permission guard and browser gateway reject an unauthorized origin."
+    },
+    {
+      "id": "ECJA-T114",
+      "title": "Private address SSRF blocked",
+      "disposition": "component",
+      "components": [
+        "origin"
+      ],
+      "reason": "The fixture target guard permits only explicit loopback addresses. External private targets are rejected."
+    },
+    {
+      "id": "ECJA-T115",
+      "title": "429 stops requests",
+      "disposition": "component",
+      "components": [
+        "gateway"
+      ],
+      "reason": "The browser gateway stops on HTTP 429."
+    },
+    {
+      "id": "ECJA-T116",
+      "title": "401/403 classified blocked",
+      "disposition": "component",
+      "components": [
+        "gateway",
+        "discover"
+      ],
+      "reason": "The browser gateway stops on 401 and 403. Discovery records navigation failure."
+    },
+    {
+      "id": "ECJA-T117",
+      "title": "Production order submission blocked",
+      "disposition": "component",
+      "components": [
+        "origin",
+        "guard"
+      ],
+      "reason": "The fixture target guard blocks production origins and the action guard controls submission."
+    },
+    {
+      "id": "ECJA-T118",
+      "title": "Unapproved POST blocked",
+      "disposition": "component",
+      "components": [
+        "guard",
+        "gateway"
+      ],
+      "reason": "The action guard and browser gateway reject unapproved write methods."
+    },
+    {
+      "id": "ECJA-T119",
+      "title": "Secrets absent from logs",
+      "disposition": "component",
+      "components": [
+        "privacy"
+      ],
+      "reason": "Structured and text scrubbing covers known secret fields. Output-specific canaries remain."
+    },
+    {
+      "id": "ECJA-T120",
+      "title": "Cross-tenant evidence rejected",
+      "disposition": "component",
+      "components": [
+        "provenance"
+      ],
+      "reason": "Capture verification binds the tenant, order, run, case, browser and bytes."
+    },
+    {
+      "id": "ECJA-T121",
+      "title": "Cancellation stops queued jobs",
+      "disposition": "component",
+      "components": [
+        "store",
+        "gateway"
+      ],
+      "reason": "The store persists the execution stop and the gateway checks cancellation. Queue-specific behavior remains."
+    }
+  ]
+}

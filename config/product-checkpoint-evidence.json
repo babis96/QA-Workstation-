@@ -49,16 +49,13 @@
     "FIX-007-31": "certifications/PRODUCT-INCREMENT-043.md",
     "FIX-001-04": "config/product-implementation-trace.json",
     "FIX-008-01": "certifications/PRODUCT-INCREMENT-051.md",
-    "FIX-001-03": "config/product-legacy-resolved-map.json"
+    "FIX-001-03": "config/product-legacy-resolved-map.json",
+    "FIX-001-05": "config/product-ecja-reuse.json"
   },
   "partial": {
     "FIX-001-02": {
       "evidence": "config/product-implementation-trace.json",
       "remaining": "The 200-row register records static symbol, caller and test candidates. 123 rows have a linked caller and test candidate. Per-ID semantic matching and independent execution evidence remain unverified."
-    },
-    "FIX-001-05": {
-      "evidence": "lib/ecja-specifications.json",
-      "remaining": "Six tables reconciled. Direct runner evidence remains incomplete."
     },
     "FIX-002-01": {
       "evidence": "tests/runtime-preflight.test.mjs",

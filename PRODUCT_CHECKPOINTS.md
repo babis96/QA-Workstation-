@@ -1,6 +1,6 @@
 # Product checkpoint register
 
-Verified FIX checkpoints 50/92. The 53 phase packages are a separate view.
+Verified FIX checkpoints 51/92. The 53 phase packages are a separate view.
 Verification is limited to the local evidence linked for each row. The operational backlog in .backlog/tasks requires separate independent verification. Local fixtures do not certify live customers.
 
 | ID | Status | Decision | Evidence or remaining work |
@@ -9,7 +9,7 @@ Verification is limited to the local evidence linked for each row. The operation
 | FIX-001-02 | PARTIAL | Σύγκρινε branches και παλιές πιστοποιήσεις με την παρούσα έκδοση. Για κάθε αρχικό ID συμπλήρωσε σύμβολο, ενεργό σημείο κλήσης και test. | [Evidence](config/product-implementation-trace.json) · The 200-row register records static symbol, caller and test candidates. 123 rows have a linked caller and test candidate. Per-ID semantic matching and independent execution evidence remain unverified. |
 | FIX-001-03 | VERIFIED | Αντιστοίχισε ξεχωριστά TB, REPORT, CP, L και τις νέες ονομασίες A–H. Μην εξισώνεις το γράμμα μιας φάσης με την παλιά αρίθμηση. | [Evidence](config/product-legacy-resolved-map.json) |
 | FIX-001-04 | VERIFIED | Δώσε στα 200 IDs του Α τεκμήριο ή ακριβή λόγο εκκρεμότητας. Έλεγξε διπλότυπα και εξαρτήσεις. | [Evidence](config/product-implementation-trace.json) |
-| FIX-001-05 | PARTIAL | Κατέγραψε για κάθε εγγραφή του Β αν υπάρχει επαναχρησιμοποιήσιμος κώδικας εκτός κεντρικού planner. | [Evidence](lib/ecja-specifications.json) · Six tables reconciled. Direct runner evidence remains incomplete. |
+| FIX-001-05 | VERIFIED | Κατέγραψε για κάθε εγγραφή του Β αν υπάρχει επαναχρησιμοποιήσιμος κώδικας εκτός κεντρικού planner. | [Evidence](config/product-ecja-reuse.json) |
 | FIX-002-01 | PARTIAL | Βρες το ήδη εγκατεστημένο Node 24 στο ~/.local/opt και σε νέο μη διαδραστικό shell. Δεύτερη εκτέλεση χωρίς επανεγκατάσταση. | [Evidence](tests/runtime-preflight.test.mjs) · A clean shell resolves the newest existing Node 24 under the configured home. The user’s actual WSL installation and a second real shell remain unverified. |
 | FIX-002-02 | PARTIAL | Έλεγξε έκδοση npm, lockfile, browser binaries, Poppler και γραμματοσειρές πριν από τα tests. Κατέγραψε αποκλίσεις από pinned εκδόσεις. | [Evidence](lib/runtime-preflight.mjs) · The preflight reports versions and missing dependencies and blocks the full gate. The pinned browser installation and actual WSL audit remain unverified. |
 | FIX-002-03 | OPEN | Δοκίμασε καθαρό WSL, επανεκκίνηση μετά από διακοπή και επαναφορά backup με έλεγχο hash. | Acceptance evidence has not been recorded. |
