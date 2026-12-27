@@ -10,7 +10,7 @@ test('private screenshot roundtrip, isolation and tamper rejection',()=>{
  try{
  const scope={tenantId:'alpha',orderId:'order-a',runId:'run-a'};
  const recordId=saveExploratory(root,scope,{charterId:'navigation',status:'passed',steps:['Open homepage'],expected:'Visible',actual:'Visible'});
- const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a0ZkAAAAASUVORK5CYII=','base64');
+ const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=','base64');
  const meta=saveScreenshot(root,scope,recordId,png);
  expect(meta.sha256).toBe(createHash('sha256').update(png).digest('hex'));
  expect(readScreenshot(root,scope,recordId,meta.id).bytes.equals(png)).toBe(true);

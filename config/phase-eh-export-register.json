@@ -44,7 +44,7 @@
   },
   {
     "path": "lib/competitive-exploratory-evidence.mjs",
-    "sha256": "1c74156a49261dbb485ea32f9401f3b5f6459c31d913c3b09355966b70e58e25",
+    "sha256": "0ef0d49eed8cc5b7370fea6e17f0fc8bfe80eda9639add6eadcd9bbc576b45b3",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -58,7 +58,7 @@
   },
   {
     "path": "lib/competitive-exploratory-store.mjs",
-    "sha256": "b6761504f199811f8a5e83521714b54751da1d5ebc5de465b27c695e4de1eaf8",
+    "sha256": "bff284ccedc7f02f86ef6fa8dff589bb559e9609ae9cc9ebb3f04b4f78eda4a3",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -72,7 +72,7 @@
   },
   {
     "path": "lib/competitive-onboarding-store.mjs",
-    "sha256": "b1c53d251693ef8f5899334d6d57dbe6287c5a8755dc508cbaf0645b090999e7",
+    "sha256": "8132dc247e75e747b53fefd6011b949b1ded4b43c2546181aa46ce4d95cd0376",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -100,7 +100,7 @@
   },
   {
     "path": "lib/phase-eh-export-audit.mjs",
-    "sha256": "5afa55e383a5d83be9a735fa803009c722697559d0cdc51d7af71bc46138ebee",
+    "sha256": "566ee1c259340767a197817cfba572171540a5879c14e5c576adaebd18e6a6b9",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -150,6 +150,21 @@
     "findings": [
       "SCOPE_BINDING_UNCONFIRMED",
       "PRIVACY_REVIEW_REQUIRED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "lib/private-record-store.mjs",
+    "sha256": "8ed7006c232a475fd18f43ea03b228cdf99986543ed5ee33af00bec9732ad170",
+    "assessment": "static",
+    "signals": {
+      "scope": false,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "SCOPE_BINDING_UNCONFIRMED",
       "APPROVAL_BINDING_UNCONFIRMED"
     ],
     "disposition": "internal-review-required"

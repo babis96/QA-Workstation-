@@ -67,19 +67,19 @@
     },
     "FIX-002-04": {
       "evidence": "tests/privacy-boundary.test.mjs",
-      "remaining": "Structured scrubbing, client artifacts, manual QA history, dashboard drafts and test plans reject known secret and personal-data canaries. Other output routes remain under review."
+      "remaining": "Structured scrubbing, client artifacts, manual QA, dashboard drafts and plans, exploratory records and onboarding reviews reject known secret or personal-data canaries. Discovery stores bounded platform markers and scoped URLs. Other output routes remain under review."
     },
     "FIX-002-05": {
       "evidence": "tests/privacy-boundary.test.mjs",
-      "remaining": "Client HTML/PDF, evidence Markdown, triage, audit, comparisons, notifications, manual QA and handoff have checks. Local visual capture masks declared private fields and blocks foreign requests. Other routes still require individual tests or explicit denial."
+      "remaining": "Client HTML/PDF, evidence Markdown, triage, audit, comparison, notification, manual QA and handoff paths have checks. Local visual captures mask declared private fields. Uploaded PNGs are bounded and reject text metadata. Image content still requires private review. Other routes need tests or explicit denial."
     },
     "FIX-002-06": {
       "evidence": "tests/scoped-evidence.test.mjs",
-      "remaining": "Fixture screenshot provenance only. Other evidence and durable trust remain."
+      "remaining": "Fixture screenshot provenance and exploratory image metadata bind tenant, order and run to the actual bytes. Other evidence kinds and durable independent trust remain unverified."
     },
     "FIX-002-07": {
       "evidence": "tests/scoped-evidence.test.mjs",
-      "remaining": "Fixture capture tampering rejected. Other evidence and restart remain."
+      "remaining": "Fixture capture tampering and exploratory image scope or digest changes are rejected. Other evidence exporters and independently trusted provenance remain unverified."
     },
     "FIX-002-08": {
       "evidence": "tests/fixture-authorization.test.mjs",
@@ -131,7 +131,7 @@
     },
     "FIX-007-03": {
       "evidence": "tests/qbe-evidence-provenance.test.cjs",
-      "remaining": "Fixture capture and audit provenance are checked at staging and inspection. The legacy client archive rejects sensitive structured values before writing. Other exporters and independently reviewed provenance remain unverified."
+      "remaining": "Fixture capture and audit provenance are checked at staging and inspection. Exploratory images bind tenant, order, run, record and byte digest; onboarding reviews are checked against the draft digest. Other exporters and independently trusted provenance remain unverified."
     },
     "FIX-007-29": {
       "evidence": "tests/fixture-live-progress.test.mjs",
@@ -143,11 +143,11 @@
     },
     "FIX-007-02": {
       "evidence": "tests/helpers/export-privacy-check.mjs",
-      "remaining": "Client artifacts, evidence Markdown, triage, legacy audit, manual QA history, handoff and dashboard plans check known privacy canaries or structured values. Fixture screenshots mask declared private fields. Other active export routes still need output-level tests or documented exclusions."
+      "remaining": "Client artifacts, evidence Markdown, triage, audit, manual QA, handoff, dashboard plans, exploratory records and onboarding reviews check known privacy canaries or structured values. Other active export routes still need output-level tests or documented exclusions."
     },
     "FIX-007-04": {
       "evidence": "config/phase-eh-export-register.json",
-      "remaining": "The static inventory checks source hashes for 63 writer candidates. Client report, evidence, triage, audit, comparison, notification, manual QA, handoff, dashboard records and fixture visual capture have additional safeguards. Remaining routes still need output-level tests or explicit denial."
+      "remaining": "The static inventory checks direct and delegated writer source hashes for 64 candidates. Additional safeguards cover dashboard records, fixture visual capture, exploratory images and onboarding records. Remaining routes still need output-level tests or explicit denial."
     },
     "FIX-007-10": {
       "evidence": "tests/phase-eh-browser.test.mjs",
@@ -171,7 +171,7 @@
     },
     "FIX-006-06": {
       "evidence": "tests/private-render-stage.test.mjs",
-      "remaining": "Client dashboard rendering requires a private bound stage. Legacy and current client PDFs are checked before publication. Dashboard plan, history, manifest and fixture visual capture now have local guards. Other export routes still require individual output tests or explicit denial."
+      "remaining": "Client dashboard rendering requires a private bound stage. Legacy and current client PDFs, dashboard records, fixture visual capture and scoped exploratory images have checks. Other export routes still require individual output tests or explicit denial."
     },
     "FIX-005-05": {
       "evidence": "tests/discovery-family-corpus-browser.test.mjs",

@@ -29,7 +29,7 @@ test('Chromium downloads three scoped redacted drafts',async()=>{
  try{
  Object.assign(process.env,env);
  fs.mkdirSync(path.join(env.QA_ENG_DIR,site),{recursive:true});fs.writeFileSync(path.join(env.QA_ENG_DIR,site,'client-config.json'),'{}');
- const record={charterId:'navigation',status:'failed',steps:['Open page token=abc123'],expected:'Works',actual:'Broken secret-value',impact:'Cannot proceed'};
+ const record={charterId:'navigation',status:'failed',steps:['Open page'],expected:'Works',actual:'Broken secret-value',impact:'Cannot proceed'};
  saveExploratory(env.QA_EXPLORATORY_PRIVATE_ROOT,{tenantId:site,orderId:'order-a',runId:runKey},record);
  saveExploratory(env.QA_EXPLORATORY_PRIVATE_ROOT,{tenantId:site,orderId:'order-b',runId:runKey},{...record,actual:'FOREIGN-ORDER'});
  ({server}=await import('../dashboard/server.mjs?tb017'));await new Promise(r=>server.listen(0,'127.0.0.1',r));

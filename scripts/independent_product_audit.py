@@ -73,7 +73,9 @@ def audit_export_inventory(root=ROOT):
                 continue
             raw = file.read_bytes()
             source = raw.decode("utf-8")
-            if not re.search(r"writeFile|copyFile|createWriteStream|\.pdf\(|printToPDF", source):
+            direct = re.search(r"writeFile|copyFile|createWriteStream|\.pdf\(|printToPDF", source)
+            delegated = "./private-record-store.mjs" in source and re.search(r"writePrivateBytes|writePrivateJson", source)
+            if not direct and not delegated:
                 continue
             rel = file.relative_to(root).as_posix()
             signals = {

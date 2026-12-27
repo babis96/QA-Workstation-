@@ -55,6 +55,8 @@ jobs:
           node --test tests/ecja-financial-lab.test.mjs
           node --test tests/manual-qa-privacy.test.mjs tests/live-demo-policy.test.mjs tests/intake-client-scope.test.mjs
           node --test tests/dashboard-local-boundary.test.mjs tests/fixture-visual-capture.test.mjs
+          node --test tests/competitive-private-boundary.test.mjs
+          ./node_modules/.bin/playwright test tests/competitive-exploratory-evidence.spec.mjs tests/competitive-exploratory-store.spec.mjs tests/competitive-exploratory-handoff.spec.mjs tests/competitive-exploratory-onboarding.spec.mjs --project=desktop --reporter=line --retries=0 --workers=2
           node scripts/audit-legacy-crosswalk.mjs --check
           python3 -m unittest discover -s tests/python -p 'test_*.py'
       - name: Run mandatory browser and Node gates

@@ -68,28 +68,28 @@
       "description": "T119 — Έλεγξε headers, cookies, nested JSON, κωδικοποιημένες URL, προσωπικά δεδομένα και άγνωστα πεδία με μοναδικούς συνθετικούς δείκτες.",
       "status": "PARTIAL",
       "evidence": "tests/privacy-boundary.test.mjs",
-      "remaining": "Structured scrubbing, client artifacts, manual QA history, dashboard drafts and test plans reject known secret and personal-data canaries. Other output routes remain under review."
+      "remaining": "Structured scrubbing, client artifacts, manual QA, dashboard drafts and plans, exploratory records and onboarding reviews reject known secret or personal-data canaries. Discovery stores bounded platform markers and scoped URLs. Other output routes remain under review."
     },
     {
       "id": "FIX-002-05",
       "description": "T119 — Έλεγξε χωριστά traces, screenshots, logs, clipboard, προσωρινά αρχεία και τελικό PDF. Μπλόκαρε μη ελεγμένες εξόδους.",
       "status": "PARTIAL",
       "evidence": "tests/privacy-boundary.test.mjs",
-      "remaining": "Client HTML/PDF, evidence Markdown, triage, audit, comparisons, notifications, manual QA and handoff have checks. Local visual capture masks declared private fields and blocks foreign requests. Other routes still require individual tests or explicit denial."
+      "remaining": "Client HTML/PDF, evidence Markdown, triage, audit, comparison, notification, manual QA and handoff paths have checks. Local visual captures mask declared private fields. Uploaded PNGs are bounded and reject text metadata. Image content still requires private review. Other routes need tests or explicit denial."
     },
     {
       "id": "FIX-002-06",
       "description": "T120 — Σύνδεσε κάθε τεκμήριο με tenant, order, run, scope, revision κανόνα, case, browser, χρόνο και digest πραγματικών bytes.",
       "status": "PARTIAL",
       "evidence": "tests/scoped-evidence.test.mjs",
-      "remaining": "Fixture screenshot provenance only. Other evidence and durable trust remain."
+      "remaining": "Fixture screenshot provenance and exploratory image metadata bind tenant, order and run to the actual bytes. Other evidence kinds and durable independent trust remain unverified."
     },
     {
       "id": "FIX-002-07",
       "description": "T120 — Απόρριψε μικτή προέλευση, παλιό run ή παραποιημένο αρχείο πριν από staging, έγκριση και παράδοση.",
       "status": "PARTIAL",
       "evidence": "tests/scoped-evidence.test.mjs",
-      "remaining": "Fixture capture tampering rejected. Other evidence and restart remain."
+      "remaining": "Fixture capture tampering and exploratory image scope or digest changes are rejected. Other evidence exporters and independently trusted provenance remain unverified."
     },
     {
       "id": "FIX-002-08",
@@ -348,7 +348,7 @@
       "description": "Έλεγξε όλες τις 60 διαδρομές του Γ και απέκλεισε όσες δεν έχουν εγκεκριμένη έξοδο.",
       "status": "PARTIAL",
       "evidence": "tests/private-render-stage.test.mjs",
-      "remaining": "Client dashboard rendering requires a private bound stage. Legacy and current client PDFs are checked before publication. Dashboard plan, history, manifest and fixture visual capture now have local guards. Other export routes still require individual output tests or explicit denial."
+      "remaining": "Client dashboard rendering requires a private bound stage. Legacy and current client PDFs, dashboard records, fixture visual capture and scoped exploratory images have checks. Other export routes still require individual output tests or explicit denial."
     },
     {
       "id": "FIX-006-07",
@@ -397,21 +397,21 @@
       "description": "**E-02** — Επιλεγμένα μυστικά και μικρό σχήμα metadata. **Κλείσιμο** — Τρέξε το T119 σε κάθε ενεργό exporter με ελεγχόμενα δεδομένα και έλεγξε το παραγόμενο αρχείο.",
       "status": "PARTIAL",
       "evidence": "tests/helpers/export-privacy-check.mjs",
-      "remaining": "Client artifacts, evidence Markdown, triage, legacy audit, manual QA history, handoff and dashboard plans check known privacy canaries or structured values. Fixture screenshots mask declared private fields. Other active export routes still need output-level tests or documented exclusions."
+      "remaining": "Client artifacts, evidence Markdown, triage, audit, manual QA, handoff, dashboard plans, exploratory records and onboarding reviews check known privacy canaries or structured values. Other active export routes still need output-level tests or documented exclusions."
     },
     {
       "id": "FIX-007-03",
       "description": "**E-03** — Έλεγχος βασικών πεδίων scope. **Κλείσιμο** — Επανυπολόγισε digest, ταυτότητα και προέλευση για κάθε πραγματικό τεκμήριο. Αλλαγή bytes μπλοκάρει export.",
       "status": "PARTIAL",
       "evidence": "tests/qbe-evidence-provenance.test.cjs",
-      "remaining": "Fixture capture and audit provenance are checked at staging and inspection. The legacy client archive rejects sensitive structured values before writing. Other exporters and independently reviewed provenance remain unverified."
+      "remaining": "Fixture capture and audit provenance are checked at staging and inspection. Exploratory images bind tenant, order, run, record and byte digest; onboarding reviews are checked against the draft digest. Other exporters and independently trusted provenance remain unverified."
     },
     {
       "id": "FIX-007-04",
       "description": "**E-04** — Στατική απογραφή και hashes. **Κλείσιμο** — Κλείσε με δοκιμή ή τεκμηριωμένη εξαίρεση κάθε διαδρομή Γ. Η ενημέρωση hash μόνη της δεν αρκεί.",
       "status": "PARTIAL",
       "evidence": "config/phase-eh-export-register.json",
-      "remaining": "The static inventory checks source hashes for 63 writer candidates. Client report, evidence, triage, audit, comparison, notification, manual QA, handoff, dashboard records and fixture visual capture have additional safeguards. Remaining routes still need output-level tests or explicit denial."
+      "remaining": "The static inventory checks direct and delegated writer source hashes for 64 candidates. Additional safeguards cover dashboard records, fixture visual capture, exploratory images and onboarding records. Remaining routes still need output-level tests or explicit denial."
     },
     {
       "id": "FIX-007-05",
