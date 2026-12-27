@@ -6,7 +6,7 @@ import path from 'node:path';
 import {deflateSync} from 'node:zlib';
 import {createHash,generateKeyPairSync,sign} from 'node:crypto';
 import receipts from '../lib/evidence-receipt.cjs';
-import {inspectEvidencePng} from '../lib/evidence-png.mjs';
+import {inspectEvidencePng,normalizeCapturedPng} from '../lib/evidence-png.mjs';
 import {sealFixtureCapture} from '../lib/scoped-evidence.mjs';
 import {writePrivateBundle} from '../lib/legacy-private-output.mjs';
 
@@ -60,4 +60,14 @@ test('a trusted signature cannot publish malformed or metadata-bearing PNG evide
    {root,evidence:trust}),/RECEIPT_INVALID/);
   assert.deepEqual(fs.readdirSync(root),[]);
  }
+});
+
+test('capture normalization removes ancillary metadata and rejects corrupt chunks',()=>{
+ const raw=png({extra:'tEXt'}),normalized=normalizeCapturedPng(raw);
+ assert.deepEqual(normalized,png());
+ assert.deepEqual(inspectEvidencePng(normalized),{width:1,height:1});
+ assert.throws(()=>inspectEvidencePng(raw),/INVALID_PNG/);
+ const corrupt=Buffer.from(raw);corrupt[45]^=1;
+ assert.throws(()=>normalizeCapturedPng(corrupt),/INVALID_PNG/);
+ assert.throws(()=>normalizeCapturedPng(Buffer.concat([raw,Buffer.from('x')])),/INVALID_PNG/);
 });

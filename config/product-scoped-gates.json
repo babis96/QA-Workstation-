@@ -3,6 +3,12 @@
   "scope": "local-assignment-and-privacy",
   "suites": [
     {
+      "file": "tests/evidence-png-browser.test.mjs",
+      "requiredNames": [
+        "real browser screenshots normalize before signing and preserve private masks"
+      ]
+    },
+    {
       "file": "tests/qbe-order-scope.test.mjs",
       "requiredNames": [
         "accepted assignment quantities determine the order quote scope",
@@ -226,7 +232,8 @@
       "file": "tests/evidence-png-receipt.test.mjs",
       "requiredNames": [
         "signed screenshots accept structurally valid pixels and reject unsafe data at sealing",
-        "a trusted signature cannot publish malformed or metadata-bearing PNG evidence"
+        "a trusted signature cannot publish malformed or metadata-bearing PNG evidence",
+        "capture normalization removes ancillary metadata and rejects corrupt chunks"
       ]
     },
     {

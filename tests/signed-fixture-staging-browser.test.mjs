@@ -41,7 +41,7 @@ test('attested local delivery binds oracle and output bytes through independent 
   confirmTestFixtureReview(store,scope,review);
   assert.equal(store.approveFixtureExecution(scope,review.authorizationDigest,'fixture_reviewer'),true);
   const {audit}=await executeFixtureOrder(args);
-  assert.equal(audit.complete,true);
+  assert.equal(audit.complete,true,JSON.stringify(audit.results.map(({status,reason,outcomeKind})=>({status,reason,outcomeKind}))));
   const directory=path.join(root,'pending');
   await assert.rejects(stageAttestedFixtureDelivery(audit,{cases:[{...cases[0],business:{...cases[0].business,
    oracleRef:'unknown'}}],directory,evidenceSigner:signer,evidenceTrust:trust}),/BUSINESS_ORACLE_UNKNOWN/);

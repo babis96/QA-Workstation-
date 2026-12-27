@@ -41,3 +41,9 @@ synthetic marker from a fixture package does not bypass this check.
 The standalone verifier requires an operator-owned private trust registry and
 private parent directory. Linked, oversized, changed or publicly accessible
 registries are rejected.
+
+Browser captures are normalized before signing. Ancillary PNG metadata is
+removed, chunk checksums are verified, and the retained image is structurally
+validated with bounded decompression. Receipts bind the normalized bytes.
+The visual mask is checked against those same bytes. This does not identify
+private content that has not been marked for masking.

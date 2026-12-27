@@ -55,12 +55,12 @@
       "links": {}
     },
     "config/product-scoped-ci-proofs.json": {
-      "sha256": "33411891e4f20f751ef0cbffbf22861baa8590eaaadf591ec05717faf23a1347",
+      "sha256": "6183fb2cc59e0fe38a453335512941cb4a89265a08339159465b423849bc70eb",
       "exports": [],
       "links": {}
     },
     "config/product-scoped-gates.json": {
-      "sha256": "e631cb0724544d65cb873817e47748776c1676d6ccb32de0f4819a7bf61435ce",
+      "sha256": "76dc7728ed7626f4e3610337dfd102bf8023d40c383752387574eb155193683b",
       "exports": [],
       "links": {}
     },
@@ -588,7 +588,7 @@
       "links": {}
     },
     "docs/signed-fixture-evidence.md": {
-      "sha256": "39dbb0625e2e19507fbd79a5d79c767af700fd04aec823b7f6ebd92a89ce8a15",
+      "sha256": "9f24fa570e8f81375e002a8c01de49904b2fb41f5b46178103117bdb9811f90b",
       "exports": [],
       "links": {}
     },
@@ -1234,17 +1234,16 @@
       "links": {}
     },
     "lib/evidence-png.cjs": {
-      "sha256": "09601dbbd5a5f52f922a53a4df2e1652ac7638d35cf449c41214817b1bd7e658",
+      "sha256": "7d9b5c3c4ddd78c36459052f7910c5dd36d95929adf5e93e30bb45257fe845ef",
       "exports": [
-        "inspectEvidencePng"
+        "inspectEvidencePng",
+        "normalizeCapturedPng"
       ],
       "links": {}
     },
     "lib/evidence-png.mjs": {
-      "sha256": "26dd21fa8a90bd06e46aeab04ca6d50b51fc517bfb44beb2f0598e939c7fb55f",
-      "exports": [
-        "inspectEvidencePng"
-      ],
+      "sha256": "531fe25a9b223c0a10d53d3de6aa42d05532c626b5ff14b81910eea2faf7d4eb",
+      "exports": [],
       "links": {}
     },
     "lib/evidence-receipt.cjs": {
@@ -1523,7 +1522,7 @@
       }
     },
     "lib/fixture-screenshot.mjs": {
-      "sha256": "910943c274a461f79c2bffbfb1a608a1977d91bfcba6b17efb08c707338f36ea",
+      "sha256": "57d803f708fd59b6ccdfa21a05cf74b038af6d29d658782639bd1af113cb4ced",
       "exports": [
         "captureMaskedFixture"
       ],
@@ -1539,7 +1538,13 @@
               "line": 309
             }
           ],
-          "testCandidates": []
+          "testCandidates": [
+            {
+              "path": "tests/evidence-png-browser.test.mjs",
+              "line": 14,
+              "name": "real browser screenshots normalize before signing and preserve private masks"
+            }
+          ]
         }
       }
     },
@@ -2536,7 +2541,7 @@
       "links": {}
     },
     "lib/product-implementation-trace.mjs": {
-      "sha256": "b63f8f828a13edbeac04909ec30dfcccfbdaf54b4b0ecfb04faf36ca075c9871",
+      "sha256": "aaf998a3e493ab8fa497c112a7057cc533b3c2a439376aa1a2df8c8e45cc0759",
       "exports": [
         "buildImplementationTrace",
         "traceSourcePaths"
@@ -4949,8 +4954,13 @@
       "exports": [],
       "links": {}
     },
+    "tests/evidence-png-browser.test.mjs": {
+      "sha256": "5d6b5689bcb86110ce1a99bbd96ff6e7018299d4cac82b81f6bbd0912f30b0f4",
+      "exports": [],
+      "links": {}
+    },
     "tests/evidence-png-receipt.test.mjs": {
-      "sha256": "43478832ba6a1fe5297d45eda1059df9826de1dc5a238fa6870de6e059e6b78d",
+      "sha256": "a555e8e4c964a4160e99add86429a919459677edcb2403f7c680f23f900c3f3e",
       "exports": [],
       "links": {}
     },
