@@ -31,12 +31,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Install local test dependencies
-        run: |
-          npm ci --ignore-scripts --no-audit --no-fund
-          ./node_modules/.bin/playwright install --with-deps chromium firefox webkit
-          sudo apt-get update
-          sudo apt-get install -y poppler-utils fonts-noto-core
+      - name: Install pinned npm dependencies
+        timeout-minutes: 7
+        run: bash scripts/qa-ci-setup.sh npm
+      - name: Install browser and PDF system dependencies
+        timeout-minutes: 17
+        run: bash scripts/qa-ci-setup.sh system
+      - name: Download Playwright browsers
+        timeout-minutes: 11
+        run: bash scripts/qa-ci-setup.sh browsers
       - name: Verify backlog and planning records
         env:
           PYTHONDONTWRITEBYTECODE: '1'

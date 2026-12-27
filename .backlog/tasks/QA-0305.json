@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0305",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Bound and separate CI dependency setup",
+  "outcome": "Separate npm, browser system dependencies and browser downloads into bounded fail-closed CI stages.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Preserve all existing dependencies and verification gates. Add bounded setup stages with clear failure diagnostics.",
+    "Run offline stage and failure tests and submit for independent verification."
+  ],
+  "scope": {
+    "include": [
+      "Supporting tooling only."
+    ],
+    "exclude": [
+      "Main, paid services, publication, live customer actions and checkpoint certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/README.md",
+      "purpose": "Existing backlog and verification rules."
+    }
+  ],
+  "outputs": [
+    "scripts/qa-ci-setup.sh",
+    "tests/python/test_ci_setup.py",
+    ".github/workflows/product-free-verification.yml"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "CI setup has separate bounded stages with failure propagation.",
+      "check": {
+        "kind": "file_contains",
+        "path": "scripts/qa-ci-setup.sh",
+        "text": "--kill-after"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798346011,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798346011,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798346046,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}
