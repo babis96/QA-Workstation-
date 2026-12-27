@@ -13,9 +13,9 @@ The export register statically inventories potential legacy output paths, record
 
 ## Certification
 
-Run `bash scripts/phase-isolate.sh node scripts/phase-eh-certify.mjs artifacts/phase-eh` from the project directory after installing Node 24, project dependencies, Playwright Chromium, Firefox and WebKit, their system dependencies, Poppler tools and Noto Sans. The command prints each passing decision test and its share of the 33 required tests. The final receipt is produced only when all tests pass without skips, todos or cancellations.
+Run `bash scripts/phase-isolate.sh node scripts/phase-eh-certify.mjs "$HOME/qa-private-certification"` from the project directory, after creating the destination with mode 0700 outside the worktree after installing Node 24, project dependencies, Playwright Chromium, Firefox and WebKit, their system dependencies, Poppler tools and Noto Sans. The command prints each passing decision test and its share of the 33 required tests. The final receipt is produced only when all tests pass without skips, todos or cancellations.
 
-Each run stores TAP, stderr and a source-hash receipt under the chosen directory. To recheck a receipt, import `verifyCertification` from `lib/phase-eh-gates.mjs` and pass its run directory and the project root. Hashes detect changes after capture. They do not authenticate the author or replace a trusted external signature.
+Each run stores TAP, stderr and a source-hash receipt under a new private subdirectory. Logs that fail the privacy scan are withheld. To recheck a receipt, import `verifyCertification` from `lib/phase-eh-gates.mjs` and pass its run directory and the project root. Hashes detect changes after capture. They do not authenticate the author or replace a trusted external signature.
 
 ## Local fixture operations
 

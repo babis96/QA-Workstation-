@@ -7,6 +7,7 @@ import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {preparePrivateFixtureExport,publishPrivateFixtureExport,exportPrivateFixturePackage} from '../lib/private-fixture-export.mjs';
 import {fixturePdf} from './helpers/fixture-pdf.mjs';
+import {renderCheckedPdfVisuals} from '../lib/verified-pdf-visuals.mjs';
 
 function directory(t){
  const root=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'qa-fixture-export-'));
@@ -43,17 +44,29 @@ test('invalid visual artifacts leave no partial export',t=>{
  const root=directory(t),source=directory(t),env={QA_PRIVATE_LEGACY_OUTPUT_ROOT:root};
  fs.writeFileSync(path.join(source,'page-1.png'),'not png',{mode:0o600});
  const plan=preparePrivateFixtureExport(root,['premium-el.pdf','el'],env);
- assert.throws(()=>publishPrivateFixtureExport(plan,{'premium-el.pdf':fixturePdf('Safe report')},{el:source}),/FILE_INVALID/);
+ assert.throws(()=>publishPrivateFixtureExport(plan,{'premium-el.pdf':fixturePdf('SYNTHETIC DEMO')},{el:source}),/FILE_INVALID/);
  assert.deepEqual(fs.readdirSync(root),[]);
 });
-test('visual exports are private and cannot replace an existing language directory',t=>{
+test('visual exports are private, bound to the PDF and cannot replace existing output',t=>{
  const root=directory(t),source=directory(t),env={QA_PRIVATE_LEGACY_OUTPUT_ROOT:root};
- const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jf5sAAAAASUVORK5CYII=','base64');
- fs.writeFileSync(path.join(source,'page-1.png'),png,{mode:0o600});
- fs.writeFileSync(path.join(source,'visual-checks.json'),JSON.stringify({lang:'el',pages:1}),{mode:0o600});
+ const pdf=fixturePdf('SYNTHETIC DEMO'),rendered=renderCheckedPdfVisuals(pdf,{synthetic:true});
+ t.after(rendered.dispose);
+ const name=rendered.names[0],png=fs.readFileSync(path.join(rendered.directory,name));
+ fs.writeFileSync(path.join(source,name),png,{mode:0o600});
+ const meta=path.join(source,'visual-checks.json');
+ const metadata={lang:'el',pages:1,words:2,results:[{page:1,width:935,height:1210,inkRatio:0.1}]};
+ fs.writeFileSync(meta,JSON.stringify(metadata),{mode:0o600});
  const plan=preparePrivateFixtureExport(root,['premium-el.pdf','el'],env);
- publishPrivateFixtureExport(plan,{'premium-el.pdf':fixturePdf('Safe report')},{el:source});
- const file=path.join(root,'el','page-1.png');
+ fs.writeFileSync(path.join(source,name),Buffer.from('foreign image'));
+ assert.throws(()=>publishPrivateFixtureExport(plan,{'premium-el.pdf':pdf},{el:source}),/FILE_INVALID/);
+ assert.deepEqual(fs.readdirSync(root),[]);
+ fs.writeFileSync(path.join(source,name),png);
+ fs.writeFileSync(meta,JSON.stringify({...metadata,secret:'CANARY'}));
+ assert.throws(()=>publishPrivateFixtureExport(plan,{'premium-el.pdf':pdf},{el:source}),/METADATA_INVALID/);
+ assert.deepEqual(fs.readdirSync(root),[]);
+ fs.writeFileSync(meta,JSON.stringify(metadata));
+ publishPrivateFixtureExport(plan,{'premium-el.pdf':pdf},{el:source});
+ const file=path.join(root,'el',name);
  assert.deepEqual(fs.readFileSync(file),png);
  assert.equal(fs.statSync(file).mode&0o077,0);
  assert.equal(fs.statSync(path.dirname(file)).mode&0o077,0);

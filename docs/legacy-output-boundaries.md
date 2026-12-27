@@ -132,3 +132,30 @@ different build. Previously failing builds cannot close the finding. Foreign
 scopes, changed baselines, skipped checks and interrupted reports remain
 incomplete. The supplied build and baseline identifiers still require
 independent provenance for production certification.
+
+Dashboard retest records require the same declared environment, scope revision and
+check scope digest, request path, method and browser/device. A passing result
+must come from a build different from every recorded failing build. Missing
+historical bindings, skipped checks and an exhausted failure history remain
+pending. Build and environment values in legacy configuration are declarations.
+Production closure requires independently verified build and scope provenance.
+
+Run archives are written only under an owned private directory, with exclusive
+creation and serialized privacy checks. Existing archives are never overwritten.
+
+Visual fixture exports require a privacy-checked synthetic PDF. Page images
+must match a fresh rasterization of those exact bytes. Visual metadata uses a
+closed numeric schema. This binding does not establish that arbitrary embedded
+images are free of sensitive content. Production images still require trusted
+capture provenance and review.
+
+Phase E–H test receipts and raw test logs require an empty private directory
+outside the Git worktree. Logs that fail the privacy scan are not saved.
+
+The product gate runner also requires a new private output directory. TAP and
+stderr are checked before persistence and again when the receipt is read.
+A privacy failure leaves the gate incomplete.
+
+Notification previews accept private input files. The legacy posting helper can
+reach only a loopback HTTP server owned by the calling test process and refuses
+redirects. Live notification delivery requires a separate approved integration.

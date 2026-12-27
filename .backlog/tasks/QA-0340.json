@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0340",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Protect dashboard report archives",
+  "outcome": "Require private owned storage, exclusive creation and privacy checks for report archives.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Reject shared directories, symlink destinations and invalid run IDs.",
+    "Check serialized content before writing and preserve existing archives."
+  ],
+  "scope": {
+    "include": [
+      "Local dashboard retest and archive evidence."
+    ],
+    "exclude": [
+      "Main, paid services, publication, live customer execution and independent checkpoint certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "dashboard/report-evidence.mjs",
+      "purpose": "Existing dashboard evidence behavior."
+    }
+  ],
+  "outputs": [
+    "dashboard/report-evidence.mjs",
+    "tests/dashboard-report-archive.test.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Required behavior has executable regression coverage.",
+      "check": {
+        "kind": "file_contains",
+        "path": "dashboard/report-evidence.mjs",
+        "text": "writePrivateExport"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Required behavior has executable regression coverage.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/dashboard-report-archive.test.mjs",
+        "text": "symlink destinations"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798360830,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798360831,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798360832,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

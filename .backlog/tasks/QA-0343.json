@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0343",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Protect mandatory product gate output",
+  "outcome": "Prevent sensitive test logs or untrusted files from being stored as product gate evidence.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Create a new private output directory outside the worktree.",
+    "Check TAP and stderr before writing and while verifying receipts.",
+    "Exercise privacy, symlinks, hardlinks and overwrite rejection."
+  ],
+  "scope": {
+    "include": [
+      "Local mandatory gate output and verification."
+    ],
+    "exclude": [
+      "Main, paid services, publication, live customer execution and independent checkpoint certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "scripts/verify-product-gates.mjs",
+      "purpose": "Existing mandatory gate runner."
+    }
+  ],
+  "outputs": [
+    "lib/product-gate-output.mjs",
+    "lib/product-gate-attestation.mjs",
+    "scripts/verify-product-gates.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Mandatory logs are checked before storage.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/product-gate-output.mjs",
+        "text": "assertClientArtifactText"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "The output boundary has adversarial tests.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/product-gate-output-boundary.test.mjs",
+        "text": "hard"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798361329,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798361329,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798361329,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

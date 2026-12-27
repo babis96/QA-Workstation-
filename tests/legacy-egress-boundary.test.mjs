@@ -63,7 +63,7 @@ test('legacy notification dry run and private evidence export remain usable',t=>
  const root=fixture(t);
  fs.writeFileSync(path.join(root,'events.json'),JSON.stringify({events:[
   {id:'finding_1',type:'new',severity:'critical',title:'Cart total mismatch'}
- ]}));
+ ]}),{mode:0o600});
  const n=run('scripts/notify.mjs',['--events',path.join(root,'events.json')],root);
  assert.equal(n.status,0,n.stderr||n.error?.message);assert.match(n.stdout,/DRY-RUN/);
  assert.doesNotMatch(n.stderr,/FETCH_CALLED/);

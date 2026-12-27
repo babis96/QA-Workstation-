@@ -4,6 +4,8 @@ import path from 'node:path';
 import os from 'node:os';
 import {execFileSync} from 'node:child_process';
 import {requirePrivateOutputDirectory} from '../lib/legacy-private-output.mjs';
+import {privateArtifactDirectory,readPrivateArtifact} from '../lib/private-artifact-files.mjs';
+import {renderCheckedPdfVisuals} from '../lib/verified-pdf-visuals.mjs';
 const run=(bin,args)=>execFileSync(bin,args,{encoding:'utf8',maxBuffer:24*1024*1024});
 // Chromium rounds CSS millimetres to device units before writing the PDF.
 export function verifyA4Dimensions(info){
@@ -14,6 +16,12 @@ export function verifyA4Dimensions(info){
 }
  // Independent checks on the actual printed PDF, rather than its HTML alone.
 export function checkPremiumPdf(pdf,lang,{visualDirectory,maxPages=20}={}){
+ if(!['el','en'].includes(lang))throw Error('INVALID_PDF_LANGUAGE');
+ pdf=path.resolve(pdf);
+ privateArtifactDirectory(path.dirname(pdf));
+ const pdfBytes=readPrivateArtifact(pdf,16000000);
+ if(!pdfBytes)throw Error('INVALID_PDF_CONTENT');
+ if(visualDirectory)requirePrivateOutputDirectory(path.dirname(visualDirectory),{root:path.dirname(visualDirectory)});
  const info=run('pdfinfo',[pdf]);
  const pages=Number(/^Pages:\s+(\d+)/m.exec(info)?.[1]);
  assert.ok(pages>=8&&pages<=maxPages,'Premium V4 physical page count outside supported dynamic range 8-'+maxPages+': '+pages);
@@ -71,10 +79,16 @@ export function checkPremiumPdf(pdf,lang,{visualDirectory,maxPages=20}={}){
    results.push({page:i+1,width:w,height:h,inkRatio:Number((ink/pixel).toFixed(4))});
   }
   if(visualDirectory){
-   requirePrivateOutputDirectory(path.dirname(visualDirectory),{root:path.dirname(visualDirectory)});
-   fs.mkdirSync(visualDirectory,{mode:0o700});
-   run('pdftoppm',['-r','110','-png',pdf,path.join(visualDirectory,'page')]);
-   fs.writeFileSync(path.join(visualDirectory,'visual-checks.json'),JSON.stringify({lang,pages,words,results},null,2));
+   const rendered=renderCheckedPdfVisuals(pdfBytes,{dpi:110,synthetic:true});
+   let created=false;
+   try{
+    if(rendered.pages!==pages)throw Error('RASTER_PAGE_COUNT');
+    fs.mkdirSync(visualDirectory,{mode:0o700});created=true;
+    for(const name of rendered.names)
+     fs.writeFileSync(path.join(visualDirectory,name),fs.readFileSync(path.join(rendered.directory,name)),{flag:'wx',mode:0o600});
+    fs.writeFileSync(path.join(visualDirectory,'visual-checks.json'),JSON.stringify({lang,pages,words,results},null,2),{flag:'wx',mode:0o600});
+   }catch(error){if(created)fs.rmSync(visualDirectory,{recursive:true,force:true});throw error;}
+   finally{rendered.dispose();}
   }
  }finally{fs.rmSync(temp,{recursive:true,force:true});}
  console.log('PREMIUM-V4 '+lang+' pages='+pages+'; Noto Sans embedded; physical page numbers, image, text bounds and raster checks PASS');

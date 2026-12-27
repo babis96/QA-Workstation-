@@ -1,12 +1,19 @@
 import {runCertificationLive,verifyCertification} from '../lib/phase-eh-gates.mjs';
-import {mkdtempSync,mkdirSync} from 'node:fs';
+import {mkdtempSync} from 'node:fs';
 import path from 'node:path';
-const parent=path.resolve(process.argv[2]||'artifacts/phase-eh');
-mkdirSync(parent,{recursive:true,mode:0o700});
-const directory=mkdtempSync(path.join(parent,'run-'));
+import {privateArtifactDirectory} from '../lib/private-artifact-files.mjs';
+let directory;
 try{
+ const parent=process.argv[2];
+ if(!parent||!path.isAbsolute(parent)||process.argv.length!==3)throw Error('CERTIFICATION_PRIVATE_DIRECTORY_REQUIRED');
+ privateArtifactDirectory(parent);
+ directory=mkdtempSync(path.join(parent,'run-'));
  await runCertificationLive({directory,files:['tests/phase-eh.test.mjs','tests/phase-eh-browser.test.mjs'],
   onDecision:({id,completed,total,percent})=>console.log(id+' TEST PASS · '+completed+'/'+total+' · '+percent+'%')});
  const result=verifyCertification(directory);
  console.log('Verified '+result.ids.length+'/33 decision tests in '+directory);
-}catch(e){console.error('INCOMPLETE '+e.message+'; evidence: '+directory);process.exitCode=1;}
+}catch(error){
+ console.error('INCOMPLETE '+(/^[A-Z_0-9]+$/.test(error.message)?error.message:'PRIVATE_REVIEW_REQUIRED')+
+  (directory?'; evidence: '+directory:''));
+ process.exitCode=1;
+}

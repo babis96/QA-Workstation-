@@ -103,9 +103,10 @@ const {reconcile,evidenceContext}=await import('../dashboard/report-evidence.mjs
 const order={expectedCents:5000,apiCents:5100,uiCents:5100,currency:'EUR'};
 assert.equal(reconcile({money:order,status:'PASS'}).status,'FAIL');
 assert.equal(reconcile({money:{...order,uiCents:null},status:'PASS'}).status,'ERROR');
-const profile={slug:'a',name:'A',baseUrl:'https://shop.invalid'};
-const previous={...profile,client:'A',runId:'past',rows:[{id:'SHOP',status:'FAIL',path:'/product'}]};
+const profile={slug:'a',name:'A',baseUrl:'https://shop.invalid',environment:'local',scopeRevision:1,build:'fixed'};
+const proof={id:'SHOP',path:'/product',method:'GET',scopeHash:'a'.repeat(64)};
+const previous={...profile,client:'A',runId:'past',context:{...profile,build:'broken'},rows:[{...proof,status:'FAIL'}]};
 assert.equal(evidenceContext(profile,[],previous).retests[0].state,'Not retested');
-assert.equal(evidenceContext(profile,[{id:'SHOP',status:'PASS',path:'/product'}],previous).retests[0].state,'Passed on retest');
-assert.equal(evidenceContext(profile,[{id:'SHOP',status:'PASS',path:'/other'}],previous).retests[0].state,'Not retested');
+assert.equal(evidenceContext(profile,[{...proof,status:'PASS'}],previous).retests[0].state,'Passed on retest');
+assert.equal(evidenceContext(profile,[{...proof,status:'PASS',path:'/other'}],previous).retests[0].state,'Not retested');
 assert.equal(evidenceContext({...profile,slug:'b'},[],previous).retests,undefined);

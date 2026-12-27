@@ -50,12 +50,13 @@ for(const patch of [{revision:'other'},{timestamp:'2020-01-01'},{total:0},{gates
  assert.equal(decision({...summary,...patch},'test'),'INCOMPLETE');
 assert.notEqual(handoff(summary,{readiness:'GO',summaryHash:digest({})},true),'GO');
 assert.equal(summarizeGates([]).overallStatus,'INCOMPLETE');
-const cfg={slug:'a',name:'A',baseUrl:'https://example.invalid'};
-let prior={...cfg,client:'A',runId:'one',rows:[{id:'X',browser:'webkit',status:'FAIL'}]};
-for(const [rows,code] of [[[],2],[[{id:'X',browser:'chromium',status:'PASS'}],2],[[{id:'X',browser:'webkit',status:'PASS'}],0]]){
+const cfg={slug:'a',name:'A',baseUrl:'https://example.invalid',environment:'local',scopeRevision:1,build:'fixed'};
+const proof={id:'X',browser:'webkit',path:'/product',method:'GET',scopeHash:'a'.repeat(64)};
+let prior={...cfg,client:'A',runId:'one',context:{...cfg,build:'broken'},rows:[{...proof,status:'FAIL'}]};
+for(const [rows,code] of [[[],2],[[{...proof,browser:'chromium',status:'PASS'}],2],[[{...proof,status:'PASS'}],0]]){
  const context=evidenceContext(cfg,rows,prior);
  assert.equal(evaluateDecision({context,checks:rows,plannedTotal:1,hasApprovedPlan:true}).code,code);
- prior={...prior,rows,context};
+ prior={...prior,runId:prior.runId+'-next',rows,context};
 }
 console.log('PASS lifecycle, scope, pending retests, summary rejection and reopening');
 

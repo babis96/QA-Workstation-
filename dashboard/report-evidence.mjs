@@ -1,7 +1,10 @@
-import fs from 'node:fs';
 import path from 'node:path';
 import { inspectExportPrivacy } from './privacy-guard.mjs';
 import {assertClientArtifactValues} from '../lib/client-artifact-privacy.mjs';
+import {retestRegister} from '../lib/dashboard-retest-proof.mjs';
+import {privateArtifactDirectory} from '../lib/private-artifact-files.mjs';
+import {writePrivateExport} from '../lib/legacy-private-output.mjs';
+import {uuid} from '../lib/private-record-store.mjs';
 
 export function cleanPath(value,base) {
   if (!value) return undefined;
@@ -21,43 +24,15 @@ export function reconcile(row) {
 }
 
 export function evidenceContext(cfg,rows,prior) {
-  const {build,scope,limits}=cfg;
-  const context={build,scope,limits};
-  if (prior?.slug!==cfg.slug || prior?.baseUrl!==cfg.baseUrl || !prior?.runId ||
-      !Array.isArray(prior.rows) || prior.client!==cfg.name) return context;
-  const retests=[];
-  // A missing check must survive more than one skipped run.
-  const carried=(prior.context?.retests||[]).filter(r=>r.state==='Not retested' && r.original);
-  const oldRows=new Map(prior.rows.map(r=>[r.id,r]));
-  for(const item of carried)oldRows.set(item.id,item.original);
-  for(const old of oldRows.values()) {
-    const current=rows.find(r=>r.id===old.id);
-    const previousIssue=prior.context?.retests?.find(r=>r.id===old.id);
-    if (old.status==='PASS' && !previousIssue && current?.status==='PASS') continue;
-    if (old.status==='PASS' && !previousIssue && !current) continue;
-    const comparable=!!current && old.path===current.path && old.expected===current.expected &&
-      old.method===current.method && old.browser===current.browser && old.device===current.device &&
-      old.scopeHash===current.scopeHash;
-    let state='Not retested';
-    if(comparable && ['FAIL','WARN','PASS'].includes(current.status)) {
-      if(current.status==='PASS') state='Passed on retest';
-      else if(old.status==='PASS') state=previousIssue?'Reopened':'New';
-      else state='Still open';
-    }
-    if(state==='Not retested' && old.status==='PASS' && previousIssue?.state==='Passed on retest')continue;
-    retests.push({id:old.id,state,...(state==='Not retested'?{original:old}:{}),previousBuild:prior.context?.build || prior.runId,
-      evidence:comparable?current.id:'Scope changed'});
-  }
-  context.retests=retests;
-  return context;
+  return retestRegister(cfg,rows,prior);
 }
 
 export function archiveRun(dir,summary) {
-  if (!/^[a-f0-9-]{36}$/.test(summary.runId)) throw Error('Invalid run ID');
+  if (!uuid(summary?.runId)) throw Error('Invalid run ID');
   assertClientArtifactValues(summary);
   const data=JSON.stringify(summary,null,2);
   if (!inspectExportPrivacy({text:data}).safe) throw Error('Export privacy review required');
-  const folder=path.join(dir,'runs');
-  fs.mkdirSync(folder,{recursive:true});
-  fs.writeFileSync(path.join(folder,summary.runId+'.json'),data,{flag:'wx',mode:0o600});
+  const root=privateArtifactDirectory(dir);
+  const folder=privateArtifactDirectory(path.join(root,'runs'),{create:true});
+  writePrivateExport(path.join(folder,summary.runId+'.json'),Buffer.from(data),{root:folder});
 }

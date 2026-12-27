@@ -106,7 +106,7 @@ const t = (file, title, status, project, msg) => ({ file, title, status, project
   ok(N.slackPayload(r.messages[0]).text.includes('εύρημα e') && N.teamsPayload(r.messages[0])['@type'] === 'MessageCard', 'μορφές Slack και Teams');
   const got = []; const srv = http.createServer((q, s) => { let b = ''; q.on('data', d => b += d); q.on('end', () => { got.push(JSON.parse(b)); s.statusCode = q.url === '/bad' ? 500 : 200; s.end(); }); });
   await new Promise(r => srv.listen(0, '127.0.0.1', r)); const port = srv.address().port;
-  eq(await N.post(`http://127.0.0.1:${port}/ok`, N.slackPayload(r.messages[0])), 200); eq(await N.post(`http://127.0.0.1:${port}/bad`, { text: 'x' }), 500); ok(got.length === 2 && got[0].text, 'webhook παραλήφθηκε');
+  eq(await N.post(`http://127.0.0.1:${port}/ok`, N.slackPayload(r.messages[0]),srv), 200); eq(await N.post(`http://127.0.0.1:${port}/bad`, { text: 'x' },srv), 500); ok(got.length === 2 && got[0].text, 'webhook παραλήφθηκε');
   srv.close();
 }
 

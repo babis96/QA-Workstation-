@@ -83,13 +83,16 @@ jobs:
           node --test tests/legacy-egress-boundary.test.mjs tests/legacy-export-content.test.mjs tests/qbe-discovery-wiring.test.mjs tests/handoff-note-private.test.mjs tests/private-financial-output.test.mjs
           node --test tests/private-fixture-export.test.mjs tests/client-report-diagnostics.test.mjs tests/private-fixture-browser.test.mjs
           node --test tests/comparison-proof.test.mjs
+          node --test tests/dashboard-retest-proof.test.mjs tests/dashboard-report-archive.test.mjs
+          node --test tests/pdf-visual-boundary.test.mjs tests/phase-gate-output-boundary.test.mjs
+          node --test tests/notification-boundary.test.mjs
           node scripts/check-retests.mjs
           node scripts/check-webkit-lifecycle.mjs
           node --test scripts/check-competitive-dashboard-browser.test.mjs
           node --test tests/woocommerce-store-readonly.test.mjs tests/source-manifest-extensions.test.mjs
           node --test tests/fixture-stop-monitor.test.mjs
 
-          node --test tests/product-gate-attestation.test.mjs tests/product-dashboard-gates.test.mjs
+          node --test tests/product-gate-attestation.test.mjs tests/product-dashboard-gates.test.mjs tests/product-gate-output-boundary.test.mjs
           node --test tests/qbe-recovery-drill.test.mjs tests/sqlite-recovery.test.mjs
           ./node_modules/.bin/playwright test tests/competitive-exploratory-evidence.spec.mjs tests/competitive-exploratory-store.spec.mjs tests/competitive-exploratory-handoff.spec.mjs tests/competitive-exploratory-onboarding.spec.mjs --project=desktop --reporter=line --retries=0 --workers=2
           node scripts/audit-legacy-crosswalk.mjs --check
@@ -173,6 +176,9 @@ jobs:
           node --test tests/fixture-stop-monitor.test.mjs tests/legacy-operations-boundary.test.mjs tests/legacy-gate-output.test.mjs tests/legacy-egress-boundary.test.mjs tests/legacy-export-content.test.mjs tests/qbe-discovery-wiring.test.mjs tests/handoff-note-private.test.mjs tests/private-financial-output.test.mjs
           node --test tests/private-fixture-export.test.mjs tests/client-report-diagnostics.test.mjs tests/private-fixture-browser.test.mjs
           node --test tests/comparison-proof.test.mjs
+          node --test tests/dashboard-retest-proof.test.mjs tests/dashboard-report-archive.test.mjs
+          node --test tests/pdf-visual-boundary.test.mjs tests/phase-gate-output-boundary.test.mjs
+          node --test tests/notification-boundary.test.mjs
           node scripts/check-retests.mjs
           node scripts/check-webkit-lifecycle.mjs
           node --test scripts/check-competitive-dashboard-browser.test.mjs
@@ -189,7 +195,7 @@ jobs:
           node --test tests/signed-fixture-capture.test.mjs
           node scripts/verify-p0.mjs
           node scripts/check-p0-browser.mjs
-          node --test tests/product-gate-attestation.test.mjs tests/product-dashboard-gates.test.mjs
+          node --test tests/product-gate-attestation.test.mjs tests/product-dashboard-gates.test.mjs tests/product-gate-output-boundary.test.mjs
       - name: Independently rerun and verify mandatory gates
         env:
           PYTHONDONTWRITEBYTECODE: '1'

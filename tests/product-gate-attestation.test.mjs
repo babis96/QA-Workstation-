@@ -8,15 +8,15 @@ import {verifyProductAttestation,productGateDecision} from '../lib/product-gate-
 test('dashboard and CLI fail closed without independently pinned complete gate evidence',t=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'qa-attestation-')),root=path.join(dir,'root'),out=path.join(dir,'out');
  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
- fs.mkdirSync(path.join(root,'config'),{recursive:true});fs.mkdirSync(out);
+ fs.mkdirSync(path.join(root,'config'),{recursive:true});fs.mkdirSync(out,{mode:0o700});
  const manifest=JSON.stringify({version:1,scope:'local-test',suites:[{file:'tests/example.test.mjs',requiredNames:['example']}]});
  fs.writeFileSync(path.join(root,'config/product-mandatory-gates.json'),manifest);
  const tap='TAP version 13\nok 1 - example\n1..1\n# tests 1\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 1.0\n';
- fs.writeFileSync(path.join(out,'0.tap'),tap);fs.writeFileSync(path.join(out,'0.stderr'),'');
+ fs.writeFileSync(path.join(out,'0.tap'),tap,{mode:0o600});fs.writeFileSync(path.join(out,'0.stderr'),'',{mode:0o600});
  const manifestSha=digest(manifest),sourceSha=sourceDigest(root);
  const receipt=JSON.stringify({version:1,scope:'local-test',manifestSha,sourceSha,
   reports:[{file:'tests/example.test.mjs',names:['example'],tapSha256:digest(tap),stderrSha256:digest('')}]});
- fs.writeFileSync(path.join(out,'receipt.json'),receipt);
+ fs.writeFileSync(path.join(out,'receipt.json'),receipt,{mode:0o600});
  const receiptSha=digest(receipt),args={root,directory:out,manifestSha,sourceSha,receiptSha};
  const env={PRODUCT_GATE_DIRECTORY:out,PRODUCT_MANIFEST_SHA:manifestSha,PRODUCT_SOURCE_SHA:sourceSha,PRODUCT_RECEIPT_SHA:receiptSha};
  assert.equal(verifyProductAttestation(args).status,'VERIFIED_LOCAL');
