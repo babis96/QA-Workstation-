@@ -130,7 +130,7 @@
   },
   {
     "path": "lib/phase-eh-export-audit.mjs",
-    "sha256": "9fcf13dd5065ce00a7b3564d5978d3fd102a39f26f955d7415b92d4f2b6a862f",
+    "sha256": "3110757ffa299b5c58de0ec5c13bc22e024bcb010098ab02de7fec6b73561f2c",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -209,6 +209,21 @@
       "approval": false
     },
     "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "lib/private-comparison-state.mjs",
+    "sha256": "2d81f10162ff2ef6e2d548c6a9dcd016278edb0cb9d294ddb1de1b52c72acd1c",
+    "assessment": "static",
+    "signals": {
+      "scope": false,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "SCOPE_BINDING_UNCONFIRMED",
       "APPROVAL_BINDING_UNCONFIRMED"
     ],
     "disposition": "internal-review-required"
@@ -577,7 +592,7 @@
   },
   {
     "path": "scripts/check-webkit-lifecycle.mjs",
-    "sha256": "d81dbec46c6b3844a29e6be15e83bacbb88e2bd94810c5b4b79e71cf530b8e1e",
+    "sha256": "bc6af0bde3c8c0df44bb71c8031c65c2053e2b1ee2ff5081c11bf5a7baeeae53",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -604,7 +619,7 @@
   },
   {
     "path": "scripts/compare-runs.mjs",
-    "sha256": "95a711583caa1b36a178b4b40018c11e93a5506483cf890c8e3bca73694b2ada",
+    "sha256": "df6550badb24e1970656690f87ab4657a8d9727d93190678af7adcc643d8afcb",
     "assessment": "static",
     "signals": {
       "scope": false,
@@ -662,15 +677,14 @@
   },
   {
     "path": "scripts/init-visual-baseline.mjs",
-    "sha256": "c9e10bb9e1bfd1b42d4c4353f5847c0732d7067478a1d3980443ad298749fa04",
+    "sha256": "d0bd339d5a98978186656bc3b68814422ad993480b643e716068b7ecc744234c",
     "assessment": "static",
     "signals": {
       "scope": true,
-      "privacy": false,
+      "privacy": true,
       "approval": false
     },
     "findings": [
-      "PRIVACY_REVIEW_REQUIRED",
       "APPROVAL_BINDING_UNCONFIRMED"
     ],
     "disposition": "internal-review-required"
@@ -811,7 +825,7 @@
   },
   {
     "path": "scripts/run-client-audit.mjs",
-    "sha256": "53af203ee47c9092abcfdd1e4d4306557ada9a860f738a4a71157a049cef5ce1",
+    "sha256": "275066f98cdb176ff6a1db45f885b75ea3a05ceac52777d15efd4cb6dcb9b902",
     "assessment": "static",
     "signals": {
       "scope": true,

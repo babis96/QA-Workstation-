@@ -6,6 +6,7 @@ import path from 'node:path';
 import http from 'node:http';
 import {chromium} from 'playwright';
 import {runFixtureVisual} from '../scripts/init-visual-baseline.mjs';
+import {readCompletedVisual} from '../lib/private-visual-evidence.mjs';
 import {visualFixtureTarget} from '../lib/fixture-visual-capture.mjs';
 
 const listen=server=>new Promise(resolve=>server.listen(0,'127.0.0.1',()=>resolve('http://127.0.0.1:'+server.address().port)));
@@ -44,6 +45,7 @@ test('visual capture masks fields, blocks foreign resources and detects altered 
   fs.writeFileSync(file,JSON.stringify({slug:'tenant-a',baseUrl:origin+'/'}));
   const first=await runFixtureVisual(file);
   assert.equal(first.status,'REFERENCE_ONLY');assert.equal(externalHits,0);
+  assert.ok(readCompletedVisual(dir,{slug:'tenant-a',baseUrl:origin+'/'}));
   const meta=JSON.parse(fs.readFileSync(path.join(dir,'reference.json'),'utf8'));
   assert.equal(meta.browser,'chromium');assert.equal(meta.maskPolicy,'fixture-private-fields-v1');
   const browser=await chromium.launch();
@@ -58,13 +60,15 @@ test('visual capture masks fields, blocks foreign resources and detects altered 
    assert.deepEqual(pixel,[255,0,255,255]);
   }finally{await browser.close();}
   assert.equal((await runFixtureVisual(file)).status,'PASS');assert.equal(externalHits,0);
+  assert.equal(readCompletedVisual(dir,{slug:'tenant-a',baseUrl:origin+'/'}).comparison.comparison.status,'PASS');
   changed=true;
   const diff=await runFixtureVisual(file);
   assert.equal(diff.status,'DIFF_EXCEEDS_THRESHOLD');assert.ok(diff.diffPct>0.5);
   const ref=path.join(dir,'desktop-home.png');fs.appendFileSync(ref,'tampered');
   const before=localHits;await assert.rejects(runFixtureVisual(file),/REFERENCE_REVIEW_REQUIRED/);
   assert.equal(localHits,before);
-  const redirectDir=path.join(root,'redirect');fs.mkdirSync(redirectDir);
+  assert.equal(readCompletedVisual(dir,{slug:'tenant-a',baseUrl:origin+'/'}),null);
+  const redirectDir=path.join(root,'redirect');fs.mkdirSync(redirectDir,{mode:0o700});
   const redirectCfg=path.join(redirectDir,'client-config.json');
   fs.writeFileSync(redirectCfg,JSON.stringify({slug:'tenant-a',baseUrl:origin+'/redirect'}));
   await assert.rejects(runFixtureVisual(redirectCfg));assert.equal(externalHits,0);

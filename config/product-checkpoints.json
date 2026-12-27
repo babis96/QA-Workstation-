@@ -73,8 +73,8 @@
       "id": "FIX-002-05",
       "description": "T119 — Έλεγξε χωριστά traces, screenshots, logs, clipboard, προσωρινά αρχεία και τελικό PDF. Μπλόκαρε μη ελεγμένες εξόδους.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-074.md",
-      "remaining": "Legacy evidence, handoff, triage, operations, live-demo, gate and client-audit reports require private output. The scoped screenshot helper writes a masked PNG and signed receipt. Other active export routes still require output-level tests or explicit denial."
+      "evidence": "certifications/PRODUCT-INCREMENT-075.md",
+      "remaining": "Private client reports, visual captures and comparison ledgers now use scoped private storage and kernel writer locks. Incomplete visual captures are hidden. Other active export routes still require output-level tests or explicit denial."
     },
     {
       "id": "FIX-002-06",
@@ -346,8 +346,8 @@
       "id": "FIX-006-06",
       "description": "Έλεγξε όλες τις 60 διαδρομές του Γ και απέκλεισε όσες δεν έχουν εγκεκριμένη έξοδο.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-074.md",
-      "remaining": "Client dashboard, scoped exports, private screenshots and legacy operations, gate and client-audit outputs have local boundary checks. Interrupted client audits hide stale output and preserve prior reports. Other active routes remain to be tested or denied."
+      "evidence": "certifications/PRODUCT-INCREMENT-075.md",
+      "remaining": "Local dashboard, scoped exports, private screenshots, client reports, visual captures and comparison ledgers have boundary checks. Interrupted outputs cannot be presented as complete. Other active routes remain to be tested or denied."
     },
     {
       "id": "FIX-006-07",
@@ -409,8 +409,8 @@
       "id": "FIX-007-04",
       "description": "**E-04** — Στατική απογραφή και hashes. **Κλείσιμο** — Κλείσε με δοκιμή ή τεκμηριωμένη εξαίρεση κάθε διαδρομή Γ. Η ενημέρωση hash μόνη της δεν αρκεί.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-074.md",
-      "remaining": "The static inventory checks direct and delegated writers for 67 candidates. The local screenshot helper and legacy evidence, handoff, triage, operations, live-demo, gate and client-audit reports use private output. Remaining routes need output-level tests or explicit denial."
+      "evidence": "certifications/PRODUCT-INCREMENT-075.md",
+      "remaining": "The static inventory checks direct and delegated writers for 69 candidates. Private client reports, visual captures and comparison ledgers join previously guarded outputs. Remaining routes need output-level tests or explicit denial."
     },
     {
       "id": "FIX-007-05",

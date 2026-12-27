@@ -1,11 +1,12 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import assert from 'node:assert/strict';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
-const dir=fs.mkdtempSync(path.join(root,'.qa-retest-'));
+const dir=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'qa-retest-'));
 const cli=path.join(root,'node_modules/@playwright/test/cli.js');
 try{
   fs.writeFileSync(path.join(dir,'playwright.config.cjs'),`
@@ -26,7 +27,7 @@ try{
   `);
   let first;
   for(const [stage,status,type] of [['fault',1,'new'],['skip',2,'pending-retest'],['healthy',0,'fixed'],['fault',1,'reopened']]){
-    const run=spawnSync(process.execPath,[cli,'test'],{cwd:dir,env:{...process.env,CASE_STAGE:stage},encoding:'utf8'});
+    const run=spawnSync(process.execPath,[cli,'test'],{cwd:dir,env:{...process.env,NODE_PATH:path.join(root,'node_modules'),CASE_STAGE:stage},encoding:'utf8'});
     assert.equal(run.status,stage==='fault'?1:0,run.stdout+run.stderr);
     const data=JSON.parse(fs.readFileSync(path.join(dir,'result.json')));
     assert.equal(data.stats.expected,stage==='healthy'?2:1);

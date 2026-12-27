@@ -74,8 +74,8 @@
       "remaining": "Structured output and explicitly marked screenshot fields are checked with synthetic privacy canaries. Unmarked content and other export routes still require review."
     },
     "FIX-002-05": {
-      "evidence": "certifications/PRODUCT-INCREMENT-074.md",
-      "remaining": "Legacy evidence, handoff, triage, operations, live-demo, gate and client-audit reports require private output. The scoped screenshot helper writes a masked PNG and signed receipt. Other active export routes still require output-level tests or explicit denial."
+      "evidence": "certifications/PRODUCT-INCREMENT-075.md",
+      "remaining": "Private client reports, visual captures and comparison ledgers now use scoped private storage and kernel writer locks. Incomplete visual captures are hidden. Other active export routes still require output-level tests or explicit denial."
     },
     "FIX-002-06": {
       "evidence": "certifications/PRODUCT-INCREMENT-070.md",
@@ -138,8 +138,8 @@
       "remaining": "Client, dashboard, manual, exploratory, onboarding and local masked screenshot outputs have privacy checks. Unmarked screenshot content and other active routes still require review."
     },
     "FIX-007-04": {
-      "evidence": "certifications/PRODUCT-INCREMENT-074.md",
-      "remaining": "The static inventory checks direct and delegated writers for 67 candidates. The local screenshot helper and legacy evidence, handoff, triage, operations, live-demo, gate and client-audit reports use private output. Remaining routes need output-level tests or explicit denial."
+      "evidence": "certifications/PRODUCT-INCREMENT-075.md",
+      "remaining": "The static inventory checks direct and delegated writers for 69 candidates. Private client reports, visual captures and comparison ledgers join previously guarded outputs. Remaining routes need output-level tests or explicit denial."
     },
     "FIX-007-10": {
       "evidence": "tests/phase-eh-browser.test.mjs",
@@ -162,8 +162,8 @@
       "remaining": "Signed test-key approval, rejection, preview binding and recovery are exercised. An actual independent human review remains required."
     },
     "FIX-006-06": {
-      "evidence": "certifications/PRODUCT-INCREMENT-074.md",
-      "remaining": "Client dashboard, scoped exports, private screenshots and legacy operations, gate and client-audit outputs have local boundary checks. Interrupted client audits hide stale output and preserve prior reports. Other active routes remain to be tested or denied."
+      "evidence": "certifications/PRODUCT-INCREMENT-075.md",
+      "remaining": "Local dashboard, scoped exports, private screenshots, client reports, visual captures and comparison ledgers have boundary checks. Interrupted outputs cannot be presented as complete. Other active routes remain to be tested or denied."
     },
     "FIX-005-05": {
       "evidence": "tests/discovery-family-corpus-browser.test.mjs",

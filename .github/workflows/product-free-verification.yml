@@ -55,7 +55,7 @@ jobs:
           node --test tests/fixture-retest-matrix-browser.test.mjs
           node --test tests/private-render-stage.test.mjs
           node --test tests/client-artifact-privacy.test.mjs scripts/check-phase-b-d.integration.test.mjs
-          node --test tests/client-audit-stop.test.mjs tests/private-screenshot-provenance.test.mjs tests/fixture-hygiene-tls.test.mjs tests/private-client-reports.test.mjs tests/private-artifact-lock.test.mjs
+          node --test tests/client-audit-stop.test.mjs tests/private-screenshot-provenance.test.mjs tests/fixture-hygiene-tls.test.mjs tests/private-client-reports.test.mjs tests/private-artifact-lock.test.mjs tests/private-comparison-state.test.mjs tests/fixture-visual-capture.test.mjs
           node --test tests/signed-fixture-capture.test.mjs tests/legacy-operations-boundary.test.mjs tests/legacy-gate-output.test.mjs
           node scripts/verify-p0.mjs
           node scripts/check-p0-browser.mjs

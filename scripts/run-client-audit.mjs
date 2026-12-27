@@ -1,3 +1,4 @@
+import {readCompletedVisual} from '../lib/private-visual-evidence.mjs';
 import {withPrivateClientReports} from '../lib/private-client-reports.mjs';
 import {readPrivateBytes} from '../lib/private-record-store.mjs';
 import {checkFixtureHygiene} from '../lib/fixture-hygiene.mjs';
@@ -75,13 +76,8 @@ if (cfg.includeHygiene === true) {
   if(!hygiene.ok||!hygiene.checks.length)throw Error('QBE_HYGIENE_INCOMPLETE');
   rows.push(...hygiene.checks);
 }
-const visual = path.join(path.dirname(cfgPath),'visual-baseline');
-let referenceHash;
-if (fs.existsSync(path.join(visual,'reference.json'))) {
-  const ref = JSON.parse(fs.readFileSync(path.join(visual,'reference.json')));
-  if (ref.slug===cfg.slug && ref.baseUrl===cfg.baseUrl &&
-      ref.hash===digest(fs.readFileSync(path.join(visual,'desktop-home.png')))) referenceHash=ref.hash;
-}
+const visual=readCompletedVisual(path.join(path.dirname(configFile),'visual-baseline'),cfg);
+const referenceHash=visual?.referenceHash;
 const routes = {'HEALTH':cfg.healthPath,'API-404':cfg.checks?.notFound,'API-PRODUCT':cfg.checks?.product,'API-LIST':cfg.checks?.list};
 for (const row of rows) {
   const spec = cfg.apiChecks?.find(x=>(x.name || x.path)===row.id);
@@ -97,19 +93,11 @@ for (const row of rows) {
     for(const k of ['owner','effort','due','title','steps','impact','close']) if(spec[k]) row[k]=spec[k];
   }
 }
-let visualComparison;
-const comparisonFile=path.join(visual,'comparison.json');
-if (referenceHash && fs.existsSync(comparisonFile)) {
-  const pair=JSON.parse(fs.readFileSync(comparisonFile));
-  const candidateFile=path.join(visual,'candidate.png');
-  if (pair.baseline.hash===referenceHash && pair.candidate.slug===cfg.slug &&
-      pair.candidate.baseUrl===cfg.baseUrl && fs.existsSync(candidateFile) &&
-      digest(fs.readFileSync(candidateFile))===pair.candidate.hash) {
-    visualComparison=pair;
-    const status=pair.comparison.status==='PASS'?'PASS':pair.comparison.canCompare?'WARN':'ERROR';
-    rows.push({id:'VISUAL',status,level:status==='PASS'?'HEALTHY':'CONDITION',
-      details:pair.comparison.status,impact:'Review the recorded page changes before replacing the reference.'});
-  }
+const visualComparison=visual?.comparison??undefined;
+if(visualComparison){
+ const status=visualComparison.comparison.status==='PASS'?'PASS':'WARN';
+ rows.push({id:'VISUAL',status,level:status==='PASS'?'HEALTHY':'CONDITION',
+  details:visualComparison.comparison.status,impact:'Review the recorded page changes before replacing the reference.'});
 }
 const blockers = rows.filter(r => r.level === 'BLOCKER').length;
 const conditions = rows.filter(r => r.level === 'CONDITION').length;
