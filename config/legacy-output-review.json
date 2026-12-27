@@ -102,7 +102,7 @@
     {
       "id": "OUT-008",
       "path": "lib/phase-eh-export-audit.mjs",
-      "sha256": "7e968f89ec10445936a7505d25efe8d95e05787e9417f0b0e324f6b3b4aab738",
+      "sha256": "e91ebf75df78c52aae4d58681d308414a6b413ed1e34b7450a0485a49054615e",
       "status": "bounded",
       "behavior": "Inventory changes and closed public metadata.",
       "remaining": "Static inventory does not establish output safety.",
@@ -1121,6 +1121,34 @@
         "sha256": "8208f6955c45bcee9417d30913b73ff4ad6c6461c84f5c22d6861aa76d6b5a56",
         "name": "trace summary CLI requires a private independent trust policy and never prints trace data",
         "witness": "export-signed-trace-summary.mjs"
+      }
+    },
+    {
+      "id": "EXP-021",
+      "path": "lib/signed-private-artifact.mjs",
+      "sha256": "ae38b003abc02659633d57a89769e9b6b4f17f643097671070563e4d2f748d01",
+      "status": "bounded",
+      "behavior": "Signed private PDF, log and clipboard values are verified against an external scope and content policy.",
+      "remaining": "Production signer enrollment and other output routes require separate review.",
+      "test": {
+        "path": "tests/signed-private-artifact.test.mjs",
+        "sha256": "833343a09874acbb0d9e1bf0781c64afb42edd3a3a84de0f7d25e3c8963f0361",
+        "name": "signed log export checks bytes scope trust time and preserves existing output",
+        "witness": "exportPrivateArtifact"
+      }
+    },
+    {
+      "id": "EXP-022",
+      "path": "scripts/export-signed-private-artifact.mjs",
+      "sha256": "29247991a16c1faf8fe22b35b62a2355d5a464c3de4100fdb322a74ee700529b",
+      "status": "bounded",
+      "behavior": "The private artifact CLI requires a separate private trust policy and an exclusive output.",
+      "remaining": "The CLI does not provision production signing keys or authorize arbitrary files.",
+      "test": {
+        "path": "tests/signed-private-artifact.test.mjs",
+        "sha256": "833343a09874acbb0d9e1bf0781c64afb42edd3a3a84de0f7d25e3c8963f0361",
+        "name": "private artifact CLI requires separate private trust and never prints input data",
+        "witness": "exportPrivateArtifact"
       }
     }
   ],

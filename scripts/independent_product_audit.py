@@ -83,7 +83,8 @@ def audit_export_inventory(root=ROOT):
                          ("private-client-reports.mjs" in source and "withPrivateClientReports" in source) or
                          ("private-artifact-files.mjs" in source and "writePrivateArtifact" in source) or
                          ("private-comparison-state.mjs" in source and "withPrivateComparisonState" in source) or
-                         ("private-trace-summary.mjs" in source and "exportSignedTraceSummary" in source))
+                         ("private-trace-summary.mjs" in source and "exportSignedTraceSummary" in source) or
+                         ("signed-private-artifact.mjs" in source and "exportPrivateArtifact" in source))
             if not direct and not delegated:
                 continue
             rel = file.relative_to(root).as_posix()

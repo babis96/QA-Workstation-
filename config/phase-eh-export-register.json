@@ -144,7 +144,7 @@
   },
   {
     "path": "lib/phase-eh-export-audit.mjs",
-    "sha256": "7e968f89ec10445936a7505d25efe8d95e05787e9417f0b0e324f6b3b4aab738",
+    "sha256": "e91ebf75df78c52aae4d58681d308414a6b413ed1e34b7450a0485a49054615e",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -345,6 +345,20 @@
   {
     "path": "lib/signed-fixture-staging.mjs",
     "sha256": "60f91ae7c4d12c83b708cf93e67aa3f9e7a2c723fa0f91f414e3da157dcc23da",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "lib/signed-private-artifact.mjs",
+    "sha256": "ae38b003abc02659633d57a89769e9b6b4f17f643097671070563e4d2f748d01",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -732,6 +746,20 @@
   {
     "path": "scripts/competitive-financial-runner.mjs",
     "sha256": "db49478eeeed4308432380d3aa33faafe08b301e563293ec1dad0018093b02c5",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/export-signed-private-artifact.mjs",
+    "sha256": "29247991a16c1faf8fe22b35b62a2355d5a464c3de4100fdb322a74ee700529b",
     "assessment": "static",
     "signals": {
       "scope": true,

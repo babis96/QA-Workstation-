@@ -172,6 +172,16 @@
       "requiredNames": [
         "a real local browser trace produces only signed aggregate evidence"
       ]
+    },
+    {
+      "file": "tests/signed-private-artifact.test.mjs",
+      "requiredNames": [
+        "signed log export checks bytes scope trust time and preserves existing output",
+        "even a trusted signer cannot export raw logs or temporary files",
+        "signed PDF export checks the actual document before publishing",
+        "signed clipboard values are restricted to reviewed status and retest forms",
+        "private artifact CLI requires separate private trust and never prints input data"
+      ]
     }
   ]
 }
