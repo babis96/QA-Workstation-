@@ -47,11 +47,20 @@ const server = createServer((req, res) => {
     el('checkout').onclick = () => el('form').hidden = false;
     </script>`);
 });
-async function run(args) {
+async function run(args, expectedError) {
   const env = { ...process.env,...reportEnv };
   delete env.SITE_URL;
-  const proc = spawn(process.execPath, args, { cwd: dir, env, stdio: 'inherit' });
-  return new Promise((resolve, reject) => { proc.on('error', reject); proc.on('exit', resolve); });
+  const proc = spawn(process.execPath, args, { cwd: dir, env, stdio: expectedError ? ['ignore','ignore','pipe'] : 'inherit' });
+  let stderr='';
+  if (expectedError) proc.stderr.on('data', chunk => { stderr += chunk; });
+  return new Promise((resolve, reject) => {
+    proc.on('error', reject);
+    proc.on('close', code => {
+      if (expectedError && (code !== 1 || !stderr.includes(expectedError)))
+        return reject(Error('Expected report rejection ' + expectedError + ', got ' + code + ': ' + stderr));
+      resolve(code);
+    });
+  });
 }
 try {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -79,6 +88,7 @@ try {
   assert.equal(new Set(history.at(-1).fails).size, 17);
   assert.equal(await run([path.join(root, 'scripts/client-report.mjs'), 'results.json', 'Checkout Demo', 'delivery']), 0);
   const pdfText = execFileSync('pdftotext', ['-layout',path.join(dir, 'delivery.pending/report.pdf'),'-'], { encoding: 'utf8' });
+  const currentStats=JSON.parse(fs.readFileSync(path.join(dir,'results.json'),'utf8')).stats;
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage();
@@ -88,7 +98,13 @@ try {
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),file + ': mobile horizontal overflow');
       await page.setViewportSize({width:1280,height:720});
       const body = await page.locator('#app').innerText();
-      if (file.startsWith('docs/')) { assert.match(body, /93%\s*·\s*14 από 15/); assert.ok(!body.includes('Ολοκλήρωση σχεδίου eShop')); }
+      if (file.startsWith('docs/')) {
+        const executed=currentStats.expected+currentStats.unexpected+currentStats.flaky;
+        const percent=Math.round(100*currentStats.expected/executed);
+        assert.ok(body.includes(percent+'%'));
+        assert.ok(body.includes('Εκτελέστηκαν '+executed+' από '+(executed+currentStats.skipped)+' περιπτώσεις'));
+        assert.ok(!body.includes('Ολοκλήρωση σχεδίου eShop'));
+      }
       else assert.ok(!body.includes('Ολοκλήρωση σχεδίου eShop'));
       for (const [code, engines] of Object.entries({
         'CART-VARIANT':'Chromium desktop, Chromium Pixel 7, Firefox, WebKit',
@@ -141,6 +157,7 @@ try {
     await page.locator('#notes-download').click();
     const notesPath=path.join(dir,'manual-qa.json');
     await (await download).saveAs(notesPath);
+    fs.chmodSync(notesPath,0o600);
     // The operator binds approved fixture evidence to the private policy.
     const notes=JSON.parse(fs.readFileSync(notesPath,'utf8'));
     for(const bug of notes.bugs)Object.assign(bug,{tenantId:'fixture',orderId:'fixture-order',runId:'fixture-run'});
@@ -154,11 +171,12 @@ try {
     const imported = JSON.parse(fs.readFileSync(path.join(dir,'manual-qa.json')));
     assert.equal(imported.bugs[0].source,linked);
     imported.bugs[0].source = 'unknown-source';
-    fs.writeFileSync(path.join(dir,'wrong-source.json'),JSON.stringify(imported));
-    assert.equal(await run([path.join(root,'scripts/client-report.mjs'),'results.json','Checkout Demo','invalid-source','wrong-source.json']),1);
+    fs.writeFileSync(path.join(dir,'wrong-source.json'),JSON.stringify(imported),{mode:0o600});
+    assert.equal(await run([path.join(root,'scripts/client-report.mjs'),'results.json','Checkout Demo','invalid-source','wrong-source.json'],'Η σχετική αποτυχία δεν ανήκει στην εκτέλεση.'),1);
+    imported.bugs[0].source=linked;
     imported.run = 'wrong-run';
-    fs.writeFileSync(path.join(dir,'mismatch.json'),JSON.stringify(imported));
-    assert.equal(await run([path.join(root,'scripts/client-report.mjs'),'results.json','Checkout Demo','invalid','mismatch.json']),1);
+    fs.writeFileSync(path.join(dir,'mismatch.json'),JSON.stringify(imported),{mode:0o600});
+    assert.equal(await run([path.join(root,'scripts/client-report.mjs'),'results.json','Checkout Demo','invalid','mismatch.json'],'Οι σημειώσεις ανήκουν σε διαφορετικό πελάτη ή εκτέλεση.'),1);
     console.log('Combined PDF verified: manual fields, automatic failures, 640x320 screenshot and run isolation.');
   } finally { await browser.close(); }
   if (process.env.QA_CHECKOUT_EXPORT) fs.cpSync(path.join(dir,'combined.pending'), process.env.QA_CHECKOUT_EXPORT, { recursive: true });

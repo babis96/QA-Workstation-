@@ -45,7 +45,7 @@
       "links": {}
     },
     "config/product-executed-test-evidence.json": {
-      "sha256": "982ed65e645d4f57ecc2e5b2747e023930f360313e1f29fa4bf58ae106429d9e",
+      "sha256": "247cbc92e3e0d575f39387fc51ecc405f08a0865f0fcfa8ec233dfb9f7abaa32",
       "exports": [],
       "links": {}
     },
@@ -352,7 +352,7 @@
       "links": {}
     },
     "docs/legacy-output-boundaries.md": {
-      "sha256": "0de6bfb71882d8bc799529da3e743e519ae601c865ab2a6aa1e4734cd322fc13",
+      "sha256": "ec941da4fba9704f5cb87e9b97a252f6dfe572b1c1ec34ee5281242f574d4d65",
       "exports": [],
       "links": {}
     },
@@ -543,7 +543,7 @@
           "testCandidates": [
             {
               "path": "tests/phase-eh.test.mjs",
-              "line": 126,
+              "line": 133,
               "name": "F-05 missing prerequisites and oracles remain visible in generated plans"
             }
           ]
@@ -613,7 +613,7 @@
           "testCandidates": [
             {
               "path": "tests/phase-eh.test.mjs",
-              "line": 205,
+              "line": 212,
               "name": "G-05 UI and API discrepancies are attributed independently"
             }
           ]
@@ -637,22 +637,22 @@
           "testCandidates": [
             {
               "path": "tests/phase-eh.test.mjs",
-              "line": 177,
+              "line": 184,
               "name": "G-01 quantities and integer minor units preserve totals"
             },
             {
               "path": "tests/phase-eh.test.mjs",
-              "line": 183,
+              "line": 190,
               "name": "G-02 coupons and discount bounds are enforced"
             },
             {
               "path": "tests/phase-eh.test.mjs",
-              "line": 190,
+              "line": 197,
               "name": "G-03 tax rounding and shipping tax use explicit policies"
             },
             {
               "path": "tests/phase-eh.test.mjs",
-              "line": 204,
+              "line": 211,
               "name": "G-05 UI and API discrepancies are attributed independently"
             }
           ]
@@ -662,7 +662,7 @@
           "testCandidates": [
             {
               "path": "tests/phase-eh.test.mjs",
-              "line": 216,
+              "line": 223,
               "name": "G-07 duplicate orders and refund limits are detected without real payments"
             }
           ]
@@ -964,7 +964,7 @@
       "links": {}
     },
     "lib/executed_test_evidence.py": {
-      "sha256": "10b76f929342310d54997abdabdd31ab333b6cb1588d280a54aa99354d760495",
+      "sha256": "c4ec294d46ba49e66ef1d79f5e696111b4aca3d0278bc3d4ad29d45e4ccb3cc2",
       "exports": [],
       "links": {}
     },
@@ -1318,7 +1318,7 @@
           "testCandidates": [
             {
               "path": "tests/phase-eh.test.mjs",
-              "line": 130,
+              "line": 137,
               "name": "F-06 locale and cookie handling require consent review"
             }
           ]
@@ -1382,7 +1382,7 @@
           "testCandidates": [
             {
               "path": "tests/phase-eh.test.mjs",
-              "line": 139,
+              "line": 146,
               "name": "F-07 recovery excludes completed pages and bounds retry queue"
             }
           ]
@@ -1487,7 +1487,7 @@
             },
             {
               "path": "tests/fixture-viewports.test.mjs",
-              "line": 42,
+              "line": 44,
               "name": "four approved viewports run in three browsers and unavailable engines remain visible"
             },
             {
@@ -1642,7 +1642,7 @@
             },
             {
               "path": "tests/fixture-viewports.test.mjs",
-              "line": 44,
+              "line": 46,
               "name": "four approved viewports run in three browsers and unavailable engines remain visible"
             },
             {
@@ -2252,7 +2252,7 @@
             },
             {
               "path": "tests/phase-eh.test.mjs",
-              "line": 264,
+              "line": 271,
               "name": "H-01 onboarding validates scope and keeps live execution disabled"
             }
           ]
@@ -2702,7 +2702,7 @@
       "links": {}
     },
     "scripts/check-checkout.mjs": {
-      "sha256": "7f392ea29e2d956b8adda17209578a9512b16af6848b6c0ea57963c5850bdf5c",
+      "sha256": "abf09711cf5eac18a1c6b18279fad09000a5058fbb85f337eea0b5cf6cf9914e",
       "exports": [],
       "links": {}
     },
@@ -2978,7 +2978,7 @@
       "links": {}
     },
     "scripts/record-manual-qa.mjs": {
-      "sha256": "87add75e731b40b4e0c903c2b9defd54a5f1c95b4484f5222c8e97a8229711bc",
+      "sha256": "3b1eb040478ab567c580b00b2e32d4391da266a6f10f1a72af157b1a1615d402",
       "exports": [
         "MANUAL_QA_BODY_LIMIT",
         "manualQaRequestStatus",
@@ -3237,7 +3237,7 @@
       "links": {}
     },
     "tests/fixture-viewports.test.mjs": {
-      "sha256": "0b3415a713c51e68cf1b12d8a4e7c6e9e7dcf6bbf0462762030bbee308180e84",
+      "sha256": "0ebd04755c46fe87b922dbca835830805cfa3f7b71afab6f8eb970feb13a4502",
       "exports": [],
       "links": {}
     },
@@ -3346,7 +3346,7 @@
       "links": {}
     },
     "tests/phase-eh.test.mjs": {
-      "sha256": "a29f4771da03c90da4865f3c438d65122acdf2a8e9ac67b2e2b7b6f0236ffc3f",
+      "sha256": "accb798dc33775eb6f1aa21cf2c87f5dfd24e46792899de322507fad8a99ad6b",
       "exports": [],
       "links": {}
     },
@@ -3411,7 +3411,7 @@
       "links": {}
     },
     "tests/python/test_executed_test_evidence.py": {
-      "sha256": "411773927dc680a20c0ff8af39c3fa4b9a8050c795fde75cc21e14d66c731f8c",
+      "sha256": "0e9664db86d7a74b152ed568cee1f3e5c25b5f92405540568a790fd6a939ff25",
       "exports": [],
       "links": {}
     },

@@ -4,6 +4,7 @@ import {randomUUID} from 'node:crypto';
 import {DatabaseSync} from 'node:sqlite';
 import {validSlug} from '../dashboard/report-contract.mjs';
 import {assertClientArtifactValues} from '../lib/client-artifact-privacy.mjs';
+import {privateArtifactDirectory} from '../lib/private-artifact-files.mjs';
 
 export const MANUAL_QA_BODY_LIMIT=16384;
 export function manualQaRequestStatus(headers){
@@ -20,26 +21,22 @@ export function manualQaRequestStatus(headers){
  return 0;
 }
 function directory(root,slug){
- if(typeof root!=='string'||!root||!validSlug(slug))throw Error('MANUAL_QA_SCOPE_INVALID');
- const base=path.resolve(root);
- fs.mkdirSync(base,{recursive:true,mode:0o700});
- if(path.relative(base,fs.realpathSync(base))!=='')throw Error('MANUAL_QA_PATH_INVALID');
+ if(typeof root!=='string'||!path.isAbsolute(root)||!validSlug(slug))throw Error('MANUAL_QA_SCOPE_INVALID');
+ const base=privateArtifactDirectory(root);
  const dir=path.join(base,slug);
- fs.mkdirSync(dir,{recursive:true,mode:0o700});
- const stat=fs.lstatSync(dir);
- if(!stat.isDirectory()||stat.isSymbolicLink()||path.relative(dir,fs.realpathSync(dir))!=='')
-  throw Error('MANUAL_QA_PATH_INVALID');
- return dir;
+ return privateArtifactDirectory(dir,{create:true});
 }
 function readHistory(file){
  let fd;
  try{
   const before=fs.lstatSync(file);
-  if(!before.isFile()||before.isSymbolicLink()||before.nlink!==1||before.size>16000000)
+  if(!before.isFile()||before.isSymbolicLink()||before.nlink!==1||before.size>16000000||
+   (before.mode&0o077)!==0||(typeof process.getuid==='function'&&before.uid!==process.getuid()))
    throw Error('MANUAL_QA_HISTORY_INVALID');
   fd=fs.openSync(file,fs.constants.O_RDONLY|(fs.constants.O_NOFOLLOW||0));
   const actual=fs.fstatSync(fd);
-  if(!actual.isFile()||actual.nlink!==1||actual.dev!==before.dev||actual.ino!==before.ino||actual.size>16000000)
+  if(!actual.isFile()||actual.nlink!==1||actual.dev!==before.dev||actual.ino!==before.ino||actual.size>16000000||
+   (actual.mode&0o077)!==0||(typeof process.getuid==='function'&&actual.uid!==process.getuid()))
    throw Error('MANUAL_QA_HISTORY_INVALID');
   const history=JSON.parse(fs.readFileSync(fd,'utf8'));
   if(!Array.isArray(history)||history.length>=10000)throw Error('MANUAL_QA_HISTORY_INVALID');
@@ -62,13 +59,14 @@ export function recordManualQa(root,slug,item){
  // SQLite releases its process lock on termination, including SIGKILL.
  try{
   const stat=fs.lstatSync(lock);
-  if(!stat.isFile()||stat.isSymbolicLink()||stat.nlink!==1)throw Error('MANUAL_QA_PATH_INVALID');
+  if(!stat.isFile()||stat.isSymbolicLink()||stat.nlink!==1||(stat.mode&0o077)!==0||
+   (typeof process.getuid==='function'&&stat.uid!==process.getuid()))throw Error('MANUAL_QA_PATH_INVALID');
  }catch(error){if(error.code!=='ENOENT')throw error;}
  const lockFd=fs.openSync(lock,fs.constants.O_RDWR|fs.constants.O_CREAT|(fs.constants.O_NOFOLLOW||0),0o600);
  try{
   const stat=fs.fstatSync(lockFd);
-  if(!stat.isFile()||stat.nlink!==1)throw Error('MANUAL_QA_PATH_INVALID');
-  fs.fchmodSync(lockFd,0o600);
+  if(!stat.isFile()||stat.nlink!==1||(stat.mode&0o077)!==0||
+   (typeof process.getuid==='function'&&stat.uid!==process.getuid()))throw Error('MANUAL_QA_PATH_INVALID');
  }finally{fs.closeSync(lockFd);}
  let db,transaction=false,temp;
  try{

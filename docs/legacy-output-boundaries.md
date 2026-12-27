@@ -98,3 +98,6 @@ Intake creation and legacy engagement scaffolding require an absolute private
 `QA_ENG_DIR` outside the Git worktree. The pilot listing must select a
 direct child of that directory. Existing intake files and engagement
 directories are never replaced. Live pilot execution remains disabled.
+
+Manual QA entries also require a private `QA_ENG_DIR` outside the Git
+worktree. Shared directories, linked history and non-private files are refused.

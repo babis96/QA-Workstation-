@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {spawn} from 'node:child_process';
 import {randomUUID} from 'node:crypto';
+import {fileURLToPath} from 'node:url';
 import {recordManualQa,manualQaRequestStatus} from '../scripts/record-manual-qa.mjs';
 
 function temporary(t){
@@ -36,12 +37,21 @@ test('symlink and hardlink paths cannot redirect manual history',t=>{
  fs.mkdirSync(outside);const marker=path.join(outside,'marker');fs.writeFileSync(marker,'untouched');
  fs.symlinkSync(outside,path.join(root,'redirect'),'dir');
  assert.throws(()=>recordManualQa(root,'redirect',item));
- const dir=path.join(root,'tenant-a');fs.mkdirSync(dir);
+ const dir=path.join(root,'tenant-a');fs.mkdirSync(dir,{mode:0o700});
  fs.symlinkSync(marker,path.join(dir,'history.json'));
  assert.throws(()=>recordManualQa(root,'tenant-a',item),/HISTORY_INVALID/);
  fs.unlinkSync(path.join(dir,'history.json'));fs.linkSync(marker,path.join(dir,'history.json'));
  assert.throws(()=>recordManualQa(root,'tenant-a',item),/HISTORY_INVALID/);
  assert.equal(fs.readFileSync(marker,'utf8'),'untouched');
+});
+test('manual records refuse Git worktrees and shared directories',t=>{
+ const root=temporary(t),shared=path.join(root,'shared');
+ fs.mkdirSync(shared,{mode:0o755});
+ const worktree=fileURLToPath(new URL('../',import.meta.url));
+ assert.throws(()=>recordManualQa(worktree,'tenant-a',item));
+ assert.throws(()=>recordManualQa(shared,'tenant-a',item));
+ assert.throws(()=>recordManualQa('relative','tenant-a',item));
+ assert.equal(fs.existsSync(path.join(shared,'tenant-a')),false);
 });
 test('request admission rejects cross-origin, rebinding, oversized and non-JSON writes',()=>{
  const good={host:'127.0.0.1:4173',origin:'http://127.0.0.1:4173','content-type':'application/json; charset=utf-8'};

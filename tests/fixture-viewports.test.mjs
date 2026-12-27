@@ -17,6 +17,8 @@ test('viewport dimensions are bounded and uniquely identified',()=>{
  assert.throws(()=>fixtureViewports([{width:1,height:1}]),/VIEWPORTS_INVALID/);
  assert.notEqual(fixtureIdentity('chromium',STANDARD_VIEWPORTS[0],STANDARD_VIEWPORTS,'t013'),
   fixtureIdentity('chromium',STANDARD_VIEWPORTS[1],STANDARD_VIEWPORTS,'t013'));
+ assert.notEqual(fixtureIdentity('chromium',STANDARD_VIEWPORTS[0],STANDARD_VIEWPORTS,'t013'),
+  fixtureIdentity('webkit',STANDARD_VIEWPORTS[0],STANDARD_VIEWPORTS,'t013'));
 });
 test('four approved viewports run in three browsers and unavailable engines remain visible',{timeout:300000},async t=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'qa-matrix-')),prior=process.env.QBE_LOCAL_POLICY;

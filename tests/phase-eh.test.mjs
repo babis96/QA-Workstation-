@@ -19,7 +19,7 @@ import {binaryEvidence} from '../lib/competitive-evidence.mjs';
 import {checkExportInventory,assertPublicMetadata,exportInventory} from '../lib/phase-eh-export-audit.mjs';
 import {discoverPlan,normalizeLink,assessPageContext,recoveryPlan} from '../lib/phase-eh-discovery.mjs';
 import {detectPlatform,planTests} from '../lib/competitive-discovery.mjs';
-import {browseSelectors,bindAdapterCases} from '../lib/competitive-adapters.mjs';
+import {adapters,browseSelectors,bindAdapterCases} from '../lib/competitive-adapters.mjs';
 import {boundaryCases,detectBusiness,benchmark,impactFor} from '../lib/phase-eh-business.mjs';
 import {financialOracle,compareFinancial,simulateRefund} from '../lib/competitive-finance.mjs';
 import {prepareOnboarding} from '../lib/qbe-onboarding.cjs';
@@ -121,6 +121,13 @@ test('F-04 selector alternatives are bounded and ambiguous candidates cannot aut
  const bound=bindAdapterCases([{id:'cart',capability:'cart'},{id:'product',capability:'product'}],{adapter:'generic',capabilities:['cart'],selectors:{cart:'a[href=/cart]'}});
  assert.equal(bound[0].status,'candidate');assert.equal(bound[1].status,'blocked');
  assert.ok(bound.every(b=>b.executionAuthorized===false));
+ for(const platform of ['Shopify','WooCommerce']){
+  const cases=bindAdapterCases([{id:'product',capability:'product'}],{
+   adapter:platform,capabilities:['product'],selectors:adapters[platform]});
+  assert.equal(cases[0].selector,adapters[platform].product);
+  assert.equal(cases[0].executionAuthorized,false);
+  assert.notEqual(browseSelectors(platform).search,browseSelectors('generic').search);
+ }
 });
 test('F-05 missing prerequisites and oracles remain visible in generated plans',()=>{
  const p=planTests({nodes:[{observed:true,url:'http://127.0.0.1/',capabilities:['checkout']}]},{});
