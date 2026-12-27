@@ -3,6 +3,7 @@ import {createServer} from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import {createDashboardDraft} from '../lib/dashboard-client-records.mjs';
 test('Chromium onboarding draft persists and rejects foreign import',async()=>{
  test.setTimeout(60000);
  const root=fs.mkdtempSync(path.join(os.tmpdir(),'qa-onboarding-'));
@@ -13,7 +14,9 @@ test('Chromium onboarding draft persists and rejects foreign import',async()=>{
  fixture=createServer((q,s)=>{s.setHeader('content-type','text/html');s.end('<meta name="generator" content="WooCommerce"><input type="search">');});
  await new Promise(r=>fixture.listen(0,'127.0.0.1',r));
  fs.writeFileSync(env.QBE_LOCAL_POLICY,JSON.stringify({storePath:path.join(root,'store.sqlite'),scope:{tenantId:'alpha',orderId:'order-a',runId:'discovery'},request:{requests:10,bytes:1000000,costCents:0,freeVerified:true},limits:{requests:10,bytes:1000000,active:1}}));
- for(const id of ['alpha','beta']){fs.mkdirSync(path.join(env.QA_ENG_DIR,id),{recursive:true});fs.writeFileSync(path.join(env.QA_ENG_DIR,id,'client-config.json'),'{}');}
+ fs.mkdirSync(env.QA_ENG_DIR,{mode:0o700});
+ fs.mkdirSync(env.QA_ONBOARDING_ROOT,{mode:0o700});
+ for(const id of ['alpha','beta'])createDashboardDraft(env.QA_ENG_DIR,{slug:id,name:id,baseUrl:'http://127.0.0.1/'});
  ({server}=await import('../dashboard/server.mjs?tb022'));
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  browser=await chromium.launch();const page=await browser.newPage();

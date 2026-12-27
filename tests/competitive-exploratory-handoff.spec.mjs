@@ -1,6 +1,7 @@
 import {test,expect,chromium} from '@playwright/test';
 import {developerHandoff} from '../lib/competitive-handoff.mjs';
 import {saveExploratory} from '../lib/competitive-exploratory-store.mjs';
+import {createDashboardDraft} from '../lib/dashboard-client-records.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -28,7 +29,9 @@ test('Chromium downloads three scoped redacted drafts',async()=>{
  let server,browser;
  try{
  Object.assign(process.env,env);
- fs.mkdirSync(path.join(env.QA_ENG_DIR,site),{recursive:true});fs.writeFileSync(path.join(env.QA_ENG_DIR,site,'client-config.json'),'{}');
+ fs.mkdirSync(env.QA_ENG_DIR,{mode:0o700});
+ fs.mkdirSync(env.QA_EXPLORATORY_PRIVATE_ROOT,{mode:0o700});
+ createDashboardDraft(env.QA_ENG_DIR,{slug:site,name:'Alpha Fixture',baseUrl:'http://127.0.0.1/'});
  const record={charterId:'navigation',status:'failed',steps:['Open page'],expected:'Works',actual:'Broken secret-value',impact:'Cannot proceed'};
  saveExploratory(env.QA_EXPLORATORY_PRIVATE_ROOT,{tenantId:site,orderId:'order-a',runId:runKey},record);
  saveExploratory(env.QA_EXPLORATORY_PRIVATE_ROOT,{tenantId:site,orderId:'order-b',runId:runKey},{...record,actual:'FOREIGN-ORDER'});

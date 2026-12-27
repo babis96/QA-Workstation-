@@ -61,7 +61,7 @@ jobs:
           node --test tests/evidence-pruning.test.cjs
           node --test tests/legacy-test-plans.test.mjs tests/dashboard-fixture-identities.test.mjs
           node --test tests/legacy-scheduler-boundary.test.mjs tests/legacy-release-readiness.test.mjs tests/legacy-handoff-inputs.test.mjs
-          node --test tests/legacy-onboarding-boundary.test.mjs tests/qa-hub-private.test.mjs tests/dashboard-private-reports.test.mjs
+          node --test tests/legacy-onboarding-boundary.test.mjs tests/qa-hub-private.test.mjs tests/dashboard-private-reports.test.mjs tests/dashboard-private-routes.test.mjs
           node scripts/check-engagement.mjs && node scripts/check-launch-onboarding.mjs && node scripts/check-pilot-run.mjs
           node scripts/check-history.mjs
           node scripts/verify-client-report.mjs
@@ -89,6 +89,8 @@ jobs:
           ./node_modules/.bin/playwright test tests/competitive-exploratory-evidence.spec.mjs tests/competitive-exploratory-store.spec.mjs tests/competitive-exploratory-handoff.spec.mjs tests/competitive-exploratory-onboarding.spec.mjs --project=desktop --reporter=line --retries=0 --workers=2
           node scripts/audit-legacy-crosswalk.mjs --check
           python3 -m unittest discover -s tests/python -p 'test_*.py'
+      - name: Run QA Business Engine regression suites
+        run: node --test --test-concurrency=2 tests/qbe-*.test.cjs tests/qbe-*.test.mjs
       - name: Verify scoped synthetic report fixtures
         timeout-minutes: 20
         run: |
@@ -160,6 +162,7 @@ jobs:
           sudo apt-get install -y poppler-utils fonts-noto-core
       - name: Independently exercise synthetic crash recovery
         run: |
+          node --test --test-concurrency=2 tests/qbe-*.test.cjs tests/qbe-*.test.mjs
           node --test tests/qbe-recovery-drill.test.mjs tests/sqlite-recovery.test.mjs tests/legacy-egress-boundary.test.mjs
           node --test tests/woocommerce-store-readonly.test.mjs tests/source-manifest-extensions.test.mjs
           node --test tests/fixture-stop-monitor.test.mjs tests/legacy-operations-boundary.test.mjs tests/legacy-gate-output.test.mjs tests/legacy-egress-boundary.test.mjs tests/legacy-export-content.test.mjs tests/qbe-discovery-wiring.test.mjs
@@ -167,7 +170,7 @@ jobs:
           node --test tests/evidence-pruning.test.cjs
           node --test tests/legacy-test-plans.test.mjs tests/dashboard-fixture-identities.test.mjs
           node --test tests/legacy-scheduler-boundary.test.mjs tests/legacy-release-readiness.test.mjs tests/legacy-handoff-inputs.test.mjs
-          node --test tests/legacy-onboarding-boundary.test.mjs tests/qa-hub-private.test.mjs tests/dashboard-private-reports.test.mjs
+          node --test tests/legacy-onboarding-boundary.test.mjs tests/qa-hub-private.test.mjs tests/dashboard-private-reports.test.mjs tests/dashboard-private-routes.test.mjs
           node scripts/check-engagement.mjs && node scripts/check-launch-onboarding.mjs && node scripts/check-pilot-run.mjs
           node scripts/check-history.mjs
           node --test tests/client-audit-stop.test.mjs tests/private-screenshot-provenance.test.mjs tests/fixture-hygiene-tls.test.mjs
