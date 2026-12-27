@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0302",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Explain backlog scheduling blockers",
+  "outcome": "Provide a read-only explanation of scheduling and verification blockers using the existing protocol.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Provide a read-only explanation of scheduling and verification blockers using the existing protocol.",
+    "Run the associated offline regression tests and submit the result for independent verification."
+  ],
+  "scope": {
+    "include": [
+      "Supporting tooling only."
+    ],
+    "exclude": [
+      "Main, paid services, publication, live customer actions and checkpoint certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/README.md",
+      "purpose": "Existing backlog and verification rules."
+    }
+  ],
+  "outputs": [
+    "scripts/backlog-diagnose.py",
+    "tests/python/test_backlog_diagnose.py"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Provide a read-only explanation of scheduling and verification blockers using the existing protocol.",
+      "check": {
+        "kind": "file_contains",
+        "path": "scripts/backlog-diagnose.py",
+        "text": "diagnose"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798344042,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798344042,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798344822,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}
