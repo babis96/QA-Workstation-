@@ -63,7 +63,9 @@ test('receipt scope identity fingerprint and capture metadata changes fail close
   m=>m.outcomes[0].causes[0].reason='SELECTOR_UNRESOLVED',m=>m.outcomes[0].causes[0].field='stock',
   m=>m.outcomes[0].modelFindings[0].field='stock',m=>m.outcomes[0].outcomeKind='runner-error',
   m=>m.outcomes[0].causes[0].source='api',m=>m.outcomes[0].visibleCount=0,
-  m=>delete m.evidenceProvenanceVersion,m=>delete m.synthetic
+  m=>delete m.evidenceProvenanceVersion,m=>delete m.synthetic,
+  m=>{delete m.synthetic;delete m.evidenceProvenanceVersion;delete m.captureProvenance;},
+  m=>{m.synthetic=false;delete m.evidenceProvenanceVersion;}
  ]){
   const copy=JSON.parse(original);mutate(copy);
   for(const key of Object.keys(manifest))delete manifest[key];

@@ -404,7 +404,7 @@
       "links": {}
     },
     "docs/signed-fixture-evidence.md": {
-      "sha256": "b2de4b35d5bd0a204f4887a5828d64fb8831ac84fbd6a2083eb9c75abfaf1c7f",
+      "sha256": "defb46a1cedc4e9e5e3d5540868a907becbe8b74b9ebccdeae1358e0f00ca83c",
       "exports": [],
       "links": {}
     },
@@ -1203,6 +1203,10 @@
             {
               "path": "lib/phase-eh-service.mjs",
               "line": 351
+            },
+            {
+              "path": "lib/qbe-evidence-provenance.cjs",
+              "line": 67
             }
           ],
           "testCandidates": [
@@ -2080,7 +2084,12 @@
       ],
       "links": {
         "assertResultModel": {
-          "callerCandidates": [],
+          "callerCandidates": [
+            {
+              "path": "lib/qbe-evidence-provenance.cjs",
+              "line": 66
+            }
+          ],
           "testCandidates": [
             {
               "path": "tests/manual-planner-result-model.test.mjs",
@@ -2348,6 +2357,13 @@
           "testCandidates": []
         }
       }
+    },
+    "lib/qbe-evidence-provenance.cjs": {
+      "sha256": "e5cf37d42f312d12c3b7bce226dd43a19a8962e6e7ecec78cc568d65288c1b12",
+      "exports": [
+        "verifyEvidenceProvenance"
+      ],
+      "links": {}
     },
     "lib/qbe-execution-gateway.mjs": {
       "sha256": "765b3714d438b2afe3a19896f1433e5e852091801b0b02fa446b3ec34dabe306",
@@ -3839,7 +3855,7 @@
       "links": {}
     },
     "tests/qbe-evidence-provenance.test.cjs": {
-      "sha256": "7e406a6b40d1beda022cd1075576684aa92d0e6e1e352f3fb436f10d35eb322d",
+      "sha256": "9afbd9bc5857fbde0cccc27b8530e687243461509d302a4d2ddf979306595d94",
       "exports": [],
       "links": {}
     },
