@@ -1788,14 +1788,6 @@
       ],
       "links": {}
     },
-    "lib/product-implementation-trace.mjs": {
-      "sha256": "8ce18e549f0bdc1f3c987dfef0f502067ec7f475ef9e8065467c3a096a2345aa",
-      "exports": [
-        "buildImplementationTrace",
-        "traceSourcePaths"
-      ],
-      "links": {}
-    },
     "lib/public-report-text.mjs": {
       "sha256": "56d41772ba7411bfaf5a325793dc174d5683a481e809766ac2a83e3e48b7be4e",
       "exports": [
@@ -3200,6 +3192,11 @@
     },
     "tests/privacy-boundary.test.mjs": {
       "sha256": "fc143331eeb88420d5ed0b0f21b7dfd6758f66ca3ba0d99bdeae20a8e2a54296",
+      "exports": [],
+      "links": {}
+    },
+    "tests/private-artifact-lock.test.mjs": {
+      "sha256": "18787184e295c376d6e5de83397d5b0057be58c5452b4b4e138775e693d52c51",
       "exports": [],
       "links": {}
     },

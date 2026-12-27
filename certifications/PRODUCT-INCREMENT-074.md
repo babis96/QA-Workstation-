@@ -20,3 +20,6 @@ to the current report replacement.
 The second CI run still allowed overlapping writers. This revision uses a
 kernel file lock held by the parent process, with fail-closed behavior when
 Linux `flock` is unavailable. The process-kill tests cover lock release.
+
+The subsequent planning check caught a missing test entry in the source
+trace. The trace now includes the kernel-lock test.
