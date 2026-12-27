@@ -175,7 +175,7 @@ def signed_log(raw):
 
 
 def canonical_base64(value, limit):
-    require(isinstance(value, str) and len(value) <= limit * 2, "INVALID_BASE64")
+    require(isinstance(value, str) and limit >= 0 and len(value) <= 4 * ((limit + 2) // 3), "INVALID_BASE64")
     try:
         decoded = base64.b64decode(value, validate=True)
     except (ValueError, TypeError) as error:

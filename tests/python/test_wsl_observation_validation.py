@@ -143,6 +143,9 @@ class WslObservationValidationTests(unittest.TestCase):
         raw = b'{\n "schema": "qa-wsl-signed-observation-v1", "payload": "YQ==", "signature": "Yg=="\n}'
         self.assertEqual(signed_log(raw)["payload"], "YQ==")
         self.assertEqual(canonical_base64("YQ==", 1), b"a")
+        self.assertEqual(canonical_base64("YWI=", 2), b"ab")
+        with self.assertRaisesRegex(ValueError, "INVALID_BASE64"):
+            canonical_base64("YWJj", 2)
         with self.assertRaisesRegex(ValueError, "INVALID_BASE64"):
             canonical_base64("YR==", 1)
         with self.assertRaisesRegex(ValueError, "EXACTLY_ONE_SIGNED_OBSERVATION_REQUIRED"):
