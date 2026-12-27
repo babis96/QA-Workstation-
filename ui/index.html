@@ -43,7 +43,7 @@
     </div>
     <div class="actions">
       <button class="primary" onclick="runPreset('pipeline', this)">Run Pipeline</button>
-      <button onclick="runPreset('staging', this)">Run Staging</button>
+      <button onclick="runPreset('staging', this)">Run Local Staging Checks</button>
       <button onclick="runPreset('handoff', this)">Build Handoff</button>
       <button onclick="loadState()">Refresh</button>
     </div>
@@ -132,7 +132,8 @@
             </tr>`).join('')
         : '<tr><td colspan="6" class="muted">No gates match the selected filter.</td></tr>';
 
-      document.getElementById('handoffPreview').textContent = currentState.handoffMd || 'No HANDOFF.md found yet. Click "Build Handoff".';
+      document.getElementById('handoffPreview').textContent = currentState.handoffMd ||
+        (currentState.handoffReviewRequired ? 'Handoff review required.' : 'No reviewed handoff available.');
     }
 
     async function loadState() {
@@ -146,7 +147,7 @@
       btn.disabled = true;
       log.textContent = `Running preset: ${name}...`;
       try {
-        const res = await fetch('/api/run/' + name, { method: 'POST' });
+        const res = await fetch('/api/run/' + name, { method: 'POST', headers: {'content-type':'application/json'}, body: '{}' });
         const data = await res.json();
         currentState = data.state || currentState;
         log.textContent = data.ok ? `Preset "${name}" finished successfully.` : `Preset "${name}" failed (exit ${data.exitCode ?? res.status}).`;
@@ -159,12 +160,16 @@
     }
 
     async function copyHandoff() {
-      const text = document.getElementById('handoffPreview').textContent;
+      const text = currentState?.handoffMd;
+      if (!text || !currentState.handoff || currentState.handoffReviewRequired) {
+        document.getElementById('runLog').textContent = 'Handoff review required.';
+        return;
+      }
       try {
         await navigator.clipboard.writeText(text);
         document.getElementById('runLog').textContent = 'Client handoff copied to clipboard.';
       } catch {
-        document.getElementById('runLog').textContent = 'Clipboard blocked — select and copy from preview.';
+        document.getElementById('runLog').textContent = 'Clipboard blocked.';
       }
     }
 

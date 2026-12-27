@@ -58,6 +58,34 @@
         "dashboard routes and clipboard use the reviewed boundaries",
         "dashboard serves the clipboard boundary as a local JavaScript module"
       ]
+    },
+    {
+      "file": "tests/qbe-environment-boundary.test.mjs",
+      "requiredNames": [
+        "environment_boundary keeps runner and approval namespaces distinct",
+        "environment matrix denies external and cross-runner execution by default",
+        "fixture admission accepts numeric loopback only",
+        "staging and production cannot obtain fixture request admission"
+      ]
+    },
+    {
+      "file": "tests/fixture-live-progress.test.mjs",
+      "requiredNames": [
+        "live progress persists and stop revokes only the scoped execution",
+        "actual fixture execution reports successful and unavailable browser steps",
+        "live CLI run and watch restore the same persisted progress without new traffic",
+        "a confirmed product failure is recorded in live progress"
+      ]
+    },
+    {
+      "file": "tests/control-panel-privacy.test.mjs",
+      "requiredNames": [
+        "control panel projects closed status fields and rejects altered handoff text",
+        "control panel API refuses unreviewed files and cross-origin actions",
+        "control panel clipboard copies only the reviewed handoff",
+        "generated private handoff round trips through the control panel",
+        "staging checks require a private destination and use local fixture outputs"
+      ]
     }
   ]
 }

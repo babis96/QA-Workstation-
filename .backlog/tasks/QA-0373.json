@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0373",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Protect control panel handoff and clipboard",
+  "outcome": "Project closed status fields and accept only canonical private handoff content.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Project closed status fields and accept only canonical private handoff content.",
+    "Run the named mandatory suite tests/control-panel-privacy.test.mjs and retain independent verification."
+  ],
+  "scope": {
+    "include": [
+      "Local client artifact text and PDF privacy checks."
+    ],
+    "exclude": [
+      "Main, paid services, publication and live customer actions."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "tests/control-panel-privacy.test.mjs",
+      "purpose": "Named local acceptance tests."
+    }
+  ],
+  "outputs": [
+    "lib/control-panel-state.mjs",
+    "scripts/serve-control-panel.mjs",
+    "ui/index.html",
+    "scripts/run-staging-check.mjs",
+    "scripts/build-client-handoff.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Project closed status fields and accept only canonical private handoff content.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/control-panel-state.mjs",
+        "text": "projectControlPanelState"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798397301,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798397301,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798397301,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for independent verification"
+    }
+  ],
+  "provenance": null
+}

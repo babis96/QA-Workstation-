@@ -6,7 +6,8 @@ import {requirePrivateOutputDirectory,writePrivateBundle} from '../lib/legacy-pr
 import {readPrivateArtifact} from '../lib/private-artifact-files.mjs';
 import {handoff} from '../lib/pipeline-proof.mjs';
 import {publicCount,publicDecision} from '../lib/public-report-text.mjs';
-import {assertClientArtifactValues,assertClientArtifactText} from '../lib/client-artifact-privacy.mjs';
+import {assertClientArtifactValues} from '../lib/client-artifact-privacy.mjs';
+import {formatClientHandoff} from '../lib/control-panel-state.mjs';
 
 const repoRoot=fileURLToPath(new URL('../',import.meta.url));
 try{
@@ -31,15 +32,8 @@ try{
   pipelineStatus:publicDecision(summary.overallStatus),readiness:publicDecision(readiness.readiness),
   counts:{total:publicCount(summary.total),passed:publicCount(summary.passed),
    skipped:publicCount(summary.skipped),failed:publicCount(summary.failed)}};
- const md=['# QA Workstation — Client Handoff Summary','',
-  '- **Commit:** `'+sha+'`','- **Generated:** '+payload.generatedAt,
-  '- **Release Verdict:** **'+verdict+'**','- **Secrets Guard:** '+secretsStatus,
-  '- **Readiness Gate:** '+payload.readiness,
-  '- **Pipeline Counts:** '+payload.counts.passed+' PASS / '+payload.counts.skipped+' SKIP_ENV / '+payload.counts.failed+' FAIL','',
-  '## Scope & Caveats','',
-  '- Skipped gates require separate authorization.',
-  '- Live access requires an independently approved scope and a supported adapter.',''].join('\n');
- assertClientArtifactValues(payload);assertClientArtifactText(md);
+ const md=formatClientHandoff(payload);
+ assertClientArtifactValues(payload);
  writePrivateBundle(out,{'handoff.json':Buffer.from(JSON.stringify(payload,null,2)+'\n'),'HANDOFF.md':Buffer.from(md)},{root});
  console.log(JSON.stringify({verdict,secretsStatus}));
  process.exitCode=verdict==='GO'?0:verdict==='INCOMPLETE'?2:1;

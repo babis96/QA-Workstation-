@@ -55,7 +55,7 @@
       "links": {}
     },
     "config/product-scoped-gates.json": {
-      "sha256": "d50023fa5a6d1810dad0c36ea6a260e74137307a9fed90436fd36ccc0b2e8b22",
+      "sha256": "f7ed62b2c9d2ac4cfb41500094b79f18e6769441fe4d2297b576d180ede2538a",
       "exports": [],
       "links": {}
     },
@@ -1034,6 +1034,14 @@
       ],
       "links": {}
     },
+    "lib/control-panel-state.mjs": {
+      "sha256": "d72e78f6a1dbaf7220a069ae4ce0672776f53bd7c378c5df6ef5888a9dae6bc4",
+      "exports": [
+        "formatClientHandoff",
+        "projectControlPanelState"
+      ],
+      "links": {}
+    },
     "lib/dashboard-client-records.mjs": {
       "sha256": "ec3d341e524979ff3f961254ed0e83803f9da9b7997d3d8bad9c596248d1b926",
       "exports": [
@@ -1255,6 +1263,11 @@
               "path": "tests/fixture-resource-grants.test.mjs",
               "line": 21,
               "name": "exact resource grants bind purpose, method, origin, attempts and durable scope"
+            },
+            {
+              "path": "tests/qbe-environment-boundary.test.mjs",
+              "line": 42,
+              "name": "staging and production cannot obtain fixture request admission"
             }
           ]
         },
@@ -1826,7 +1839,7 @@
             },
             {
               "path": "tests/fixture-live-progress.test.mjs",
-              "line": 151,
+              "line": 156,
               "name": "a confirmed product failure is recorded in live progress"
             }
           ]
@@ -3288,7 +3301,7 @@
       "links": {}
     },
     "scripts/build-client-handoff.mjs": {
-      "sha256": "93c7f3817217c6f51ba7a3a213b261980d7c7bb742dbff50b4545b2e19ccb1ae",
+      "sha256": "3ff7bd33196d27b0372d49b51cef2b3b4efa8519305089fd489f36c6dc0209ff",
       "exports": [],
       "links": {}
     },
@@ -3640,8 +3653,18 @@
       ],
       "links": {}
     },
+    "scripts/run-staging-check.mjs": {
+      "sha256": "ee5fc0496589f6971340f11b159130ed3f192e0951b7dff960e5aa0078d8aeee",
+      "exports": [],
+      "links": {}
+    },
     "scripts/seed-woocommerce-fixture.php": {
       "sha256": "c44d4d6b7f49d72e7b1d691ddbaf00a1fd68d5837a38d7dbdad88d19959d81e9",
+      "exports": [],
+      "links": {}
+    },
+    "scripts/serve-control-panel.mjs": {
+      "sha256": "bdb48b665b239f7fe73c32633c563449df87092a6f6de319c020289b1a6dc2ff",
       "exports": [],
       "links": {}
     },
@@ -3816,7 +3839,7 @@
       "links": {}
     },
     "tests/fixture-live-progress.test.mjs": {
-      "sha256": "487c6cd32a02a67658f384c2369bec12d7b00be1c7e3551c447f8e6dc1bdae6c",
+      "sha256": "a4eb740dbd89031df3813649270bb527ed024c045ea2887749becf83e713bee8",
       "exports": [],
       "links": {}
     },
@@ -4152,7 +4175,7 @@
       "links": {}
     },
     "tests/qbe-environment-boundary.test.mjs": {
-      "sha256": "6fcb12cba325e913ef1303f3ccf211433a03d889b95285cc78075e3079d74f4d",
+      "sha256": "91c6f0eb473e688b39f18834652c34436da69977ab7d7b4d3f7b7457f92d5ce1",
       "exports": [],
       "links": {}
     },
@@ -4278,6 +4301,11 @@
     },
     "ui/fixture-live.js": {
       "sha256": "97c4095fc9b205a91a0d6901aba95465d7f57c5c3fa8791dc45b2a5c93d679cf",
+      "exports": [],
+      "links": {}
+    },
+    "ui/index.html": {
+      "sha256": "a0bafe5cec07c4bf42ee1862338ae857c0a804646337d177819a38b493b79e1a",
       "exports": [],
       "links": {}
     },

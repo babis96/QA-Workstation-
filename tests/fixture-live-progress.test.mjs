@@ -131,7 +131,7 @@ test('live CLI run and watch restore the same persisted progress without new tra
  watch.child.kill('SIGTERM');assert.equal((await watch.closed).code,0);
 });
 
-test('a confirmed product failure is recorded in live progress',{timeout:120000},async t=>{
+test('a confirmed product failure is recorded in live progress',{timeout:180000},async t=>{
  const {dir,file,store}=database(t),prior=process.env.QBE_LOCAL_POLICY,shop=await createShop(0,{fault:true});
  t.after(async()=>{await shop.close();if(prior===undefined)delete process.env.QBE_LOCAL_POLICY;else process.env.QBE_LOCAL_POLICY=prior;});
  const policy=path.join(dir,'policy.json');
@@ -148,8 +148,19 @@ test('a confirmed product failure is recorded in live progress',{timeout:120000}
  confirmTestFixtureReview(store,scope,review,'reviewer');
  store.approveFixtureExecution(scope,review.authorizationDigest,'reviewer');
  store.beginFixtureProgress(scope,3,owner,review.authorizationDigest);
- await executeFixtureOrder({...args,onProgress:e=>store.appendFixtureProgress(scope,owner,e)});
- const first=store.getFixtureProgress(scope).events[0];
- assert.equal(first.status,'unexpected');assert.equal(first.outcomeKind,'product-failure');
- assert.equal(first.reason,'FINANCIAL_FIELD_MISMATCH');
+ const origin=await listen(t,store,scope);
+ const browser=await chromium.launch(process.env.QA_EH_CHROMIUM?{executablePath:process.env.QA_EH_CHROMIUM}:{});
+ try{
+  const page=await browser.newPage();await page.goto(origin+'/#token='+token);
+  await page.waitForFunction(()=>document.querySelector('#count').textContent.includes('0 / 3'));
+  await executeFixtureOrder({...args,onProgress:e=>store.appendFixtureProgress(scope,owner,e)});
+  const first=store.getFixtureProgress(scope).events[0];
+  assert.equal(first.status,'unexpected');assert.equal(first.outcomeKind,'product-failure');
+  assert.equal(first.reason,'FINANCIAL_FIELD_MISMATCH');
+  await page.waitForFunction(()=>document.querySelector('#events').textContent.includes('FINANCIAL_FIELD_MISMATCH')&&
+   document.querySelector('#summary').textContent.includes('Αποκλίσεις 1'));
+  assert.equal(store.finishFixtureProgress(scope,owner,'completed_with_gaps'),true);
+  await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('Ολοκληρώθηκε με εκκρεμότητες'));
+  assert.equal(await page.locator('#stop').isDisabled(),true);
+ }finally{await browser.close();}
 });
