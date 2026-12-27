@@ -21,20 +21,31 @@ if(mode==='--run'){
  for(const k of ['CI','LANG','LC_ALL','PLAYWRIGHT_BROWSERS_PATH','XDG_CACHE_HOME','TMPDIR'])
   if(process.env[k]!==undefined)env[k]=process.env[k];
  const entries=[...groups];let cursor=0,passed=0;
+ const failures=[];
+ function verifySuiteTap(stdout,names,file){
+  const lines=stdout.split('\n');
+  for(const name of names){
+   if(!lines.some(line=>line.match(/^ok \d+ - /)&&line.replace(/^ok \d+ - /,'')===name))
+    throw Error('MISSING_OR_SKIPPED_LEGACY_TEST '+file+' '+name);
+   passed++;
+  }
+ }
  async function worker(){
   while(cursor<entries.length){
    const [file,names]=entries[cursor++];
    const pattern='^(?:'+[...names].map(escape).join('|')+')$';
-   const {stdout}=await run(process.execPath,['--test','--test-reporter=tap','--test-name-pattern='+pattern,file],
-    {cwd:root,env,timeout:2700000,maxBuffer:16000000});
-   const lines=stdout.split('\n');
-   for(const name of names){
-    if(!lines.some(line=>line.match(/^ok \d+ - /)&&line.replace(/^ok \d+ - /,'')===name))
-     throw Error('MISSING_OR_SKIPPED_LEGACY_TEST '+file+' '+name);
-    passed++;
+   try{
+    const {stdout}=await run(process.execPath,['--test','--test-reporter=tap','--test-name-pattern='+pattern,file],
+     {cwd:root,env,timeout:2700000,maxBuffer:16000000});
+    verifySuiteTap(stdout,names,file);
+   }catch(error){
+    const detail=String(error.stdout||error.message||error).split('\n').filter(l=>
+     /not ok |error:|Error:|AssertionError|MISSING_OR_SKIPPED/.test(l)).slice(0,12).join('\n');
+    failures.push(file+': '+(detail||String(error.message).slice(0,300)));
    }
   }
  }
  await Promise.all(Array.from({length:3},worker));
+ if(failures.length)throw Error('LEGACY_OUTPUT_TEST_FAILURES\n'+failures.join('\n'));
  console.log('LEGACY_OUTPUT_NAMED_TESTS '+passed+' across '+groups.size+' files');
 }

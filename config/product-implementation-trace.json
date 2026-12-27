@@ -394,7 +394,7 @@
       "links": {}
     },
     "docs/private-visual-and-comparison.md": {
-      "sha256": "4f7fb22c7aaeacc6bdd614c54be567dd7b2f2c4707de154797c9b37b0f6fe67a",
+      "sha256": "9a97f4f1105333320dc7f5a95182ecaac4dca3851e1dfbca222bc87381b27388",
       "exports": [],
       "links": {}
     },
@@ -429,10 +429,11 @@
       "links": {}
     },
     "lib/comparison-proof.mjs": {
-      "sha256": "922f5010496fd8f44c23d2d3648bbd13e5ea0a2a38ee0d48ccecde2c8865dcd0",
+      "sha256": "14ed877019bb90eb02d9cdfef73c171f47dad814e5c4ee9f25d45f86a4ffc8b6",
       "exports": [
         "comparableProof",
         "comparisonIdentity",
+        "parseBuildTrust",
         "recordFailureBuild"
       ],
       "links": {}
@@ -1903,7 +1904,7 @@
             },
             {
               "path": "scripts/compare-runs.mjs",
-              "line": 30
+              "line": 31
             }
           ],
           "testCandidates": [
@@ -3022,7 +3023,7 @@
       "links": {}
     },
     "scripts/check-delivery.mjs": {
-      "sha256": "4557aeadcf8855b50613b876933dcb48d2f12e7e3ec6849bc2c11a7d9febc92a",
+      "sha256": "db5d88e0f0efd82b6ad7aaa960f27e1a19b184d136abd6f16694c40fdc91c5b1",
       "exports": [],
       "links": {}
     },
@@ -3149,7 +3150,7 @@
       "links": {}
     },
     "scripts/compare-runs.mjs": {
-      "sha256": "0aca1d45695628c1743fe4fffe6124d96638e29cff85afaf316bf137f308735e",
+      "sha256": "63695d21719cbae2415b09db444ac5bd6d8e397fc62a89a88dd757e5b857aa5a",
       "exports": [],
       "links": {}
     },
@@ -3407,7 +3408,7 @@
       "links": {}
     },
     "tests/comparison-proof.test.mjs": {
-      "sha256": "0a31525c537eb4ce04936c9db4f65555d2f1e8c36b66d5a8d596a1f34158c9de",
+      "sha256": "4d72f0ce049f30299d6e679256d5f552751ae782437dca53c2a41d69c45f5d8d",
       "exports": [],
       "links": {}
     },

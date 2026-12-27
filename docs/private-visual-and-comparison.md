@@ -14,3 +14,25 @@ evidence and require independent trust provisioning for production use.
 Comparison writes hold the lock across reading the prior ledger, calculating
 the new state and atomically replacing the private file. A failed computation
 leaves the previous ledger unchanged. Read-only comparisons do not write it.
+
+## Signed store build provenance
+
+Comparisons against external origins or a production environment require a
+signed build attestation. Local fixture comparisons remain available. Use
+`--require-build-proof --build-trust /private/operator-trust.json` to enforce
+the same requirement for fixtures or staging. The trust file must be in an
+operator-owned private directory and contain version 1, tenantId, maxAgeMs and
+a keys array of signerId/publicKey pairs. Keys are Ed25519 public keys in PEM
+SPKI form. Provision them independently of reports.
+
+The report's buildAttestation contains record and a base64 Ed25519 signature.
+Sign UTF-8 JSON with the following fields in this order
+
+`version, purpose, tenantId, environment, baseUrl, scopeRevision, baselineDigest, buildRevision, deploymentDigest, signerId, issuedAt, expiresAt`.
+
+The purpose is `qa-store-build-v1`, the URL is normalized with URL.href,
+scopeRevision is a string, and times are Unix milliseconds. The deployment
+digest is a SHA-256 digest of the independently identified deployment.
+The same deployment digest under a different build label cannot close a
+finding. Trust provisioning and the deployment digest's real-world origin
+require separate operator verification.

@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0349",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Verify store build provenance for comparisons",
+  "outcome": "Bind external comparison closure to independently trusted signed deployment digests.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Verify Ed25519 build attestations against separately supplied operator trust.",
+    "Reject changed scope, expired receipts and same deployment digests under different labels.",
+    "Keep unsigned local fixture comparisons available and require proof for external targets."
+  ],
+  "scope": {
+    "include": [
+      "Offline comparison and private trust input."
+    ],
+    "exclude": [
+      "Live customer access, production key provisioning, paid services and main."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "lib/comparison-proof.mjs",
+      "purpose": "Scoped comparison provenance."
+    },
+    {
+      "path": "scripts/compare-runs.mjs",
+      "purpose": "Scoped comparison provenance."
+    },
+    {
+      "path": "tests/comparison-proof.test.mjs",
+      "purpose": "Scoped comparison provenance."
+    }
+  ],
+  "outputs": [
+    "lib/comparison-proof.mjs",
+    "scripts/compare-runs.mjs",
+    "tests/comparison-proof.test.mjs",
+    "docs/private-visual-and-comparison.md"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "External comparisons require signed build proof.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/comparison-proof.mjs",
+        "text": "qa-store-build-v1"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Trust is loaded independently from private input.",
+      "check": {
+        "kind": "file_contains",
+        "path": "scripts/compare-runs.mjs",
+        "text": "--build-trust"
+      }
+    },
+    {
+      "id": "AC3",
+      "statement": "Same deployments and tampered proofs are rejected.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/comparison-proof.test.mjs",
+        "text": "comparison CLI binds signed deployments"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798366362,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798366362,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798366362,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for independent verification"
+    }
+  ],
+  "provenance": null
+}

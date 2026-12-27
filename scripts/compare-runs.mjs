@@ -1,17 +1,18 @@
 // ΤΒ-025/033 · Σύγκριση δύο εκτελέσεων, πρόταση go/no-go, κύκλος ζωής και SLA ευρημάτων.
 // node scripts/compare-runs.mjs prev.json curr.json [--required checkout.spec.ts,pricing.spec.ts] [--state state.json] [--write-state] [--json] [--gate] [--issues]
+// Για υπογεγραμμένη προέλευση: --require-build-proof --build-trust PRIVATE_TRUST_JSON.
 // Για πρώτη εκτέλεση χωρίς προηγούμενη: χρησιμοποίησε "-" στη θέση του prev.json.
 import fs from 'node:fs';
 import path from 'node:path';
 import {withPrivateComparisonState} from '../lib/private-comparison-state.mjs';
-import {comparisonIdentity,comparableProof,recordFailureBuild} from '../lib/comparison-proof.mjs';
+import {comparisonIdentity,comparableProof,recordFailureBuild,parseBuildTrust} from '../lib/comparison-proof.mjs';
 import {privateArtifactDirectory,readPrivateArtifact} from '../lib/private-artifact-files.mjs';
 import {scrub} from '../lib/phase-privacy.mjs';
 import {assertClientArtifactValues} from '../lib/client-artifact-privacy.mjs';
 import { createRequire } from 'node:module';
 const F = createRequire(import.meta.url)('../lib/findings.cjs');
 const args = process.argv.slice(2), opt = n => { const i = args.indexOf('--' + n); return i >= 0 ? args[i + 1] : null; };
-const [prevFile, currFile] = args.filter((a, i) => !a.startsWith('--') && !['--required', '--state'].includes(args[i - 1]));
+const [prevFile, currFile] = args.filter((a, i) => !a.startsWith('--') && !['--required', '--state', '--build-trust'].includes(args[i - 1]));
 if (!prevFile || !currFile) { console.error('Χρήση: node scripts/compare-runs.mjs <prev.json|-> <curr.json> [--required a.spec.ts,b.spec.ts] [--state s.json] [--write-state] [--json] [--gate] [--issues]'); process.exit(2); }
 const load = f => {
   try {
@@ -31,8 +32,23 @@ const curr=scrub(F.extractFindings(currReport)), prev=prevReport?scrub(F.extract
 const required = (opt('required') || '').split(',').filter(Boolean), cov = scrub(F.coverage(currReport, required));
 let identity,previousIdentity;
 try{
- identity=comparisonIdentity(currReport);
- if(prevReport)previousIdentity=comparisonIdentity(prevReport);
+ const trustArg=opt('build-trust');
+ let trust;
+ if(args.filter(a=>a==='--build-trust').length>1||args.filter(a=>a==='--require-build-proof').length>1)
+  throw Error('COMPARISON_BUILD_PROOF_INVALID');
+ if(args.includes('--build-trust')){
+  if(!trustArg||trustArg.startsWith('--'))throw Error('COMPARISON_BUILD_PROOF_INVALID');
+  const file=path.resolve(trustArg);
+  if([currFile,prevFile,opt('state')].filter(f=>f&&f!=='-').some(f=>path.resolve(f)===file))
+   throw Error('COMPARISON_BUILD_PROOF_INVALID');
+  privateArtifactDirectory(path.dirname(file));
+  const bytes=readPrivateArtifact(file,1000000);
+  if(!bytes)throw Error('COMPARISON_BUILD_PROOF_INVALID');
+  trust=parseBuildTrust(JSON.parse(bytes.toString('utf8')));
+ }
+ const options={trust,requireVerifiedBuild:args.includes('--require-build-proof')};
+ identity=comparisonIdentity(currReport,options);
+ if(prevReport)previousIdentity=comparisonIdentity(prevReport,options);
  if(previousIdentity&&previousIdentity.scope!==identity.scope)throw Error('COMPARISON_SCOPE_MISMATCH');
 }catch{
  console.error('INCOMPLETE: comparison scope or baseline requires review');process.exit(2);

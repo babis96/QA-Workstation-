@@ -228,7 +228,7 @@
     {
       "id": "OUT-017",
       "path": "scripts/check-delivery.mjs",
-      "sha256": "4557aeadcf8855b50613b876933dcb48d2f12e7e3ec6849bc2c11a7d9febc92a",
+      "sha256": "db5d88e0f0efd82b6ad7aaa960f27e1a19b184d136abd6f16694c40fdc91c5b1",
       "status": "bounded",
       "behavior": "Synthetic PDF interruption and recovery checks.",
       "remaining": "Production delivery requires separate approval.",
@@ -494,13 +494,13 @@
     {
       "id": "OUT-036",
       "path": "scripts/compare-runs.mjs",
-      "sha256": "0aca1d45695628c1743fe4fffe6124d96638e29cff85afaf316bf137f308735e",
+      "sha256": "63695d21719cbae2415b09db444ac5bd6d8e397fc62a89a88dd757e5b857aa5a",
       "status": "bounded",
       "behavior": "Scoped comparison and private ledger rejection.",
       "remaining": "Build identity is operator-declared in the legacy path.",
       "test": {
         "path": "tests/comparison-proof.test.mjs",
-        "sha256": "0a31525c537eb4ce04936c9db4f65555d2f1e8c36b66d5a8d596a1f34158c9de",
+        "sha256": "4d72f0ce049f30299d6e679256d5f552751ae782437dca53c2a41d69c45f5d8d",
         "name": "foreign or same-build retests cannot close or expose a private ledger",
         "witness": "compare-runs.mjs"
       }
