@@ -31,7 +31,7 @@
     "lib/fixture-business-oracle.mjs": "7baa4f1ab18bae9aad1568d0275f226b09a34c6defe5ffb5f4db71ab148d0a0e",
     "lib/fixture-commerce-sandbox.cjs": "73e71663aa5dbb3eee63c398c7a75d80517ad13ad13a3c80707722fcec198bf3",
     "lib/fixture-discovery-facts.mjs": "30da5db01788dabdaeba97119fb931c5f9faaa86b1258cca9b8b26ed6567e91d",
-    "lib/fixture-screenshot.mjs": "910943c274a461f79c2bffbfb1a608a1977d91bfcba6b17efb08c707338f36ea",
+    "lib/fixture-screenshot.mjs": "57d803f708fd59b6ccdfa21a05cf74b038af6d29d658782639bd1af113cb4ced",
     "lib/onboarding/permission-guard.mjs": "aa356a29b8ab964070e79310a1eb78216082ea558e904d5777fa658b9751aca1",
     "lib/phase-eh-business.mjs": "e7a3713e5af8682ab515e83b59f8a4b6471a9deb99eaabe77e89f7ccdddc18d5",
     "lib/phase-eh-discovery.mjs": "7f7e13454c2337a8266acd77741d06fb036a2f2e94f02c40284b5385c51731a2",
@@ -39,7 +39,7 @@
     "lib/qbe-execution-gateway.mjs": "765b3714d438b2afe3a19896f1433e5e852091801b0b02fa446b3ec34dabe306",
     "lib/qbe-order-fixture.cjs": "0c32664734ffa3062d0744f16b6df2891ad57925c658ad6e7099ffe25f579116",
     "lib/qbe-store.cjs": "4a6fa7be5051f64fa371fed1af1b9ef3e0a2dbc87087439e4bde4472bcd9f32f",
-    "lib/scoped-evidence.mjs": "55494e89e89de572da53598fa2933455033a448e6d508bb0c4d3d064951fe9a8",
+    "lib/scoped-evidence.mjs": "dd9fb5369d519485b3910ce4c9dfd6ce1eec633fa063230a9887db87868d52ba",
     "tests/accessibility.spec.ts": "dfb5cfece8b9d7ce45f80719116ef374e914e16c2f5765bf55a591f98d8f72f0",
     "tests/checkout-contract.ts": "efaa7e7d04c06f96ad1c067428b6e0518e5a6276de6d25f15387da43cf2cfa2b",
     "tests/checkout.spec.ts": "342d72c5e3775d8aa42ab0ccedb57368502ab1795ad9cad7820ac9ff817fac55",
@@ -217,7 +217,7 @@
     },
     "capture": {
       "path": "lib/fixture-screenshot.mjs",
-      "line": 2,
+      "line": 3,
       "anchor": "export async function captureMaskedFixture",
       "role": "component"
     },
@@ -331,7 +331,7 @@
     },
     "provenance": {
       "path": "lib/scoped-evidence.mjs",
-      "line": 43,
+      "line": 45,
       "anchor": "export function verifyFixtureCapture",
       "role": "component"
     },
@@ -1507,13 +1507,6 @@
       "reason": "Retain verified signed intake decisions and persist scoped operator and machine time sessions for independent review."
     },
     {
-      "path": "lib/scoped-evidence.mjs",
-      "baseCommit": "96dd3abd2cff5e924e882e96c8904330cf01b5a2",
-      "previousSha256": "8fd52915431cb6ed3485ec84799ca36eb499af19059a2ec3e66e2a25a0daf6a1",
-      "sha256": "55494e89e89de572da53598fa2933455033a448e6d508bb0c4d3d064951fe9a8",
-      "reason": "Add independently verifiable Ed25519 receipts to local fixture captures."
-    },
-    {
       "path": "lib/phase-privacy.mjs",
       "baseCommit": "06be6328854193ae121dbc41233a0aea36dc9891",
       "previousSha256": "401cdc483331aa0052c152be27857f21ed20b220e4fa0a64470b651d66d7f52c",
@@ -1526,6 +1519,20 @@
       "previousSha256": "05d00d791b9b01253442ad6f0f628386df9364269deee336e4a04a35817407cc",
       "sha256": "5247e297d7a0a7a48a4ae0e42d51ee5b827b730ab04b4ce21660d6788465dbcc",
       "reason": "Wait for the checkout document and visible form after real navigation before evaluating accessibility and keyboard checks."
+    },
+    {
+      "path": "lib/fixture-screenshot.mjs",
+      "baseCommit": "d089398cfec859229c74b6b7bef3969e36cf79e0",
+      "previousSha256": "910943c274a461f79c2bffbfb1a608a1977d91bfcba6b17efb08c707338f36ea",
+      "sha256": "57d803f708fd59b6ccdfa21a05cf74b038af6d29d658782639bd1af113cb4ced",
+      "reason": "Validate and normalize captured PNG bytes before signing and verify the same bytes at read time."
+    },
+    {
+      "path": "lib/scoped-evidence.mjs",
+      "baseCommit": "9fff71814a7af041a65060fe7012fa9f2bdfc733",
+      "previousSha256": "55494e89e89de572da53598fa2933455033a448e6d508bb0c4d3d064951fe9a8",
+      "sha256": "dd9fb5369d519485b3910ce4c9dfd6ce1eec633fa063230a9887db87868d52ba",
+      "reason": "Validate and normalize captured PNG bytes before signing and verify the same bytes at read time."
     }
   ]
 }

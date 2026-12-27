@@ -50,17 +50,17 @@
       "links": {}
     },
     "config/product-executed-test-evidence.json": {
-      "sha256": "bac5136e0c3784f6102f10892e31798422213c13824ebd406fbd036268cd2be2",
+      "sha256": "fed12bc42abe42b85e3d463be00aeceda33b78490b9753c11ef982cb97cea8c2",
       "exports": [],
       "links": {}
     },
     "config/product-scoped-ci-proofs.json": {
-      "sha256": "6183fb2cc59e0fe38a453335512941cb4a89265a08339159465b423849bc70eb",
+      "sha256": "418f411fb1a84a296dcfd3c82639800c3474cc0f5500c9d39b00b09a1752994e",
       "exports": [],
       "links": {}
     },
     "config/product-scoped-gates.json": {
-      "sha256": "76dc7728ed7626f4e3610337dfd102bf8023d40c383752387574eb155193683b",
+      "sha256": "1d381fcb772ab7e40899efb2216802562351dcbedb7a0f6bd53595df89b47284",
       "exports": [],
       "links": {}
     },
@@ -514,6 +514,11 @@
     },
     "docs/client-pdf-privacy.md": {
       "sha256": "246f6afce3cf8edb0b379b4b0e99e677877e92786d6741b0808f8e20eb51d55e",
+      "exports": [],
+      "links": {}
+    },
+    "docs/domain-control-verification.md": {
+      "sha256": "2ea4be875959548ef594cc8e20494c855406b3698d8c6765220f0b8887ead370",
       "exports": [],
       "links": {}
     },
@@ -2541,7 +2546,7 @@
       "links": {}
     },
     "lib/product-implementation-trace.mjs": {
-      "sha256": "aaf998a3e493ab8fa497c112a7057cc533b3c2a439376aa1a2df8c8e45cc0759",
+      "sha256": "2a51424daf8534a5dc0da8f5e220bb7ffac48ce99814ae787acf637999f423b3",
       "exports": [
         "buildImplementationTrace",
         "traceSourcePaths"
@@ -2917,6 +2922,15 @@
         }
       }
     },
+    "lib/qbe-domain-control.cjs": {
+      "sha256": "491c5d4ea7d4085dd038ae946914435957a8cb24816f05004921b9576bffa1b2",
+      "exports": [
+        "issueDomainChallenge",
+        "validateDomainSource",
+        "verifyDomainChallenge"
+      ],
+      "links": {}
+    },
     "lib/qbe-domain-intelligence.cjs": {
       "sha256": "bc9aa9b947ff2526786ab3a6c30148f515acb2907f79ad2d2f4378a32766dbd7",
       "exports": [
@@ -3175,7 +3189,7 @@
       "links": {}
     },
     "lib/qbe-intake-consent.cjs": {
-      "sha256": "7299983457cc83e99877b8be8cf64a92e02eb9640966d4e985319cabe48af3c2",
+      "sha256": "713e76563d8739ba8c3371d91c7503959865f9389c407992b9f391e0d63c4a03",
       "exports": [
         "signingBytes",
         "verifyAcceptance",
@@ -3183,16 +3197,26 @@
       ],
       "links": {
         "signingBytes": {
-          "callerCandidates": [],
+          "callerCandidates": [
+            {
+              "path": "tests/helpers/domain-control-fixture.cjs",
+              "line": 9
+            }
+          ],
           "testCandidates": [
             {
+              "path": "tests/domain-control.test.cjs",
+              "line": 59,
+              "name": "trusted signatures cannot turn opaque or modified source bytes into DNS proof"
+            },
+            {
               "path": "tests/qbe-intake-draft.test.mjs",
-              "line": 49,
+              "line": 50,
               "name": "signed consent expires or revokes and a changed scope requires new approval"
             },
             {
               "path": "tests/qbe-intake-server.test.mjs",
-              "line": 77,
+              "line": 78,
               "name": "intake HTTP accepts only scoped signed evidence and records revocation"
             }
           ]
@@ -3200,7 +3224,7 @@
       }
     },
     "lib/qbe-intake-history.cjs": {
-      "sha256": "ba9b85bb13e20365ef4c365920c122e7beae3724490f0e1d9b2d71d56a9b0708",
+      "sha256": "c2632f8ebface499245280e9227881e94cf19267b81e30b076412d62a7c5cec2",
       "exports": [
         "verifyIntakeHistory"
       ],
@@ -3215,7 +3239,7 @@
           "testCandidates": [
             {
               "path": "tests/qbe-intake-history.test.cjs",
-              "line": 54,
+              "line": 55,
               "name": "historical proofs reject tampering, foreign scope and missing evidence"
             }
           ]
@@ -3249,13 +3273,13 @@
           "callerCandidates": [
             {
               "path": "lib/qbe-intake-history.cjs",
-              "line": 77
+              "line": 83
             }
           ],
           "testCandidates": [
             {
               "path": "tests/qbe-intake-draft.test.mjs",
-              "line": 14,
+              "line": 15,
               "name": "intake derives quote from exact scope and rejects excess or mixed domains"
             }
           ]
@@ -3694,6 +3718,10 @@
               "line": 23
             },
             {
+              "path": "scripts/qa-domain-control.mjs",
+              "line": 23
+            },
+            {
               "path": "scripts/qa-work-time.mjs",
               "line": 9
             },
@@ -3720,11 +3748,19 @@
           "callerCandidates": [
             {
               "path": "lib/qbe-intake-consent.cjs",
-              "line": 12
+              "line": 13
+            },
+            {
+              "path": "lib/qbe-intake-consent.cjs",
+              "line": 37
             },
             {
               "path": "lib/qbe-intake-history.cjs",
-              "line": 33
+              "line": 34
+            },
+            {
+              "path": "lib/qbe-intake-history.cjs",
+              "line": 51
             },
             {
               "path": "scripts/export-signed-private-artifact.mjs",
@@ -3733,6 +3769,18 @@
             {
               "path": "scripts/export-signed-trace-summary.mjs",
               "line": 19
+            },
+            {
+              "path": "scripts/qa-domain-control.mjs",
+              "line": 21
+            },
+            {
+              "path": "scripts/qa-domain-control.mjs",
+              "line": 22
+            },
+            {
+              "path": "scripts/qa-domain-control.mjs",
+              "line": 31
             },
             {
               "path": "scripts/verify-signed-fixture-package.mjs",
@@ -4154,12 +4202,12 @@
             },
             {
               "path": "tests/qbe-intake-draft.test.mjs",
-              "line": 24,
+              "line": 25,
               "name": "draft revisions persist per tenant and stale updates cannot overwrite"
             },
             {
               "path": "tests/qbe-intake-draft.test.mjs",
-              "line": 38,
+              "line": 39,
               "name": "signed consent expires or revokes and a changed scope requires new approval"
             },
             {
@@ -4679,6 +4727,11 @@
       "exports": [],
       "links": {}
     },
+    "scripts/qa-domain-control.mjs": {
+      "sha256": "e6e47b3706628db1d9c483e7105d778ea60970985fb6915760a853b6d645a5c0",
+      "exports": [],
+      "links": {}
+    },
     "scripts/qa-hub.mjs": {
       "sha256": "5c56a19a01dfeb674f9aac55ae2819118c086e2af9e183942e8a9f1165d4b57d",
       "exports": [],
@@ -4914,6 +4967,11 @@
       "exports": [],
       "links": {}
     },
+    "tests/domain-control.test.cjs": {
+      "sha256": "615bca3263007fb384c3935c6aac245ceefc7e398d85bab0f0bff2f4513db162",
+      "exports": [],
+      "links": {}
+    },
     "tests/ecja-api-sandbox-boundaries.test.mjs": {
       "sha256": "42db6ac81afa91c6475de459257306d75165395b48d701e6efaaa0a28150ad9c",
       "exports": [],
@@ -5074,6 +5132,13 @@
     "tests/helpers/coverage-child-fixture.cjs": {
       "sha256": "ae66601bead05fd793be194e1c3e6cec760020887a9bd00ff89ae7d46cb7c9ef",
       "exports": [],
+      "links": {}
+    },
+    "tests/helpers/domain-control-fixture.cjs": {
+      "sha256": "115af3481dd4b5680be40eb21154e59ec9ff9b3d5148a211b497a7973197ae7d",
+      "exports": [
+        "fixtureDomainSource"
+      ],
       "links": {}
     },
     "tests/helpers/export-privacy-check.mjs": {
@@ -5407,17 +5472,17 @@
       "links": {}
     },
     "tests/qbe-intake-draft.test.mjs": {
-      "sha256": "e302bdfe51b52466e6fc334a00098cdfb210c99258ca62236759b4da10c98a28",
+      "sha256": "225d023fc40878556d09565ce19215bdf98e012cebbbef2e08cae474cb412374",
       "exports": [],
       "links": {}
     },
     "tests/qbe-intake-history.test.cjs": {
-      "sha256": "7ea07c8973350ba795afef5fa3f6d37967924e09000577e0e243cb3307569a4d",
+      "sha256": "8a00d4b0adf120ec9fdb09d0c5281ead2a2b32e86b999804ea46287966255938",
       "exports": [],
       "links": {}
     },
     "tests/qbe-intake-server.test.mjs": {
-      "sha256": "592143b8f1863385c385707c7bf2c48c808007108222e7ffe485393c9edf0ee1",
+      "sha256": "c8afbae10bd581854695703becd1b8f117b514b1ab6f6ea7ea07a85629d54ae8",
       "exports": [],
       "links": {}
     },

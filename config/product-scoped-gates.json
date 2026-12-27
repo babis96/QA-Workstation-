@@ -243,6 +243,15 @@
         "bundle rollback preserves a concurrently created or replaced destination",
         "bundle recovery refuses a substituted committed target without deleting it"
       ]
+    },
+    {
+      "file": "tests/domain-control.test.cjs",
+      "requiredNames": [
+        "real loopback TXT verification binds the signed challenge and proof to the draft",
+        "DNS verification rejects missing tokens changed scope expired challenges and wrong keys",
+        "trusted signatures cannot turn opaque or modified source bytes into DNS proof",
+        "verifier CLI creates private challenges without exposing keys or overwriting files"
+      ]
     }
   ]
 }

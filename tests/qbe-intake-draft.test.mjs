@@ -1,3 +1,4 @@
+import domainFixture from './helpers/domain-control-fixture.cjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -49,7 +50,7 @@ test('signed consent expires or revokes and a changed scope requires new approva
  const signed=(payload,key)=>({payload,signature:sign(null,consent.signingBytes(payload),key.privateKey).toString('base64')});
  function proofs(draft,current=scope){
   const now=Date.now(),base={scope:current,digest:draft.digest,domain:draft.domain,revision:draft.revision,issuedAt:now-1,expiresAt:now+60000};
-  const source=Buffer.from('synthetic domain verification evidence');
+  const source=domainFixture.fixtureDomainSource(base,'domain_check',dns.privateKey);
   const domain=signed({...base,actorId:'domain_check',decision:'verified',sourceSha256:sha(source)},dns);
   const representative=signed({...base,actorId:'representative',decision:'accept',sourceSha256:sha(consent.signingBytes(domain.payload))},rep);
   return {domainSource:source,domainProof:domain,representative};
@@ -57,6 +58,10 @@ test('signed consent expires or revokes and a changed scope requires new approva
  const draft=store.saveIntakeDraft(scope,{...details,environment:'local-fixture'});
  assert.throws(()=>store.requireIntakeConsent(scope,draft.digest),/CONSENT_REQUIRED/);
  const p=proofs(draft);
+ const opaque=Buffer.from('opaque signed source');
+ const opaqueDomain=signed({...p.domainProof.payload,sourceSha256:sha(opaque)},dns);
+ const opaqueRepresentative=signed({...p.representative.payload,sourceSha256:sha(consent.signingBytes(opaqueDomain.payload))},rep);
+ assert.throws(()=>store.acceptIntake(scope,{domainSource:opaque,domainProof:opaqueDomain,representative:opaqueRepresentative}),/DOMAIN_CONTROL_INVALID/);
  assert.throws(()=>store.acceptIntake(scope,{...p,domainSource:Buffer.from('changed')}),/SOURCE_MISMATCH/);
  const expired=signed({...p.representative.payload,issuedAt:Date.now()-2000,expiresAt:Date.now()-1000},rep);
  assert.throws(()=>store.acceptIntake(scope,{...p,representative:expired}),/SCOPE_INVALID/);

@@ -1161,11 +1161,11 @@
       "symbol": "draftIntake",
       "caller": {
         "path": "lib/qbe-intake-history.cjs",
-        "line": 77
+        "line": 83
       },
       "test": {
         "path": "tests/qbe-intake-draft.test.mjs",
-        "line": 14,
+        "line": 15,
         "name": "intake derives quote from exact scope and rejects excess or mixed domains"
       },
       "scope": "Local scope questionnaire validates domain, URL, SKU, journey and declared environment"

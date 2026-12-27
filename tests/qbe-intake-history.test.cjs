@@ -9,6 +9,7 @@ const {DatabaseSync}=require('node:sqlite');
 const {generateKeyPairSync,sign,createHash}=require('node:crypto');
 const {openStore}=require('../lib/qbe-store.cjs');
 const {signingBytes}=require('../lib/qbe-intake-consent.cjs');
+const {fixtureDomainSource}=require('./helpers/domain-control-fixture.cjs');
 const {verifyIntakeHistory}=require('../lib/qbe-intake-history.cjs');
 
 const hash=b=>createHash('sha256').update(b).digest('hex');
@@ -32,7 +33,7 @@ function setup(t){
  const signed=(payload,key)=>({payload,signature:sign(null,signingBytes(payload),key.privateKey).toString('base64')});
  function proofs(draft){
   const at=Date.now(),base={scope,digest:draft.digest,domain:draft.domain,revision:draft.revision,issuedAt:at-1000,expiresAt:at+60000};
-  const source=Buffer.from('synthetic domain source '+draft.revision);
+  const source=fixtureDomainSource(base,'domain_check',domain.privateKey);
   const domainProof=signed({...base,actorId:'domain_check',decision:'verified',sourceSha256:hash(source)},domain);
   const representative=signed({...base,actorId:'representative',decision:'accept',sourceSha256:hash(signingBytes(domainProof.payload))},rep);
   return {domainSource:source,domainProof,representative};

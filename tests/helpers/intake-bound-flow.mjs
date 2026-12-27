@@ -1,3 +1,4 @@
+import domainFixture from './domain-control-fixture.cjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -72,7 +73,7 @@ export async function checkIntakeBoundFlow(executablePath){
    const resumed=await (await send('/api/intake','GET')).json();assert.equal(resumed.draft.digest,saved.draft.digest);
    now=Date.now();
    const base={scope,digest:saved.draft.digest,domain:saved.draft.domain,revision:saved.draft.revision,
-    issuedAt:now-1000,expiresAt:now+60000},source=Buffer.from('synthetic domain evidence');
+    issuedAt:now-1000,expiresAt:now+60000},source=domainFixture.fixtureDomainSource(base,'dns',dns.privateKey);
    const domainProof=signed({...base,actorId:'dns',decision:'verified',sourceSha256:sha(source)},dns);
    representative=signed({...base,actorId:'rep',decision:'accept',sourceSha256:sha(consent.signingBytes(domainProof.payload))},rep);
    await page.locator('#proof').setInputFiles({name:'signed.json',mimeType:'application/json',

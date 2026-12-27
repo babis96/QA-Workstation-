@@ -1,3 +1,4 @@
+import domainFixture from './helpers/domain-control-fixture.cjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -76,7 +77,7 @@ test('intake HTTP accepts only scoped signed evidence and records revocation',as
  const sha=b=>createHash('sha256').update(b).digest('hex');
  const signed=(payload,key)=>({payload,signature:sign(null,consent.signingBytes(payload),key.privateKey).toString('base64')});
  const now=Date.now(),base={scope,digest:saved.draft.digest,domain:saved.draft.domain,revision:1,issuedAt:now-1,expiresAt:now+60000};
- const source=Buffer.from('synthetic verification'),domainProof=signed({...base,actorId:'dns',decision:'verified',sourceSha256:sha(source)},dns);
+ const source=domainFixture.fixtureDomainSource(base,'dns',dns.privateKey),domainProof=signed({...base,actorId:'dns',decision:'verified',sourceSha256:sha(source)},dns);
  const representative=signed({...base,actorId:'rep',decision:'accept',sourceSha256:sha(consent.signingBytes(domainProof.payload))},rep);
  const body={domainProof,representative,domainSource:source.toString('base64')};
  assert.equal((await send('/api/intake/accept','POST',{...body,domainSource:Buffer.from('bad').toString('base64')})).status,400);

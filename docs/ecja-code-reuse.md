@@ -83,7 +83,7 @@ These references do not certify merchant behavior or customer-gateway execution.
 | ECJA-T074 · Product gallery viewport | no-match |  | No gallery-specific viewport assertion was identified. |
 | ECJA-T075 · Cart layout | component | [locale](../lib/competitive-localization.mjs#L1) | Page overflow can be measured. Cart-specific layout assertions remain. |
 | ECJA-T076 · Checkout field layout | component | [locale](../lib/competitive-localization.mjs#L1) | Page and text overflow can be measured. Checkout field layout assertions remain. |
-| ECJA-T077 · Visual baseline comparison only with approved baseline | component | [capture](../lib/fixture-screenshot.mjs#L2), [visual](../tests/visual.spec.ts#L28) | Masked capture and a screenshot comparison test exist. The test can create a baseline without approval and needs adaptation. |
+| ECJA-T077 · Visual baseline comparison only with approved baseline | component | [capture](../lib/fixture-screenshot.mjs#L3), [visual](../tests/visual.spec.ts#L28) | Masked capture and a screenshot comparison test exist. The test can create a baseline without approval and needs adaptation. |
 | ECJA-T078 · Accessible name of buttons | component | [a11y](../lib/competitive-accessibility.mjs#L2) | The Axe audit checks accessible names within its configured rules. Manual review remains. |
 | ECJA-T079 · Input labels | component | [a11y](../lib/competitive-accessibility.mjs#L2), [required](../tests/pages.spec.ts#L42) | Axe and required-field assertions are available. Approved field-label expectations remain. |
 | ECJA-T080 · Image alternative text | component | [a11y](../lib/competitive-accessibility.mjs#L2) | The Axe audit covers automated image alternative-text rules. Meaningful alternatives need review. |
@@ -126,5 +126,5 @@ These references do not certify merchant behavior or customer-gateway execution.
 | ECJA-T117 · Production order submission blocked | component | [origin](../lib/qbe-execution-gateway.mjs#L2), [guard](../lib/onboarding/permission-guard.mjs#L18) | The fixture target guard blocks production origins and the action guard controls submission. |
 | ECJA-T118 · Unapproved POST blocked | component | [guard](../lib/onboarding/permission-guard.mjs#L18), [gateway](../lib/qbe-execution-gateway.mjs#L19) | The action guard and browser gateway reject unapproved write methods. |
 | ECJA-T119 · Secrets absent from logs | component | [privacy](../lib/phase-privacy.mjs#L34) | Structured and text scrubbing covers known secret fields. Output-specific canaries remain. |
-| ECJA-T120 · Cross-tenant evidence rejected | component | [provenance](../lib/scoped-evidence.mjs#L43) | Capture verification binds the tenant, order, run, case, browser and bytes. |
+| ECJA-T120 · Cross-tenant evidence rejected | component | [provenance](../lib/scoped-evidence.mjs#L45) | Capture verification binds the tenant, order, run, case, browser and bytes. |
 | ECJA-T121 · Cancellation stops queued jobs | component | [store](../lib/qbe-store.cjs#L165), [gateway](../lib/qbe-execution-gateway.mjs#L19) | The store persists the execution stop and the gateway checks cancellation. Queue-specific behavior remains. |

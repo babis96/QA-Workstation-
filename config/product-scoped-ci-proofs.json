@@ -243,8 +243,11 @@
     }
   },
   "pendingRetest": {
-    "evidence": "certifications/PRODUCT-INCREMENT-110.md",
+    "evidence": "certifications/PRODUCT-INCREMENT-111.md",
     "sourceChanges": {
+      "lib/qbe-intake-consent.cjs": "713e76563d8739ba8c3371d91c7503959865f9389c407992b9f391e0d63c4a03",
+      "lib/qbe-intake-history.cjs": "c2632f8ebface499245280e9227881e94cf19267b81e30b076412d62a7c5cec2",
+      "tests/helpers/intake-bound-flow.mjs": "e82c1088e3fdb4dc3441d4539fed721247cbcc1c51d4bf00eb2966eea0fb5717",
       "lib/legacy-private-output.mjs": "a08ea577619f9e4da9a7b73101dc79d38e7a136a7685f2f0215efae29795d730"
     }
   }
