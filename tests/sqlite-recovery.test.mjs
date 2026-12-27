@@ -27,7 +27,7 @@ test('instance backup and migrated restore verify hash and exact tenant set with
   expectedTenantIds:['tenant_a']}),/TENANT_SET_MISMATCH/);
  const restored=recovery.restoreInstance({source:snapshot,destination:dest,expectedSha256:receipt.sha256,
   expectedTenantIds:['tenant_a','tenant_b']});
- assert.equal(restored.beforeVersion,19);assert.equal(restored.version,27);
+ assert.equal(restored.beforeVersion,19);assert.equal(restored.version,storeModule.SCHEMA_VERSION);assert.ok(restored.version>=28);
  store=storeModule.openStore(dest);
  try{
   assert.deepEqual(store.get(a),{value:'A'});assert.deepEqual(store.get(b),{value:'B'});
