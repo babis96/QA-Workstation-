@@ -34,3 +34,20 @@ scope and maximum age. The trusted recorder must provision keys and
 correctly mark private content. Unmarked text and external pages are outside
 this helper's coverage. Other exporters still need individual integration
 and verification.
+
+
+## Registered reviewer trust files
+
+Intake, billing, adapter, finding, delivery and ECJA reviews load their trust
+registries from operator-provisioned paths. Set the applicable
+`QBE_INTAKE_TRUST_PATH`, `QBE_FIXTURE_BILLING_TRUST_PATH`,
+`QA_ADAPTER_REVIEW_TRUST_PATH`, `QA_FINDING_REVIEW_TRUST_PATH`,
+`QA_DELIVERY_REVIEW_TRUST_PATH` or `ECJA_REVIEW_TRUST_PATH` to an absolute
+file outside the Git worktree. The file and its immediate directory must be
+owned by the current user and deny access to group and other users. Symbolic
+links, hard-linked files and oversized registries are rejected.
+
+Provision the public keys and tenant roles independently of the signed
+requests. A private registry protects against accidental exposure and writes
+by other accounts. It does not establish a reviewer's identity without
+independent enrollment. No review key is supplied by the request itself.

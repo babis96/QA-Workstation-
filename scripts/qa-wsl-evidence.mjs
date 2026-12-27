@@ -3,7 +3,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
-import {createHash} from 'node:crypto';
+import {createHash,createPrivateKey,sign} from 'node:crypto';
+import {privateArtifactDirectory,readPrivateArtifact} from '../lib/private-artifact-files.mjs';
 import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
@@ -118,14 +119,49 @@ export async function collectWslEvidence({mode,root=sourceRoot,runtimeRoot=root,
  if(!report.issues.length)report.status=mode==='wsl'?'WSL_OBSERVED':'LOCAL_PASS';
  return report;
 }
+// A registered operator key signs the exact observation bytes. This does not
+// attest the hardware or replace independent enrollment and checkpoint review.
+export function signWslObservation(observation,signerId,keyBytes,issuedAt=Date.now()){
+ if(observation?.schema!=='qa-runtime-observation-v1'||observation.scope!=='actual-wsl'||
+  observation.status!=='WSL_OBSERVED'||observation.wslKernelDetected!==true||
+  observation.source?.clean!==true||observation.checkpointCertification!=='NOT_PERFORMED'||
+  typeof signerId!=='string'||!/^[a-z0-9][a-z0-9_-]{0,63}$/.test(signerId)||
+  !Number.isSafeInteger(issuedAt)||issuedAt<1)throw Error('WSL_SIGNING_REJECTED');
+ let key;
+ try{key=createPrivateKey(keyBytes);if(key.asymmetricKeyType!=='ed25519')throw Error();}
+ catch{throw Error('WSL_SIGNING_REJECTED');}
+ const bytes=Buffer.from(JSON.stringify({schema:'qa-wsl-signed-payload-v1',signerId,issuedAt,observation}));
+ return {schema:'qa-wsl-signed-observation-v1',payload:bytes.toString('base64'),
+  signature:sign(null,bytes,key).toString('base64')};
+}
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const args=process.argv.slice(2);
- if(!['--wsl','--local'].includes(args[0])||!(args.length===1||(args.length===3&&args[1]==='--runtime-root'&&path.isAbsolute(args[2])))){
-  console.error('Usage: node scripts/qa-wsl-evidence.mjs --wsl|--local [--runtime-root ABSOLUTE_PATH]');
+ let valid=['--wsl','--local'].includes(args[0]),runtimeRoot=sourceRoot,signKey=null,signerId=null;
+ const seen=new Set();
+ for(let i=1;i<args.length;i+=2){
+  const flag=args[i],value=args[i+1];
+  if(!['--runtime-root','--sign-key','--signer-id'].includes(flag)||seen.has(flag)||!value||value.startsWith('--')){valid=false;break;}
+  seen.add(flag);
+  if(flag==='--runtime-root'){if(!path.isAbsolute(value))valid=false;runtimeRoot=value;}
+  if(flag==='--sign-key'){if(!path.isAbsolute(value))valid=false;signKey=value;}
+  if(flag==='--signer-id')signerId=value;
+ }
+ if(!!signKey!==!!signerId||(args[0]==='--local'&&signKey))valid=false;
+ if(!valid){
+  console.error('Usage: node scripts/qa-wsl-evidence.mjs --wsl|--local [--runtime-root ABSOLUTE_PATH] [--sign-key PRIVATE_KEY --signer-id ID]');
   process.exitCode=2;
  }else{
-  const result=await collectWslEvidence({mode:args[0].slice(2),runtimeRoot:args[2]||sourceRoot});
-  console.log(JSON.stringify(result,null,2));
-  if(!['WSL_OBSERVED','LOCAL_PASS'].includes(result.status))process.exitCode=2;
+  const result=await collectWslEvidence({mode:args[0].slice(2),runtimeRoot});
+  if(signKey&&result.status==='WSL_OBSERVED'){
+   try{
+    privateArtifactDirectory(path.dirname(signKey));
+    const key=readPrivateArtifact(signKey,16384);
+    if(!key)throw Error();
+    console.log(JSON.stringify(signWslObservation(result,signerId,key),null,2));
+   }catch{console.error('WSL_SIGNING_REJECTED');process.exitCode=2;}
+  }else{
+   console.log(JSON.stringify(result,null,2));
+   if(!['WSL_OBSERVED','LOCAL_PASS'].includes(result.status))process.exitCode=2;
+  }
  }
 }

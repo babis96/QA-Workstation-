@@ -8,6 +8,7 @@ from pathlib import Path
 
 from lib.wsl_observation_validation import (
     BROWSERS, MAX_LOG_BYTES, RECOVERY_CHECKS, parse_log, validate_observation,
+    read_registered_trust, signed_log, canonical_base64,
 )
 
 
@@ -112,6 +113,40 @@ class WslObservationValidationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "INVALID_BROWSER_DIAGNOSTICS"):
             validate_observation(self.report, self.root)
 
+
+    def test_registered_trust_requires_private_separate_regular_files(self):
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)
+            trust = folder / "trust.json"
+            trust.write_text(json.dumps({"schema": "qa-wsl-trust-v1", "maxAgeMs": 60000,
+                                         "machines": [{"signerId": "machine",
+                                                       "publicKey": "-----BEGIN PUBLIC KEY-----\nfixture"}]}))
+            trust.chmod(0o600)
+            age, keys = read_registered_trust(trust, self.root)
+            self.assertEqual(age, 60000)
+            self.assertIn("machine", keys)
+            link = folder / "link.json"
+            link.symlink_to(trust)
+            with self.assertRaisesRegex(ValueError, "UNSAFE_TRUST_PATH"):
+                read_registered_trust(link, self.root)
+            trust.chmod(0o644)
+            with self.assertRaisesRegex(ValueError, "UNSAFE_TRUST_FILE"):
+                read_registered_trust(trust, self.root)
+            trust.chmod(0o600)
+            inside = self.root / "trust.json"
+            inside.write_bytes(trust.read_bytes())
+            inside.chmod(0o600)
+            with self.assertRaisesRegex(ValueError, "TRUST_IN_WORKTREE"):
+                read_registered_trust(inside, self.root)
+
+    def test_signed_envelopes_reject_duplicates_and_noncanonical_encoding(self):
+        raw = b'{\n "schema": "qa-wsl-signed-observation-v1", "payload": "YQ==", "signature": "Yg=="\n}'
+        self.assertEqual(signed_log(raw)["payload"], "YQ==")
+        self.assertEqual(canonical_base64("YQ==", 1), b"a")
+        with self.assertRaisesRegex(ValueError, "INVALID_BASE64"):
+            canonical_base64("YR==", 1)
+        with self.assertRaisesRegex(ValueError, "EXACTLY_ONE_SIGNED_OBSERVATION_REQUIRED"):
+            signed_log(raw + b"\n" + raw)
 
 if __name__ == "__main__":
     unittest.main()

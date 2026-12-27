@@ -30,6 +30,13 @@ test('human review requires trusted role and signature bound to evidence, scope 
  const signed=p=>({payload:p,signature:sign(null,ecjaReviewSigningBytes(p),privateKey).toString('base64')});
  const evidence=signed(payload);
  assert.equal(verifyEcjaReview(evidence,expected,{now}),'approved');
+ fs.chmodSync(file,0o644);
+ assert.throws(()=>verifyEcjaReview(evidence,expected,{now}),/PRIVATE_TRUST_INVALID/);
+ fs.chmodSync(file,0o600);
+ const linked=path.join(dir,'linked.json');fs.symlinkSync(file,linked);
+ process.env.ECJA_REVIEW_TRUST_PATH=linked;
+ assert.throws(()=>verifyEcjaReview(evidence,expected,{now}),/PRIVATE_TRUST_INVALID/);
+ process.env.ECJA_REVIEW_TRUST_PATH=file;
  assert.throws(()=>verifyEcjaReview(evidence,{...expected,evidenceSha256:'c'.repeat(64)},{now}),/SCOPE_INVALID/);
  assert.throws(()=>verifyEcjaReview(evidence,expected,{now:now+60000}),/SCOPE_INVALID/);
  assert.throws(()=>verifyEcjaReview({...evidence,payload:{...payload,decision:'rejected'}},expected,{now}),/SIGNATURE_INVALID/);

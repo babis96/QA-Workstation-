@@ -1,6 +1,12 @@
 """Check the consistency of a pasted WSL observation without trusting its origin."""
+import base64
 import hashlib
 import json
+import os
+import stat
+import tempfile
+import time
+from pathlib import Path
 import re
 import subprocess
 
@@ -149,3 +155,107 @@ def validate_observation(report, root):
         "browsers": states, "browserDiagnostics": diagnostics,
         "unconfirmed": reasons, "reportedIssues": safe_issues,
     }
+
+
+def signed_log(raw):
+    require(isinstance(raw, bytes) and len(raw) <= MAX_LOG_BYTES, "LOG_TOO_LARGE")
+    text = raw.decode("utf-8", errors="strict")
+    matches = list(re.finditer(
+        r'(?m)^\{[ \t]*(?:\r?\n[ \t]*)?"schema"\s*:\s*"qa-wsl-signed-observation-v1"', text))
+    require(len(matches) == 1, "EXACTLY_ONE_SIGNED_OBSERVATION_REQUIRED")
+    decoder = json.JSONDecoder(object_pairs_hook=unique_object,
+                               parse_constant=lambda _: require(False, "INVALID_JSON_NUMBER"))
+    try:
+        envelope, _ = decoder.raw_decode(text, matches[0].start())
+    except json.JSONDecodeError as error:
+        raise ValueError("INVALID_SIGNED_OBSERVATION") from error
+    require(isinstance(envelope, dict) and set(envelope) == {"schema", "payload", "signature"},
+            "INVALID_SIGNED_OBSERVATION")
+    return envelope
+
+
+def canonical_base64(value, limit):
+    require(isinstance(value, str) and len(value) <= limit * 2, "INVALID_BASE64")
+    try:
+        decoded = base64.b64decode(value, validate=True)
+    except (ValueError, TypeError) as error:
+        raise ValueError("INVALID_BASE64") from error
+    require(len(decoded) <= limit and base64.b64encode(decoded).decode("ascii") == value, "INVALID_BASE64")
+    return decoded
+
+
+def read_registered_trust(file, root):
+    # The trust registry is supplied independently of the signed observation.
+    path = Path(file)
+    require(path.is_absolute() and not any(p.is_symlink() for p in (path, *path.parents)),
+            "UNSAFE_TRUST_PATH")
+    require(not path.resolve().is_relative_to(root.resolve()), "TRUST_IN_WORKTREE")
+    parent = path.parent.stat()
+    require(stat.S_ISDIR(parent.st_mode) and not (parent.st_mode & 0o077) and
+            (not hasattr(os, "getuid") or parent.st_uid == os.getuid()), "UNSAFE_TRUST_DIRECTORY")
+    before = path.lstat()
+    require(stat.S_ISREG(before.st_mode) and before.st_nlink == 1 and not (before.st_mode & 0o077) and
+            before.st_size <= 1000000 and (not hasattr(os, "getuid") or before.st_uid == os.getuid()),
+            "UNSAFE_TRUST_FILE")
+    fd = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
+    with os.fdopen(fd, "rb") as stream:
+        after = os.fstat(stream.fileno())
+        require((before.st_dev, before.st_ino) == (after.st_dev, after.st_ino) and after.st_nlink == 1 and
+                stat.S_ISREG(after.st_mode) and not (after.st_mode & 0o077) and
+                (not hasattr(os, "getuid") or after.st_uid == os.getuid()), "UNSAFE_TRUST_FILE")
+        raw = stream.read(1000001)
+    require(len(raw) <= 1000000, "UNSAFE_TRUST_FILE")
+    trust = json.loads(raw, object_pairs_hook=unique_object,
+                       parse_constant=lambda _: require(False, "INVALID_JSON_NUMBER"))
+    require(isinstance(trust, dict) and set(trust) == {"schema", "maxAgeMs", "machines"} and
+            trust["schema"] == "qa-wsl-trust-v1" and type(trust["maxAgeMs"]) is int and
+            0 < trust["maxAgeMs"] <= 30 * 86400000 and isinstance(trust["machines"], list) and
+            0 < len(trust["machines"]) <= 32, "INVALID_WSL_TRUST")
+    keys = {}
+    for entry in trust["machines"]:
+        require(isinstance(entry, dict) and set(entry) == {"signerId", "publicKey"} and
+                isinstance(entry["signerId"], str) and re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,63}", entry["signerId"]) and
+                entry["signerId"] not in keys and isinstance(entry["publicKey"], str) and
+                entry["publicKey"].startswith("-----BEGIN PUBLIC KEY-----") and len(entry["publicKey"]) <= 8192,
+                "INVALID_WSL_TRUST")
+        keys[entry["signerId"]] = entry["publicKey"]
+    return trust["maxAgeMs"], keys
+
+
+def verify_signed_observation(raw, trust_file, expected_commit, root, now_ms=None):
+    require(hex_digest(expected_commit, 40), "EXPECTED_COMMIT_REQUIRED")
+    max_age, keys = read_registered_trust(trust_file, root)
+    envelope = signed_log(raw)
+    payload = canonical_base64(envelope["payload"], MAX_LOG_BYTES)
+    signature = canonical_base64(envelope["signature"], 64)
+    require(len(signature) == 64, "INVALID_SIGNATURE")
+    data = json.loads(payload, object_pairs_hook=unique_object,
+                      parse_constant=lambda _: require(False, "INVALID_JSON_NUMBER"))
+    require(isinstance(data, dict) and set(data) == {"schema", "signerId", "issuedAt", "observation"} and
+            data["schema"] == "qa-wsl-signed-payload-v1" and isinstance(data["signerId"], str) and
+            data["signerId"] in keys and type(data["issuedAt"]) is int, "INVALID_SIGNED_PAYLOAD")
+    now = int(time.time() * 1000) if now_ms is None else now_ms
+    require(0 < data["issuedAt"] <= now and now - data["issuedAt"] <= max_age, "WSL_SIGNATURE_EXPIRED")
+    with tempfile.TemporaryDirectory(prefix="qa-wsl-verify-") as directory:
+        folder = Path(directory)
+        (folder / "key.pem").write_text(keys[data["signerId"]], encoding="ascii")
+        (folder / "payload").write_bytes(payload)
+        (folder / "signature").write_bytes(signature)
+        try:
+            kind = subprocess.run(["openssl", "pkey", "-pubin", "-in", str(folder / "key.pem"),
+                                   "-text", "-noout"], capture_output=True, timeout=10)
+            require(kind.returncode == 0 and kind.stdout.startswith(b"ED25519 Public-Key:"), "INVALID_WSL_KEY")
+            check = subprocess.run(["openssl", "pkeyutl", "-verify", "-rawin", "-pubin",
+                                    "-inkey", str(folder / "key.pem"), "-in", str(folder / "payload"),
+                                    "-sigfile", str(folder / "signature")], capture_output=True, timeout=10)
+            require(check.returncode == 0, "WSL_SIGNATURE_INVALID")
+        except (OSError, subprocess.SubprocessError) as error:
+            raise ValueError("WSL_SIGNATURE_UNAVAILABLE") from error
+    report = data["observation"]
+    require(isinstance(report, dict) and isinstance(report.get("source"), dict) and
+            report["source"].get("commit") == expected_commit, "WSL_COMMIT_MISMATCH")
+    result = validate_observation(report, root)
+    require(result["status"] == "CONSISTENT_WSL_OBSERVATION", "WSL_OBSERVATION_INCOMPLETE")
+    result.update(status="VERIFIED_REGISTERED_WSL_OBSERVATION", machineAuthenticity="REGISTERED_SIGNER_VERIFIED",
+                  signerId=data["signerId"], issuedAt=data["issuedAt"])
+    return result

@@ -74,3 +74,26 @@ git diff --exit-code f25b2d1 -- package-lock.json scripts/qa-node.sh \
 
 An empty diff establishes equality for these files only. It does not
 authenticate the machine or certify the current full product.
+
+
+## Registered operator signatures
+
+Unsigned logs remain consistency checks only. An operator with a separately
+registered Ed25519 key can request a signature from the WSL collector using
+`--sign-key ABSOLUTE_PRIVATE_KEY --signer-id ID` with `--wsl`. The private key
+must be outside the worktree in a private directory with mode 0600. The collector
+signs only a successful WSL observation. It never certifies a checkpoint.
+
+The verifier accepts `--trust ABSOLUTE_TRUST_FILE --expected-commit FULL_SHA`
+alongside the log path. The trust file must be independently provisioned outside
+the worktree in a private directory, with mode 0600. Its schema is
+`qa-wsl-trust-v1` with `maxAgeMs` and a `machines` array of
+`{signerId, publicKey}` entries. Public keys use Ed25519 PEM encoding.
+The expected commit must come from the reviewer, and the maximum age is capped
+at 30 days.
+
+A verified signature establishes possession of a registered key and binds the
+reported source and checks. It does not independently prove the hardware or
+that the collector ran unmodified. The reviewer must establish key enrollment
+and the machine's identity through an authorized process. Synthetic keys and
+test fixtures cannot certify a user's machine.

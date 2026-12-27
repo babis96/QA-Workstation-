@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {spawnSync} from 'node:child_process';
+import {spawnSync,execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-import {collectWslEvidence,classifyBrowserFailure} from '../scripts/qa-wsl-evidence.mjs';
+import {collectWslEvidence,classifyBrowserFailure,signWslObservation} from '../scripts/qa-wsl-evidence.mjs';
 
 const root=fileURLToPath(new URL('..',import.meta.url));
 const checks=Object.fromEntries(['cleanShellRepeated','onlineBackupDuringWrite','writerKilled',
@@ -69,4 +69,36 @@ test('browser failure categories omit raw paths and distinguish missing dependen
  assert.equal(r.status,'INCOMPLETE');
  assert.deepEqual(r.checks.browserDiagnostics,{webkit:'BROWSER_LAUNCH_FAILED'});
  assert.doesNotMatch(JSON.stringify(r),/private\/path/);
+});
+
+test('registered WSL signatures verify independently and reject altered or stale synthetic evidence',async t=>{
+ const {generateKeyPairSync,createHash}=await import('node:crypto');
+ const dir=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'qa-wsl-sign-'));
+ t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+ const {privateKey,publicKey}=generateKeyPairSync('ed25519'),other=generateKeyPairSync('ed25519');
+ const privatePem=privateKey.export({type:'pkcs8',format:'pem'});
+ const report=JSON.parse(fs.readFileSync(path.join(root,'config/wsl-observations/f25b2d1.json'),'utf8'));
+ const git=(...args)=>execFileSync('git',['-C',root,...args],{encoding:'utf8'}).trim();
+ const commit=git('rev-parse','HEAD');
+ report.source={commit,tree:git('rev-parse','HEAD^{tree}'),clean:true,
+  lockSha256:createHash('sha256').update(fs.readFileSync(path.join(root,'package-lock.json'))).digest('hex')};
+ const trust=path.join(dir,'trust.json'),log=path.join(dir,'observation.json');
+ const writeTrust=key=>fs.writeFileSync(trust,JSON.stringify({schema:'qa-wsl-trust-v1',maxAgeMs:60000,
+  machines:[{signerId:'test-machine',publicKey:key.export({type:'spki',format:'pem'})}]}),{mode:0o600});
+ const writeLog=value=>fs.writeFileSync(log,JSON.stringify(value,null,2),{mode:0o600});
+ const verify=expected=>spawnSync('python3',['scripts/verify-wsl-observation.py',log,'--trust',trust,'--expected-commit',expected],
+  {cwd:root,encoding:'utf8',timeout:30000});
+ const signed=signWslObservation(report,'test-machine',privatePem);
+ writeTrust(publicKey);writeLog(signed);
+ let result=verify(commit);assert.equal(result.status,0,result.stderr+result.stdout);
+ assert.equal(JSON.parse(result.stdout).machineAuthenticity,'REGISTERED_SIGNER_VERIFIED');
+ assert.equal(verify('0'.repeat(40)).status,2);
+ writeTrust(other.publicKey);assert.equal(verify(commit).status,2);writeTrust(publicKey);
+ const altered=structuredClone(signed),payload=JSON.parse(Buffer.from(altered.payload,'base64'));
+ payload.observation.source.clean=false;altered.payload=Buffer.from(JSON.stringify(payload)).toString('base64');
+ writeLog(altered);assert.equal(verify(commit).status,2);
+ writeLog(signWslObservation(report,'test-machine',privatePem,Date.now()-120000));
+ assert.equal(verify(commit).status,2);
+ writeLog(signed);fs.chmodSync(trust,0o644);assert.equal(verify(commit).status,2);fs.chmodSync(trust,0o600);
+ assert.throws(()=>signWslObservation({...report,scope:'local-fixture'},'test-machine',privatePem),/WSL_SIGNING_REJECTED/);
 });

@@ -118,8 +118,8 @@
       "remaining": "Fixture rejects staging and production. Separate authorized adapters remain."
     },
     "FIX-006-11": {
-      "evidence": "tests/fixture-retest-matrix-browser.test.mjs",
-      "remaining": "Local multi-finding comparison across three browsers and durable claim recovery are tested. Merchant version provenance and independently authorized staging retest remain unverified."
+      "evidence": "certifications/PRODUCT-INCREMENT-079.md",
+      "remaining": "Local multi-finding comparison across three browsers, durable claim recovery, signed build verification and offline signing of independently pinned deployment bytes passed independent CI. Real merchant deployment provenance and an authorized staging retest remain unverified."
     },
     "FIX-007-03": {
       "evidence": "certifications/PRODUCT-INCREMENT-070.md",
@@ -138,8 +138,8 @@
       "remaining": "Client, dashboard, manual, exploratory, onboarding and local masked screenshot outputs have privacy checks. Unmarked screenshot content and other active routes still require review."
     },
     "FIX-007-04": {
-      "evidence": "certifications/PRODUCT-INCREMENT-078.md",
-      "remaining": "The static inventory and historical review bind 60 routes and 14 additional paths to 68 executed local tests. The checks cover bounded behavior, including the denied legacy lock. Full acceptance of every output and any external use remains unverified."
+      "evidence": "certifications/PRODUCT-INCREMENT-079.md",
+      "remaining": "The static inventory and historical review bind 60 routes and 15 additional paths to 69 executed local tests. The checks cover bounded behavior, including the denied legacy lock. Full acceptance of every output and any external use remains unverified."
     },
     "FIX-007-10": {
       "evidence": "tests/phase-eh-browser.test.mjs",
@@ -162,16 +162,16 @@
       "remaining": "Signed test-key approval, rejection, preview binding and recovery are exercised. An actual independent human review remains required."
     },
     "FIX-006-06": {
-      "evidence": "certifications/PRODUCT-INCREMENT-078.md",
-      "remaining": "All 60 indexed historical routes and 14 additional paths have scoped named local checks or explicit denial. The independent CI reran 68 named tests across 42 files. Full output-level acceptance and external environments remain unverified."
+      "evidence": "certifications/PRODUCT-INCREMENT-079.md",
+      "remaining": "All 60 indexed historical routes and 15 additional paths have scoped named local checks or explicit denial. Independent CI reran 69 named tests across 42 files. Full output-level acceptance and external environments remain unverified."
     },
     "FIX-005-05": {
       "evidence": "tests/discovery-family-corpus-browser.test.mjs",
       "remaining": "Twenty synthetic orders and their forbidden-effect policy checks are covered. The separate 30-family, 60-page discovery corpus is split by family. Independent source-row acceptance and real installation evidence remain unverified."
     },
     "FIX-008-03": {
-      "evidence": "certifications/PRODUCT-INCREMENT-078.md",
-      "remaining": "Independent CI checked the 200 original records, 121 catalog rows, 92 checkpoints, 60 historical routes and 14 additional paths. The verified gate also binds 67 local test references to 64 original IDs. Full per-ID acceptance and external review remain open."
+      "evidence": "certifications/PRODUCT-INCREMENT-079.md",
+      "remaining": "Independent CI checked the 200 original records, 121 catalog rows, 92 checkpoints, 60 historical routes and 15 additional paths. The verified gate also binds 67 local test references to 64 original IDs. Full per-ID acceptance and external review remain open."
     },
     "FIX-002-03": {
       "evidence": "docs/wsl-runtime-observations.md",

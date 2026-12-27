@@ -374,7 +374,7 @@
       "links": {}
     },
     "docs/fixture-evidence-boundary.md": {
-      "sha256": "9838043198b95869317c5c778c7ac82f6fd808b6358c529d9c1f6cefe40051de",
+      "sha256": "02acc219f1ed29666b708fa3fe8bd1c7159b502d3cdcd38e39a4fda84aa7699b",
       "exports": [],
       "links": {}
     },
@@ -409,7 +409,7 @@
       "links": {}
     },
     "docs/wsl-runtime-observations.md": {
-      "sha256": "ef10928f2fb4330f1da8269f6b5773887ed78bc80dee73050e3f8bd94c7088da",
+      "sha256": "fa21714775944ebf73ccfceb87d8c9fa045f50e6b5eadcb740c808fc6dc3e856",
       "exports": [],
       "links": {}
     },
@@ -2446,7 +2446,7 @@
       "links": {}
     },
     "lib/qbe-intake-consent.cjs": {
-      "sha256": "909fd0d0773349da35e766fdc840970c66dddc222c7919633e3a2e4afb84389e",
+      "sha256": "7299983457cc83e99877b8be8cf64a92e02eb9640966d4e985319cabe48af3c2",
       "exports": [
         "signingBytes",
         "verifyAcceptance",
@@ -2609,9 +2609,10 @@
       }
     },
     "lib/qbe-private-path.cjs": {
-      "sha256": "d2ef8e5d2445ebce29986ff9c2249d0718482d1bb39c9b5bd69cfbfa053dbf52",
+      "sha256": "4ab5e661d6f59223ed329a6912ba2d3e552f193fc567e531604c0a8036a54693",
       "exports": [
-        "assertPrivatePath"
+        "assertPrivatePath",
+        "readPrivateTrustJson"
       ],
       "links": {
         "assertPrivatePath": {
@@ -2631,6 +2632,15 @@
             {
               "path": "lib/competitive-exploratory-evidence.mjs",
               "line": 14
+            }
+          ],
+          "testCandidates": []
+        },
+        "readPrivateTrustJson": {
+          "callerCandidates": [
+            {
+              "path": "lib/qbe-intake-consent.cjs",
+              "line": 12
             }
           ],
           "testCandidates": []
@@ -2974,7 +2984,7 @@
       "links": {}
     },
     "lib/wsl_observation_validation.py": {
-      "sha256": "5211601691e02e45051755c331f81bda3a366665bb093dea1343accc86d92e52",
+      "sha256": "d2c391ecad95abc044fb30f4a077e6cbe2e18e6c2ae99f57239cb42ae19b190d",
       "exports": [],
       "links": {}
     },
@@ -3262,10 +3272,11 @@
       "links": {}
     },
     "scripts/qa-wsl-evidence.mjs": {
-      "sha256": "7081fd868327c8f916fd129b9f59bbea0cd89cd021243955760f08e01df827a5",
+      "sha256": "a16659800d07243eee901aa7389c4f2de776e74b7c7172f94e6b41656a1c075e",
       "exports": [
         "classifyBrowserFailure",
-        "collectWslEvidence"
+        "collectWslEvidence",
+        "signWslObservation"
       ],
       "links": {}
     },
@@ -3394,7 +3405,7 @@
       "links": {}
     },
     "scripts/verify-wsl-observation.py": {
-      "sha256": "2cf51804c45936f21e44117606265006fa153879a479ecca8314678a97f61224",
+      "sha256": "134e9582cfecf9b129d9a21610294017ca7ca965eef0ff0a311c0741c1b7cc60",
       "exports": [],
       "links": {}
     },
@@ -3464,7 +3475,7 @@
       "links": {}
     },
     "tests/ecja-review-evidence.test.mjs": {
-      "sha256": "9bdbe71db893e78b0e7f9a8edecb4de03414c4e5be00fb4d4f34c70ac47e917d",
+      "sha256": "e52ea90307bfd16d4a635c1d4a3f9cdf841a0a04d81da27742b1ca9166984c44",
       "exports": [],
       "links": {}
     },
@@ -3765,7 +3776,7 @@
       "links": {}
     },
     "tests/python/test_wsl_observation_validation.py": {
-      "sha256": "62070c633d5fe9b339261c626671ce2c751462bef06698f964b60ee5a7e752f2",
+      "sha256": "b5734f2555c5e51d54a6ee8662a1d9fbf69e838ff11d5b900820c5fdb75a7a6d",
       "exports": [],
       "links": {}
     },
@@ -3785,7 +3796,7 @@
       "links": {}
     },
     "tests/qa-wsl-evidence.test.mjs": {
-      "sha256": "1251ba98d130d42c8ec633b2c34612c038925df7ef75d9cdf28d9472e9ce7783",
+      "sha256": "4956488e311ca6541688666ed2702b75baa176ae7cf0979322c164e4fbe6347b",
       "exports": [],
       "links": {}
     },

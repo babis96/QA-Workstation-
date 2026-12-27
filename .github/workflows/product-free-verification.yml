@@ -197,7 +197,8 @@ jobs:
           node scripts/check-engagement.mjs && node scripts/check-launch-onboarding.mjs && node scripts/check-pilot-run.mjs
           node scripts/check-history.mjs
           node --test tests/client-audit-stop.test.mjs tests/private-screenshot-provenance.test.mjs tests/fixture-hygiene-tls.test.mjs
-          node --test tests/qa-repair-webkit.test.mjs
+          node --test tests/qa-repair-webkit.test.mjs tests/qa-wsl-evidence.test.mjs
+          python3 -m unittest discover -s tests/python -p 'test_wsl_observation_validation.py'
           bash -n scripts/qa-repair-webkit.sh
           node --test tests/signed-fixture-capture.test.mjs
           node scripts/verify-p0.mjs
