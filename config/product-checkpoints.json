@@ -74,8 +74,8 @@
       "id": "FIX-002-05",
       "description": "T119 — Έλεγξε χωριστά traces, screenshots, logs, clipboard, προσωρινά αρχεία και τελικό PDF. Μπλόκαρε μη ελεγμένες εξόδους.",
       "status": "PARTIAL",
-      "evidence": "tests/privacy-boundary.test.mjs",
-      "remaining": "Client HTML/PDF, evidence Markdown, triage, audit, comparison, notification, manual QA and handoff paths have checks. Local visual captures mask declared private fields. Uploaded PNGs are bounded and reject text metadata. Image content still requires private review. Other routes need tests or explicit denial."
+      "evidence": "tests/legacy-egress-boundary.test.mjs",
+      "remaining": "Legacy evidence, handoff and triage output now require an owned private directory and refuse overwrite. Legacy sending and paid triage are blocked. Existing client, manual and dashboard output controls remain tested. Other export routes need output-level tests or explicit denial."
     },
     {
       "id": "FIX-002-06",
@@ -347,8 +347,8 @@
       "id": "FIX-006-06",
       "description": "Έλεγξε όλες τις 60 διαδρομές του Γ και απέκλεισε όσες δεν έχουν εγκεκριμένη έξοδο.",
       "status": "PARTIAL",
-      "evidence": "tests/private-render-stage.test.mjs",
-      "remaining": "Client dashboard rendering requires a private bound stage. Legacy and current client PDFs, dashboard records, fixture visual capture and scoped exploratory images have checks. Other export routes still require individual output tests or explicit denial."
+      "evidence": "docs/legacy-output-boundaries.md",
+      "remaining": "Client dashboard rendering and scoped export paths have checks. Legacy evidence, handoff and triage use a private output root. Other active export routes still require individual output tests or explicit denial."
     },
     {
       "id": "FIX-006-07",
@@ -396,8 +396,8 @@
       "id": "FIX-007-02",
       "description": "**E-02** — Επιλεγμένα μυστικά και μικρό σχήμα metadata. **Κλείσιμο** — Τρέξε το T119 σε κάθε ενεργό exporter με ελεγχόμενα δεδομένα και έλεγξε το παραγόμενο αρχείο.",
       "status": "PARTIAL",
-      "evidence": "tests/helpers/export-privacy-check.mjs",
-      "remaining": "Client artifacts, evidence Markdown, triage, audit, manual QA, handoff, dashboard plans, exploratory records and onboarding reviews check known privacy canaries or structured values. Other active export routes still need output-level tests or documented exclusions."
+      "evidence": "tests/legacy-egress-boundary.test.mjs",
+      "remaining": "Client, dashboard, manual, exploratory and onboarding outputs check privacy canaries. Legacy evidence and triage now test credential redaction and private output. Other active routes still need output-level tests or documented exclusions."
     },
     {
       "id": "FIX-007-03",
@@ -411,7 +411,7 @@
       "description": "**E-04** — Στατική απογραφή και hashes. **Κλείσιμο** — Κλείσε με δοκιμή ή τεκμηριωμένη εξαίρεση κάθε διαδρομή Γ. Η ενημέρωση hash μόνη της δεν αρκεί.",
       "status": "PARTIAL",
       "evidence": "config/phase-eh-export-register.json",
-      "remaining": "The static inventory checks direct and delegated writer source hashes for 64 candidates. Additional safeguards cover dashboard records, fixture visual capture, exploratory images and onboarding records. Remaining routes still need output-level tests or explicit denial."
+      "remaining": "The static inventory checks direct and delegated writers for 64 candidates. Legacy evidence, handoff and triage are bound to a private output root. Remaining routes need output-level tests or explicit denial."
     },
     {
       "id": "FIX-007-05",

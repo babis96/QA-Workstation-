@@ -1,4 +1,4 @@
-import fs from 'node:fs';
+import {requirePrivateOutputDirectory,writePrivateBundle} from '../lib/legacy-private-output.mjs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -13,7 +13,7 @@ function getArg(flag, fallback) {
 
 const outDirRel = getArg('--out-dir', 'artifacts/handoff-latest');
 const outDir = path.resolve(repoRoot, outDirRel);
-fs.mkdirSync(outDir, { recursive: true });
+requirePrivateOutputDirectory(outDir);
 
 let sha = 'unknown';
 try {
@@ -71,7 +71,9 @@ const md = [
 
 assertClientArtifactValues(payload);
 assertClientArtifactText(md);
-fs.writeFileSync(path.join(outDir, 'handoff.json'), JSON.stringify(payload, null, 2) + '\n', {encoding:'utf8',mode:0o600});
-fs.writeFileSync(path.join(outDir, 'HANDOFF.md'), md, {encoding:'utf8',mode:0o600});
+writePrivateBundle(outDir,{
+ 'handoff.json':Buffer.from(JSON.stringify(payload,null,2)+'\n'),
+ 'HANDOFF.md':Buffer.from(md)
+});
 console.log(JSON.stringify(payload, null, 2));
 if (verdict !== 'GO') process.exit(verdict==='INCOMPLETE'?2:1);

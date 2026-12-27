@@ -315,6 +315,16 @@
       "exports": [],
       "links": {}
     },
+    "lib/client-artifact-privacy.mjs": {
+      "sha256": "97bbeca056f420208d8afaa95ed8a7a9b6a6b9e23dc5dce92ee5478b9ebacae9",
+      "exports": [
+        "assertClientArtifactText",
+        "assertClientArtifactValues",
+        "assertClientDeliveryPdfs",
+        "assertClientPdfPrivacy"
+      ],
+      "links": {}
+    },
     "lib/client-scheduler.cjs": {
       "sha256": "28a3d102f7ae8f40022fa8c2dd4559b94e5dc761b44654309db1f254d0afd9e0",
       "exports": [
@@ -829,6 +839,14 @@
         }
       }
     },
+    "lib/competitive-triage.mjs": {
+      "sha256": "1ebed498dd392bed85c82c5e753b10abaf615fd41f22a8fb19b6fc284b2d3d07",
+      "exports": [
+        "classifyFailure",
+        "groupFailures"
+      ],
+      "links": {}
+    },
     "lib/dashboard-client-records.mjs": {
       "sha256": "47d5020e796d2c0cf5f90ec574898b326312fb8ef0affceee69e114a950cfb72",
       "exports": [
@@ -1118,6 +1136,27 @@
       ],
       "links": {}
     },
+    "lib/legacy-private-output.mjs": {
+      "sha256": "fe7a79b7a3cc83d1d9bccf0ccda1ce896c720fb7e686dcb83fbc9bf4e555f175",
+      "exports": [
+        "requirePrivateOutputDirectory",
+        "writePrivateBundle",
+        "writePrivateExport"
+      ],
+      "links": {}
+    },
+    "lib/notify.cjs": {
+      "sha256": "3ca1dcaf1170bb9814d85fccb340a047794ff6c3dcbba89e5930f4ad179c9fac",
+      "exports": [
+        "inQuiet",
+        "plan",
+        "post",
+        "slackPayload",
+        "teamsPayload",
+        "text"
+      ],
+      "links": {}
+    },
     "lib/phase-eh-discovery.mjs": {
       "sha256": "7f7e13454c2337a8266acd77741d06fb036a2f2e94f02c40284b5385c51731a2",
       "exports": [
@@ -1240,7 +1279,7 @@
       }
     },
     "lib/phase-eh-export-audit.mjs": {
-      "sha256": "566ee1c259340767a197817cfba572171540a5879c14e5c576adaebd18e6a6b9",
+      "sha256": "362b54f1674743aa7c339fd2ea041688d1fafe20596bffbe0955c9b63e683af0",
       "exports": [
         "assertPublicMetadata",
         "checkExportInventory",
@@ -1536,16 +1575,20 @@
         "cleanText": {
           "callerCandidates": [
             {
+              "path": "lib/client-artifact-privacy.mjs",
+              "line": 55
+            },
+            {
               "path": "lib/phase-eh-service.mjs",
               "line": 381
             },
             {
-              "path": "scripts/client-report.mjs",
-              "line": 23
+              "path": "lib/public-report-text.mjs",
+              "line": 6
             },
             {
-              "path": "triage.mjs",
-              "line": 56
+              "path": "scripts/client-report.mjs",
+              "line": 23
             }
           ],
           "testCandidates": [
@@ -1571,8 +1614,8 @@
               "line": 306
             },
             {
-              "path": "scripts/compare-runs.mjs",
-              "line": 20
+              "path": "lib/client-artifact-privacy.mjs",
+              "line": 65
             }
           ],
           "testCandidates": [
@@ -1590,6 +1633,18 @@
         }
       }
     },
+    "lib/pipeline-proof.mjs": {
+      "sha256": "24e0607f5f2189aebda81251860dbf835b432081c72b10e55c5a4e7fe9c34a27",
+      "exports": [
+        "decision",
+        "digest",
+        "handoff",
+        "read",
+        "required",
+        "revision"
+      ],
+      "links": {}
+    },
     "lib/private-record-store.mjs": {
       "sha256": "8ed7006c232a475fd18f43ea03b228cdf99986543ed5ee33af00bec9732ad170",
       "exports": [
@@ -1598,6 +1653,16 @@
         "uuid",
         "writePrivateBytes",
         "writePrivateJson"
+      ],
+      "links": {}
+    },
+    "lib/public-report-text.mjs": {
+      "sha256": "56d41772ba7411bfaf5a325793dc174d5683a481e809766ac2a83e3e48b7be4e",
+      "exports": [
+        "publicCount",
+        "publicDecision",
+        "publicGateId",
+        "publicMarkdownText"
       ],
       "links": {}
     },
@@ -2041,12 +2106,12 @@
               "line": 301
             },
             {
-              "path": "lib/competitive-exploratory-evidence.mjs",
-              "line": 14
+              "path": "lib/client-artifact-privacy.mjs",
+              "line": 34
             },
             {
               "path": "lib/competitive-exploratory-evidence.mjs",
-              "line": 23
+              "line": 14
             }
           ],
           "testCandidates": []
@@ -2343,12 +2408,12 @@
       "links": {}
     },
     "scripts/build-client-handoff.mjs": {
-      "sha256": "5eaf158883e7dc74058d15d3c65a88635d16eb0b20f60e8e67d4f5d687b96e1f",
+      "sha256": "28681b6d29dc4a4b9899343f0c08530e850f1a137f1b3f4c8c509d06bad7a9ad",
       "exports": [],
       "links": {}
     },
     "scripts/build-evidence-report.mjs": {
-      "sha256": "c98c0b7d06f1d7dbbd6f9ac1268373ba5e48fd84e2372da7822adfc289205bfd",
+      "sha256": "4da99e7b80e715bd4490cda3900f5160209f40ca8b1cfe850b7c279339a8de35",
       "exports": [],
       "links": {}
     },
@@ -2505,7 +2570,7 @@
       "links": {}
     },
     "scripts/independent_product_audit.py": {
-      "sha256": "786fc99c144f0d5b015ed32423612e3e9873bf5d10884cecaa5787b40580be1c",
+      "sha256": "28e1354f6459a995ec296cbc05fc6b85fa9b132d759e0908dbca745227eaa0a8",
       "exports": [],
       "links": {}
     },
@@ -2526,11 +2591,6 @@
       "exports": [
         "scaffold"
       ],
-      "links": {}
-    },
-    "scripts/notify.mjs": {
-      "sha256": "16edd01e0ad144b3cf6fcf6fff7685e68d085859c5dcd3dd33c89fe5d72cd97b",
-      "exports": [],
       "links": {}
     },
     "scripts/phase-eh-live.mjs": {
@@ -2824,6 +2884,11 @@
       "exports": [],
       "links": {}
     },
+    "tests/legacy-egress-boundary.test.mjs": {
+      "sha256": "340b607cf56c4e06d40d48df37e391d50b3005b4f7214c94445c15223ef9b651",
+      "exports": [],
+      "links": {}
+    },
     "tests/manual-planner-result-model.test.mjs": {
       "sha256": "91c58c562035c6f42434e98b869de5549ee4fbf9fe641e1fc160983de78ec500",
       "exports": [],
@@ -2935,7 +3000,7 @@
       "links": {}
     },
     "triage.mjs": {
-      "sha256": "d4fa634b860394739a9f39ae3dc1f03ada783f56caf8d1b28a8894a06e5f9e8d",
+      "sha256": "14794e32e17cb3376a71e2fe8f5e0eb2ef49985ac9f2ea92729e4e0a68f9dedb",
       "exports": [],
       "links": {}
     },
