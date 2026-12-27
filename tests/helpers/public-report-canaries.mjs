@@ -27,12 +27,12 @@ export function verifyEvidenceReportCanary(t){
  const summary={revision,timestamp:new Date().toISOString(),...summarizeGates(gates)};
  fs.writeFileSync(input,JSON.stringify(summary));
  const run=spawnSync(process.execPath,[path.join(root,'scripts/build-evidence-report.mjs'),'--summary',input,'--out',out],
-  {cwd:dir,encoding:'utf8',env:{...process.env,QA_ENABLE_PAID_TRIAGE:'0'}});
+  {cwd:dir,encoding:'utf8',env:{...process.env,QA_ENABLE_PAID_TRIAGE:'0',QA_PRIVATE_LEGACY_OUTPUT_ROOT:dir}});
  assert.equal(run.status,0,run.stderr);
  const file=fs.readFileSync(out,'utf8');
  assert.match(file,/Verdict:.*GO/);assert.match(file,/REDACTED/);
  for(const value of [file,run.stdout,run.stderr])assertNoCanaries(value);
- assert.equal(run.stdout.trim(),file.trim());
+ assert.equal(run.stdout.trim(),'Evidence report: GO');
 }
 export function verifyOfflineTriageCanary(t){
  const dir=temporary(t),step=path.join(dir,'step.md');
@@ -42,9 +42,11 @@ export function verifyOfflineTriageCanary(t){
  ]}]}]};
  fs.writeFileSync(path.join(dir,'results.json'),JSON.stringify(data));
  const run=spawnSync(process.execPath,[path.join(root,'triage.mjs')],{cwd:dir,encoding:'utf8',
-  env:{...process.env,QA_ENABLE_PAID_TRIAGE:'0',GITHUB_STEP_SUMMARY:step}});
+  env:{...process.env,QA_ENABLE_PAID_TRIAGE:'0',QA_PRIVATE_LEGACY_OUTPUT_ROOT:dir,GITHUB_STEP_SUMMARY:step}});
  assert.equal(run.status,0,run.stderr);
  const report=fs.readFileSync(path.join(dir,'report.md'),'utf8');
  assert.match(report,/REDACTED/);
- for(const value of [report,run.stdout,run.stderr,fs.readFileSync(step,'utf8')])assertNoCanaries(value);
+ assert.equal(fs.existsSync(step),false);
+ assert.equal(run.stdout.trim(),'Local triage report saved.');
+ for(const value of [report,run.stdout,run.stderr])assertNoCanaries(value);
 }

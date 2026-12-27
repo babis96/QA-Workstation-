@@ -2884,6 +2884,21 @@
       "exports": [],
       "links": {}
     },
+    "tests/helpers/export-privacy-check.mjs": {
+      "sha256": "0f29afe9e5f210e7e83a77b45dcc2fa31bbaea666423a5423d8b3d17a4b77601",
+      "exports": [
+        "checkExportPrivacy"
+      ],
+      "links": {}
+    },
+    "tests/helpers/public-report-canaries.mjs": {
+      "sha256": "716e82774053c2d2ee75dfe934830321d67f873faea97668a8ba8d71f9d1f56f",
+      "exports": [
+        "verifyEvidenceReportCanary",
+        "verifyOfflineTriageCanary"
+      ],
+      "links": {}
+    },
     "tests/legacy-egress-boundary.test.mjs": {
       "sha256": "340b607cf56c4e06d40d48df37e391d50b3005b4f7214c94445c15223ef9b651",
       "exports": [],

@@ -39,13 +39,13 @@ export function checkExportPrivacy(){
     reason:'Authorization: Bearer '+canary+'\n'+canary+'@example.com'},
     {id:canary,name:'ordinary',status:canary,mode:'local'}]}),{mode:0o600});
   const evidence=spawnSync(process.execPath,['scripts/build-evidence-report.mjs','--summary',summary,'--out',report],
-   {encoding:'utf8',timeout:30000});
+   {encoding:'utf8',timeout:30000,env:{...process.env,QA_PRIVATE_LEGACY_OUTPUT_ROOT:dir}});
   assert.notEqual(evidence.status,0);
   for(const text of [evidence.stdout,evidence.stderr,fs.readFileSync(report,'utf8')])
    assert.doesNotMatch(text,new RegExp(canary));
   assert.match(fs.readFileSync(report,'utf8'),/UNKNOWN/);
   const triage=spawnSync(process.execPath,[fileURLToPath(new URL('../../triage.mjs',import.meta.url))],
-   {cwd:dir,encoding:'utf8',timeout:30000,env:{...process.env,QA_ENABLE_PAID_TRIAGE:'0'}});
+   {cwd:dir,encoding:'utf8',timeout:30000,env:{...process.env,QA_ENABLE_PAID_TRIAGE:'0',QA_PRIVATE_LEGACY_OUTPUT_ROOT:dir}});
   assert.equal(triage.status,0,triage.stderr);
   for(const text of [triage.stdout,triage.stderr,fs.readFileSync(path.join(dir,'report.md'),'utf8')])
    assert.doesNotMatch(text,new RegExp(canary));
