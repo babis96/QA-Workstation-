@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0319",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Repair private report regression fixtures",
+  "outcome": "Keep privacy and legacy report tests consistent with strict private input permissions.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Bind report canary tests to a clean synthetic Git source.",
+    "Use private input file permissions.",
+    "Exercise redaction, collisions and synthetic onboarding checks."
+  ],
+  "scope": {
+    "include": [
+      "Repair private report regression fixtures."
+    ],
+    "exclude": [
+      "Main, paid services, publication, live customer execution and independent checkpoint certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/README.md",
+      "purpose": "Backlog protocol."
+    },
+    {
+      "path": "tests/helpers/public-report-canaries.mjs",
+      "purpose": "Inspected implementation or regression."
+    },
+    {
+      "path": "tests/legacy-egress-boundary.test.mjs",
+      "purpose": "Inspected implementation or regression."
+    }
+  ],
+  "outputs": [
+    "tests/helpers/public-report-canaries.mjs",
+    "tests/legacy-egress-boundary.test.mjs",
+    "scripts/check-engagement.mjs",
+    "scripts/check-pilot-run.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Canary uses a clean source snapshot.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/helpers/public-report-canaries.mjs",
+        "text": "legacyPipelineSnapshot"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Reserved local checks are covered.",
+      "check": {
+        "kind": "file_contains",
+        "path": "scripts/check-engagement.mjs",
+        "text": "QBE_LOCAL_POLICY"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798355157,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798355158,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798355168,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

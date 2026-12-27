@@ -61,6 +61,8 @@ jobs:
           node --test tests/evidence-pruning.test.cjs
           node --test tests/legacy-test-plans.test.mjs tests/dashboard-fixture-identities.test.mjs
           node --test tests/legacy-scheduler-boundary.test.mjs tests/legacy-release-readiness.test.mjs tests/legacy-handoff-inputs.test.mjs
+          node --test tests/legacy-onboarding-boundary.test.mjs
+          node scripts/check-engagement.mjs && node scripts/check-launch-onboarding.mjs && node scripts/check-pilot-run.mjs
           node scripts/check-history.mjs
           node scripts/verify-client-report.mjs
           node --test tests/client-artifact-privacy.test.mjs scripts/check-phase-b-d.integration.test.mjs
@@ -165,6 +167,8 @@ jobs:
           node --test tests/evidence-pruning.test.cjs
           node --test tests/legacy-test-plans.test.mjs tests/dashboard-fixture-identities.test.mjs
           node --test tests/legacy-scheduler-boundary.test.mjs tests/legacy-release-readiness.test.mjs tests/legacy-handoff-inputs.test.mjs
+          node --test tests/legacy-onboarding-boundary.test.mjs
+          node scripts/check-engagement.mjs && node scripts/check-launch-onboarding.mjs && node scripts/check-pilot-run.mjs
           node scripts/check-history.mjs
           node --test tests/client-audit-stop.test.mjs tests/private-screenshot-provenance.test.mjs tests/fixture-hygiene-tls.test.mjs
           node --test tests/qa-repair-webkit.test.mjs

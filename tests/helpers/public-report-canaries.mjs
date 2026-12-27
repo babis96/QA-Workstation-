@@ -6,6 +6,7 @@ import {execFileSync,spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {createRequire} from 'node:module';
 import {required} from '../../lib/pipeline-proof.mjs';
+import {legacyPipelineSnapshot} from './legacy-pipeline-snapshot.mjs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const require=createRequire(import.meta.url);
@@ -20,13 +21,14 @@ function assertNoCanaries(value){
 }
 export function verifyEvidenceReportCanary(t){
  const dir=temporary(t),input=path.join(dir,'summary.json'),out=path.join(dir,'evidence.md');
- const revision=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
+ const snapshot=legacyPipelineSnapshot();t.after(()=>snapshot.dispose());
+ const revision=execFileSync('git',['rev-parse','HEAD'],{cwd:snapshot.root,encoding:'utf8'}).trim();
  const gates=required.map(id=>({id,name:'Authorization: Bearer CANARY_HEADER',status:'PASS',
   mode:'local',durationMs:1,reason:'password=CANARY_PASSWORD person@sample.invalid https:'+'//user:CANARY_URL@shop.invalid/path?token=CANARY_QUERY',
   artifacts:[]}));
  const summary={revision,timestamp:new Date().toISOString(),...summarizeGates(gates)};
- fs.writeFileSync(input,JSON.stringify(summary));
- const run=spawnSync(process.execPath,[path.join(root,'scripts/build-evidence-report.mjs'),'--summary',input,'--out',out],
+ fs.writeFileSync(input,JSON.stringify(summary),{mode:0o600});
+ const run=spawnSync(process.execPath,[path.join(snapshot.root,'scripts/build-evidence-report.mjs'),'--summary',input,'--out',out],
   {cwd:dir,encoding:'utf8',env:{...process.env,QA_ENABLE_PAID_TRIAGE:'0',QA_PRIVATE_LEGACY_OUTPUT_ROOT:dir}});
  assert.equal(run.status,0,run.stderr);
  const file=fs.readFileSync(out,'utf8');

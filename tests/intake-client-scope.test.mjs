@@ -25,6 +25,12 @@ test('intake validates scope and writes only the selected private directory',t=>
  const file=path.join(destination,'safe','client-config.json'),cfg=JSON.parse(fs.readFileSync(file,'utf8'));
  assert.equal(cfg.slug,'safe');assert.equal(cfg.mode,'readonly');
  if(process.platform!=='win32')assert.equal(fs.statSync(file).mode&0o777,0o600);
+ const original=fs.readFileSync(file);
+ assert.notEqual(run('--slug','safe','--name','Changed shop','--base-url','https://example.invalid').status,0);
+ assert.deepEqual(fs.readFileSync(file),original);
+ const missing=spawnSync(process.execPath,[script,'--non-interactive','--slug','safe'],{
+  cwd:root,env:{...process.env,QA_ENG_DIR:''},encoding:'utf8'});
+ assert.notEqual(missing.status,0);
  const outside=path.join(root,'outside');fs.mkdirSync(outside);
  fs.symlinkSync(outside,path.join(destination,'redirect'),'dir');
  assert.notEqual(run('--slug','redirect').status,0);

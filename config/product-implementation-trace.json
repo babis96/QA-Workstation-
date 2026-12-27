@@ -352,7 +352,7 @@
       "links": {}
     },
     "docs/legacy-output-boundaries.md": {
-      "sha256": "bc7cfe0b12136d04ad06d13267dae220459b558c5e20b94232158d50305cc589",
+      "sha256": "0de6bfb71882d8bc799529da3e743e519ae601c865ab2a6aa1e4734cd322fc13",
       "exports": [],
       "links": {}
     },
@@ -2722,7 +2722,7 @@
       "links": {}
     },
     "scripts/check-engagement.mjs": {
-      "sha256": "c1583a44605b3723c1f39fff93d236a83c20ee932cde186ac0a223bec5f81f93",
+      "sha256": "7af669da4eb752fdb928a96baacda2bbcaf0750af19e7a1f481aeda8d4fa4497",
       "exports": [],
       "links": {}
     },
@@ -2782,7 +2782,7 @@
       "links": {}
     },
     "scripts/check-pilot-run.mjs": {
-      "sha256": "139f232ec07ca71429ed6a2e10d2aaf44dc723246d5ba27e226aaeddf7d19aca",
+      "sha256": "b245736d1109477ce9f8bc45b626184d8a544b32fbe88cf76156e5a1d29a0acb",
       "exports": [],
       "links": {}
     },
@@ -2881,12 +2881,12 @@
       "links": {}
     },
     "scripts/intake-client.mjs": {
-      "sha256": "d3fcaa21a36b71ad9c89b848f7d85f9b7dfc7896c0c6abd69b060566ac3e6536",
+      "sha256": "3209a5a06c69eb0b34ff8806c7d3aa91c8fb819f0eb384c44926f47bb4c64986",
       "exports": [],
       "links": {}
     },
     "scripts/new-engagement.mjs": {
-      "sha256": "8e08974e9c04d00837bcadb046032db7ba005b2882cd81f0284e7e417c23c784",
+      "sha256": "25422c183b70df246868138ab94397196cb6e2c6c2eed4aeac621193701f5ee8",
       "exports": [
         "scaffold"
       ],
@@ -2908,7 +2908,7 @@
       "links": {}
     },
     "scripts/pilot-run.mjs": {
-      "sha256": "58aff82321e85c724250e9ffec75728653cab41acc3b54edade2e40bcc82f59b",
+      "sha256": "aa6dd3435b071a6dc8c20fcf092f66a39909f28f02768d0bc108a8fafafdd7a9",
       "exports": [],
       "links": {}
     },
@@ -3283,15 +3283,20 @@
       "links": {}
     },
     "tests/helpers/public-report-canaries.mjs": {
-      "sha256": "9807361a10e2a2b9ea3c774006d6e1bd7e692a4f87c5a3b8a3b3496b966a3c6c",
+      "sha256": "a862807150b10ab3863d9c0dbb474e033eba3205e044a3f9e2bf4f32dc16c129",
       "exports": [
         "verifyEvidenceReportCanary",
         "verifyOfflineTriageCanary"
       ],
       "links": {}
     },
+    "tests/intake-client-scope.test.mjs": {
+      "sha256": "7703867e3eba636782cf6bbfcca446485771725d3eb581ebc046b5c2329d2e36",
+      "exports": [],
+      "links": {}
+    },
     "tests/legacy-egress-boundary.test.mjs": {
-      "sha256": "340b607cf56c4e06d40d48df37e391d50b3005b4f7214c94445c15223ef9b651",
+      "sha256": "38c93577133a57a51fb6623e901886b6f9533ecaad32ec0e278e6844b0eddea4",
       "exports": [],
       "links": {}
     },
@@ -3302,6 +3307,11 @@
     },
     "tests/legacy-handoff-inputs.test.mjs": {
       "sha256": "43779cb8784521c5245964b4b0001d7beaf3c75ace4651bad28e46caf3a7c8f7",
+      "exports": [],
+      "links": {}
+    },
+    "tests/legacy-onboarding-boundary.test.mjs": {
+      "sha256": "373b11e962be4e0087f23e64065b6459c01db267b4accf759d6169afc8a74880",
       "exports": [],
       "links": {}
     },

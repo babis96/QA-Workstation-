@@ -2,9 +2,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import readline from 'node:readline/promises';
 import { stdin as input, stdout as output } from 'node:process';
-import {randomUUID} from 'node:crypto';
 import {validSlug} from '../dashboard/report-contract.mjs';
 import {assertClientArtifactValues} from '../lib/client-artifact-privacy.mjs';
+import privatePath from '../lib/qbe-private-path.cjs';
+import {privateArtifactDirectory} from '../lib/private-artifact-files.mjs';
+import {writePrivateExport} from '../lib/legacy-private-output.mjs';
 function argVal(name) {
   const i = process.argv.indexOf(name);
   return i >= 0 && i + 1 < process.argv.length ? process.argv[i + 1] : null;
@@ -51,20 +53,14 @@ for(const route of [apiProductPath,apiListPath,notFoundPath,...(healthPath?[heal
 const cfg={slug,name,createdAt:new Date().toISOString(),mode:'readonly',baseUrl,healthPath,
  checks:{product:apiProductPath,list:apiListPath,notFound:notFoundPath},gates:{failOnMissingHeaders:false}};
 assertClientArtifactValues(cfg);
-const root=path.resolve(process.env.QA_ENG_DIR||path.join(process.cwd(),'engagements'));
+if(!process.env.QA_ENG_DIR||!path.isAbsolute(process.env.QA_ENG_DIR))
+ throw Error('INTAKE_PRIVATE_ROOT_REQUIRED');
+const root=privatePath.assertPrivatePath(process.env.QA_ENG_DIR);
 fs.mkdirSync(root,{recursive:true,mode:0o700});
-if(path.relative(root,fs.realpathSync(root))!=='')throw Error('INTAKE_PATH_INVALID');
+privateArtifactDirectory(root);
 const dir=path.join(root,slug);
 fs.mkdirSync(dir,{recursive:true,mode:0o700});
-if(fs.lstatSync(dir).isSymbolicLink()||path.relative(dir,fs.realpathSync(dir))!=='')throw Error('INTAKE_PATH_INVALID');
+privateArtifactDirectory(dir);
 const file=path.join(dir,'client-config.json');
-try{
- const stat=fs.lstatSync(file);
- if(!stat.isFile()||stat.isSymbolicLink()||stat.nlink!==1)throw Error('INTAKE_PATH_INVALID');
-}catch(error){if(error.code!=='ENOENT')throw error;}
-const temp=path.join(dir,'.client-config-'+randomUUID()+'.tmp');
-try{
- fs.writeFileSync(temp,JSON.stringify(cfg,null,2)+'\n',{flag:'wx',mode:0o600});
- fs.renameSync(temp,file);
-}finally{fs.rmSync(temp,{force:true});}
-console.log('Saved:',file);
+writePrivateExport(file,Buffer.from(JSON.stringify(cfg,null,2)+'\n'),{root:dir});
+console.log('Private intake created');

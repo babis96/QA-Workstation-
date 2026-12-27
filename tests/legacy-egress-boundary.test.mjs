@@ -67,7 +67,7 @@ test('legacy notification dry run and private evidence export remain usable',t=>
  const n=run('scripts/notify.mjs',['--events',path.join(root,'events.json')],root);
  assert.equal(n.status,0,n.stderr||n.error?.message);assert.match(n.stdout,/DRY-RUN/);
  assert.doesNotMatch(n.stderr,/FETCH_CALLED/);
- fs.writeFileSync(path.join(root,'summary.json'),JSON.stringify({gates:[]}));
+ fs.writeFileSync(path.join(root,'summary.json'),JSON.stringify({gates:[]}),{mode:0o600});
  const out=path.join(root,'report.md'),args=['--summary',path.join(root,'summary.json'),'--out',out];
  const first=run('scripts/build-evidence-report.mjs',args,root);
  assert.equal(first.status,2,first.stderr||first.error?.message);
@@ -95,7 +95,7 @@ test('local triage writes only to the private root and never to a CI summary',t=
 test('private evidence reports redact credential canaries before export',t=>{
  const root=fixture(t),input=path.join(root,'summary.json'),out=path.join(root,'evidence.md');
  fs.writeFileSync(input,JSON.stringify({gates:[{id:'TB-OPS',name:'Authorization: Bearer CANARY_119',
-  status:'FAIL',mode:'local',reason:'email=person@example.com'}]}));
+  status:'FAIL',mode:'local',reason:'email=person@example.com'}]}),{mode:0o600});
  const r=run('scripts/build-evidence-report.mjs',['--summary',input,'--out',out],root);
  assert.ok([1,2].includes(r.status),r.stderr||r.error?.message);
  assert.equal(fs.existsSync(out),true,r.stderr);

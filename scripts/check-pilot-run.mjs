@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
@@ -8,9 +9,7 @@ import { scaffold } from './new-engagement.mjs';
 import { SELECTORS } from './preflight.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const clients = path.join(root, 'clients');
-fs.mkdirSync(clients, { recursive: true, mode: 0o700 });
-const tmp = fs.mkdtempSync(path.join(clients, 'qa-regression-'));
+const tmp = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'qa-regression-'));
 const read = f => JSON.parse(fs.readFileSync(f, 'utf8'));
 const write = (f, v) => fs.writeFileSync(f, JSON.stringify(v));
 try {
@@ -24,16 +23,15 @@ try {
 
   // The actual operator entry point, but only discovery: no storefront requests.
   // Deliberately pass a generic site override to prove the approved site still wins.
-  const cliEnv = { ...process.env, SITE_URL: 'https://wrong.example.invalid' };
+  const cliEnv = { ...process.env, QA_ENG_DIR:tmp, SITE_URL: 'https://wrong.example.invalid' };
   const entry = path.join(root, 'scripts', 'pilot-run.mjs');
   assert.throws(() => execFileSync(process.execPath, [entry, engagement, '--list'], {
     cwd: root, env: { ...cliEnv, CI: 'true' }, stdio: 'pipe',
   }), /μόνο τοπικά/);
   delete cliEnv.CI;
   delete cliEnv.GITHUB_ACTIONS;
-  // Operator directory must be directly under clients/. Move this fixture there temporarily.
-  const direct = tmp + '-operator';
-  fs.renameSync(engagement, direct);
+  // The operator directory must be directly under the selected private root.
+  const direct = engagement;
   try {
     for (let i = 0; i < 2; i++) {
       const listing = execFileSync(process.execPath, [entry, direct, '--list'], { cwd: root, env: cliEnv, encoding: 'utf8' });
@@ -46,6 +44,7 @@ try {
 
   // Real Playwright reporter/artifact smoke tests without browser or network.
   fs.copyFileSync(path.join(root, 'playwright.config.ts'), path.join(tmp, 'playwright.config.ts'));
+  fs.symlinkSync(fs.realpathSync(path.join(root,'node_modules')),path.join(tmp,'node_modules'),'dir');
   fs.mkdirSync(path.join(tmp, 'tests'));
   fs.writeFileSync(path.join(tmp, 'tests', 'smoke.spec.ts'), `
     import fs from 'node:fs';

@@ -30,6 +30,7 @@ const server = http.createServer((q, s) => {
 });
 await new Promise(r => server.listen(0, '127.0.0.1', r));
 const port = server.address().port;
+const previousPolicy=process.env.QBE_LOCAL_POLICY;
 try {
   // 1. Νέα ανάθεση: δεν είναι έτοιμη (TODO, χωρίς συναίνεση), δεν αντικαθίσταται
   const d = fresh('ok');
@@ -59,13 +60,22 @@ try {
   for (const bad of [{ client: '../evil' }, { client: 'A_B' }, { env: '..' }, { url: 'ftp://x.example' }, { url: 'http://shop.example' }, { journey: 'Bad Id' }])
     assert.throws(() => fresh('bad' + Math.random(), bad));
   // 5. Online: 200 περνά, 403 προειδοποίηση, 404 λάθος, ανακατεύθυνση εκτός origin προειδοποίηση, μη προσβάσιμο λάθος
+  const policy=path.join(tmp,'reservation.json');
+  fs.writeFileSync(policy,JSON.stringify({storePath:path.join(tmp,'budget.sqlite'),
+    scope:{tenantId:'synthetic-demo',orderId:'intake',runId:'preflight'},
+    request:{requests:1,bytes:1024,costCents:0,freeVerified:true},
+    limits:{requests:10,bytes:10240,active:1}}),{mode:0o600});
+  process.env.QBE_LOCAL_POLICY=policy;
   const o = (p, host) => { const e = fresh('on' + Math.random(), { url: `http://127.0.0.1:${port}` }); filled(e); return preflight(e, { online: true }); };
   assert.deepEqual((await o()).errors, []);
   const online = async (urlPath) => { const e = fresh('on' + Math.random(), { url: `http://127.0.0.1:${port}` }); filled(e); const c = rd(e, 'sites.json'); c.sites[0].baseURL = `http://127.0.0.1:${port}${urlPath}`; wr(e, 'sites.json', c); return preflight(e, { online: true }); };
-  assert.ok((await online('/blocked')).warnings.some(w => /403/.test(w)));
+  assert.ok((await online('/blocked')).errors.some(w => /403/.test(w)));
   assert.ok((await online('/missing')).errors.some(x => /404/.test(x)));
-  assert.ok((await online('/redirect')).warnings.some(w => /εκτός origin/.test(w)));
+  assert.ok((await online('/redirect')).errors.some(w => /QBE_REDIRECT_BLOCKED/.test(w)));
   server.close(); r = await o();
   assert.ok(r.errors.some(x => /προσβάσιμο/.test(x)));
   console.log('PASS · ανάθεση πελάτη: ασφαλής δημιουργία, 11 μπλοκαρισμένες ασυνέπειες, 6 άκυρες τιμές, 4 online σενάρια');
-} finally { server.close(); fs.rmSync(tmp, { recursive: true, force: true }); }
+} finally {
+  if(previousPolicy===undefined)delete process.env.QBE_LOCAL_POLICY;else process.env.QBE_LOCAL_POLICY=previousPolicy;
+  server.close(); fs.rmSync(tmp, { recursive: true, force: true });
+}

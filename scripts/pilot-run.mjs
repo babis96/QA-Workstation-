@@ -5,6 +5,7 @@ import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { preflight } from './preflight.mjs';
+import {privateArtifactDirectory} from '../lib/private-artifact-files.mjs';
 
 const root = fs.realpathSync(fileURLToPath(new URL('../', import.meta.url)));
 const [dir, ...flags] = process.argv.slice(2);
@@ -16,10 +17,17 @@ if (process.env.CI || process.env.GITHUB_ACTIONS) {
   console.error('Οι πραγματικοί πιλότοι εκτελούνται μόνο τοπικά.');
   process.exit(2);
 }
-const engagement = fs.realpathSync(dir);
-const clients = path.join(root, 'clients');
-if (path.dirname(engagement) !== clients || fs.realpathSync(clients) !== clients) {
-  console.error('Χρειάζεται ιδιωτικός φάκελος ακριβώς κάτω από το clients/.');
+let engagement,clients;
+try{
+ if(!process.env.QA_ENG_DIR||!path.isAbsolute(process.env.QA_ENG_DIR))throw Error('PRIVATE_ROOT_REQUIRED');
+ clients=privateArtifactDirectory(process.env.QA_ENG_DIR||'');
+ engagement=privateArtifactDirectory(dir);
+}catch{
+ console.error('Χρειάζεται ρητά επιλεγμένος ιδιωτικός φάκελος ανάθεσης.');
+ process.exit(2);
+}
+if (path.dirname(engagement) !== clients) {
+  console.error('Χρειάζεται ιδιωτικός φάκελος ακριβώς κάτω από το QA_ENG_DIR.');
   process.exit(2);
 }
 const listing = flags.includes('--list');
