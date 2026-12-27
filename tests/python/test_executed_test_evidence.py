@@ -24,8 +24,8 @@ class ExecutedTestEvidenceTests(unittest.TestCase):
 
     def test_explicit_bindings_match_sources(self):
         result = self.validate()
-        self.assertEqual(result["requirements"], 41)
-        self.assertEqual(result["bindings"], 43)
+        self.assertEqual(result["requirements"], 51)
+        self.assertEqual(result["bindings"], 53)
 
     def test_missing_execution_and_changed_source_links_fail_closed(self):
         saved = copy.deepcopy(self.receipt)
@@ -37,6 +37,18 @@ class ExecutedTestEvidenceTests(unittest.TestCase):
         self.receipt = saved
         self.mapping["rows"][0]["caller"]["line"] += 1
         with self.assertRaisesRegex(ValueError, "EVIDENCE_TRACE_LINK"):
+            self.validate()
+
+    def test_new_scoped_binding_rejects_changed_deliverable_and_missing_run(self):
+        row = next(r for r in self.mapping["rows"] if r["id"] == "QBE-004")
+        original = row["deliverable"]
+        row["deliverable"] = "Unreviewed replacement"
+        with self.assertRaisesRegex(ValueError, "EVIDENCE_REQUIREMENT"):
+            self.validate()
+        row["deliverable"] = original
+        report = next(r for r in self.receipt["reports"] if r["file"] == row["test"]["path"])
+        report["names"].remove(row["test"]["name"])
+        with self.assertRaisesRegex(ValueError, "EVIDENCE_TEST_NOT_EXECUTED"):
             self.validate()
 
     def test_duplicate_and_missing_bindings_fail_closed(self):

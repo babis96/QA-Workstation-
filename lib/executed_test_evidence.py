@@ -4,7 +4,7 @@ import json
 import re
 from pathlib import Path
 
-EXPECTED_IDS = set("""APQA-003 APQA-004 APQA-005 APQA-007 APQA-014 APQA-015 ECJA-005 ECJA-013 ECJA-015 ECJA-017 QBE-005 QBE-010 QBE-015 QBE-016 QBE-019 QBE-050 QBE-051 QBE-052 QBE-054 QBE-055 QBE-058 QBE-068 QBE-069 QBE-070 RIE-005 RIE-006 RIE-014 RIE-021 RIE-023 RIE-026 RIE-027 RIE-032 RIE-033 RIE-036 UEA-005 UEA-008 UEA-011 UEA-014 UEA-019 UEA-021 UEA-037""".split())
+EXPECTED_IDS = set("""APQA-003 APQA-004 APQA-005 APQA-007 APQA-014 APQA-015 ECJA-005 ECJA-013 ECJA-015 ECJA-017 QBE-005 QBE-010 QBE-015 QBE-016 QBE-019 QBE-050 QBE-051 QBE-052 QBE-054 QBE-055 QBE-058 QBE-068 QBE-069 QBE-070 RIE-005 RIE-006 RIE-014 RIE-021 RIE-023 RIE-026 RIE-027 RIE-032 RIE-033 RIE-036 UEA-005 UEA-008 UEA-011 UEA-014 UEA-019 UEA-021 UEA-037 QBE-004 UEA-018 ECJA-011 RIE-016 UEA-034 RIE-029 RIE-037 APQA-001 APQA-013 QBE-035""".split())
 TEST_HEAD = re.compile(r"^[ \t]*test\((['\"])([^\r\n]*?)\1", re.M)
 
 
@@ -74,7 +74,7 @@ def validate_bindings(root, mapping, trace, requirements, manifest, receipt):
         heads = list(TEST_HEAD.finditer(test_source))
         require(heads and heads[-1].group(2) == test["name"], "EVIDENCE_TEST_NAME " + key)
 
-    require(ids == EXPECTED_IDS and len(seen) == 43, "EVIDENCE_BINDING_COVERAGE")
+    require(ids == EXPECTED_IDS and len(seen) == 53, "EVIDENCE_BINDING_COVERAGE")
     return {"requirements": len(ids), "bindings": len(seen), "scope": "local test evidence only"}
 
 

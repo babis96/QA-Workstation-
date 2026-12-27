@@ -689,6 +689,166 @@
         "name": "Phase B-D fixture flow binds quote, guarded execution and approved delivery to one scope"
       },
       "scope": "Local scope digest binding"
+    },
+    {
+      "id": "QBE-004",
+      "deliverable": "Define tenant data model and migration strategy",
+      "artifact": "lib/qbe-sqlite-recovery.cjs",
+      "symbol": "restoreInstance",
+      "caller": {
+        "path": "lib/qbe-recovery-drill.cjs",
+        "line": 93
+      },
+      "test": {
+        "path": "tests/sqlite-recovery.test.mjs",
+        "line": 24,
+        "name": "instance backup and migrated restore verify hash and exact tenant set without overwriting"
+      },
+      "scope": "v19 migration preserves two tenants and rejects mismatched tenant sets"
+    },
+    {
+      "id": "UEA-018",
+      "deliverable": "Rule registry",
+      "artifact": "lib/fixture-business-oracle.mjs",
+      "symbol": "validateFixtureOracle",
+      "caller": {
+        "path": "lib/phase-eh-service.mjs",
+        "line": 70
+      },
+      "test": {
+        "path": "tests/fixture-business-oracle.test.mjs",
+        "line": 7,
+        "name": "only pinned nonempty oracle contracts can authorize business assertions"
+      },
+      "scope": "Pinned local rule contract rejects unknown or changed expectations"
+    },
+    {
+      "id": "ECJA-011",
+      "deliverable": "Financial oracle",
+      "artifact": "lib/competitive-finance.mjs",
+      "symbol": "financialOracle",
+      "caller": {
+        "path": "scripts/competitive-financial-runner.mjs",
+        "line": 13
+      },
+      "test": {
+        "path": "tests/phase-eh.test.mjs",
+        "line": 177,
+        "name": "G-01 quantities and integer minor units preserve totals"
+      },
+      "scope": "Local integer-minor-unit totals and quantity validation"
+    },
+    {
+      "id": "RIE-016",
+      "deliverable": "Browser matrix",
+      "artifact": "lib/fixture-viewports.mjs",
+      "symbol": "fixtureIdentity",
+      "caller": {
+        "path": "lib/phase-eh-service.mjs",
+        "line": 243
+      },
+      "test": {
+        "path": "tests/fixture-viewports.test.mjs",
+        "line": 18,
+        "name": "viewport dimensions are bounded and uniquely identified"
+      },
+      "scope": "Distinct approved viewport identities and invalid dimensions"
+    },
+    {
+      "id": "UEA-034",
+      "deliverable": "Evidence integration",
+      "artifact": "lib/scoped-evidence.mjs",
+      "symbol": "verifyFixtureCapture",
+      "caller": {
+        "path": "lib/phase-eh-service.mjs",
+        "line": 437
+      },
+      "test": {
+        "path": "tests/scoped-evidence.test.mjs",
+        "line": 9,
+        "name": "captures bind scope, revision, case, browser, viewport, finding and bytes"
+      },
+      "scope": "Local capture verification binds scope, revision, browser and bytes"
+    },
+    {
+      "id": "RIE-029",
+      "deliverable": "Security QA",
+      "artifact": "dashboard/privacy-guard.mjs",
+      "symbol": "inspectExportPrivacy",
+      "caller": {
+        "path": "dashboard/report-contract.mjs",
+        "line": 28
+      },
+      "test": {
+        "path": "scripts/check-phase-b-d.integration.test.mjs",
+        "line": 49,
+        "name": "Phase D privacy inspection scans nested exports and permits explicit redaction markers"
+      },
+      "scope": "Nested export privacy checks reject synthetic secrets"
+    },
+    {
+      "id": "RIE-037",
+      "deliverable": "Retest report",
+      "artifact": "lib/competitive-retest.mjs",
+      "symbol": "compareFixtureFindings",
+      "caller": {
+        "path": "lib/phase-eh-service.mjs",
+        "line": 604
+      },
+      "test": {
+        "path": "tests/fixture-retest-chromium.test.mjs",
+        "line": 45,
+        "name": "fixture retest compares actual Chromium observations and leaves missing engines unverified"
+      },
+      "scope": "Local Chromium finding comparison keeps missing engines unverified"
+    },
+    {
+      "id": "APQA-001",
+      "deliverable": "Policy separation",
+      "artifact": "lib/fixture-resource-grants.mjs",
+      "symbol": "requireFixtureEnvironment",
+      "caller": {
+        "path": "lib/phase-eh-service.mjs",
+        "line": 127
+      },
+      "test": {
+        "path": "tests/fixture-resource-grants.test.mjs",
+        "line": 19,
+        "name": "exact resource grants bind purpose, method, origin, attempts and durable scope"
+      },
+      "scope": "Local fixture policy rejects staging and production environments"
+    },
+    {
+      "id": "APQA-013",
+      "deliverable": "API read policy",
+      "artifact": "lib/fixture-resource-grants.mjs",
+      "symbol": "createFixtureResourceAdmission",
+      "caller": {
+        "path": "lib/phase-eh-service.mjs",
+        "line": 136
+      },
+      "test": {
+        "path": "tests/fixture-resource-grants.test.mjs",
+        "line": 21,
+        "name": "exact resource grants bind purpose, method, origin, attempts and durable scope"
+      },
+      "scope": "Local API grants constrain method, origin, scope and attempts"
+    },
+    {
+      "id": "QBE-035",
+      "deliverable": "Quote generation with scope and price version",
+      "artifact": "lib/qbe-product-contract.cjs",
+      "symbol": "draftQuote",
+      "caller": {
+        "path": "lib/qbe-intake.cjs",
+        "line": 31
+      },
+      "test": {
+        "path": "scripts/check-phase-b-d.integration.test.mjs",
+        "line": 61,
+        "name": "Phase B-D fixture flow binds quote, guarded execution and approved delivery to one scope"
+      },
+      "scope": "Pinned local quote construction keeps sales disabled"
     }
   ]
 }
