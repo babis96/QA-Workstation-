@@ -143,7 +143,11 @@
       "requiredNames": [
         "coverage distinguishes called symbols from loaded modules and unrelated files",
         "coverage observes actual Node calls without treating unused functions as executed",
-        "coverage groups bind each row to its exact named test"
+        "coverage groups bind each row to its exact named test",
+        "output coverage rejects missing duplicate and unobserved reviewed paths",
+        "output coverage replay rejects a changed report or receipt",
+        "behavior witnesses reject module loading in place of a call or entrypoint",
+        "entry witness records actual Node entrypoints and forwards only audit context"
       ]
     },
     {
@@ -181,6 +185,36 @@
         "signed PDF export checks the actual document before publishing",
         "signed clipboard values are restricted to reviewed status and retest forms",
         "private artifact CLI requires separate private trust and never prints input data"
+      ]
+    },
+    {
+      "file": "tests/ecja-financial-mutation-boundaries.test.mjs",
+      "requiredNames": [
+        "every local financial contract accepts its real HTTP HTML and API bytes",
+        "every local financial contract rejects altered amounts independently in HTML and API",
+        "every local financial contract rejects a changed API revision and foreign session"
+      ]
+    },
+    {
+      "file": "tests/ecja-api-sandbox-boundaries.test.mjs",
+      "requiredNames": [
+        "local API contracts detect real HTTP status schema and latency faults",
+        "local gateway refuses a redirect before any request reaches the other origin",
+        "sandbox payment success decline cancellation replay and amount bind to durable state"
+      ]
+    },
+    {
+      "file": "tests/implementation-trace.test.mjs",
+      "requiredNames": [
+        "trace retains existing test bindings when additional callers are added"
+      ]
+    },
+    {
+      "file": "tests/private-export-transaction.test.mjs",
+      "requiredNames": [
+        "private export recovers real SIGKILL at each publication phase",
+        "private export preserves existing destinations and rejects unsafe recovery entries",
+        "private export refuses shared roots unsafe names and redirected directories"
       ]
     }
   ]

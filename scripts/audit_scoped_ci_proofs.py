@@ -5,9 +5,12 @@ import hashlib
 import json
 import re
 import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from lib.output_ci_proof import CHECKPOINT as OUTPUT_CHECKPOINT, WITNESSES, validate_output_proof
 IDS = {"FIX-003-05", "FIX-003-06", "FIX-003-07", "FIX-003-09"}
 SCOPED_IDS = {"FIX-003-01", "FIX-003-08"}
 EXTENDED_IDS = {"FIX-002-04", "FIX-005-02", "FIX-007-29"}
@@ -153,7 +156,16 @@ def validate(root, document, manifest_bytes, evidence, require_commit=False):
                     "PROOF_TEST_NOT_MANDATORY " + key)
         if key in EXTENDED_IDS:
             require_extended_coverage(key, proof, files)
-    return {"checkpoints": 0 if pending else len(proofs), "pendingRetest": len(proofs) if pending else 0,
+    output_proof = document.get("outputProof")
+    if output_proof is not None:
+        require(not pending, "OUTPUT_PROOF_RETEST_PENDING")
+        review_bytes = git(root, "show", ci["sourceTree"] + ":config/legacy-output-review.json")
+        witness_bytes = git(root, "show", ci["sourceTree"] + ":" + WITNESSES)
+        validate_output_proof(output_proof, ci, files, review_bytes, evidence, witness_bytes)
+        require((root / output_proof["evidence"]).is_file(), "OUTPUT_PROOF_EVIDENCE_MISSING")
+    else:
+        require(OUTPUT_CHECKPOINT not in evidence["verified"], "OUTPUT_PROOF_MISSING")
+    return {"checkpoints": 0 if pending else len(proofs) + int(output_proof is not None), "pendingRetest": len(proofs) if pending else 0,
             "sourceFiles": len(files), "commitVerified": commit_tree is not None}
 
 

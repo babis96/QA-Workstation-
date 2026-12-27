@@ -34,6 +34,11 @@
     }
   ],
   "files": {
+    "config/legacy-output-witnesses.json": {
+      "sha256": "a122e0939c46d736f04996322ef270e3cd77dd48f2255ccfcdab80b5e197b2a0",
+      "exports": [],
+      "links": {}
+    },
     "config/phase-eh-baseline.json": {
       "sha256": "3f0be58cc9b6206076e38b5d916af2693b4cfcdbfb4a07c35d0de78ab2a8ebbc",
       "exports": [],
@@ -50,12 +55,12 @@
       "links": {}
     },
     "config/product-scoped-ci-proofs.json": {
-      "sha256": "98043b67f716540c0d323506ab59450087613c64729bbdfb00b53c2d74c5a91b",
+      "sha256": "609afa7e0bbb93d0ea242da502e14be094a6eeaf6fef16b96e29958f7008d326",
       "exports": [],
       "links": {}
     },
     "config/product-scoped-gates.json": {
-      "sha256": "90bd8701743a0782722f78d902445cb94d41b23b859d0768349ecfeb8a1a3859",
+      "sha256": "461431436d8cfd91f8bedb18d7a0c6b93c49d305e5cbef49ce8d8027c260654d",
       "exports": [],
       "links": {}
     },
@@ -102,6 +107,30 @@
             {
               "path": "scripts/test-premium-v4.mjs",
               "line": 97
+            },
+            {
+              "path": "scripts/test-premium-v4.mjs",
+              "line": 112
+            },
+            {
+              "path": "scripts/test-premium-v4.mjs",
+              "line": 119
+            },
+            {
+              "path": "scripts/test-premium-v4.mjs",
+              "line": 127
+            },
+            {
+              "path": "scripts/test-premium-v4.mjs",
+              "line": 135
+            },
+            {
+              "path": "scripts/test-premium-v4.mjs",
+              "line": 155
+            },
+            {
+              "path": "scripts/test-premium-v4.mjs",
+              "line": 174
             }
           ],
           "testCandidates": [
@@ -152,6 +181,14 @@
             {
               "path": "dashboard/server.mjs",
               "line": 398
+            },
+            {
+              "path": "lib/client-artifact-privacy.mjs",
+              "line": 14
+            },
+            {
+              "path": "lib/phase-eh-export-audit.mjs",
+              "line": 53
             }
           ],
           "testCandidates": [
@@ -210,6 +247,90 @@
             {
               "path": "dashboard/server.mjs",
               "line": 133
+            },
+            {
+              "path": "dashboard/server.mjs",
+              "line": 140
+            },
+            {
+              "path": "dashboard/server.mjs",
+              "line": 178
+            },
+            {
+              "path": "dashboard/server.mjs",
+              "line": 234
+            },
+            {
+              "path": "dashboard/server.mjs",
+              "line": 246
+            },
+            {
+              "path": "dashboard/server.mjs",
+              "line": 263
+            },
+            {
+              "path": "dashboard/server.mjs",
+              "line": 286
+            },
+            {
+              "path": "dashboard/server.mjs",
+              "line": 302
+            },
+            {
+              "path": "dashboard/server.mjs",
+              "line": 329
+            },
+            {
+              "path": "dashboard/server.mjs",
+              "line": 339
+            },
+            {
+              "path": "dashboard/server.mjs",
+              "line": 351
+            },
+            {
+              "path": "dashboard/server.mjs",
+              "line": 359
+            },
+            {
+              "path": "dashboard/server.mjs",
+              "line": 375
+            },
+            {
+              "path": "dashboard/server.mjs",
+              "line": 379
+            },
+            {
+              "path": "lib/dashboard-client-records.mjs",
+              "line": 12
+            },
+            {
+              "path": "lib/dashboard-client-records.mjs",
+              "line": 118
+            },
+            {
+              "path": "scripts/init-visual-baseline.mjs",
+              "line": 20
+            },
+            {
+              "path": "scripts/intake-client.mjs",
+              "line": 43
+            },
+            {
+              "path": "scripts/qa-hub.mjs",
+              "line": 84
+            },
+            {
+              "path": "scripts/record-manual-qa.mjs",
+              "line": 24
+            },
+            {
+              "path": "scripts/run-scheduler.mjs",
+              "line": 27
+            },
+            {
+              "path": "scripts/test-plans.mjs",
+              "line": 10
             }
           ],
           "testCandidates": []
@@ -308,6 +429,14 @@
             {
               "path": "scripts/qa-hub.mjs",
               "line": 99
+            },
+            {
+              "path": "scripts/qa-hub.mjs",
+              "line": 122
+            },
+            {
+              "path": "scripts/shop-proof.mjs",
+              "line": 158
             }
           ],
           "testCandidates": [
@@ -330,6 +459,11 @@
               "path": "tests/qa-hub-private.test.mjs",
               "line": 78,
               "name": "hub confines drafts, reports and previews to private storage"
+            },
+            {
+              "path": "tests/qbe-client-summary-fields.test.mjs",
+              "line": 65,
+              "name": "private dashboard rejects unknown fields in a completed stored report"
             }
           ]
         },
@@ -383,6 +517,11 @@
       "exports": [],
       "links": {}
     },
+    "docs/ecja-local-mutation-boundaries.md": {
+      "sha256": "fd643376ae17377409e81f76de4135da4eb3807bd60e3cb78fe6e2c16256a9f9",
+      "exports": [],
+      "links": {}
+    },
     "docs/ecja-local-safety-cases.md": {
       "sha256": "9a753b93d76a25d490101f7fe2d65cea2cb8226c18de1c04e2fd772f9649e31f",
       "exports": [],
@@ -430,6 +569,11 @@
     },
     "docs/private-client-reports.md": {
       "sha256": "8571106f8605d5afd11a72d17cc92934cb142ae75ab6c67ea7d3504bf54cda01",
+      "exports": [],
+      "links": {}
+    },
+    "docs/private-export-recovery.md": {
+      "sha256": "f49297be419480432aafbe244a2551bc5a8c332d91daaba4238a242cf58be478",
       "exports": [],
       "links": {}
     },
@@ -599,6 +743,14 @@
             {
               "path": "scripts/discover-site.mjs",
               "line": 112
+            },
+            {
+              "path": "scripts/discover-site.mjs",
+              "line": 139
+            },
+            {
+              "path": "scripts/discover-site.mjs",
+              "line": 193
             }
           ],
           "testCandidates": [
@@ -1201,6 +1353,14 @@
             {
               "path": "lib/phase-eh-service.mjs",
               "line": 216
+            },
+            {
+              "path": "lib/phase-eh-service.mjs",
+              "line": 608
+            },
+            {
+              "path": "lib/signed-fixture-staging.mjs",
+              "line": 18
             }
           ],
           "testCandidates": [
@@ -1452,6 +1612,22 @@
             {
               "path": "lib/phase-eh-service.mjs",
               "line": 176
+            },
+            {
+              "path": "lib/phase-eh-service.mjs",
+              "line": 214
+            },
+            {
+              "path": "lib/phase-eh-service.mjs",
+              "line": 425
+            },
+            {
+              "path": "lib/phase-eh-service.mjs",
+              "line": 591
+            },
+            {
+              "path": "scripts/phase-eh-live.mjs",
+              "line": 38
             }
           ],
           "testCandidates": [
@@ -1524,7 +1700,7 @@
       "links": {}
     },
     "lib/legacy-private-output.mjs": {
-      "sha256": "3e9b559e71378cc0203874fc0e7f8f7182ee706d3bf73270517d90ff3f17ec60",
+      "sha256": "7d881d32defb3ee504cc2a94db7abe29b342b61e1df67468c1029d40fef7d42a",
       "exports": [
         "requirePrivateOutputDirectory",
         "writePrivateBundle",
@@ -1601,11 +1777,18 @@
       "links": {}
     },
     "lib/output-execution-coverage.cjs": {
-      "sha256": "c538942f4695048b80e7046068672de37829fa033c108912eb3b364f57f65a6c",
+      "sha256": "c5385b24362e1773eab8eb86cd0b2b6f62721139c7a5ddd69ca736a02c3ad0b0",
       "exports": [
         "classifyOutputCoverage",
-        "groupOutputTests"
+        "groupOutputTests",
+        "requireObservedOutputs",
+        "requirePinnedOutputReport"
       ],
+      "links": {}
+    },
+    "lib/output_ci_proof.py": {
+      "sha256": "f6c0fd748d37077df1651986844946212f7604b578af85cd8436b5d5c32aecac",
+      "exports": [],
       "links": {}
     },
     "lib/phase-eh-discovery.mjs": {
@@ -1730,7 +1913,7 @@
       }
     },
     "lib/phase-eh-export-audit.mjs": {
-      "sha256": "e91ebf75df78c52aae4d58681d308414a6b413ed1e34b7450a0485a49054615e",
+      "sha256": "e8110fd9bf3191ccd2d78e68de1fb53d9bc2c295ca2b4d372e9cbbc89b3a8188",
       "exports": [
         "assertPublicMetadata",
         "checkExportInventory",
@@ -1859,6 +2042,46 @@
               "path": "tests/fixture-live-progress.test.mjs",
               "line": 156,
               "name": "a confirmed product failure is recorded in live progress"
+            },
+            {
+              "path": "tests/fixture-policy-binding.test.mjs",
+              "line": 37,
+              "name": "fixture approval binds the database scope target and exact reservation policy"
+            },
+            {
+              "path": "tests/fixture-retest-chromium.test.mjs",
+              "line": 32,
+              "name": "fixture retest compares actual Chromium observations and leaves missing engines unverified"
+            },
+            {
+              "path": "tests/fixture-rule-confirmation.test.mjs",
+              "line": 57,
+              "name": "each versioned business rule requires an explicit matching confirmation"
+            },
+            {
+              "path": "tests/fixture-selector-preflight.test.mjs",
+              "line": 32,
+              "name": "preflight checks actual selectors and blocks ambiguous activation"
+            },
+            {
+              "path": "tests/phase-eh-browser.test.mjs",
+              "line": 139,
+              "name": "F-08 ten controlled storefronts are discovered without per-shop code changes"
+            },
+            {
+              "path": "tests/phase-eh-browser.test.mjs",
+              "line": 188,
+              "name": "H-03 Chromium Firefox and WebKit execute scoped UI and API checks"
+            },
+            {
+              "path": "tests/phase-eh-browser.test.mjs",
+              "line": 343,
+              "name": "H-07 private delivery publishes atomically and completes 20 synthetic orders"
+            },
+            {
+              "path": "tests/premium-financial-report.test.mjs",
+              "line": 49,
+              "name": "fixture observations retain separate expected and observed monetary contexts"
             }
           ]
         },
@@ -1884,6 +2107,31 @@
               "path": "tests/fixture-live-progress.test.mjs",
               "line": 147,
               "name": "a confirmed product failure is recorded in live progress"
+            },
+            {
+              "path": "tests/fixture-policy-binding.test.mjs",
+              "line": 33,
+              "name": "fixture approval binds the database scope target and exact reservation policy"
+            },
+            {
+              "path": "tests/fixture-retest-chromium.test.mjs",
+              "line": 29,
+              "name": "fixture retest compares actual Chromium observations and leaves missing engines unverified"
+            },
+            {
+              "path": "tests/fixture-rule-confirmation.test.mjs",
+              "line": 29,
+              "name": "each versioned business rule requires an explicit matching confirmation"
+            },
+            {
+              "path": "tests/fixture-selector-preflight.test.mjs",
+              "line": 27,
+              "name": "preflight checks actual selectors and blocks ambiguous activation"
+            },
+            {
+              "path": "tests/premium-financial-report.test.mjs",
+              "line": 47,
+              "name": "fixture observations retain separate expected and observed monetary contexts"
             }
           ]
         },
@@ -2004,6 +2252,16 @@
               "path": "tests/phase-eh-browser.test.mjs",
               "line": 205,
               "name": "H-05 bilingual PDF and screenshot package is staged privately"
+            },
+            {
+              "path": "tests/phase-eh-browser.test.mjs",
+              "line": 350,
+              "name": "H-07 private delivery publishes atomically and completes 20 synthetic orders"
+            },
+            {
+              "path": "tests/qbe-evidence-rendering.test.mjs",
+              "line": 40,
+              "name": "unbound fixture audits are rejected and bilingual reports render real PDFs"
             }
           ]
         }
@@ -2076,6 +2334,10 @@
             {
               "path": "scripts/client-report.mjs",
               "line": 26
+            },
+            {
+              "path": "triage.mjs",
+              "line": 36
             }
           ],
           "testCandidates": [
@@ -2108,6 +2370,18 @@
             {
               "path": "scripts/compare-runs.mjs",
               "line": 31
+            },
+            {
+              "path": "scripts/compare-runs.mjs",
+              "line": 32
+            },
+            {
+              "path": "scripts/compare-runs.mjs",
+              "line": 67
+            },
+            {
+              "path": "triage.mjs",
+              "line": 28
             }
           ],
           "testCandidates": [
@@ -2168,6 +2442,14 @@
       "sha256": "2d81f10162ff2ef6e2d548c6a9dcd016278edb0cb9d294ddb1de1b52c72acd1c",
       "exports": [
         "withPrivateComparisonState"
+      ],
+      "links": {}
+    },
+    "lib/private-export-transaction.mjs": {
+      "sha256": "83946267ddb79e002e5135d1bd2bcf2383fddad8fc23c5e1d3bb717702969c6f",
+      "exports": [
+        "publishPrivateBytes",
+        "recoverPrivateExports"
       ],
       "links": {}
     },
@@ -2246,7 +2528,7 @@
       "links": {}
     },
     "lib/product-implementation-trace.mjs": {
-      "sha256": "5f371ac5933661140292475e4c7dd2b26bf4cec26ea10806f1aa7f1685b399ce",
+      "sha256": "0495dc222fa66fc8b2c83692d556baa748863a56f181b8b11ccc258bf67f78ac",
       "exports": [
         "buildImplementationTrace",
         "traceSourcePaths"
@@ -2343,6 +2625,11 @@
               "path": "tests/qa-result-model.test.cjs",
               "line": 89,
               "name": "legacy view rejects altered retry summaries and preserves expected failures"
+            },
+            {
+              "path": "tests/result-model-rendering.test.mjs",
+              "line": 44,
+              "name": "legacy dashboard and bilingual PDF retain the same result model and manual scope"
             }
           ]
         },
@@ -2392,6 +2679,14 @@
             {
               "path": "lib/legacy-result-model.cjs",
               "line": 38
+            },
+            {
+              "path": "lib/manual-result-model.cjs",
+              "line": 30
+            },
+            {
+              "path": "lib/manual-result-model.cjs",
+              "line": 32
             }
           ],
           "testCandidates": []
@@ -2423,6 +2718,42 @@
             {
               "path": "lib/phase-eh-service.mjs",
               "line": 218
+            },
+            {
+              "path": "lib/phase-eh-service.mjs",
+              "line": 429
+            },
+            {
+              "path": "lib/phase-eh-service.mjs",
+              "line": 498
+            },
+            {
+              "path": "lib/phase-eh-service.mjs",
+              "line": 591
+            },
+            {
+              "path": "lib/phase-eh-service.mjs",
+              "line": 608
+            },
+            {
+              "path": "lib/private-render-stage.mjs",
+              "line": 44
+            },
+            {
+              "path": "lib/qbe-recurring.cjs",
+              "line": 6
+            },
+            {
+              "path": "lib/signed-fixture-package.mjs",
+              "line": 41
+            },
+            {
+              "path": "lib/signed-fixture-staging.mjs",
+              "line": 20
+            },
+            {
+              "path": "scripts/client-report.mjs",
+              "line": 19
             }
           ],
           "testCandidates": [
@@ -2460,6 +2791,30 @@
             {
               "path": "lib/private-fixture-export.mjs",
               "line": 81
+            },
+            {
+              "path": "lib/private-fixture-export.mjs",
+              "line": 93
+            },
+            {
+              "path": "lib/signed-fixture-package.mjs",
+              "line": 21
+            },
+            {
+              "path": "lib/signed-fixture-package.mjs",
+              "line": 60
+            },
+            {
+              "path": "lib/signed-fixture-staging.mjs",
+              "line": 27
+            },
+            {
+              "path": "lib/signed-fixture-staging.mjs",
+              "line": 38
+            },
+            {
+              "path": "scripts/client-report.mjs",
+              "line": 170
             }
           ],
           "testCandidates": [
@@ -2482,6 +2837,21 @@
               "path": "tests/publication-recovery.test.mjs",
               "line": 88,
               "name": "parallel publication has one winner and recovery rejects tampered or ambiguous folders"
+            },
+            {
+              "path": "tests/qbe-evidence-provenance.test.cjs",
+              "line": 50,
+              "name": "exported capture bytes are checked against finding scope and provenance"
+            },
+            {
+              "path": "tests/qbe-evidence-provenance.test.cjs",
+              "line": 73,
+              "name": "receipt scope identity fingerprint and capture metadata changes fail closed"
+            },
+            {
+              "path": "tests/qbe-evidence-provenance.test.cjs",
+              "line": 83,
+              "name": "replacing image and its file checksum cannot bypass capture provenance"
             }
           ]
         },
@@ -2590,6 +2960,94 @@
             {
               "path": "lib/fixture-visual-capture.mjs",
               "line": 8
+            },
+            {
+              "path": "lib/phase-eh-discovery.mjs",
+              "line": 13
+            },
+            {
+              "path": "lib/phase-eh-discovery.mjs",
+              "line": 57
+            },
+            {
+              "path": "lib/phase-eh-discovery.mjs",
+              "line": 82
+            },
+            {
+              "path": "lib/phase-eh-service.mjs",
+              "line": 108
+            },
+            {
+              "path": "lib/phase-eh-service.mjs",
+              "line": 148
+            },
+            {
+              "path": "lib/phase-eh-service.mjs",
+              "line": 151
+            },
+            {
+              "path": "lib/phase-eh-service.mjs",
+              "line": 210
+            },
+            {
+              "path": "lib/phase-eh-service.mjs",
+              "line": 246
+            },
+            {
+              "path": "lib/phase-eh-service.mjs",
+              "line": 592
+            },
+            {
+              "path": "lib/qa-environment-boundary.mjs",
+              "line": 20
+            },
+            {
+              "path": "lib/qbe-reserved-runner.mjs",
+              "line": 10
+            },
+            {
+              "path": "lib/qbe-reserved-runner.mjs",
+              "line": 33
+            },
+            {
+              "path": "lib/qbe-reserved-runner.mjs",
+              "line": 60
+            },
+            {
+              "path": "scripts/discover-site.mjs",
+              "line": 34
+            },
+            {
+              "path": "scripts/discover-site.mjs",
+              "line": 117
+            },
+            {
+              "path": "scripts/pilot-run.mjs",
+              "line": 37
+            },
+            {
+              "path": "scripts/preflight.mjs",
+              "line": 8
+            },
+            {
+              "path": "scripts/qbe-execute-fixture.mjs",
+              "line": 9
+            },
+            {
+              "path": "scripts/run-api-contracts.mjs",
+              "line": 33
+            },
+            {
+              "path": "scripts/run-api-contracts.mjs",
+              "line": 94
+            },
+            {
+              "path": "scripts/run-client-audit.mjs",
+              "line": 19
+            },
+            {
+              "path": "scripts/run-client-audit.mjs",
+              "line": 29
             }
           ],
           "testCandidates": [
@@ -2632,6 +3090,11 @@
           ],
           "testCandidates": [
             {
+              "path": "tests/ecja-api-sandbox-boundaries.test.mjs",
+              "line": 52,
+              "name": "local gateway refuses a redirect before any request reaches the other origin"
+            },
+            {
               "path": "tests/ecja-batches.test.mjs",
               "line": 35,
               "name": "batch budget is scoped and shared by guarded browser contexts"
@@ -2650,6 +3113,11 @@
               "path": "tests/shared-browser-budget.test.mjs",
               "line": 27,
               "name": "revocation and elapsed time block requests before fetch"
+            },
+            {
+              "path": "tests/shared-browser-budget.test.mjs",
+              "line": 35,
+              "name": "page budget counts navigation across browsers and stops midway without another fetch"
             }
           ]
         }
@@ -2915,6 +3383,326 @@
             {
               "path": "lib/competitive-exploratory-evidence.mjs",
               "line": 14
+            },
+            {
+              "path": "lib/competitive-exploratory-evidence.mjs",
+              "line": 23
+            },
+            {
+              "path": "lib/competitive-exploratory-store.mjs",
+              "line": 17
+            },
+            {
+              "path": "lib/competitive-onboarding-store.mjs",
+              "line": 21
+            },
+            {
+              "path": "lib/competitive-onboarding-store.mjs",
+              "line": 77
+            },
+            {
+              "path": "lib/competitive-onboarding-store.mjs",
+              "line": 83
+            },
+            {
+              "path": "lib/competitive-onboarding-store.mjs",
+              "line": 97
+            },
+            {
+              "path": "lib/competitive-onboarding-store.mjs",
+              "line": 118
+            },
+            {
+              "path": "lib/dashboard-client-records.mjs",
+              "line": 13
+            },
+            {
+              "path": "lib/dashboard-client-records.mjs",
+              "line": 17
+            },
+            {
+              "path": "lib/evidence.cjs",
+              "line": 27
+            },
+            {
+              "path": "lib/evidence.cjs",
+              "line": 29
+            },
+            {
+              "path": "lib/evidence.cjs",
+              "line": 40
+            },
+            {
+              "path": "lib/evidence.cjs",
+              "line": 44
+            },
+            {
+              "path": "lib/evidence.cjs",
+              "line": 68
+            },
+            {
+              "path": "lib/evidence.cjs",
+              "line": 76
+            },
+            {
+              "path": "lib/legacy-gate-output.mjs",
+              "line": 14
+            },
+            {
+              "path": "lib/legacy-private-output.mjs",
+              "line": 12
+            },
+            {
+              "path": "lib/legacy-private-output.mjs",
+              "line": 13
+            },
+            {
+              "path": "lib/legacy-private-output.mjs",
+              "line": 79
+            },
+            {
+              "path": "lib/legacy-private-output.mjs",
+              "line": 101
+            },
+            {
+              "path": "lib/legacy-private-output.mjs",
+              "line": 129
+            },
+            {
+              "path": "lib/phase-eh-service.mjs",
+              "line": 465
+            },
+            {
+              "path": "lib/phase-eh-service.mjs",
+              "line": 531
+            },
+            {
+              "path": "lib/phase-eh-service.mjs",
+              "line": 547
+            },
+            {
+              "path": "lib/phase-eh-service.mjs",
+              "line": 564
+            },
+            {
+              "path": "lib/phase-eh-service.mjs",
+              "line": 584
+            },
+            {
+              "path": "lib/private-artifact-files.mjs",
+              "line": 11
+            },
+            {
+              "path": "lib/private-artifact-files.mjs",
+              "line": 16
+            },
+            {
+              "path": "lib/private-artifact-files.mjs",
+              "line": 44
+            },
+            {
+              "path": "lib/private-client-reports.mjs",
+              "line": 14
+            },
+            {
+              "path": "lib/private-client-reports.mjs",
+              "line": 19
+            },
+            {
+              "path": "lib/private-client-reports.mjs",
+              "line": 45
+            },
+            {
+              "path": "lib/private-export-transaction.mjs",
+              "line": 15
+            },
+            {
+              "path": "lib/private-record-store.mjs",
+              "line": 8
+            },
+            {
+              "path": "lib/private-record-store.mjs",
+              "line": 27
+            },
+            {
+              "path": "lib/private-record-store.mjs",
+              "line": 28
+            },
+            {
+              "path": "lib/private-render-stage.mjs",
+              "line": 15
+            },
+            {
+              "path": "lib/private-render-stage.mjs",
+              "line": 17
+            },
+            {
+              "path": "lib/private-render-stage.mjs",
+              "line": 21
+            },
+            {
+              "path": "lib/private-render-stage.mjs",
+              "line": 93
+            },
+            {
+              "path": "lib/private-render-stage.mjs",
+              "line": 98
+            },
+            {
+              "path": "lib/private-visual-evidence.mjs",
+              "line": 34
+            },
+            {
+              "path": "lib/product-gate-output.mjs",
+              "line": 11
+            },
+            {
+              "path": "lib/qbe-delivery.cjs",
+              "line": 9
+            },
+            {
+              "path": "lib/qbe-delivery.cjs",
+              "line": 10
+            },
+            {
+              "path": "lib/qbe-private-evidence.cjs",
+              "line": 7
+            },
+            {
+              "path": "lib/qbe-sqlite-recovery.cjs",
+              "line": 17
+            },
+            {
+              "path": "lib/qbe-sqlite-recovery.cjs",
+              "line": 44
+            },
+            {
+              "path": "lib/qbe-sqlite-recovery.cjs",
+              "line": 50
+            },
+            {
+              "path": "lib/qbe-sqlite-recovery.cjs",
+              "line": 66
+            },
+            {
+              "path": "lib/qbe-store.cjs",
+              "line": 9
+            },
+            {
+              "path": "lib/qbe-store.cjs",
+              "line": 16
+            },
+            {
+              "path": "lib/signed-fixture-staging.mjs",
+              "line": 22
+            },
+            {
+              "path": "scripts/attest-store-build.mjs",
+              "line": 14
+            },
+            {
+              "path": "scripts/audit-intake-history.mjs",
+              "line": 11
+            },
+            {
+              "path": "scripts/client-report.mjs",
+              "line": 17
+            },
+            {
+              "path": "scripts/client-report.mjs",
+              "line": 18
+            },
+            {
+              "path": "scripts/client-report.mjs",
+              "line": 19
+            },
+            {
+              "path": "scripts/client-report.mjs",
+              "line": 21
+            },
+            {
+              "path": "scripts/client-report.mjs",
+              "line": 23
+            },
+            {
+              "path": "scripts/client-report.mjs",
+              "line": 38
+            },
+            {
+              "path": "scripts/client-report.mjs",
+              "line": 53
+            },
+            {
+              "path": "scripts/client-report.mjs",
+              "line": 89
+            },
+            {
+              "path": "scripts/client-report.mjs",
+              "line": 97
+            },
+            {
+              "path": "scripts/client-report.mjs",
+              "line": 101
+            },
+            {
+              "path": "scripts/client-report.mjs",
+              "line": 110
+            },
+            {
+              "path": "scripts/client-report.mjs",
+              "line": 119
+            },
+            {
+              "path": "scripts/client-report.mjs",
+              "line": 128
+            },
+            {
+              "path": "scripts/client-report.mjs",
+              "line": 137
+            },
+            {
+              "path": "scripts/client-report.mjs",
+              "line": 143
+            },
+            {
+              "path": "scripts/init-visual-baseline.mjs",
+              "line": 17
+            },
+            {
+              "path": "scripts/intake-client.mjs",
+              "line": 58
+            },
+            {
+              "path": "scripts/new-engagement.mjs",
+              "line": 18
+            },
+            {
+              "path": "scripts/phase-eh-live.mjs",
+              "line": 16
+            },
+            {
+              "path": "scripts/phase-eh-live.mjs",
+              "line": 23
+            },
+            {
+              "path": "scripts/qa-work-time.mjs",
+              "line": 9
+            },
+            {
+              "path": "scripts/qbe-execute-fixture.mjs",
+              "line": 17
+            },
+            {
+              "path": "scripts/qbe-intake-serve.cjs",
+              "line": 14
+            },
+            {
+              "path": "scripts/qbe-intake-serve.cjs",
+              "line": 37
+            },
+            {
+              "path": "scripts/run-scheduler.mjs",
+              "line": 68
             }
           ],
           "testCandidates": []
@@ -2936,6 +3724,10 @@
             {
               "path": "scripts/export-signed-trace-summary.mjs",
               "line": 19
+            },
+            {
+              "path": "scripts/verify-signed-fixture-package.mjs",
+              "line": 17
             }
           ],
           "testCandidates": []
@@ -3032,6 +3824,26 @@
             {
               "path": "lib/qbe-selector-verification.mjs",
               "line": 6
+            },
+            {
+              "path": "scripts/init-visual-baseline.mjs",
+              "line": 30
+            },
+            {
+              "path": "scripts/run-api-contracts.mjs",
+              "line": 154
+            },
+            {
+              "path": "scripts/run-client-audit.mjs",
+              "line": 21
+            },
+            {
+              "path": "scripts/run-hygiene-check.mjs",
+              "line": 6
+            },
+            {
+              "path": "scripts/run-perf-budget.mjs",
+              "line": 92
             }
           ],
           "testCandidates": [
@@ -3054,6 +3866,21 @@
               "path": "tests/fixture-policy-binding.test.mjs",
               "line": 57,
               "name": "a changed reservation policy blocks the running transport before fetch"
+            },
+            {
+              "path": "tests/fixture-stop-monitor.test.mjs",
+              "line": 81,
+              "name": "a stop and resume in another process aborts an in-flight HTTP response"
+            },
+            {
+              "path": "tests/fixture-stop-monitor.test.mjs",
+              "line": 95,
+              "name": "stopping during browser navigation closes the old context and prevents subsequent requests"
+            },
+            {
+              "path": "tests/phase-eh-browser.test.mjs",
+              "line": 158,
+              "name": "F-08 ten controlled storefronts are discovered without per-shop code changes"
             }
           ]
         }
@@ -3120,6 +3947,10 @@
             {
               "path": "lib/qbe-recovery-drill.cjs",
               "line": 97
+            },
+            {
+              "path": "scripts/qbe-sqlite-recovery.mjs",
+              "line": 7
             }
           ],
           "testCandidates": [
@@ -3157,6 +3988,38 @@
             {
               "path": "lib/qbe-reserved-runner.mjs",
               "line": 20
+            },
+            {
+              "path": "lib/qbe-sqlite-recovery.cjs",
+              "line": 74
+            },
+            {
+              "path": "scripts/client-report.mjs",
+              "line": 47
+            },
+            {
+              "path": "scripts/client-report.mjs",
+              "line": 64
+            },
+            {
+              "path": "scripts/phase-eh-live.mjs",
+              "line": 26
+            },
+            {
+              "path": "scripts/preflight.mjs",
+              "line": 16
+            },
+            {
+              "path": "scripts/qa-work-time.mjs",
+              "line": 20
+            },
+            {
+              "path": "scripts/qbe-execute-fixture.mjs",
+              "line": 14
+            },
+            {
+              "path": "scripts/qbe-intake-serve.cjs",
+              "line": 67
             }
           ],
           "testCandidates": [
@@ -3171,6 +4034,11 @@
               "name": "client audit and hygiene use the reserved scope and stop before additional requests"
             },
             {
+              "path": "tests/ecja-api-sandbox-boundaries.test.mjs",
+              "line": 71,
+              "name": "sandbox payment success decline cancellation replay and amount bind to durable state"
+            },
+            {
               "path": "tests/ecja-t013.test.mjs",
               "line": 19,
               "name": "T013 verifies title and EUR24, reports missing price and denies unapproved access"
@@ -3179,6 +4047,151 @@
               "path": "tests/fixture-activation-concurrency.test.mjs",
               "line": 26,
               "name": "concurrent CLI approval activates exactly once after preflight and exception resolution"
+            },
+            {
+              "path": "tests/fixture-audit-integrity.test.mjs",
+              "line": 15,
+              "name": "actual partial fixture audits reject changed observations and capture bytes"
+            },
+            {
+              "path": "tests/fixture-authorization.test.mjs",
+              "line": 10,
+              "name": "direct execution requires a stored, matching, non-revoked approval"
+            },
+            {
+              "path": "tests/fixture-hygiene-tls.test.mjs",
+              "line": 44,
+              "name": "TLS inspection is scoped, treats untrusted certificates as warnings and cancels handshakes"
+            },
+            {
+              "path": "tests/fixture-live-progress.test.mjs",
+              "line": 63,
+              "name": "live progress persists and stop revokes only the scoped execution"
+            },
+            {
+              "path": "tests/fixture-policy-binding.test.mjs",
+              "line": 43,
+              "name": "fixture approval binds the database scope target and exact reservation policy"
+            },
+            {
+              "path": "tests/fixture-resource-grants.test.mjs",
+              "line": 10,
+              "name": "exact resource grants bind purpose, method, origin, attempts and durable scope"
+            },
+            {
+              "path": "tests/fixture-retest-chromium.test.mjs",
+              "line": 15,
+              "name": "fixture retest compares actual Chromium observations and leaves missing engines unverified"
+            },
+            {
+              "path": "tests/fixture-retest-recovery.test.mjs",
+              "line": 100,
+              "name": "v22 migration preserves legacy claims and refuses to resume them"
+            },
+            {
+              "path": "tests/fixture-rule-confirmation.test.mjs",
+              "line": 17,
+              "name": "each versioned business rule requires an explicit matching confirmation"
+            },
+            {
+              "path": "tests/fixture-selector-preflight.test.mjs",
+              "line": 14,
+              "name": "preflight checks actual selectors and blocks ambiguous activation"
+            },
+            {
+              "path": "tests/fixture-stop-monitor.test.mjs",
+              "line": 53,
+              "name": "stop before claim blocks execution and a resumed store retains its generation"
+            },
+            {
+              "path": "tests/fixture-stop-monitor.test.mjs",
+              "line": 110,
+              "name": "a version 27 store migrates stop generation without losing its stop state"
+            },
+            {
+              "path": "tests/fixture-viewports.test.mjs",
+              "line": 25,
+              "name": "four approved viewports run in three browsers and unavailable engines remain visible"
+            },
+            {
+              "path": "tests/phase-eh.test.mjs",
+              "line": 162,
+              "name": "F-07 recovery excludes completed pages and bounds retry queue"
+            },
+            {
+              "path": "tests/premium-financial-report.test.mjs",
+              "line": 36,
+              "name": "fixture observations retain separate expected and observed monetary contexts"
+            },
+            {
+              "path": "tests/publication-recovery.test.mjs",
+              "line": 65,
+              "name": "parallel publication has one winner and recovery rejects tampered or ambiguous folders"
+            },
+            {
+              "path": "tests/qbe-cli-preflight-stop.test.mjs",
+              "line": 23,
+              "name": "direct fixture CLI refuses open review before any request"
+            },
+            {
+              "path": "tests/qbe-delivery-boundaries.test.cjs",
+              "line": 19,
+              "name": "v19 upgrade preserves receipts and requires intent for new deliveries"
+            },
+            {
+              "path": "tests/qbe-ecja-safety-cases.test.mjs",
+              "line": 126,
+              "name": "ECJA-T121 Cancellation prevents queued execution"
+            },
+            {
+              "path": "tests/qbe-intake-draft.test.mjs",
+              "line": 24,
+              "name": "draft revisions persist per tenant and stale updates cannot overwrite"
+            },
+            {
+              "path": "tests/qbe-intake-draft.test.mjs",
+              "line": 38,
+              "name": "signed consent expires or revokes and a changed scope requires new approval"
+            },
+            {
+              "path": "tests/qbe-live-recovery.test.cjs",
+              "line": 53,
+              "name": "stale recovery rejects changed snapshots and fences the old grant"
+            },
+            {
+              "path": "tests/qbe-live-recovery.test.cjs",
+              "line": 59,
+              "name": "a killed worker can be recovered only through a scoped authenticated request"
+            },
+            {
+              "path": "tests/qbe-migration-retry.test.cjs",
+              "line": 14,
+              "name": "failed v19 upgrade rolls back DDL, version and evidence cleanup before retry"
+            },
+            {
+              "path": "tests/qbe-work-time.test.cjs",
+              "line": 79,
+              "name": "SQLite persists transitions and prevents event updates or deletes"
+            },
+            {
+              "path": "tests/qbe-work-time.test.cjs",
+              "line": 88,
+              "name": "schema 28 migrates to 29 without losing existing records"
+            },
+            {
+              "path": "tests/qbe-work-time.test.cjs",
+              "line": 94,
+              "name": "concurrent processes cannot start overlapping operator sessions"
+            },
+            {
+              "path": "tests/qbe-work-time.test.cjs",
+              "line": 108,
+              "name": "a killed process leaves an active session that can only be abandoned or closed with a comparable clock"
+            },
+            {
+              "path": "tests/sqlite-recovery.test.mjs",
+              "line": 14,
+              "name": "instance backup and migrated restore verify hash and exact tenant set without overwriting"
             }
           ]
         }
@@ -3380,7 +4393,7 @@
       "links": {}
     },
     "scripts/audit-output-execution.mjs": {
-      "sha256": "b7e9de6f1e067f5b686f0242e649b2fdb97ee04c61ae4e47cdd2c4eced7bb510",
+      "sha256": "b4bcf9daf1fdb863809e25704bc6fbfc717c459433da25321d5964a18f012e7d",
       "exports": [],
       "links": {}
     },
@@ -3390,7 +4403,7 @@
       "links": {}
     },
     "scripts/audit_scoped_ci_proofs.py": {
-      "sha256": "57d1e3a4d62cec62e1ba5da6502245964350d4ad8f275774ca7a68843d7427f4",
+      "sha256": "7375171ba3347c8fa5e4881cbeada7a48e304d42985466a65554d65f7f70af43",
       "exports": [],
       "links": {}
     },
@@ -3582,7 +4595,7 @@
       "links": {}
     },
     "scripts/independent_product_audit.py": {
-      "sha256": "d72b5fefd870d18ecac4ba7c44ea8e887c49698fff9bc65ae4e2928c4753f05c",
+      "sha256": "6a9428569c5b9666f48fdcca7efa6324595adfbe5e268fa84feb0e6224a5101e",
       "exports": [],
       "links": {}
     },
@@ -3887,6 +4900,11 @@
       "exports": [],
       "links": {}
     },
+    "tests/ecja-api-sandbox-boundaries.test.mjs": {
+      "sha256": "42db6ac81afa91c6475de459257306d75165395b48d701e6efaaa0a28150ad9c",
+      "exports": [],
+      "links": {}
+    },
     "tests/ecja-applicability.test.mjs": {
       "sha256": "230a78134d9dbaedb2c0671b88c86df337a78d1f66432254075b0469e029c7bf",
       "exports": [],
@@ -3899,6 +4917,11 @@
     },
     "tests/ecja-execution-plan.test.mjs": {
       "sha256": "d17689feec37d3d5b142ddabfc44d0788c7131c3eb57785541a851ff43e9ac95",
+      "exports": [],
+      "links": {}
+    },
+    "tests/ecja-financial-mutation-boundaries.test.mjs": {
+      "sha256": "bc1365335c8ebc6bff7e16fcf7821ac0a5c29f2d6ae9a47e8c221d8630a8e2ad",
       "exports": [],
       "links": {}
     },
@@ -4057,6 +5080,11 @@
       ],
       "links": {}
     },
+    "tests/helpers/output-entry-witness.cjs": {
+      "sha256": "333535bdf6f8e3ff4224743a152afb4dcbb82ec055f8673bf7be2ddd8d5ee4ba",
+      "exports": [],
+      "links": {}
+    },
     "tests/helpers/prepare-dashboard-fixture.mjs": {
       "sha256": "0bba6147d6542478c6b4c12d6c907925eec6e5475f0398ca45ff6b4c47778007",
       "exports": [
@@ -4147,7 +5175,7 @@
       "links": {}
     },
     "tests/output-execution-coverage.test.cjs": {
-      "sha256": "67d48092a96506a3d00aedda0635db2558e0bbcfd1a81430037d4072388cb02d",
+      "sha256": "f6c9b4b43090bf2cfa95c45b382112a86d2323abf5759446da1c06b11fba9a3f",
       "exports": [
         "called",
         "unused"
@@ -4191,6 +5219,11 @@
     },
     "tests/private-dashboard-boundary.test.mjs": {
       "sha256": "db82c00506d4f2f49b2749b1df4807368c085a55b0117c5eeb4e4b1e62b68f56",
+      "exports": [],
+      "links": {}
+    },
+    "tests/private-export-transaction.test.mjs": {
+      "sha256": "e0133c4ab184a73c362418ead9649ab23bd20afb64a80fece67b648f21dfa402",
       "exports": [],
       "links": {}
     },
@@ -4261,6 +5294,11 @@
     },
     "tests/python/test_independent_ci.py": {
       "sha256": "e581a0bc339c0b18ce267d4628e2a6ddd917bab981c37cfe81d4d99fe583a859",
+      "exports": [],
+      "links": {}
+    },
+    "tests/python/test_output_ci_proof.py": {
+      "sha256": "10ba778bdb87d3a459b013003daeef741131fb623a4fa8272ec00f6844760607",
       "exports": [],
       "links": {}
     },

@@ -102,7 +102,7 @@
     {
       "id": "OUT-008",
       "path": "lib/phase-eh-export-audit.mjs",
-      "sha256": "e91ebf75df78c52aae4d58681d308414a6b413ed1e34b7450a0485a49054615e",
+      "sha256": "e8110fd9bf3191ccd2d78e68de1fb53d9bc2c295ca2b4d372e9cbbc89b3a8188",
       "status": "bounded",
       "behavior": "Inventory changes and closed public metadata.",
       "remaining": "Static inventory does not establish output safety.",
@@ -874,7 +874,7 @@
     {
       "id": "EXP-003",
       "path": "lib/legacy-private-output.mjs",
-      "sha256": "3e9b559e71378cc0203874fc0e7f8f7182ee706d3bf73270517d90ff3f17ec60",
+      "sha256": "7d881d32defb3ee504cc2a94db7abe29b342b61e1df67468c1029d40fef7d42a",
       "status": "bounded",
       "behavior": "Exclusive private bundle and collision handling.",
       "remaining": "Other callers and production evidence require separate review.",
@@ -1164,6 +1164,10 @@
     {
       "path": "scripts/phase-trace.py",
       "sha256": "3015bbf2c69066299027da1099839087520a0e375e88cb56f4efff57661f5884"
+    },
+    {
+      "path": "lib/private-export-transaction.mjs",
+      "sha256": "83946267ddb79e002e5135d1bd2bcf2383fddad8fc23c5e1d3bb717702969c6f"
     }
   ]
 }

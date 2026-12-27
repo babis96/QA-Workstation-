@@ -58,3 +58,12 @@ test('an unrelated test cannot certify a candidate symbol',()=>{
  assert.equal(report.summary.withStaticCallerAndTest,0);
  assert.match(report.rows[0].remaining,/No direct named test/);
 });
+
+test('trace retains existing test bindings when additional callers are added',()=>{
+ const input=example();
+ input.sources['tests/example.test.mjs'].text="import {run} from '../lib/example.mjs';\n"+
+  Array.from({length:7},(_,i)=>"test('case "+i+"',()=>run());").join('\n');
+ const link=buildImplementationTrace(input).files['lib/example.mjs'].links.run;
+ assert.equal(link.testCandidates.length,7);
+ assert.equal(link.testCandidates.at(-1).name,'case 6');
+});

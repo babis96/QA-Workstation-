@@ -34,7 +34,9 @@ def main():
     paths = {r["path"] for r in rows}
     require(len(paths) == len(rows), "DUPLICATE_REVIEW_PATH")
     inventory = json.loads(read("config/phase-eh-export-register.json"))
-    require(all(r["path"] in paths for r in inventory), "UNREVIEWED_INVENTORY_PATH")
+    support_paths = {r["path"] for r in review["support"]}
+    require(len(support_paths) == len(review["support"]) and not (support_paths & paths), "DUPLICATE_SUPPORT_PATH")
+    require(all(r["path"] in paths | support_paths for r in inventory), "UNREVIEWED_INVENTORY_PATH")
     require([r["id"] for r in rows if r["status"] == "denied"] == ["OUT-004"], "DENIAL_BINDING")
     for item in review["support"]:
         require(hashlib.sha256(read(item["path"])).hexdigest() == item["sha256"],

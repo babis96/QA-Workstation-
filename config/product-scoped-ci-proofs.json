@@ -1,18 +1,18 @@
 {
   "version": 1,
   "ci": {
-    "runId": 52160480871,
-    "sourceCommit": "1aea934f1b4129f431f164a5ebc805b20d214e98",
-    "sourceTree": "b7e209ead086a2832d8fad504843bc1319d77c65",
-    "primaryReceipt": "35cfa7cdc0b7d3acac39151862ba9a1d330f8a5814be2889b9f5f1a2eec29185",
-    "independentReceipt": "b9f4935d9f1b463289d0cc1dbd334631e387b8839cfeccc0ab36eeac265afb20",
+    "runId": 52180941661,
+    "sourceCommit": "69d18c5990a2d311a8730d3cb5252e87de9a0e83",
+    "sourceTree": "ad4672475677389624c27ee40e17f87e855c0051",
+    "primaryReceipt": "67eac7f24e8f5546dba319fb461e321074b64f949cb952a758e272e5ec8ec69b",
+    "independentReceipt": "cbb499a969b65bf1709209162200b46d9631f9e2f2db0ed9c2b2bd50fde51fbc",
     "manifestSha256": "5a447511f3de0fb1a427eda8fc7d940769c6bd6e2c66ffd40674e50404538584",
-    "scopedPrimaryReceipt": "57690fa395ad4770d1acbfb620cab29ed2a60b4dff91d2354a4e92b6cb0ae6f5",
-    "scopedIndependentReceipt": "6a5bf3a3a35bc6bd166e4120026fd077ba0af3126fa0fc50d9aeda7ec1dc8bb4",
-    "scopedManifestSha256": "8bbcb4901c0509fd01fc38c966aceab2e187f75a1d4d91150f289af624729695"
+    "scopedPrimaryReceipt": "609acd89a5d1f927f24678189262301da376c0b03771d8d80388b030e0cabdca",
+    "scopedIndependentReceipt": "f6a49f1db4df63964efe83cea53bc23a343f455e8d5175c06019cb61076b3c52",
+    "scopedManifestSha256": "90bd8701743a0782722f78d902445cb94d41b23b859d0768349ecfeb8a1a3859"
   },
   "sourceFiles": {
-    "lib/phase-eh-service.mjs": "3b6774173011e5a16d576341f056f9a3f372b2cbe99dda928e478dbff146b126",
+    "lib/phase-eh-service.mjs": "6476f1a3e3d2d683bf2c401b779168b8f259828ca0681f11f6c356e44ce8538e",
     "lib/qbe-store.cjs": "4a6fa7be5051f64fa371fed1af1b9ef3e0a2dbc87087439e4bde4472bcd9f32f",
     "lib/fixture-resource-grants.mjs": "34255b34277ba5e949a46696ac75cae9362c9eb205906346063d18e93f8ebe42",
     "lib/qa-environment-boundary.mjs": "1d2cf459753c7037efc5827d0ba4fb0f6c18577c9ac3a962c6d98613beadb143",
@@ -243,9 +243,9 @@
     }
   },
   "pendingRetest": {
-    "evidence": "certifications/PRODUCT-INCREMENT-105.md",
+    "evidence": "certifications/PRODUCT-INCREMENT-108.md",
     "sourceChanges": {
-      "lib/phase-eh-service.mjs": "6476f1a3e3d2d683bf2c401b779168b8f259828ca0681f11f6c356e44ce8538e"
+      "lib/legacy-private-output.mjs": "7d881d32defb3ee504cc2a94db7abe29b342b61e1df67468c1029d40fef7d42a"
     }
   }
 }

@@ -13,6 +13,8 @@ if(process.argv.length!==3||process.argv[2]!=='--run')throw Error('Usage: audit-
 execFileSync('python3',['scripts/audit_legacy_output_review.py'],{cwd:root,stdio:'inherit'});
 const review=JSON.parse(fs.readFileSync(path.join(root,'config/legacy-output-review.json'),'utf8'));
 const rows=[...review.routes,...review.additional],groups=coverage.groupOutputTests(rows);
+const witnesses=JSON.parse(fs.readFileSync(path.join(root,'config/legacy-output-witnesses.json'),'utf8'));
+const preload=path.join(root,'tests/helpers/output-entry-witness.cjs');
 const sha=b=>createHash('sha256').update(b).digest('hex');
 function checkSources(){
  for(const row of rows){
@@ -30,7 +32,8 @@ async function worker(){
  while(cursor<entries.length){
   const g=entries[cursor++],{file,name}=g;
   const dir=fs.mkdtempSync(path.join(scratch,'suite-'));
-  const env={PATH:process.env.PATH,HOME:process.env.HOME,NODE_V8_COVERAGE:dir};
+  const env={PATH:process.env.PATH,HOME:process.env.HOME,NODE_V8_COVERAGE:dir,
+   NODE_OPTIONS:'--require='+JSON.stringify(preload)};
   for(const k of ['CI','LANG','LC_ALL','PLAYWRIGHT_BROWSERS_PATH','XDG_CACHE_HOME'])
    if(process.env[k]!==undefined)env[k]=process.env[k];
   const pattern='^'+escape(name)+'$';
@@ -40,13 +43,15 @@ async function worker(){
    const lines=stdout.split('\n');
    if(!lines.some(line=>/^ok \d+ - /.test(line)&&line.replace(/^ok \d+ - /,'')===name))
     throw Error('MISSING_OR_SKIPPED_NAMED_TEST');
-   const records=fs.readdirSync(dir).filter(n=>n.endsWith('.json')).map(n=>{
+   const names=fs.readdirSync(dir);
+   const entries=names.filter(n=>n.endsWith('.entry')).map(n=>fs.readFileSync(path.join(dir,n),'utf8'));
+   const records=names.filter(n=>n.endsWith('.json')).map(n=>{
     const f=path.join(dir,n);if(fs.statSync(f).size>134217728)throw Error('COVERAGE_RECORD_TOO_LARGE');
     return JSON.parse(fs.readFileSync(f,'utf8'));
    });
    if(!records.length)throw Error('COVERAGE_RECORDS_MISSING');
-   for(const row of g.rows)results.push({id:row.id,status:coverage.classifyOutputCoverage(records,
-    {root,target:row.path,witness:row.test.witness})});
+   for(const row of g.rows)results.push({id:row.id,status:coverage.classifyBehaviorWitness(records,entries,
+    {root,target:row.path,witness:witnesses[row.id]})});
   }catch(error){failures.push({file,name,reason:String(error.code||error.message||'FAILED').slice(0,100)});}
   finally{fs.rmSync(dir,{recursive:true,force:true});}
  }
@@ -56,10 +61,13 @@ try{
  if(failures.length)throw Error('OUTPUT_EXECUTION_FAILED '+JSON.stringify(failures));
  checkSources();
  const order=new Map(rows.map((r,i)=>[r.id,i]));results.sort((a,b)=>order.get(a.id)-order.get(b.id));
- const counts={'symbol-observed':0,'module-observed':0,unobserved:0};
+ coverage.requireBehaviorWitnesses(results,rows,witnesses);
+ const counts={'entry-executed':0,'function-called':0,unobserved:0};
  for(const r of results)counts[r.status]++;
- const report={version:2,scope:'named-test process coverage diagnostics only; no output approval or certification',
+ const report={version:3,scope:'named-test entrypoint and function execution only; no external output approval',
   namedTests:entries.length,counts,rows:results};
+ const proofs=JSON.parse(fs.readFileSync(path.join(root,'config/product-scoped-ci-proofs.json'),'utf8'));
+ coverage.requirePinnedOutputReport(report,proofs.outputProof);
  console.log('LEGACY_OUTPUT_NAMED_TESTS '+report.namedTests+' across '+new Set(entries.map(g=>g.file)).size+' files');
  console.log('OUTPUT_EXECUTION_REPORT '+JSON.stringify(report));
  console.log('OUTPUT_EXECUTION_SHA256 '+sha(JSON.stringify(report)));

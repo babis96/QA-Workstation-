@@ -130,7 +130,7 @@
   },
   {
     "path": "lib/legacy-private-output.mjs",
-    "sha256": "3e9b559e71378cc0203874fc0e7f8f7182ee706d3bf73270517d90ff3f17ec60",
+    "sha256": "7d881d32defb3ee504cc2a94db7abe29b342b61e1df67468c1029d40fef7d42a",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -144,7 +144,7 @@
   },
   {
     "path": "lib/phase-eh-export-audit.mjs",
-    "sha256": "e91ebf75df78c52aae4d58681d308414a6b413ed1e34b7450a0485a49054615e",
+    "sha256": "e8110fd9bf3191ccd2d78e68de1fb53d9bc2c295ca2b4d372e9cbbc89b3a8188",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -229,6 +229,21 @@
   {
     "path": "lib/private-comparison-state.mjs",
     "sha256": "2d81f10162ff2ef6e2d548c6a9dcd016278edb0cb9d294ddb1de1b52c72acd1c",
+    "assessment": "static",
+    "signals": {
+      "scope": false,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "SCOPE_BINDING_UNCONFIRMED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "lib/private-export-transaction.mjs",
+    "sha256": "83946267ddb79e002e5135d1bd2bcf2383fddad8fc23c5e1d3bb717702969c6f",
     "assessment": "static",
     "signals": {
       "scope": false,
