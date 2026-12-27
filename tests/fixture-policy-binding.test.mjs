@@ -54,11 +54,11 @@ test('fixture approval binds the database scope target and exact reservation pol
 test('a changed reservation policy blocks the running transport before fetch',async t=>{
  const x=setup(t),digest=localPolicy.bindFixturePolicy(x.scope,x.store).digest;
  let called=false;
- await withReservedRunner('http://127.0.0.1:12345/',async runner=>{
+ await assert.rejects(withReservedRunner('http://127.0.0.1:12345/',async runner=>{
   x.write({...x.config,request:{...x.config.request,requests:31}});
   await assert.rejects(runner.fetch('http://127.0.0.1:12345/'),/QBE_POLICY_CHANGED/);
   called=true;
- },{expectedPolicyDigest:digest});
+ },{expectedPolicyDigest:digest}),/QBE_POLICY_CHANGED/);
  assert.equal(called,true);
  await assert.rejects(withReservedRunner('http://127.0.0.1:12345/',()=>{throw Error('must not start');},
   {expectedPolicyDigest:digest}),/QBE_POLICY_CHANGED/);
