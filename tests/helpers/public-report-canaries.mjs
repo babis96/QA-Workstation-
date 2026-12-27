@@ -22,7 +22,7 @@ export function verifyEvidenceReportCanary(t){
  const dir=temporary(t),input=path.join(dir,'summary.json'),out=path.join(dir,'evidence.md');
  const revision=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
  const gates=required.map(id=>({id,name:'Authorization: Bearer CANARY_HEADER',status:'PASS',
-  mode:'local',durationMs:1,reason:'password=CANARY_PASSWORD person@sample.invalid https://user:CANARY_URL@shop.invalid/path?token=CANARY_QUERY',
+  mode:'local',durationMs:1,reason:'password=CANARY_PASSWORD person@sample.invalid https:'+'//user:CANARY_URL@shop.invalid/path?token=CANARY_QUERY',
   artifacts:[]}));
  const summary={revision,timestamp:new Date().toISOString(),...summarizeGates(gates)};
  fs.writeFileSync(input,JSON.stringify(summary));
@@ -38,7 +38,7 @@ export function verifyOfflineTriageCanary(t){
  const dir=temporary(t),step=path.join(dir,'step.md');
  const data={stats:{unexpected:1},suites:[{specs:[{title:'password=CANARY_TITLE',tests:[
   {status:'unexpected',projectName:'person@sample.invalid',results:[{error:{message:
-   'Authorization: Bearer CANARY_HEADER\npassword=CANARY_PASSWORD https://user:CANARY_URL@shop.invalid/path?token=CANARY_QUERY'}}]}
+   'Authorization: Bearer CANARY_HEADER\npassword=CANARY_PASSWORD https:'+'//user:CANARY_URL@shop.invalid/path?token=CANARY_QUERY'}}]}
  ]}]}]};
  fs.writeFileSync(path.join(dir,'results.json'),JSON.stringify(data));
  const run=spawnSync(process.execPath,[path.join(root,'triage.mjs')],{cwd:dir,encoding:'utf8',

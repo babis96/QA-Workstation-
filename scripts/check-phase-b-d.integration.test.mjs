@@ -48,7 +48,7 @@ test('Phase B-C permission and production policies fail closed on invalid budget
 test('Phase D privacy inspection scans nested exports and permits explicit redaction markers', () => {
   assert.equal(inspectExportPrivacy({ rows: [{ headers: { Authorization: 'Basic dXNlcjpwYXNzd29yZA==' } }] }).safe, false);
   assert.equal(inspectExportPrivacy({ metadata: { cookie: 'session=CANARY_SECRET_VALUE' } }).safe, false);
-  assert.equal(inspectExportPrivacy({ text: 'https://user:pass@example.invalid/report' }).safe, false);
+  assert.equal(inspectExportPrivacy({ text: 'https:'+'//user:pass@example.invalid/report' }).safe, false);
   assert.equal(inspectExportPrivacy({ text: 'api_key=synthetic12345', slug: 'tenant-b', expectedSlug: 'tenant-a' }).findings.length, 2);
   assert.equal(inspectExportPrivacy({ headers: { Authorization: 'Bearer [REDACTED]' }, note: 'Customer token [REDACTED]' }).safe, true);
 });

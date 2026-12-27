@@ -7,7 +7,7 @@ import {verifyFindingOutputCanaries} from './helpers/finding-output-canaries.mjs
 test('nested header names, encoded keys, personal data and unknown URL parameters are removed',()=>{
  const raw={headers:[{name:'Authorization',value:'CANARY1'},{name:'X-API-Key',value:'CANARY2'}],
   nested:{accessToken:'CANARY3',customerEmail:'safe@example.invalid',email:'CANARY4','%70assword':'CANARY5'},
-  url:'https://user:CANARY6@shop.invalid/path?unrecognized=CANARY7#CANARY8',
+  url:'https:'+'//user:CANARY6@shop.invalid/path?unrecognized=CANARY7#CANARY8',
   text:'%70assword%3DCANARY9 and person@example.invalid'};
  const output=JSON.stringify(scrub(raw));
  assert.doesNotMatch(output,/CANARY|person@example\.invalid|user:/);

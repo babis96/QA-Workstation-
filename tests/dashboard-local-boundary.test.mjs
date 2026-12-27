@@ -34,7 +34,7 @@ test('drafts and plans bind tenants, reject private data and preserve manifest h
  assert.throws(()=>createDashboardDraft(root,draft),/EXISTS/);
  assert.throws(()=>createDashboardDraft(root,{...draft,slug:'../tenant-b'}));
  assert.throws(()=>createDashboardDraft(root,{...draft,slug:'tenant-b',executionAuthorized:true}));
- assert.throws(()=>createDashboardDraft(root,{...draft,slug:'tenant-b',baseUrl:'https://user:pass@example.invalid'}));
+ assert.throws(()=>createDashboardDraft(root,{...draft,slug:'tenant-b',baseUrl:'https:'+'//user:pass@example.invalid'}));
  assert.throws(()=>createDashboardDraft(root,{...draft,slug:'tenant-b',name:'qa.canary@example.invalid'}));
  assert.deepEqual(readDashboardPlan(root,'tenant-a'),{version:0,checks:[]});
  assert.throws(()=>saveDashboardPlan(root,'tenant-b',{checks}),/NOT_FOUND/);

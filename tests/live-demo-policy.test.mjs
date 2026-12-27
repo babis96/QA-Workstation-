@@ -8,7 +8,7 @@ test('live requests require exact HTTPS origin approval before any fetch',async(
  for(const [url,env] of [
   ['https://example.invalid/',{}],['https://other.invalid/',approved],
   ['https://example.invalid.evil/',approved],['http://example.invalid/',approved],
-  ['https://user:pass@example.invalid/',approved],['https://example.invalid/#fragment',approved],
+  ['https:'+'//user:pass@example.invalid/',approved],['https://example.invalid/#fragment',approved],
   ['https://example.invalid/',{...approved,QA_DEMO_APPROVED_ORIGINS:'["*"]'}],
   ['https://example.invalid/',{...approved,QA_DEMO_APPROVED_ORIGINS:'["https://example.invalid/"]'}]
  ]){

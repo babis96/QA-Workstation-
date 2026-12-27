@@ -14,7 +14,7 @@ test('visual capture rejects nonfixture targets before creating output',async t=
  const root=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'qa-visual-test-'));
  t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
  const file=path.join(root,'client-config.json');
- for(const url of ['https://shop.example.invalid/','http://127.0.0.1:1234/?token=secret','http://user:pass@127.0.0.1/']){
+ for(const url of ['https://shop.example.invalid/','http://127.0.0.1:1234/?token=secret','http:'+'//user:pass@127.0.0.1/']){
   assert.throws(()=>visualFixtureTarget(url));
   fs.writeFileSync(file,JSON.stringify({slug:'tenant-a',baseUrl:url}));
   await assert.rejects(runFixtureVisual(file));

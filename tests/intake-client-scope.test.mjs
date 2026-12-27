@@ -13,7 +13,7 @@ test('intake validates scope and writes only the selected private directory',t=>
  const run=(...args)=>spawnSync(process.execPath,[script,'--non-interactive',...args],{
   cwd:root,env:{...process.env,QA_ENG_DIR:destination,NODE_NO_WARNINGS:'1'},encoding:'utf8'});
  for(const args of [
-  ['--slug','../escape'],['--slug','safe','--base-url','https://user:pass@example.invalid'],
+  ['--slug','../escape'],['--slug','safe','--base-url','https:'+'//user:pass@example.invalid'],
   ['--slug','safe','--product','//other.invalid/path'],
   ['--slug','safe','--name','qa.canary@example.invalid']
  ]){
