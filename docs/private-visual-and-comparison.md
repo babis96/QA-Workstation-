@@ -61,3 +61,11 @@ Supply the independently managed public-key trust file to
 `compare-runs.mjs --require-build-proof --build-trust "$TRUST"`. Keep the signing
 key and trust provisioning under the operator's control. The local tool does
 not contact the store or certify a live deployment.
+
+## Private revision history
+
+Set `QA_RETEST_ROOT` to an operator-owned directory outside the Git
+worktree with mode 0700. The comparison history creates private per-tenant
+and per-order directories below it. A revision is immutable after creation.
+Reading rejects public, linked or unexpected revision files. Reusing the
+same revision with identical content is idempotent.

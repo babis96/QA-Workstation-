@@ -223,7 +223,9 @@
         "retest refuses duplicate or uncertain findings and detects malformed rows",
         "fixture store version is part of the approval digest before traffic",
         "staging rejects an unbound fixture version before creating a package",
-        "incomparable retest does not consume the one available claim"
+        "incomparable retest does not consume the one available claim",
+        "saved revisions preserve browser identities across comparisons",
+        "revision storage rejects public roots, unsafe files and replacement"
       ]
     },
     {
