@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0372",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Reject private parameters in visible PDF URLs",
+  "outcome": "Reject encoded or unknown URL parameters and credentials in client artifact text.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Check visible PDF and HTML text for URL credentials, queries and fragments.",
+    "Exercise encoded URLs and malformed escapes using actual PDF bytes."
+  ],
+  "scope": {
+    "include": [
+      "Local client artifact text and PDF privacy checks."
+    ],
+    "exclude": [
+      "Main, paid services, publication and live customer actions."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/reviews/FIX-002.json",
+      "purpose": "Reviewed checkpoint scope."
+    }
+  ],
+  "outputs": [
+    "lib/client-artifact-privacy.mjs",
+    "tests/qa-pdf-privacy-structure.test.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Reject private URL parameters in visible artifact text.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/client-artifact-privacy.mjs",
+        "text": "privateUrlFindings"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798394925,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798394925,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798394925,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

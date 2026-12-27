@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {assertClientPdfPrivacy} from '../lib/client-artifact-privacy.mjs';
+import {assertClientArtifactText,assertClientPdfPrivacy} from '../lib/client-artifact-privacy.mjs';
 import {inspectClientPdfStructure} from '../lib/client-pdf-structure.mjs';
 
 // Real, minimal PDFs with separate document objects and a valid xref table.
-function pdf({catalog='',page='',trailer='',objects=[]}={}){
- const stream='BT /F1 12 Tf 72 720 Td (QA report) Tj ET\n';
+function pdf({catalog='',page='',trailer='',objects=[],text='QA report'}={}){
+ const stream='BT /F1 12 Tf 72 720 Td ('+text+') Tj ET\n';
  const all=['<< /Type /Catalog /Pages 2 0 R '+catalog+' >>',
   '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
   '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R '+page+' >>',
@@ -53,4 +53,21 @@ test('PDF page links reject private parameters and non-web actions',()=>{
 });
 test('malformed PDF structures fail closed',()=>{
  assert.throws(()=>assertClientPdfPrivacy(Buffer.from('%PDF-1.4\ninvalid')),/UNAVAILABLE|PRIVACY_REVIEW_REQUIRED/);
+});
+
+test('PDF visible text rejects encoded and unknown URL parameters',()=>{
+ assert.equal(assertClientArtifactText('See https://example.test/help'),true);
+ assert.equal(assertClientPdfPrivacy(pdf({text:'https://example.test/help'})),true);
+ for(const value of [
+  'https://example.test/help?opaque=CANARY',
+  'https://example.test/help%3Fopaque%3DCANARY',
+  'https://example.test/a%20b%3Fopaque%3DCANARY',
+  'https://example.test/%E0%A4%A',
+  'https%3A%2F%2Fexample.test%2Fhelp%3Fopaque%3DCANARY',
+  'https://example.test/help#CANARY',
+  'https://user:CANARY@example.test/help'
+ ]){
+  assert.throws(()=>assertClientArtifactText(value),/PRIVACY_REVIEW_REQUIRED/);
+  assert.throws(()=>assertClientPdfPrivacy(pdf({text:value})),/PRIVACY_REVIEW_REQUIRED/);
+ }
 });

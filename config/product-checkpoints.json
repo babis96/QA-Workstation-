@@ -1,8 +1,8 @@
 {
   "version": 1,
   "checkpointCounts": {
-    "VERIFIED": 55,
-    "PARTIAL": 30,
+    "VERIFIED": 61,
+    "PARTIAL": 24,
     "BLOCKED": 7
   },
   "checkpoints": [
@@ -114,9 +114,9 @@
     {
       "id": "FIX-003-01",
       "description": "Σύνδεσε φόρμα πελάτη και παραγγελία με πραγματικά όρια ανάθεσης αντί της σταθερής contract.limits.",
-      "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-092.md",
-      "remaining": "The fixture now derives quantities and the quote from the accepted intake, and rejects mismatched scope or quote. Independent browser and scoped gate verification of this revision remains pending. External adapters are outside the verified local scope."
+      "status": "VERIFIED",
+      "evidence": "certifications/PRODUCT-INCREMENT-098.md",
+      "remaining": ""
     },
     {
       "id": "FIX-003-02",
@@ -142,37 +142,37 @@
     {
       "id": "FIX-003-05",
       "description": "Έλεγξε πραγματικά selectors πριν από ενεργοποίηση. Ασαφής αντιστοίχιση δημιουργεί εξαίρεση.",
-      "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-092.md",
-      "remaining": "The previously independently tested fixture service changed to derive the order quote from accepted intake. Repeat the independent gates for this exact source tree before restoring verification."
+      "status": "VERIFIED",
+      "evidence": "certifications/PRODUCT-INCREMENT-098.md",
+      "remaining": ""
     },
     {
       "id": "FIX-003-06",
       "description": "Αντικατάστησε την ύπαρξη selector ως ένδειξη έγκρισης επιχειρηματικών κανόνων με έκδοση και ρητή επιβεβαίωση κάθε κανόνα.",
-      "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-092.md",
-      "remaining": "The previously independently tested fixture service changed to derive the order quote from accepted intake. Repeat the independent gates for this exact source tree before restoring verification."
+      "status": "VERIFIED",
+      "evidence": "certifications/PRODUCT-INCREMENT-098.md",
+      "remaining": ""
     },
     {
       "id": "FIX-003-07",
       "description": "Δέσμευσε αποθήκη, URL, πολιτική και scope στην ίδια παραγγελία και απόρριψε διαφορετικό storePath.",
-      "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-092.md",
-      "remaining": "The previously independently tested fixture service changed to derive the order quote from accepted intake. Repeat the independent gates for this exact source tree before restoring verification."
+      "status": "VERIFIED",
+      "evidence": "certifications/PRODUCT-INCREMENT-098.md",
+      "remaining": ""
     },
     {
       "id": "FIX-003-08",
       "description": "Σταμάτησε την εκτέλεση όταν υπάρχει operator_review_required ή ανοικτή υποχρεωτική εξαίρεση. Έλεγξε και την απευθείας είσοδο CLI.",
-      "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-090.md",
-      "remaining": "The local direct CLI rejects open review and missing execution grants before network access. Independent CI for the new direct CLI test remains pending."
+      "status": "VERIFIED",
+      "evidence": "certifications/PRODUCT-INCREMENT-098.md",
+      "remaining": ""
     },
     {
       "id": "FIX-003-09",
       "description": "Ενεργοποίησε μία φορά την εγκεκριμένη ανάθεση μετά το preflight και την επίλυση εξαιρέσεων. Δοκίμασε ταυτόχρονη ενεργοποίηση.",
-      "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-092.md",
-      "remaining": "The previously independently tested fixture service changed to derive the order quote from accepted intake. Repeat the independent gates for this exact source tree before restoring verification."
+      "status": "VERIFIED",
+      "evidence": "certifications/PRODUCT-INCREMENT-098.md",
+      "remaining": ""
     },
     {
       "id": "FIX-003-10",
