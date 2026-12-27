@@ -63,5 +63,22 @@ class ExportInventoryAuditTests(unittest.TestCase):
             audit_export_inventory(self.root)
 
 
+    def test_retest_named_writer_is_inventoried(self):
+        directory = self.root / "lib"
+        directory.mkdir()
+        writer = directory / "competitive-retest.mjs"
+        writer.write_text("fs.writeFileSync('out', {tenantId});\n", encoding="utf-8")
+        (directory / "competitive-retest.test.mjs").write_text(
+            "fs.writeFileSync('test', 'data');\n", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "EXPORT_INVENTORY_PATHS"):
+            audit_export_inventory(self.root)
+        row = {"path": "lib/competitive-retest.mjs", "sha256": sha(writer.read_bytes()),
+               "assessment": "static", "signals": {"scope": True, "privacy": False, "approval": False},
+               "findings": ["PRIVACY_REVIEW_REQUIRED", "APPROVAL_BINDING_UNCONFIRMED"],
+               "disposition": "internal-review-required"}
+        self.write_register([self.row, row])
+        self.assertEqual(audit_export_inventory(self.root)["candidates"], 2)
+
+
 if __name__ == "__main__":
     unittest.main()

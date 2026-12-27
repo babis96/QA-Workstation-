@@ -102,7 +102,7 @@
     {
       "id": "OUT-008",
       "path": "lib/phase-eh-export-audit.mjs",
-      "sha256": "821202f2aaf6ae33949a5b3513a277632f368d8b75ef66362238f4d179244bfc",
+      "sha256": "7e036f568d2927bbc153ee647ddc5ed0bb1abce692f7b0c1d65dbe4d66f7ed13",
       "status": "bounded",
       "behavior": "Inventory changes and closed public metadata.",
       "remaining": "Static inventory does not establish output safety.",
@@ -1051,6 +1051,20 @@
         "sha256": "98edaa0d862a240b040d6140817520fcfc01d6d2707c6e4066cd43524f14585b",
         "name": "offline build signing binds independently pinned bytes and refuses unsafe files",
         "witness": "attest-store-build.mjs"
+      }
+    },
+    {
+      "id": "EXP-016",
+      "path": "lib/competitive-retest.mjs",
+      "sha256": "8a1e485f7d13160596c1e6dd6c19c5c703827839e58182befb1fb197715dffc9",
+      "status": "bounded",
+      "behavior": "Private scoped revision history rejects unsafe files, public directories and replacement.",
+      "remaining": "External review of production revision history remains separate.",
+      "test": {
+        "path": "tests/private-retest-revisions.test.mjs",
+        "sha256": "de512871521157ee60f9fddb4f7194171c4408d36be5ece99dc58143414b5dbe",
+        "name": "revision storage rejects public roots, unsafe files and replacement",
+        "witness": "saveRevision"
       }
     }
   ],
