@@ -28,20 +28,6 @@
     "disposition": "internal-review-required"
   },
   {
-    "path": "dashboard/server.mjs",
-    "sha256": "dfe966cad0c35cec3b4b5d8903e3e0fc49101a4d1cd27a51bc30b232775a25b6",
-    "assessment": "static",
-    "signals": {
-      "scope": true,
-      "privacy": true,
-      "approval": false
-    },
-    "findings": [
-      "APPROVAL_BINDING_UNCONFIRMED"
-    ],
-    "disposition": "internal-review-required"
-  },
-  {
     "path": "lib/client-scheduler.cjs",
     "sha256": "28a3d102f7ae8f40022fa8c2dd4559b94e5dc761b44654309db1f254d0afd9e0",
     "assessment": "static",
@@ -87,6 +73,20 @@
   {
     "path": "lib/competitive-onboarding-store.mjs",
     "sha256": "b1c53d251693ef8f5899334d6d57dbe6287c5a8755dc508cbaf0645b090999e7",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "lib/dashboard-client-records.mjs",
+    "sha256": "47d5020e796d2c0cf5f90ec574898b326312fb8ef0affceee69e114a950cfb72",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -590,7 +590,7 @@
   },
   {
     "path": "scripts/init-visual-baseline.mjs",
-    "sha256": "cdb2938fdda538000727fd5bc8e845508bb417e7773ff53264907cec1d13bdfa",
+    "sha256": "506ec1122ba54e08c754ebe1cbc84433d7d9f7d253282ad7a3c20f1583ab4c26",
     "assessment": "static",
     "signals": {
       "scope": false,

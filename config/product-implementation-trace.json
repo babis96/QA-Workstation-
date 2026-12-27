@@ -126,7 +126,7 @@
             },
             {
               "path": "dashboard/server.mjs",
-              "line": 444
+              "line": 390
             }
           ],
           "testCandidates": [
@@ -155,7 +155,7 @@
             },
             {
               "path": "dashboard/server.mjs",
-              "line": 443
+              "line": 389
             },
             {
               "path": "scripts/run-client-audit.mjs",
@@ -176,15 +176,15 @@
             },
             {
               "path": "dashboard/server.mjs",
-              "line": 36
+              "line": 38
             },
             {
               "path": "dashboard/server.mjs",
-              "line": 110
+              "line": 116
             },
             {
               "path": "dashboard/server.mjs",
-              "line": 130
+              "line": 137
             }
           ],
           "testCandidates": []
@@ -245,16 +245,16 @@
               "line": 75
             },
             {
-              "path": "scripts/init-visual-baseline.mjs",
-              "line": 24
-            },
-            {
-              "path": "scripts/init-visual-baseline.mjs",
-              "line": 33
+              "path": "scripts/run-client-audit.mjs",
+              "line": 91
             },
             {
               "path": "scripts/run-client-audit.mjs",
-              "line": 91
+              "line": 99
+            },
+            {
+              "path": "scripts/run-client-audit.mjs",
+              "line": 115
             }
           ],
           "testCandidates": []
@@ -263,19 +263,19 @@
           "callerCandidates": [
             {
               "path": "dashboard/server.mjs",
-              "line": 41
+              "line": 43
             },
             {
               "path": "dashboard/server.mjs",
-              "line": 93
+              "line": 99
             },
             {
               "path": "dashboard/server.mjs",
-              "line": 235
+              "line": 239
             },
             {
               "path": "dashboard/server.mjs",
-              "line": 247
+              "line": 251
             }
           ],
           "testCandidates": []
@@ -284,11 +284,11 @@
           "callerCandidates": [
             {
               "path": "dashboard/server.mjs",
-              "line": 95
+              "line": 101
             },
             {
               "path": "dashboard/server.mjs",
-              "line": 273
+              "line": 277
             },
             {
               "path": "scripts/check-report-excellence.mjs",
@@ -304,7 +304,7 @@
       }
     },
     "dashboard/server.mjs": {
-      "sha256": "dfe966cad0c35cec3b4b5d8903e3e0fc49101a4d1cd27a51bc30b232775a25b6",
+      "sha256": "2337356a7717a4bc8cf355bc8060e0621d89fe5c500694e687a87b276c90462a",
       "exports": [
         "buildServerReleaseCheck"
       ],
@@ -593,7 +593,7 @@
           "callerCandidates": [
             {
               "path": "dashboard/server.mjs",
-              "line": 192
+              "line": 196
             }
           ],
           "testCandidates": []
@@ -720,7 +720,7 @@
             },
             {
               "path": "dashboard/server.mjs",
-              "line": 145
+              "line": 149
             }
           ],
           "testCandidates": []
@@ -742,7 +742,7 @@
             },
             {
               "path": "dashboard/server.mjs",
-              "line": 145
+              "line": 149
             }
           ],
           "testCandidates": []
@@ -811,6 +811,25 @@
           "testCandidates": []
         }
       }
+    },
+    "lib/dashboard-client-records.mjs": {
+      "sha256": "47d5020e796d2c0cf5f90ec574898b326312fb8ef0affceee69e114a950cfb72",
+      "exports": [
+        "createDashboardDraft",
+        "dashboardManifest",
+        "readDashboardHistory",
+        "readDashboardPlan",
+        "saveDashboardPlan"
+      ],
+      "links": {}
+    },
+    "lib/dashboard-local-access.mjs": {
+      "sha256": "cab255a82455d8a11d156ba6a99e5c20ebf134c50e1e2f6974504bcb75228765",
+      "exports": [
+        "dashboardAccess",
+        "readDashboardJson"
+      ],
+      "links": {}
     },
     "lib/fixture-batch-budget.mjs": {
       "sha256": "bf7aa4768e23c8e6f7c3796377153bb8f3bb58e3c6bbabc851519da42220e184",
@@ -965,6 +984,10 @@
         "captureMaskedFixture": {
           "callerCandidates": [
             {
+              "path": "lib/fixture-visual-capture.mjs",
+              "line": 32
+            },
+            {
               "path": "lib/phase-eh-service.mjs",
               "line": 301
             }
@@ -1061,6 +1084,15 @@
           "testCandidates": []
         }
       }
+    },
+    "lib/fixture-visual-capture.mjs": {
+      "sha256": "b892e9a3d8c08cf2d763fc370f2c299fab6f1cd249a5c60f7e2bffc37314502e",
+      "exports": [
+        "VISUAL_MASK_POLICY",
+        "captureFixtureVisual",
+        "visualFixtureTarget"
+      ],
+      "links": {}
     },
     "lib/phase-eh-discovery.mjs": {
       "sha256": "7f7e13454c2337a8266acd77741d06fb036a2f2e94f02c40284b5385c51731a2",
@@ -1708,12 +1740,12 @@
               "line": 14
             },
             {
-              "path": "lib/phase-eh-discovery.mjs",
-              "line": 13
+              "path": "lib/fixture-visual-capture.mjs",
+              "line": 8
             },
             {
               "path": "lib/phase-eh-discovery.mjs",
-              "line": 57
+              "line": 13
             }
           ],
           "testCandidates": [
@@ -1736,6 +1768,10 @@
         },
         "installFixtureBrowserGuard": {
           "callerCandidates": [
+            {
+              "path": "lib/fixture-visual-capture.mjs",
+              "line": 28
+            },
             {
               "path": "lib/qbe-reserved-runner.mjs",
               "line": 61
@@ -2400,8 +2436,10 @@
       "links": {}
     },
     "scripts/init-visual-baseline.mjs": {
-      "sha256": "cdb2938fdda538000727fd5bc8e845508bb417e7773ff53264907cec1d13bdfa",
-      "exports": [],
+      "sha256": "506ec1122ba54e08c754ebe1cbc84433d7d9f7d253282ad7a3c20f1583ab4c26",
+      "exports": [
+        "runFixtureVisual"
+      ],
       "links": {}
     },
     "scripts/intake-client.mjs": {
@@ -2562,6 +2600,11 @@
       "exports": [],
       "links": {}
     },
+    "tests/dashboard-local-boundary.test.mjs": {
+      "sha256": "d432487b133c544c350a82cb9c0add48777655bffce3998b6506c646adc57b7d",
+      "exports": [],
+      "links": {}
+    },
     "tests/ecja-applicability.test.mjs": {
       "sha256": "230a78134d9dbaedb2c0671b88c86df337a78d1f66432254075b0469e029c7bf",
       "exports": [],
@@ -2664,6 +2707,11 @@
     },
     "tests/fixture-viewports.test.mjs": {
       "sha256": "0b3415a713c51e68cf1b12d8a4e7c6e9e7dcf6bbf0462762030bbee308180e84",
+      "exports": [],
+      "links": {}
+    },
+    "tests/fixture-visual-capture.test.mjs": {
+      "sha256": "e9b152021b005503e2a5972e1a2ad8e52cd6a4c1787c062359b19bda3f236019",
       "exports": [],
       "links": {}
     },

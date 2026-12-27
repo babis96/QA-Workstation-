@@ -67,11 +67,11 @@
     },
     "FIX-002-04": {
       "evidence": "tests/privacy-boundary.test.mjs",
-      "remaining": "Structured scrubbing, client artifacts and manual QA history reject known secret and personal-data canaries. Manual intake also validates tenant paths. Additional output routes remain under review."
+      "remaining": "Structured scrubbing, client artifacts, manual QA history, dashboard drafts and test plans reject known secret and personal-data canaries. Other output routes remain under review."
     },
     "FIX-002-05": {
       "evidence": "tests/privacy-boundary.test.mjs",
-      "remaining": "Client HTML/PDF, evidence Markdown, triage, legacy audit, comparisons and notifications have checks. Manual QA history and legacy handoff outputs now check privacy before writing. Other routes still require individual tests or explicit denial."
+      "remaining": "Client HTML/PDF, evidence Markdown, triage, audit, comparisons, notifications, manual QA and handoff have checks. Local visual capture masks declared private fields and blocks foreign requests. Other routes still require individual tests or explicit denial."
     },
     "FIX-002-06": {
       "evidence": "tests/scoped-evidence.test.mjs",
@@ -91,7 +91,7 @@
     },
     "FIX-003-01": {
       "evidence": "tests/phase-eh-browser.test.mjs",
-      "remaining": "Local intake creation now validates tenant slugs, URLs, paths and private configuration values. Accepted scope and sandbox billing bind to execution. External adapters remain unverified."
+      "remaining": "Local intake creation and dashboard drafts validate tenant slugs, URLs, paths and private configuration values. Drafts cannot assert approval. Accepted scope and sandbox billing bind to execution. External adapters remain unverified."
     },
     "FIX-003-03": {
       "evidence": "tests/qbe-intake-draft.test.mjs",
@@ -143,11 +143,11 @@
     },
     "FIX-007-02": {
       "evidence": "tests/helpers/export-privacy-check.mjs",
-      "remaining": "Client artifacts, evidence Markdown, triage, legacy audit, manual QA history and handoff outputs check known privacy canaries or structured values. Other active export routes still need output-level tests or documented exclusions."
+      "remaining": "Client artifacts, evidence Markdown, triage, legacy audit, manual QA history, handoff and dashboard plans check known privacy canaries or structured values. Fixture screenshots mask declared private fields. Other active export routes still need output-level tests or documented exclusions."
     },
     "FIX-007-04": {
       "evidence": "config/phase-eh-export-register.json",
-      "remaining": "The static inventory checks source hashes for 63 writer candidates. Client report, evidence, triage, audit, comparison, notification, manual QA and handoff routes have additional safeguards. Remaining routes still need output-level tests or explicit denial."
+      "remaining": "The static inventory checks source hashes for 63 writer candidates. Client report, evidence, triage, audit, comparison, notification, manual QA, handoff, dashboard records and fixture visual capture have additional safeguards. Remaining routes still need output-level tests or explicit denial."
     },
     "FIX-007-10": {
       "evidence": "tests/phase-eh-browser.test.mjs",
@@ -171,7 +171,7 @@
     },
     "FIX-006-06": {
       "evidence": "tests/private-render-stage.test.mjs",
-      "remaining": "Client dashboard rendering requires a private bound stage. Legacy and current client PDFs are checked before publication. Other export routes still require individual output tests or explicit denial."
+      "remaining": "Client dashboard rendering requires a private bound stage. Legacy and current client PDFs are checked before publication. Dashboard plan, history, manifest and fixture visual capture now have local guards. Other export routes still require individual output tests or explicit denial."
     },
     "FIX-005-05": {
       "evidence": "tests/discovery-family-corpus-browser.test.mjs",

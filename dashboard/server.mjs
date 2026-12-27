@@ -1,3 +1,5 @@
+import {dashboardAccess,readDashboardJson} from '../lib/dashboard-local-access.mjs';
+import {readDashboardPlan,saveDashboardPlan,createDashboardDraft,readDashboardHistory,dashboardManifest} from '../lib/dashboard-client-records.mjs';
 import {discoverOnboarding} from '../lib/competitive-onboarding-discovery.mjs';
 import {saveOnboarding,loadOnboarding,saveOnboardingReview,loadOnboardingReviews,loadExceptionDesk,saveExceptionDecision} from '../lib/competitive-onboarding-store.mjs';
 import {loadRevision,compareRevisions} from '../lib/competitive-retest.mjs';
@@ -79,6 +81,10 @@ function runCommandStream(res, cmd, args) {
 const server = http.createServer((req, res) => {
   res.setHeader('Cache-Control','no-store');
   const url = new URL(req.url || '/', 'http://127.0.0.1');
+  if(url.pathname.startsWith('/api/')||url.pathname==='/report'){
+    const action=/^\/api\/(?:run\/(?:verify|audit\/|baseline\/)|hygiene\/)/.test(url.pathname);
+    if(!dashboardAccess(req,{action}))return json(res,403,{error:'LOCAL_SAME_ORIGIN_REQUIRED'});
+  }
   if (url.pathname === '/' || url.pathname === '/index.html') {
     const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
     res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
@@ -126,13 +132,11 @@ const server = http.createServer((req, res) => {
     return;
   }
   if (url.pathname.startsWith('/api/history/')) {
-    const slug = url.pathname.replace('/api/history/', '');
-    if (!validSlug(slug)) return json(res,400,{error:'invalid_slug'});
-    const hp = path.join(engDir, slug, 'history.json');
-    const hist = fs.existsSync(hp) ? JSON.parse(fs.readFileSync(hp, 'utf8')) : [];
-    res.writeHead(200, { 'content-type': 'application/json; charset=utf-8' });
-    res.end(JSON.stringify({ history: hist }));
-    return;
+    if(req.method!=='GET')return json(res,405,{error:'METHOD_NOT_ALLOWED'});
+    const slug=url.pathname.slice('/api/history/'.length);
+    if(!validSlug(slug))return json(res,400,{error:'invalid_slug'});
+    try{return json(res,200,{history:readDashboardHistory(engDir,slug)});}
+    catch{return json(res,400,{error:'HISTORY_REVIEW_REQUIRED'});}
   }
   const retestMatch=url.pathname.match(/^\/api\/clients\/([^/]+)\/retest$/);
   if(retestMatch){
@@ -280,33 +284,18 @@ const server = http.createServer((req, res) => {
   // --- Phase 2: Test Plans & Manual QA ---
   const planMatch = url.pathname.match(/^\/api\/clients\/([a-zA-Z0-9._-]+)\/plan$/);
   if (planMatch) {
-    const slug = planMatch[1];
-    const planFile = path.join(process.cwd(), 'engagements', slug, 'test-plan.json');
-    if (req.method === 'GET') {
-      const data = fs.existsSync(planFile) ? JSON.parse(fs.readFileSync(planFile, 'utf8')) : { version: 0, checks: [] };
-      res.writeHead(200, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify(data));
-      return;
+    const slug=planMatch[1];
+    if(!validSlug(slug))return json(res,400,{error:'invalid_slug'});
+    if(req.method==='GET'){
+      try{return json(res,200,readDashboardPlan(engDir,slug));}
+      catch{return json(res,400,{error:'PLAN_REVIEW_REQUIRED'});}
     }
-    if (req.method === 'PUT') {
-      let body = '';
-      req.on('data', (ch) => { body += ch; });
-      req.on('end', () => {
-        try {
-          const incoming = JSON.parse(body || '{}');
-          fs.mkdirSync(path.dirname(planFile), { recursive: true });
-          const prev = fs.existsSync(planFile) ? JSON.parse(fs.readFileSync(planFile, 'utf8')) : { version: 0 };
-          const next = { version: (prev.version || 0) + 1, updatedAt: new Date().toISOString(), checks: Array.isArray(incoming.checks) ? incoming.checks : [] };
-          fs.writeFileSync(planFile, JSON.stringify(next, null, 2), 'utf8');
-          res.writeHead(200, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify(next));
-        } catch (e) {
-          res.writeHead(400, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ ok: false, error: e.message }));
-        }
-      });
-      return;
-    }
+    if(req.method!=='PUT')return json(res,405,{error:'METHOD_NOT_ALLOWED'});
+    readDashboardJson(req,900000).then(input=>{
+      try{return json(res,200,saveDashboardPlan(engDir,slug,input));}
+      catch(error){return json(res,error.message==='DASHBOARD_CLIENT_NOT_FOUND'?404:400,{error:'PLAN_REVIEW_REQUIRED'});}
+    }).catch(error=>{if(!res.writableEnded)json(res,error.message==='BODY_TOO_LARGE'?413:400,{error:'INVALID_PLAN_REQUEST'});});
+    return;
   }
   const mqaMatch = url.pathname.match(/^\/api\/clients\/([a-zA-Z0-9._-]+)\/manual-qa$/);
   if (mqaMatch && req.method === 'POST') {
@@ -336,36 +325,12 @@ const server = http.createServer((req, res) => {
   }
   // --- Phase 4: Client Portal (Path Guard & Tamper-Evident Manifest) ---
   const portalMatch = url.pathname.match(/^\/api\/portal\/([^/]+)\/manifest$/);
-  if (portalMatch && req.method === 'GET') {
-    const rawSlug = decodeURIComponent(portalMatch[1]);
-    if (!/^[a-zA-Z0-9._-]+$/.test(rawSlug) || rawSlug.includes('..')) {
-      res.writeHead(400, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ ok: false, error: 'INVALID_TENANT_SLUG' }));
-      return;
-    }
-    const baseDir = path.resolve(process.cwd(), 'engagements');
-    const tenantDir = path.resolve(baseDir, rawSlug);
-    if (!tenantDir.startsWith(baseDir + path.sep)) {
-      res.writeHead(403, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ ok: false, error: 'PATH_TRAVERSAL_BLOCKED' }));
-      return;
-    }
-    const sha256File = (f) => fs.existsSync(f) ? crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex') : null;
-    const planFile = path.join(tenantDir, 'test-plan.json');
-    const histFile = path.join(tenantDir, 'history.json');
-    const history = fs.existsSync(histFile) ? JSON.parse(fs.readFileSync(histFile, 'utf8')) : [];
-    const manifest = {
-      tenantSlug: rawSlug,
-      generatedAt: new Date().toISOString(),
-      planHash: sha256File(planFile),
-      historyHash: sha256File(histFile),
-      historyCount: Array.isArray(history) ? history.length : 0,
-      latestEntry: Array.isArray(history) && history.length > 0 ? history[history.length - 1] : null,
-    };
-    manifest.manifestHash = crypto.createHash('sha256').update(JSON.stringify(manifest)).digest('hex');
-    res.writeHead(200, { 'Content-Type': 'application/json' });
-    res.end(JSON.stringify(manifest, null, 2));
-    return;
+  if(portalMatch){
+    const slug=portalMatch[1];
+    if(req.method!=='GET')return json(res,405,{error:'METHOD_NOT_ALLOWED'});
+    if(!validSlug(slug))return json(res,400,{error:'invalid_slug'});
+    try{return json(res,200,dashboardManifest(engDir,slug));}
+    catch{return json(res,400,{error:'MANIFEST_REVIEW_REQUIRED'});}
   }
   if (url.pathname === '/api/clients') {
     return json(res, 200, { clients: listClients() });
@@ -398,31 +363,12 @@ const server = http.createServer((req, res) => {
     if (!fs.existsSync(cfg)) return json(res, 404, { error: 'missing_config' });
     return runCommandStream(res, process.execPath, [path.join(root, 'scripts', 'init-visual-baseline.mjs'), cfg]);
   }
-  if (url.pathname === '/api/run/intake' && req.method === 'POST') {
-    let body = '';
-    req.on('data', c => body += c);
-    req.on('end', () => {
-      try {
-        const input = JSON.parse((body || '{}').replace(/^\uFEFF/,''));
-        const { slug, name, baseUrl } = input;
-        if (!validSlug(slug) || typeof baseUrl !== 'string' || !/^https?:\/\//i.test(baseUrl)) return json(res, 400, { error: 'slug and baseUrl required' });
-        const parsed = new URL(baseUrl);
-        if (parsed.username || parsed.password || parsed.search || parsed.hash) return json(res,400,{error:'Use a base URL without credentials, query or fragment'});
-        const target = path.join(engDir, slug);
-        fs.mkdirSync(target, { recursive: true });
-        if (fs.existsSync(path.join(target,'client-config.json'))) return json(res,409,{error:'client_exists'});
-        const cfg = { mode:input.mode, environment:input.environment, scopeRevision:input.scopeRevision,
-          expiresAt:input.expiresAt, approvedTargets:input.approvedTargets, scope:input.scope,limits:input.limits,build:input.build,includeHygiene:input.includeHygiene===true,
-          requiredIds:input.requiredIds, plannedTotal:input.plannedTotal,
-          hasApprovedPlan:input.hasApprovedPlan===true, checks:input.checks, apiChecks:input.apiChecks?.length || input.checks || input.healthPath ? input.apiChecks :
-            [{name:'HOME',method:'GET',path:baseUrl,expectedStatus:200}], healthPath:input.healthPath,
-          slug, name: name || slug, baseUrl: baseUrl.replace(/\/+$/, '') };
-        fs.writeFileSync(path.join(target, 'client-config.json'), JSON.stringify(cfg, null, 2) + '\n', 'utf8');
-        return json(res, 200, { ok: true, client: cfg });
-      } catch (e) {
-        return json(res, 500, { error: e.message });
-      }
-    });
+  if (url.pathname === '/api/run/intake') {
+    if(req.method!=='POST')return json(res,405,{error:'METHOD_NOT_ALLOWED'});
+    readDashboardJson(req,16384).then(input=>{
+      try{return json(res,200,{ok:true,client:createDashboardDraft(engDir,input)});}
+      catch(error){return json(res,error.message==='DASHBOARD_CLIENT_EXISTS'?409:400,{error:'DRAFT_REVIEW_REQUIRED'});}
+    }).catch(error=>{if(!res.writableEnded)json(res,error.message==='BODY_TOO_LARGE'?413:400,{error:'INVALID_DRAFT_REQUEST'});});
     return;
   }
   const pm=url.pathname.match(/^\/api\/clients\/([^/]+)\/plans$/);if(pm){return validSlug(pm[1])?json(res,200,{slug:pm[1],plans:loadTestPlans(engDir,pm[1])}):json(res,400,{error:'invalid_slug'});}
