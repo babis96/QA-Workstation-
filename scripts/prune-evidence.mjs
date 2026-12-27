@@ -1,17 +1,49 @@
-// ΤΒ-022 · Διαγραφή τεκμηρίων παλαιότερων από Ν ημέρες, με αρχείο απόδειξης.
-// node scripts/prune-evidence.mjs <φάκελος-εντός-του-repo> --days 30 [--dry-run] [--log prune-log.json]
+import path from 'node:path';
 import fs from 'node:fs';
-import { createRequire } from 'node:module';
-const { pruneDir } = createRequire(import.meta.url)('../lib/evidence.cjs');
-const args = process.argv.slice(2), opt = n => { const i = args.indexOf('--' + n); return i >= 0 ? args[i + 1] : null; };
-const dir = args.find((a, i) => !a.startsWith('--') && !['--days', '--log'].includes(args[i - 1]));
-if (!dir || !opt('days')) { console.error('Χρήση: node scripts/prune-evidence.mjs <φάκελος> --days 30 [--dry-run] [--log prune-log.json]'); process.exit(2); }
-try {
-  const dry = args.includes('--dry-run'), removed = pruneDir(dir, { days: Number(opt('days')), dryRun: dry });
-  console.log(`${dry ? 'Θα διαγραφούν' : 'Διαγράφηκαν'} ${removed.length} αρχεία (${removed.reduce((a, r) => a + r.bytes, 0)} bytes) από ${dir}`);
-  if (!dry && opt('log')) {
-    const log = fs.existsSync(opt('log')) ? JSON.parse(fs.readFileSync(opt('log'), 'utf8')) : [];
-    log.push({ at: new Date().toISOString(), dir, days: Number(opt('days')), removed });
-    fs.writeFileSync(opt('log'), JSON.stringify(log, null, 2));
+import {parseArgs} from 'node:util';
+import {createRequire} from 'node:module';
+import {writePrivateExport} from '../lib/legacy-private-output.mjs';
+
+const {planPrune,pruneDir}=createRequire(import.meta.url)('../lib/evidence.cjs');
+try{
+ const {values,positionals}=parseArgs({allowPositionals:true,options:{
+  days:{type:'string'},'dry-run':{type:'boolean'},execute:{type:'boolean'},
+  'plan-sha256':{type:'string'},log:{type:'string'},list:{type:'boolean'}
+ }});
+ const root=process.env.QA_PRIVATE_EVIDENCE_ROOT;
+ if(positionals.length!==1||!values.days||!root||
+  (values.execute&&values['dry-run'])||(!values.execute&&(values['plan-sha256']||values.log)))
+  throw Error('PRUNE_USAGE_REQUIRED');
+ const directory=path.resolve(positionals[0]),days=Number(values.days);
+ const plan=planPrune(directory,{root,days});
+ if(!values.execute){
+  console.log(JSON.stringify({status:'PREVIEW',planSha256:plan.sha256,count:plan.files.length,
+   bytes:plan.files.reduce((n,f)=>n+f.bytes,0),...(values.list?{files:plan.files}:{})}));
+ }else{
+  if(values['plan-sha256']!==plan.sha256)throw Error('PRUNE_PLAN_MISMATCH');
+  const log=values.log?path.resolve(values.log):path.join(root,'prune-'+plan.sha256+'.json');
+  if(path.dirname(log)!==root||!log.endsWith('.json')||
+    log.startsWith(directory+path.sep))throw Error('PRUNE_LOG_PRIVATE_ROOT_REQUIRED');
+  const intent=log+'.intent.json';
+  for(const file of [log,intent]){
+   try{fs.lstatSync(file);throw Error('PRUNE_LOG_EXISTS');}
+   catch(error){if(error.code!=='ENOENT')throw error;}
   }
-} catch (e) { console.error('ΛΑΘΟΣ · ' + e.message); process.exit(1); }
+  const save=(file,value)=>writePrivateExport(file,Buffer.from(JSON.stringify(value,null,2)+'\n'),{root});
+  const base={version:1,planSha256:plan.sha256,days,files:plan.files};
+  // Keep the intent even if the process is interrupted during deletion.
+  save(intent,{...base,status:'PLANNED'});
+  let removed;
+  try{
+   removed=pruneDir(directory,{root,days,dryRun:false,expectedPlanSha256:plan.sha256});
+  }catch(error){
+   save(log,{...base,status:'INCOMPLETE',removed:error.removed||[]});
+   throw error;
+  }
+  save(log,{...base,status:'COMPLETED',removed});
+  console.log(JSON.stringify({status:'COMPLETED',planSha256:plan.sha256,count:removed.length}));
+ }
+}catch(error){
+ console.error(/^[A-Z_]+$/.test(error.message)?error.message:'PRUNE_FAILED');
+ process.exitCode=2;
+}

@@ -347,7 +347,7 @@
       "links": {}
     },
     "docs/legacy-output-boundaries.md": {
-      "sha256": "b86a8418ae28f15241198f327831d92701ce5e8e82a08db361363641c115a382",
+      "sha256": "7eb986108593465265ecf840083205e2018e8a0835bc8727ca3e8eda46f0f2d5",
       "exports": [],
       "links": {}
     },
@@ -946,6 +946,15 @@
         "validateEvidenceMetadata",
         "validateEvidenceSigner",
         "verifyEvidenceReceipt"
+      ],
+      "links": {}
+    },
+    "lib/evidence.cjs": {
+      "sha256": "f3bb5517771ea7137cd487ff0d1313c906b40e7630e46960611333323a33b2c8",
+      "exports": [
+        "planPrune",
+        "pruneDir",
+        "redactText"
       ],
       "links": {}
     },
@@ -2748,7 +2757,7 @@
       "links": {}
     },
     "scripts/check-ops.mjs": {
-      "sha256": "53094361154f516d6f41a74231cd54c469b0961fcb873b00104ca6919a6a9ae9",
+      "sha256": "86cfb2d062a4356701226760b065a0e62b26bf661babed1362d501e4b3a88000",
       "exports": [],
       "links": {}
     },
@@ -2911,7 +2920,7 @@
       "links": {}
     },
     "scripts/prune-evidence.mjs": {
-      "sha256": "e0c7b4ffcefec6ad3a23802cad3113216bd8b5b0f75f014f12de284953b2d7ec",
+      "sha256": "90963b6b1b90d8b8c21bbbe19f562eb8aa908ca8c9615f5becca530a6ae9ec39",
       "exports": [],
       "links": {}
     },
@@ -3134,6 +3143,11 @@
       "exports": [],
       "links": {}
     },
+    "tests/evidence-pruning.test.cjs": {
+      "sha256": "c1b0ca15cb86b3e70d36a27b4d9ad59b774718763f6b47166185f4a1480fc875",
+      "exports": [],
+      "links": {}
+    },
     "tests/fixture-activation-concurrency.test.mjs": {
       "sha256": "8a58efa0efff55170487b1cf5634b3bf752d46a47e953709c7ec277828cfc143",
       "exports": [],
@@ -3316,7 +3330,7 @@
       "links": {}
     },
     "tests/private-dashboard-boundary.test.mjs": {
-      "sha256": "a366acf24609fb2ce7d89378aae9b76744fe7573f0706e246dc129f5e0a82dd0",
+      "sha256": "db82c00506d4f2f49b2749b1df4807368c085a55b0117c5eeb4e4b1e62b68f56",
       "exports": [],
       "links": {}
     },

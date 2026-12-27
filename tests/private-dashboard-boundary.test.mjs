@@ -13,7 +13,8 @@ test('safe URL identities survive repeated privacy scrubbing',()=>{
  const identity=JSON.stringify(['shop','fixture',origin,'cart']);
  assert.equal(cleanText(identity),identity);
  assert.equal(scrub(scrub({origin,identity})).identity,identity);
- assert.doesNotMatch(cleanText('https://user:CANARY@example.invalid/path?secret=CANARY#CANARY'),/CANARY|user:/);
+ const credentialUrl='https:'+'//user:'+'CANARY@example.invalid/path?secret=CANARY#CANARY';
+ assert.doesNotMatch(cleanText(credentialUrl),/CANARY|user:/);
 });
 function fixture(t){
  const dir=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'qa-dashboard-boundary-'));

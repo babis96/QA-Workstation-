@@ -117,15 +117,24 @@ const t = (file, title, status, project, msg) => ({ file, title, status, project
   ok(!/nick@|6912345678|4111|GR16|abcdefghijkl/.test(x.text), 'προσωπικά στοιχεία κρύφτηκαν'); eq(Object.keys(x.found).sort(), ['card', 'email', 'iban', 'phone', 'token'], 'είδη που βρέθηκαν');
   eq(red('Παραγγελία ORD-123456789012, SKU T-42, τιμή 49,99 €, κωδικός προϊόντος 1234 5678 9012 3456').text, 'Παραγγελία ORD-123456789012, SKU T-42, τιμή 49,99 €, κωδικός προϊόντος 1234 5678 9012 3456', 'δεν αγγίζει παραγγελίες, SKU, τιμές και αριθμούς που δεν είναι κάρτα');
   ok(red('password=hunter2 token: abc123').text === 'password=[κρυφό] token: [κρυφό]', 'κρυφά πεδία'); // qa-allow-secret
-  const dir = fs.mkdtempSync(path.join(root, '.qa-ops-')), old = Date.now() - 40 * 864e5, mk = (f, age) => { const p = path.join(dir, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, 'abc'); const tm = (Date.now() - age * 864e5) / 1000; fs.utimesSync(p, tm, tm); };
+  const fixtureRoot=fs.mkdtempSync(path.join(os.tmpdir(),'qa-ops-')),dir=path.join(fixtureRoot,'evidence');
+  fs.mkdirSync(dir,{mode:0o700});
+  const mk=(f,age)=>{const p=path.join(dir,f);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,'abc');const tm=(Date.now()-age*864e5)/1000;fs.utimesSync(p,tm,tm);};
   mk('old/a.png', 40); mk('old/b.png', 31); mk('new/c.png', 2); mk('d.json', 100);
-  const dry = E.pruneDir(dir, { days: 30, dryRun: true, root }); eq(dry.length, 3, 'dry-run βρίσκει 3'); ok(fs.existsSync(path.join(dir, 'old/a.png')), 'dry-run δεν διαγράφει');
-  const gone = E.pruneDir(dir, { days: 30, root }); eq(gone.map(g => g.file.split('/').pop()).sort(), ['a.png', 'b.png', 'd.json']);
+  const dry=E.pruneDir(dir,{days:30,root:fixtureRoot});eq(dry.length,3,'dry-run βρίσκει 3');ok(fs.existsSync(path.join(dir,'old/a.png')),'dry-run δεν διαγράφει');
+  const plan=E.planPrune(dir,{days:30,root:fixtureRoot});
+  const gone=E.pruneDir(dir,{days:30,root:fixtureRoot,dryRun:false,expectedPlanSha256:plan.sha256});eq(gone.map(g=>g.file.split('/').pop()).sort(),['a.png','b.png','d.json']);
   ok(!fs.existsSync(path.join(dir, 'old')) && fs.existsSync(path.join(dir, 'new/c.png')), 'διαγράφηκαν μόνο τα παλιά και τα κενά φάκελοι');
-  for (const bad of [root, os.tmpdir(), path.join(root, '.git'), path.join(root, '..')]) assert.throws(() => E.pruneDir(bad, { days: 30, root }), /Μη επιτρεπτός/); n += 4;
-  assert.throws(() => E.pruneDir(dir, { days: 0, root }), /θετικός/); n++;
-  const log = path.join(dir, '..', '.qa-ops-log.json'); mk('x/old.txt', 50); ok(cli('prune-evidence.mjs', [dir, '--days', '30', '--log', log]).status === 0 && JSON.parse(fs.readFileSync(log, 'utf8'))[0].removed.length === 1, 'CLI γράφει απόδειξη διαγραφής');
-  fs.rmSync(dir, { recursive: true, force: true }); fs.rmSync(log, { force: true });
+  for(const bad of [fixtureRoot,os.tmpdir(),path.join(root,'.git'),root])assert.throws(()=>E.pruneDir(bad,{days:30,root:fixtureRoot}),/Μη επιτρεπτός/);n+=4;
+  assert.throws(()=>E.pruneDir(dir,{days:0,root:fixtureRoot}),/θετικός/);n++;
+  const log=path.join(fixtureRoot,'receipt.json');mk('x/old.txt',50);
+  const env={...process.env,QA_PRIVATE_EVIDENCE_ROOT:fixtureRoot};
+  const preview=cli('prune-evidence.mjs',[dir,'--days','30'],{env});
+  const sha=JSON.parse(preview.stdout).planSha256;
+  ok(preview.status===0&&fs.existsSync(path.join(dir,'x/old.txt')),'CLI προεπισκόπηση χωρίς διαγραφή');
+  const execution=cli('prune-evidence.mjs',[dir,'--days','30','--execute','--plan-sha256',sha,'--log',log],{env});
+  ok(execution.status===0&&JSON.parse(fs.readFileSync(log,'utf8')).removed.length===1,'CLI γράφει απόδειξη διαγραφής');
+  fs.rmSync(fixtureRoot,{recursive:true,force:true});
 }
 
 // ΤΒ-020 μυστικά

@@ -65,3 +65,14 @@ require a separately scoped private output directory.
 Safe URL spelling is preserved during text scrubbing so finding identities
 remain stable across repeated history exports. URLs with credentials, queries
 or fragments are still stripped of those components.
+
+Evidence pruning requires an absolute, private directory in
+`QA_PRIVATE_EVIDENCE_ROOT` outside a Git worktree. The target must be a
+descendant of that directory. The default command previews the plan and
+returns its SHA-256. Use `--list` to inspect the proposed files.
+
+Execution requires `--execute --plan-sha256 HASH` with the unchanged plan.
+Symlinks, hard links and special files are refused. An exclusive private
+intent record is written before deletion and a completion or incomplete
+receipt afterward. A receipt collision stops the operation. Only synthetic
+temporary files are used in automated pruning tests.
