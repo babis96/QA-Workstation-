@@ -19,7 +19,7 @@ const cli = (script, args, opt = {}) => spawnSync(process.execPath, [path.join(r
 // Όταν ο server τρέχει μέσα σε αυτή τη διεργασία, το CLI πρέπει να ξεκινά ασύγχρονα (το spawnSync θα τον μπλόκαρε).
 const cliA = (script, args) => new Promise(res => { const p = spawn(process.execPath, [path.join(root, 'scripts', script), ...args], { cwd: root }); let out = ''; p.stdout.on('data', d => out += d); p.stderr.on('data', d => out += d); p.on('close', code => res({ status: code, stdout: out })); });
 // Αναφορά τύπου Playwright JSON
-const report = list => ({ suites: [...new Set(list.map(x => x.file))].map(f => ({ title: f, file: f, suites: [{ title: 'Site · suite', specs: list.filter(x => x.file === f).map(x => ({ title: x.title, file: f, tests: [{ projectName: x.project || 'desktop', status: x.status, results: x.msg ? [{ errors: [{ message: x.msg }] }] : x.status==='expected' ? [{status:'passed'}] : [] }] })) }] })) });
+const report = list => ({ slug:'fixture',environment:'local',baseUrl:'http://127.0.0.1/',scopeRevision:1,baselineDigest:'a'.repeat(64),buildRevision:'fixture', suites: [...new Set(list.map(x => x.file))].map(f => ({ title: f, file: f, suites: [{ title: 'Site · suite', specs: list.filter(x => x.file === f).map(x => ({ title: x.title, file: f, tests: [{ projectName: x.project || 'desktop', status: x.status, results: x.msg ? [{ errors: [{ message: x.msg }] }] : x.status==='expected' ? [{status:'passed'}] : [] }] })) }] })) });
 const t = (file, title, status, project, msg) => ({ file, title, status, project, msg });
 
 // ΤΒ-016 σταθερότητα
@@ -77,7 +77,7 @@ const t = (file, title, status, project, msg) => ({ file, title, status, project
   ok(!F.slaStatus(r.state.findings[id], Date.parse('2026-12-06T08:00:00Z')).overdue && F.slaStatus(r.state.findings[id], Date.parse('2026-12-06T10:00:00Z')).overdue, 'SLA 24ω από το επανάνοιγμα');
   ok(F.issueDraft(id, r.state.findings[id]).body.includes('qa-fingerprint:' + id), 'αποτύπωμα στο issue');
   // CLI end-to-end
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'qa-ops-')), w = (name, o) => { const p = path.join(dir, name); fs.writeFileSync(p, JSON.stringify(o)); return p; };
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'qa-ops-')), w = (name, o) => { const p = path.join(dir, name); fs.writeFileSync(p, JSON.stringify(o),{mode:0o600}); return p; };
   const prev = w('prev.json', report([t('pricing.spec.ts', 'ok', 'expected')])), bad = w('bad.json', report(base)), good = w('good.json', report([t('pricing.spec.ts', 'ok', 'expected')]));
   eq(cli('compare-runs.mjs', [prev, bad, '--gate', '--required', 'pricing.spec.ts']).status, 1, 'CLI: no-go με --gate'); eq(cli('compare-runs.mjs', [prev, good, '--gate', '--required', 'pricing.spec.ts']).status, 0, 'CLI: go');
   const sp = path.join(dir, 'state.json'); cli('compare-runs.mjs', [prev, bad, '--state', sp, '--write-state']); ok(Object.keys(JSON.parse(fs.readFileSync(sp, 'utf8')).findings).length === 3, 'CLI: αποθήκευση κατάστασης');

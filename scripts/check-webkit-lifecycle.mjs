@@ -11,7 +11,8 @@ const cli=path.join(root,'node_modules/@playwright/test/cli.js');
 try{
   fs.writeFileSync(path.join(dir,'playwright.config.cjs'),`
     module.exports={workers:1,retries:0,reporter:[['json',{outputFile:'result.json'}]],
-      metadata:{clientId:'demo',environment:'local',scopeRevision:1},
+      metadata:{clientId:'demo',environment:'local',scopeRevision:1,baseUrl:'http://127.0.0.1/',
+        baselineDigest:'a'.repeat(64),buildRevision:process.env.CASE_STAGE==='fault'?'broken':'fixed'},
       projects:['chromium','webkit'].map(browserName=>({name:browserName,use:{browserName}}))};
   `);
   fs.writeFileSync(path.join(dir,'checkout.spec.cjs'),`
@@ -37,6 +38,7 @@ try{
       assert.equal(failed.projectName,'webkit');
       assert.match(failed.results[0].error.message,/22/);
     }
+    fs.chmodSync(path.join(dir,'result.json'),0o600);
     const result=spawnSync(process.execPath,[path.join(root,'scripts/compare-runs.mjs'),'-','result.json',
       '--state','ledger.json','--write-state','--required','checkout.spec.cjs','--gate','--json'],{cwd:dir,encoding:'utf8'});
     assert.equal(result.status,status,result.stdout+result.stderr);

@@ -451,15 +451,14 @@
   },
   {
     "path": "scripts/check-ops.mjs",
-    "sha256": "86cfb2d062a4356701226760b065a0e62b26bf661babed1362d501e4b3a88000",
+    "sha256": "69b6c16d12dec9b0af6852595882825fe0af5a3d6008d770cd3dd0cdf8ec1c14",
     "assessment": "static",
     "signals": {
-      "scope": false,
+      "scope": true,
       "privacy": true,
       "approval": false
     },
     "findings": [
-      "SCOPE_BINDING_UNCONFIRMED",
       "APPROVAL_BINDING_UNCONFIRMED"
     ],
     "disposition": "internal-review-required"
@@ -573,7 +572,7 @@
   },
   {
     "path": "scripts/check-retests.mjs",
-    "sha256": "5e448265353d0b134fc763d51029483cfbd6b332bbc42727ae49397fab1aabbf",
+    "sha256": "c62bd1cc891894dd7a24acfa2749320b374061f3042109784f509ba13d9c17c9",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -603,7 +602,7 @@
   },
   {
     "path": "scripts/check-webkit-lifecycle.mjs",
-    "sha256": "bc6af0bde3c8c0df44bb71c8031c65c2053e2b1ee2ff5081c11bf5a7baeeae53",
+    "sha256": "915d209d8b87485a6a975baba4ebd6424696abbd1278a184cbb227647f21a21f",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -630,15 +629,14 @@
   },
   {
     "path": "scripts/compare-runs.mjs",
-    "sha256": "4b0631adc04f5475f61c02af755b26d3a38def6ccc6b1e847ac0fe59488f717c",
+    "sha256": "0aca1d45695628c1743fe4fffe6124d96638e29cff85afaf316bf137f308735e",
     "assessment": "static",
     "signals": {
-      "scope": false,
+      "scope": true,
       "privacy": true,
       "approval": false
     },
     "findings": [
-      "SCOPE_BINDING_UNCONFIRMED",
       "APPROVAL_BINDING_UNCONFIRMED"
     ],
     "disposition": "internal-review-required"

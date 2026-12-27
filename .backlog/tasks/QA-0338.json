@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0338",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Bind comparison ledgers to scope and distinct builds",
+  "outcome": "Reject foreign baselines and prevent previously failing builds from closing findings.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Require private scoped input and a baseline identity.",
+    "Bind the ledger to its scope and track failing builds.",
+    "Exercise real CLI and browser retest regressions."
+  ],
+  "scope": {
+    "include": [
+      "Local comparison and retest evidence."
+    ],
+    "exclude": [
+      "Main, paid services, publication, live customer execution and independent checkpoint certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "scripts/compare-runs.mjs",
+      "purpose": "Comparison scope and retest behavior."
+    },
+    {
+      "path": "lib/private-comparison-state.mjs",
+      "purpose": "Comparison scope and retest behavior."
+    },
+    {
+      "path": "lib/findings.cjs",
+      "purpose": "Comparison scope and retest behavior."
+    }
+  ],
+  "outputs": [
+    "lib/comparison-proof.mjs",
+    "scripts/compare-runs.mjs",
+    "tests/comparison-proof.test.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Foreign and old build comparisons fail closed.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/comparison-proof.test.mjs",
+        "text": "a build with a previously observed failure"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "The comparison is bound to a scope digest.",
+      "check": {
+        "kind": "file_contains",
+        "path": "scripts/compare-runs.mjs",
+        "text": "state.scopeDigest"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798360341,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798360342,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798360342,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

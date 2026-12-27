@@ -119,3 +119,16 @@ Premium PDF checks accept `PHASE_PDF_DIR` under the same private-root rule.
 Both publish only after the fixture checks succeed. Visual output is placed
 in new language directories with private permissions. These files are local
 synthetic evidence and do not authorize client delivery.
+
+Comparison reports must be in an owned private directory and be regular,
+private, unlinked files. Each report must identify the tenant, environment,
+target URL, scope revision, baseline digest and store build revision. These
+values may be provided in report metadata. A ledger is bound to the tenant,
+environment, target and baseline. An unbound historical ledger requires review
+before migration.
+
+A finding closes only when the affected projects have clean results on a
+different build. Previously failing builds cannot close the finding. Foreign
+scopes, changed baselines, skipped checks and interrupted reports remain
+incomplete. The supplied build and baseline identifiers still require
+independent provenance for production certification.

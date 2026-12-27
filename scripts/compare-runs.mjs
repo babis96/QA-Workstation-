@@ -4,6 +4,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {withPrivateComparisonState} from '../lib/private-comparison-state.mjs';
+import {comparisonIdentity,comparableProof,recordFailureBuild} from '../lib/comparison-proof.mjs';
+import {privateArtifactDirectory,readPrivateArtifact} from '../lib/private-artifact-files.mjs';
 import {scrub} from '../lib/phase-privacy.mjs';
 import {assertClientArtifactValues} from '../lib/client-artifact-privacy.mjs';
 import { createRequire } from 'node:module';
@@ -12,7 +14,13 @@ const args = process.argv.slice(2), opt = n => { const i = args.indexOf('--' + n
 const [prevFile, currFile] = args.filter((a, i) => !a.startsWith('--') && !['--required', '--state'].includes(args[i - 1]));
 if (!prevFile || !currFile) { console.error('Χρήση: node scripts/compare-runs.mjs <prev.json|-> <curr.json> [--required a.spec.ts,b.spec.ts] [--state s.json] [--write-state] [--json] [--gate] [--issues]'); process.exit(2); }
 const load = f => {
-  try { return JSON.parse(fs.readFileSync(f,'utf8').replace(/^\uFEFF/,'')); }
+  try {
+    const file=path.resolve(f);
+    privateArtifactDirectory(path.dirname(file));
+    const bytes=readPrivateArtifact(file,50000000);
+    if(!bytes)throw Error('MISSING_REPORT');
+    return JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/,''));
+  }
   catch { console.error('INCOMPLETE: unreadable report or state'); process.exit(2); }
 };
 const currReport=load(currFile), prevReport=prevFile==='-'?null:load(prevFile);
@@ -21,9 +29,17 @@ if(!Array.isArray(currReport?.suites) || (prevFile!=='-' && !Array.isArray(prevR
 }
 const curr=scrub(F.extractFindings(currReport)), prev=prevReport?scrub(F.extractFindings(prevReport)):[];
 const required = (opt('required') || '').split(',').filter(Boolean), cov = scrub(F.coverage(currReport, required));
-const proof = F.evidence(currReport);
+let identity,previousIdentity;
+try{
+ identity=comparisonIdentity(currReport);
+ if(prevReport)previousIdentity=comparisonIdentity(prevReport);
+ if(previousIdentity&&previousIdentity.scope!==identity.scope)throw Error('COMPARISON_SCOPE_MISMATCH');
+}catch{
+ console.error('INCOMPLETE: comparison scope or baseline requires review');process.exit(2);
+}
+const observedProof=F.evidence(currReport);
 const missingPriorCase=prevReport && [...F.evidence(prevReport)].some(([id,projects])=>
-  [...projects.keys()].some(project=>!proof.get(id)?.has(project)));
+  [...projects.keys()].some(project=>!observedProof.get(id)?.has(project)));
 const nowIso = new Date().toISOString(), stateFile = opt('state');
 const write=args.includes('--write-state');
 let result;
@@ -36,10 +52,16 @@ try{
   if(!saved?.findings || typeof saved.findings!=='object' || Array.isArray(saved.findings)){
     throw Error('COMPARISON_STATE_INVALID');
   }
+  if(saved.scopeDigest&&saved.scopeDigest!==identity.scope)throw Error('COMPARISON_SCOPE_MISMATCH');
+  if(!saved.scopeDigest&&Object.keys(saved.findings).length)throw Error('COMPARISON_STATE_UNBOUND');
   const before=F.updateState(saved,prev,nowIso).state;
+  for(const finding of prev)recordFailureBuild(before.findings[finding.id],previousIdentity.build);
+  const proof=comparableProof(observedProof,before.findings,identity);
   const { state, events }=F.updateState(before,curr,nowIso,proof);
+  state.scopeDigest=identity.scope;
+  for(const finding of curr)recordFailureBuild(state.findings[finding.id],identity.build);
   const pending=events.filter(e=>e.type==='pending-retest');
-  const v=F.verdict({curr,cov,pending,incomplete:missingPriorCase || !proof.size || [...proof.values()].some(ps=>[...ps.values()].includes(false))});
+  const v=F.verdict({curr,cov,pending,incomplete:missingPriorCase || !observedProof.size || [...observedProof.values()].some(ps=>[...ps.values()].includes(false))});
   const sla = Object.entries(state.findings).filter(([, e]) => e.status !== 'fixed').map(([id, e]) => ({ id, severity: e.severity, title: e.title, ...F.slaStatus(e, Date.now()) }));
   const cmp={
     new:curr.filter(f=>!before.findings[f.id]),

@@ -10,9 +10,9 @@ export function verifyFindingOutputCanaries(t){
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'qa-findings-'));
  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
  const report=path.join(dir,'results.json'),state=path.join(dir,'state.json');
- const raw={suites:[{file:'checkout.spec.ts',specs:[{file:'checkout.spec.ts',title:'password=CANARY_TITLE',
+ const raw={slug:'fixture',environment:'local',baseUrl:'http://127.0.0.1/',scopeRevision:1,baselineDigest:'a'.repeat(64),buildRevision:'fixture',suites:[{file:'checkout.spec.ts',specs:[{file:'checkout.spec.ts',title:'password=CANARY_TITLE',
   tests:[{projectName:'chromium',status:'unexpected',results:[{errors:[{message:'Authorization: Bearer CANARY_ERROR'}]}]}]}]}]};
- fs.writeFileSync(report,JSON.stringify(raw));
+ fs.writeFileSync(report,JSON.stringify(raw),{mode:0o600});
  const env={...process.env};delete env.QA_SLACK_WEBHOOK;delete env.QA_TEAMS_WEBHOOK;
  const run=(script,args)=>spawnSync(process.execPath,[path.join(root,script),...args],
   {cwd:dir,env,encoding:'utf8',timeout:20000});
