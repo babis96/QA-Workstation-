@@ -50,6 +50,7 @@ test('hub confines drafts, reports and previews to private storage',{timeout:300
   const dir=path.join(base,'alpha'),cfg=path.join(dir,'client-config.json'),reports=path.join(dir,'reports');
   assert.equal(fs.statSync(dir).mode&0o077,0);assert.equal(fs.statSync(cfg).mode&0o077,0);
   const plan={...JSON.parse(fs.readFileSync(cfg)),approvedTargets:[origin+'/'],hasApprovedPlan:true,
+   environment:'local-fixture',scopeRevision:1,build:'broken',
    plannedTotal:1,requiredIds:['ITEM'],apiChecks:[{name:'ITEM',path:'/item',expectedStatus:200}]};
   fs.writeFileSync(cfg,JSON.stringify(plan));
   const lock=acquirePrivateArtifactLock(path.join(out,'.qa-hub.lock'));
@@ -64,13 +65,16 @@ test('hub confines drafts, reports and previews to private storage',{timeout:300
   assert.ok(fs.readFileSync(preview,'utf8').includes('NO-GO'));
   await check(2,'retest','alpha','bad');
   status=200;
-  await check(0,'retest','alpha',id);assert.equal(hits,2);
+  await check(2,'retest','alpha',id);assert.equal(hits,2);
+  assert.equal(summary().context.retests[0].state,'Not retested');
+  fs.writeFileSync(cfg,JSON.stringify({...plan,build:'fixed'}));
+  await check(0,'retest','alpha',id);assert.equal(hits,3);
   assert.equal(fs.existsSync(preview),false);
   await check(0,'preview','alpha');
   assert.ok(fs.readFileSync(preview,'utf8').includes('Passed on retest'));
   const saved=fs.readFileSync(cfg);
   fs.renameSync(cfg,cfg+'.saved');fs.symlinkSync(cfg+'.saved',cfg);
-  await check(2,'run','alpha');assert.equal(hits,2);
+  await check(2,'run','alpha');assert.equal(hits,3);
   assert.equal(loadReport(base,'alpha',{privateOnly:true}),null);
   fs.unlinkSync(cfg);fs.renameSync(cfg+'.saved',cfg);assert.deepEqual(fs.readFileSync(cfg),saved);
   fs.chmodSync(path.join(reports,'client-summary.json'),0o644);
