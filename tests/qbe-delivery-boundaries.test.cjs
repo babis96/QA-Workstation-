@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { DatabaseSync } = require('node:sqlite');
-const { openStore } = require('../lib/qbe-store.cjs');
+const { openStore, SCHEMA_VERSION } = require('../lib/qbe-store.cjs');
 
 test('v19 upgrade preserves receipts and requires intent for new deliveries', t => {
   const dir = fs.mkdtempSync(path.join(fs.realpathSync(require('node:os').tmpdir()), 'qbe-v19-'));
@@ -32,7 +32,7 @@ test('v19 upgrade preserves receipts and requires intent for new deliveries', t 
   const started = db.beginPublication(next, digest, scope);
   db.close();
   db = new DatabaseSync(file);
-  assert.equal(db.prepare('PRAGMA user_version').get().user_version, 27);
+  assert.equal(db.prepare('PRAGMA user_version').get().user_version, SCHEMA_VERSION);
   assert.deepEqual(db.prepare('SELECT ord FROM publication_intents').all().map(row => row.ord), ['next']);
   db.close();
   db = openStore(file);

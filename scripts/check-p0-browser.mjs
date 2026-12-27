@@ -25,6 +25,11 @@ let browser;
 try {
   const api=await start(server);
   const baseUrl=await start(shop);
+  const policyFile=path.join(tmp,'fixture-policy.json');
+  fs.writeFileSync(policyFile,JSON.stringify({scope:{tenantId:'fixture',orderId:'order_a',runId:'run_a'},
+    targetOrigin:baseUrl,storePath:path.join(tmp,'fixture-state.sqlite'),request:{requests:150,bytes:20000000,costCents:0,
+    freeVerified:true,pages:1,durationMs:30000},limits:{requests:10000,bytes:1000000000,active:1}}),{mode:0o600});
+  process.env.QBE_LOCAL_POLICY=policyFile;
   const slug='fixture';
   const dir=path.join(tmp,slug);
   fs.mkdirSync(dir);
@@ -32,7 +37,7 @@ try {
   fs.writeFileSync(config,JSON.stringify({name:'Alpha Fixture',slug,baseUrl,
     hasApprovedPlan:true,plannedTotal:2,requiredIds:["CATALOG","VISUAL"],apiChecks:[{name:'CATALOG',method:'GET',path:'/',expectedStatus:200}]}));
   const run=script=>promisify(execFile)(process.execPath,['scripts/'+script+'.mjs',config],{timeout:60000});
-  const capture=()=>run('init-visual-baseline');
+  const capture=()=>run('init-visual-baseline').catch(e=>{if(e.code===2&&e.stdout.includes('REFERENCE_ONLY'))return e;throw e;});
   assert.match((await capture()).stdout,/REFERENCE_ONLY/);
   assert.match((await capture()).stdout,/PASS/);
   await run('run-client-audit');

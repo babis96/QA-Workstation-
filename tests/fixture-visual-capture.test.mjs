@@ -35,7 +35,7 @@ test('visual capture masks fields, blocks foreign resources and detects altered 
  });
  const origin=await listen(local),file=path.join(root,'client-config.json'),dir=path.join(root,'visual-baseline');
  const previousPolicy=process.env.QBE_LOCAL_POLICY,policy=path.join(root,'policy.json');
- fs.writeFileSync(policy,JSON.stringify({scope:{tenantId:'tenant_a',orderId:'order_a',runId:'run_a'},
+ fs.writeFileSync(policy,JSON.stringify({scope:{tenantId:'tenant-a',orderId:'order_a',runId:'run_a'},targetOrigin:origin,
   storePath:path.join(root,'state.sqlite'),request:{requests:150,bytes:20000000,costCents:0,freeVerified:true,pages:1,durationMs:30000},
   limits:{requests:2000,bytes:300000000,active:1}}),{mode:0o600});
  process.env.QBE_LOCAL_POLICY=policy;

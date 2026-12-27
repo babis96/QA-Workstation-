@@ -1,8 +1,8 @@
+import {checkFixtureHygiene} from '../lib/fixture-hygiene.mjs';
+import {withReservedRunner} from '../lib/qbe-reserved-runner.mjs';
 import { assertFixtureTarget } from '../lib/qbe-execution-gateway.mjs';
 import {archiveRun, cleanPath, evidenceContext} from '../dashboard/report-evidence.mjs';
 import { randomUUID } from 'node:crypto';
-import { execFileSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
 import { evaluateReportContract } from '../dashboard/report-contract.mjs';
 import {assertClientArtifactValues,assertClientArtifactText} from '../lib/client-artifact-privacy.mjs';
 import {publicMarkdownText} from '../lib/public-report-text.mjs';
@@ -12,8 +12,13 @@ import path from 'node:path';
 const cfgPath = process.argv[2];
 if (!cfgPath || !fs.existsSync(cfgPath)) { console.error('Usage: node scripts/run-client-audit.mjs <client-config.json>'); process.exit(1); }
 const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8').replace(/^\uFEFF/,''));
+try{
 const target=assertFixtureTarget(cfg.baseUrl);
 if(target.search||target.hash)throw Error('QBE_BASE_URL_COMPONENT_BLOCKED');
+await withReservedRunner(target.href,async runner=>{
+ if(!/^[a-z0-9][a-z0-9_-]{0,63}$/.test(cfg.slug||'')||runner.scope.tenantId!==cfg.slug)
+  throw Error('QBE_RESERVATION_SCOPE_MISMATCH');
+runner.check();
 const outDir = path.join(path.dirname(cfgPath), 'reports');
 fs.mkdirSync(outDir, { recursive: true, mode:0o700 });
 let prior;
@@ -36,8 +41,8 @@ const url = p => {
 };
 async function hit(u) {
   const c = new AbortController(); const t = setTimeout(() => c.abort(), 12000); const s = Date.now();
-  try { const r = await fetch(u, { signal: c.signal, redirect:'manual', headers: { 'user-agent': 'QA-Workstation-ClientAudit/1.1' } }); const body = await r.text(); const h = {}; r.headers.forEach((v,k) => h[k.toLowerCase()] = v); return { ok: true, st: r.status, ms: Date.now() - s, h, body }; }
-  catch (e) { return { ok: false, st: 0, ms: Date.now() - s, h: {}, body: '', err: e.message }; } finally { clearTimeout(t); }
+  try { const r = await runner.fetch(u, { signal: c.signal, redirect:'manual', headers: { 'user-agent': 'QA-Workstation-ClientAudit/1.1' } }); const body = await r.text(); const h = {}; r.headers.forEach((v,k) => h[k.toLowerCase()] = v); return { ok: true, st: r.status, ms: Date.now() - s, h, body }; }
+  catch (e) { if(/^QBE_/.test(e.message||''))throw e; return { ok: false, st: 0, ms: Date.now() - s, h: {}, body: '', err: 'request_failed' }; } finally { clearTimeout(t); }
 }
 const rows = [];
 if (cfg.healthPath) {
@@ -76,12 +81,9 @@ else {
 }
 }
 if (cfg.includeHygiene === true) {
-  try {
-    const output = execFileSync(process.execPath,[fileURLToPath(new URL('./run-hygiene-check.mjs',import.meta.url)),cfg.baseUrl],{timeout:20000});
-    const hygiene = JSON.parse(output);
-    if (!hygiene.ok || !hygiene.checks?.length) throw new Error();
-    rows.push(...hygiene.checks);
-  } catch { rows.push({id:'HYGIENE',status:'ERROR',details:'Hygiene check unavailable'}); }
+  const hygiene=await checkFixtureHygiene(runner,target.href);
+  if(!hygiene.ok||!hygiene.checks.length)throw Error('QBE_HYGIENE_INCOMPLETE');
+  rows.push(...hygiene.checks);
 }
 const visual = path.join(path.dirname(cfgPath),'visual-baseline');
 let referenceHash;
@@ -125,18 +127,26 @@ const summary = {slug:cfg.slug,client:cfg.name,baseUrl:cfg.baseUrl,runId:randomU
   timestamp:new Date().toISOString(),rows,blockers,conditions,referenceHash,visualComparison,context:evidenceContext(cfg,rows,prior),
   hasApprovedPlan:cfg.hasApprovedPlan===true,plannedTotal:cfg.plannedTotal,requiredIds:cfg.requiredIds};
 const contract = evaluateReportContract({...summary,clientName:cfg.name});
+runner.check();
 const decision = summary.decision = contract.policyDecision;
 process.exitCode = contract.exitCode;
 if (!contract.exportAllowed) {
-  fs.writeFileSync(path.join(outDir,'client-summary.json'),JSON.stringify({rows:[],decision:'INCOMPLETE'}));
+  fs.writeFileSync(path.join(outDir,'client-summary.json'),JSON.stringify({rows:[],decision:'INCOMPLETE'}),{mode:0o600});
   fs.rmSync(path.join(outDir,'CLIENT_REPORT.md'),{force:true});
   console.error('Audit blocked:',contract.blockers.join(', '));
-  process.exit(2);
+  process.exitCode=2;return;
 }
 const md = ['# Client Audit: ' + publicMarkdownText(cfg.name), '', '- **Decision:** **' + decision + '**', '- **Blockers:** ' + blockers + ' | **Conditions:** ' + conditions, '', '|ID|Status|Impact|HTTP|ms|Details|','|---|---|---|---:|---:|---|',...rows.map(r => '|'+[r.id,r.status,r.level,r.http,r.ms,r.details].map(v=>publicMarkdownText(v==null?'':String(v))).join('|')+'|')].join('\n');
 assertClientArtifactValues(summary);
 assertClientArtifactText(md);
+runner.check();
 archiveRun(outDir,summary);
 fs.writeFileSync(path.join(outDir, 'client-summary.json'), JSON.stringify(summary, null, 2) + '\n', {mode:0o600});
 fs.writeFileSync(path.join(outDir, 'CLIENT_REPORT.md'), md + '\n', {mode:0o600});
 console.log(md);
+
+},{requireTargetBinding:true});
+}catch(error){
+ console.error('Client audit blocked:',/^QBE_[A-Z_]+$/.test(error.message||'')?error.message:'AUDIT_REVIEW_REQUIRED');
+ process.exitCode=2;
+}

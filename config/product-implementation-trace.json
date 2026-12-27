@@ -164,11 +164,11 @@
             },
             {
               "path": "scripts/run-client-audit.mjs",
-              "line": 127
+              "line": 129
             },
             {
               "path": "scripts/verify-p0.mjs",
-              "line": 77
+              "line": 87
             }
           ],
           "testCandidates": []
@@ -251,15 +251,15 @@
             },
             {
               "path": "scripts/run-client-audit.mjs",
-              "line": 91
+              "line": 93
             },
             {
               "path": "scripts/run-client-audit.mjs",
-              "line": 99
+              "line": 101
             },
             {
               "path": "scripts/run-client-audit.mjs",
-              "line": 115
+              "line": 117
             }
           ],
           "testCandidates": []
@@ -313,6 +313,11 @@
       "exports": [
         "buildServerReleaseCheck"
       ],
+      "links": {}
+    },
+    "docs/fixture-evidence-boundary.md": {
+      "sha256": "9838043198b95869317c5c778c7ac82f6fd808b6358c529d9c1f6cefe40051de",
+      "exports": [],
       "links": {}
     },
     "fixtures/business-oracles.json": {
@@ -878,6 +883,15 @@
       ],
       "links": {}
     },
+    "lib/evidence-receipt.cjs": {
+      "sha256": "c66af5365a0e0c4f89e7e10a45958f5e4b6536fa6c075c420e6c512d49f790d9",
+      "exports": [
+        "sealEvidenceReceipt",
+        "validateEvidenceMetadata",
+        "verifyEvidenceReceipt"
+      ],
+      "links": {}
+    },
     "lib/fixture-batch-budget.mjs": {
       "sha256": "bf7aa4768e23c8e6f7c3796377153bb8f3bb58e3c6bbabc851519da42220e184",
       "exports": [
@@ -915,7 +929,7 @@
           "callerCandidates": [
             {
               "path": "lib/qbe-reserved-runner.mjs",
-              "line": 67
+              "line": 79
             }
           ],
           "testCandidates": [
@@ -978,6 +992,14 @@
           ]
         }
       }
+    },
+    "lib/fixture-hygiene.mjs": {
+      "sha256": "ca8e5638cbdff0dbc0865c10719066578c5e450f20230a5e93e99f25aad35ab2",
+      "exports": [
+        "checkFixtureHygiene",
+        "inspectFixtureTls"
+      ],
+      "links": {}
     },
     "lib/fixture-resource-grants.mjs": {
       "sha256": "165aeea1d565b8b995173edf5e082424e272d68140f82d2f4607099688cbcb53",
@@ -1292,7 +1314,7 @@
       }
     },
     "lib/phase-eh-export-audit.mjs": {
-      "sha256": "362b54f1674743aa7c339fd2ea041688d1fafe20596bffbe0955c9b63e683af0",
+      "sha256": "e19ba9b6bf811453002ee5ddd67f97622d99259373810d007606c037febfaa5c",
       "exports": [
         "assertPublicMetadata",
         "checkExportInventory",
@@ -1863,20 +1885,20 @@
         "assertFixtureTarget": {
           "callerCandidates": [
             {
+              "path": "lib/fixture-hygiene.mjs",
+              "line": 7
+            },
+            {
+              "path": "lib/fixture-hygiene.mjs",
+              "line": 31
+            },
+            {
               "path": "lib/fixture-resource-grants.mjs",
               "line": 9
             },
             {
               "path": "lib/fixture-resource-grants.mjs",
               "line": 14
-            },
-            {
-              "path": "lib/fixture-visual-capture.mjs",
-              "line": 8
-            },
-            {
-              "path": "lib/phase-eh-discovery.mjs",
-              "line": 13
             }
           ],
           "testCandidates": [
@@ -1901,11 +1923,11 @@
           "callerCandidates": [
             {
               "path": "lib/qbe-reserved-runner.mjs",
-              "line": 68
+              "line": 80
             },
             {
               "path": "lib/qbe-reserved-runner.mjs",
-              "line": 70
+              "line": 82
             },
             {
               "path": "scripts/discover-site.mjs",
@@ -2110,11 +2132,33 @@
       }
     },
     "lib/qbe-private-evidence.cjs": {
-      "sha256": "4f688277fa5a9ee744b1d5ceeae9be2cc7f70dfee9a1a7b4dbc5f192790934ba",
+      "sha256": "cd00a951d00b6b79c455fdbdc921ccd0a4875d10ba17183a387214ef697047c2",
       "exports": [
-        "capturePrivateScreenshot"
+        "capturePrivateScreenshot",
+        "verifyPrivateScreenshot"
       ],
-      "links": {}
+      "links": {
+        "capturePrivateScreenshot": {
+          "callerCandidates": [],
+          "testCandidates": [
+            {
+              "path": "tests/private-screenshot-provenance.test.mjs",
+              "line": 32,
+              "name": "private screenshot bytes and scope verify across a recorder restart"
+            }
+          ]
+        },
+        "verifyPrivateScreenshot": {
+          "callerCandidates": [],
+          "testCandidates": [
+            {
+              "path": "tests/private-screenshot-provenance.test.mjs",
+              "line": 34,
+              "name": "private screenshot bytes and scope verify across a recorder restart"
+            }
+          ]
+        }
+      }
     },
     "lib/qbe-private-path.cjs": {
       "sha256": "d2ef8e5d2445ebce29986ff9c2249d0718482d1bb39c9b5bd69cfbfa053dbf52",
@@ -2196,7 +2240,7 @@
       "links": {}
     },
     "lib/qbe-reserved-runner.mjs": {
-      "sha256": "e5f1f995e70ca40ac5bfffabe5e2d6fc13c1f642374035f0c6f3288c9f7737e9",
+      "sha256": "d34ea9183ffc0d9898e3c7bfae56f6eaea1b8df02b3cb69869028991e02459d8",
       "exports": [
         "withReservedRunner"
       ],
@@ -2227,19 +2271,19 @@
               "name": "Phase B-D fixture flow binds quote, guarded execution and approved delivery to one scope"
             },
             {
+              "path": "tests/client-audit-stop.test.mjs",
+              "line": 57,
+              "name": "client audit and hygiene use the reserved scope and stop before additional requests"
+            },
+            {
+              "path": "tests/fixture-hygiene-tls.test.mjs",
+              "line": 36,
+              "name": "TLS inspection is scoped, treats untrusted certificates as warnings and cancels handshakes"
+            },
+            {
               "path": "tests/fixture-policy-binding.test.mjs",
               "line": 57,
               "name": "a changed reservation policy blocks the running transport before fetch"
-            },
-            {
-              "path": "tests/fixture-stop-monitor.test.mjs",
-              "line": 81,
-              "name": "a stop and resume in another process aborts an in-flight HTTP response"
-            },
-            {
-              "path": "tests/fixture-stop-monitor.test.mjs",
-              "line": 95,
-              "name": "stopping during browser navigation closes the old context and prevents subsequent requests"
             }
           ]
         }
@@ -2342,7 +2386,7 @@
             },
             {
               "path": "lib/qbe-reserved-runner.mjs",
-              "line": 21
+              "line": 20
             }
           ],
           "testCandidates": [
@@ -2350,6 +2394,11 @@
               "path": "scripts/check-phase-b-d.integration.test.mjs",
               "line": 78,
               "name": "Phase B-D fixture flow binds quote, guarded execution and approved delivery to one scope"
+            },
+            {
+              "path": "tests/client-audit-stop.test.mjs",
+              "line": 29,
+              "name": "client audit and hygiene use the reserved scope and stop before additional requests"
             },
             {
               "path": "tests/ecja-t013.test.mjs",
@@ -2360,11 +2409,6 @@
               "path": "tests/fixture-activation-concurrency.test.mjs",
               "line": 26,
               "name": "concurrent CLI approval activates exactly once after preflight and exception resolution"
-            },
-            {
-              "path": "tests/fixture-audit-integrity.test.mjs",
-              "line": 15,
-              "name": "actual partial fixture audits reject changed observations and capture bytes"
             }
           ]
         }
@@ -2524,7 +2568,7 @@
       "links": {}
     },
     "scripts/check-p0-browser.mjs": {
-      "sha256": "6b3571706af19625591cbc0258b1954fe3e84a9221037593fe0aba48dd0b3543",
+      "sha256": "199d8b583564c41029f150d6f13a50c61bcddb8452c66d56a7e2e9cb51bbc7b9",
       "exports": [],
       "links": {}
     },
@@ -2621,12 +2665,12 @@
       "links": {}
     },
     "scripts/independent_product_audit.py": {
-      "sha256": "28e1354f6459a995ec296cbc05fc6b85fa9b132d759e0908dbca745227eaa0a8",
+      "sha256": "36e4af6d5f28e4d578ecd3148eb5b1431639bd2e6ab8711bd21723b5574ddd5c",
       "exports": [],
       "links": {}
     },
     "scripts/init-visual-baseline.mjs": {
-      "sha256": "e670cbdee46b8888d4874a9e028f60edd5af02bd4f725489c913c82b427c992f",
+      "sha256": "c9e10bb9e1bfd1b42d4c4353f5847c0732d7067478a1d3980443ad298749fa04",
       "exports": [
         "runFixtureVisual"
       ],
@@ -2741,7 +2785,12 @@
       "links": {}
     },
     "scripts/run-client-audit.mjs": {
-      "sha256": "dc1e9ea94dc5d63ade8a9e189b2999ce97dbb6f0b4d1e6c0f5d1b3d588ff576e",
+      "sha256": "05504a925c291d122b0e5789802c77f9f26510e3dc91b69d745a05d225bbda9c",
+      "exports": [],
+      "links": {}
+    },
+    "scripts/run-hygiene-check.mjs": {
+      "sha256": "5f0c7800eeba0f61046ded8ca77b23a77c987481464666e2e27496a5d48aa3a8",
       "exports": [],
       "links": {}
     },
@@ -2801,7 +2850,7 @@
       "links": {}
     },
     "scripts/verify-p0.mjs": {
-      "sha256": "9e93f3aa4365e6393c699fcf4752fd45c133764a09f2fe1d9a4b00bdea4b2072",
+      "sha256": "1e1858bf8b4bcb1bf4f762abed2713d67bd6467dd3444905b88faa1e9c804cff",
       "exports": [],
       "links": {}
     },
@@ -2817,6 +2866,11 @@
     },
     "scripts/verify_independent_ci.py": {
       "sha256": "2dbbfdedc365dcb6ba462b7af82234703f806335036762c2933fbe4cb667db52",
+      "exports": [],
+      "links": {}
+    },
+    "tests/client-audit-stop.test.mjs": {
+      "sha256": "d2c6452e85b7101a4b9be05a114a1af2b4a54322524dd5acfe8fc34b00703395",
       "exports": [],
       "links": {}
     },
@@ -2890,6 +2944,11 @@
       "exports": [],
       "links": {}
     },
+    "tests/fixture-hygiene-tls.test.mjs": {
+      "sha256": "b3cfc3e45a89d84d36e74a2c0f1e461a4256e6f9876ca3190451dae1eac03591",
+      "exports": [],
+      "links": {}
+    },
     "tests/fixture-live-progress.test.mjs": {
       "sha256": "487c6cd32a02a67658f384c2369bec12d7b00be1c7e3551c447f8e6dc1bdae6c",
       "exports": [],
@@ -2951,7 +3010,7 @@
       "links": {}
     },
     "tests/fixture-visual-capture.test.mjs": {
-      "sha256": "7fc60d3cdb4bdfdf2aa97281ba5df7d7a01c521863d63e0a2ce2b78d992008f2",
+      "sha256": "95f31c0244df3bc7dd753bf628226aaaa2daa8842e2c3917b73987660ec8b804",
       "exports": [],
       "links": {}
     },
@@ -3000,6 +3059,11 @@
       "exports": [],
       "links": {}
     },
+    "tests/private-screenshot-provenance.test.mjs": {
+      "sha256": "f7bd284f01d2f3c123f61064dc416d23d5e47dc9a5321bbffcfbf2b00fb331a5",
+      "exports": [],
+      "links": {}
+    },
     "tests/product-dashboard-gates.test.mjs": {
       "sha256": "88ce761b6880289435c950aff2cfccf94b3308fcdf7cd907f435caf5713dc691",
       "exports": [],
@@ -3030,6 +3094,11 @@
       "exports": [],
       "links": {}
     },
+    "tests/qbe-delivery-boundaries.test.cjs": {
+      "sha256": "afe6accb765dc6197868b05158b9942fc5dba31cc03ee6c701ec70e3bb63e78e",
+      "exports": [],
+      "links": {}
+    },
     "tests/qbe-evidence-provenance.test.cjs": {
       "sha256": "7e406a6b40d1beda022cd1075576684aa92d0e6e1e352f3fb436f10d35eb322d",
       "exports": [],
@@ -3047,6 +3116,11 @@
     },
     "tests/qbe-intake-server.test.mjs": {
       "sha256": "592143b8f1863385c385707c7bf2c48c808007108222e7ffe485393c9edf0ee1",
+      "exports": [],
+      "links": {}
+    },
+    "tests/qbe-migration-retry.test.cjs": {
+      "sha256": "de84981ee5459fe966ee84cc8b9e6b753bd8685c916fa81ed6de8510d2263112",
       "exports": [],
       "links": {}
     },
@@ -8960,7 +9034,7 @@
         ]
       },
       "reviewReason": "Evidence sanitization, duplicate verification and lead scoring need positive and negative fixtures with provenance.",
-      "remaining": "No direct named test call was found in the inspected sources. AC2: Satisfy the original design acceptance: Operator review of measured output and documented blocked cases"
+      "remaining": "A direct test candidate exists. A matching product caller remains unverified. AC2: Satisfy the original design acceptance: Operator review of measured output and documented blocked cases"
     },
     {
       "id": "QBE-020",
@@ -8995,7 +9069,7 @@
         ]
       },
       "reviewReason": "Evidence sanitization, duplicate verification and lead scoring need positive and negative fixtures with provenance.",
-      "remaining": "No direct named test call was found in the inspected sources. AC2: Satisfy the original design acceptance: Positive fixture plus deliberately failing negative fixture; evidence recorded"
+      "remaining": "A direct test candidate exists. A matching product caller remains unverified. AC2: Satisfy the original design acceptance: Positive fixture plus deliberately failing negative fixture; evidence recorded"
     },
     {
       "id": "QBE-021",
@@ -9030,7 +9104,7 @@
         ]
       },
       "reviewReason": "Evidence sanitization, duplicate verification and lead scoring need positive and negative fixtures with provenance.",
-      "remaining": "No direct named test call was found in the inspected sources. AC2: Satisfy the original design acceptance: Schema validation, replay and failure-path test; no external side effects"
+      "remaining": "A direct test candidate exists. A matching product caller remains unverified. AC2: Satisfy the original design acceptance: Schema validation, replay and failure-path test; no external side effects"
     },
     {
       "id": "QBE-025",

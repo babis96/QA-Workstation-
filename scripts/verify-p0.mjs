@@ -20,6 +20,11 @@ async function listen(s) {
 }
 try {
   const baseUrl=await listen(shop);
+  const policyFile=path.join(root,'fixture-policy.json');
+  fs.writeFileSync(policyFile,JSON.stringify({scope:{tenantId:'alpha',orderId:'order_a',runId:'run_a'},
+    targetOrigin:baseUrl,storePath:path.join(root,'fixture-state.sqlite'),request:{requests:150,bytes:20000000,costCents:0,
+    freeVerified:true,pages:1,durationMs:30000},limits:{requests:10000,bytes:1000000000,active:1}}),{mode:0o600});
+  process.env.QBE_LOCAL_POLICY=policyFile;
   const api=await listen(server);
   const report=slug=>fetch(api+'/report?slug='+slug);
   const clients=async()=> (await (await fetch(api+'/api/clients')).json()).clients;
@@ -27,11 +32,16 @@ try {
   assert.equal((await fetch(api+'/report')).status,404);
   const cfg={slug:'alpha',name:'Alpha',baseUrl,hasApprovedPlan:true,plannedTotal:1,
     requiredIds:['CATALOG'],apiChecks:[{name:'CATALOG',path:'/catalog',expectedStatus:200}]};
-  const intake=data=>fetch(api+'/api/run/intake',{method:'POST',body:JSON.stringify(data)});
-  assert.equal((await intake(cfg)).status,200);
-  assert.equal((await intake({...cfg,slug:'beta',name:'Beta'})).status,200);
+  const intake=data=>fetch(api+'/api/run/intake',{method:'POST',
+    headers:{'content-type':'application/json',origin:api},body:JSON.stringify(data)});
+  const draft={slug:cfg.slug,name:cfg.name,baseUrl:cfg.baseUrl};
+  assert.equal((await intake(draft)).status,200);
+  assert.equal((await intake(draft)).status,409);
+  assert.equal((await intake({...draft,slug:'beta',name:'Beta'})).status,200);
   assert.equal((await report('alpha')).status,404);
   const dir=path.join(root,'alpha');
+  // Synthetic operator-approved fixture for the isolated CLI test.
+  fs.writeFileSync(path.join(dir,'client-config.json'),JSON.stringify(cfg));
   const summary=path.join(dir,'reports','client-summary.json');
   const save=data=>fs.writeFileSync(summary,JSON.stringify(data));
   async function audit() {

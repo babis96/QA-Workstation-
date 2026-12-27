@@ -87,7 +87,10 @@ export async function runFixtureVisual(configFile,{executablePath}={}){
     const candidate=path.join(dir,name);if(inspect(candidate,20000000))fs.unlinkSync(candidate);
    }
   }
-  const {bytes,diffPct}=await withReservedRunner(cfg.baseUrl,runner=>captureFixtureVisual(cfg.baseUrl,{reference:previous?.bytes,executablePath,guard:runner.guard}));
+  const {bytes,diffPct}=await withReservedRunner(cfg.baseUrl,runner=>{
+   if(runner.scope.tenantId!==cfg.slug)throw Error('QBE_RESERVATION_SCOPE_MISMATCH');
+   return captureFixtureVisual(cfg.baseUrl,{reference:previous?.bytes,executablePath,guard:runner.guard});
+  },{requireTargetBinding:true});
   if(!validPng(bytes))throw Error('VISUAL_CAPTURE_INVALID');
   const info={version:2,width:1440,height:900,browser:'chromium',slug:cfg.slug,baseUrl:cfg.baseUrl,
    maskPolicy:VISUAL_MASK_POLICY,capturedAt:new Date().toISOString(),hash:hash(bytes)};

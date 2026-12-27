@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { DatabaseSync } = require('node:sqlite');
-const { openStore } = require('../lib/qbe-store.cjs');
+const { openStore, SCHEMA_VERSION } = require('../lib/qbe-store.cjs');
 
 test('failed v19 upgrade rolls back DDL, version and evidence cleanup before retry', t => {
   const dir = fs.mkdtempSync(path.join(fs.realpathSync(require('node:os').tmpdir()), 'qbe-retry-'));
@@ -39,7 +39,7 @@ test('failed v19 upgrade rolls back DDL, version and evidence cleanup before ret
   try { assert.ok(recovered.getDeliveryApproval(scope, digest)); }
   finally { recovered.close(); }
   inspect(db => {
-    assert.equal(db.prepare('PRAGMA user_version').get().user_version, 27);
+    assert.equal(db.prepare('PRAGMA user_version').get().user_version, SCHEMA_VERSION);
     assert.equal(db.prepare('SELECT count(*) AS n FROM publication_intents').get().n, 0);
     assert.deepEqual(db.prepare('SELECT evidence_id FROM fixture_evidence').all().map(row => row.evidence_id), ['active']);
     assert.equal(db.prepare('PRAGMA integrity_check').get().integrity_check, 'ok');

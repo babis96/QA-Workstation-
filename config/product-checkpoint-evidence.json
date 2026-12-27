@@ -70,20 +70,20 @@
       "remaining": "The preflight reports versions and missing dependencies and blocks the full gate. The pinned browser installation and actual WSL audit remain unverified."
     },
     "FIX-002-04": {
-      "evidence": "tests/privacy-boundary.test.mjs",
-      "remaining": "Structured scrubbing, client artifacts, manual QA, dashboard drafts and plans, exploratory records and onboarding reviews reject known secret or personal-data canaries. Discovery stores bounded platform markers and scoped URLs. Other output routes remain under review."
+      "evidence": "certifications/PRODUCT-INCREMENT-069.md",
+      "remaining": "Structured output and explicitly marked screenshot fields are checked with synthetic privacy canaries. Unmarked content and other export routes still require review."
     },
     "FIX-002-05": {
-      "evidence": "tests/legacy-egress-boundary.test.mjs",
-      "remaining": "Legacy evidence, handoff and triage output now require an owned private directory and refuse overwrite. Legacy sending and paid triage are blocked. Existing client, manual and dashboard output controls remain tested. Other export routes need output-level tests or explicit denial."
+      "evidence": "certifications/PRODUCT-INCREMENT-069.md",
+      "remaining": "Legacy evidence, handoff and triage require private output. The scoped screenshot helper now writes a masked PNG and signed receipt without overwrite. Other active export routes still require output-level tests or explicit denial."
     },
     "FIX-002-06": {
-      "evidence": "tests/scoped-evidence.test.mjs",
-      "remaining": "Fixture screenshot provenance and exploratory image metadata bind tenant, order and run to the actual bytes. Other evidence kinds and durable independent trust remain unverified."
+      "evidence": "certifications/PRODUCT-INCREMENT-069.md",
+      "remaining": "The local screenshot helper signs the tenant, order, run, scope revision, case, browser, viewport, finding, time and byte digest. Other evidence types and provisioning of trusted recorder keys remain unverified."
     },
     "FIX-002-07": {
-      "evidence": "tests/scoped-evidence.test.mjs",
-      "remaining": "Fixture capture tampering and exploratory image scope or digest changes are rejected. Other evidence exporters and independently trusted provenance remain unverified."
+      "evidence": "certifications/PRODUCT-INCREMENT-069.md",
+      "remaining": "The local screenshot verifier rejects changed bytes, foreign scope, expired receipts and untrusted signers. Other evidence exporters and production trust provisioning remain unverified."
     },
     "FIX-003-01": {
       "evidence": "tests/phase-eh-browser.test.mjs",
@@ -106,8 +106,8 @@
       "remaining": "The accepted local intake, target, database and reservation policy are bound before and during execution. An authorized external adapter remains unverified."
     },
     "FIX-003-08": {
-      "evidence": "tests/phase-eh-browser.test.mjs",
-      "remaining": "Local CLI requires an intake binding and execution rejects open exceptions, revoked consent and unpaid accounts. External execution and trusted operator identity remain unverified."
+      "evidence": "certifications/PRODUCT-INCREMENT-069.md",
+      "remaining": "The local client audit, visual capture and hygiene commands bind the target origin to the operator policy and stop on policy changes or execution stop. External execution and trusted operator identity remain unverified."
     },
     "FIX-003-09": {
       "evidence": "tests/phase-eh-browser.test.mjs",
@@ -122,8 +122,8 @@
       "remaining": "Local multi-finding comparison across three browsers and durable claim recovery are tested. Merchant version provenance and independently authorized staging retest remain unverified."
     },
     "FIX-007-03": {
-      "evidence": "tests/qbe-evidence-provenance.test.cjs",
-      "remaining": "Fixture capture and audit provenance are checked at staging and inspection. Exploratory images bind tenant, order, run, record and byte digest; onboarding reviews are checked against the draft digest. Other exporters and independently trusted provenance remain unverified."
+      "evidence": "certifications/PRODUCT-INCREMENT-069.md",
+      "remaining": "Fixture and exploratory provenance is checked. The local screenshot receipt verifies a trusted Ed25519 signer, exact scope, age and bytes. Other exporters and production key provisioning remain unverified."
     },
     "FIX-007-29": {
       "evidence": "tests/fixture-live-progress.test.mjs",
@@ -134,12 +134,12 @@
       "remaining": "The local signed delivery and three-browser retest exercise simultaneous resolved, open and new findings, with duplicate refusal. SIGKILL recovery is separately tested. Actual designated-recipient receipt remains unverified."
     },
     "FIX-007-02": {
-      "evidence": "tests/legacy-egress-boundary.test.mjs",
-      "remaining": "Client, dashboard, manual, exploratory and onboarding outputs check privacy canaries. Legacy evidence and triage now test credential redaction and private output. Other active routes still need output-level tests or documented exclusions."
+      "evidence": "certifications/PRODUCT-INCREMENT-069.md",
+      "remaining": "Client, dashboard, manual, exploratory, onboarding and local masked screenshot outputs have privacy checks. Unmarked screenshot content and other active routes still require review."
     },
     "FIX-007-04": {
-      "evidence": "config/phase-eh-export-register.json",
-      "remaining": "The static inventory checks direct and delegated writers for 64 candidates. Legacy evidence, handoff and triage are bound to a private output root. Remaining routes need output-level tests or explicit denial."
+      "evidence": "certifications/PRODUCT-INCREMENT-069.md",
+      "remaining": "The static inventory checks direct and delegated writers for 65 candidates. The local screenshot helper and legacy evidence, handoff and triage use private output. Remaining routes need output-level tests or explicit denial."
     },
     "FIX-007-10": {
       "evidence": "tests/phase-eh-browser.test.mjs",
@@ -162,8 +162,8 @@
       "remaining": "Signed test-key approval, rejection, preview binding and recovery are exercised. An actual independent human review remains required."
     },
     "FIX-006-06": {
-      "evidence": "docs/legacy-output-boundaries.md",
-      "remaining": "Client dashboard rendering and scoped export paths have checks. Legacy evidence, handoff and triage use a private output root. Other active export routes still require individual output tests or explicit denial."
+      "evidence": "certifications/PRODUCT-INCREMENT-069.md",
+      "remaining": "Client dashboard, scoped exports and the private screenshot helper have local boundary checks. Other active export routes still require individual output tests or explicit denial."
     },
     "FIX-005-05": {
       "evidence": "tests/discovery-family-corpus-browser.test.mjs",
