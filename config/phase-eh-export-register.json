@@ -185,8 +185,23 @@
     "disposition": "internal-review-required"
   },
   {
+    "path": "lib/private-artifact-files.mjs",
+    "sha256": "660e4ade75d7ba69c05b96cebf1632f04845a64f2ab24466c8f56d0a081720ea",
+    "assessment": "static",
+    "signals": {
+      "scope": false,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "SCOPE_BINDING_UNCONFIRMED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
     "path": "lib/private-client-reports.mjs",
-    "sha256": "7899fbfc3d3213933ca0cc04232004a757c812557b5f82701c4fab65fd10819d",
+    "sha256": "62edad5f6272e3deaa1c7c2139790549b4b6485373ac0128d7082d013a158ed6",
     "assessment": "static",
     "signals": {
       "scope": true,

@@ -5,7 +5,7 @@ client configuration. Its directory must be private, owned by the operator,
 outside a Git worktree and free of symlinks. The reports directory follows
 the same rules.
 
-A SQLite lock serializes writers. The state file is marked RUNNING before
+A Linux file lock serializes writers. The `flock` command is required in WSL or Linux. The state file is marked RUNNING before
 requests and COMPLETE only after the archived and current reports are
 written. Before replacing current files, the writer saves private recovery copies.
 An interrupted or rejected run leaves prior data available for recovery, and
