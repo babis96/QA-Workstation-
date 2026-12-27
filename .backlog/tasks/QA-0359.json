@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0359",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Verify direct CLI denies unapproved fixture execution",
+  "outcome": "Exercise the direct runner before approval with open exceptions and verify zero requests.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Read the fixture authorization and direct CLI boundary.",
+    "Attempt direct execution with an open exception and without an execution grant.",
+    "Verify the local server receives no requests."
+  ],
+  "scope": {
+    "include": [
+      "Local direct CLI admission for FIX-003-08."
+    ],
+    "exclude": [
+      "Live staging or production operations, paid services and main."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "scripts/phase-eh-live.mjs",
+      "purpose": "Direct execution CLI."
+    },
+    {
+      "path": "lib/phase-eh-service.mjs",
+      "purpose": "Execution authorization boundary."
+    },
+    {
+      "path": ".backlog/reviews/FIX-003.json",
+      "purpose": "Reviewed checkpoint scope."
+    }
+  ],
+  "outputs": [
+    "tests/qbe-cli-preflight-stop.test.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "The direct CLI rejects unapproved execution before network access.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/qbe-cli-preflight-stop.test.mjs",
+        "text": "fixture_execution_approval_required"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798387460,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798387460,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798387724,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

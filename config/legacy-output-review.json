@@ -1066,6 +1066,20 @@
         "name": "revision storage rejects public roots, unsafe files and replacement",
         "witness": "saveRevision"
       }
+    },
+    {
+      "id": "EXP-017",
+      "path": "lib/client-pdf-structure.mjs",
+      "sha256": "d9f992eb99a9075e161e5171279ad5c66040e06bca475dbd499742cc56dceacf",
+      "status": "bounded",
+      "behavior": "Private scratch inspection rejects reported embedded files, JavaScript and unreviewed metadata.",
+      "remaining": "Raster content and other PDF actions require separate review.",
+      "test": {
+        "path": "tests/qa-pdf-privacy-structure.test.mjs",
+        "sha256": "dfce39ed7148115de2da8b7eb215c167c442b9f678919da07d1f960c1f3cd9f1",
+        "name": "PDF metadata is checked beyond visible text",
+        "witness": "inspectClientPdfStructure"
+      }
     }
   ],
   "support": [

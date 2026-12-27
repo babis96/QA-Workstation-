@@ -45,7 +45,12 @@
       "links": {}
     },
     "config/product-executed-test-evidence.json": {
-      "sha256": "9384f09ad9dbaccc0adfcd68efb9836732ea5dd8128270e5469c14ffc482e709",
+      "sha256": "eacfb128632dd625a064f1b3e434458053bbc8c157851a28f0303e1097d14e88",
+      "exports": [],
+      "links": {}
+    },
+    "config/product-scoped-ci-proofs.json": {
+      "sha256": "e9cb538dda6e0c3689511fbd801523aa3679066a079a8b0bfbdbf4fe8ed800af",
       "exports": [],
       "links": {}
     },
@@ -368,6 +373,16 @@
       ],
       "links": {}
     },
+    "docs/client-pdf-privacy.md": {
+      "sha256": "b74ace4ece8399d50a4328e3621aefac43128728267348cbf23d600e946a35a5",
+      "exports": [],
+      "links": {}
+    },
+    "docs/ecja-local-safety-cases.md": {
+      "sha256": "9a753b93d76a25d490101f7fe2d65cea2cb8226c18de1c04e2fd772f9649e31f",
+      "exports": [],
+      "links": {}
+    },
     "docs/executed-test-evidence.md": {
       "sha256": "92ad594c8892e0d863edfdb7e820391ef505edbf21f8471c014fd944763ec1bc",
       "exports": [],
@@ -439,12 +454,19 @@
       "links": {}
     },
     "lib/client-artifact-privacy.mjs": {
-      "sha256": "d2595753421f0df2e3c4c5b203081d3ad90fdf98b6dee14527f72ea469663637",
+      "sha256": "22265e9258a9692f8da45fec3f8a088488be7b45a63796f25db40e7e374bbc1f",
       "exports": [
         "assertClientArtifactText",
         "assertClientArtifactValues",
         "assertClientDeliveryPdfs",
         "assertClientPdfPrivacy"
+      ],
+      "links": {}
+    },
+    "lib/client-pdf-structure.mjs": {
+      "sha256": "d9f992eb99a9075e161e5171279ad5c66040e06bca475dbd499742cc56dceacf",
+      "exports": [
+        "inspectClientPdfStructure"
       ],
       "links": {}
     },
@@ -1216,6 +1238,11 @@
               "name": "exact resource grants bind purpose, method, origin, attempts and durable scope"
             },
             {
+              "path": "tests/qbe-ecja-safety-cases.test.mjs",
+              "line": 96,
+              "name": "ECJA-T117 Production order submission is denied by the fixture boundary"
+            },
+            {
               "path": "tests/qbe-environment-boundary.test.mjs",
               "line": 24,
               "name": "environment matrix denies external and cross-runner execution by default"
@@ -1934,13 +1961,19 @@
               "line": 91
             }
           ],
-          "testCandidates": []
+          "testCandidates": [
+            {
+              "path": "tests/qbe-ecja-safety-cases.test.mjs",
+              "line": 117,
+              "name": "ECJA-T120 Cross-tenant evidence cannot reach tracker export"
+            }
+          ]
         },
         "cleanText": {
           "callerCandidates": [
             {
               "path": "lib/client-artifact-privacy.mjs",
-              "line": 68
+              "line": 71
             },
             {
               "path": "lib/phase-eh-service.mjs",
@@ -2002,6 +2035,11 @@
               "path": "tests/private-dashboard-boundary.test.mjs",
               "line": 15,
               "name": "safe URL identities survive repeated privacy scrubbing"
+            },
+            {
+              "path": "tests/qbe-ecja-safety-cases.test.mjs",
+              "line": 109,
+              "name": "ECJA-T119 Secrets are absent from structured logs and exports"
             }
           ]
         }
@@ -2453,6 +2491,11 @@
               "path": "scripts/check-phase-b-d.integration.test.mjs",
               "line": 129,
               "name": "Phase B-D fixture flow binds quote, guarded execution and approved delivery to one scope"
+            },
+            {
+              "path": "tests/qbe-ecja-safety-cases.test.mjs",
+              "line": 46,
+              "name": "ECJA-T114 Private address SSRF blocked"
             }
           ]
         },
@@ -2488,6 +2531,11 @@
               "name": "batch budget is scoped and shared by guarded browser contexts"
             },
             {
+              "path": "tests/qbe-ecja-safety-cases.test.mjs",
+              "line": 63,
+              "name": "ECJA-T114 Private address SSRF blocked"
+            },
+            {
               "path": "tests/shared-browser-budget.test.mjs",
               "line": 18,
               "name": "request and byte budgets are shared across browser contexts"
@@ -2496,11 +2544,6 @@
               "path": "tests/shared-browser-budget.test.mjs",
               "line": 27,
               "name": "revocation and elapsed time block requests before fetch"
-            },
-            {
-              "path": "tests/shared-browser-budget.test.mjs",
-              "line": 35,
-              "name": "page budget counts navigation across browsers and stops midway without another fetch"
             }
           ]
         }
@@ -2761,7 +2804,7 @@
             },
             {
               "path": "lib/client-artifact-privacy.mjs",
-              "line": 34
+              "line": 37
             },
             {
               "path": "lib/competitive-exploratory-evidence.mjs",
@@ -3178,6 +3221,11 @@
     },
     "scripts/audit-product-trace.py": {
       "sha256": "f8e6043ef4d849adabba41e0091cff65f97e1f6fe67c324006237fed285de337",
+      "exports": [],
+      "links": {}
+    },
+    "scripts/audit_scoped_ci_proofs.py": {
+      "sha256": "6601a319abeff0c1472b2721b8020e579b97178d05ef3080696e763e5eac7ccb",
       "exports": [],
       "links": {}
     },
@@ -3963,6 +4011,11 @@
       "exports": [],
       "links": {}
     },
+    "tests/python/test_scoped_ci_proofs.py": {
+      "sha256": "4f1fa15c10ec4c1c24ecb7660cf53284d8bea5100cdbc93fcf265a4139015fd6",
+      "exports": [],
+      "links": {}
+    },
     "tests/python/test_wsl_observation_validation.py": {
       "sha256": "5e9c911a5323ccf775d1991e3d7f03a057137ff80c237b061e501f3af1990241",
       "exports": [],
@@ -3970,6 +4023,11 @@
     },
     "tests/qa-hub-private.test.mjs": {
       "sha256": "9e3ffc65392bf057b1783f649270ff2877af5fc4edc7cf7a94bd41472b5c21c1",
+      "exports": [],
+      "links": {}
+    },
+    "tests/qa-pdf-privacy-structure.test.mjs": {
+      "sha256": "dfce39ed7148115de2da8b7eb215c167c442b9f678919da07d1f960c1f3cd9f1",
       "exports": [],
       "links": {}
     },
@@ -3988,8 +4046,18 @@
       "exports": [],
       "links": {}
     },
+    "tests/qbe-cli-preflight-stop.test.mjs": {
+      "sha256": "29c91756487b99dddab44f1d0b7db27523d2ddb1774e2b33fde5bce646794045",
+      "exports": [],
+      "links": {}
+    },
     "tests/qbe-delivery-boundaries.test.cjs": {
       "sha256": "b5fe1f97df000a1da69134da5fcbf810fdcb3cdcdf87077ed970bf2e082e844c",
+      "exports": [],
+      "links": {}
+    },
+    "tests/qbe-ecja-safety-cases.test.mjs": {
+      "sha256": "9b23da0136a3726daf1273929a6244e7ee9bed15256e53e7501946dfdf525c9d",
       "exports": [],
       "links": {}
     },

@@ -1,8 +1,8 @@
 {
   "version": 1,
   "checkpointCounts": {
-    "VERIFIED": 55,
-    "PARTIAL": 30,
+    "VERIFIED": 59,
+    "PARTIAL": 26,
     "BLOCKED": 7
   },
   "checkpoints": [
@@ -66,15 +66,15 @@
       "id": "FIX-002-04",
       "description": "T119 — Έλεγξε headers, cookies, nested JSON, κωδικοποιημένες URL, προσωπικά δεδομένα και άγνωστα πεδία με μοναδικούς συνθετικούς δείκτες.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-083.md",
-      "remaining": "Structured output and explicitly marked screenshot fields are checked. Non-synthetic screenshot packages are rejected. Unmarked pixels, embedded PDF content and other export paths still require review."
+      "evidence": "certifications/PRODUCT-INCREMENT-088.md",
+      "remaining": "Structured values, marked screenshots and PDF metadata, named attachments, reported JavaScript and page links are checked. Arbitrary raster pixels and other PDF actions remain unverified."
     },
     {
       "id": "FIX-002-05",
       "description": "T119 — Έλεγξε χωριστά traces, screenshots, logs, clipboard, προσωρινά αρχεία και τελικό PDF. Μπλόκαρε μη ελεγμένες εξόδους.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-083.md",
-      "remaining": "Private report, dashboard, visual and comparison outputs have scoped checks. The inventory contains 71 candidates; 69 require further path review. Traces, clipboard, temporary files and unmarked image or PDF content are not fully verified."
+      "evidence": "certifications/PRODUCT-INCREMENT-088.md",
+      "remaining": "The inventory contains 72 candidates with two guarded path reviews. A new private PDF structure check is tested locally. Traces, clipboard, temporary files, unmarked images and remaining export paths need separate review."
     },
     {
       "id": "FIX-002-06",
@@ -142,37 +142,37 @@
     {
       "id": "FIX-003-05",
       "description": "Έλεγξε πραγματικά selectors πριν από ενεργοποίηση. Ασαφής αντιστοίχιση δημιουργεί εξαίρεση.",
-      "status": "PARTIAL",
-      "evidence": "tests/fixture-selector-preflight.test.mjs",
-      "remaining": "Real Chromium fixture checks unique and ambiguous selectors and denies ambiguous activation. Real customer intake and external environments remain unverified."
+      "status": "VERIFIED",
+      "evidence": "certifications/PRODUCT-INCREMENT-091.md",
+      "remaining": ""
     },
     {
       "id": "FIX-003-06",
       "description": "Αντικατάστησε την ύπαρξη selector ως ένδειξη έγκρισης επιχειρηματικών κανόνων με έκδοση και ρητή επιβεβαίωση κάθε κανόνα.",
-      "status": "PARTIAL",
-      "evidence": "tests/fixture-rule-confirmation.test.mjs",
-      "remaining": "Pinned fixture rules require separate versioned confirmations. Real merchant rule approval and authenticated reviewer identity remain unverified."
+      "status": "VERIFIED",
+      "evidence": "certifications/PRODUCT-INCREMENT-091.md",
+      "remaining": ""
     },
     {
       "id": "FIX-003-07",
       "description": "Δέσμευσε αποθήκη, URL, πολιτική και scope στην ίδια παραγγελία και απόρριψε διαφορετικό storePath.",
-      "status": "PARTIAL",
-      "evidence": "tests/phase-eh-browser.test.mjs",
-      "remaining": "The accepted local intake, target, database and reservation policy are bound before and during execution. An authorized external adapter remains unverified."
+      "status": "VERIFIED",
+      "evidence": "certifications/PRODUCT-INCREMENT-091.md",
+      "remaining": ""
     },
     {
       "id": "FIX-003-08",
       "description": "Σταμάτησε την εκτέλεση όταν υπάρχει operator_review_required ή ανοικτή υποχρεωτική εξαίρεση. Έλεγξε και την απευθείας είσοδο CLI.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-069.md",
-      "remaining": "The local client audit, visual capture and hygiene commands bind the target origin to the operator policy and stop on policy changes or execution stop. External execution and trusted operator identity remain unverified."
+      "evidence": "certifications/PRODUCT-INCREMENT-090.md",
+      "remaining": "The local direct CLI rejects open review and missing execution grants before network access. Independent CI for the new direct CLI test remains pending."
     },
     {
       "id": "FIX-003-09",
       "description": "Ενεργοποίησε μία φορά την εγκεκριμένη ανάθεση μετά το preflight και την επίλυση εξαιρέσεων. Δοκίμασε ταυτόχρονη ενεργοποίηση.",
-      "status": "PARTIAL",
-      "evidence": "tests/phase-eh-browser.test.mjs",
-      "remaining": "Local preflight, scoped consent and sandbox payment precede execution. Concurrent activation is tested separately. Real customer activation remains unverified."
+      "status": "VERIFIED",
+      "evidence": "certifications/PRODUCT-INCREMENT-091.md",
+      "remaining": ""
     },
     {
       "id": "FIX-003-10",
@@ -276,8 +276,8 @@
       "id": "FIX-005-05",
       "description": "Πιστοποίησε θετικό και αρνητικό δείγμα ανά γραμμή Β και ξεχωριστή απόρριψη χωρίς άδεια.",
       "status": "PARTIAL",
-      "evidence": "tests/discovery-family-corpus-browser.test.mjs",
-      "remaining": "Twenty synthetic orders and their forbidden-effect policy checks are covered. The separate 30-family, 60-page discovery corpus is split by family. Independent source-row acceptance and real installation evidence remain unverified."
+      "evidence": "certifications/PRODUCT-INCREMENT-089.md",
+      "remaining": "Twenty synthetic orders and the separate discovery corpus are covered. Local guard tests cover safety rows ECJA-T112 through T121. Other source rows, signed browser receipts, host-wide cancellation and independent acceptance remain unverified."
     },
     {
       "id": "FIX-005-06",
@@ -346,8 +346,8 @@
       "id": "FIX-006-06",
       "description": "Έλεγξε όλες τις 60 διαδρομές του Γ και απέκλεισε όσες δεν έχουν εγκεκριμένη έξοδο.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-083.md",
-      "remaining": "Independent CI checked 60 historical routes and 16 additional paths and ran 70 named local tests across 43 files. The 71-candidate inventory still has 69 paths requiring review. Full output-level and external acceptance remain unverified."
+      "evidence": "certifications/PRODUCT-INCREMENT-088.md",
+      "remaining": "Historical independent CI checked 60 routes and 16 additional paths. The current inventory has 72 candidates and 17 additional reviewed paths. Full output-level and external acceptance remain unverified."
     },
     {
       "id": "FIX-006-07",
@@ -395,8 +395,8 @@
       "id": "FIX-007-02",
       "description": "**E-02** — Επιλεγμένα μυστικά και μικρό σχήμα metadata. **Κλείσιμο** — Τρέξε το T119 σε κάθε ενεργό exporter με ελεγχόμενα δεδομένα και έλεγξε το παραγόμενο αρχείο.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-083.md",
-      "remaining": "Client and dashboard outputs, private captures and comparison records have privacy checks. Non-synthetic screenshot evidence is denied. Unmarked pixels, embedded PDF content and other active routes still require review."
+      "evidence": "certifications/PRODUCT-INCREMENT-088.md",
+      "remaining": "Client and dashboard outputs, private captures, comparison records and selected PDF structure fields have privacy checks. Arbitrary raster content and other active routes remain unverified."
     },
     {
       "id": "FIX-007-03",
@@ -409,8 +409,8 @@
       "id": "FIX-007-04",
       "description": "**E-04** — Στατική απογραφή και hashes. **Κλείσιμο** — Κλείσε με δοκιμή ή τεκμηριωμένη εξαίρεση κάθε διαδρομή Γ. Η ενημέρωση hash μόνη της δεν αρκεί.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-083.md",
-      "remaining": "Independent CI checked the 71-candidate inventory and 60 historical plus 16 additional paths, and ran 70 named tests across 43 files. Full output-level acceptance and external use remain unverified."
+      "evidence": "certifications/PRODUCT-INCREMENT-088.md",
+      "remaining": "The historical independent CI checked 71 candidates, 60 historical and 16 additional paths. A 72nd candidate and 17th additional path now have local PDF checks. Full output-level acceptance and external use remain unverified."
     },
     {
       "id": "FIX-007-05",

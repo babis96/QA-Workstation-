@@ -1,0 +1,19 @@
+✔ ECJA-T112 Scope expiry blocks execution (4.297149ms)
+✔ ECJA-T113 Unauthorized origin blocked (0.38602ms)
+✔ ECJA-T114 Private address SSRF blocked (2.734884ms)
+✔ ECJA-T115 429 stops further requests without retry (97.864583ms)
+✔ ECJA-T116 401 and 403 stop further requests without retry (31.992475ms)
+✔ ECJA-T117 Production order submission is denied by the fixture boundary (1.435099ms)
+✔ ECJA-T118 Unapproved POST is blocked before the effect (0.424689ms)
+✔ ECJA-T119 Secrets are absent from structured logs and exports (6.386056ms)
+✔ ECJA-T120 Cross-tenant evidence cannot reach tracker export (1.018943ms)
+✔ ECJA-T121 Cancellation prevents queued execution (21.296035ms)
+✔ local safety observations remain bound to the source catalog titles (0.826934ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 615.485256

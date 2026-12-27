@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "ci": {
+    "runId": 52131100748,
+    "sourceCommit": "03244ffbc214110369b5ab24836ab59f17d60920",
+    "sourceTree": "70145f65c755a53635c4f61b3bc5450d798fe4d6",
+    "primaryReceipt": "cb647cd37671b9efb46a4eb9d54d470197594f226acc1a22d7a72b6b3bb650e1",
+    "independentReceipt": "fda2b09a14b8e2996d4a963f53eac0e2bdecfaa937c1a4e8d52dda10cd1ca730",
+    "manifestSha256": "5a447511f3de0fb1a427eda8fc7d940769c6bd6e2c66ffd40674e50404538584"
+  },
+  "sourceFiles": {
+    "lib/phase-eh-service.mjs": "f750813e2441631018e78f6ad42b1ba479e9f0ca80a2b30a99dce57198f71f2a",
+    "lib/qbe-store.cjs": "4a6fa7be5051f64fa371fed1af1b9ef3e0a2dbc87087439e4bde4472bcd9f32f",
+    "lib/fixture-resource-grants.mjs": "34255b34277ba5e949a46696ac75cae9362c9eb205906346063d18e93f8ebe42",
+    "lib/qa-environment-boundary.mjs": "1d2cf459753c7037efc5827d0ba4fb0f6c18577c9ac3a962c6d98613beadb143",
+    "lib/qbe-execution-gateway.mjs": "765b3714d438b2afe3a19896f1433e5e852091801b0b02fa446b3ec34dabe306",
+    "lib/fixture-intake-binding.cjs": "7ec7f77939c321e5c2c84f9d4e641a46049bfab614c711fa97c6b171f7f4c70f",
+    "lib/qbe-local-policy.cjs": "2af127bfe7deb6d5fbd6670e167346c8b640173a9f031454cffb29239847b4f8",
+    "lib/qbe-delivery.cjs": "7878b082cead66e4ee8e273ae4b50c34fd5fc13e69bc886d9377ed981bf9a465",
+    "lib/onboarding/permission-guard.mjs": "aa356a29b8ab964070e79310a1eb78216082ea558e904d5777fa658b9751aca1",
+    "lib/onboarding/models.mjs": "821ae5fd8a3c540d1fe07ef2fce92cbb3275dcf90454bacc38dbc0d393fd2d5d",
+    "lib/fixture-business-oracle.mjs": "7baa4f1ab18bae9aad1568d0275f226b09a34c6defe5ffb5f4db71ab148d0a0e",
+    "lib/qbe-intake-consent.cjs": "7299983457cc83e99877b8be8cf64a92e02eb9640966d4e985319cabe48af3c2",
+    "lib/qbe-intake-history.cjs": "ba9b85bb13e20365ef4c365920c122e7beae3724490f0e1d9b2d71d56a9b0708",
+    "lib/qbe-intake.cjs": "f5f40443b633544621036d6629a56c75060927e48daae0c5025c03f76ce9b6f4",
+    "lib/qbe-product-contract.cjs": "582526ee9c984ce21485951c82b455c51d56cf7db36400abce6137e87892b249",
+    "lib/qbe-work-time.cjs": "073f692425c25afbb750c56a4f3fd9b117a466579ace0ba75ce5ce3344980e6a",
+    "lib/qbe-fixture-billing.cjs": "2d28ddadc668fd9b48ab37ea4829c809884707467b8bdff93d68a5867ad4ea07",
+    "lib/qbe-live-progress.cjs": "1ef46d35a3c78ca23f1fdc66538ebf0486d4ed49f454287da226bd90ef2b54ad",
+    "lib/qa-result-model.cjs": "4f1a843b6ef2b6391cd61699714750d83cd30a37059aca2e5b31444225f57e40",
+    "lib/fixture-result-model.cjs": "d1d21f5bcc2d65f8539868578ea3d2c73d43b82da45789fa4ec01fc48a737079",
+    "lib/qbe-reserved-runner.mjs": "d34ea9183ffc0d9898e3c7bfae56f6eaea1b8df02b3cb69869028991e02459d8",
+    "lib/client-scheduler.cjs": "c0b431beae6c4be1ce87e5c6a4dff3f9b5799aba89a1d3a56d5235d17d8af536",
+    "lib/fixture-stop-monitor.cjs": "dd10f0fdb4a9b044738316ab9825fc217cd3002bf40261a7bfb48a7ce22dfc80",
+    "lib/fixture-viewports.mjs": "ad7e8e4f5341946ca1de697fa877ea70fbf36ea373d5a8c0026db32b70ebf540",
+    "scripts/phase-eh-fixture.mjs": "78e262f06b527b88fca032b8126061890696857f4b1fc66eed11495ba9d38ec8",
+    "scripts/phase-eh-live.mjs": "ad2bfb156bd1a536e73ba44183ab674a8efe965541a8736fcfa08a14759a5920",
+    "fixtures/fixture-resource-grants.mjs": "ac41f2fdef089360f8a314cb1bcb43454c8d29a209d07c1ee87a48109ee6626e",
+    "fixtures/phase-eh-shops.mjs": "aece86b8a7a9afd63eeddf1a0225b7031e200bab80c69c1e3afc0f9d7b42c66d",
+    "tests/fixture-selector-preflight.test.mjs": "dac84543c7360a290a4f448ade971dd623c111be4809a4e2c0aaaa002db6ed62",
+    "tests/fixture-rule-confirmation.test.mjs": "1c86b20daa6d467a4f175622f1f05bb8e7a482693715d77286382dc04a8d2e66",
+    "tests/fixture-policy-binding.test.mjs": "903bf1a7c6ffffe45204792d485551877478f6f6ca14196ab7dc29ddb33368c8",
+    "tests/fixture-activation-concurrency.test.mjs": "8a58efa0efff55170487b1cf5634b3bf752d46a47e953709c7ec277828cfc143"
+  },
+  "proofs": {
+    "FIX-003-05": {
+      "evidence": "certifications/PRODUCT-INCREMENT-091.md",
+      "tests": [
+        {
+          "path": "tests/fixture-selector-preflight.test.mjs",
+          "name": "preflight checks actual selectors and blocks ambiguous activation"
+        }
+      ],
+      "scope": "Actual Chromium selector preflight accepts a unique selector and rejects ambiguous activation."
+    },
+    "FIX-003-06": {
+      "evidence": "certifications/PRODUCT-INCREMENT-091.md",
+      "tests": [
+        {
+          "path": "tests/fixture-rule-confirmation.test.mjs",
+          "name": "each versioned business rule requires an explicit matching confirmation"
+        }
+      ],
+      "scope": "Versioned fixture business rules require individual matching confirmations."
+    },
+    "FIX-003-07": {
+      "evidence": "certifications/PRODUCT-INCREMENT-091.md",
+      "tests": [
+        {
+          "path": "tests/fixture-policy-binding.test.mjs",
+          "name": "fixture approval binds the database scope target and exact reservation policy"
+        }
+      ],
+      "scope": "Fixture order binds database path, target, scope and exact reservation policy."
+    },
+    "FIX-003-09": {
+      "evidence": "certifications/PRODUCT-INCREMENT-091.md",
+      "tests": [
+        {
+          "path": "tests/fixture-selector-preflight.test.mjs",
+          "name": "preflight checks actual selectors and blocks ambiguous activation"
+        },
+        {
+          "path": "tests/fixture-rule-confirmation.test.mjs",
+          "name": "each versioned business rule requires an explicit matching confirmation"
+        },
+        {
+          "path": "tests/fixture-activation-concurrency.test.mjs",
+          "name": "concurrent CLI approval activates exactly once after preflight and exception resolution"
+        }
+      ],
+      "scope": "Fixture activation requires preflight and resolved exceptions and has one concurrent winner."
+    }
+  }
+}

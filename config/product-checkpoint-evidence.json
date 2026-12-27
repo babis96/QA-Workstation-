@@ -54,7 +54,11 @@
     "FIX-003-10": "certifications/PRODUCT-INCREMENT-067.md",
     "FIX-007-01": "certifications/PRODUCT-INCREMENT-067.md",
     "FIX-002-09": "certifications/PRODUCT-INCREMENT-067.md",
-    "FIX-002-08": "certifications/PRODUCT-INCREMENT-068.md"
+    "FIX-002-08": "certifications/PRODUCT-INCREMENT-068.md",
+    "FIX-003-05": "certifications/PRODUCT-INCREMENT-091.md",
+    "FIX-003-06": "certifications/PRODUCT-INCREMENT-091.md",
+    "FIX-003-07": "certifications/PRODUCT-INCREMENT-091.md",
+    "FIX-003-09": "certifications/PRODUCT-INCREMENT-091.md"
   },
   "partial": {
     "FIX-001-02": {
@@ -70,12 +74,12 @@
       "remaining": "The supplied WSL observation reports the lockfile-matched Playwright version, PDF tools, Noto Sans and successful Chromium, Firefox and WebKit launches. Machine authenticity and independent checkpoint review remain unverified."
     },
     "FIX-002-04": {
-      "evidence": "certifications/PRODUCT-INCREMENT-083.md",
-      "remaining": "Structured output and explicitly marked screenshot fields are checked. Non-synthetic screenshot packages are rejected. Unmarked pixels, embedded PDF content and other export paths still require review."
+      "evidence": "certifications/PRODUCT-INCREMENT-088.md",
+      "remaining": "Structured values, marked screenshots and PDF metadata, named attachments, reported JavaScript and page links are checked. Arbitrary raster pixels and other PDF actions remain unverified."
     },
     "FIX-002-05": {
-      "evidence": "certifications/PRODUCT-INCREMENT-083.md",
-      "remaining": "Private report, dashboard, visual and comparison outputs have scoped checks. The inventory contains 71 candidates; 69 require further path review. Traces, clipboard, temporary files and unmarked image or PDF content are not fully verified."
+      "evidence": "certifications/PRODUCT-INCREMENT-088.md",
+      "remaining": "The inventory contains 72 candidates with two guarded path reviews. A new private PDF structure check is tested locally. Traces, clipboard, temporary files, unmarked images and remaining export paths need separate review."
     },
     "FIX-002-06": {
       "evidence": "certifications/PRODUCT-INCREMENT-083.md",
@@ -93,25 +97,9 @@
       "evidence": "certifications/PRODUCT-INCREMENT-084.md",
       "remaining": "Signed domain and representative proofs are retained and independently rechecked against supplied source bytes. Real domain control, trusted identity enrollment and an externally anchored history remain unverified."
     },
-    "FIX-003-05": {
-      "evidence": "tests/fixture-selector-preflight.test.mjs",
-      "remaining": "Real Chromium fixture checks unique and ambiguous selectors and denies ambiguous activation. Real customer intake and external environments remain unverified."
-    },
-    "FIX-003-06": {
-      "evidence": "tests/fixture-rule-confirmation.test.mjs",
-      "remaining": "Pinned fixture rules require separate versioned confirmations. Real merchant rule approval and authenticated reviewer identity remain unverified."
-    },
-    "FIX-003-07": {
-      "evidence": "tests/phase-eh-browser.test.mjs",
-      "remaining": "The accepted local intake, target, database and reservation policy are bound before and during execution. An authorized external adapter remains unverified."
-    },
     "FIX-003-08": {
-      "evidence": "certifications/PRODUCT-INCREMENT-069.md",
-      "remaining": "The local client audit, visual capture and hygiene commands bind the target origin to the operator policy and stop on policy changes or execution stop. External execution and trusted operator identity remain unverified."
-    },
-    "FIX-003-09": {
-      "evidence": "tests/phase-eh-browser.test.mjs",
-      "remaining": "Local preflight, scoped consent and sandbox payment precede execution. Concurrent activation is tested separately. Real customer activation remains unverified."
+      "evidence": "certifications/PRODUCT-INCREMENT-090.md",
+      "remaining": "The local direct CLI rejects open review and missing execution grants before network access. Independent CI for the new direct CLI test remains pending."
     },
     "FIX-005-02": {
       "evidence": "certifications/PRODUCT-INCREMENT-087.md",
@@ -134,12 +122,12 @@
       "remaining": "The local signed delivery and three-browser retest exercise simultaneous resolved, open and new findings, with duplicate refusal. SIGKILL recovery is separately tested. Actual designated-recipient receipt remains unverified."
     },
     "FIX-007-02": {
-      "evidence": "certifications/PRODUCT-INCREMENT-083.md",
-      "remaining": "Client and dashboard outputs, private captures and comparison records have privacy checks. Non-synthetic screenshot evidence is denied. Unmarked pixels, embedded PDF content and other active routes still require review."
+      "evidence": "certifications/PRODUCT-INCREMENT-088.md",
+      "remaining": "Client and dashboard outputs, private captures, comparison records and selected PDF structure fields have privacy checks. Arbitrary raster content and other active routes remain unverified."
     },
     "FIX-007-04": {
-      "evidence": "certifications/PRODUCT-INCREMENT-083.md",
-      "remaining": "Independent CI checked the 71-candidate inventory and 60 historical plus 16 additional paths, and ran 70 named tests across 43 files. Full output-level acceptance and external use remain unverified."
+      "evidence": "certifications/PRODUCT-INCREMENT-088.md",
+      "remaining": "The historical independent CI checked 71 candidates, 60 historical and 16 additional paths. A 72nd candidate and 17th additional path now have local PDF checks. Full output-level acceptance and external use remain unverified."
     },
     "FIX-007-10": {
       "evidence": "tests/phase-eh-browser.test.mjs",
@@ -162,12 +150,12 @@
       "remaining": "Signed test-key approval, rejection, preview binding and recovery are exercised. An actual independent human review remains required."
     },
     "FIX-006-06": {
-      "evidence": "certifications/PRODUCT-INCREMENT-083.md",
-      "remaining": "Independent CI checked 60 historical routes and 16 additional paths and ran 70 named local tests across 43 files. The 71-candidate inventory still has 69 paths requiring review. Full output-level and external acceptance remain unverified."
+      "evidence": "certifications/PRODUCT-INCREMENT-088.md",
+      "remaining": "Historical independent CI checked 60 routes and 16 additional paths. The current inventory has 72 candidates and 17 additional reviewed paths. Full output-level and external acceptance remain unverified."
     },
     "FIX-005-05": {
-      "evidence": "tests/discovery-family-corpus-browser.test.mjs",
-      "remaining": "Twenty synthetic orders and their forbidden-effect policy checks are covered. The separate 30-family, 60-page discovery corpus is split by family. Independent source-row acceptance and real installation evidence remain unverified."
+      "evidence": "certifications/PRODUCT-INCREMENT-089.md",
+      "remaining": "Twenty synthetic orders and the separate discovery corpus are covered. Local guard tests cover safety rows ECJA-T112 through T121. Other source rows, signed browser receipts, host-wide cancellation and independent acceptance remain unverified."
     },
     "FIX-008-03": {
       "evidence": "certifications/PRODUCT-INCREMENT-083.md",

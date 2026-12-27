@@ -46,6 +46,7 @@ jobs:
         run: |
           python3 .backlog/backlog.py --root . lint
           python3 scripts/build-product-checkpoints.py --check
+          python3 scripts/audit_scoped_ci_proofs.py --require-commit
           python3 scripts/audit-product-trace.py --check --verify-sources
           python3 scripts/independent_product_audit.py --check-manifest-only
           python3 scripts/independent_product_audit.py --check-export-inventory
@@ -65,7 +66,7 @@ jobs:
           node scripts/check-engagement.mjs && node scripts/check-launch-onboarding.mjs && node scripts/check-pilot-run.mjs
           node scripts/check-history.mjs
           node scripts/verify-client-report.mjs
-          node --test tests/client-artifact-privacy.test.mjs scripts/check-phase-b-d.integration.test.mjs
+          node --test tests/client-artifact-privacy.test.mjs tests/qa-pdf-privacy-structure.test.mjs scripts/check-phase-b-d.integration.test.mjs
           node --test tests/client-audit-stop.test.mjs tests/private-screenshot-provenance.test.mjs tests/fixture-hygiene-tls.test.mjs tests/private-client-reports.test.mjs tests/private-artifact-lock.test.mjs tests/private-comparison-state.test.mjs tests/fixture-visual-capture.test.mjs
           node --test tests/qa-repair-webkit.test.mjs tests/qa-ci-setup.test.mjs
           bash -n scripts/qa-repair-webkit.sh

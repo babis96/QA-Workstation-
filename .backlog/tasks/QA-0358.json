@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0358",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Exercise catalog safety rows against local guards",
+  "outcome": "Test individual ECJA safety cases with accepted, rejected and no-permission observations.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Read catalog rows ECJA-T112 through ECJA-T121.",
+    "Exercise the existing guards with synthetic positive and negative inputs.",
+    "Verify denied operations have zero simulated effects and record remaining limitations."
+  ],
+  "scope": {
+    "include": [
+      "Local safety case observations contributing to FIX-005-05."
+    ],
+    "exclude": [
+      "Live staging or production operations, paid services and main."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "lib/ecja-catalog.json",
+      "purpose": "Pinned source row titles."
+    },
+    {
+      "path": "lib/onboarding/permission-guard.mjs",
+      "purpose": "Permission decisions."
+    },
+    {
+      "path": "lib/qbe-execution-gateway.mjs",
+      "purpose": "Fixture transport guard."
+    },
+    {
+      "path": ".backlog/reviews/FIX-005.json",
+      "purpose": "Reviewed checkpoint scope."
+    }
+  ],
+  "outputs": [
+    "tests/qbe-ecja-safety-cases.test.mjs",
+    "docs/ecja-local-safety-cases.md"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Scope and origin cases are exercised.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/qbe-ecja-safety-cases.test.mjs",
+        "text": "ECJA-T112"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Transport stop cases are exercised.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/qbe-ecja-safety-cases.test.mjs",
+        "text": "ECJA-T116"
+      }
+    },
+    {
+      "id": "AC3",
+      "statement": "Privacy, tenant and cancellation cases are exercised.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/qbe-ecja-safety-cases.test.mjs",
+        "text": "ECJA-T121"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798386456,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798386457,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798386552,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

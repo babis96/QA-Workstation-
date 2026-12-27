@@ -29,6 +29,21 @@
     "disposition": "internal-review-required"
   },
   {
+    "path": "lib/client-pdf-structure.mjs",
+    "sha256": "d9f992eb99a9075e161e5171279ad5c66040e06bca475dbd499742cc56dceacf",
+    "assessment": "static",
+    "signals": {
+      "scope": false,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "SCOPE_BINDING_UNCONFIRMED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
     "path": "lib/competitive-exploratory-evidence.mjs",
     "sha256": "0ef0d49eed8cc5b7370fea6e17f0fc8bfe80eda9639add6eadcd9bbc576b45b3",
     "assessment": "static",

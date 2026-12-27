@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0360",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Bind scoped checkpoint verification to independently tested source",
+  "outcome": "Prevent stale local checkpoint claims after independently tested source changes.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Record the actual independent CI receipt and the exact tested source tree.",
+    "Verify the current files match the tested tree and the named tests are mandatory.",
+    "Reject stale source or missing independent evidence."
+  ],
+  "scope": {
+    "include": [
+      "Scoped local verification of FIX-003-05, FIX-003-06, FIX-003-07 and FIX-003-09."
+    ],
+    "exclude": [
+      "Live staging or production operations, paid services and main."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "config/product-mandatory-gates.json",
+      "purpose": "Pinned mandatory test names."
+    },
+    {
+      "path": "config/product-checkpoint-evidence.json",
+      "purpose": "Product checkpoint register."
+    },
+    {
+      "path": ".backlog/reviews/FIX-003.json",
+      "purpose": "Original reviewed scope."
+    }
+  ],
+  "outputs": [
+    "config/product-scoped-ci-proofs.json",
+    "scripts/audit_scoped_ci_proofs.py",
+    "tests/python/test_scoped_ci_proofs.py"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Bind source files to the observed CI tree.",
+      "check": {
+        "kind": "file_contains",
+        "path": "scripts/audit_scoped_ci_proofs.py",
+        "text": "sourceTree"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Require mandatory named tests.",
+      "check": {
+        "kind": "file_contains",
+        "path": "scripts/audit_scoped_ci_proofs.py",
+        "text": "requiredNames"
+      }
+    },
+    {
+      "id": "AC3",
+      "statement": "Reject changed source evidence.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/python/test_scoped_ci_proofs.py",
+        "text": "test_changed_source_is_rejected"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798387581,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798387582,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798387725,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}
