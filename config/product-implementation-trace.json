@@ -45,7 +45,7 @@
       "links": {}
     },
     "config/product-executed-test-evidence.json": {
-      "sha256": "1bc1382a1072a3423d53726d1ba4ba2d38fde8110d137fc1deab6980079bda9f",
+      "sha256": "a9736c4b5a1c13b956a032c19e271f1e796cbb76ea5dbbda08cba67391283a7e",
       "exports": [],
       "links": {}
     },
@@ -347,7 +347,7 @@
       "links": {}
     },
     "docs/legacy-output-boundaries.md": {
-      "sha256": "7c4ca2b004ff2ece4d428131e6df776ff1817ce1577428d72134d9b61dd3e7aa",
+      "sha256": "9d479a391743c0ed9113e0a79e7700c6ecddd4f74cb92636803532a3bd4de3cb",
       "exports": [],
       "links": {}
     },
@@ -372,7 +372,7 @@
       "links": {}
     },
     "lib/client-artifact-privacy.mjs": {
-      "sha256": "97bbeca056f420208d8afaa95ed8a7a9b6a6b9e23dc5dce92ee5478b9ebacae9",
+      "sha256": "5f1fa94b59a6bda4227500793c09cab7918e19373269813e52bbdd89f85fb221",
       "exports": [
         "assertClientArtifactText",
         "assertClientArtifactValues",
@@ -1238,7 +1238,7 @@
       "links": {}
     },
     "lib/legacy-private-output.mjs": {
-      "sha256": "fe7a79b7a3cc83d1d9bccf0ccda1ce896c720fb7e686dcb83fbc9bf4e555f175",
+      "sha256": "84c9f32c306e9c77a782ed0ad9261f41e56450894d321deca82881f2e79ef173",
       "exports": [
         "requirePrivateOutputDirectory",
         "writePrivateBundle",
@@ -1677,7 +1677,7 @@
           "callerCandidates": [
             {
               "path": "lib/client-artifact-privacy.mjs",
-              "line": 55
+              "line": 68
             },
             {
               "path": "lib/phase-eh-service.mjs",
@@ -1715,8 +1715,8 @@
               "line": 306
             },
             {
-              "path": "lib/client-artifact-privacy.mjs",
-              "line": 65
+              "path": "scripts/compare-runs.mjs",
+              "line": 22
             }
           ],
           "testCandidates": [
@@ -2231,7 +2231,7 @@
       }
     },
     "lib/qbe-private-evidence.cjs": {
-      "sha256": "cd00a951d00b6b79c455fdbdc921ccd0a4875d10ba17183a387214ef697047c2",
+      "sha256": "b4c9a9714c8a1d084345835bf3774cedddb7fe337771fe5816981dc2865bfbca",
       "exports": [
         "capturePrivateScreenshot",
         "verifyPrivateScreenshot"

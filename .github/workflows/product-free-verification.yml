@@ -69,7 +69,7 @@ jobs:
           node --test tests/manual-qa-privacy.test.mjs tests/live-demo-policy.test.mjs tests/intake-client-scope.test.mjs
           node --test tests/dashboard-local-boundary.test.mjs tests/fixture-visual-capture.test.mjs
           node --test tests/competitive-private-boundary.test.mjs
-          node --test tests/legacy-egress-boundary.test.mjs
+          node --test tests/legacy-egress-boundary.test.mjs tests/legacy-export-content.test.mjs
           node --test tests/woocommerce-store-readonly.test.mjs tests/source-manifest-extensions.test.mjs
           node --test tests/fixture-stop-monitor.test.mjs
 
@@ -145,7 +145,7 @@ jobs:
         run: |
           node --test tests/qbe-recovery-drill.test.mjs tests/sqlite-recovery.test.mjs tests/legacy-egress-boundary.test.mjs
           node --test tests/woocommerce-store-readonly.test.mjs tests/source-manifest-extensions.test.mjs
-          node --test tests/fixture-stop-monitor.test.mjs tests/legacy-operations-boundary.test.mjs tests/legacy-gate-output.test.mjs
+          node --test tests/fixture-stop-monitor.test.mjs tests/legacy-operations-boundary.test.mjs tests/legacy-gate-output.test.mjs tests/legacy-egress-boundary.test.mjs tests/legacy-export-content.test.mjs
           node --test tests/client-audit-stop.test.mjs tests/private-screenshot-provenance.test.mjs tests/fixture-hygiene-tls.test.mjs
           node --test tests/signed-fixture-capture.test.mjs
           node scripts/verify-p0.mjs

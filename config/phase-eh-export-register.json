@@ -115,15 +115,14 @@
   },
   {
     "path": "lib/legacy-private-output.mjs",
-    "sha256": "fe7a79b7a3cc83d1d9bccf0ccda1ce896c720fb7e686dcb83fbc9bf4e555f175",
+    "sha256": "84c9f32c306e9c77a782ed0ad9261f41e56450894d321deca82881f2e79ef173",
     "assessment": "static",
     "signals": {
-      "scope": false,
+      "scope": true,
       "privacy": true,
       "approval": false
     },
     "findings": [
-      "SCOPE_BINDING_UNCONFIRMED",
       "APPROVAL_BINDING_UNCONFIRMED"
     ],
     "disposition": "internal-review-required"
@@ -245,7 +244,7 @@
   },
   {
     "path": "lib/qbe-private-evidence.cjs",
-    "sha256": "cd00a951d00b6b79c455fdbdc921ccd0a4875d10ba17183a387214ef697047c2",
+    "sha256": "b4c9a9714c8a1d084345835bf3774cedddb7fe337771fe5816981dc2865bfbca",
     "assessment": "static",
     "signals": {
       "scope": true,

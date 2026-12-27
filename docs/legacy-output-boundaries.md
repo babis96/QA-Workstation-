@@ -31,3 +31,17 @@ inside the private directory. Automated tests use a mocked fetch function.
 
 The dashboard and QA Hub use `--summary-only` to display the fixed local
 checks without writing any files. This mode reports counts and scope only.
+
+
+## Serialized output checks
+
+The private writer inspects JSON, Markdown and text before creating any file.
+JSON is checked for duplicate keys and nested private fields, including encoded
+field names. Unsupported formats, embedded data URLs and invalid UTF-8 are
+refused. A PNG is accepted only as a bundle with its signed receipt and an
+explicit verification policy. The receipt binds the scope, signer, age and
+exact bytes. The local recorder provides a short-lived verification policy
+from its supplied signing key. Production trust provisioning remains separate.
+
+These checks cannot establish whether an arbitrary unmarked image or text
+contains personal information. Unreviewed binary formats remain blocked.
