@@ -55,12 +55,15 @@
     "FIX-007-01": "certifications/PRODUCT-INCREMENT-067.md",
     "FIX-002-09": "certifications/PRODUCT-INCREMENT-067.md",
     "FIX-002-08": "certifications/PRODUCT-INCREMENT-068.md",
-    "FIX-003-05": "certifications/PRODUCT-INCREMENT-098.md",
-    "FIX-003-06": "certifications/PRODUCT-INCREMENT-098.md",
-    "FIX-003-07": "certifications/PRODUCT-INCREMENT-098.md",
-    "FIX-003-09": "certifications/PRODUCT-INCREMENT-098.md",
-    "FIX-003-01": "certifications/PRODUCT-INCREMENT-098.md",
-    "FIX-003-08": "certifications/PRODUCT-INCREMENT-098.md"
+    "FIX-003-05": "certifications/PRODUCT-INCREMENT-102.md",
+    "FIX-003-06": "certifications/PRODUCT-INCREMENT-102.md",
+    "FIX-003-07": "certifications/PRODUCT-INCREMENT-102.md",
+    "FIX-003-09": "certifications/PRODUCT-INCREMENT-102.md",
+    "FIX-003-01": "certifications/PRODUCT-INCREMENT-102.md",
+    "FIX-003-08": "certifications/PRODUCT-INCREMENT-102.md",
+    "FIX-002-04": "certifications/PRODUCT-INCREMENT-102.md",
+    "FIX-005-02": "certifications/PRODUCT-INCREMENT-102.md",
+    "FIX-007-29": "certifications/PRODUCT-INCREMENT-102.md"
   },
   "partial": {
     "FIX-001-02": {
@@ -74,10 +77,6 @@
     "FIX-002-02": {
       "evidence": "docs/wsl-runtime-observations.md",
       "remaining": "The supplied WSL observation reports the lockfile-matched Playwright version, PDF tools, Noto Sans and successful Chromium, Firefox and WebKit launches. Machine authenticity and independent checkpoint review remain unverified."
-    },
-    "FIX-002-04": {
-      "evidence": "certifications/PRODUCT-INCREMENT-093.md",
-      "remaining": "Client summaries reject unknown fields on publication, archive and private dashboard reads. Structured value and PDF checks cover selected paths. Unstructured text, arbitrary raster pixels and other outputs remain unverified."
     },
     "FIX-002-05": {
       "evidence": "certifications/PRODUCT-INCREMENT-093.md",
@@ -95,10 +94,6 @@
       "evidence": "certifications/PRODUCT-INCREMENT-084.md",
       "remaining": "Signed domain and representative proofs are retained and independently rechecked against supplied source bytes. Real domain control, trusted identity enrollment and an externally anchored history remain unverified."
     },
-    "FIX-005-02": {
-      "evidence": "certifications/PRODUCT-INCREMENT-087.md",
-      "remaining": "Versioned fixture, staging and production runner boundaries are distinct. The fixture accepts numeric loopback only. Staging and production execution remain disabled pending separate authorized adapters and policies."
-    },
     "FIX-006-11": {
       "evidence": "certifications/PRODUCT-INCREMENT-079.md",
       "remaining": "Local multi-finding comparison across three browsers, durable claim recovery, signed build verification and offline signing of independently pinned deployment bytes passed independent CI. Real merchant deployment provenance and an authorized staging retest remain unverified."
@@ -106,10 +101,6 @@
     "FIX-007-03": {
       "evidence": "certifications/PRODUCT-INCREMENT-083.md",
       "remaining": "Fixture and exploratory provenance is checked. Signed local captures bind scope, age and exact bytes; non-synthetic screenshot packages are denied. Other evidence types and production key provisioning remain unverified."
-    },
-    "FIX-007-29": {
-      "evidence": "certifications/PRODUCT-INCREMENT-093.md",
-      "remaining": "The local screen distinguishes expected, unexpected and skipped steps, shows outcome categories and rejects stale polls after stop or recovery. A stale run can be fenced and separately restarted. In-place continuation, uncertain actions and the full customer operator application remain unverified."
     },
     "FIX-007-33": {
       "evidence": "tests/fixture-retest-matrix-browser.test.mjs",

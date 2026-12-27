@@ -1,15 +1,15 @@
 {
   "version": 1,
   "ci": {
-    "runId": 52146600377,
-    "sourceCommit": "41e8284e025ee10734de604c91aa3c91b015f54d",
-    "sourceTree": "2fcf799f0ec3c41ec709399b9d94cd0bd92e3788",
-    "primaryReceipt": "99742255a0698856294446f825f3d921313e587c8472c0725c82d38d980b7904",
-    "independentReceipt": "e1f1b5d158bbaecc83d744263a0c606f6d2eb0112b5379a7a6ea09ed450ff2d2",
+    "runId": 52160480871,
+    "sourceCommit": "1aea934f1b4129f431f164a5ebc805b20d214e98",
+    "sourceTree": "b7e209ead086a2832d8fad504843bc1319d77c65",
+    "primaryReceipt": "35cfa7cdc0b7d3acac39151862ba9a1d330f8a5814be2889b9f5f1a2eec29185",
+    "independentReceipt": "b9f4935d9f1b463289d0cc1dbd334631e387b8839cfeccc0ab36eeac265afb20",
     "manifestSha256": "5a447511f3de0fb1a427eda8fc7d940769c6bd6e2c66ffd40674e50404538584",
-    "scopedPrimaryReceipt": "3a3a727ea18c6e3a24a1799cd81be9e1818d3e25cc979ee56fbdf10d5130df69",
-    "scopedIndependentReceipt": "fec711b91e0153ee2564c2ea745ba3f8a20cf28b38e0962530ee6a25dafa4bc6",
-    "scopedManifestSha256": "7d2be4188c8ef23835efb971eccfb59d9eca11cd0ac779b1e677bbdfefb0ff3a"
+    "scopedPrimaryReceipt": "57690fa395ad4770d1acbfb620cab29ed2a60b4dff91d2354a4e92b6cb0ae6f5",
+    "scopedIndependentReceipt": "6a5bf3a3a35bc6bd166e4120026fd077ba0af3126fa0fc50d9aeda7ec1dc8bb4",
+    "scopedManifestSha256": "8bbcb4901c0509fd01fc38c966aceab2e187f75a1d4d91150f289af624729695"
   },
   "sourceFiles": {
     "lib/phase-eh-service.mjs": "3b6774173011e5a16d576341f056f9a3f372b2cbe99dda928e478dbff146b126",
@@ -48,11 +48,31 @@
     "tests/qbe-order-scope.test.mjs": "aebe6facc320b13bdce5416cceacbe07174c9e91d7b514b422b97c8ae2f5af3e",
     "tests/qbe-cli-preflight-stop.test.mjs": "29c91756487b99dddab44f1d0b7db27523d2ddb1774e2b33fde5bce646794045",
     "tests/phase-eh-browser.test.mjs": "072bfcdba90bcfd0ba1d97ca70603c9ba3eeb4e4b01a51c71adf5a4089be7e1c",
-    "tests/helpers/intake-bound-flow.mjs": "ea5ac5eb32a1c64634470b80fe1287c4a214ca178ee929f7d8fdfb5c6cfd2183"
+    "tests/helpers/intake-bound-flow.mjs": "ea5ac5eb32a1c64634470b80fe1287c4a214ca178ee929f7d8fdfb5c6cfd2183",
+    "tests/client-artifact-private-values.test.mjs": "f47e93720fc6d9912856932d072ed7cae63d09b1916ccd5df3645eeacbe378d0",
+    "lib/client-pdf-structure.mjs": "8cb395de4428da0d23ff03b1ee56800af277e208db6469d77bb0c0b7b551c300",
+    "tests/qbe-ecja-safety-cases.test.mjs": "9b23da0136a3726daf1273929a6244e7ee9bed15256e53e7501946dfdf525c9d",
+    "dashboard/privacy-guard.mjs": "f4dc010d2c3d577c66333e588861610a439b094925d4027b7a2fd6397e14699d",
+    "lib/phase-privacy.mjs": "60efd6f774f3f25f701f8ee1434f1338ce7fc7a31f45ec9548082248e60757ce",
+    "lib/legacy-private-output.mjs": "3e9b559e71378cc0203874fc0e7f8f7182ee706d3bf73270517d90ff3f17ec60",
+    "dashboard/report-evidence.mjs": "a6ae4a218e22b03bae7a7d81e8952177edc5132d9cbe1c07d5ed62bbf894fe3d",
+    "tests/qa-pdf-privacy-structure.test.mjs": "9d38fd175aa390ccd6f4035f17d7345ae40fb83ac9b891a5f158ac61561e36d0",
+    "lib/client-artifact-privacy.mjs": "401df390cbc03daa288c966dd4ff378e28fb5185bd03d42358c44f6d9f27778a",
+    "lib/client-summary-fields.mjs": "2a20181a69742c4e5c2b7f7ab19a869b1ad9d66ef44f215f6ddfa1662aae3b62",
+    "tests/qbe-client-summary-fields.test.mjs": "05a69efc146554e446554ab7c736408e6a49fda01b56c33a8d154bf7dba32950",
+    "tests/qbe-environment-boundary.test.mjs": "91c6f0eb473e688b39f18834652c34436da69977ab7d7b4d3f7b7457f92d5ce1",
+    "tests/fixture-resource-grants.test.mjs": "4622161d19810f0509187f57a5cca77c47446d045ea565b5653e40c96b95b2ff",
+    "tests/fixture-live-progress.test.mjs": "a4eb740dbd89031df3813649270bb527ed024c045ea2887749becf83e713bee8",
+    "lib/fixture-live-server.mjs": "3a7afe98066f15775f573d718eb84542677f60f9f7de6c49b11e8e812b33afa3",
+    "tests/helpers/fixture-live-restart-check.mjs": "e1c4812e60ca0b5ddc3dafa87a3ba36261b5dccb2d0ae087468521bfff0c20ff",
+    "lib/fixture-live-restart.mjs": "c77ef1a4b927841cecc1279d29150e3e7a22e55dd6c4db4ee29623e52479072c",
+    "tests/qbe-live-screen.test.cjs": "da602daa7e8c5f087ff61931b834199306f444e12b945f7607fe65bb8386f9e1",
+    "ui/fixture-live.html": "bd0acf12e470ba96042b264bf66d48ad6e9a3e6d2ae52f416b8022faf7d67b91",
+    "ui/fixture-live.js": "97c4095fc9b205a91a0d6901aba95465d7f57c5c3fa8791dc45b2a5c93d679cf"
   },
   "proofs": {
     "FIX-003-05": {
-      "evidence": "certifications/PRODUCT-INCREMENT-098.md",
+      "evidence": "certifications/PRODUCT-INCREMENT-102.md",
       "tests": [
         {
           "path": "tests/fixture-selector-preflight.test.mjs",
@@ -62,7 +82,7 @@
       "scope": "Actual Chromium selector preflight accepts a unique selector and rejects ambiguous activation."
     },
     "FIX-003-06": {
-      "evidence": "certifications/PRODUCT-INCREMENT-098.md",
+      "evidence": "certifications/PRODUCT-INCREMENT-102.md",
       "tests": [
         {
           "path": "tests/fixture-rule-confirmation.test.mjs",
@@ -72,7 +92,7 @@
       "scope": "Versioned fixture business rules require individual matching confirmations."
     },
     "FIX-003-07": {
-      "evidence": "certifications/PRODUCT-INCREMENT-098.md",
+      "evidence": "certifications/PRODUCT-INCREMENT-102.md",
       "tests": [
         {
           "path": "tests/fixture-policy-binding.test.mjs",
@@ -82,7 +102,7 @@
       "scope": "Fixture order binds database path, target, scope and exact reservation policy."
     },
     "FIX-003-09": {
-      "evidence": "certifications/PRODUCT-INCREMENT-098.md",
+      "evidence": "certifications/PRODUCT-INCREMENT-102.md",
       "tests": [
         {
           "path": "tests/fixture-selector-preflight.test.mjs",
@@ -100,7 +120,7 @@
       "scope": "Fixture activation requires preflight and resolved exceptions and has one concurrent winner."
     },
     "FIX-003-01": {
-      "evidence": "certifications/PRODUCT-INCREMENT-098.md",
+      "evidence": "certifications/PRODUCT-INCREMENT-102.md",
       "tests": [
         {
           "path": "tests/qbe-order-scope.test.mjs",
@@ -118,7 +138,7 @@
       "scope": "The local fixture intake form binds the accepted quantities and quote to the order. The browser flow rejects mismatched assignments. External adapters are outside this scope."
     },
     "FIX-003-08": {
-      "evidence": "certifications/PRODUCT-INCREMENT-098.md",
+      "evidence": "certifications/PRODUCT-INCREMENT-102.md",
       "tests": [
         {
           "path": "tests/qbe-cli-preflight-stop.test.mjs",
@@ -126,6 +146,100 @@
         }
       ],
       "scope": "The local direct fixture CLI refuses open review and missing execution grants before any network request."
+    },
+    "FIX-002-04": {
+      "evidence": "certifications/PRODUCT-INCREMENT-102.md",
+      "tests": [
+        {
+          "path": "tests/client-artifact-private-values.test.mjs",
+          "name": "browser cookies and storage state cannot be exported as ordinary JSON"
+        },
+        {
+          "path": "tests/client-artifact-private-values.test.mjs",
+          "name": "nested personal fields and encoded URL parameters reject private markers"
+        },
+        {
+          "path": "tests/client-artifact-private-values.test.mjs",
+          "name": "private header objects and pairs reject distinct markers at any depth"
+        },
+        {
+          "path": "tests/client-artifact-private-values.test.mjs",
+          "name": "raw text and nested JSON reject independent privacy canaries"
+        },
+        {
+          "path": "tests/client-artifact-private-values.test.mjs",
+          "name": "unknown client summary fields are rejected before private export"
+        },
+        {
+          "path": "tests/qa-pdf-privacy-structure.test.mjs",
+          "name": "PDF visible text rejects encoded and unknown URL parameters"
+        },
+        {
+          "path": "tests/qbe-client-summary-fields.test.mjs",
+          "name": "client archives reject unknown fields at every supported nesting level"
+        },
+        {
+          "path": "tests/qbe-ecja-safety-cases.test.mjs",
+          "name": "ECJA-T119 Secrets are absent from structured logs and exports"
+        }
+      ],
+      "scope": "Local client artifact text and structured values reject distinct private header, cookie, storage, personal-data and encoded URL canaries. Unknown client summary fields are rejected before private export. Arbitrary image pixels are outside this scope."
+    },
+    "FIX-005-02": {
+      "evidence": "certifications/PRODUCT-INCREMENT-102.md",
+      "tests": [
+        {
+          "path": "tests/fixture-resource-grants.test.mjs",
+          "name": "exact resource grants bind purpose, method, origin, attempts and durable scope"
+        },
+        {
+          "path": "tests/qbe-environment-boundary.test.mjs",
+          "name": "environment matrix denies external and cross-runner execution by default"
+        },
+        {
+          "path": "tests/qbe-environment-boundary.test.mjs",
+          "name": "environment_boundary keeps runner and approval namespaces distinct"
+        },
+        {
+          "path": "tests/qbe-environment-boundary.test.mjs",
+          "name": "fixture admission accepts numeric loopback only"
+        },
+        {
+          "path": "tests/qbe-environment-boundary.test.mjs",
+          "name": "staging and production cannot obtain fixture request admission"
+        }
+      ],
+      "scope": "The local fixture, staging and production policy namespaces are explicitly separated. Only numeric loopback fixture targets receive admission. External runners remain disabled pending separately authorized adapters."
+    },
+    "FIX-007-29": {
+      "evidence": "certifications/PRODUCT-INCREMENT-102.md",
+      "tests": [
+        {
+          "path": "tests/fixture-live-progress.test.mjs",
+          "name": "a confirmed product failure is recorded in live progress"
+        },
+        {
+          "path": "tests/fixture-live-progress.test.mjs",
+          "name": "actual fixture execution reports successful and unavailable browser steps"
+        },
+        {
+          "path": "tests/fixture-live-progress.test.mjs",
+          "name": "live CLI run and watch restore the same persisted progress without new traffic"
+        },
+        {
+          "path": "tests/fixture-live-progress.test.mjs",
+          "name": "live progress persists and stop revokes only the scoped execution"
+        },
+        {
+          "path": "tests/qbe-live-screen.test.cjs",
+          "name": "late polling cannot overwrite a newer stop result"
+        },
+        {
+          "path": "tests/qbe-live-screen.test.cjs",
+          "name": "live screen separates failures and skipped steps and clears stale data"
+        }
+      ],
+      "scope": "The local live screen records progress, blockers and confirmed failures, rejects stale polling after stop or recovery, and supports a separately approved restart. The CLI and screen share the persisted snapshot. Uncertain actions are never resumed in place."
     }
   }
 }
