@@ -74,3 +74,26 @@ test('bounded failure history cannot silently discard a failing build',()=>{
  assert.equal(overflow.context.retests[0].historyOverflow,true);
  assert.equal(state(next(overflow.prior,{build:'fixed'})),'Not retested');
 });
+
+test('release decisions require a consistent scoped retest and reject reopened findings',async()=>{
+ const {evaluateReportContract}=await import('../dashboard/report-contract.mjs');
+ const fixed=next(initial(),{build:'fixed'}),opened=next(fixed.prior,{build:'fixed'},[{...row,status:'FAIL'}]);
+ const decide=(context,rows=fixed.prior.rows)=>evaluateDecision({checks:rows,context,hasApprovedPlan:true,plannedTotal:rows.length});
+ assert.equal(decide(fixed.context).code,0);
+ assert.equal(decide(opened.context).code,1);
+ assert.equal(decide({retests:[{id:'CART',state:'Reopened'}]}).code,1);
+ assert.equal(decide({retests:'invalid'}).code,2);
+ for(const mutate of [
+  c=>{c.build='broken';},c=>{c.environment='production';},c=>{c.retests[0].failureBuilds=[];},
+  c=>{c.retests[0].original.scopeHash='b'.repeat(64);},c=>{c.retests[0].evidence='OTHER';},
+  c=>{c.retests[0].historyOverflow=true;},c=>{c.retests.push(c.retests[0]);}
+ ]){
+  const context=structuredClone(fixed.context);mutate(context);
+  assert.equal(decide(context).code,2);
+ }
+ const report=evaluateReportContract({slug:'tenant-a',clientName:'Example',rows:fixed.prior.rows,
+  context:fixed.context,hasApprovedPlan:true,plannedTotal:1});
+ assert.equal(report.policyDecision,'GO');
+ assert.equal(evaluateReportContract({slug:'tenant-a',clientName:'Example',rows:fixed.prior.rows,
+  context:{retests:[{id:'CART',state:'Reopened'}]},hasApprovedPlan:true,plannedTotal:1}).policyDecision,'NO-GO');
+});

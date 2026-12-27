@@ -14,8 +14,7 @@ case "$stage" in
     bounded 360 npm ci --ignore-scripts --no-audit --no-fund
     ;;
   system)
-    bounded 480 ./node_modules/.bin/playwright install-deps chromium firefox webkit
-    bounded 180 sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 update
+    bounded 1800 ./node_modules/.bin/playwright install-deps chromium firefox webkit
     bounded 300 sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 install -y poppler-utils fonts-noto-core
     ;;
   browsers)

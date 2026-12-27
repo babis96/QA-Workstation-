@@ -1,12 +1,16 @@
+import {retestDisposition} from '../lib/dashboard-retest-proof.mjs';
 export function evaluateDecision({ checks = [], hasSummary = true, toolError = false,
-  hasApprovedPlan = false, plannedTotal, requiredIds, invalid = false, context } = {}) {
+  hasApprovedPlan = false, plannedTotal, requiredIds, invalid = false, context, retestEvidenceRows } = {}) {
   const result = (code,label,reason) => ({code,label,reason,approval:'Awaiting decision'});
   const pending = reason => result(2,'INCOMPLETE',reason);
   if (!hasSummary || !Array.isArray(checks) || !checks.length || invalid)
     return pending('Missing or invalid report data.');
   if (checks.some(c => c?.status === 'FAIL' || c?.severity === 'BLOCKER'))
     return result(1,'NO-GO','Resolve blockers and repeat the affected checks.');
-  if (context?.retests?.some?.(r=>r?.state==='Not retested') || toolError || checks.some(c => !['PASS','WARN','FAIL'].includes(c?.status)))
+  const retests = retestDisposition(context,retestEvidenceRows ?? checks);
+  if (retests === 'open')
+    return result(1,'NO-GO','Resolve reopened or still-open findings and repeat the affected checks.');
+  if (retests === 'incomplete' || toolError || checks.some(c => !['PASS','WARN','FAIL'].includes(c?.status)))
     return pending('Resolve skipped, unknown or unfinished checks.');
   if (hasApprovedPlan !== true || !Number.isSafeInteger(plannedTotal) || plannedTotal <= 0)
     return pending('Confirm the required test plan before release.');
