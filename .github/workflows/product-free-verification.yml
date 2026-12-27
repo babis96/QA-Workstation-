@@ -17,7 +17,7 @@ jobs:
     # Standard GitHub-hosted runners are free for public repositories.
     if: github.event.repository.private == false && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/implementation/product-completion-20261226'
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 120
     outputs:
       source: ${{ steps.gates.outputs.source }}
       manifest: ${{ steps.gates.outputs.manifest }}
@@ -96,7 +96,11 @@ jobs:
           node --test tests/qbe-recovery-drill.test.mjs tests/sqlite-recovery.test.mjs
           ./node_modules/.bin/playwright test tests/competitive-exploratory-evidence.spec.mjs tests/competitive-exploratory-store.spec.mjs tests/competitive-exploratory-handoff.spec.mjs tests/competitive-exploratory-onboarding.spec.mjs --project=desktop --reporter=line --retries=0 --workers=2
           node scripts/audit-legacy-crosswalk.mjs --check
+          node scripts/audit-legacy-output-review.mjs --check
           python3 -m unittest discover -s tests/python -p 'test_*.py'
+      - name: Exercise reviewed historical output routes
+        timeout-minutes: 60
+        run: node scripts/audit-legacy-output-review.mjs --run
       - name: Run QA Business Engine regression suites
         run: node --test --test-concurrency=2 tests/qbe-*.test.cjs tests/qbe-*.test.mjs
       - name: Verify scoped synthetic report fixtures
@@ -153,7 +157,7 @@ jobs:
     needs: verify
     if: github.event.repository.private == false && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/implementation/product-completion-20261226' && needs.verify.result == 'success'
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
         with:
@@ -167,6 +171,9 @@ jobs:
           bash scripts/qa-ci-setup.sh npm
           bash scripts/qa-ci-setup.sh system
           bash scripts/qa-ci-setup.sh browsers
+      - name: Independently exercise reviewed historical output routes
+        timeout-minutes: 60
+        run: node scripts/audit-legacy-output-review.mjs --run
       - name: Independently exercise synthetic crash recovery
         run: |
           node --test --test-concurrency=2 tests/qbe-*.test.cjs tests/qbe-*.test.mjs

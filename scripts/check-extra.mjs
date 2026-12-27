@@ -3,13 +3,13 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createServer } from 'node:http';
-import path from 'node:path';
+import path from 'node:path'; import os from 'node:os';
 import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
 import { findingEvidence } from './report-findings.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
-const dir = fs.mkdtempSync(path.join(root, '.qa-extra-'));
+const dir=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'.qa-extra-')); fs.symlinkSync(path.join(root,'node_modules'),path.join(dir,'node_modules'),'dir');
 let faulty = false, extPort = 0, mainPort = 0;
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
 // Έγκυρο PNG 700KB (μεγάλο tEXt chunk): ένα άκυρο αρχείο εικόνας διακόπτεται από τον browser και μετριέται λάθος.

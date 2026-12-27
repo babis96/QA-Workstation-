@@ -37,11 +37,12 @@ class CiSetupTests(unittest.TestCase):
         for stage in ("npm", "system", "browsers"):
             self.assertEqual(self.run_stage(stage).returncode, 0)
         calls = self.log.read_text().splitlines()
-        self.assertEqual(len(calls), 5)
+        self.assertEqual(len(calls), 4)
         self.assertIn("npm ci --ignore-scripts --no-audit --no-fund", calls)
         self.assertTrue(any("playwright install-deps chromium firefox webkit" in c for c in calls))
         self.assertTrue(any("apt-get" in c and "poppler-utils fonts-noto-core" in c for c in calls))
         self.assertTrue(any("playwright install --no-progress chromium firefox webkit" in c for c in calls))
+        self.assertFalse(any("apt-get" in c and "update" in c for c in calls))
 
     def test_failure_stops_the_stage(self):
         r = self.run_stage("system", fail="playwright")

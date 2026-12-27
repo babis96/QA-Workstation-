@@ -8,7 +8,7 @@ import {createHmac,randomBytes} from 'node:crypto';
 import os from 'node:os';
 import {spawn} from 'node:child_process';
 const root=fileURLToPath(new URL('../',import.meta.url));
-const dir=fs.mkdtempSync(path.join(root,'.qa-sandbox-'));
+const dir=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'.qa-sandbox-')); fs.symlinkSync(path.join(root,'node_modules'),path.join(dir,'node_modules'),'dir');
 const {openStore}=createRequire(import.meta.url)('../lib/qbe-store.cjs');
 const privateDir=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'qa-payment-'));
 const paymentStore=openStore(path.join(privateDir,'store.sqlite'));

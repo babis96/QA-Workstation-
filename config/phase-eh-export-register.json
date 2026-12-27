@@ -29,21 +29,6 @@
     "disposition": "internal-review-required"
   },
   {
-    "path": "lib/client-scheduler.cjs",
-    "sha256": "8b6dd329a03e7fc55c6ebb2010f9e3cd83de8535615c31219f10361404b75c05",
-    "assessment": "static",
-    "signals": {
-      "scope": true,
-      "privacy": false,
-      "approval": false
-    },
-    "findings": [
-      "PRIVACY_REVIEW_REQUIRED",
-      "APPROVAL_BINDING_UNCONFIRMED"
-    ],
-    "disposition": "internal-review-required"
-  },
-  {
     "path": "lib/competitive-exploratory-evidence.mjs",
     "sha256": "0ef0d49eed8cc5b7370fea6e17f0fc8bfe80eda9639add6eadcd9bbc576b45b3",
     "assessment": "static",
@@ -420,7 +405,7 @@
   },
   {
     "path": "scripts/check-extra.mjs",
-    "sha256": "172c36c09856b5f51a021ab7896f2662912997c5f1297712619ca269757e397e",
+    "sha256": "256bac136030c6cb13921de30e72abdec30df678ad36f9f99193b5b6c955ae22",
     "assessment": "static",
     "signals": {
       "scope": false,
@@ -450,7 +435,7 @@
   },
   {
     "path": "scripts/check-journey-a11y.mjs",
-    "sha256": "171c7f3d67271beed79f9a6fbf9125f664628aa8d7d7dba7c6ee5d4f977f318c",
+    "sha256": "306e6a41e49383108a4148e606c277edeb9342fb1b24371fce50e10a59cd0e3e",
     "assessment": "static",
     "signals": {
       "scope": false,
@@ -617,7 +602,7 @@
   },
   {
     "path": "scripts/check-sandbox.mjs",
-    "sha256": "96af97aa9bce46904484f99eaaeca8f03371a3fad803a4c8bf2ee56d21c45ddf",
+    "sha256": "baff5580c501d8b7a49b1ce6112a1b2b44bc251b5d3a7accb290ec5cdf9b24ee",
     "assessment": "static",
     "signals": {
       "scope": true,
