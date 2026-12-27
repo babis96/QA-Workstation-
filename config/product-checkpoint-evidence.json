@@ -53,7 +53,8 @@
     "FIX-001-05": "config/product-ecja-reuse.json",
     "FIX-003-10": "certifications/PRODUCT-INCREMENT-067.md",
     "FIX-007-01": "certifications/PRODUCT-INCREMENT-067.md",
-    "FIX-002-09": "certifications/PRODUCT-INCREMENT-067.md"
+    "FIX-002-09": "certifications/PRODUCT-INCREMENT-067.md",
+    "FIX-002-08": "certifications/PRODUCT-INCREMENT-068.md"
   },
   "partial": {
     "FIX-001-02": {
@@ -83,10 +84,6 @@
     "FIX-002-07": {
       "evidence": "tests/scoped-evidence.test.mjs",
       "remaining": "Fixture capture tampering and exploratory image scope or digest changes are rejected. Other evidence exporters and independently trusted provenance remain unverified."
-    },
-    "FIX-002-08": {
-      "evidence": "tests/fixture-authorization.test.mjs",
-      "remaining": "Fixture stop and revocation checked. All execution paths remain."
     },
     "FIX-003-01": {
       "evidence": "tests/phase-eh-browser.test.mjs",

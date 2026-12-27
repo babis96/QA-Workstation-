@@ -90,11 +90,12 @@ const policy=JSON.parse(fs.readFileSync(policyPath,'utf8'));
 if(!path.isAbsolute(policy.storePath || '')) throw Error('QBE_ABSOLUTE_STORE_REQUIRED');
 const store=openStore(policy.storePath);
 try {
-const outcome=await runReservedClient({store,scope:policy.scope,token:randomUUID(),request:policy.request,limits:policy.limits,execute:async()=>{
+const outcome=await runReservedClient({store,scope:policy.scope,token:randomUUID(),request:policy.request,limits:policy.limits,execute:async monitor=>{
 const browser = await chromium.launch();
 try {
   const context = await browser.newContext({ serviceWorkers: 'block' });
-  const guard=await installFixtureBrowserGuard(context, start.href, policy.request,()=>store.isExecutionStopped());
+  monitor.bindContext(context);
+  const guard=await installFixtureBrowserGuard(context,start.href,policy.request,monitor.isStopped);
   const page = await context.newPage();
   page.setDefaultTimeout(8000);
   await page.goto(start.href, { waitUntil: 'domcontentloaded', timeout: 30000 });

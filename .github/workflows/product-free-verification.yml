@@ -63,6 +63,7 @@ jobs:
           node --test tests/competitive-private-boundary.test.mjs
           node --test tests/legacy-egress-boundary.test.mjs
           node --test tests/woocommerce-store-readonly.test.mjs tests/source-manifest-extensions.test.mjs
+          node --test tests/fixture-stop-monitor.test.mjs
           node --test tests/product-gate-attestation.test.mjs tests/product-dashboard-gates.test.mjs
           node --test tests/qbe-recovery-drill.test.mjs tests/sqlite-recovery.test.mjs
           ./node_modules/.bin/playwright test tests/competitive-exploratory-evidence.spec.mjs tests/competitive-exploratory-store.spec.mjs tests/competitive-exploratory-handoff.spec.mjs tests/competitive-exploratory-onboarding.spec.mjs --project=desktop --reporter=line --retries=0 --workers=2
@@ -120,6 +121,7 @@ jobs:
         run: |
           node --test tests/qbe-recovery-drill.test.mjs tests/sqlite-recovery.test.mjs tests/legacy-egress-boundary.test.mjs
           node --test tests/woocommerce-store-readonly.test.mjs tests/source-manifest-extensions.test.mjs
+          node --test tests/fixture-stop-monitor.test.mjs
           node --test tests/product-gate-attestation.test.mjs tests/product-dashboard-gates.test.mjs
       - name: Independently rerun and verify mandatory gates
         env:

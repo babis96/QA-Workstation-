@@ -1,8 +1,8 @@
 {
   "version": 1,
   "checkpointCounts": {
-    "VERIFIED": 54,
-    "PARTIAL": 31,
+    "VERIFIED": 55,
+    "PARTIAL": 30,
     "BLOCKED": 7
   },
   "checkpoints": [
@@ -93,9 +93,9 @@
     {
       "id": "FIX-002-08",
       "description": "T121 — Έλεγξε ακύρωση πριν από claim, κατά την πλοήγηση και μετά από restart με μηδέν νέες ενέργειες μετά τη διακοπή.",
-      "status": "PARTIAL",
-      "evidence": "tests/fixture-authorization.test.mjs",
-      "remaining": "Fixture stop and revocation checked. All execution paths remain."
+      "status": "VERIFIED",
+      "evidence": "certifications/PRODUCT-INCREMENT-068.md",
+      "remaining": ""
     },
     {
       "id": "FIX-002-09",

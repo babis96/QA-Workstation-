@@ -15,7 +15,7 @@ export async function reservedPreflightHead(url) {
   const {runReservedClient}=require('../lib/client-scheduler.cjs');
   const store=openStore(policy.storePath);
   try {
-    const outcome=await runReservedClient({store,scope:policy.scope,token:randomUUID(),request:policy.request,limits:policy.limits,execute:()=>fetch(url,{method:'HEAD',redirect:'manual',signal:AbortSignal.timeout(10000)})});
+    const outcome=await runReservedClient({store,scope:policy.scope,token:randomUUID(),request:policy.request,limits:policy.limits,execute:monitor=>fetch(url,{method:'HEAD',redirect:'manual',signal:AbortSignal.any([monitor.signal,AbortSignal.timeout(10000)])})});
     if(outcome.status!=='EXECUTED') throw Error('QBE_RESERVATION_DENIED');
     return outcome.result;
   } finally {store.close();}

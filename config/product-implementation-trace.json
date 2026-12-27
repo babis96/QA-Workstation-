@@ -331,7 +331,7 @@
       "links": {}
     },
     "lib/client-scheduler.cjs": {
-      "sha256": "28a3d102f7ae8f40022fa8c2dd4559b94e5dc761b44654309db1f254d0afd9e0",
+      "sha256": "8b6dd329a03e7fc55c6ebb2010f9e3cd83de8535615c31219f10361404b75c05",
       "exports": [
         "acquireClientLock",
         "isWithinWindow",
@@ -350,7 +350,7 @@
           "callerCandidates": [
             {
               "path": "scripts/discover-site.mjs",
-              "line": 180
+              "line": 181
             }
           ],
           "testCandidates": []
@@ -385,7 +385,7 @@
           "callerCandidates": [
             {
               "path": "scripts/discover-site.mjs",
-              "line": 149
+              "line": 150
             }
           ],
           "testCandidates": [
@@ -408,7 +408,7 @@
             },
             {
               "path": "scripts/discover-site.mjs",
-              "line": 121
+              "line": 122
             }
           ],
           "testCandidates": []
@@ -439,7 +439,7 @@
             },
             {
               "path": "scripts/discover-site.mjs",
-              "line": 121
+              "line": 122
             }
           ],
           "testCandidates": [
@@ -458,7 +458,7 @@
             },
             {
               "path": "scripts/discover-site.mjs",
-              "line": 142
+              "line": 143
             }
           ],
           "testCandidates": []
@@ -471,7 +471,7 @@
             },
             {
               "path": "scripts/discover-site.mjs",
-              "line": 143
+              "line": 144
             }
           ],
           "testCandidates": [
@@ -642,7 +642,7 @@
           "callerCandidates": [
             {
               "path": "scripts/discover-site.mjs",
-              "line": 202
+              "line": 203
             }
           ],
           "testCandidates": []
@@ -659,7 +659,7 @@
           "callerCandidates": [
             {
               "path": "scripts/discover-site.mjs",
-              "line": 155
+              "line": 156
             }
           ],
           "testCandidates": []
@@ -692,7 +692,7 @@
           "callerCandidates": [
             {
               "path": "scripts/discover-site.mjs",
-              "line": 175
+              "line": 176
             }
           ],
           "testCandidates": []
@@ -837,7 +837,7 @@
             },
             {
               "path": "scripts/discover-site.mjs",
-              "line": 187
+              "line": 188
             }
           ],
           "testCandidates": []
@@ -915,7 +915,7 @@
           "callerCandidates": [
             {
               "path": "lib/qbe-reserved-runner.mjs",
-              "line": 60
+              "line": 67
             }
           ],
           "testCandidates": [
@@ -1032,7 +1032,7 @@
           "callerCandidates": [
             {
               "path": "lib/fixture-visual-capture.mjs",
-              "line": 32
+              "line": 33
             },
             {
               "path": "lib/phase-eh-service.mjs",
@@ -1042,6 +1042,14 @@
           "testCandidates": []
         }
       }
+    },
+    "lib/fixture-stop-monitor.cjs": {
+      "sha256": "dd10f0fdb4a9b044738316ab9825fc217cd3002bf40261a7bfb48a7ce22dfc80",
+      "exports": [
+        "createFixtureStopMonitor",
+        "readState"
+      ],
+      "links": {}
     },
     "lib/fixture-viewports.mjs": {
       "sha256": "ad7e8e4f5341946ca1de697fa877ea70fbf36ea373d5a8c0026db32b70ebf540",
@@ -1133,7 +1141,7 @@
       }
     },
     "lib/fixture-visual-capture.mjs": {
-      "sha256": "b892e9a3d8c08cf2d763fc370f2c299fab6f1cd249a5c60f7e2bffc37314502e",
+      "sha256": "ec5d1b43d7503d48406b2015b2cce21a49a1e8e474fea801718e2f01d54571ac",
       "exports": [
         "VISUAL_MASK_POLICY",
         "captureFixtureVisual",
@@ -1813,7 +1821,7 @@
           "callerCandidates": [
             {
               "path": "lib/qbe-store.cjs",
-              "line": 190
+              "line": 198
             }
           ],
           "testCandidates": []
@@ -1892,20 +1900,16 @@
         "installFixtureBrowserGuard": {
           "callerCandidates": [
             {
-              "path": "lib/fixture-visual-capture.mjs",
-              "line": 28
+              "path": "lib/qbe-reserved-runner.mjs",
+              "line": 68
             },
             {
               "path": "lib/qbe-reserved-runner.mjs",
-              "line": 61
-            },
-            {
-              "path": "lib/qbe-reserved-runner.mjs",
-              "line": 63
+              "line": 70
             },
             {
               "path": "scripts/discover-site.mjs",
-              "line": 97
+              "line": 98
             }
           ],
           "testCandidates": [
@@ -2192,7 +2196,7 @@
       "links": {}
     },
     "lib/qbe-reserved-runner.mjs": {
-      "sha256": "16702ef6e13aa638fcb57e03b0e1d4ac0f943777f2496e28aacdd3df198e591f",
+      "sha256": "e5f1f995e70ca40ac5bfffabe5e2d6fc13c1f642374035f0c6f3288c9f7737e9",
       "exports": [
         "withReservedRunner"
       ],
@@ -2228,9 +2232,14 @@
               "name": "a changed reservation policy blocks the running transport before fetch"
             },
             {
-              "path": "tests/phase-eh-browser.test.mjs",
-              "line": 156,
-              "name": "F-08 ten controlled storefronts are discovered without per-shop code changes"
+              "path": "tests/fixture-stop-monitor.test.mjs",
+              "line": 81,
+              "name": "a stop and resume in another process aborts an in-flight HTTP response"
+            },
+            {
+              "path": "tests/fixture-stop-monitor.test.mjs",
+              "line": 95,
+              "name": "stopping during browser navigation closes the old context and prevents subsequent requests"
             }
           ]
         }
@@ -2310,7 +2319,7 @@
       }
     },
     "lib/qbe-store.cjs": {
-      "sha256": "053e5a1434c76c0a9dc64a875e8b4e0fc8a22e2e88c1d44cc670ad76a29a88e8",
+      "sha256": "f667d2d59da252f440c77c53a292dd19615e9cb6c0a8f55cb81d3df177b2b29f",
       "exports": [
         "SCHEMA_VERSION",
         "assertStorePath",
@@ -2602,7 +2611,7 @@
       "links": {}
     },
     "scripts/discover-site.mjs": {
-      "sha256": "41bb2d0a6ba0a3f7b4c01865685dc37484a3da08e110888ab2ba50d1edf62742",
+      "sha256": "e4a12c90a1f8221796ce38049e890df929f088d3edad0f9d5de5b93ffffb0af8",
       "exports": [],
       "links": {}
     },
@@ -2617,7 +2626,7 @@
       "links": {}
     },
     "scripts/init-visual-baseline.mjs": {
-      "sha256": "506ec1122ba54e08c754ebe1cbc84433d7d9f7d253282ad7a3c20f1583ab4c26",
+      "sha256": "e670cbdee46b8888d4874a9e028f60edd5af02bd4f725489c913c82b427c992f",
       "exports": [
         "runFixtureVisual"
       ],
@@ -2661,7 +2670,7 @@
       "links": {}
     },
     "scripts/preflight.mjs": {
-      "sha256": "5643420292c257f84926cab9a959d584bc4aae158f3877274cb4465e8163fa09",
+      "sha256": "35261f5223a88d9b252965aacfe74e7989a48b277f7199049bbe6de9492aaf1d",
       "exports": [
         "ENV_RE",
         "ID_RE",
@@ -2931,13 +2940,18 @@
       "exports": [],
       "links": {}
     },
+    "tests/fixture-stop-monitor.test.mjs": {
+      "sha256": "17d3bd26f784dcd3379f78dd2cb5f97ab486588b8280647e870e296dd0accd5d",
+      "exports": [],
+      "links": {}
+    },
     "tests/fixture-viewports.test.mjs": {
       "sha256": "0b3415a713c51e68cf1b12d8a4e7c6e9e7dcf6bbf0462762030bbee308180e84",
       "exports": [],
       "links": {}
     },
     "tests/fixture-visual-capture.test.mjs": {
-      "sha256": "e9b152021b005503e2a5972e1a2ad8e52cd6a4c1787c062359b19bda3f236019",
+      "sha256": "7fc60d3cdb4bdfdf2aa97281ba5df7d7a01c521863d63e0a2ce2b78d992008f2",
       "exports": [],
       "links": {}
     },

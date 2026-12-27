@@ -1,6 +1,6 @@
 # Product checkpoint register
 
-Verified FIX checkpoints 54/92. The 53 phase packages are a separate view.
+Verified FIX checkpoints 55/92. The 53 phase packages are a separate view.
 Verification is limited to the local evidence linked for each row. The operational backlog in .backlog/tasks requires separate independent verification. Local fixtures do not certify live customers.
 
 | ID | Status | Decision | Evidence or remaining work |
@@ -17,7 +17,7 @@ Verification is limited to the local evidence linked for each row. The operation
 | FIX-002-05 | PARTIAL | T119 — Έλεγξε χωριστά traces, screenshots, logs, clipboard, προσωρινά αρχεία και τελικό PDF. Μπλόκαρε μη ελεγμένες εξόδους. | [Evidence](tests/legacy-egress-boundary.test.mjs) · Legacy evidence, handoff and triage output now require an owned private directory and refuse overwrite. Legacy sending and paid triage are blocked. Existing client, manual and dashboard output controls remain tested. Other export routes need output-level tests or explicit denial. |
 | FIX-002-06 | PARTIAL | T120 — Σύνδεσε κάθε τεκμήριο με tenant, order, run, scope, revision κανόνα, case, browser, χρόνο και digest πραγματικών bytes. | [Evidence](tests/scoped-evidence.test.mjs) · Fixture screenshot provenance and exploratory image metadata bind tenant, order and run to the actual bytes. Other evidence kinds and durable independent trust remain unverified. |
 | FIX-002-07 | PARTIAL | T120 — Απόρριψε μικτή προέλευση, παλιό run ή παραποιημένο αρχείο πριν από staging, έγκριση και παράδοση. | [Evidence](tests/scoped-evidence.test.mjs) · Fixture capture tampering and exploratory image scope or digest changes are rejected. Other evidence exporters and independently trusted provenance remain unverified. |
-| FIX-002-08 | PARTIAL | T121 — Έλεγξε ακύρωση πριν από claim, κατά την πλοήγηση και μετά από restart με μηδέν νέες ενέργειες μετά τη διακοπή. | [Evidence](tests/fixture-authorization.test.mjs) · Fixture stop and revocation checked. All execution paths remain. |
+| FIX-002-08 | VERIFIED | T121 — Έλεγξε ακύρωση πριν από claim, κατά την πλοήγηση και μετά από restart με μηδέν νέες ενέργειες μετά τη διακοπή. | [Evidence](certifications/PRODUCT-INCREMENT-068.md) |
 | FIX-002-09 | VERIFIED | Εφάρμοσε κοινό υποχρεωτικό μητρώο gates σε CLI, CI και dashboard. Απαγόρευσε GO με ελλιπή στοιχεία. | [Evidence](certifications/PRODUCT-INCREMENT-067.md) |
 | FIX-002-10 | VERIFIED | Δοκίμασε backup, migration και επαναφορά SQLite σε ξεχωριστή εγκατάσταση χωρίς ανάμειξη πελατών. | [Evidence](certifications/PRODUCT-INCREMENT-012.md) |
 | FIX-003-01 | PARTIAL | Σύνδεσε φόρμα πελάτη και παραγγελία με πραγματικά όρια ανάθεσης αντί της σταθερής contract.limits. | [Evidence](tests/phase-eh-browser.test.mjs) · Local intake creation and dashboard drafts validate tenant slugs, URLs, paths and private configuration values. Drafts cannot assert approval. Accepted scope and sandbox billing bind to execution. External adapters remain unverified. |

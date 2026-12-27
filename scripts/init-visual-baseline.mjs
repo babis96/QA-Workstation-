@@ -1,3 +1,4 @@
+import {withReservedRunner} from '../lib/qbe-reserved-runner.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {DatabaseSync} from 'node:sqlite';
@@ -86,7 +87,7 @@ export async function runFixtureVisual(configFile,{executablePath}={}){
     const candidate=path.join(dir,name);if(inspect(candidate,20000000))fs.unlinkSync(candidate);
    }
   }
-  const {bytes,diffPct}=await captureFixtureVisual(cfg.baseUrl,{reference:previous?.bytes,executablePath});
+  const {bytes,diffPct}=await withReservedRunner(cfg.baseUrl,runner=>captureFixtureVisual(cfg.baseUrl,{reference:previous?.bytes,executablePath,guard:runner.guard}));
   if(!validPng(bytes))throw Error('VISUAL_CAPTURE_INVALID');
   const info={version:2,width:1440,height:900,browser:'chromium',slug:cfg.slug,baseUrl:cfg.baseUrl,
    maskPolicy:VISUAL_MASK_POLICY,capturedAt:new Date().toISOString(),hash:hash(bytes)};
