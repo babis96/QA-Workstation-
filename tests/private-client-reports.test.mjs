@@ -71,7 +71,7 @@ test('late publication is rejected and interrupted replacement retains a private
   const code='import fs from "node:fs";import path from "node:path";import {withPrivateClientReports} from '+
    JSON.stringify(new URL('../lib/private-client-reports.mjs',import.meta.url).href)+';'+
    'const [file,cfg,scope]=JSON.parse(process.argv[1]);const rename=fs.renameSync;'+
-   'fs.renameSync=(a,b)=>{rename(a,b);if(path.basename(b)==="client-summary.json")process.kill(process.pid,"SIGKILL");};'+
+   'fs.renameSync=(a,b)=>{rename(a,b);if(b===path.join(path.dirname(file),"reports","client-summary.json"))process.kill(process.pid,"SIGKILL");};'+
    'await withPrivateClientReports(file,cfg,{scope},async({runId,publish})=>publish({runId,slug:cfg.slug,client:cfg.name,baseUrl:cfg.baseUrl,rows:[]},"# Replacement"));';
   const child=spawn(process.execPath,['--input-type=module','-e',code,JSON.stringify([config,cfg,scope])],{stdio:'ignore'});
   const [exit,signal]=await once(child,'close');assert.equal(signal,'SIGKILL');

@@ -11,3 +11,8 @@ rejection, and private permissions. Existing browser and privacy checks
 also exercise the updated command. Certification requires all workflow
 jobs to pass. In-place journey continuation and real customer acceptance
 remain open.
+
+The first CI run exposed a concurrent-writer failure and a crash-injection
+fixture error. This revision forces a SQLite write transaction, avoids
+extra descriptors on an existing lock database and limits crash injection
+to the current report replacement.
