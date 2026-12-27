@@ -156,3 +156,39 @@ test('comparison CLI binds signed deployments and protects the ledger from untru
  result=run('expected','build-2','b'.repeat(64));assert.equal(result.status,0,result.stderr+result.stdout);
  assert.equal(JSON.parse(result.stdout).events[0].type,'fixed');
 });
+
+test('offline build signing binds independently pinned bytes and refuses unsafe files',async t=>{
+ const {generateKeyPairSync,createHash,verify}=await import('node:crypto');
+ const root=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'qa-build-attest-'));
+ t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+ const {privateKey,publicKey}=generateKeyPairSync('ed25519'),now=Date.now();
+ const artifact=path.join(root,'deployment.bin'),claimFile=path.join(root,'claim.json'),key=path.join(root,'key.pem'),out=path.join(root,'receipt.json');
+ const bytes=Buffer.from('synthetic immutable deployment bundle');
+ const digest=createHash('sha256').update(bytes).digest('hex');
+ const claim={tenantId:scope.slug,environment:scope.environment,baseUrl:scope.baseUrl,
+  scopeRevision:scope.scopeRevision,baselineDigest:scope.baselineDigest,buildRevision:scope.buildRevision,
+  signerId:'operator',issuedAt:now-1000,expiresAt:now+30000};
+ fs.writeFileSync(artifact,bytes,{mode:0o600});
+ fs.writeFileSync(claimFile,JSON.stringify(claim),{mode:0o600});
+ fs.writeFileSync(key,privateKey.export({type:'pkcs8',format:'pem'}),{mode:0o600});
+ const script=fileURLToPath(new URL('../scripts/attest-store-build.mjs',import.meta.url));
+ const run=(expected=digest,destination=out,source=artifact)=>spawnSync(process.execPath,[script,
+  '--artifact',source,'--claim',claimFile,'--key',key,'--expected-sha256',expected,'--out',destination],
+  {encoding:'utf8',timeout:20000});
+ assert.equal(run('0'.repeat(64)).status,2);assert.ok(!fs.existsSync(out));
+ const linked=path.join(root,'link.bin');fs.symlinkSync(artifact,linked);
+ assert.equal(run(digest,out,linked).status,2);assert.ok(!fs.existsSync(out));
+ fs.chmodSync(key,0o644);assert.equal(run().status,2);fs.chmodSync(key,0o600);
+ const result=run();assert.equal(result.status,0,result.stderr);
+ const receipt=JSON.parse(fs.readFileSync(out,'utf8'));
+ assert.equal(receipt.record.deploymentDigest,digest);
+ assert.ok(verify(null,Buffer.from(JSON.stringify(receipt.record)),publicKey,Buffer.from(receipt.signature,'base64')));
+ const {parseBuildTrust}=await import('../lib/comparison-proof.mjs');
+ const trust=parseBuildTrust({version:1,tenantId:scope.slug,maxAgeMs:60000,
+  keys:[{signerId:'operator',publicKey:publicKey.export({type:'spki',format:'pem'})}]});
+ assert.equal(comparisonIdentity(report('expected',{buildAttestation:receipt}),{trust}).build,digest);
+ const original=fs.readFileSync(out);assert.equal(run().status,2);assert.deepEqual(fs.readFileSync(out),original);
+ fs.writeFileSync(artifact,Buffer.from('changed'));assert.equal(run(digest,path.join(root,'second.json')).status,2);
+ fs.writeFileSync(claimFile,JSON.stringify({...claim,expiresAt:now-1}),{mode:0o600});
+ assert.equal(run(createHash('sha256').update('changed').digest('hex'),path.join(root,'expired.json')).status,2);
+});

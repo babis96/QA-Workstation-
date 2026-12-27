@@ -346,8 +346,8 @@
       "id": "FIX-006-06",
       "description": "Έλεγξε όλες τις 60 διαδρομές του Γ και απέκλεισε όσες δεν έχουν εγκεκριμένη έξοδο.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-075.md",
-      "remaining": "Local dashboard, scoped exports, private screenshots, client reports, visual captures and comparison ledgers have boundary checks. Interrupted outputs cannot be presented as complete. Other active routes remain to be tested or denied."
+      "evidence": "certifications/PRODUCT-INCREMENT-078.md",
+      "remaining": "All 60 indexed historical routes and 14 additional paths have scoped named local checks or explicit denial. The independent CI reran 68 named tests across 42 files. Full output-level acceptance and external environments remain unverified."
     },
     {
       "id": "FIX-006-07",
@@ -409,8 +409,8 @@
       "id": "FIX-007-04",
       "description": "**E-04** — Στατική απογραφή και hashes. **Κλείσιμο** — Κλείσε με δοκιμή ή τεκμηριωμένη εξαίρεση κάθε διαδρομή Γ. Η ενημέρωση hash μόνη της δεν αρκεί.",
       "status": "PARTIAL",
-      "evidence": "config/phase-eh-export-register.json",
-      "remaining": "The static inventory checks direct and delegated writers for 70 candidates. Private client reports, hub and dashboard access, visual captures and comparison ledgers have local boundary tests. Remaining routes need output-level tests or explicit denial."
+      "evidence": "certifications/PRODUCT-INCREMENT-078.md",
+      "remaining": "The static inventory and historical review bind 60 routes and 14 additional paths to 68 executed local tests. The checks cover bounded behavior, including the denied legacy lock. Full acceptance of every output and any external use remains unverified."
     },
     {
       "id": "FIX-007-05",
@@ -633,8 +633,8 @@
       "id": "FIX-008-03",
       "description": "Επανέλεγξε ανεξάρτητα κάθε αρχικό ID, κάθε γραμμή καταλόγου και κάθε ενεργή έξοδο. Κανένα υποχρεωτικό skip ως επιτυχία.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-073.md",
-      "remaining": "The independent audit checks all 200 requirement records, 121 catalog rows, 92 checkpoints and the static export inventory. It checks 67 local test bindings for 64 original IDs against the independently verified receipt. Full per-ID acceptance and output verification or explicit denial for all active routes remain outstanding."
+      "evidence": "certifications/PRODUCT-INCREMENT-078.md",
+      "remaining": "Independent CI checked the 200 original records, 121 catalog rows, 92 checkpoints, 60 historical routes and 14 additional paths. The verified gate also binds 67 local test references to 64 original IDs. Full per-ID acceptance and external review remain open."
     },
     {
       "id": "FIX-008-04",

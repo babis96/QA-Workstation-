@@ -36,3 +36,28 @@ digest is a SHA-256 digest of the independently identified deployment.
 The same deployment digest under a different build label cannot close a
 finding. Trust provisioning and the deployment digest's real-world origin
 require separate operator verification.
+
+
+## Offline deployment attestation
+
+An authorized operator can sign an immutable deployment bundle after independently
+confirming that its bytes were deployed to the stated store. The expected SHA-256
+must come from that independent deployment record. A signature alone does not
+establish that a bundle was deployed.
+
+Use a private directory outside the Git worktree. The claim JSON contains exactly
+`tenantId`, `environment`, canonical `baseUrl` (including its trailing slash where
+applicable), `scopeRevision`, `baselineDigest`, `buildRevision`, `signerId`,
+`issuedAt` and `expiresAt` (Unix milliseconds). The key is an Ed25519 PEM
+private key. Input files and the output directory must be private. The output
+must not already exist. The bundle limit is 64,000,000 bytes.
+
+```sh
+node scripts/attest-store-build.mjs --artifact "$BUNDLE" --claim "$CLAIM" --key "$KEY" --expected-sha256 "$DEPLOYED_SHA256" --out "$RECEIPT"
+```
+
+The receipt can be attached as `buildAttestation` to the matching report.
+Supply the independently managed public-key trust file to
+`compare-runs.mjs --require-build-proof --build-trust "$TRUST"`. Keep the signing
+key and trust provisioning under the operator's control. The local tool does
+not contact the store or certify a live deployment.

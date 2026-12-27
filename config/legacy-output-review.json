@@ -102,7 +102,7 @@
     {
       "id": "OUT-008",
       "path": "lib/phase-eh-export-audit.mjs",
-      "sha256": "3b0ecde33262d15571f2ec9847ab7ed5901df914b73dc979160d39ff412784e8",
+      "sha256": "821202f2aaf6ae33949a5b3513a277632f368d8b75ef66362238f4d179244bfc",
       "status": "bounded",
       "behavior": "Inventory changes and closed public metadata.",
       "remaining": "Static inventory does not establish output safety.",
@@ -500,7 +500,7 @@
       "remaining": "Build identity is operator-declared in the legacy path.",
       "test": {
         "path": "tests/comparison-proof.test.mjs",
-        "sha256": "4d72f0ce049f30299d6e679256d5f552751ae782437dca53c2a41d69c45f5d8d",
+        "sha256": "98edaa0d862a240b040d6140817520fcfc01d6d2707c6e4066cd43524f14585b",
         "name": "foreign or same-build retests cannot close or expose a private ledger",
         "witness": "compare-runs.mjs"
       }
@@ -1037,6 +1037,20 @@
         "sha256": "95f69495f967a24ebe391265c0646c6a3149232f27541409304f5d28bc183624",
         "name": "intake session removes only its own unchanged private link",
         "witness": "qbe-intake-serve.cjs"
+      }
+    },
+    {
+      "id": "EXP-015",
+      "path": "scripts/attest-store-build.mjs",
+      "sha256": "0b85d401c80fcb4145f0c6224f5750db2993264d2fc40f43c4bd838168737073",
+      "status": "bounded",
+      "behavior": "Offline build attestation requires a private signer, an independently pinned deployment digest and exact scope.",
+      "remaining": "An authorized operator must establish real deployment and provision trusted public keys separately.",
+      "test": {
+        "path": "tests/comparison-proof.test.mjs",
+        "sha256": "98edaa0d862a240b040d6140817520fcfc01d6d2707c6e4066cd43524f14585b",
+        "name": "offline build signing binds independently pinned bytes and refuses unsafe files",
+        "witness": "attest-store-build.mjs"
       }
     }
   ],

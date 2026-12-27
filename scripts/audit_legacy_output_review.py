@@ -29,7 +29,7 @@ def main():
     require(review.get("version") == 1, "REVIEW_VERSION")
     routes, additional = review["routes"], review["additional"]
     require([r["id"] for r in routes] == [f"OUT-{i:03d}" for i in range(1, 61)], "ROUTE_IDS")
-    require([r["id"] for r in additional] == [f"EXP-{i:03d}" for i in range(1, 15)], "EXTRA_IDS")
+    require([r["id"] for r in additional] == [f"EXP-{i:03d}" for i in range(1, 16)], "EXTRA_IDS")
     rows = routes + additional
     paths = {r["path"] for r in rows}
     require(len(paths) == len(rows), "DUPLICATE_REVIEW_PATH")

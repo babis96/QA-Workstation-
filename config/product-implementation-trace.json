@@ -394,7 +394,7 @@
       "links": {}
     },
     "docs/private-visual-and-comparison.md": {
-      "sha256": "9a97f4f1105333320dc7f5a95182ecaac4dca3851e1dfbca222bc87381b27388",
+      "sha256": "20e5d79bf97abdebb9880df110ec68c980e551558e79a8aa11fbfe0bc1726ad8",
       "exports": [],
       "links": {}
     },
@@ -429,12 +429,13 @@
       "links": {}
     },
     "lib/comparison-proof.mjs": {
-      "sha256": "14ed877019bb90eb02d9cdfef73c171f47dad814e5c4ee9f25d45f86a4ffc8b6",
+      "sha256": "e2bcb905093b1e379b0ba001dad176f4a971d18daa5c443befede740fe382ce6",
       "exports": [
         "comparableProof",
         "comparisonIdentity",
         "parseBuildTrust",
-        "recordFailureBuild"
+        "recordFailureBuild",
+        "sealBuildAttestation"
       ],
       "links": {}
     },
@@ -1563,7 +1564,7 @@
       }
     },
     "lib/phase-eh-export-audit.mjs": {
-      "sha256": "3b0ecde33262d15571f2ec9847ab7ed5901df914b73dc979160d39ff412784e8",
+      "sha256": "821202f2aaf6ae33949a5b3513a277632f368d8b75ef66362238f4d179244bfc",
       "exports": [
         "assertPublicMetadata",
         "checkExportInventory",
@@ -2987,6 +2988,11 @@
       "exports": [],
       "links": {}
     },
+    "scripts/attest-store-build.mjs": {
+      "sha256": "0b85d401c80fcb4145f0c6224f5750db2993264d2fc40f43c4bd838168737073",
+      "exports": [],
+      "links": {}
+    },
     "scripts/audit-product-trace.py": {
       "sha256": "f8e6043ef4d849adabba41e0091cff65f97e1f6fe67c324006237fed285de337",
       "exports": [],
@@ -3408,7 +3414,7 @@
       "links": {}
     },
     "tests/comparison-proof.test.mjs": {
-      "sha256": "4d72f0ce049f30299d6e679256d5f552751ae782437dca53c2a41d69c45f5d8d",
+      "sha256": "98edaa0d862a240b040d6140817520fcfc01d6d2707c6e4066cd43524f14585b",
       "exports": [],
       "links": {}
     },
