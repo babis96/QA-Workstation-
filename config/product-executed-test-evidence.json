@@ -1025,6 +1025,54 @@
         "name": "legacy retries and manual findings keep their actual scope"
       },
       "scope": "Known legacy assertion codes are distinguished from unclassified failures"
+    },
+    {
+      "id": "UEA-002",
+      "deliverable": "Policy model",
+      "artifact": "lib/fixture-resource-grants.mjs",
+      "symbol": "requireFixtureEnvironment",
+      "caller": {
+        "path": "lib/phase-eh-service.mjs",
+        "line": 127
+      },
+      "test": {
+        "path": "tests/fixture-resource-grants.test.mjs",
+        "line": 19,
+        "name": "exact resource grants bind purpose, method, origin, attempts and durable scope"
+      },
+      "scope": "Local fixture environment policy rejects staging and production."
+    },
+    {
+      "id": "UEA-002",
+      "deliverable": "Policy model",
+      "artifact": "lib/fixture-resource-grants.mjs",
+      "symbol": "createFixtureResourceAdmission",
+      "caller": {
+        "path": "lib/phase-eh-service.mjs",
+        "line": 216
+      },
+      "test": {
+        "path": "tests/fixture-resource-grants.test.mjs",
+        "line": 21,
+        "name": "exact resource grants bind purpose, method, origin, attempts and durable scope"
+      },
+      "scope": "Local purpose-specific grants enforce method, origin, scope and use limits."
+    },
+    {
+      "id": "UEA-003",
+      "deliverable": "Network boundary",
+      "artifact": "lib/fixture-resource-grants.mjs",
+      "symbol": "createFixtureResourceAdmission",
+      "caller": {
+        "path": "lib/phase-eh-service.mjs",
+        "line": 216
+      },
+      "test": {
+        "path": "tests/fixture-resource-grants.test.mjs",
+        "line": 21,
+        "name": "exact resource grants bind purpose, method, origin, attempts and durable scope"
+      },
+      "scope": "Local request admission denies foreign origins, writes and exhausted grants."
     }
   ]
 }

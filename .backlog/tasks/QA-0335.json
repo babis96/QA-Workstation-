@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0335",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Bind executed policy and network boundary tests",
+  "outcome": "Link the local fixture policy and origin restrictions to their actual caller and mandatory test.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Bind the environment and resource admission symbols to their runtime calls.",
+    "Require the named mandatory test in an independently verified receipt.",
+    "Keep full policy and production acceptance unverified."
+  ],
+  "scope": {
+    "include": [
+      "Local UEA-002 and UEA-003 evidence bindings and validator regression."
+    ],
+    "exclude": [
+      "Main, paid services, publication, live customer execution and independent checkpoint certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "lib/fixture-resource-grants.mjs",
+      "purpose": "Policy evidence binding."
+    },
+    {
+      "path": "lib/phase-eh-service.mjs",
+      "purpose": "Policy evidence binding."
+    },
+    {
+      "path": "tests/fixture-resource-grants.test.mjs",
+      "purpose": "Policy evidence binding."
+    },
+    {
+      "path": "config/product-executed-test-evidence.json",
+      "purpose": "Policy evidence binding."
+    }
+  ],
+  "outputs": [
+    "config/product-executed-test-evidence.json",
+    "lib/executed_test_evidence.py",
+    "tests/python/test_executed_test_evidence.py",
+    "config/product-checkpoint-evidence.json"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "The policy and network links are present.",
+      "check": {
+        "kind": "file_contains",
+        "path": "config/product-executed-test-evidence.json",
+        "text": "Local request admission denies foreign origins"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "The validator checks mandatory execution.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/executed_test_evidence.py",
+        "text": "EVIDENCE_TEST_NOT_EXECUTED"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798359070,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798359070,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798359071,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

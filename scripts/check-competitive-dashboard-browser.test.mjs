@@ -116,11 +116,18 @@ test('client-report stages evidence PDF without private bytes or publication',t=
  const r=run(t,{approved:false,tests:[{status:'unexpected',results:[{status:'failed',error:{message:'API-VALUE'}}]}]});assert.equal(r.p.status,0,r.p.stderr);
  const results=join(r.dir,'results.json'),manifest=join(r.dir,'manifest.json'),policy=join(r.dir,'policy.json'),scopePath=join(r.dir,'scope.json');
  const finding=r.data().failures[0];const runKey=createHash('sha256').update(readFileSync(results)).digest('hex');
+ const scope={tenantId:'fixture',orderId:'order',runId:'run'},tracePath=join(r.dir,'trace.zip');
+ const trace=spawnSync('python3',['-I','-c',
+  "import io,sys,zipfile; b=io.BytesIO(); z=zipfile.ZipFile(b,'w'); z.writestr('trace.trace','{\"type\":\"before\",\"value\":\"PRIVATE_SENTINEL_7788\"}\\n'); z.close(); sys.stdout.buffer.write(b.getvalue())"]);
+ assert.equal(trace.status,0,trace.stderr?.toString());
+ writeFileSync(tracePath,trace.stdout,{mode:0o600});
+ const traceHash=createHash('sha256').update(trace.stdout).digest('hex');
  writeFileSync(scopePath,JSON.stringify({site:'Fixture'}));
- writeFileSync(policy,JSON.stringify({testScopePath:scopePath,storePath:join(r.dir,'store.sqlite'),scope:{tenantId:'fixture',orderId:'order',runId:'run'},evidenceManifestPath:manifest}));
+ writeFileSync(policy,JSON.stringify({testScopePath:scopePath,storePath:join(r.dir,'store.sqlite'),scope,evidenceManifestPath:manifest,tracePaths:{e1:tracePath}}));
  const env={...r.env,QBE_LOCAL_POLICY:policy,QBE_PUBLISH_APPROVED:'0',QBE_RECOVER_DELIVERY:'0'};
  for(const mode of ['valid','foreign','unknown-finding']){
- writeFileSync(manifest,JSON.stringify({version:1,site:mode==='foreign'?'Other':'Fixture',runKey,items:[{id:'e1',findingId:mode==='unknown-finding'?'unknown':finding.identity||finding.name,kind:'trace',sha256:'b'.repeat(64),size:321,exportStatus:'private-review-required',body:'PRIVATE_SENTINEL_7788',path:'/private/PRIVATE_SENTINEL_7788'}]}));
+ const site=mode==='foreign'?'Other':'Fixture';
+ writeFileSync(manifest,JSON.stringify({version:1,site,runKey,...scope,items:[{...scope,site,runKey,id:'e1',findingId:mode==='unknown-finding'?'unknown':finding.identity||finding.name,kind:'trace',sha256:traceHash,size:trace.stdout.length,exportStatus:'private-review-required',body:'PRIVATE_SENTINEL_7788',path:'/private/PRIVATE_SENTINEL_7788'}]}));
  const dest=join(r.dir,mode);const result=spawnSync(process.execPath,[join(root,'scripts/client-report.mjs'),results,'Fixture',dest],{env,encoding:'utf8',timeout:120000});
  assert.equal(existsSync(dest),false);
  if(mode!=='valid'){assert.notEqual(result.status,0);assert.match(result.stderr,/EVIDENCE_SCOPE_MISMATCH|INVALID_EVIDENCE_METADATA/);assert.equal(existsSync(dest+'.pending'),false);continue;}
