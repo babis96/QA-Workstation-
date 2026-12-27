@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "id": "UEA-013",
+  "project": "QA",
+  "parent_id": "QA-0002",
+  "level": 2,
+  "title": "Confidence calibration",
+  "outcome": "Deliver UEA-013: Confidence calibration. Original acceptance: Held-out store families; report precision and abstention separately.",
+  "status": "open",
+  "revision": 1,
+  "priority": 2,
+  "required": true,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [
+    "QA-0102",
+    "UEA-012"
+  ],
+  "instructions": [
+    "Read UEA-013 in config/product-traceability.json and the pinned design at line 720 (see provenance).",
+    "Read the approved phase B review entry for this ID. Reuse the indicated existing components where verified.",
+    "Implement only this outcome: Confidence calibration.",
+    "Run the named checks in the approved review. Record committed artifact hashes and actual run logs in .backlog/evidence/UEA-013.json.",
+    "Submit for the required independent or human verification. Block with a reason if scope or evidence is missing."
+  ],
+  "scope": {
+    "include": [
+      "Confidence calibration",
+      "Inspect reuse anchor: discover-site (legacy); semantic engine not verified"
+    ],
+    "exclude": [
+      "Main branch changes, paid services, publication and live customer actions without explicit authorization."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "config/product-traceability.json",
+      "purpose": "Original planning and source mapping."
+    },
+    {
+      "path": "PRODUCT_MASTER_BACKLOG.md",
+      "purpose": "Historical master requirements and evidence."
+    },
+    {
+      "path": ".backlog/reviews/B.json",
+      "purpose": "Approved scope, artifact paths and named checks."
+    }
+  ],
+  "outputs": [
+    ".backlog/evidence/UEA-013.json"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Deliver the scoped outcome: Confidence calibration",
+      "check": {
+        "kind": "report_pass",
+        "path": ".backlog/evidence/UEA-013.json"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Satisfy the original design acceptance: Held-out store families; report precision and abstention separately",
+      "check": {
+        "kind": "report_pass",
+        "path": ".backlog/evidence/UEA-013.json"
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798271697,
+      "actor": "migration",
+      "action": "add",
+      "detail": "Imported into backlog protocol v1"
+    }
+  ],
+  "provenance": {
+    "phase": "B",
+    "master_commit": "add2e0bf4b2b31b6294550174eb98a73213eeee1",
+    "master_blob": "c2867303abb17e2891b32b9d51dbd463f0f984fa",
+    "master_line": 82,
+    "design_commit": "51c1a7f0da746031a70004956a23ff0dab4468ae",
+    "design_blob": "bcabef4f7f3f3fae4fee36df46ec9d2bd69d5fb7",
+    "design_line": 720,
+    "trace_blob": "7e45f81b86e6733447e77bec7cb8778a7ece0c82",
+    "historical_status": "UNVERIFIED",
+    "reuse_anchor": "discover-site (legacy); semantic engine not verified",
+    "original_primary": "UEA-012",
+    "original_acceptance": "Held-out store families; report precision and abstention separately",
+    "original_deliverable": "Confidence calibration"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "id": "FIX-006-08",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Πρόσθεσε έλεγχο ταυτότητας και ρόλου εγκρίνοντος. Αλλαγή οποιουδήποτε αρχείου απαιτεί νέα έγκριση.",
+  "outcome": "Verify or complete this checkpoint: Πρόσθεσε έλεγχο ταυτότητας και ρόλου εγκρίνοντος. Αλλαγή οποιουδήποτε αρχείου απαιτεί νέα έγκριση.",
+  "status": "blocked",
+  "revision": 1,
+  "priority": 2,
+  "required": true,
+  "required_capability": 3,
+  "risk": "high",
+  "verification": "human",
+  "depends_on": [
+    "QA-0206"
+  ],
+  "instructions": [
+    "Read FIX-006-08 in config/product-checkpoints.json and the approved FIX-006 review.",
+    "Inspect the existing evidence and implementation. Reuse verified work and implement only the remaining gap.",
+    "Check the reviewed requirement crosswalk before changing code. Do not duplicate work tracked under another ID.",
+    "Record committed artifacts and actual run logs in .backlog/evidence/FIX-006-08.json.",
+    "Submit for the required independent or human verification. Block if authorization or evidence is missing."
+  ],
+  "scope": {
+    "include": [
+      "Πρόσθεσε έλεγχο ταυτότητας και ρόλου εγκρίνοντος. Αλλαγή οποιουδήποτε αρχείου απαιτεί νέα έγκριση."
+    ],
+    "exclude": [
+      "Main branch changes, paid services, publication and live customer actions without explicit authorization."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "config/product-checkpoints.json",
+      "purpose": "Pinned checkpoint and historical status."
+    },
+    {
+      "path": ".backlog/reviews/FIX-006.json",
+      "purpose": "Reviewed scope, requirement mapping and named checks."
+    }
+  ],
+  "outputs": [
+    ".backlog/evidence/FIX-006-08.json"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Satisfy the original checkpoint: Πρόσθεσε έλεγχο ταυτότητας και ρόλου εγκρίνοντος. Αλλαγή οποιουδήποτε αρχείου απαιτεί νέα έγκριση.",
+      "check": {
+        "kind": "report_pass",
+        "path": ".backlog/evidence/FIX-006-08.json"
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798271697,
+      "actor": "migration",
+      "action": "add",
+      "detail": "Imported blocked checkpoint: Authenticated human approver and role integration are required."
+    }
+  ],
+  "provenance": {
+    "kind": "checkpoint",
+    "group": "006",
+    "source_commit": "e73bef3d66efe177ed2cc25514913d9be5e87c09",
+    "source_blob": "27383f6a055478db581b962a5d8550d85c760265",
+    "source_status": "BLOCKED",
+    "source_evidence": "",
+    "source_remaining": "Authenticated human approver and role integration are required.",
+    "source_description": "Πρόσθεσε έλεγχο ταυτότητας και ρόλου εγκρίνοντος. Αλλαγή οποιουδήποτε αρχείου απαιτεί νέα έγκριση."
+  }
+}

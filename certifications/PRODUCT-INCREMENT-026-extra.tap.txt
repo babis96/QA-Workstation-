@@ -1,0 +1,17 @@
+✔ v19 upgrade preserves receipts and requires intent for new deliveries (32.377369ms)
+✔ PDF renderer completes while denying HTTP and WebSocket traffic (1159.4391ms)
+✔ private delivery requires persistent scoped approval and intact files (9.715594ms)
+✔ delivery receipt gates a single scope-bound retest across reopen (3.515406ms)
+✔ failed v19 upgrade rolls back DDL, version and evidence cleanup before retry (27.701889ms)
+✔ v1 migration preserves records and fails closed on legacy reservations (32.434934ms)
+✔ signed offline events advance only reviewed fixture orders once (10.482542ms)
+✔ SQLite preflight reserves before HTTP, rejects concurrent and exhausted requests (44.572704ms)
+✔ publication intent survives reopen and delayed recovery cannot extend retest (9.015354ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2433.7597

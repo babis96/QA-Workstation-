@@ -1,0 +1,342 @@
+{
+  "version": 1,
+  "scope": "local-fixture-increment",
+  "suites": [
+    {
+      "file": "tests/phase-eh.test.mjs",
+      "requiredNames": [
+        "E-01 pinned checkpoint and all 33 decision identifiers",
+        "E-02 private trace and public metadata have separate boundaries",
+        "E-03 binary evidence requires matching tenant, order and run",
+        "E-04 legacy export inventory detects changes and public schema rejects extra fields",
+        "E-05 skipped, todo, duplicate and missing mandatory gates cannot pass",
+        "E-06 independent receipt verification detects output and source tampering",
+        "F-01 detect platform from observed signals and preserve ambiguity",
+        "F-02 discovery graph bounds scope and rejects external links",
+        "F-03 plans derive from observed capabilities and approved oracles",
+        "F-04 selector alternatives are bounded and ambiguous candidates cannot authorize actions",
+        "F-05 missing prerequisites and oracles remain visible in generated plans",
+        "F-06 locale and cookie handling require consent review",
+        "F-07 recovery excludes completed pages and bounds retry queue",
+        "G-01 quantities and integer minor units preserve totals",
+        "G-02 coupons and discount bounds are enforced",
+        "G-03 tax rounding and shipping tax use explicit policies",
+        "G-04 shipping boundaries cover below, at and above threshold",
+        "G-05 UI and API discrepancies are attributed independently",
+        "G-06 stock and quantity mismatches remain distinct",
+        "G-07 duplicate orders and refund limits are detected without real payments",
+        "G-08 replay requires distinct captures and matching scope",
+        "G-09 seeded benchmark measures recall and precision with healthy controls",
+        "G-10 impact avoids claiming a charge or severity without evidence",
+        "H-01 onboarding validates scope and keeps live execution disabled",
+        "H-02 permissions expire and deny other tenants and write actions"
+      ]
+    },
+    {
+      "file": "tests/phase-eh-browser.test.mjs",
+      "requiredNames": [
+        "F-08 ten controlled storefronts are discovered without per-shop code changes",
+        "H-03 Chromium Firefox and WebKit execute scoped UI and API checks",
+        "H-04 dashboard reports measured progress and browser attribution",
+        "H-05 bilingual PDF and screenshot package is staged privately",
+        "H-06 publication requires approval bound to the exact package",
+        "H-07 private delivery publishes atomically and completes 20 synthetic orders",
+        "H-08 one scoped retest checks fixes after approved delivery",
+        "E-07 actual EL and EN PDFs pass physical page, font and raster checks"
+      ]
+    },
+    {
+      "file": "scripts/check-phase-b-d.integration.test.mjs",
+      "requiredNames": [
+        "Phase B-C permission and production policies fail closed on invalid budgets and scope",
+        "Phase D privacy inspection scans nested exports and permits explicit redaction markers",
+        "Phase B-D fixture flow binds quote, guarded execution and approved delivery to one scope"
+      ]
+    },
+    {
+      "file": "tests/scoped-evidence.test.mjs",
+      "requiredNames": [
+        "captures bind scope, revision, case, browser, viewport, finding and bytes",
+        "tampering with bytes, metadata or signature is rejected"
+      ]
+    },
+    {
+      "file": "tests/privacy-boundary.test.mjs",
+      "requiredNames": [
+        "nested header names, encoded keys, personal data and unknown URL parameters are removed",
+        "text redacts tokens, credentials and private contact data"
+      ]
+    },
+    {
+      "file": "tests/fixture-authorization.test.mjs",
+      "requiredNames": [
+        "direct execution requires a stored, matching, non-revoked approval"
+      ]
+    },
+    {
+      "file": "tests/shared-browser-budget.test.mjs",
+      "requiredNames": [
+        "request and byte budgets are shared across browser contexts",
+        "revocation and elapsed time block requests before fetch",
+        "page budget counts navigation across browsers and stops midway without another fetch"
+      ]
+    },
+    {
+      "file": "tests/product-gate-verifier.test.mjs",
+      "requiredNames": [
+        "mandatory verifier rejects missing, duplicate, skipped and forged summaries",
+        "mandatory verifier rejects missing or misplaced TAP plans and truncated trailers",
+        "mandatory suite paths accept both module formats and reject traversal"
+      ]
+    },
+    {
+      "file": "tests/ecja-specifications.test.mjs",
+      "requiredNames": [
+        "six specification tables join by unique ID independent of row order",
+        "missing, duplicate, mismatched and malformed specification rows are rejected"
+      ]
+    },
+    {
+      "file": "scripts/check-competitive-ecja-plan.test.mjs",
+      "requiredNames": [
+        "normative catalog retained and discovery cannot manufacture execution coverage"
+      ]
+    },
+    {
+      "file": "tests/ecja-t013.test.mjs",
+      "requiredNames": [
+        "T013 verifies title and EUR24, reports missing price and denies unapproved access"
+      ]
+    },
+    {
+      "file": "tests/ecja-execution-plan.test.mjs",
+      "requiredNames": [
+        "all 121 cases have an execution type and 21 legacy mappings are reviewed",
+        "unknown scope and duplicate cases fail closed"
+      ]
+    },
+    {
+      "file": "tests/ecja-review-evidence.test.mjs",
+      "requiredNames": [
+        "execution modes distinguish sandbox, local and automated cases and require all seven reviews",
+        "human review requires trusted role and signature bound to evidence, scope and expiry"
+      ]
+    },
+    {
+      "file": "tests/ecja-batches.test.mjs",
+      "requiredNames": [
+        "batches preserve all IDs at 10, 11 and 121 and reject duplicates",
+        "batch budget is scoped and shared by guarded browser contexts",
+        "unregistered cases remain blocked without invoking an execution resolver"
+      ]
+    },
+    {
+      "file": "tests/fixture-business-oracle.test.mjs",
+      "requiredNames": [
+        "only pinned nonempty oracle contracts can authorize business assertions",
+        "both sources and both repetitions must provide every approved field"
+      ]
+    },
+    {
+      "file": "tests/fixture-outcomes.test.mjs",
+      "requiredNames": [
+        "runner, access and incomplete data failures retain distinct reasons",
+        "observed financial and business causes retain their source and confidence",
+        "failure classification preserves capture selector and invalid rule causes"
+      ]
+    },
+    {
+      "file": "tests/fixture-viewports.test.mjs",
+      "requiredNames": [
+        "viewport dimensions are bounded and uniquely identified",
+        "four approved viewports run in three browsers and unavailable engines remain visible"
+      ]
+    },
+    {
+      "file": "tests/fixture-resource-grants.test.mjs",
+      "requiredNames": [
+        "exact resource grants bind purpose, method, origin, attempts and durable scope"
+      ]
+    },
+    {
+      "file": "tests/sqlite-migration-gate.test.mjs",
+      "requiredNames": [
+        "v1 migration preserves records and fails closed on legacy reservations",
+        "failed v19 upgrade rolls back DDL, version and evidence cleanup before retry",
+        "v19 upgrade preserves receipts and requires intent for new deliveries",
+        "PDF renderer completes while denying HTTP and WebSocket traffic"
+      ]
+    },
+    {
+      "file": "tests/ecja-applicability.test.mjs",
+      "requiredNames": [
+        "non-applicability requires signed scoped review and actual source bytes"
+      ]
+    },
+    {
+      "file": "tests/sqlite-recovery.test.mjs",
+      "requiredNames": [
+        "instance backup and migrated restore verify hash and exact tenant set without overwriting"
+      ]
+    },
+    {
+      "file": "tests/product-gate-attestation.test.mjs",
+      "requiredNames": [
+        "dashboard and CLI fail closed without independently pinned complete gate evidence"
+      ]
+    },
+    {
+      "file": "tests/qbe-intake-draft.test.mjs",
+      "requiredNames": [
+        "intake derives quote from exact scope and rejects excess or mixed domains",
+        "draft revisions persist per tenant and stale updates cannot overwrite",
+        "signed consent expires or revokes and a changed scope requires new approval"
+      ]
+    },
+    {
+      "file": "tests/qbe-intake-server.test.mjs",
+      "requiredNames": [
+        "intake HTTP rejects unauthorized origins, missing sessions and stale revisions",
+        "intake browser saves and resumes a localized draft without starting an audit",
+        "intake HTTP accepts only scoped signed evidence and records revocation"
+      ]
+    },
+    {
+      "file": "tests/publication-recovery.test.mjs",
+      "requiredNames": [
+        "publication recovers SIGKILL before rename",
+        "publication recovers SIGKILL after rename",
+        "parallel publication has one winner and recovery rejects tampered or ambiguous folders"
+      ]
+    },
+    {
+      "file": "tests/fixture-activation-concurrency.test.mjs",
+      "requiredNames": [
+        "concurrent CLI approval activates exactly once after preflight and exception resolution"
+      ]
+    },
+    {
+      "file": "tests/fixture-retest-findings.test.mjs",
+      "requiredNames": [
+        "retest classifies each resolved open and new finding in the same case",
+        "retest marks unchanged missing or unrelated versions and observations unverified",
+        "retest refuses duplicate or uncertain findings and detects malformed rows",
+        "fixture store version is part of the approval digest before traffic",
+        "staging rejects an unbound fixture version before creating a package",
+        "incomparable retest does not consume the one available claim"
+      ]
+    },
+    {
+      "file": "tests/fixture-retest-chromium.test.mjs",
+      "requiredNames": [
+        "fixture retest compares actual Chromium observations and leaves missing engines unverified"
+      ]
+    },
+    {
+      "file": "tests/fixture-selector-preflight.test.mjs",
+      "requiredNames": [
+        "preflight checks actual selectors and blocks ambiguous activation"
+      ]
+    },
+    {
+      "file": "tests/fixture-policy-binding.test.mjs",
+      "requiredNames": [
+        "fixture approval binds the database scope target and exact reservation policy",
+        "a changed reservation policy blocks the running transport before fetch"
+      ]
+    },
+    {
+      "file": "tests/fixture-rule-confirmation.test.mjs",
+      "requiredNames": [
+        "each versioned business rule requires an explicit matching confirmation"
+      ]
+    },
+    {
+      "file": "tests/fixture-retest-recovery.test.mjs",
+      "requiredNames": [
+        "a killed worker after claim resumes once and replays the stored comparison",
+        "a killed worker after starting cannot repeat an uncertain retest",
+        "v22 migration preserves legacy claims and refuses to resume them"
+      ]
+    },
+    {
+      "file": "tests/fixture-live-progress.test.mjs",
+      "requiredNames": [
+        "live progress persists and stop revokes only the scoped execution",
+        "actual fixture execution reports successful and unavailable browser steps",
+        "live CLI run and watch restore the same persisted progress without new traffic",
+        "a confirmed product failure is recorded in live progress"
+      ]
+    },
+    {
+      "file": "tests/premium-financial-report.test.mjs",
+      "requiredNames": [
+        "minor units use observed currency precision without guessing missing currency",
+        "fixture observations retain separate expected and observed monetary contexts",
+        "bilingual printed reports preserve monetary units and the matching evidence image",
+        "bilingual report variants retain evidence and monetary states in physical PDFs"
+      ]
+    },
+    {
+      "file": "tests/runtime-preflight.test.mjs",
+      "requiredNames": [
+        "a clean shell resolves the newest existing Node 24 twice without installation",
+        "a persistent Node can run in a clean shell and a missing installation fails closed",
+        "runtime audit records lockfile tools and browser presence without claiming launches",
+        "runtime audit blocks mismatched versions missing tools browsers and fonts"
+      ]
+    },
+    {
+      "file": "tests/qbe-evidence-provenance.test.cjs",
+      "requiredNames": [
+        "exported capture bytes are checked against finding scope and provenance",
+        "receipt scope identity fingerprint and capture metadata changes fail closed",
+        "replacing image and its file checksum cannot bypass capture provenance"
+      ]
+    },
+    {
+      "file": "tests/qbe-evidence-rendering.test.mjs",
+      "requiredNames": [
+        "unbound fixture audits are rejected and bilingual reports render real PDFs"
+      ]
+    },
+    {
+      "file": "tests/fixture-order-scenarios.test.mjs",
+      "requiredNames": [
+        "synthetic order catalog contains 20 distinct scoped scenarios",
+        "20 distinct storefront scenarios reproduce their expected browser findings"
+      ]
+    },
+    {
+      "file": "tests/fixture-audit-integrity.test.mjs",
+      "requiredNames": [
+        "actual partial fixture audits reject changed observations and capture bytes"
+      ]
+    },
+    {
+      "file": "tests/qa-result-model.test.cjs",
+      "requiredNames": [
+        "common results preserve missing attempts and separate findings from execution",
+        "common results reject duplicate unknown and invalid evidence identities",
+        "fixture plans retain absent browsers and independently recorded API outcomes",
+        "legacy retries and manual findings keep their actual scope",
+        "API-only failures preserve a successful browser observation",
+        "legacy view rejects altered retry summaries and preserves expected failures"
+      ]
+    },
+    {
+      "file": "tests/result-model-rendering.test.mjs",
+      "requiredNames": [
+        "legacy dashboard and bilingual PDF retain the same result model and manual scope",
+        "bilingual case details preserve source profile and attempt identities"
+      ]
+    },
+    {
+      "file": "tests/manual-planner-result-model.test.mjs",
+      "requiredNames": [
+        "discovery plans remain blocked until an authorized execution supplies evidence",
+        "private operator records enter the dashboard with scoped unverified evidence"
+      ]
+    }
+  ]
+}

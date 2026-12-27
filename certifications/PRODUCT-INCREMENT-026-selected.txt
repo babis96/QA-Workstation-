@@ -1,0 +1,423 @@
+{
+  "scope": "selected-local-fixture-only",
+  "complete": false,
+  "sourceSha": "7a350b190cd278f87d51aa0452f3faea1da160a2812fc1018d24a613c608f403",
+  "manifestSha": "1aa166ea9b2f25222b17fa4090873ca58fad25145e6b334b37f39d8cb517fb35",
+  "node": "v24.24.0",
+  "playwright": "1.57.0",
+  "total": 100,
+  "suites": 34,
+  "notRun": [
+    "tests/phase-eh-browser.test.mjs",
+    "tests/ecja-t013.test.mjs",
+    "tests/fixture-viewports.test.mjs"
+  ],
+  "reports": [
+    {
+      "file": "tests/phase-eh.test.mjs",
+      "names": [
+        "E-01 pinned checkpoint and all 33 decision identifiers",
+        "E-02 private trace and public metadata have separate boundaries",
+        "E-03 binary evidence requires matching tenant, order and run",
+        "E-04 legacy export inventory detects changes and public schema rejects extra fields",
+        "E-05 skipped, todo, duplicate and missing mandatory gates cannot pass",
+        "E-06 independent receipt verification detects output and source tampering",
+        "F-01 detect platform from observed signals and preserve ambiguity",
+        "F-02 discovery graph bounds scope and rejects external links",
+        "F-03 plans derive from observed capabilities and approved oracles",
+        "F-04 selector alternatives are bounded and ambiguous candidates cannot authorize actions",
+        "F-05 missing prerequisites and oracles remain visible in generated plans",
+        "F-06 locale and cookie handling require consent review",
+        "F-07 recovery excludes completed pages and bounds retry queue",
+        "G-01 quantities and integer minor units preserve totals",
+        "G-02 coupons and discount bounds are enforced",
+        "G-03 tax rounding and shipping tax use explicit policies",
+        "G-04 shipping boundaries cover below, at and above threshold",
+        "G-05 UI and API discrepancies are attributed independently",
+        "G-06 stock and quantity mismatches remain distinct",
+        "G-07 duplicate orders and refund limits are detected without real payments",
+        "G-08 replay requires distinct captures and matching scope",
+        "G-09 seeded benchmark measures recall and precision with healthy controls",
+        "G-10 impact avoids claiming a charge or severity without evidence",
+        "H-01 onboarding validates scope and keeps live execution disabled",
+        "H-02 permissions expire and deny other tenants and write actions"
+      ],
+      "tapSha256": "ddf2ab3e7f881735017a1949aff7a302ce93649e4f15a81933099476c89e2ecf",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tap": "TAP version 13\n# Subtest: E-01 pinned checkpoint and all 33 decision identifiers\nok 1 - E-01 pinned checkpoint and all 33 decision identifiers\n  ---\n  duration_ms: 2.551858\n  type: 'test'\n  ...\n# Subtest: E-02 private trace and public metadata have separate boundaries\nok 2 - E-02 private trace and public metadata have separate boundaries\n  ---\n  duration_ms: 4.652119\n  type: 'test'\n  ...\n# Subtest: E-03 binary evidence requires matching tenant, order and run\nok 3 - E-03 binary evidence requires matching tenant, order and run\n  ---\n  duration_ms: 5.914033\n  type: 'test'\n  ...\n# Subtest: E-04 legacy export inventory detects changes and public schema rejects extra fields\nok 4 - E-04 legacy export inventory detects changes and public schema rejects extra fields\n  ---\n  duration_ms: 49.045833\n  type: 'test'\n  ...\n# Subtest: E-05 skipped, todo, duplicate and missing mandatory gates cannot pass\nok 5 - E-05 skipped, todo, duplicate and missing mandatory gates cannot pass\n  ---\n  duration_ms: 599.30654\n  type: 'test'\n  ...\n# Subtest: E-06 independent receipt verification detects output and source tampering\nok 6 - E-06 independent receipt verification detects output and source tampering\n  ---\n  duration_ms: 575.080132\n  type: 'test'\n  ...\n# Subtest: F-01 detect platform from observed signals and preserve ambiguity\nok 7 - F-01 detect platform from observed signals and preserve ambiguity\n  ---\n  duration_ms: 1.228889\n  type: 'test'\n  ...\n# Subtest: F-02 discovery graph bounds scope and rejects external links\nok 8 - F-02 discovery graph bounds scope and rejects external links\n  ---\n  duration_ms: 3.454416\n  type: 'test'\n  ...\n# Subtest: F-03 plans derive from observed capabilities and approved oracles\nok 9 - F-03 plans derive from observed capabilities and approved oracles\n  ---\n  duration_ms: 0.324168\n  type: 'test'\n  ...\n# Subtest: F-04 selector alternatives are bounded and ambiguous candidates cannot authorize actions\nok 10 - F-04 selector alternatives are bounded and ambiguous candidates cannot authorize actions\n  ---\n  duration_ms: 0.474008\n  type: 'test'\n  ...\n# Subtest: F-05 missing prerequisites and oracles remain visible in generated plans\nok 11 - F-05 missing prerequisites and oracles remain visible in generated plans\n  ---\n  duration_ms: 0.132695\n  type: 'test'\n  ...\n# Subtest: F-06 locale and cookie handling require consent review\nok 12 - F-06 locale and cookie handling require consent review\n  ---\n  duration_ms: 0.213073\n  type: 'test'\n  ...\n# Subtest: F-07 recovery excludes completed pages and bounds retry queue\nok 13 - F-07 recovery excludes completed pages and bounds retry queue\n  ---\n  duration_ms: 0.500167\n  type: 'test'\n  ...\n# Subtest: G-01 quantities and integer minor units preserve totals\nok 14 - G-01 quantities and integer minor units preserve totals\n  ---\n  duration_ms: 0.417334\n  type: 'test'\n  ...\n# Subtest: G-02 coupons and discount bounds are enforced\nok 15 - G-02 coupons and discount bounds are enforced\n  ---\n  duration_ms: 0.427009\n  type: 'test'\n  ...\n# Subtest: G-03 tax rounding and shipping tax use explicit policies\nok 16 - G-03 tax rounding and shipping tax use explicit policies\n  ---\n  duration_ms: 0.229538\n  type: 'test'\n  ...\n# Subtest: G-04 shipping boundaries cover below, at and above threshold\nok 17 - G-04 shipping boundaries cover below, at and above threshold\n  ---\n  duration_ms: 0.887417\n  type: 'test'\n  ...\n# Subtest: G-05 UI and API discrepancies are attributed independently\nok 18 - G-05 UI and API discrepancies are attributed independently\n  ---\n  duration_ms: 0.392508\n  type: 'test'\n  ...\n# Subtest: G-06 stock and quantity mismatches remain distinct\nok 19 - G-06 stock and quantity mismatches remain distinct\n  ---\n  duration_ms: 1.6507\n  type: 'test'\n  ...\n# Subtest: G-07 duplicate orders and refund limits are detected without real payments\nok 20 - G-07 duplicate orders and refund limits are detected without real payments\n  ---\n  duration_ms: 0.238941\n  type: 'test'\n  ...\n# Subtest: G-08 replay requires distinct captures and matching scope\nok 21 - G-08 replay requires distinct captures and matching scope\n  ---\n  duration_ms: 0.670748\n  type: 'test'\n  ...\n# Subtest: G-09 seeded benchmark measures recall and precision with healthy controls\nok 22 - G-09 seeded benchmark measures recall and precision with healthy controls\n  ---\n  duration_ms: 16.030782\n  type: 'test'\n  ...\n# Subtest: G-10 impact avoids claiming a charge or severity without evidence\nok 23 - G-10 impact avoids claiming a charge or severity without evidence\n  ---\n  duration_ms: 0.173105\n  type: 'test'\n  ...\n# Subtest: H-01 onboarding validates scope and keeps live execution disabled\nok 24 - H-01 onboarding validates scope and keeps live execution disabled\n  ---\n  duration_ms: 0.44789\n  type: 'test'\n  ...\n# Subtest: H-02 permissions expire and deny other tenants and write actions\nok 25 - H-02 permissions expire and deny other tenants and write actions\n  ---\n  duration_ms: 1.161781\n  type: 'test'\n  ...\n1..25\n# tests 25\n# suites 0\n# pass 25\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2358.596227\n",
+      "stderr": ""
+    },
+    {
+      "file": "scripts/check-phase-b-d.integration.test.mjs",
+      "names": [
+        "Phase B-C permission and production policies fail closed on invalid budgets and scope",
+        "Phase D privacy inspection scans nested exports and permits explicit redaction markers",
+        "Phase B-D fixture flow binds quote, guarded execution and approved delivery to one scope"
+      ],
+      "tapSha256": "46c3286aaa3c65610a92aeb8c282ad4eb2855b48fd3869a480044385f7155323",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tap": "TAP version 13\n# Subtest: Phase B-C permission and production policies fail closed on invalid budgets and scope\nok 1 - Phase B-C permission and production policies fail closed on invalid budgets and scope\n  ---\n  duration_ms: 5.568017\n  type: 'test'\n  ...\n# Subtest: Phase D privacy inspection scans nested exports and permits explicit redaction markers\nok 2 - Phase D privacy inspection scans nested exports and permits explicit redaction markers\n  ---\n  duration_ms: 2.588331\n  type: 'test'\n  ...\n# Subtest: Phase B-D fixture flow binds quote, guarded execution and approved delivery to one scope\nok 3 - Phase B-D fixture flow binds quote, guarded execution and approved delivery to one scope\n  ---\n  duration_ms: 759.909481\n  type: 'test'\n  ...\n1..3\n# tests 3\n# suites 0\n# pass 3\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 1056.472572\n",
+      "stderr": ""
+    },
+    {
+      "file": "tests/scoped-evidence.test.mjs",
+      "names": [
+        "captures bind scope, revision, case, browser, viewport, finding and bytes",
+        "tampering with bytes, metadata or signature is rejected"
+      ],
+      "tapSha256": "3c58c088b24f139eeb80978d4d9584409f207549847f0ce454d4e06585ce9326",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tap": "TAP version 13\n# Subtest: captures bind scope, revision, case, browser, viewport, finding and bytes\nok 1 - captures bind scope, revision, case, browser, viewport, finding and bytes\n  ---\n  duration_ms: 4.139224\n  type: 'test'\n  ...\n# Subtest: tampering with bytes, metadata or signature is rejected\nok 2 - tampering with bytes, metadata or signature is rejected\n  ---\n  duration_ms: 1.315967\n  type: 'test'\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 225.872405\n",
+      "stderr": ""
+    },
+    {
+      "file": "tests/privacy-boundary.test.mjs",
+      "names": [
+        "nested header names, encoded keys, personal data and unknown URL parameters are removed",
+        "text redacts tokens, credentials and private contact data"
+      ],
+      "tapSha256": "6cfbd508492f3244b1a44c766a0bd382554d44262dd4ae591c2c70d62f4f871f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tap": "TAP version 13\n# Subtest: nested header names, encoded keys, personal data and unknown URL parameters are removed\nok 1 - nested header names, encoded keys, personal data and unknown URL parameters are removed\n  ---\n  duration_ms: 4.556843\n  type: 'test'\n  ...\n# Subtest: text redacts tokens, credentials and private contact data\nok 2 - text redacts tokens, credentials and private contact data\n  ---\n  duration_ms: 0.478926\n  type: 'test'\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 194.340366\n",
+      "stderr": ""
+    },
+    {
+      "file": "tests/fixture-authorization.test.mjs",
+      "names": [
+        "direct execution requires a stored, matching, non-revoked approval"
+      ],
+      "tapSha256": "ad2c0a200dc26e48a4eb26f2c0a2fd9bff9a1b22ad801de10e49325a22c2d321",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tap": "TAP version 13\n# Subtest: direct execution requires a stored, matching, non-revoked approval\nok 1 - direct execution requires a stored, matching, non-revoked approval\n  ---\n  duration_ms: 22.758486\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 800.572684\n",
+      "stderr": ""
+    },
+    {
+      "file": "tests/shared-browser-budget.test.mjs",
+      "names": [
+        "request and byte budgets are shared across browser contexts",
+        "revocation and elapsed time block requests before fetch",
+        "page budget counts navigation across browsers and stops midway without another fetch"
+      ],
+      "tapSha256": "82a800d43dd6c1490888b68132c3988074fcd0feb16006e2cadc0b9952856d0c",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tap": "TAP version 13\n# Subtest: request and byte budgets are shared across browser contexts\nok 1 - request and byte budgets are shared across browser contexts\n  ---\n  duration_ms: 2.027896\n  type: 'test'\n  ...\n# Subtest: revocation and elapsed time block requests before fetch\nok 2 - revocation and elapsed time block requests before fetch\n  ---\n  duration_ms: 0.278701\n  type: 'test'\n  ...\n# Subtest: page budget counts navigation across browsers and stops midway without another fetch\nok 3 - page budget counts navigation across browsers and stops midway without another fetch\n  ---\n  duration_ms: 1.27717\n  type: 'test'\n  ...\n1..3\n# tests 3\n# suites 0\n# pass 3\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 162.687118\n",
+      "stderr": ""
+    },
+    {
+      "file": "tests/product-gate-verifier.test.mjs",
+      "names": [
+        "mandatory verifier rejects missing, duplicate, skipped and forged summaries",
+        "mandatory verifier rejects missing or misplaced TAP plans and truncated trailers"
+      ],
+      "tapSha256": "6fe826fae687a81deb24e5c873fdf35262830a48077da04f1eea9041461855f4",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tap": "TAP version 13\n# Subtest: mandatory verifier rejects missing, duplicate, skipped and forged summaries\nok 1 - mandatory verifier rejects missing, duplicate, skipped and forged summaries\n  ---\n  duration_ms: 3.653649\n  type: 'test'\n  ...\n# Subtest: mandatory verifier rejects missing or misplaced TAP plans and truncated trailers\nok 2 - mandatory verifier rejects missing or misplaced TAP plans and truncated trailers\n  ---\n  duration_ms: 0.410043\n  type: 'test'\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 171.596174\n",
+      "stderr": ""
+    },
+    {
+      "file": "tests/ecja-specifications.test.mjs",
+      "names": [
+        "six specification tables join by unique ID independent of row order",
+        "missing, duplicate, mismatched and malformed specification rows are rejected"
+      ],
+      "tapSha256": "c3e6a1b278412f93dac1c40ea1106733521fee707e7ddfe8ae6aeee709cbaa11",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tap": "TAP version 13\n# Subtest: six specification tables join by unique ID independent of row order\nok 1 - six specification tables join by unique ID independent of row order\n  ---\n  duration_ms: 9.830072\n  type: 'test'\n  ...\n# Subtest: missing, duplicate, mismatched and malformed specification rows are rejected\nok 2 - missing, duplicate, mismatched and malformed specification rows are rejected\n  ---\n  duration_ms: 11.130586\n  type: 'test'\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 211.690611\n",
+      "stderr": ""
+    },
+    {
+      "file": "scripts/check-competitive-ecja-plan.test.mjs",
+      "names": [
+        "normative catalog retained and discovery cannot manufacture execution coverage"
+      ],
+      "tapSha256": "25964e2763171204948b43f0098418c1cc0ade66d87ee9b7c07ce49f5020176c",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tap": "TAP version 13\n# Subtest: normative catalog retained and discovery cannot manufacture execution coverage\nok 1 - normative catalog retained and discovery cannot manufacture execution coverage\n  ---\n  duration_ms: 11.234479\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 783.91372\n",
+      "stderr": ""
+    },
+    {
+      "file": "tests/ecja-execution-plan.test.mjs",
+      "names": [
+        "all 121 cases have an execution type and 21 legacy mappings are reviewed",
+        "unknown scope and duplicate cases fail closed"
+      ],
+      "tapSha256": "6c136634b1ee9e9918ce187179e2a11a445cea5a998b4ebb04306278342dd342",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tap": "TAP version 13\n# Subtest: all 121 cases have an execution type and 21 legacy mappings are reviewed\nok 1 - all 121 cases have an execution type and 21 legacy mappings are reviewed\n  ---\n  duration_ms: 7.128625\n  type: 'test'\n  ...\n# Subtest: unknown scope and duplicate cases fail closed\nok 2 - unknown scope and duplicate cases fail closed\n  ---\n  duration_ms: 6.591044\n  type: 'test'\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 899.678373\n",
+      "stderr": ""
+    },
+    {
+      "file": "tests/ecja-review-evidence.test.mjs",
+      "names": [
+        "execution modes distinguish sandbox, local and automated cases and require all seven reviews",
+        "human review requires trusted role and signature bound to evidence, scope and expiry"
+      ],
+      "tapSha256": "a16fc5d719a7737a2695b5901a7f4f7d57222b5f83075775c3e673b7a7556ea3",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tap": "TAP version 13\n# Subtest: execution modes distinguish sandbox, local and automated cases and require all seven reviews\nok 1 - execution modes distinguish sandbox, local and automated cases and require all seven reviews\n  ---\n  duration_ms: 10.764157\n  type: 'test'\n  ...\n# Subtest: human review requires trusted role and signature bound to evidence, scope and expiry\nok 2 - human review requires trusted role and signature bound to evidence, scope and expiry\n  ---\n  duration_ms: 12.416349\n  type: 'test'\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 926.97214\n",
+      "stderr": ""
+    },
+    {
+      "file": "tests/ecja-batches.test.mjs",
+      "names": [
+        "batches preserve all IDs at 10, 11 and 121 and reject duplicates",
+        "batch budget is scoped and shared by guarded browser contexts",
+        "unregistered cases remain blocked without invoking an execution resolver"
+      ],
+      "tapSha256": "6ec12f07a72468889c10a944837d031d92ac6c324b96f62498b23fe47e3b233d",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tap": "TAP version 13\n# Subtest: batches preserve all IDs at 10, 11 and 121 and reject duplicates\nok 1 - batches preserve all IDs at 10, 11 and 121 and reject duplicates\n  ---\n  duration_ms: 4.051304\n  type: 'test'\n  ...\n# Subtest: batch budget is scoped and shared by guarded browser contexts\nok 2 - batch budget is scoped and shared by guarded browser contexts\n  ---\n  duration_ms: 2.80525\n  type: 'test'\n  ...\n# Subtest: unregistered cases remain blocked without invoking an execution resolver\nok 3 - unregistered cases remain blocked without invoking an execution resolver\n  ---\n  duration_ms: 0.894337\n  type: 'test'\n  ...\n1..3\n# tests 3\n# suites 0\n# pass 3\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 884.502346\n",
+      "stderr": ""
+    },
+    {
+      "file": "tests/fixture-business-oracle.test.mjs",
+      "names": [
+        "only pinned nonempty oracle contracts can authorize business assertions",
+        "both sources and both repetitions must provide every approved field"
+      ],
+      "tapSha256": "b7b45d7a31ba30167340b2e349ae0f7bc869f511ef387c78dc01afcbb0c4de2c",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tap": "TAP version 13\n# Subtest: only pinned nonempty oracle contracts can authorize business assertions\nok 1 - only pinned nonempty oracle contracts can authorize business assertions\n  ---\n  duration_ms: 2.66922\n  type: 'test'\n  ...\n# Subtest: both sources and both repetitions must provide every approved field\nok 2 - both sources and both repetitions must provide every approved field\n  ---\n  duration_ms: 1.040762\n  type: 'test'\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 171.092162\n",
+      "stderr": ""
+    },
+    {
+      "file": "tests/fixture-outcomes.test.mjs",
+      "names": [
+        "runner, access and incomplete data failures retain distinct reasons",
+        "observed financial and business causes retain their source and confidence",
+        "failure classification preserves capture selector and invalid rule causes"
+      ],
+      "tapSha256": "aced838cab106b00831d6ca57e7172f55be0ba8c92dd6eeb8f6a42f2ea6ffecb",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tap": "TAP version 13\n# Subtest: runner, access and incomplete data failures retain distinct reasons\nok 1 - runner, access and incomplete data failures retain distinct reasons\n  ---\n  duration_ms: 2.202232\n  type: 'test'\n  ...\n# Subtest: observed financial and business causes retain their source and confidence\nok 2 - observed financial and business causes retain their source and confidence\n  ---\n  duration_ms: 1.221659\n  type: 'test'\n  ...\n# Subtest: failure classification preserves capture selector and invalid rule causes\nok 3 - failure classification preserves capture selector and invalid rule causes\n  ---\n  duration_ms: 0.255746\n  type: 'test'\n  ...\n1..3\n# tests 3\n# suites 0\n# pass 3\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 169.662532\n",
+      "stderr": ""
+    },
+    {
+      "file": "tests/fixture-resource-grants.test.mjs",
+      "names": [
+        "exact resource grants bind purpose, method, origin, attempts and durable scope"
+      ],
+      "tapSha256": "2e58632e0091b6e0e52f3440c960c0dc413d0c09ac11aec2296420e9a025388f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tap": "TAP version 13\n# Subtest: exact resource grants bind purpose, method, origin, attempts and durable scope\nok 1 - exact resource grants bind purpose, method, origin, attempts and durable scope\n  ---\n  duration_ms: 14.76661\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 157.364902\n",
+      "stderr": ""
+    },
+    {
+      "file": "tests/sqlite-migration-gate.test.mjs",
+      "names": [
+        "v1 migration preserves records and fails closed on legacy reservations",
+        "failed v19 upgrade rolls back DDL, version and evidence cleanup before retry",
+        "v19 upgrade preserves receipts and requires intent for new deliveries",
+        "PDF renderer completes while denying HTTP and WebSocket traffic"
+      ],
+      "tapSha256": "fd85c4a2412a7a03daf1995eb1dbdca0fadc35f4f4702db6b94588c774f95471",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tap": "TAP version 13\n# Subtest: v1 migration preserves records and fails closed on legacy reservations\nok 1 - v1 migration preserves records and fails closed on legacy reservations\n  ---\n  duration_ms: 9.508468\n  type: 'test'\n  ...\n# Subtest: failed v19 upgrade rolls back DDL, version and evidence cleanup before retry\nok 2 - failed v19 upgrade rolls back DDL, version and evidence cleanup before retry\n  ---\n  duration_ms: 8.231188\n  type: 'test'\n  ...\n# Subtest: v19 upgrade preserves receipts and requires intent for new deliveries\nok 3 - v19 upgrade preserves receipts and requires intent for new deliveries\n  ---\n  duration_ms: 7.109036\n  type: 'test'\n  ...\n# Subtest: PDF renderer completes while denying HTTP and WebSocket traffic\nok 4 - PDF renderer completes while denying HTTP and WebSocket traffic\n  ---\n  duration_ms: 1055.003799\n  type: 'test'\n  ...\n1..4\n# tests 4\n# suites 0\n# pass 4\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 1207.253346\n",
+      "stderr": ""
+    },
+    {
+      "file": "tests/ecja-applicability.test.mjs",
+      "names": [
+        "non-applicability requires signed scoped review and actual source bytes"
+      ],
+      "tapSha256": "dc392975486bfb2a7587de0ebfcde596a2087ee6fcdbbfeaccf33b3ea91cd7c8",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tap": "TAP version 13\n# Subtest: non-applicability requires signed scoped review and actual source bytes\nok 1 - non-applicability requires signed scoped review and actual source bytes\n  ---\n  duration_ms: 18.587121\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 601.960421\n",
+      "stderr": ""
+    },
+    {
+      "file": "tests/sqlite-recovery.test.mjs",
+      "names": [
+        "instance backup and migrated restore verify hash and exact tenant set without overwriting"
+      ],
+      "tapSha256": "1c13decc97fa2e928b2b51ead71382d1ffa9f412893369218b6f4629f32acfcc",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tap": "TAP version 13\n# Subtest: instance backup and migrated restore verify hash and exact tenant set without overwriting\nok 1 - instance backup and migrated restore verify hash and exact tenant set without overwriting\n  ---\n  duration_ms: 37.768797\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 173.840759\n",
+      "stderr": ""
+    },
+    {
+      "file": "tests/product-gate-attestation.test.mjs",
+      "names": [
+        "dashboard and CLI fail closed without independently pinned complete gate evidence"
+      ],
+      "tapSha256": "3a20c74b0a36ee531f19c84f98ee7e2fa0a11091cba1ba7a973be75d4238578a",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tap": "TAP version 13\n# Subtest: dashboard and CLI fail closed without independently pinned complete gate evidence\nok 1 - dashboard and CLI fail closed without independently pinned complete gate evidence\n  ---\n  duration_ms: 7.517436\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 126.459382\n",
+      "stderr": ""
+    },
+    {
+      "file": "tests/qbe-intake-draft.test.mjs",
+      "names": [
+        "intake derives quote from exact scope and rejects excess or mixed domains",
+        "draft revisions persist per tenant and stale updates cannot overwrite",
+        "signed consent expires or revokes and a changed scope requires new approval"
+      ],
+      "tapSha256": "3111332505c57c269805f3df4c6ead66f05d7b4806cced7285fa81fecdb743cf",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tap": "TAP version 13\n# Subtest: intake derives quote from exact scope and rejects excess or mixed domains\nok 1 - intake derives quote from exact scope and rejects excess or mixed domains\n  ---\n  duration_ms: 2.760754\n  type: 'test'\n  ...\n# Subtest: draft revisions persist per tenant and stale updates cannot overwrite\nok 2 - draft revisions persist per tenant and stale updates cannot overwrite\n  ---\n  duration_ms: 7.339859\n  type: 'test'\n  ...\n# Subtest: signed consent expires or revokes and a changed scope requires new approval\nok 3 - signed consent expires or revokes and a changed scope requires new approval\n  ---\n  duration_ms: 17.498483\n  type: 'test'\n  ...\n1..3\n# tests 3\n# suites 0\n# pass 3\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 155.678804\n",
+      "stderr": ""
+    },
+    {
+      "file": "tests/qbe-intake-server.test.mjs",
+      "names": [
+        "intake HTTP rejects unauthorized origins, missing sessions and stale revisions",
+        "intake browser saves and resumes a localized draft without starting an audit",
+        "intake HTTP accepts only scoped signed evidence and records revocation"
+      ],
+      "tapSha256": "0e1a9543b1b744e2a91fb074c42c69e7f9132952d8369c7e6925819dfb5bfaeb",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tap": "TAP version 13\n# Subtest: intake HTTP rejects unauthorized origins, missing sessions and stale revisions\nok 1 - intake HTTP rejects unauthorized origins, missing sessions and stale revisions\n  ---\n  duration_ms: 78.124211\n  type: 'test'\n  ...\n# Subtest: intake browser saves and resumes a localized draft without starting an audit\nok 2 - intake browser saves and resumes a localized draft without starting an audit\n  ---\n  duration_ms: 595.250633\n  type: 'test'\n  ...\n# Subtest: intake HTTP accepts only scoped signed evidence and records revocation\nok 3 - intake HTTP accepts only scoped signed evidence and records revocation\n  ---\n  duration_ms: 38.311892\n  type: 'test'\n  ...\n1..3\n# tests 3\n# suites 0\n# pass 3\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 1129.239908\n",
+      "stderr": ""
+    },
+    {
+      "file": "tests/publication-recovery.test.mjs",
+      "names": [
+        "publication recovers SIGKILL before rename",
+        "publication recovers SIGKILL after rename",
+        "parallel publication has one winner and recovery rejects tampered or ambiguous folders"
+      ],
+      "tapSha256": "b9f772486bf68ac40fd7821b16611edbd1520bdf17e6384643b87f8ba8fc1043",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tap": "TAP version 13\n# Subtest: publication recovers SIGKILL before rename\nok 1 - publication recovers SIGKILL before rename\n  ---\n  duration_ms: 424.702611\n  type: 'test'\n  ...\n# Subtest: publication recovers SIGKILL after rename\nok 2 - publication recovers SIGKILL after rename\n  ---\n  duration_ms: 505.53862\n  type: 'test'\n  ...\n# Subtest: parallel publication has one winner and recovery rejects tampered or ambiguous folders\nok 3 - parallel publication has one winner and recovery rejects tampered or ambiguous folders\n  ---\n  duration_ms: 820.853346\n  type: 'test'\n  ...\n1..3\n# tests 3\n# suites 0\n# pass 3\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2272.655245\n",
+      "stderr": ""
+    },
+    {
+      "file": "tests/fixture-activation-concurrency.test.mjs",
+      "names": [
+        "concurrent CLI approval activates exactly once after preflight and exception resolution"
+      ],
+      "tapSha256": "6fc9bb6e0f79841fedd8dd1cadb1553934665ce3b5ccbafbeb9736b0f6fb0fe1",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tap": "TAP version 13\n# Subtest: concurrent CLI approval activates exactly once after preflight and exception resolution\nok 1 - concurrent CLI approval activates exactly once after preflight and exception resolution\n  ---\n  duration_ms: 2343.506306\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2503.271862\n",
+      "stderr": ""
+    },
+    {
+      "file": "tests/fixture-retest-findings.test.mjs",
+      "names": [
+        "retest classifies each resolved open and new finding in the same case",
+        "retest marks unchanged missing or unrelated versions and observations unverified",
+        "retest refuses duplicate or uncertain findings and detects malformed rows",
+        "fixture store version is part of the approval digest before traffic",
+        "staging rejects an unbound fixture version before creating a package",
+        "incomparable retest does not consume the one available claim"
+      ],
+      "tapSha256": "52c2e80d6f0828776c54bd6ce7abf8b658bcbbbba6930f336f549216b09ec73b",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tap": "TAP version 13\n# Subtest: retest classifies each resolved open and new finding in the same case\nok 1 - retest classifies each resolved open and new finding in the same case\n  ---\n  duration_ms: 18.721477\n  type: 'test'\n  ...\n# Subtest: retest marks unchanged missing or unrelated versions and observations unverified\nok 2 - retest marks unchanged missing or unrelated versions and observations unverified\n  ---\n  duration_ms: 1.525246\n  type: 'test'\n  ...\n# Subtest: retest refuses duplicate or uncertain findings and detects malformed rows\nok 3 - retest refuses duplicate or uncertain findings and detects malformed rows\n  ---\n  duration_ms: 1.161881\n  type: 'test'\n  ...\n# Subtest: fixture store version is part of the approval digest before traffic\nok 4 - fixture store version is part of the approval digest before traffic\n  ---\n  duration_ms: 355.96654\n  type: 'test'\n  ...\n# Subtest: staging rejects an unbound fixture version before creating a package\nok 5 - staging rejects an unbound fixture version before creating a package\n  ---\n  duration_ms: 4.983227\n  type: 'test'\n  ...\n# Subtest: incomparable retest does not consume the one available claim\nok 6 - incomparable retest does not consume the one available claim\n  ---\n  duration_ms: 18.369813\n  type: 'test'\n  ...\n1..6\n# tests 6\n# suites 0\n# pass 6\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 597.145915\n",
+      "stderr": ""
+    },
+    {
+      "file": "tests/fixture-retest-chromium.test.mjs",
+      "names": [
+        "fixture retest compares actual Chromium observations and leaves missing engines unverified"
+      ],
+      "tapSha256": "8fe8d51ef81c0b173cf46a14e89c09737ee7f7ad65fce52dc89dff58004662d1",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tap": "TAP version 13\n# Subtest: fixture retest compares actual Chromium observations and leaves missing engines unverified\nok 1 - fixture retest compares actual Chromium observations and leaves missing engines unverified\n  ---\n  duration_ms: 1887.35673\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2349.92503\n",
+      "stderr": ""
+    },
+    {
+      "file": "tests/fixture-selector-preflight.test.mjs",
+      "names": [
+        "preflight checks actual selectors and blocks ambiguous activation"
+      ],
+      "tapSha256": "7af66441ad683dfa3d99a504521cb3156498361c0072e8a48987fffd28c74bb5",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tap": "TAP version 13\n# Subtest: preflight checks actual selectors and blocks ambiguous activation\nok 1 - preflight checks actual selectors and blocks ambiguous activation\n  ---\n  duration_ms: 1091.046539\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 1605.855405\n",
+      "stderr": ""
+    },
+    {
+      "file": "tests/fixture-policy-binding.test.mjs",
+      "names": [
+        "fixture approval binds the database scope target and exact reservation policy",
+        "a changed reservation policy blocks the running transport before fetch"
+      ],
+      "tapSha256": "93c21bcda3f971905f8f339bac5ee0e190aebe939fa5032ab5fa56e9a9328c06",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tap": "TAP version 13\n# Subtest: fixture approval binds the database scope target and exact reservation policy\nok 1 - fixture approval binds the database scope target and exact reservation policy\n  ---\n  duration_ms: 1337.355362\n  type: 'test'\n  ...\n# Subtest: a changed reservation policy blocks the running transport before fetch\nok 2 - a changed reservation policy blocks the running transport before fetch\n  ---\n  duration_ms: 8.467777\n  type: 'test'\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 1991.535274\n",
+      "stderr": ""
+    },
+    {
+      "file": "tests/fixture-rule-confirmation.test.mjs",
+      "names": [
+        "each versioned business rule requires an explicit matching confirmation"
+      ],
+      "tapSha256": "66c536f57ca8d1794fb808e737b64796a388132a41c932edb12e41165f87612e",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tap": "TAP version 13\n# Subtest: each versioned business rule requires an explicit matching confirmation\nok 1 - each versioned business rule requires an explicit matching confirmation\n  ---\n  duration_ms: 3862.329319\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 4721.661446\n",
+      "stderr": ""
+    },
+    {
+      "file": "tests/fixture-retest-recovery.test.mjs",
+      "names": [
+        "a killed worker after claim resumes once and replays the stored comparison",
+        "a killed worker after starting cannot repeat an uncertain retest",
+        "v22 migration preserves legacy claims and refuses to resume them"
+      ],
+      "tapSha256": "c15dc8dd4288253a9e335d33312cff845a0d2685dc5ee7b5bb5aab0870a2f0d1",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tap": "TAP version 13\n# Subtest: a killed worker after claim resumes once and replays the stored comparison\nok 1 - a killed worker after claim resumes once and replays the stored comparison\n  ---\n  duration_ms: 1442.29918\n  type: 'test'\n  ...\n# Subtest: a killed worker after starting cannot repeat an uncertain retest\nok 2 - a killed worker after starting cannot repeat an uncertain retest\n  ---\n  duration_ms: 606.80529\n  type: 'test'\n  ...\n# Subtest: v22 migration preserves legacy claims and refuses to resume them\nok 3 - v22 migration preserves legacy claims and refuses to resume them\n  ---\n  duration_ms: 6.428014\n  type: 'test'\n  ...\n1..3\n# tests 3\n# suites 0\n# pass 3\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2667.090936\n",
+      "stderr": ""
+    },
+    {
+      "file": "tests/fixture-live-progress.test.mjs",
+      "names": [
+        "live progress persists and stop revokes only the scoped execution",
+        "actual fixture execution reports successful and unavailable browser steps",
+        "live CLI run and watch restore the same persisted progress without new traffic",
+        "a confirmed product failure is recorded in live progress"
+      ],
+      "tapSha256": "5a176fa3e4f9b12d9e76f746914adea9277d3539e203978acb6c88633b65d83d",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tap": "TAP version 13\n# Subtest: live progress persists and stop revokes only the scoped execution\nok 1 - live progress persists and stop revokes only the scoped execution\n  ---\n  duration_ms: 847.856971\n  type: 'test'\n  ...\n# Subtest: actual fixture execution reports successful and unavailable browser steps\nok 2 - actual fixture execution reports successful and unavailable browser steps\n  ---\n  duration_ms: 1142.191086\n  type: 'test'\n  ...\n# Subtest: live CLI run and watch restore the same persisted progress without new traffic\nok 3 - live CLI run and watch restore the same persisted progress without new traffic\n  ---\n  duration_ms: 2272.746927\n  type: 'test'\n  ...\n# Subtest: a confirmed product failure is recorded in live progress\nok 4 - a confirmed product failure is recorded in live progress\n  ---\n  duration_ms: 1441.152166\n  type: 'test'\n  ...\n1..4\n# tests 4\n# suites 0\n# pass 4\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 6337.697601\n",
+      "stderr": ""
+    },
+    {
+      "file": "tests/premium-financial-report.test.mjs",
+      "names": [
+        "minor units use observed currency precision without guessing missing currency",
+        "fixture observations retain separate expected and observed monetary contexts",
+        "bilingual printed reports preserve monetary units and the matching evidence image"
+      ],
+      "tapSha256": "193f471a3520ee34fad327e448a7d5feb198c63ca6439fa53d792862b767d0f3",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tap": "TAP version 13\n# Subtest: minor units use observed currency precision without guessing missing currency\nok 1 - minor units use observed currency precision without guessing missing currency\n  ---\n  duration_ms: 27.356146\n  type: 'test'\n  ...\n# Subtest: fixture observations retain separate expected and observed monetary contexts\nok 2 - fixture observations retain separate expected and observed monetary contexts\n  ---\n  duration_ms: 1606.24545\n  type: 'test'\n  ...\n# Subtest: bilingual printed reports preserve monetary units and the matching evidence image\nok 3 - bilingual printed reports preserve monetary units and the matching evidence image\n  ---\n  duration_ms: 1596.992267\n  type: 'test'\n  ...\n1..3\n# tests 3\n# suites 0\n# pass 3\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 3847.158966\n",
+      "stderr": ""
+    },
+    {
+      "file": "tests/runtime-preflight.test.mjs",
+      "names": [
+        "a clean shell resolves the newest existing Node 24 twice without installation",
+        "a persistent Node can run in a clean shell and a missing installation fails closed",
+        "runtime audit records lockfile tools and browser presence without claiming launches",
+        "runtime audit blocks mismatched versions missing tools browsers and fonts"
+      ],
+      "tapSha256": "d5b0661ff13c22356767aa70e756dc707223ad866c43247bc8d695ec131f07d3",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tap": "TAP version 13\n# Subtest: a clean shell resolves the newest existing Node 24 twice without installation\nok 1 - a clean shell resolves the newest existing Node 24 twice without installation\n  ---\n  duration_ms: 49.366931\n  type: 'test'\n  ...\n# Subtest: a persistent Node can run in a clean shell and a missing installation fails closed\nok 2 - a persistent Node can run in a clean shell and a missing installation fails closed\n  ---\n  duration_ms: 91.830468\n  type: 'test'\n  ...\n# Subtest: runtime audit records lockfile tools and browser presence without claiming launches\nok 3 - runtime audit records lockfile tools and browser presence without claiming launches\n  ---\n  duration_ms: 5.300445\n  type: 'test'\n  ...\n# Subtest: runtime audit blocks mismatched versions missing tools browsers and fonts\nok 4 - runtime audit blocks mismatched versions missing tools browsers and fonts\n  ---\n  duration_ms: 1.455683\n  type: 'test'\n  ...\n1..4\n# tests 4\n# suites 0\n# pass 4\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 338.562239\n",
+      "stderr": ""
+    },
+    {
+      "file": "tests/qbe-evidence-provenance.test.cjs",
+      "names": [
+        "exported capture bytes are checked against finding scope and provenance",
+        "receipt scope identity fingerprint and capture metadata changes fail closed",
+        "replacing image and its file checksum cannot bypass capture provenance"
+      ],
+      "tapSha256": "8a7d8482b9f8a624d02c1d0a5061f53f73e5eb5ee5a6ec6dc996335334eaf33f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tap": "TAP version 13\n# Subtest: exported capture bytes are checked against finding scope and provenance\nok 1 - exported capture bytes are checked against finding scope and provenance\n  ---\n  duration_ms: 10.463101\n  type: 'test'\n  ...\n# Subtest: receipt scope identity fingerprint and capture metadata changes fail closed\nok 2 - receipt scope identity fingerprint and capture metadata changes fail closed\n  ---\n  duration_ms: 18.998599\n  type: 'test'\n  ...\n# Subtest: replacing image and its file checksum cannot bypass capture provenance\nok 3 - replacing image and its file checksum cannot bypass capture provenance\n  ---\n  duration_ms: 6.580589\n  type: 'test'\n  ...\n1..3\n# tests 3\n# suites 0\n# pass 3\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 274.126926\n",
+      "stderr": ""
+    },
+    {
+      "file": "tests/qbe-evidence-rendering.test.mjs",
+      "names": [
+        "rendered fixture packages bind actual screenshot bytes to finding provenance"
+      ],
+      "tapSha256": "d841f2868f21393e69976e5e747807c8a39ee7484785997b3986ddacb6b33065",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tap": "TAP version 13\n# Subtest: rendered fixture packages bind actual screenshot bytes to finding provenance\nok 1 - rendered fixture packages bind actual screenshot bytes to finding provenance\n  ---\n  duration_ms: 1218.517014\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2111.56477\n",
+      "stderr": ""
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "id": "RIE-027",
+  "project": "QA",
+  "parent_id": "QA-0004",
+  "level": 2,
+  "title": "Visual QA",
+  "outcome": "Deliver RIE-027: Visual QA. Original acceptance: Render golden pages at 150dpi; overflow, blank page, contrast and clipping checks.",
+  "status": "open",
+  "revision": 1,
+  "priority": 4,
+  "required": true,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [
+    "QA-0104",
+    "RIE-026"
+  ],
+  "instructions": [
+    "Read RIE-027 in config/product-traceability.json and the pinned design at line 1002 (see provenance).",
+    "Read the approved phase D review entry for this ID. Reuse the indicated existing components where verified.",
+    "Implement only this outcome: Visual QA.",
+    "Run the named checks in the approved review. Record committed artifact hashes and actual run logs in .backlog/evidence/RIE-027.json.",
+    "Submit for the required independent or human verification. Block with a reason if scope or evidence is missing."
+  ],
+  "scope": {
+    "include": [
+      "Visual QA",
+      "Inspect reuse anchor: report-view; report.html; report-pdf; REPORT-TB017–023"
+    ],
+    "exclude": [
+      "Main branch changes, paid services, publication and live customer actions without explicit authorization."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "config/product-traceability.json",
+      "purpose": "Original planning and source mapping."
+    },
+    {
+      "path": "PRODUCT_MASTER_BACKLOG.md",
+      "purpose": "Historical master requirements and evidence."
+    },
+    {
+      "path": ".backlog/reviews/D.json",
+      "purpose": "Approved scope, artifact paths and named checks."
+    }
+  ],
+  "outputs": [
+    ".backlog/evidence/RIE-027.json"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Deliver the scoped outcome: Visual QA",
+      "check": {
+        "kind": "report_pass",
+        "path": ".backlog/evidence/RIE-027.json"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Satisfy the original design acceptance: Render golden pages at 150dpi; overflow, blank page, contrast and clipping checks",
+      "check": {
+        "kind": "report_pass",
+        "path": ".backlog/evidence/RIE-027.json"
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798271697,
+      "actor": "migration",
+      "action": "add",
+      "detail": "Imported into backlog protocol v1"
+    }
+  ],
+  "provenance": {
+    "phase": "D",
+    "master_commit": "add2e0bf4b2b31b6294550174eb98a73213eeee1",
+    "master_blob": "c2867303abb17e2891b32b9d51dbd463f0f984fa",
+    "master_line": 157,
+    "design_commit": "51c1a7f0da746031a70004956a23ff0dab4468ae",
+    "design_blob": "bcabef4f7f3f3fae4fee36df46ec9d2bd69d5fb7",
+    "design_line": 1002,
+    "trace_blob": "7e45f81b86e6733447e77bec7cb8778a7ece0c82",
+    "historical_status": "UNVERIFIED",
+    "reuse_anchor": "report-view; report.html; report-pdf; REPORT-TB017–023",
+    "original_primary": "RIE-026",
+    "original_acceptance": "Render golden pages at 150dpi; overflow, blank page, contrast and clipping checks",
+    "original_deliverable": "Visual QA"
+  }
+}

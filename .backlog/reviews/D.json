@@ -1,0 +1,799 @@
+{
+  "phase": "D",
+  "unresolved": [],
+  "tasks": {
+    "APQA-020": {
+      "spec_hash": "03081fecd56672d94989069d05797fc73ba82efabb0e65b6ecdbba70a7e3c318",
+      "dependency_notes": "Prerequisites: QA-0104, APQA-019. Reuse the canonical report and case ledger. Normalize legacy, manual and browser sources without dropping missing rows.",
+      "disposition": "ready",
+      "reason": "Reuse the canonical report and case ledger. Normalize legacy, manual and browser sources without dropping missing rows.",
+      "artifacts": [
+        "lib/phase-eh-service.mjs",
+        "dashboard/report-contract.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "APQA-020 scoped Report integration"
+        ],
+        "AC2": [
+          "No fixture result labelled merchant result; explicit scope and limitations"
+        ]
+      }
+    },
+    "ECJA-014": {
+      "spec_hash": "07eec68df83bbc34163654790ac9a0ca115726f75b1ef9a552932c2da9b4b1c2",
+      "dependency_notes": "Prerequisites: QA-0104, UEA-030. Reuse approved package hashes and publication intent. Validate concurrent rename and crash recovery.",
+      "disposition": "ready",
+      "reason": "Reuse approved package hashes and publication intent. Validate concurrent rename and crash recovery.",
+      "artifacts": [
+        "lib/qbe-delivery.cjs",
+        "lib/phase-eh-service.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "ECJA-014 scoped Review desk"
+        ],
+        "AC2": [
+          "Only unresolved exceptions and confirmed findings shown; bulk approve low-risk evidence; high severity requires explicit review"
+        ]
+      }
+    },
+    "ECJA-015": {
+      "spec_hash": "1ae428a398749fde6963c16f190963450d0e77ccf56c44ff951711cd81d13d1c",
+      "dependency_notes": "Prerequisites: QA-0104, RIE-021. Reuse the canonical report and case ledger. Normalize legacy, manual and browser sources without dropping missing rows.",
+      "disposition": "ready",
+      "reason": "Reuse the canonical report and case ledger. Normalize legacy, manual and browser sources without dropping missing rows.",
+      "artifacts": [
+        "lib/phase-eh-service.mjs",
+        "dashboard/report-contract.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "ECJA-015 scoped Report"
+        ],
+        "AC2": [
+          "Golden PDF checks for pagination, Greek/English/Italian text, screenshot clipping, exact counts and scope"
+        ]
+      }
+    },
+    "ECJA-016": {
+      "spec_hash": "e7c7608fe305610ee0b129cf6b8ad2ac4765690a4febf00972c3e489bb979ac7",
+      "dependency_notes": "Prerequisites: QA-0104, RIE-038. Actual designated-recipient receipt and revocation require authorized external delivery evidence.",
+      "disposition": "blocked",
+      "reason": "Actual designated-recipient receipt and revocation require authorized external delivery evidence.",
+      "artifacts": [],
+      "checks": {
+        "AC1": [],
+        "AC2": []
+      }
+    },
+    "ECJA-017": {
+      "spec_hash": "cdc0f965fc4aded964d1e54e06ab2418f20507de431887b4abc3e5ff245e661c",
+      "dependency_notes": "Prerequisites: QA-0104, RIE-036. Retests need the same baseline, a distinct version and new authorization. Compare each finding and preserve unverified outcomes.",
+      "disposition": "ready",
+      "reason": "Retests need the same baseline, a distinct version and new authorization. Compare each finding and preserve unverified outcomes.",
+      "artifacts": [
+        "lib/phase-eh-service.mjs",
+        "lib/competitive-retest.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "ECJA-017 scoped Retest"
+        ],
+        "AC2": [
+          "One request within 30 days; only original findings and same scope; classify fixed/persistent/blocked"
+        ]
+      }
+    },
+    "QBE-055": {
+      "spec_hash": "e3d32d1adcdcadfb1099136e48fb330ea31686a74e485a077f091e5fea22cd81",
+      "dependency_notes": "Prerequisites: QA-0104, RIE-032. Reuse approved package hashes and publication intent. Validate concurrent rename and crash recovery.",
+      "disposition": "ready",
+      "reason": "Reuse approved package hashes and publication intent. Validate concurrent rename and crash recovery.",
+      "artifacts": [
+        "lib/qbe-delivery.cjs",
+        "lib/phase-eh-service.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-055 scoped Reuse atomic client-report exporter and SHA-256 receipt"
+        ],
+        "AC2": [
+          "Schema validation, replay and failure-path test; no external side effects"
+        ]
+      }
+    },
+    "QBE-056": {
+      "spec_hash": "e9258a393d254069b8d5e3bfd7d192e5a5c1f6e89d477dabb3516d85e241f1eb",
+      "dependency_notes": "Prerequisites: QA-0104, RIE-031. Authenticated human report approval requires independently provisioned approver identity and role. Intake signatures do not authorize report delivery.",
+      "disposition": "blocked",
+      "reason": "Authenticated human report approval requires independently provisioned approver identity and role. Intake signatures do not authorize report delivery.",
+      "artifacts": [],
+      "checks": {
+        "AC1": [],
+        "AC2": []
+      }
+    },
+    "QBE-057": {
+      "spec_hash": "e02949972841ba89c9d31d1225ffe20ce96c67c5236f0456bb64967e376663eb",
+      "dependency_notes": "Prerequisites: QA-0104, RIE-033. Actual designated-recipient receipt and revocation require authorized external delivery evidence.",
+      "disposition": "blocked",
+      "reason": "Actual designated-recipient receipt and revocation require authorized external delivery evidence.",
+      "artifacts": [],
+      "checks": {
+        "AC1": [],
+        "AC2": []
+      }
+    },
+    "QBE-058": {
+      "spec_hash": "3936a474c9b36f2114c1e2a5a871667e0de84f36105742d6143e76619aaf903b",
+      "dependency_notes": "Prerequisites: QA-0104, RIE-036. Retests need the same baseline, a distinct version and new authorization. Compare each finding and preserve unverified outcomes.",
+      "disposition": "ready",
+      "reason": "Retests need the same baseline, a distinct version and new authorization. Compare each finding and preserve unverified outcomes.",
+      "artifacts": [
+        "lib/phase-eh-service.mjs",
+        "lib/competitive-retest.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-058 scoped Retest workflow with baseline comparison"
+        ],
+        "AC2": [
+          "Schema validation, replay and failure-path test; no external side effects"
+        ]
+      }
+    },
+    "RIE-002": {
+      "spec_hash": "bc318bcc80e401831ebc63be246d9054f88b103e295c4bc2756847c6673e6a4e",
+      "dependency_notes": "Prerequisites: QA-0104, RIE-001. Reuse the canonical report and case ledger. Normalize legacy, manual and browser sources without dropping missing rows.",
+      "disposition": "ready",
+      "reason": "Reuse the canonical report and case ledger. Normalize legacy, manual and browser sources without dropping missing rows.",
+      "artifacts": [
+        "lib/phase-eh-service.mjs",
+        "dashboard/report-contract.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "RIE-002 scoped Canonical report model"
+        ],
+        "AC2": [
+          "Validate tenant/order/run/scope/rule revisions; reject missing or mixed identity"
+        ]
+      }
+    },
+    "RIE-003": {
+      "spec_hash": "ea78c9e814307d8c26da12ab3f3d511cafd04b0ee0e79fc27d52f7ede28b21e9",
+      "dependency_notes": "Prerequisites: QA-0104, RIE-002. Reuse the canonical report and case ledger. Normalize legacy, manual and browser sources without dropping missing rows.",
+      "disposition": "ready",
+      "reason": "Reuse the canonical report and case ledger. Normalize legacy, manual and browser sources without dropping missing rows.",
+      "artifacts": [
+        "lib/phase-eh-service.mjs",
+        "dashboard/report-contract.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "RIE-003 scoped Legacy ingestion"
+        ],
+        "AC2": [
+          "Map Playwright annotations and manual notes; malformed JSON quarantined; no silent drop"
+        ]
+      }
+    },
+    "RIE-004": {
+      "spec_hash": "a54d3866665e72024b781bd61e51747496173543fe3f446da49abd9f6e9bda5b",
+      "dependency_notes": "Prerequisites: QA-0104, RIE-002. Reuse the canonical report and case ledger. Normalize legacy, manual and browser sources without dropping missing rows.",
+      "disposition": "ready",
+      "reason": "Reuse the canonical report and case ledger. Normalize legacy, manual and browser sources without dropping missing rows.",
+      "artifacts": [
+        "lib/phase-eh-service.mjs",
+        "dashboard/report-contract.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "RIE-004 scoped Case ledger"
+        ],
+        "AC2": [
+          "121 unique IDs plus execution instances; reconcile planned, executed, blocked and NA"
+        ]
+      }
+    },
+    "RIE-005": {
+      "spec_hash": "bdd7db1d83cfc420e7ec035f587e4d601cbcaa2f9bc7b5a8b0b49d3338eb689f",
+      "dependency_notes": "Prerequisites: QA-0104, RIE-002. Capture provenance and privacy checks cover local images. Verify all exported evidence types and retention.",
+      "disposition": "ready",
+      "reason": "Capture provenance and privacy checks cover local images. Verify all exported evidence types and retention.",
+      "artifacts": [
+        "lib/scoped-evidence.mjs",
+        "tests/scoped-evidence.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "RIE-005 scoped Evidence registry"
+        ],
+        "AC2": [
+          "Hash every artifact; reject missing, mismatched or cross-tenant references"
+        ]
+      }
+    },
+    "RIE-006": {
+      "spec_hash": "f4f12841260833281bda521e6f1847d245583c54da6b3a28d8a4c74171435580",
+      "dependency_notes": "Prerequisites: QA-0104, RIE-005. Capture provenance and privacy checks cover local images. Verify all exported evidence types and retention.",
+      "disposition": "ready",
+      "reason": "Capture provenance and privacy checks cover local images. Verify all exported evidence types and retention.",
+      "artifacts": [
+        "lib/scoped-evidence.mjs",
+        "tests/scoped-evidence.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "RIE-006 scoped Redaction"
+        ],
+        "AC2": [
+          "Inject secrets in text, URLs, screenshots and traces; no plaintext in delivery"
+        ]
+      }
+    },
+    "RIE-007": {
+      "spec_hash": "5b4be22d26462c76b80769a48f93f6a92c30ba7c47304021293bb0d801073dad",
+      "dependency_notes": "Prerequisites: QA-0104, RIE-002. Reuse the canonical report and case ledger. Normalize legacy, manual and browser sources without dropping missing rows.",
+      "disposition": "ready",
+      "reason": "Reuse the canonical report and case ledger. Normalize legacy, manual and browser sources without dropping missing rows.",
+      "artifacts": [
+        "lib/phase-eh-service.mjs",
+        "dashboard/report-contract.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "RIE-007 scoped Finding normalization"
+        ],
+        "AC2": [
+          "Map failures to invariant and semantic target; distinguish tool failure from merchant defect"
+        ]
+      }
+    },
+    "RIE-008": {
+      "spec_hash": "00ff29c6468faa1edebca30c58e8bbb48f94dae5e64f8788ea30a72606805b62",
+      "dependency_notes": "Prerequisites: QA-0104, RIE-007. Finding reproduction, deduplication, severity, confidence, impact and financial details require evidence-based checks per source.",
+      "disposition": "ready",
+      "reason": "Finding reproduction, deduplication, severity, confidence, impact and financial details require evidence-based checks per source.",
+      "artifacts": [
+        "lib/phase-eh-service.mjs",
+        "dashboard/report-intelligence.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "RIE-008 scoped Reproduction"
+        ],
+        "AC2": [
+          "Two independent approved observations or deterministic proof; flaky remains inconclusive"
+        ]
+      }
+    },
+    "RIE-009": {
+      "spec_hash": "7c7f76dc2aecbe013c04b133488a44de3bc8290b9249a38e58f659b2d44c7d9b",
+      "dependency_notes": "Prerequisites: QA-0104, RIE-007. Finding reproduction, deduplication, severity, confidence, impact and financial details require evidence-based checks per source.",
+      "disposition": "ready",
+      "reason": "Finding reproduction, deduplication, severity, confidence, impact and financial details require evidence-based checks per source.",
+      "artifacts": [
+        "lib/phase-eh-service.mjs",
+        "dashboard/report-intelligence.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "RIE-009 scoped Deduplication"
+        ],
+        "AC2": [
+          "Merge same invariant across browsers; preserve distinct SKU/rule failures"
+        ]
+      }
+    },
+    "RIE-010": {
+      "spec_hash": "ae36ce96c4e54eb82c3b6fb0bed9e33372db1e4eaeabb7aad89b6909a0ab2950",
+      "dependency_notes": "Prerequisites: QA-0104, RIE-007. Finding reproduction, deduplication, severity, confidence, impact and financial details require evidence-based checks per source.",
+      "disposition": "ready",
+      "reason": "Finding reproduction, deduplication, severity, confidence, impact and financial details require evidence-based checks per source.",
+      "artifacts": [
+        "lib/phase-eh-service.mjs",
+        "dashboard/report-intelligence.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "RIE-010 scoped Severity rubric"
+        ],
+        "AC2": [
+          "Golden adjudication cases critical/high/medium/low; no automatic critical from timeout"
+        ]
+      }
+    },
+    "RIE-011": {
+      "spec_hash": "55f6b2061d41d2ab6f960f98cfee3167231d17e64ac3670d57fec693edbc914f",
+      "dependency_notes": "Prerequisites: QA-0104, RIE-008. Finding reproduction, deduplication, severity, confidence, impact and financial details require evidence-based checks per source.",
+      "disposition": "ready",
+      "reason": "Finding reproduction, deduplication, severity, confidence, impact and financial details require evidence-based checks per source.",
+      "artifacts": [
+        "lib/phase-eh-service.mjs",
+        "dashboard/report-intelligence.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "RIE-011 scoped Confidence rubric"
+        ],
+        "AC2": [
+          "Separate evidence strength from severity; missing oracle blocks finding"
+        ]
+      }
+    },
+    "RIE-012": {
+      "spec_hash": "6700258111fe40dc525d1bdb1d3e62f940882c09e0bdefcdb822e5bc4fcac4c9",
+      "dependency_notes": "Prerequisites: QA-0104, RIE-010. Finding reproduction, deduplication, severity, confidence, impact and financial details require evidence-based checks per source.",
+      "disposition": "ready",
+      "reason": "Finding reproduction, deduplication, severity, confidence, impact and financial details require evidence-based checks per source.",
+      "artifacts": [
+        "lib/phase-eh-service.mjs",
+        "dashboard/report-intelligence.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "RIE-012 scoped Business impact"
+        ],
+        "AC2": [
+          "Evidence-linked conditional language; no invented conversion or revenue"
+        ]
+      }
+    },
+    "RIE-013": {
+      "spec_hash": "aff503e016b386ef1dc327b3da1bd5120373f7caec936319a34ee1bcca0ebba8",
+      "dependency_notes": "Prerequisites: QA-0104, RIE-012. Finding reproduction, deduplication, severity, confidence, impact and financial details require evidence-based checks per source.",
+      "disposition": "ready",
+      "reason": "Finding reproduction, deduplication, severity, confidence, impact and financial details require evidence-based checks per source.",
+      "artifacts": [
+        "lib/phase-eh-service.mjs",
+        "dashboard/report-intelligence.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "RIE-013 scoped Developer advice"
+        ],
+        "AC2": [
+          "Rule-based remedy library; observed versus suspected cause labelled"
+        ]
+      }
+    },
+    "RIE-014": {
+      "spec_hash": "74daef5c88dba5ccd30df5e25a9c6c41c3fa96909f8d169da90516847b1b4356",
+      "dependency_notes": "Prerequisites: QA-0104, UEA-019. Finding reproduction, deduplication, severity, confidence, impact and financial details require evidence-based checks per source.",
+      "disposition": "ready",
+      "reason": "Finding reproduction, deduplication, severity, confidence, impact and financial details require evidence-based checks per source.",
+      "artifacts": [
+        "lib/phase-eh-service.mjs",
+        "dashboard/report-intelligence.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "RIE-014 scoped Financial details"
+        ],
+        "AC2": [
+          "Minor-unit exact arithmetic; expected/actual/delta and rule revision reconcile"
+        ]
+      }
+    },
+    "RIE-015": {
+      "spec_hash": "e11d745f277aef211ea32c803d55f495c80d6bd0cb8cd23c18e37bc89acd1381",
+      "dependency_notes": "Prerequisites: QA-0104, RIE-004. Journey visualization must preserve missing steps and their provenance.",
+      "disposition": "ready",
+      "reason": "Journey visualization must preserve missing steps and their provenance.",
+      "artifacts": [
+        "lib/competitive-journeys.mjs",
+        "dashboard/report-view.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "RIE-015 scoped Journey visualization"
+        ],
+        "AC2": [
+          "All affected stages and blocked checkout boundary correctly shown"
+        ]
+      }
+    },
+    "RIE-016": {
+      "spec_hash": "18ed951624710ea9a478ddb00ee50e55846d0b49ddb9dfb339e5c993b05c7dc3",
+      "dependency_notes": "Prerequisites: QA-0104, ECJA-012. Browser matrix must retain every engine and viewport, including blocked results.",
+      "disposition": "ready",
+      "reason": "Browser matrix must retain every engine and viewport, including blocked results.",
+      "artifacts": [
+        "lib/fixture-viewports.mjs",
+        "dashboard/report-contract.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "RIE-016 scoped Browser matrix"
+        ],
+        "AC2": [
+          "Actual engine/version/viewport; emulation labelled; no untested device claim"
+        ]
+      }
+    },
+    "RIE-017": {
+      "spec_hash": "70dbfceebf2d7b075b045a91687afb4c984cf1d912a13311d64564dd8d827d15",
+      "dependency_notes": "Prerequisites: QA-0104, RIE-003. Reuse performance observations with separate source and budget attribution.",
+      "disposition": "ready",
+      "reason": "Reuse performance observations with separate source and budget attribution.",
+      "artifacts": [
+        "lib/competitive-performance.mjs",
+        "dashboard/report-intelligence.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "RIE-017 scoped Performance"
+        ],
+        "AC2": [
+          "Comparable sample conditions and medians; lab not field INP"
+        ]
+      }
+    },
+    "RIE-018": {
+      "spec_hash": "cc18c35f16bbe4c301097d7bd50814e4276ca71f20d7f716b4a3232bc27a35eb",
+      "dependency_notes": "Prerequisites: QA-0104, RIE-003. Accessibility results require source-specific evidence and explicit coverage gaps.",
+      "disposition": "ready",
+      "reason": "Accessibility results require source-specific evidence and explicit coverage gaps.",
+      "artifacts": [
+        "lib/competitive-accessibility.mjs",
+        "dashboard/report-intelligence.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "RIE-018 scoped Accessibility"
+        ],
+        "AC2": [
+          "Rule IDs and affected elements; no compliance certification"
+        ]
+      }
+    },
+    "RIE-019": {
+      "spec_hash": "adecdfa51aa8dfcf63486a90cf863a7b9f668b5bac09de3c4abc46a4696f2b0c",
+      "dependency_notes": "Prerequisites: QA-0104, RIE-004. Summary, action plan, templates and localization share canonical finding data. Verify empty and mixed reports.",
+      "disposition": "ready",
+      "reason": "Summary, action plan, templates and localization share canonical finding data. Verify empty and mixed reports.",
+      "artifacts": [
+        "dashboard/premium-report.mjs",
+        "dashboard/report-intelligence.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "RIE-019 scoped Executive summary"
+        ],
+        "AC2": [
+          "Top 3 priorities trace to confirmed findings; zero findings wording honest"
+        ]
+      }
+    },
+    "RIE-020": {
+      "spec_hash": "32b447f5407cb539651f4f1b0541e98601338228ee735985b00cc48353efd2de",
+      "dependency_notes": "Prerequisites: QA-0104, RIE-013. Summary, action plan, templates and localization share canonical finding data. Verify empty and mixed reports.",
+      "disposition": "ready",
+      "reason": "Summary, action plan, templates and localization share canonical finding data. Verify empty and mixed reports.",
+      "artifacts": [
+        "dashboard/premium-report.mjs",
+        "dashboard/report-intelligence.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "RIE-020 scoped Action plan"
+        ],
+        "AC2": [
+          "Priority order, owner role and acceptance criteria; effort estimates labelled"
+        ]
+      }
+    },
+    "RIE-021": {
+      "spec_hash": "ab91c4e1b1b5392f3b8d0ec3e62ad011e8695ac2ad6de51984149b7aab9b8f53",
+      "dependency_notes": "Prerequisites: QA-0104, RIE-002. Summary, action plan, templates and localization share canonical finding data. Verify empty and mixed reports.",
+      "disposition": "ready",
+      "reason": "Summary, action plan, templates and localization share canonical finding data. Verify empty and mixed reports.",
+      "artifacts": [
+        "dashboard/premium-report.mjs",
+        "dashboard/report-intelligence.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "RIE-021 scoped Report template"
+        ],
+        "AC2": [
+          "A4 print layout, headers/footers, page numbering, repeated table headings"
+        ]
+      }
+    },
+    "RIE-022": {
+      "spec_hash": "0d71509872c387f24f6f4b7d3ceefdee2b60ea5116d90782a67456db2036e029",
+      "dependency_notes": "Prerequisites: QA-0104, RIE-005. Screenshot layout must bind each image to its finding and mask private fields.",
+      "disposition": "ready",
+      "reason": "Screenshot layout must bind each image to its finding and mask private fields.",
+      "artifacts": [
+        "lib/fixture-screenshot.mjs",
+        "dashboard/premium-report.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "RIE-022 scoped Screenshot layout"
+        ],
+        "AC2": [
+          "Crop with context, annotation separate, no clipped evidence or PII"
+        ]
+      }
+    },
+    "RIE-023": {
+      "spec_hash": "e643d6dcd83f58c0f74a56a27388d907e53b022481dbc26baf9652d5fc42dda9",
+      "dependency_notes": "Prerequisites: QA-0104, RIE-021. Summary, action plan, templates and localization share canonical finding data. Verify empty and mixed reports.",
+      "disposition": "ready",
+      "reason": "Summary, action plan, templates and localization share canonical finding data. Verify empty and mixed reports.",
+      "artifacts": [
+        "dashboard/premium-report.mjs",
+        "dashboard/report-intelligence.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "RIE-023 scoped Localization"
+        ],
+        "AC2": [
+          "EN/EL/IT dictionaries, locale formatting and glossary; FR/DE gated"
+        ]
+      }
+    },
+    "RIE-024": {
+      "spec_hash": "2f92610d25ade4711b533eeb04c0b077a9ac382f048f3456f44968f0f6b51333",
+      "dependency_notes": "Prerequisites: QA-0104, RIE-023. Summary, action plan, templates and localization share canonical finding data. Verify empty and mixed reports.",
+      "disposition": "ready",
+      "reason": "Summary, action plan, templates and localization share canonical finding data. Verify empty and mixed reports.",
+      "artifacts": [
+        "dashboard/premium-report.mjs",
+        "dashboard/report-intelligence.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "RIE-024 scoped Text generation"
+        ],
+        "AC2": [
+          "Deterministic templates; optional local suggestions cannot invent evidence"
+        ]
+      }
+    },
+    "RIE-025": {
+      "spec_hash": "d533840d7edb3ec8de746128a11edc03f85526de90de6268bd39e9febd434658",
+      "dependency_notes": "Prerequisites: QA-0104, RIE-021. Local HTML and PDF tests exist. Reconcile amounts, images, text and pagination in all report sizes.",
+      "disposition": "ready",
+      "reason": "Local HTML and PDF tests exist. Reconcile amounts, images, text and pagination in all report sizes.",
+      "artifacts": [
+        "dashboard/premium-report.mjs",
+        "tests/phase-eh-browser.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "RIE-025 scoped HTML delivery"
+        ],
+        "AC2": [
+          "Offline static client view, no editor/telemetry/external resources"
+        ]
+      }
+    },
+    "RIE-026": {
+      "spec_hash": "80f94ee5b639c39d863d0e45e41b1dcbe9301171c964ea07604f305fff50f531",
+      "dependency_notes": "Prerequisites: QA-0104, RIE-021. Local HTML and PDF tests exist. Reconcile amounts, images, text and pagination in all report sizes.",
+      "disposition": "ready",
+      "reason": "Local HTML and PDF tests exist. Reconcile amounts, images, text and pagination in all report sizes.",
+      "artifacts": [
+        "dashboard/premium-report.mjs",
+        "tests/phase-eh-browser.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "RIE-026 scoped PDF rendering"
+        ],
+        "AC2": [
+          "Reuse Chromium; wait fonts/images; close browser on failure; no external egress"
+        ]
+      }
+    },
+    "RIE-027": {
+      "spec_hash": "c3f62a7f6262580d727f87a1c244f9be318e95a2631006ed23e8f3b51e7dd982",
+      "dependency_notes": "Prerequisites: QA-0104, RIE-026. Local HTML and PDF tests exist. Reconcile amounts, images, text and pagination in all report sizes.",
+      "disposition": "ready",
+      "reason": "Local HTML and PDF tests exist. Reconcile amounts, images, text and pagination in all report sizes.",
+      "artifacts": [
+        "dashboard/premium-report.mjs",
+        "tests/phase-eh-browser.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "RIE-027 scoped Visual QA"
+        ],
+        "AC2": [
+          "Render golden pages at 150dpi; overflow, blank page, contrast and clipping checks"
+        ]
+      }
+    },
+    "RIE-028": {
+      "spec_hash": "39d36c7079c8fe9478c20c0b1288946f715235960f3a3a99dc46b7f443d72cf8",
+      "dependency_notes": "Prerequisites: QA-0104, RIE-004. Local HTML and PDF tests exist. Reconcile amounts, images, text and pagination in all report sizes.",
+      "disposition": "ready",
+      "reason": "Local HTML and PDF tests exist. Reconcile amounts, images, text and pagination in all report sizes.",
+      "artifacts": [
+        "dashboard/premium-report.mjs",
+        "tests/phase-eh-browser.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "RIE-028 scoped Semantic QA"
+        ],
+        "AC2": [
+          "Extract PDF text and compare IDs, totals, language, exclusions and evidence captions"
+        ]
+      }
+    },
+    "RIE-030": {
+      "spec_hash": "a7972832a582f197963fe46b283f649bcc627f46f24d77b6247006520ef8a6ad",
+      "dependency_notes": "Prerequisites: QA-0104, RIE-031. Authenticated human report approval requires independently provisioned approver identity and role. Intake signatures do not authorize report delivery.",
+      "disposition": "blocked",
+      "reason": "Authenticated human report approval requires independently provisioned approver identity and role. Intake signatures do not authorize report delivery.",
+      "artifacts": [],
+      "checks": {
+        "AC1": [],
+        "AC2": []
+      }
+    },
+    "RIE-031": {
+      "spec_hash": "041d4d1669717584f3a43f8134a34be8bf7fbc5fb62ec514e8742ca31d0f695e",
+      "dependency_notes": "Prerequisites: QA-0104, RIE-004. Authenticated human report approval requires independently provisioned approver identity and role. Intake signatures do not authorize report delivery.",
+      "disposition": "blocked",
+      "reason": "Authenticated human report approval requires independently provisioned approver identity and role. Intake signatures do not authorize report delivery.",
+      "artifacts": [],
+      "checks": {
+        "AC1": [],
+        "AC2": []
+      }
+    },
+    "RIE-032": {
+      "spec_hash": "93204249ab3c45fde011b886d65281f2f146e15aca3221c8f7164e2e96062a58",
+      "dependency_notes": "Prerequisites: QA-0104, RIE-031. Reuse approved package hashes and publication intent. Validate concurrent rename and crash recovery.",
+      "disposition": "ready",
+      "reason": "Reuse approved package hashes and publication intent. Validate concurrent rename and crash recovery.",
+      "artifacts": [
+        "lib/qbe-delivery.cjs",
+        "lib/phase-eh-service.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "RIE-032 scoped Atomic export"
+        ],
+        "AC2": [
+          "Reuse lock/stage/rename; validate private destination and symlink boundaries"
+        ]
+      }
+    },
+    "RIE-033": {
+      "spec_hash": "d4925408e74dd71e429731402a914002d42b23b698a55cefc2e1c2f490ab34ef",
+      "dependency_notes": "Prerequisites: QA-0104, RIE-032. Reuse approved package hashes and publication intent. Validate concurrent rename and crash recovery.",
+      "disposition": "ready",
+      "reason": "Reuse approved package hashes and publication intent. Validate concurrent rename and crash recovery.",
+      "artifacts": [
+        "lib/qbe-delivery.cjs",
+        "lib/phase-eh-service.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "RIE-033 scoped Receipt v2"
+        ],
+        "AC2": [
+          "Hash PDF/HTML/model/notes/manifest; no secret metadata; verify tamper rejection"
+        ]
+      }
+    },
+    "RIE-034": {
+      "spec_hash": "ab024a0e6579765beaba78002d18eb00e58a415b0fe8bcce86d3962c033979f6",
+      "dependency_notes": "Prerequisites: QA-0104, RIE-005. Persistent history requires isolated tenant records and immutable scoped receipts.",
+      "disposition": "ready",
+      "reason": "Persistent history requires isolated tenant records and immutable scoped receipts.",
+      "artifacts": [
+        "lib/qbe-store.cjs",
+        "lib/qbe-delivery.cjs"
+      ],
+      "checks": {
+        "AC1": [
+          "RIE-034 scoped Persistent history"
+        ],
+        "AC2": [
+          "Tenant-scoped immutable run ledger across fresh export directories"
+        ]
+      }
+    },
+    "RIE-035": {
+      "spec_hash": "151a26ee2948b5f9a329d6c6dfd3faba7fa2fbf12a333b637208da54dfbf4653",
+      "dependency_notes": "Prerequisites: QA-0104, RIE-034. Retests need the same baseline, a distinct version and new authorization. Compare each finding and preserve unverified outcomes.",
+      "disposition": "ready",
+      "reason": "Retests need the same baseline, a distinct version and new authorization. Compare each finding and preserve unverified outcomes.",
+      "artifacts": [
+        "lib/phase-eh-service.mjs",
+        "lib/competitive-retest.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "RIE-035 scoped Retest request"
+        ],
+        "AC2": [
+          "One request within 30 days; renewed authority, original finding IDs and scope"
+        ]
+      }
+    },
+    "RIE-036": {
+      "spec_hash": "469c55006090a4c6c031b6cef035ceae9caba5506461339014639bf8261af1e9",
+      "dependency_notes": "Prerequisites: QA-0104, RIE-034. Retests need the same baseline, a distinct version and new authorization. Compare each finding and preserve unverified outcomes.",
+      "disposition": "ready",
+      "reason": "Retests need the same baseline, a distinct version and new authorization. Compare each finding and preserve unverified outcomes.",
+      "artifacts": [
+        "lib/phase-eh-service.mjs",
+        "lib/competitive-retest.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "RIE-036 scoped Retest comparison"
+        ],
+        "AC2": [
+          "Same invariant and conditions; fixed only on comparable pass; blocked not fixed"
+        ]
+      }
+    },
+    "RIE-037": {
+      "spec_hash": "3ca556deca1872c6a032da035e7b0032b9e28f7240b0bbb54e37e1022753b645",
+      "dependency_notes": "Prerequisites: QA-0104, RIE-036. Retests need the same baseline, a distinct version and new authorization. Compare each finding and preserve unverified outcomes.",
+      "disposition": "ready",
+      "reason": "Retests need the same baseline, a distinct version and new authorization. Compare each finding and preserve unverified outcomes.",
+      "artifacts": [
+        "lib/phase-eh-service.mjs",
+        "lib/competitive-retest.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "RIE-037 scoped Retest report"
+        ],
+        "AC2": [
+          "Before/after evidence and status; original PDF preserved"
+        ]
+      }
+    },
+    "RIE-038": {
+      "spec_hash": "9206fc1f3696dac17d317c0f32d9ac3965ff419cfb70c8bdfc7f3f1181fb354b",
+      "dependency_notes": "Prerequisites: QA-0104, RIE-033. Reuse approved package hashes and publication intent. Validate concurrent rename and crash recovery.",
+      "disposition": "ready",
+      "reason": "Reuse approved package hashes and publication intent. Validate concurrent rename and crash recovery.",
+      "artifacts": [
+        "lib/qbe-delivery.cjs",
+        "lib/phase-eh-service.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "RIE-038 scoped Delivery idempotency"
+        ],
+        "AC2": [
+          "One package per revision; retry no duplicate notification; no automatic send in design"
+        ]
+      }
+    },
+    "RIE-040": {
+      "spec_hash": "809d41259536c32cb0a99f4c2e11904ec75736adbb804e0b924ecfd257eee8d2",
+      "dependency_notes": "Prerequisites: QA-0104, RIE-028. Benchmark report generation and rendering separately with measured input and output sizes.",
+      "disposition": "ready",
+      "reason": "Benchmark report generation and rendering separately with measured input and output sizes.",
+      "artifacts": [
+        "dashboard/premium-report.mjs",
+        "tests/phase-eh-browser.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "RIE-040 scoped Benchmark"
+        ],
+        "AC2": [
+          "Golden corpus 0/1/10/50 findings, long URLs, missing evidence, mixed languages"
+        ]
+      }
+    }
+  }
+}

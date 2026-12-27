@@ -1,0 +1,21 @@
+{
+  "targetName": "client-staging-example",
+  "environment": "staging",
+  "maxLatencyMs": 500,
+  "checks": [
+    {
+      "name": "health-ok",
+      "method": "GET",
+      "path": "/health",
+      "expectedStatus": 200,
+      "requiredKeys": ["status"],
+      "expectedHeaders": { "content-type": "application/json" }
+    },
+    {
+      "name": "unknown-route-404",
+      "method": "GET",
+      "path": "/__qa_probe_not_found__",
+      "expectedStatus": 404
+    }
+  ]
+}

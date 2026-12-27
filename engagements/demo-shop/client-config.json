@@ -1,0 +1,16 @@
+{
+  "slug": "demo-shop",
+  "name": "Demo Shop",
+  "createdAt": "2026-12-20T23:07:44.892Z",
+  "mode": "readonly",
+  "baseUrl": "https://fakestoreapi.com",
+  "healthPath": "",
+  "checks": {
+    "product": "/products/1",
+    "list": "/products?limit=3",
+    "notFound": "/products/99999999"
+  },
+  "gates": {
+    "failOnMissingHeaders": false
+  }
+}

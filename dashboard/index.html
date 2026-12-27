@@ -1,0 +1,209 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QA Workstation Dashboard v2</title><style>:root{--bg:#0b1020;--panel:#121931;--panel2:#0f162b;--border:#253055;--text:#e6ecff;--muted:#93a4d0;--ok:#22c55e;--warn:#f59e0b;--fail:#ef4444;--accent:#3b82f6}*{box-sizing:border-box;font-family:Inter,system-ui,"Segoe UI",sans-serif}body{margin:0;background:var(--bg);color:var(--text)}header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--border);background:#0e1428;position:sticky;top:0;z-index:10}header h1{margin:0;font-size:17px}.actions,.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs{margin:12px 0}button{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:8px 12px;font-weight:600;cursor:pointer;font-size:13px}button.secondary{background:#1e294a;border:1px solid var(--border);color:var(--text)}button.tab{background:transparent;border:1px solid var(--border);color:var(--muted)}button.tab.active{background:var(--accent);border-color:var(--accent);color:#fff}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:1400px;margin:16px auto 0;padding:0 20px}.kpi,.card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px}.kpi .k{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}.kpi .v{font-size:22px;font-weight:800;margin-top:4px}main{display:grid;grid-template-columns:300px 1fr;gap:16px;padding:16px 20px;max-width:1400px;margin:0 auto}.client-item{padding:10px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;cursor:pointer;background:var(--panel2)}.client-item.active{border-color:var(--accent);background:#172244}.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}.b-go{background:rgba(34,197,94,.2);color:var(--ok)}.b-warn{background:rgba(245,158,11,.2);color:var(--warn)}.b-fail{background:rgba(239,68,68,.2);color:var(--fail)}.b-none{background:rgba(147,164,208,.2);color:var(--muted)}input{width:100%;padding:8px;margin-bottom:8px;border-radius:8px;border:1px solid var(--border);background:#0b1020;color:var(--text)}table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--border);vertical-align:top}pre{background:#070b17;border:1px solid var(--border);border-radius:10px;padding:12px;max-height:260px;overflow:auto;font-size:12px;white-space:pre-wrap;margin:0}img.baseline{width:100%;max-height:320px;object-fit:contain;border:1px solid var(--border);border-radius:10px;background:#070b17}.row-between{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.muted{color:var(--muted);font-size:12.5px}@media(max-width:900px){main{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}}</style></head><body><header><h1>QA Workstation Dashboard <span style="color:var(--muted);font-weight:400;font-size:13px">v2 local</span></h1><div class="actions"><button onclick="runStream('/api/run/verify')">Run Verify (11 Gates)</button><button class="secondary" onclick="copyLog()">Copy Output</button><button class="secondary" onclick="refreshClients()">Refresh</button></div></header><section class="card" style="max-width:1360px;margin:16px auto;padding:14px" aria-label="Product quality gates">
+<div class="row-between"><h2 style="margin:0">Product quality gates</h2><button class="secondary" id="refresh-product-gates" type="button">Refresh gates</button></div>
+<p id="product-gate-status" role="status">NO_GO — checking evidence</p>
+<p class="muted">Local quality checks only. Release authorization remains separate.</p>
+</section>
+<script>
+async function refreshProductGates(){
+ const el=document.getElementById('product-gate-status');
+ el.textContent='NO_GO — checking evidence';
+ try{
+  const response=await fetch('/api/product-gates',{cache:'no-store'});
+  if(!response.ok)throw Error('unavailable');
+  const result=await response.json();
+  el.textContent=result.localDecision==='GO'&&result.status==='VERIFIED_LOCAL'
+   ?'GO — local mandatory gates verified ('+result.suites+' suites)'
+   :'NO_GO — '+(result.reason||'incomplete evidence');
+ }catch{el.textContent='NO_GO — evidence unavailable';}
+}
+document.getElementById('refresh-product-gates').addEventListener('click',refreshProductGates);
+refreshProductGates();
+</script>
+<section class="kpis"><div class="kpi"><div class="k">Active Clients</div><div class="v" id="kpiClients">0</div></div><div class="kpi"><div class="k">Open Blockers</div><div class="v" id="kpiBlockers" style="color:var(--fail)">0</div></div><div class="kpi"><div class="k">Open Conditions</div><div class="v" id="kpiConditions" style="color:var(--warn)">0</div></div><div class="kpi"><div class="k">Selected Status</div><div class="v" id="kpiDecision" style="font-size:16px">-</div></div></section><main><aside><div class="card" style="margin-bottom:12px"><h3 style="margin:0 0 10px">Clients</h3><div id="clientList">Loading...</div></div><div class="card"><h3 style="margin:0 0 10px">New Client</h3><input id="newSlug" placeholder="slug (e.g. acme-shop)"><input id="newName" placeholder="Name (e.g. Acme Shop)"><input id="newUrl" placeholder="https://example.com"><button style="width:100%" onclick="createClient()">Create Client</button></div></aside><section><div class="card" id="detailCard" style="margin-bottom:12px"><div class="muted">Select a client on the left or click Run Verify.</div></div><div class="card"><div class="row-between" style="margin-bottom:8px"><h3 style="margin:0">Live Output</h3><button class="secondary" onclick="copyLog()">Copy Output</button></div><pre id="consoleLog">Ready.</pre></div></section></main><script>const esc=v=>String(v??'-').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');let clients=[],selected=null,activeTab='summary',bugsCache={};const logEl=document.getElementById('consoleLog');const appendLog=t=>{logEl.textContent+=(logEl.textContent==='Ready.'?'':'\n')+t;logEl.scrollTop=logEl.scrollHeight};const clearLog=()=>{logEl.textContent=''};const badgeClass=d=>d==='GO'?'b-go':d==='NO-GO'?'b-fail':d&&d.includes('COND')?'b-warn':'b-none';async function copyText(t,l){await navigator.clipboard.writeText(t||'');appendLog('[Copied '+(l||'text')+']')}async function copyLog(){await copyText(logEl.textContent||'','output')}function runStream(u){clearLog();appendLog('Running '+u+' ...');const es=new EventSource(u);es.addEventListener('log',e=>appendLog(String(JSON.parse(e.data)).replace(/\r?\n$/,'')));es.addEventListener('done',async e=>{appendLog('--- EXIT='+JSON.parse(e.data).exitCode+' ---');es.close();await refreshClients()});es.onerror=()=>{es.close();appendLog('[Stream closed]')}}async function exportClient(s){const r=await fetch('/api/clients/'+encodeURIComponent(s)+'/export',{method:'POST'});if(!r.ok){appendLog('EXPORT BLOCKED ('+r.status+')');return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([await r.text()],{type:'text/html;charset=utf-8'}));a.download='QA-Audit-Report-'+s+'.html';a.click()}async function loadBugs(s){const r=await fetch('/api/clients/'+encodeURIComponent(s)+'/bugs');bugsCache[s]=(await r.json().catch(()=>({bugs:[]}))).bugs||[];renderDetail()}async function refreshClients(){clients=(await (await fetch('/api/clients')).json()).clients||[];if(!selected&&clients.length)selected=clients[0].slug;document.getElementById('kpiClients').textContent=clients.length;document.getElementById('kpiBlockers').textContent=clients.reduce((a,c)=>a+(c.blockers||0),0);document.getElementById('kpiConditions').textContent=clients.reduce((a,c)=>a+(c.conditions||0),0);const cur=clients.find(c=>c.slug===selected);document.getElementById('kpiDecision').textContent=cur?cur.decision:'-';document.getElementById('clientList').innerHTML=clients.length?clients.map(c=>`<div class="client-item ${c.slug===selected?'active':''}" onclick="selected='${esc(c.slug)}';activeTab='summary';refreshClients()"><div class="row-between"><strong>${esc(c.name)}</strong><span class="badge ${badgeClass(c.decision)}">${esc(c.decision)}</span></div><div class="muted">${esc(c.baseUrl||'')}</div></div>`).join(''):'<div class="muted">No clients yet.</div>';renderDetail()}function renderDetail(){const el=document.getElementById('detailCard'),c=clients.find(x=>x.slug===selected);if(!c){el.innerHTML='<div class="muted">Select a client.</div>';return}let h=`<div class="row-between"><div><h2 style="margin:0">${esc(c.name)} <span class="badge ${badgeClass(c.decision)}">${esc(c.decision)}</span></h2><div class="muted">${esc(c.baseUrl)}</div></div><div class="actions"><button onclick="runStream('/api/run/audit/${esc(c.slug)}')">Run Audit</button><button class="secondary" onclick="runStream('/api/run/baseline/${esc(c.slug)}')">Init Baseline</button><button class="secondary" onclick="window.open('/report?slug=${encodeURIComponent(selected)}','_blank')">Open Report</button><button class="secondary" onclick="exportClient('${esc(c.slug)}')">Export HTML</button></div></div><div class="tabs"><button class="tab ${activeTab==='summary'?'active':''}" onclick="activeTab='summary';renderDetail()">Summary (${c.rows.length})</button><button class="tab ${activeTab==='bugs'?'active':''}" onclick="activeTab='bugs';loadBugs('${esc(c.slug)}')">Bug Ledger (${(c.blockers||0)+(c.conditions||0)})</button><button class="tab ${activeTab==='visual'?'active':''}" onclick="activeTab='visual';renderDetail()">Visual</button></div>`;if(activeTab==='summary')h+=c.rows.length?`<table><thead><tr><th>Check</th><th>Status</th><th>Severity</th><th>Observation</th></tr></thead><tbody>${c.rows.map(r=>`<tr><td><b>${esc(r.id||r.name)}</b></td><td>${esc(r.status)}</td><td>${esc(r.severity||r.level||'-')}</td><td>${esc(r.observation||r.details||'')}</td></tr>`).join('')}</tbody></table>`:'<div class="muted">NO DATA</div>';else if(activeTab==='bugs'){const b=bugsCache[c.slug]||[];h+=b.length?`<table><thead><tr><th>ID</th><th>Severity</th><th>Status</th><th>Observation</th><th>Action</th></tr></thead><tbody>${b.map(x=>`<tr><td><b>${esc(x.id)}</b></td><td>${esc(x.severity)}</td><td>${esc(x.status)}</td><td>${esc(x.observation)}</td><td><button class="secondary" onclick="copyText('${esc(x.retestCmd).replaceAll('\\','\\\\')}','retest')">Copy Retest</button></td></tr>`).join('')}</tbody></table>`:'<div class="muted">No open bugs.</div>'}else h+=c.hasBaseline?`<img class="baseline" src="${esc(c.baselineUrl)}">`:'<div class="muted">No baseline yet.</div>';el.innerHTML=h}async function createClient(){const slug=document.getElementById('newSlug').value.trim(),name=document.getElementById('newName').value.trim(),baseUrl=document.getElementById('newUrl').value.trim();const r=await fetch('/api/run/intake',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({slug,name,baseUrl})});appendLog('INTAKE: '+JSON.stringify(await r.json()));if(r.ok){selected=slug;await refreshClients()}}refreshClients();</script>
+<!-- Phase 2/4 Control Panel: Test Plan, Manual QA & Portal Manifest -->
+<section id="qa-control-panel" style="margin:24px auto;max-width:1100px;padding:18px;border:1px solid #334155;border-radius:10px;background:#0f172a;color:#e2e8f0;font-family:system-ui,sans-serif;">
+  <h2 style="margin:0 0 12px;font-size:18px;">QA Control Plane — Test Plan, Manual QA &amp; Portal Manifest</h2>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px;">
+    <label>Client slug:
+      <input id="qacp-slug" placeholder="e.g. demo-shop" style="padding:6px 10px;border-radius:6px;border:1px solid #475569;background:#1e293b;color:#f8fafc;" />
+    </label>
+    <button type="button" onclick="qaLoadPlan()" style="padding:6px 12px;border-radius:6px;border:none;background:#2563eb;color:#fff;cursor:pointer;">Load Plan</button>
+    <button type="button" onclick="qaSavePlan()" style="padding:6px 12px;border-radius:6px;border:none;background:#16a34a;color:#fff;cursor:pointer;">Save Plan</button>
+    <button type="button" onclick="qaLoadManifest()" style="padding:6px 12px;border-radius:6px;border:none;background:#7c3aed;color:#fff;cursor:pointer;">Portal Manifest</button>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+    <div>
+      <div style="font-size:12px;color:#94a3b8;margin-bottom:4px;">Test Plan Checks (JSON array)</div>
+      <textarea id="qacp-plan" rows="7" style="width:100%;box-sizing:border-box;padding:8px;border-radius:6px;border:1px solid #475569;background:#020617;color:#e2e8f0;font-family:monospace;font-size:12px;">[]</textarea>
+    </div>
+    <div>
+      <div style="font-size:12px;color:#94a3b8;margin-bottom:4px;">Record Manual QA</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <input id="qacp-mqa-id" placeholder="Check ID (e.g. MQA-001)" style="padding:6px 10px;border-radius:6px;border:1px solid #475569;background:#1e293b;color:#f8fafc;" />
+        <select id="qacp-mqa-status" style="padding:6px 10px;border-radius:6px;border:1px solid #475569;background:#1e293b;color:#f8fafc;">
+          <option value="PASS">PASS</option>
+          <option value="FAIL">FAIL</option>
+          <option value="WARN">WARN</option>
+          <option value="BLOCKED">BLOCKED</option>
+        </select>
+        <input id="qacp-mqa-note" placeholder="Note / evidence reference" style="padding:6px 10px;border-radius:6px;border:1px solid #475569;background:#1e293b;color:#f8fafc;" />
+        <button type="button" onclick="qaSubmitManual()" style="padding:7px 12px;border-radius:6px;border:none;background:#ea580c;color:#fff;cursor:pointer;">Submit Manual QA</button>
+      </div>
+    </div>
+  </div>
+  <pre id="qacp-out" style="margin:12px 0 0;padding:10px;border-radius:6px;background:#020617;color:#cbd5e1;font-size:12px;overflow:auto;max-height:160px;">Ready.</pre>
+</section>
+<script>
+(function(){
+  const slugEl = () => document.getElementById('qacp-slug');
+  const outEl = () => document.getElementById('qacp-out');
+  const getSlug = () => (slugEl().value || '').trim();
+  const show = (obj) => { outEl().textContent = typeof obj === 'string' ? obj : JSON.stringify(obj, null, 2); };
+
+  window.qaLoadPlan = async () => {
+    const s = getSlug(); if (!s) return show('Enter a client slug first.');
+    const r = await fetch('/api/clients/' + encodeURIComponent(s) + '/plan');
+    const j = await r.json();
+    document.getElementById('qacp-plan').value = JSON.stringify(j.checks || [], null, 2);
+    show({ action: 'LOAD_PLAN', version: j.version || 0, count: (j.checks || []).length });
+  };
+  window.qaSavePlan = async () => {
+    const s = getSlug(); if (!s) return show('Enter a client slug first.');
+    try {
+      const checks = JSON.parse(document.getElementById('qacp-plan').value || '[]');
+      const r = await fetch('/api/clients/' + encodeURIComponent(s) + '/plan', {
+        method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ checks })
+      });
+      show(await r.json());
+    } catch (e) { show('Invalid JSON: ' + e.message); }
+  };
+  window.qaSubmitManual = async () => {
+    const s = getSlug(); if (!s) return show('Enter a client slug first.');
+    const id = (document.getElementById('qacp-mqa-id').value || '').trim();
+    const status = document.getElementById('qacp-mqa-status').value;
+    const note = (document.getElementById('qacp-mqa-note').value || '').trim();
+    if (!id) return show('Enter a Check ID.');
+    const r = await fetch('/api/clients/' + encodeURIComponent(s) + '/manual-qa', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, status, note })
+    });
+    show(await r.json());
+  };
+  window.qaLoadManifest = async () => {
+    const s = getSlug(); if (!s) return show('Enter a client slug first.');
+    const r = await fetch('/api/portal/' + encodeURIComponent(s) + '/manifest');
+    show(await r.json());
+  };
+})();
+</script>
+
+<section class="card" id="exploratory-panel" style="max-width:1100px;margin:24px auto">
+<h2>Guided Exploratory QA</h2><p class="muted">Operator-reported observations only. No execution authorization.</p>
+<label>Exploratory client <input id="expl-client" required></label>
+<label>Order ID <input id="expl-order" required></label>
+<label>Run ID <input id="expl-run" required></label>
+<div id="expl-form"></div><button id="expl-load" type="button">Load saved observations</button><label>Saved record ID <input id="expl-record-id"></label><label>PNG screenshot <input type="file" id="expl-png" accept="image/png"></label><button type="button" id="expl-upload">Upload screenshot</button><p id="expl-evidence-status" role="status"></p><pre id="expl-records" aria-live="polite"></pre><h3>Developer handoff — private drafts</h3><p>Failed observations only. Review redaction and evidence before sharing.</p><button type="button" id="handoff-json">Export JSON</button> <button type="button" id="handoff-csv">Export CSV</button> <button type="button" id="handoff-markdown">Export Markdown</button><p id="handoff-status" role="status"></p>
+</section>
+<style>#expl-form label{display:block;margin:10px 0}#expl-form textarea,#expl-form select{display:block;width:100%;padding:8px;background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:6px}#expl-form label[hidden]{display:none}</style>
+<script type="module">
+import {mountExploratoryForm} from '/modules/competitive-exploratory-form.mjs';
+const get=id=>document.getElementById(id);
+function endpoint(){
+ const values=['expl-client','expl-order','expl-run'].map(id=>get(id).value.trim());
+ if(values.some(v=>!v||v.length>128||!/^[a-zA-Z0-9_-]+$/.test(v)))throw Error('Invalid scope');
+ return '/api/clients/'+encodeURIComponent(values[0])+'/exploratory?'+new URLSearchParams({orderId:values[1],runId:values[2]});
+}
+async function load(url){
+ const r=await fetch(url);if(!r.ok)throw Error('Load failed');
+ const data=await r.json();get('expl-records').textContent=JSON.stringify(data.records,null,2);
+}
+mountExploratoryForm(get('expl-form'),{save:async record=>{
+ const url=endpoint();
+ const r=await fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(record)});
+ if(!r.ok)throw Error('Save failed');
+ try{await load(url)}catch{get('expl-records').textContent='Saved; reload observations to view.';}
+}});
+get('expl-upload').addEventListener('click',async()=>{
+ const button=get('expl-upload'),status=get('expl-evidence-status');
+ button.disabled=true;
+ try{
+ const recordId=get('expl-record-id').value.trim(),file=get('expl-png').files[0];
+ if(!/^[a-f0-9-]{36}$/.test(recordId)||!file||file.type!=='image/png'||file.size>5*1024*1024)throw Error('Select a saved record and PNG up to 5 MB');
+ const url=endpoint()+'&recordId='+encodeURIComponent(recordId);
+ const r=await fetch(url,{method:'POST',headers:{'content-type':'image/png'},body:file});
+ if(!r.ok)throw Error('Upload rejected ('+r.status+')');
+ const meta=await r.json();status.textContent='Saved evidence '+meta.id+' SHA256 '+meta.sha256;
+ }catch(e){status.textContent=e.message;}finally{button.disabled=false;}
+});
+for(const format of ['json','csv','markdown'])get('handoff-'+format).addEventListener('click',async()=>{
+ const status=get('handoff-status');
+ try{
+ const url=endpoint();const response=await fetch(url+'&handoff='+format);
+ if(!response.ok)throw Error('Export rejected ('+response.status+')');
+ const blob=await response.blob();if(endpoint()!==url)throw Error('Scope changed');
+ const objectUrl=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=objectUrl;a.download='developer-handoff.'+(format==='markdown'?'md':format);a.click();setTimeout(()=>URL.revokeObjectURL(objectUrl),1000);
+ status.textContent='Private draft exported; review before sharing.';
+ }catch(e){status.textContent=e.message;}
+});
+get('expl-load').addEventListener('click',async()=>{try{await load(endpoint())}catch{get('expl-records').textContent='Unable to load observations.';}});
+for(const id of ['expl-client','expl-order','expl-run'])get(id).addEventListener('input',()=>{get('expl-records').textContent='';});
+</script>
+<section class="card" id="retest-panel" style="max-width:1100px;margin:24px auto">
+<h2>Retest revision comparison</h2><label>Client <input id="retest-client"></label><label>Order <input id="retest-order"></label><label>Baseline revision <input id="retest-baseline"></label><label>Current revision <input id="retest-current"></label><button id="retest-compare" type="button">Compare revisions</button><label>Filter <select id="retest-filter"><option value="">All</option><option>fixed</option><option>recurring</option><option>new</option><option>untested</option><option>unconfirmed-new</option><option>passed</option></select></label><p id="retest-status" role="status"></p><table><thead><tr><th>Case</th><th>Browser</th><th>Before</th><th>After</th><th>State</th></tr></thead><tbody id="retest-rows"></tbody></table>
+</section>
+<script type="module">
+const el=id=>document.getElementById('retest-'+id);
+let rows=[],generation=0;
+const fields=['client','order','baseline','current'];
+function render(){el('rows').replaceChildren();for(const r of rows.filter(r=>!el('filter').value||r.state===el('filter').value)){const tr=document.createElement('tr');for(const k of ['caseId','browser','before','after','state']){const td=document.createElement('td');td.textContent=r[k];tr.append(td);}el('rows').append(tr);}}
+for(const k of fields)el(k).addEventListener('input',()=>{generation++;rows=[];render();el('status').textContent='';});
+el('filter').addEventListener('change',render);
+el('compare').addEventListener('click',async()=>{const token=++generation;rows=[];render();try{const [client,orderId,baseline,current]=fields.map(k=>el(k).value.trim());if(![client,orderId,baseline,current].every(v=>/^[a-zA-Z0-9_-]{1,100}$/.test(v)))throw Error('Invalid scope');const r=await fetch('/api/clients/'+client+'/retest?'+new URLSearchParams({orderId,baseline,current}));if(!r.ok)throw Error('Comparison unavailable');const data=await r.json();if(token!==generation)return;rows=data.rows;render();el('status').textContent=rows.length+' compared cases';}catch(e){if(token===generation)el('status').textContent=e.message;}});
+</script>
+<section class="card" id="onboarding-panel" style="max-width:1100px;margin:24px auto">
+<h2>Automatic Client Onboarding — private draft</h2><p>No network discovery or execution is authorized by intake.</p>
+<label>Client <input id="onb-client"></label><label>Order <input id="onb-order"></label><label>URL <input id="onb-url" type="url"></label><label>Locale <input id="onb-locale"></label><label>Currency <input id="onb-currency"></label><label>Checkout stop <input id="onb-stop"></label><label>Optional JSON import <input id="onb-file" type="file" accept=".json,application/json"></label><button id="onb-save" type="button">Save onboarding draft</button><button id="onb-discover" type="button">Discover local fixture and save</button><button id="onb-load" type="button">Load onboarding drafts</button><label>Draft ID <input id="onb-review-id"></label><label>Review decision <select id="onb-review-decision"><option>reviewed</option><option>needs-information</option></select></label><label>Review note <textarea id="onb-review-note"></textarea></label><button id="onb-review" type="button">Save operator review</button><h3>Exception Desk — blocking decisions</h3><button id="onb-exceptions" type="button">Load exceptions for draft ID</button><label>Exception <select id="onb-exception-id"></select></label><label>Operator label <input id="onb-operator"></label><button id="onb-exception-save" type="button">Record decision (execution remains blocked)</button><p id="onb-status" role="status"></p><pre id="onb-output"></pre></section>
+<script type="module">
+const el=k=>document.getElementById('onb-'+k);let generation=0;
+const fields=['client','order','url','locale','currency','stop','file','review-id','review-decision','review-note'];
+for(const k of fields)el(k).addEventListener('input',()=>{generation++;el('output').textContent='';el('status').textContent='';});
+async function action(save,discover=false){
+ const token=++generation;el('output').textContent='';
+ try{
+ const tenantId=el('client').value.trim(),orderId=el('order').value.trim();
+ if(![tenantId,orderId].every(v=>/^[a-z0-9][a-z0-9_-]{0,63}$/.test(v)))throw Error('Invalid scope');
+ const url='/api/clients/'+tenantId+'/onboarding-drafts?'+new URLSearchParams({orderId});
+ let options={};
+ if(save){let input={tenantId,orderId,url:el('url').value.trim()};for(const [k,id] of [['locale','locale'],['currency','currency'],['checkoutStop','stop']])if(el(id).value.trim())input[k]=el(id).value.trim();
+ const file=el('file').files[0];if(file){if(file.size>50000)throw Error('Import too large');input=JSON.parse(await file.text());}
+ if(token!==generation)return;
+ options={method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(input)};}
+ const r=await fetch(url+(discover?'&discover=1':''),options);if(!r.ok)throw Error('Draft request rejected ('+r.status+')');const data=await r.json();if(token!==generation)return;
+ el('output').textContent=JSON.stringify(data,null,2);el('status').textContent=save?'Draft saved — execution blocked':'Drafts loaded';
+ }catch(e){if(token===generation)el('status').textContent=e.message;}
+}
+el('review').onclick=async()=>{const token=++generation;try{
+ const tenantId=el('client').value.trim(),orderId=el('order').value.trim(),reviewId=el('review-id').value.trim();
+ if(![tenantId,orderId].every(v=>/^[a-z0-9][a-z0-9_-]{0,63}$/.test(v)))throw Error('Invalid scope');
+ const r=await fetch('/api/clients/'+tenantId+'/onboarding-drafts?'+new URLSearchParams({orderId,reviewId}),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({decision:el('review-decision').value,note:el('review-note').value})});
+ if(!r.ok)throw Error('Review rejected ('+r.status+')');const data=await r.json();if(token!==generation)return;
+ el('output').textContent=JSON.stringify(data,null,2);el('status').textContent='Review saved — execution blocked';
+ }catch(e){if(token===generation)el('status').textContent=e.message;}};
+let desk=null;
+for(const k of ['client','order','review-id'])el(k).addEventListener('input',()=>{desk=null;el('exception-id').replaceChildren();});
+async function exceptions(save){
+ const token=++generation;
+ try{
+ const tenantId=el('client').value.trim(),orderId=el('order').value.trim(),exceptionDraft=el('review-id').value.trim();
+ if(![tenantId,orderId].every(v=>/^[a-z0-9][a-z0-9_-]{0,63}$/.test(v)))throw Error('Invalid scope');
+ const url='/api/clients/'+tenantId+'/onboarding-drafts?'+new URLSearchParams({orderId,exceptionDraft});
+ if(save){if(!desk)throw Error('Load exceptions first');const r=await fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({exceptionId:el('exception-id').value,revision:desk.revision,decision:el('review-decision').value,note:el('review-note').value,operator:el('operator').value.trim()})});if(!r.ok)throw Error('Decision rejected');}
+ const r=await fetch(url);if(!r.ok)throw Error('Exception desk unavailable');const data=await r.json();if(token!==generation)return;
+ desk=data;el('exception-id').replaceChildren(...data.items.map(item=>{const o=document.createElement('option');o.value=item.id;o.textContent=item.kind+' — '+item.subject;return o;}));
+ el('output').textContent=JSON.stringify(data,null,2);el('status').textContent=save?'Decision saved — execution blocked':data.items.length+' blocking exceptions';
+ }catch(e){if(token===generation)el('status').textContent=e.message;}
+}
+el('exceptions').onclick=()=>exceptions(false);el('exception-save').onclick=()=>exceptions(true);
+el('discover').onclick=()=>action(true,true);el('save').onclick=()=>action(true);el('load').onclick=()=>action(false);
+</script>
+</body></html>

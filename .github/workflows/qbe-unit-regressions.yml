@@ -1,0 +1,30 @@
+name: QA Business Engine unit regressions
+on:
+  push:
+    branches: [implementation/qa-business-engine]
+  pull_request:
+    branches: [main, implementation/qa-business-engine]
+permissions:
+  contents: read
+jobs:
+  unit-regressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Privacy gate
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then
+            BASE=$(git hash-object -t tree /dev/null)
+          fi
+          node scripts/qbe-pre-commit.cjs --ci "$BASE" HEAD
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: node --test tests/*.test.mjs tests/qbe-*.test.cjs

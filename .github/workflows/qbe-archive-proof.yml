@@ -1,0 +1,27 @@
+name: QBE archive proof
+on:
+  push:
+    branches: [implementation/qa-business-engine]
+    paths: ['.github/workflows/qbe-archive-proof.yml']
+permissions:
+  contents: read
+jobs:
+  archive-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch one archive index response
+        env:
+          QBE_ARCHIVE_TERMS_REVIEWED: 'yes'
+        run: |
+          node scripts/qbe-archive-import.cjs "$RUNNER_TEMP/archive.sqlite" CC-MAIN-2025-30
+          node -e 'const s=require("./lib/qbe-store.cjs").openStore(process.argv[1]);try{const n=s.archiveCount();console.log("Persisted after reopen:",n);if(n<1)process.exitCode=1;}finally{s.close()}' "$RUNNER_TEMP/archive.sqlite"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-domain-archive-proof
+          path: ${{ runner.temp }}/archive.sqlite
+          retention-days: 1

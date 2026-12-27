@@ -1,0 +1,1 @@
+export const buildPortalView=(slug,c,bugs=[])=>({slug,generatedAt:new Date().toISOString(),decision:c?.policyDecision||"NO DATA / BLOCKED",summary:{totalBugs:bugs.length,blockers:bugs.filter(b=>b.severity==="BLOCKER"||b.status==="FAIL").length,conditions:bugs.filter(b=>b.severity==="CONDITION"||b.status==="WARN").length},bugs});

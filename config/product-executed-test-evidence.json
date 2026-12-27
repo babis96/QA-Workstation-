@@ -1,0 +1,694 @@
+{
+  "version": 1,
+  "scope": "Local test evidence for selected parts of requirements. Original acceptance remains open.",
+  "rows": [
+    {
+      "id": "QBE-005",
+      "deliverable": "Implement zero-spend budget guard and capacity limits",
+      "artifact": "lib/fixture-batch-budget.mjs",
+      "symbol": "withFixtureBatchBudget",
+      "caller": {
+        "path": "lib/qbe-reserved-runner.mjs",
+        "line": 79
+      },
+      "test": {
+        "path": "tests/ecja-batches.test.mjs",
+        "line": 23,
+        "name": "batch budget is scoped and shared by guarded browser contexts"
+      },
+      "scope": "Local batch request and capacity limits"
+    },
+    {
+      "id": "QBE-070",
+      "deliverable": "Crash recovery and backup/restore drills",
+      "artifact": "lib/qbe-sqlite-recovery.cjs",
+      "symbol": "restoreInstance",
+      "caller": {
+        "path": "lib/qbe-recovery-drill.cjs",
+        "line": 93
+      },
+      "test": {
+        "path": "tests/sqlite-recovery.test.mjs",
+        "line": 24,
+        "name": "instance backup and migrated restore verify hash and exact tenant set without overwriting"
+      },
+      "scope": "Local backup and restore with hash and tenant checks"
+    },
+    {
+      "id": "APQA-005",
+      "deliverable": "Read-only egress",
+      "artifact": "lib/fixture-resource-grants.mjs",
+      "symbol": "createFixtureResourceAdmission",
+      "caller": {
+        "path": "lib/phase-eh-service.mjs",
+        "line": 136
+      },
+      "test": {
+        "path": "tests/fixture-resource-grants.test.mjs",
+        "line": 21,
+        "name": "exact resource grants bind purpose, method, origin, attempts and durable scope"
+      },
+      "scope": "Exact local request grants"
+    },
+    {
+      "id": "APQA-007",
+      "deliverable": "Browser isolation",
+      "artifact": "lib/qbe-execution-gateway.mjs",
+      "symbol": "installFixtureBrowserGuard",
+      "caller": {
+        "path": "lib/qbe-reserved-runner.mjs",
+        "line": 80
+      },
+      "test": {
+        "path": "tests/shared-browser-budget.test.mjs",
+        "line": 18,
+        "name": "request and byte budgets are shared across browser contexts"
+      },
+      "scope": "Guarded browser contexts"
+    },
+    {
+      "id": "APQA-014",
+      "deliverable": "Traffic governor",
+      "artifact": "lib/fixture-batch-budget.mjs",
+      "symbol": "withFixtureBatchBudget",
+      "caller": {
+        "path": "lib/qbe-reserved-runner.mjs",
+        "line": 79
+      },
+      "test": {
+        "path": "tests/ecja-batches.test.mjs",
+        "line": 23,
+        "name": "batch budget is scoped and shared by guarded browser contexts"
+      },
+      "scope": "Shared local request budget"
+    },
+    {
+      "id": "APQA-015",
+      "deliverable": "Privacy and telemetry",
+      "artifact": "lib/phase-privacy.mjs",
+      "symbol": "scrub",
+      "caller": {
+        "path": "dashboard.mjs",
+        "line": 290
+      },
+      "test": {
+        "path": "tests/privacy-boundary.test.mjs",
+        "line": 12,
+        "name": "nested header names, encoded keys, personal data and unknown URL parameters are removed"
+      },
+      "scope": "Structured privacy redaction"
+    },
+    {
+      "id": "QBE-069",
+      "deliverable": "Adversarial privacy, cross-tenant and SSRF tests",
+      "artifact": "lib/qbe-execution-gateway.mjs",
+      "symbol": "installFixtureBrowserGuard",
+      "caller": {
+        "path": "lib/qbe-reserved-runner.mjs",
+        "line": 80
+      },
+      "test": {
+        "path": "tests/shared-browser-budget.test.mjs",
+        "line": 27,
+        "name": "revocation and elapsed time block requests before fetch"
+      },
+      "scope": "Local guard revocation and timing"
+    },
+    {
+      "id": "QBE-069",
+      "deliverable": "Adversarial privacy, cross-tenant and SSRF tests",
+      "artifact": "lib/phase-privacy.mjs",
+      "symbol": "scrub",
+      "caller": {
+        "path": "dashboard.mjs",
+        "line": 290
+      },
+      "test": {
+        "path": "tests/privacy-boundary.test.mjs",
+        "line": 12,
+        "name": "nested header names, encoded keys, personal data and unknown URL parameters are removed"
+      },
+      "scope": "Nested privacy canaries"
+    },
+    {
+      "id": "UEA-037",
+      "deliverable": "Resource budget",
+      "artifact": "lib/fixture-batch-budget.mjs",
+      "symbol": "withFixtureBatchBudget",
+      "caller": {
+        "path": "lib/qbe-reserved-runner.mjs",
+        "line": 79
+      },
+      "test": {
+        "path": "tests/ecja-batches.test.mjs",
+        "line": 23,
+        "name": "batch budget is scoped and shared by guarded browser contexts"
+      },
+      "scope": "Local shared resource budget"
+    },
+    {
+      "id": "APQA-004",
+      "deliverable": "Prepayment eligibility",
+      "artifact": "lib/qbe-onboarding.cjs",
+      "symbol": "prepareOnboarding",
+      "caller": {
+        "path": "lib/phase-eh-service.mjs",
+        "line": 158
+      },
+      "test": {
+        "path": "tests/phase-eh.test.mjs",
+        "line": 264,
+        "name": "H-01 onboarding validates scope and keeps live execution disabled"
+      },
+      "scope": "Local onboarding eligibility"
+    },
+    {
+      "id": "ECJA-005",
+      "deliverable": "Preflight",
+      "artifact": "lib/qbe-onboarding.cjs",
+      "symbol": "prepareOnboarding",
+      "caller": {
+        "path": "lib/phase-eh-service.mjs",
+        "line": 158
+      },
+      "test": {
+        "path": "tests/phase-eh.test.mjs",
+        "line": 264,
+        "name": "H-01 onboarding validates scope and keeps live execution disabled"
+      },
+      "scope": "Local preflight scope validation"
+    },
+    {
+      "id": "UEA-005",
+      "deliverable": "Fingerprint classifier",
+      "artifact": "lib/competitive-discovery.mjs",
+      "symbol": "detectPlatform",
+      "caller": {
+        "path": "lib/competitive-onboarding-store.mjs",
+        "line": 41
+      },
+      "test": {
+        "path": "tests/phase-eh.test.mjs",
+        "line": 83,
+        "name": "F-01 detect platform from observed signals and preserve ambiguity"
+      },
+      "scope": "Observed platform signals and ambiguity"
+    },
+    {
+      "id": "UEA-008",
+      "deliverable": "Page classifier",
+      "artifact": "lib/phase-eh-discovery.mjs",
+      "symbol": "discoverFixture",
+      "caller": {
+        "path": "lib/phase-eh-service.mjs",
+        "line": 137
+      },
+      "test": {
+        "path": "tests/phase-eh-browser.test.mjs",
+        "line": 77,
+        "name": "F-08 ten controlled storefronts are discovered without per-shop code changes"
+      },
+      "scope": "Local storefront discovery"
+    },
+    {
+      "id": "UEA-011",
+      "deliverable": "Locator generator",
+      "artifact": "lib/competitive-adapters.mjs",
+      "symbol": "browseSelectors",
+      "caller": {
+        "path": "scripts/discover-site.mjs",
+        "line": 150
+      },
+      "test": {
+        "path": "tests/phase-eh.test.mjs",
+        "line": 119,
+        "name": "F-04 selector alternatives are bounded and ambiguous candidates cannot authorize actions"
+      },
+      "scope": "Bounded selector alternatives"
+    },
+    {
+      "id": "UEA-014",
+      "deliverable": "Read-only discovery",
+      "artifact": "lib/phase-eh-discovery.mjs",
+      "symbol": "discoverFixture",
+      "caller": {
+        "path": "lib/phase-eh-service.mjs",
+        "line": 137
+      },
+      "test": {
+        "path": "tests/phase-eh-browser.test.mjs",
+        "line": 77,
+        "name": "F-08 ten controlled storefronts are discovered without per-shop code changes"
+      },
+      "scope": "Read-only fixture discovery"
+    },
+    {
+      "id": "UEA-019",
+      "deliverable": "Money oracle",
+      "artifact": "lib/competitive-finance.mjs",
+      "symbol": "financialOracle",
+      "caller": {
+        "path": "scripts/competitive-financial-runner.mjs",
+        "line": 13
+      },
+      "test": {
+        "path": "tests/phase-eh.test.mjs",
+        "line": 177,
+        "name": "G-01 quantities and integer minor units preserve totals"
+      },
+      "scope": "Integer monetary quantities"
+    },
+    {
+      "id": "QBE-051",
+      "deliverable": "Financial oracle using integer cents and approved rules",
+      "artifact": "lib/competitive-finance.mjs",
+      "symbol": "financialOracle",
+      "caller": {
+        "path": "scripts/competitive-financial-runner.mjs",
+        "line": 13
+      },
+      "test": {
+        "path": "tests/phase-eh.test.mjs",
+        "line": 190,
+        "name": "G-03 tax rounding and shipping tax use explicit policies"
+      },
+      "scope": "Explicit tax and rounding policies"
+    },
+    {
+      "id": "QBE-051",
+      "deliverable": "Financial oracle using integer cents and approved rules",
+      "artifact": "lib/competitive-finance.mjs",
+      "symbol": "financialOracle",
+      "caller": {
+        "path": "scripts/competitive-financial-runner.mjs",
+        "line": 13
+      },
+      "test": {
+        "path": "tests/phase-eh.test.mjs",
+        "line": 177,
+        "name": "G-01 quantities and integer minor units preserve totals"
+      },
+      "scope": "Integer monetary quantities"
+    },
+    {
+      "id": "QBE-052",
+      "deliverable": "Cross-browser matrix and reproducibility checks",
+      "artifact": "lib/fixture-viewports.mjs",
+      "symbol": "fixtureViewports",
+      "caller": {
+        "path": "lib/phase-eh-service.mjs",
+        "line": 107
+      },
+      "test": {
+        "path": "tests/fixture-viewports.test.mjs",
+        "line": 15,
+        "name": "viewport dimensions are bounded and uniquely identified"
+      },
+      "scope": "Bounded viewport definitions"
+    },
+    {
+      "id": "RIE-005",
+      "deliverable": "Evidence registry",
+      "artifact": "lib/scoped-evidence.mjs",
+      "symbol": "verifyFixtureCapture",
+      "caller": {
+        "path": "lib/phase-eh-service.mjs",
+        "line": 437
+      },
+      "test": {
+        "path": "tests/scoped-evidence.test.mjs",
+        "line": 18,
+        "name": "tampering with bytes, metadata or signature is rejected"
+      },
+      "scope": "Local capture provenance and tamper rejection"
+    },
+    {
+      "id": "ECJA-013",
+      "deliverable": "Evidence",
+      "artifact": "lib/scoped-evidence.mjs",
+      "symbol": "verifyFixtureCapture",
+      "caller": {
+        "path": "lib/phase-eh-service.mjs",
+        "line": 437
+      },
+      "test": {
+        "path": "tests/scoped-evidence.test.mjs",
+        "line": 9,
+        "name": "captures bind scope, revision, case, browser, viewport, finding and bytes"
+      },
+      "scope": "Capture scope and byte identity"
+    },
+    {
+      "id": "RIE-006",
+      "deliverable": "Redaction",
+      "artifact": "lib/phase-privacy.mjs",
+      "symbol": "scrub",
+      "caller": {
+        "path": "dashboard.mjs",
+        "line": 290
+      },
+      "test": {
+        "path": "tests/privacy-boundary.test.mjs",
+        "line": 12,
+        "name": "nested header names, encoded keys, personal data and unknown URL parameters are removed"
+      },
+      "scope": "Structured privacy redaction"
+    },
+    {
+      "id": "QBE-054",
+      "deliverable": "Evidence sanitization and finding confidence",
+      "artifact": "lib/phase-privacy.mjs",
+      "symbol": "cleanText",
+      "caller": {
+        "path": "lib/client-artifact-privacy.mjs",
+        "line": 55
+      },
+      "test": {
+        "path": "tests/privacy-boundary.test.mjs",
+        "line": 16,
+        "name": "text redacts tokens, credentials and private contact data"
+      },
+      "scope": "Text privacy redaction"
+    },
+    {
+      "id": "RIE-014",
+      "deliverable": "Financial details",
+      "artifact": "lib/competitive-finance.mjs",
+      "symbol": "financialOracle",
+      "caller": {
+        "path": "scripts/competitive-financial-runner.mjs",
+        "line": 13
+      },
+      "test": {
+        "path": "tests/phase-eh.test.mjs",
+        "line": 190,
+        "name": "G-03 tax rounding and shipping tax use explicit policies"
+      },
+      "scope": "Local financial calculation"
+    },
+    {
+      "id": "RIE-021",
+      "deliverable": "Report template",
+      "artifact": "dashboard/premium-report.mjs",
+      "symbol": "renderPremium",
+      "caller": {
+        "path": "dashboard.mjs",
+        "line": 294
+      },
+      "test": {
+        "path": "tests/premium-financial-report.test.mjs",
+        "line": 82,
+        "name": "bilingual printed reports preserve monetary units and the matching evidence image"
+      },
+      "scope": "Local report rendering"
+    },
+    {
+      "id": "ECJA-015",
+      "deliverable": "Report",
+      "artifact": "dashboard/premium-report.mjs",
+      "symbol": "renderPremium",
+      "caller": {
+        "path": "dashboard.mjs",
+        "line": 294
+      },
+      "test": {
+        "path": "tests/premium-financial-report.test.mjs",
+        "line": 82,
+        "name": "bilingual printed reports preserve monetary units and the matching evidence image"
+      },
+      "scope": "Bilingual report output"
+    },
+    {
+      "id": "RIE-023",
+      "deliverable": "Localization",
+      "artifact": "dashboard/premium-report.mjs",
+      "symbol": "renderPremium",
+      "caller": {
+        "path": "dashboard.mjs",
+        "line": 294
+      },
+      "test": {
+        "path": "tests/premium-financial-report.test.mjs",
+        "line": 148,
+        "name": "bilingual report variants retain evidence and monetary states in physical PDFs"
+      },
+      "scope": "Bilingual report variants"
+    },
+    {
+      "id": "RIE-026",
+      "deliverable": "PDF rendering",
+      "artifact": "dashboard/premium-report.mjs",
+      "symbol": "renderPremium",
+      "caller": {
+        "path": "dashboard.mjs",
+        "line": 294
+      },
+      "test": {
+        "path": "tests/premium-financial-report.test.mjs",
+        "line": 148,
+        "name": "bilingual report variants retain evidence and monetary states in physical PDFs"
+      },
+      "scope": "Physical PDF report output"
+    },
+    {
+      "id": "RIE-027",
+      "deliverable": "Visual QA",
+      "artifact": "dashboard/premium-report.mjs",
+      "symbol": "renderPremium",
+      "caller": {
+        "path": "dashboard.mjs",
+        "line": 294
+      },
+      "test": {
+        "path": "tests/premium-financial-report.test.mjs",
+        "line": 148,
+        "name": "bilingual report variants retain evidence and monetary states in physical PDFs"
+      },
+      "scope": "Physical PDF rendering checks"
+    },
+    {
+      "id": "RIE-032",
+      "deliverable": "Atomic export",
+      "artifact": "lib/qbe-delivery.cjs",
+      "symbol": "inspectPackage",
+      "caller": {
+        "path": "lib/phase-eh-service.mjs",
+        "line": 510
+      },
+      "test": {
+        "path": "tests/publication-recovery.test.mjs",
+        "line": 88,
+        "name": "parallel publication has one winner and recovery rejects tampered or ambiguous folders"
+      },
+      "scope": "Publication recovery and integrity"
+    },
+    {
+      "id": "QBE-055",
+      "deliverable": "Reuse atomic client-report exporter and SHA-256 receipt",
+      "artifact": "lib/qbe-delivery.cjs",
+      "symbol": "inspectPackage",
+      "caller": {
+        "path": "lib/phase-eh-service.mjs",
+        "line": 510
+      },
+      "test": {
+        "path": "tests/publication-recovery.test.mjs",
+        "line": 88,
+        "name": "parallel publication has one winner and recovery rejects tampered or ambiguous folders"
+      },
+      "scope": "Package integrity after concurrent publication"
+    },
+    {
+      "id": "RIE-033",
+      "deliverable": "Receipt v2",
+      "artifact": "lib/scoped-evidence.mjs",
+      "symbol": "verifyFixtureCapture",
+      "caller": {
+        "path": "lib/phase-eh-service.mjs",
+        "line": 437
+      },
+      "test": {
+        "path": "tests/scoped-evidence.test.mjs",
+        "line": 18,
+        "name": "tampering with bytes, metadata or signature is rejected"
+      },
+      "scope": "Capture identity and integrity"
+    },
+    {
+      "id": "RIE-036",
+      "deliverable": "Retest comparison",
+      "artifact": "lib/competitive-retest.mjs",
+      "symbol": "compareFixtureFindings",
+      "caller": {
+        "path": "lib/phase-eh-service.mjs",
+        "line": 604
+      },
+      "test": {
+        "path": "tests/fixture-retest-findings.test.mjs",
+        "line": 13,
+        "name": "retest classifies each resolved open and new finding in the same case"
+      },
+      "scope": "Local comparison of resolved, open and new findings"
+    },
+    {
+      "id": "ECJA-017",
+      "deliverable": "Retest",
+      "artifact": "lib/competitive-retest.mjs",
+      "symbol": "compareFixtureFindings",
+      "caller": {
+        "path": "lib/phase-eh-service.mjs",
+        "line": 604
+      },
+      "test": {
+        "path": "tests/fixture-retest-findings.test.mjs",
+        "line": 26,
+        "name": "retest marks unchanged missing or unrelated versions and observations unverified"
+      },
+      "scope": "Uncomparable local retests remain unverified"
+    },
+    {
+      "id": "QBE-058",
+      "deliverable": "Retest workflow with baseline comparison",
+      "artifact": "lib/competitive-retest.mjs",
+      "symbol": "compareFixtureFindings",
+      "caller": {
+        "path": "lib/phase-eh-service.mjs",
+        "line": 604
+      },
+      "test": {
+        "path": "tests/fixture-retest-findings.test.mjs",
+        "line": 13,
+        "name": "retest classifies each resolved open and new finding in the same case"
+      },
+      "scope": "Baseline comparison for local retests"
+    },
+    {
+      "id": "QBE-068",
+      "deliverable": "End-to-end local fake merchant, fake payment and fake inbox scenario",
+      "artifact": "lib/qbe-delivery.cjs",
+      "symbol": "inspectPackage",
+      "caller": {
+        "path": "lib/phase-eh-service.mjs",
+        "line": 510
+      },
+      "test": {
+        "path": "tests/phase-eh-browser.test.mjs",
+        "line": 321,
+        "name": "H-07 private delivery publishes atomically and completes 20 synthetic orders"
+      },
+      "scope": "Synthetic delivery package integrity"
+    },
+    {
+      "id": "QBE-010",
+      "deliverable": "Shopify/WooCommerce/PrestaShop detection with confidence",
+      "artifact": "lib/competitive-discovery.mjs",
+      "symbol": "detectPlatform",
+      "caller": {
+        "path": "lib/competitive-onboarding-store.mjs",
+        "line": 41
+      },
+      "test": {
+        "path": "tests/phase-eh.test.mjs",
+        "line": 83,
+        "name": "F-01 detect platform from observed signals and preserve ambiguity"
+      },
+      "scope": "Observed platform classification"
+    },
+    {
+      "id": "QBE-015",
+      "deliverable": "Permission and robots policy gate for any live automated access",
+      "artifact": "lib/fixture-resource-grants.mjs",
+      "symbol": "requireFixtureEnvironment",
+      "caller": {
+        "path": "lib/phase-eh-service.mjs",
+        "line": 127
+      },
+      "test": {
+        "path": "tests/fixture-resource-grants.test.mjs",
+        "line": 19,
+        "name": "exact resource grants bind purpose, method, origin, attempts and durable scope"
+      },
+      "scope": "Local permission boundary only"
+    },
+    {
+      "id": "QBE-016",
+      "deliverable": "Bounded public-page GET/HEAD adapter with stop on 401/403/429",
+      "artifact": "lib/fixture-resource-grants.mjs",
+      "symbol": "createFixtureResourceAdmission",
+      "caller": {
+        "path": "lib/phase-eh-service.mjs",
+        "line": 136
+      },
+      "test": {
+        "path": "tests/fixture-resource-grants.test.mjs",
+        "line": 21,
+        "name": "exact resource grants bind purpose, method, origin, attempts and durable scope"
+      },
+      "scope": "Bounded local request admission"
+    },
+    {
+      "id": "QBE-019",
+      "deliverable": "Capture reproducible evidence, redact identifiers and expire stale evidence",
+      "artifact": "lib/scoped-evidence.mjs",
+      "symbol": "verifyFixtureCapture",
+      "caller": {
+        "path": "lib/phase-eh-service.mjs",
+        "line": 437
+      },
+      "test": {
+        "path": "tests/scoped-evidence.test.mjs",
+        "line": 18,
+        "name": "tampering with bytes, metadata or signature is rejected"
+      },
+      "scope": "Local evidence integrity only"
+    },
+    {
+      "id": "QBE-050",
+      "deliverable": "Risk-based test selection and coverage manifest",
+      "artifact": "lib/competitive-discovery.mjs",
+      "symbol": "planTests",
+      "caller": {
+        "path": "lib/phase-eh-discovery.mjs",
+        "line": 19
+      },
+      "test": {
+        "path": "tests/phase-eh.test.mjs",
+        "line": 126,
+        "name": "F-05 missing prerequisites and oracles remain visible in generated plans"
+      },
+      "scope": "Visible missing local plan prerequisites"
+    },
+    {
+      "id": "UEA-021",
+      "deliverable": "Test compiler",
+      "artifact": "lib/competitive-discovery.mjs",
+      "symbol": "planTests",
+      "caller": {
+        "path": "lib/phase-eh-discovery.mjs",
+        "line": 19
+      },
+      "test": {
+        "path": "tests/phase-eh.test.mjs",
+        "line": 126,
+        "name": "F-05 missing prerequisites and oracles remain visible in generated plans"
+      },
+      "scope": "Local test plan compilation"
+    },
+    {
+      "id": "APQA-003",
+      "deliverable": "Scope manifest",
+      "artifact": "lib/qbe-delivery.cjs",
+      "symbol": "canonicalScopeDigest",
+      "caller": {
+        "path": "lib/phase-eh-service.mjs",
+        "line": 107
+      },
+      "test": {
+        "path": "scripts/check-phase-b-d.integration.test.mjs",
+        "line": 150,
+        "name": "Phase B-D fixture flow binds quote, guarded execution and approved delivery to one scope"
+      },
+      "scope": "Local scope digest binding"
+    }
+  ]
+}

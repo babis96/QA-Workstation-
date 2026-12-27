@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0",
+  "id": "RIE-043",
+  "project": "QA",
+  "parent_id": "QA-0005",
+  "level": 2,
+  "title": "Release",
+  "outcome": "Deliver RIE-043: Release. Original acceptance: All gates, rollback and zero unauthorized disclosures; no claim before execution.",
+  "status": "blocked",
+  "revision": 2,
+  "priority": 5,
+  "required": true,
+  "required_capability": 3,
+  "risk": "high",
+  "verification": "human",
+  "depends_on": [
+    "QA-0105",
+    "RIE-041"
+  ],
+  "instructions": [
+    "Read RIE-043 in config/product-traceability.json and the pinned design at line 1018 (see provenance).",
+    "Read the approved phase E review entry for this ID. Reuse the indicated existing components where verified.",
+    "Implement only this outcome: Release.",
+    "Run the named checks in the approved review. Record committed artifact hashes and actual run logs in .backlog/evidence/RIE-043.json.",
+    "Submit for the required independent or human verification. Block with a reason if scope or evidence is missing."
+  ],
+  "scope": {
+    "include": [
+      "Release",
+      "Inspect reuse anchor: REPORT-TB024–030; TB066–068; pilot protocol"
+    ],
+    "exclude": [
+      "Main branch changes, paid services, publication and live customer actions without explicit authorization."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "config/product-traceability.json",
+      "purpose": "Original planning and source mapping."
+    },
+    {
+      "path": "PRODUCT_MASTER_BACKLOG.md",
+      "purpose": "Historical master requirements and evidence."
+    },
+    {
+      "path": ".backlog/reviews/E.json",
+      "purpose": "Approved scope, artifact paths and named checks."
+    }
+  ],
+  "outputs": [
+    ".backlog/evidence/RIE-043.json"
+  ],
+  "permissions": [
+    "read"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Deliver the scoped outcome: Release",
+      "check": {
+        "kind": "report_pass",
+        "path": ".backlog/evidence/RIE-043.json"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Satisfy the original design acceptance: All gates, rollback and zero unauthorized disclosures; no claim before execution",
+      "check": {
+        "kind": "report_pass",
+        "path": ".backlog/evidence/RIE-043.json"
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798271697,
+      "actor": "migration",
+      "action": "add",
+      "detail": "Imported into backlog protocol v1"
+    },
+    {
+      "at": 1798271697,
+      "actor": "migration",
+      "action": "block",
+      "detail": "Release requires explicit authorization and verified release evidence."
+    }
+  ],
+  "provenance": {
+    "phase": "E",
+    "master_commit": "add2e0bf4b2b31b6294550174eb98a73213eeee1",
+    "master_blob": "c2867303abb17e2891b32b9d51dbd463f0f984fa",
+    "master_line": 189,
+    "design_commit": "51c1a7f0da746031a70004956a23ff0dab4468ae",
+    "design_blob": "bcabef4f7f3f3fae4fee36df46ec9d2bd69d5fb7",
+    "design_line": 1018,
+    "trace_blob": "7e45f81b86e6733447e77bec7cb8778a7ece0c82",
+    "historical_status": "UNVERIFIED",
+    "reuse_anchor": "REPORT-TB024–030; TB066–068; pilot protocol",
+    "original_primary": "RIE-041",
+    "original_acceptance": "All gates, rollback and zero unauthorized disclosures; no claim before execution",
+    "original_deliverable": "Release"
+  }
+}
