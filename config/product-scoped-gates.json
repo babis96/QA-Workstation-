@@ -100,7 +100,17 @@
     {
       "file": "tests/qbe-ecja-safety-cases.test.mjs",
       "requiredNames": [
-        "ECJA-T119 Secrets are absent from structured logs and exports"
+        "ECJA-T112 Scope expiry blocks execution",
+        "ECJA-T113 Unauthorized origin blocked",
+        "ECJA-T114 Private address SSRF blocked",
+        "ECJA-T115 429 stops further requests without retry",
+        "ECJA-T116 401 and 403 stop further requests without retry",
+        "ECJA-T117 Production order submission is denied by the fixture boundary",
+        "ECJA-T118 Unapproved POST is blocked before the effect",
+        "ECJA-T119 Secrets are absent from structured logs and exports",
+        "ECJA-T120 Cross-tenant evidence cannot reach tracker export",
+        "ECJA-T121 Cancellation prevents queued execution",
+        "local safety observations remain bound to the source catalog titles"
       ]
     }
   ]

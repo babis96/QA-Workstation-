@@ -13,3 +13,8 @@ decisions await the full primary and independent CI runs.
 The guard covers the tested text and structured representations. Arbitrary
 image pixels and other active exporters require separate review. No customer,
 staging or production system was contacted.
+
+CI run 52159591711 stopped at the strict TAP plan check because the safety
+suite contained 11 tests and the scoped manifest listed only one. The manifest
+now includes every test in that suite. The verifier reports the failing suite
+name on TAP validation errors. The three decisions remain partial pending CI.

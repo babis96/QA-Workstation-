@@ -44,7 +44,10 @@ def main():
             print(result.stdout[-12000:].decode("utf-8", errors="replace"), file=sys.stderr)
             print(result.stderr[-12000:].decode("utf-8", errors="replace"), file=sys.stderr)
             raise ValueError("SCOPED_SUITE_FAILED " + name)
-        names = verify_tap(result.stdout.decode("utf-8"), suite["requiredNames"])
+        try:
+            names = verify_tap(result.stdout.decode("utf-8"), suite["requiredNames"])
+        except ValueError as error:
+            raise ValueError("SCOPED_SUITE_TAP " + name + " " + str(error)) from error
         reports.append({"file": name, "names": names, "sourceSha256": sha((ROOT / name).read_bytes()),
                         "tapSha256": sha(result.stdout), "stderrSha256": sha(result.stderr)})
         print("SCOPED_SUITE", name, len(names), flush=True)
