@@ -19,9 +19,12 @@ test('real exporter produces PDF and requires approval before publication',{time
  const store=openStore(storePath);
  try{
  const staged=run(false);assert.equal(staged.status,0,staged.stderr);
+ assert.doesNotMatch(staged.stdout+staged.stderr,new RegExp(dir));
+ assert.equal(JSON.parse(staged.stdout).state,'approval_required');
  assert.equal(fs.existsSync(dest),false);
  const pdf=fs.readFileSync(path.join(pending,'report.pdf'));assert.equal(pdf.subarray(0,5).toString(),'%PDF-');
- assert.notEqual(run(true).status,0);
+ const denied=run(true);assert.notEqual(denied.status,0);
+ assert.doesNotMatch(denied.stdout+denied.stderr,new RegExp(dir));
  const digest=inspectPackage(pending);store.approveDelivery(scope,digest,'operator');
  fs.appendFileSync(path.join(pending,'report.pdf'),'tampered');assert.notEqual(run(true).status,0);
  fs.writeFileSync(path.join(pending,'report.pdf'),pdf);

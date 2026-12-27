@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0334",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Keep client report paths and child diagnostics private",
+  "outcome": "Read only private report input and expose bounded status codes without private paths or child output.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Read report input from a private directory without following links.",
+    "Capture renderer diagnostics and report only known status codes.",
+    "Test redirected inputs and private terminal output."
+  ],
+  "scope": {
+    "include": [
+      "Client report staging, output and exporter boundary tests."
+    ],
+    "exclude": [
+      "Main, paid services, publication, live customer execution and independent checkpoint certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "scripts/client-report.mjs",
+      "purpose": "Client report boundary."
+    },
+    {
+      "path": "lib/private-record-store.mjs",
+      "purpose": "Client report boundary."
+    },
+    {
+      "path": "tests/qbe-private-export.test.cjs",
+      "purpose": "Client report boundary."
+    }
+  ],
+  "outputs": [
+    "scripts/client-report.mjs",
+    "tests/qbe-private-export.test.cjs",
+    "tests/qbe-exporter-live.test.cjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "The renderer captures child diagnostics.",
+      "check": {
+        "kind": "file_contains",
+        "path": "scripts/client-report.mjs",
+        "text": "stdio: 'pipe'"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Redirected input and path disclosure are tested.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/qbe-private-export.test.cjs",
+        "text": "client report rejects redirected input"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798358581,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798358581,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798358582,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

@@ -30,3 +30,33 @@ test('pilot listing rejects missing or unscoped private roots',t=>{
  assert.equal(run({QA_ENG_DIR:root}).status,2);
  assert.equal(run({QA_ENG_DIR:repo}).status,2);
 });
+
+test('engagement CLI does not disclose private paths or supplied values',t=>{
+ const parent=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'PRIVATE_CANARY_'));
+ t.after(()=>fs.rmSync(parent,{recursive:true,force:true}));
+ const script=path.join(repo,'scripts/new-engagement.mjs');
+ const run=url=>spawnSync(process.execPath,[script,'--client','sample-shop','--env','staging','--url',url],
+  {cwd:repo,env:{...process.env,QA_ENG_DIR:parent},encoding:'utf8'});
+ const success=run('https://example.invalid');
+ assert.equal(success.status,0,success.stderr);
+ assert.ok(fs.existsSync(path.join(parent,'sample-shop-staging','pilot.json')));
+ assert.doesNotMatch(success.stdout+success.stderr,/PRIVATE_CANARY_|sample-shop|example\.invalid/);
+ const invalid=new URL('https://example.invalid');
+ invalid.username='PRIVATE_CANARY_USER';invalid.password='PRIVATE_CANARY_PASS';
+ const rejected=run(invalid.href);
+ assert.equal(rejected.status,1);
+ assert.doesNotMatch(rejected.stdout+rejected.stderr,/PRIVATE_CANARY_/);
+});
+
+test('failed engagement scaffolding removes only its own incomplete files',t=>{
+ const parent=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'qa-onboarding-failure-'));
+ t.after(()=>fs.rmSync(parent,{recursive:true,force:true}));
+ const original=fs.openSync;
+ t.mock.method(fs,'openSync',(file,...args)=>{
+  if(typeof file==='string'&&file.endsWith('/pilot.json'))throw Error('SYNTHETIC_WRITE_FAILURE');
+  return original(file,...args);
+ });
+ assert.throws(()=>scaffold({client:'sample-shop',env:'staging',url:'https://example.invalid',dir:parent}),
+  /SYNTHETIC_WRITE_FAILURE/);
+ assert.deepEqual(fs.readdirSync(parent),[]);
+});

@@ -14,13 +14,13 @@ function run(t,{evidence=false,evidenceForeign=false,financial=false,foreign=fal
  const dir=mkdtempSync(join(tmpdir(),'qa-dashboard-'));
  t.after(()=>rmSync(dir,{recursive:true,force:true}));
  const results=JSON.stringify({stats:{startTime:'2026-01-01T00:00:00Z',expected:tests.filter(x=>x.status==='expected').length,unexpected:tests.filter(x=>x.status==='unexpected').length,flaky:tests.filter(x=>x.status==='flaky').length,skipped:tests.filter(x=>x.status==='skipped').length},suites:[{title:'Fixture',specs:[{title:'checkout',tests:tests.map(x=>({...x,projectName:x.projectName??'chromium',annotations:[{type:'checkout-scope',description:JSON.stringify(scope)}]}))}]}]});
- writeFileSync(join(dir,'results.json'),results);
+ writeFileSync(join(dir,'results.json'),results,{mode:0o600});
  writeFileSync(join(dir,'dashboard.template.html'),readFileSync(join(root,'dashboard.template.html')));
  const env={...process.env,QA_REPORT_SITE:'Fixture',QA_SYNTHETIC_DEMO:'1'};
  for(const k of ['QA_APPROVED_COVERAGE_FILE','QA_MANUAL_FILE','GITHUB_OUTPUT'])delete env[k];
  if(approved){env.QA_APPROVED_COVERAGE_FILE=join(dir,'approved.json');writeFileSync(env.QA_APPROVED_COVERAGE_FILE,JSON.stringify({site:'Fixture',runKey:createHash('sha256').update(results).digest('hex'),requirements,...change}));}
  delete env.QA_FINANCIAL_FILE;
- if(financial){env.QA_FINANCIAL_FILE=join(dir,'financial.json');const expected={currency:'EUR',precision:2,subtotalMinor:4999,discountMinor:0,shippingMinor:500,taxMinor:0,totalMinor:5499};const observation=join(dir,'observation.json');writeFileSync(observation,JSON.stringify({site:foreign?'Other':'Fixture',runKey:createHash('sha256').update(results).digest('hex'),rules:{currency:'EUR',precision:2,lines:[{unitMinor:4999,quantity:1}],shippingMinor:500},ui:{...expected,totalMinor:5500},api:expected}));const exporter=spawnSync(process.execPath,[join(root,'scripts/competitive-financial-runner.mjs'),join(dir,'results.json'),observation],{cwd:dir,env,encoding:'utf8'});if(exporter.status!==0)return {p:exporter,exists:false};}
+ if(financial){env.QA_FINANCIAL_FILE=join(dir,'financial.json');const expected={currency:'EUR',precision:2,subtotalMinor:4999,discountMinor:0,shippingMinor:500,taxMinor:0,totalMinor:5499};const observation=join(dir,'observation.json');writeFileSync(observation,JSON.stringify({site:foreign?'Other':'Fixture',runKey:createHash('sha256').update(results).digest('hex'),rules:{currency:'EUR',precision:2,lines:[{unitMinor:4999,quantity:1}],shippingMinor:500},ui:{...expected,totalMinor:5500},api:expected}),{mode:0o600});const exporter=spawnSync(process.execPath,[join(root,'scripts/competitive-financial-runner.mjs'),join(dir,'results.json'),observation],{cwd:dir,env,encoding:'utf8'});if(exporter.status!==0)return {p:exporter,exists:false};}
  delete env.QA_EVIDENCE_FILE;
  if(evidence){env.QA_EVIDENCE_FILE=join(dir,'evidence.json');writeFileSync(env.QA_EVIDENCE_FILE,JSON.stringify({version:1,site:evidenceForeign?'Other':'Fixture',runKey:createHash('sha256').update(results).digest('hex'),items:[{id:'e1',findingId:id,kind:'screenshot',sha256:'a'.repeat(64),size:123,exportStatus:'private-review-required',body:'INJECTED_PRIVATE_SECRET',path:'/private/INJECTED_PRIVATE_SECRET'}]}));}
  const p=spawnSync(process.execPath,[join(root,'dashboard.mjs')],{cwd:dir,env,encoding:'utf8'});
@@ -78,7 +78,7 @@ test('client-report stages financial PDF and rejects foreign observations withou
  writeFileSync(policy,JSON.stringify({testScopePath:scopePath,storePath:join(r.dir,'store.sqlite'),scope:{tenantId:'fixture',orderId:'order',runId:'run'},financialObservationPath:observation}));
  const env={...r.env,QBE_LOCAL_POLICY:policy,QBE_PUBLISH_APPROVED:'0',QBE_RECOVER_DELIVERY:'0'};
  for(const foreign of [false,true]){
- writeFileSync(observation,JSON.stringify({...data,site:foreign?'Other':'Fixture'}));
+ writeFileSync(observation,JSON.stringify({...data,site:foreign?'Other':'Fixture'}),{mode:0o600});
  const dest=join(r.dir,foreign?'foreign':'delivery');
  const result=spawnSync(process.execPath,[join(root,'scripts/client-report.mjs'),results,'Fixture',dest],{env,encoding:'utf8',timeout:120000});
  assert.equal(existsSync(dest),false);

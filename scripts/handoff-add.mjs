@@ -1,18 +1,44 @@
-// Προσθέτει εγγραφή στο HANDOFF.md (νεότερη πρώτη). Μην γράφεις δεδομένα πελατών: το repo είναι δημόσιο.
-import fs from 'node:fs';
-import { execFileSync } from 'node:child_process';
-import {assertClientArtifactValues,assertClientArtifactText} from '../lib/client-artifact-privacy.mjs';
-const arg = n => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : ''; };
-const title = arg('title'), note = arg('note'), by = arg('by') || 'συνομιλία';
-if (!title || !note || title.length>200 || note.length>4000 || by.length>100 || /[\r\n]/.test(title+by)) { console.error('Χρήση: node scripts/handoff-add.mjs --title "..." --note "..." [--by "Claude"]'); process.exit(2); }
-assertClientArtifactValues({title,note,by});
-const git = (...a) => { try { return execFileSync('git', a, { encoding: 'utf8' }).trim(); } catch { return '?'; } };
-const MARK = '<!-- ΝΕΕΣ ΕΓΓΡΑΦΕΣ ΕΔΩ (νεότερη πρώτη) -->';
-const file = new URL('../HANDOFF.md', import.meta.url);
-const text = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
-if (!text.includes(MARK)) { console.error('Λείπει ο δείκτης εγγραφών στο HANDOFF.md'); process.exit(1); }
-const d = new Date(), pad = n => String(n).padStart(2, '0');
-const entry = `\n### ${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} · ${title} (${by})\n- Βάση: branch \`${git('rev-parse', '--abbrev-ref', 'HEAD')}\`, commit \`${git('rev-parse', '--short', 'HEAD')}\`. ${note.replace(/\n+/g, ' ')}`;
-assertClientArtifactText(entry);
-fs.writeFileSync(file, text.replace(MARK, MARK + '\n' + entry),{mode:0o600});
-console.log('Προστέθηκε εγγραφή στο HANDOFF.md');
+import path from 'node:path';
+import {randomUUID} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {requirePrivateOutputDirectory,writePrivateExport} from '../lib/legacy-private-output.mjs';
+import {assertClientArtifactValues} from '../lib/client-artifact-privacy.mjs';
+import {publicMarkdownText} from '../lib/public-report-text.mjs';
+
+// Notes can contain customer context. Never write them to the tracked HANDOFF.md.
+try{
+ const args=process.argv.slice(2),values={};
+ for(let i=0;i<args.length;i+=2){
+  const key=args[i],value=args[i+1];
+  if(!['--title','--note','--by'].includes(key)||Object.hasOwn(values,key)||typeof value!=='string')
+   throw Error('HANDOFF_ARGUMENTS_INVALID');
+  values[key]=value;
+ }
+ const title=values['--title'],note=values['--note'],by=values['--by']||'operator';
+ if(!title?.trim()||!note?.trim()||title.length>200||note.length>4000||by.length>100||/[\r\n]/.test(title+by))
+  throw Error('HANDOFF_ARGUMENTS_INVALID');
+ assertClientArtifactValues({title,note,by});
+ const root=process.env.QA_PRIVATE_LEGACY_OUTPUT_ROOT;
+ requirePrivateOutputDirectory(root,{root});
+ const repo=fileURLToPath(new URL('../',import.meta.url));
+ const git=(...args)=>{
+  try{return execFileSync('git',args,{cwd:repo,encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim();}
+  catch{return '';}
+ };
+ const branch=git('branch','--show-current'),commit=git('rev-parse','--short','HEAD');
+ const revision=/^[a-zA-Z0-9._/-]{1,120}$/.test(branch)&&/^[a-f0-9]{7,40}$/.test(commit)
+  ? 'Branch `'+branch+'`, commit `'+commit+'`.' : 'Revision unavailable.';
+ const flatNote=note.replace(/[\r\n]+/g,' ');
+ const formattedNote=Array.from({length:Math.ceil(flatNote.length/2000)},(_,i)=>
+  publicMarkdownText(flatNote.slice(i*2000,(i+1)*2000),'')).join('');
+ const body=['# '+publicMarkdownText(title),'',
+  '- Recorded '+new Date().toISOString(),'- By '+publicMarkdownText(by),'- '+revision,'',
+  formattedNote,''].join('\n');
+ const name='handoff-note-'+randomUUID()+'.md';
+ writePrivateExport(path.join(root,name),Buffer.from(body),{root});
+ console.log(name);
+}catch(error){
+ console.error(/^[A-Z_]+$/.test(error.message||'')?error.message:'HANDOFF_REVIEW_REQUIRED');
+ process.exitCode=2;
+}

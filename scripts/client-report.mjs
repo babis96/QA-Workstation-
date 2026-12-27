@@ -7,7 +7,11 @@ import delivery from '../lib/qbe-delivery.cjs';
 import storeModule from '../lib/qbe-store.cjs';
 import privatePath from '../lib/qbe-private-path.cjs';
 import {assertClientDeliveryPdfs} from '../lib/client-artifact-privacy.mjs';
+import {privateArtifactDirectory} from '../lib/private-artifact-files.mjs';
+import {readPrivateBytes} from '../lib/private-record-store.mjs';
+import {checkScope,checkEvidence,cleanText} from '../lib/phase-privacy.mjs';
 
+try {
 const [input, site, destination, notes] = process.argv.slice(2);
 if (!input || !site?.trim() || !destination) throw Error('Usage: npm run client-report -- results.json "Site name" new-folder');
 privatePath.assertPrivatePath(path.resolve(destination));
@@ -18,7 +22,6 @@ const dest = privatePath.assertPrivatePath(path.resolve(destination));
 const lock = dest + '.qa-lock';
 const pending=privatePath.assertPrivatePath(dest+'.pending');
 const publish=process.env.QBE_PUBLISH_APPROVED==='1';
-import {checkScope,checkEvidence,cleanText} from '../lib/phase-privacy.mjs';
 const lang=process.env.QA_REPORT_LANG||'el';
 if(!['el','en'].includes(lang)||cleanText(site)!==site)throw Error('INVALID_REPORT_METADATA');
 const premium=process.env.QA_PREMIUM_REPORT==='1';
@@ -48,7 +51,7 @@ if(process.env.QBE_RECOVER_DELIVERY==='1'){
  assertClientDeliveryPdfs(dest,manifest);
  store.recordDelivery(policy.scope,digest,scopeDigest,{requireIntent:true});
  if(exists(lock)){fs.unlinkSync(path.join(lock,'pid'));fs.rmdirSync(privatePath.assertPrivatePath(lock));}
- console.log(dest);
+ console.log(JSON.stringify({state:'delivered'}));
  }finally{store?.close();fs.rmdirSync(recoveryLock);}
  process.exit(0);
 }
@@ -68,16 +71,19 @@ try {
       fs.renameSync(pending,dest);
       try{store.recordDelivery(policy.scope,digest,scopeDigest,{requireIntent:true});}
       catch(e){fs.renameSync(dest,pending);throw e;}
-      console.log(dest);
+      console.log(JSON.stringify({state:'delivered'}));
     }finally{store.close();}
   }else{
   if(exists(pending))throw Error('pending_delivery_exists');
+  const inputFile=path.resolve(input);
+  privateArtifactDirectory(path.dirname(inputFile));
+  const inputBytes=readPrivateBytes(inputFile,50000000);
   stage = fs.mkdtempSync(path.join(path.dirname(dest), '.qa-export-'));
   env.QA_PRIVATE_RENDER_ROOT=stage;
   env.QA_PRIVATE_RENDER_SCOPE_DIGEST=scopeDigest;
   delete env.QA_EXPLORATORY_REPORT_ROOT;
   fs.chmodSync(stage, 0o700);
-  fs.copyFileSync(input, path.join(stage, 'results.json'));
+  fs.writeFileSync(path.join(stage,'results.json'),inputBytes,{flag:'wx',mode:0o600});
   fs.copyFileSync(path.join(root, 'dashboard.template.html'), path.join(stage, 'dashboard.template.html'));
   if(notes){
     const payload=JSON.parse(fs.readFileSync(privatePath.assertPrivatePath(path.resolve(notes)),'utf8'));
@@ -88,7 +94,7 @@ try {
   }
   if(policy.financialObservationPath){
     env.QA_FINANCIAL_FILE=path.join(stage,'financial.json');
-    execFileSync(process.execPath,[path.join(root,'scripts/competitive-financial-runner.mjs'),path.join(stage,'results.json'),privatePath.assertPrivatePath(policy.financialObservationPath)],{cwd:stage,env,stdio:'inherit',timeout:30000});
+    execFileSync(process.execPath,[path.join(root,'scripts/competitive-financial-runner.mjs'),path.join(stage,'results.json'),privatePath.assertPrivatePath(policy.financialObservationPath)],{cwd:stage,env,stdio:'pipe',timeout:30000});
   }else{delete env.QA_FINANCIAL_FILE;}
   delete env.QA_LOCALIZATION_FILE;
   if(policy.localizationObservationPath){
@@ -142,7 +148,7 @@ try {
     fs.writeFileSync(env.QA_EVIDENCE_FILE,JSON.stringify(manifest),{mode:0o600,flag:'wx'});
   }
   for (const script of ['dashboard.mjs', 'report-pdf.mjs']) {
-    execFileSync(process.execPath, [path.join(root, script)], { cwd: stage, env, stdio: 'inherit', timeout: 120000 });
+    execFileSync(process.execPath, [path.join(root, script)], { cwd: stage, env, stdio: 'pipe', timeout: 120000 });
   }
   const output = path.join(stage,'delivery');
   fs.mkdirSync(output, { mode: 0o700 });
@@ -161,10 +167,21 @@ try {
   if (exists(dest)) throw Error('Ο φάκελος παράδοσης υπάρχει ήδη.');
   // Same-filesystem directory rename publishes the completed package in one operation.
   fs.renameSync(output,pending);
-  console.log(JSON.stringify({state:'approval_required',path:pending,digest:delivery.inspectPackage(pending)}));
+  console.log(JSON.stringify({state:'approval_required',digest:delivery.inspectPackage(pending)}));
   }
 } finally {
   if (stage) fs.rmSync(stage,{recursive:true,force:true});
   if(exists(path.join(lock,'pid')))fs.unlinkSync(path.join(lock,'pid'));
   fs.rmdirSync(lock);
+}
+} catch (error) {
+ // Report only known codes. Child process errors and filesystem messages can
+ // contain private paths, input values or rendered content.
+ const codes=['approval_required','delivery_scope_mismatch','QBE_PRIVATE_GIT_WORKTREE_BLOCKED',
+  'CLIENT_ARTIFACT_PRIVACY_REVIEW_REQUIRED','FINANCIAL_SCOPE_MISMATCH','FINANCIAL_OBSERVATION_INVALID',
+  'FINANCIAL_PRIVATE_REVIEW_REQUIRED'];
+ const message=String(error.message||'')+'\n'+String(error.stderr||'');
+ const browserMissing=message.includes("browserType.launch: Executable doesn't exist");
+ console.error(codes.find(code=>message.includes(code))||(browserMissing?'CLIENT_RENDER_BROWSER_UNAVAILABLE':'CLIENT_REPORT_REVIEW_REQUIRED'));
+ process.exitCode=1;
 }
