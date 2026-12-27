@@ -14,7 +14,7 @@ test('local operations require a private output root and preserve existing files
  try{
   assert.equal(run([],{}).status,2);
   const view=run(['--summary-only'],{});
-  assert.equal(view.status,2,view.stderr);assert.equal(JSON.parse(view.stdout).status,'INCOMPLETE');
+  assert.equal(view.status,2,view.stdout+' '+view.stderr);assert.equal(JSON.parse(view.stdout).status,'INCOMPLETE');
   assert.equal(run(['--out-dir',other],{QA_PRIVATE_LEGACY_OUTPUT_ROOT:root}).status,2);
   assert.deepEqual(fs.readdirSync(root),[]);assert.deepEqual(fs.readdirSync(other),[]);
   const result=run(['--out-dir',root],{QA_PRIVATE_LEGACY_OUTPUT_ROOT:root});

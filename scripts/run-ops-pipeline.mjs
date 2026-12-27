@@ -8,7 +8,7 @@ try{
  const args=process.argv.slice(2);
  if(args.length===1&&args[0]==='--summary-only'){
   const summary=runLocalOps();assertClientArtifactValues(summary);
-  console.log(JSON.stringify({scope:summary.scope,status:summary.overallStatus,passed:summary.passed,skipped:summary.skipped,failed:summary.failed}));
+  console.log(JSON.stringify({scope:summary.scope,status:summary.overallStatus,passed:summary.passed,skipped:summary.skipped,failed:summary.failed,failedGates:summary.gates.filter(g=>g.status==='FAIL').map(g=>g.id)}));
   process.exitCode=summary.failed?1:summary.skipped?2:0;
  }else{
  if(args.length!==2||args[0]!=='--out-dir')throw Error('OPS_PRIVATE_OUTPUT_REQUIRED');
