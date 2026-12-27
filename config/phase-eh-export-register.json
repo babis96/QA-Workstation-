@@ -71,6 +71,20 @@
     "disposition": "internal-review-required"
   },
   {
+    "path": "lib/competitive-retest.mjs",
+    "sha256": "8a1e485f7d13160596c1e6dd6c19c5c703827839e58182befb1fb197715dffc9",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
     "path": "lib/dashboard-client-records.mjs",
     "sha256": "ec3d341e524979ff3f961254ed0e83803f9da9b7997d3d8bad9c596248d1b926",
     "assessment": "static",
@@ -115,7 +129,7 @@
   },
   {
     "path": "lib/phase-eh-export-audit.mjs",
-    "sha256": "821202f2aaf6ae33949a5b3513a277632f368d8b75ef66362238f4d179244bfc",
+    "sha256": "7e036f568d2927bbc153ee647ddc5ed0bb1abce692f7b0c1d65dbe4d66f7ed13",
     "assessment": "static",
     "signals": {
       "scope": true,

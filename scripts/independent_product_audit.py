@@ -72,7 +72,7 @@ def audit_export_inventory(root=ROOT):
                    and not (directory / d).is_symlink()]
         for name in names:
             file = directory / name
-            if file.is_symlink() or file.suffix not in {".mjs", ".cjs"} or name.endswith(("test.mjs", "test.cjs")):
+            if file.is_symlink() or file.suffix not in {".mjs", ".cjs"} or name.endswith((".test.mjs", ".test.cjs")):
                 continue
             raw = file.read_bytes()
             source = raw.decode("utf-8")

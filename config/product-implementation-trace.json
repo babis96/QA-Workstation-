@@ -394,7 +394,7 @@
       "links": {}
     },
     "docs/private-visual-and-comparison.md": {
-      "sha256": "ccec7bff6d1fbe2fec65537f9a51f025bc019599f3f89cc1e28145493af20bf7",
+      "sha256": "20e5d79bf97abdebb9880df110ec68c980e551558e79a8aa11fbfe0bc1726ad8",
       "exports": [],
       "links": {}
     },
@@ -799,7 +799,7 @@
       }
     },
     "lib/competitive-retest.mjs": {
-      "sha256": "d554d983b6013fc3e84f954c7e4a25dcbe9cf0f0c90fc010d955031a084752c9",
+      "sha256": "8a1e485f7d13160596c1e6dd6c19c5c703827839e58182befb1fb197715dffc9",
       "exports": [
         "compareFixtureFindings",
         "compareRevisions",
@@ -856,8 +856,8 @@
           ],
           "testCandidates": [
             {
-              "path": "tests/fixture-retest-findings.test.mjs",
-              "line": 124,
+              "path": "tests/private-retest-revisions.test.mjs",
+              "line": 21,
               "name": "saved revisions preserve browser identities across comparisons"
             }
           ]
@@ -884,13 +884,13 @@
           ],
           "testCandidates": [
             {
-              "path": "tests/fixture-retest-findings.test.mjs",
-              "line": 122,
+              "path": "tests/private-retest-revisions.test.mjs",
+              "line": 19,
               "name": "saved revisions preserve browser identities across comparisons"
             },
             {
-              "path": "tests/fixture-retest-findings.test.mjs",
-              "line": 142,
+              "path": "tests/private-retest-revisions.test.mjs",
+              "line": 38,
               "name": "revision storage rejects public roots, unsafe files and replacement"
             }
           ]
@@ -904,13 +904,13 @@
           ],
           "testCandidates": [
             {
-              "path": "tests/fixture-retest-findings.test.mjs",
-              "line": 119,
+              "path": "tests/private-retest-revisions.test.mjs",
+              "line": 16,
               "name": "saved revisions preserve browser identities across comparisons"
             },
             {
-              "path": "tests/fixture-retest-findings.test.mjs",
-              "line": 136,
+              "path": "tests/private-retest-revisions.test.mjs",
+              "line": 32,
               "name": "revision storage rejects public roots, unsafe files and replacement"
             }
           ]
@@ -1592,7 +1592,7 @@
       }
     },
     "lib/phase-eh-export-audit.mjs": {
-      "sha256": "821202f2aaf6ae33949a5b3513a277632f368d8b75ef66362238f4d179244bfc",
+      "sha256": "7e036f568d2927bbc153ee647ddc5ed0bb1abce692f7b0c1d65dbe4d66f7ed13",
       "exports": [
         "assertPublicMetadata",
         "checkExportInventory",
@@ -3214,7 +3214,7 @@
       "links": {}
     },
     "scripts/independent_product_audit.py": {
-      "sha256": "77fe149e1108506211ab6e7e434a02c9abb9910293afe0c81661597cf4b385bd",
+      "sha256": "c835658948c9bc69acaaf37ff0360f12011c2e2b333a1688b93137d95ebadcdd",
       "exports": [],
       "links": {}
     },
@@ -3578,7 +3578,7 @@
       "links": {}
     },
     "tests/fixture-retest-findings.test.mjs": {
-      "sha256": "653bbd1c41143b48321bf849c61b7ceaa91ca70590552d931c552ad2931a52f1",
+      "sha256": "4d8d64eb2e5fe31feaeeec548101acc7adf0c50f2cd01e5c3793afaf37780681",
       "exports": [],
       "links": {}
     },
@@ -3765,6 +3765,11 @@
     },
     "tests/private-report-pdf.test.mjs": {
       "sha256": "f746ac118b8475bd37766a93d77293dc95be1df7c88777c7911c32895315efb8",
+      "exports": [],
+      "links": {}
+    },
+    "tests/private-retest-revisions.test.mjs": {
+      "sha256": "de512871521157ee60f9fddb4f7194171c4408d36be5ece99dc58143414b5dbe",
       "exports": [],
       "links": {}
     },
