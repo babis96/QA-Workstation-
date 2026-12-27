@@ -114,8 +114,8 @@
       "remaining": "Local preflight, scoped consent and sandbox payment precede execution. Concurrent activation is tested separately. Real customer activation remains unverified."
     },
     "FIX-005-02": {
-      "evidence": "lib/fixture-resource-grants.mjs",
-      "remaining": "Fixture rejects staging and production. Separate authorized adapters remain."
+      "evidence": "certifications/PRODUCT-INCREMENT-087.md",
+      "remaining": "Versioned fixture, staging and production runner boundaries are distinct. The fixture accepts numeric loopback only. Staging and production execution remain disabled pending separate authorized adapters and policies."
     },
     "FIX-006-11": {
       "evidence": "certifications/PRODUCT-INCREMENT-079.md",

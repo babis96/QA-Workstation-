@@ -255,8 +255,8 @@
       "id": "FIX-005-02",
       "description": "Διαχώρισε ρητά τοπικό περιβάλλον, staging και λειτουργία παραγωγής. Διατήρησε τον περιορισμό loopback στα fixtures.",
       "status": "PARTIAL",
-      "evidence": "lib/fixture-resource-grants.mjs",
-      "remaining": "Fixture rejects staging and production. Separate authorized adapters remain."
+      "evidence": "certifications/PRODUCT-INCREMENT-087.md",
+      "remaining": "Versioned fixture, staging and production runner boundaries are distinct. The fixture accepts numeric loopback only. Staging and production execution remain disabled pending separate authorized adapters and policies."
     },
     {
       "id": "FIX-005-03",

@@ -373,6 +373,11 @@
       "exports": [],
       "links": {}
     },
+    "docs/fixture-environment-boundaries.md": {
+      "sha256": "a7a86331fdec5c96db8642883be71985e91bc545b890a5b7bf01fb0d30ae6723",
+      "exports": [],
+      "links": {}
+    },
     "docs/fixture-evidence-boundary.md": {
       "sha256": "02acc219f1ed29666b708fa3fe8bd1c7159b502d3cdcd38e39a4fda84aa7699b",
       "exports": [],
@@ -1172,7 +1177,7 @@
       "links": {}
     },
     "lib/fixture-resource-grants.mjs": {
-      "sha256": "165aeea1d565b8b995173edf5e082424e272d68140f82d2f4607099688cbcb53",
+      "sha256": "34255b34277ba5e949a46696ac75cae9362c9eb205906346063d18e93f8ebe42",
       "exports": [
         "createFixtureResourceAdmission",
         "requireFixtureEnvironment"
@@ -1209,6 +1214,16 @@
               "path": "tests/fixture-resource-grants.test.mjs",
               "line": 19,
               "name": "exact resource grants bind purpose, method, origin, attempts and durable scope"
+            },
+            {
+              "path": "tests/qbe-environment-boundary.test.mjs",
+              "line": 24,
+              "name": "environment matrix denies external and cross-runner execution by default"
+            },
+            {
+              "path": "tests/qbe-environment-boundary.test.mjs",
+              "line": 30,
+              "name": "fixture admission accepts numeric loopback only"
             }
           ]
         }
@@ -2104,6 +2119,14 @@
       ],
       "links": {}
     },
+    "lib/qa-environment-boundary.mjs": {
+      "sha256": "1d2cf459753c7037efc5827d0ba4fb0f6c18577c9ac3a962c6d98613beadb143",
+      "exports": [
+        "environmentBoundary",
+        "evaluateEnvironmentBoundary"
+      ],
+      "links": {}
+    },
     "lib/qa-result-model.cjs": {
       "sha256": "4f1a843b6ef2b6391cd61699714750d83cd30a37059aca2e5b31444225f57e40",
       "exports": [
@@ -2418,11 +2441,11 @@
             },
             {
               "path": "lib/fixture-resource-grants.mjs",
-              "line": 9
+              "line": 13
             },
             {
-              "path": "lib/fixture-resource-grants.mjs",
-              "line": 14
+              "path": "lib/fixture-visual-capture.mjs",
+              "line": 8
             }
           ],
           "testCandidates": [
@@ -3967,6 +3990,11 @@
     },
     "tests/qbe-delivery-boundaries.test.cjs": {
       "sha256": "b5fe1f97df000a1da69134da5fcbf810fdcb3cdcdf87077ed970bf2e082e844c",
+      "exports": [],
+      "links": {}
+    },
+    "tests/qbe-environment-boundary.test.mjs": {
+      "sha256": "6fcb12cba325e913ef1303f3ccf211433a03d889b95285cc78075e3079d74f4d",
       "exports": [],
       "links": {}
     },
