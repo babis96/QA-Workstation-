@@ -15,7 +15,7 @@ import { loadTestPlans } from '../scripts/test-plans.mjs';
 import { buildPortalView } from '../scripts/build-portal-view.mjs';
 import { listScheduledClients } from '../scripts/run-scheduler.mjs';
 import { validSlug } from './report-contract.mjs';
-import { loadReport, renderReport } from './report-view.mjs';
+import { loadReport, renderPrivateReport } from './report-view.mjs';
 import { execFileSync } from 'node:child_process';
 import http from 'node:http';
 import fs from 'node:fs';
@@ -111,7 +111,9 @@ const server = http.createServer((req, res) => {
   if (url.pathname === '/report') {
     const report = privateReport(url.searchParams.get('slug'));
     if (!report) return json(res,404,{error:'NO DATA / BLOCKED'});
-    const html = renderReport(report);
+    let html;
+    try { html = renderPrivateReport(report); }
+    catch { return json(res,409,{error:'REPORT_PRIVACY_REVIEW_REQUIRED'}); }
     res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
     res.end(html);
     return;
@@ -290,7 +292,9 @@ const server = http.createServer((req, res) => {
         policyDecision: report.contract.policyDecision
       });
     }
-    const html = renderReport(report);
+    let html;
+    try { html = renderPrivateReport(report); }
+    catch { return json(res,409,{error:'REPORT_PRIVACY_REVIEW_REQUIRED'}); }
     res.writeHead(200, {
       'content-type': 'text/html; charset=utf-8',
       'content-disposition': 'attachment; filename="QA-Audit-Report-' + slug + '.html"'

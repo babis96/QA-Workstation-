@@ -137,11 +137,11 @@
             },
             {
               "path": "dashboard/report-view.mjs",
-              "line": 59
+              "line": 63
             },
             {
               "path": "dashboard/server.mjs",
-              "line": 416
+              "line": 420
             }
           ],
           "testCandidates": [
@@ -166,11 +166,11 @@
           "callerCandidates": [
             {
               "path": "dashboard/report-view.mjs",
-              "line": 45
+              "line": 49
             },
             {
               "path": "dashboard/server.mjs",
-              "line": 415
+              "line": 419
             },
             {
               "path": "scripts/run-client-audit.mjs",
@@ -187,7 +187,7 @@
           "callerCandidates": [
             {
               "path": "dashboard/report-view.mjs",
-              "line": 15
+              "line": 16
             },
             {
               "path": "dashboard/server.mjs",
@@ -195,11 +195,11 @@
             },
             {
               "path": "dashboard/server.mjs",
-              "line": 133
+              "line": 135
             },
             {
               "path": "dashboard/server.mjs",
-              "line": 153
+              "line": 155
             }
           ],
           "testCandidates": []
@@ -246,10 +246,11 @@
       }
     },
     "dashboard/report-view.mjs": {
-      "sha256": "8085994065a5dfdc80adac0142fed713caf3f02bb0894c808e90ed8c789acc08",
+      "sha256": "3b80aee1849c1b3ff37675216933b21150698f725e74392ab31ee01c26090373",
       "exports": [
         "digest",
         "loadReport",
+        "renderPrivateReport",
         "renderReport"
       ],
       "links": {
@@ -296,7 +297,7 @@
           "testCandidates": [
             {
               "path": "tests/dashboard-private-reports.test.mjs",
-              "line": 40,
+              "line": 41,
               "name": "dashboard never renders legacy incomplete or public client reports"
             },
             {
@@ -316,16 +317,27 @@
             }
           ]
         },
-        "renderReport": {
+        "renderPrivateReport": {
           "callerCandidates": [
             {
               "path": "dashboard/server.mjs",
-              "line": 114
+              "line": 115
             },
             {
               "path": "dashboard/server.mjs",
-              "line": 293
-            },
+              "line": 296
+            }
+          ],
+          "testCandidates": [
+            {
+              "path": "tests/dashboard-private-reports.test.mjs",
+              "line": 49,
+              "name": "dashboard never renders legacy incomplete or public client reports"
+            }
+          ]
+        },
+        "renderReport": {
+          "callerCandidates": [
             {
               "path": "scripts/check-report-excellence.mjs",
               "line": 32
@@ -333,6 +345,10 @@
             {
               "path": "scripts/qa-hub.mjs",
               "line": 101
+            },
+            {
+              "path": "scripts/shop-proof.mjs",
+              "line": 154
             }
           ],
           "testCandidates": []
@@ -340,7 +356,7 @@
       }
     },
     "dashboard/server.mjs": {
-      "sha256": "675f709792304dbaffb1d6fc41bd33a202cbc64fa3dcd2feaee53360b4537af1",
+      "sha256": "6f0e4b1a7ce748319738fcc7bc279499c8b881a16b2ad5c4b6cc48d83e43f99e",
       "exports": [
         "buildServerReleaseCheck"
       ],
@@ -689,7 +705,7 @@
           "callerCandidates": [
             {
               "path": "dashboard/server.mjs",
-              "line": 212
+              "line": 214
             },
             {
               "path": "tests/competitive-exploratory-handoff.spec.mjs",
@@ -828,7 +844,7 @@
             },
             {
               "path": "dashboard/server.mjs",
-              "line": 165
+              "line": 167
             }
           ],
           "testCandidates": []
@@ -850,7 +866,7 @@
             },
             {
               "path": "dashboard/server.mjs",
-              "line": 165
+              "line": 167
             }
           ],
           "testCandidates": []
@@ -3380,7 +3396,7 @@
       "links": {}
     },
     "tests/dashboard-private-reports.test.mjs": {
-      "sha256": "4125aba896ba99de8ad107f973468ce4d52a8556784ecb5f134f796f4c7382ac",
+      "sha256": "50e2f01a67da100259b30450a436bd639b401338264439d51efbe3bd3fe23197",
       "exports": [],
       "links": {}
     },

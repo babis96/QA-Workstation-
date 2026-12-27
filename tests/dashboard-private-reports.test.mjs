@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {randomUUID} from 'node:crypto';
 import {createDashboardDraft,readDashboardClientConfig} from '../lib/dashboard-client-records.mjs';
-import {loadReport} from '../dashboard/report-view.mjs';
+import {loadReport,renderPrivateReport} from '../dashboard/report-view.mjs';
 
 test('dashboard rejects shared and Git storage before creating client records',t=>{
  const root=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'qa-dashboard-storage-'));
@@ -27,8 +27,9 @@ test('dashboard never renders legacy incomplete or public client reports',{timeo
  const runId=randomUUID();
  const save=(file,value)=>fs.writeFileSync(file,JSON.stringify(value),{mode:0o600});
  const summary=path.join(reports,'client-summary.json'),state=path.join(reports,'audit-state.json');
- save(summary,{slug:cfg.slug,client:cfg.name,baseUrl:cfg.baseUrl,runId,timestamp:new Date().toISOString(),
-  hasApprovedPlan:true,plannedTotal:1,requiredIds:['ITEM'],rows:[{id:'ITEM',status:'PASS',level:'HEALTHY'}]});
+ const clean={slug:cfg.slug,client:cfg.name,baseUrl:cfg.baseUrl,runId,timestamp:new Date().toISOString(),
+  hasApprovedPlan:true,plannedTotal:1,requiredIds:['ITEM'],rows:[{id:'ITEM',status:'PASS',level:'HEALTHY'}]};
+ save(summary,clean);
  const previous=process.env.QA_ENG_DIR;process.env.QA_ENG_DIR=base;
  let server;
  try{
@@ -42,6 +43,15 @@ test('dashboard never renders legacy incomplete or public client reports',{timeo
   assert.equal((await get('/api/clients/alpha/latest')).status,404);
   save(state,{version:1,status:'COMPLETE',runId});
   assert.equal((await get('/report?slug=alpha')).status,200);
+  const postExport=()=>fetch(origin+'/api/clients/alpha/export',{method:'POST',headers:{origin}});
+  assert.equal((await postExport()).status,200);
+  const report=loadReport(base,'alpha',{privateOnly:true});
+  assert.throws(()=>renderPrivateReport({...report,context:{scope:'contact alice@private.invalid'}}),/PRIVACY_REVIEW_REQUIRED/);
+  save(summary,{...clean,context:{scope:'contact alice@private.invalid'}});
+  assert.equal(loadReport(base,'alpha',{privateOnly:true}),null);
+  assert.equal((await get('/report?slug=alpha')).status,404);
+  assert.equal((await postExport()).status,404);
+  save(summary,clean);
   assert.equal((await (await get('/api/clients')).json()).clients.length,1);
   fs.chmodSync(summary,0o644);
   assert.equal((await get('/report?slug=alpha')).status,404);

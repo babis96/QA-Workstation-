@@ -13,6 +13,12 @@ function example(){
  const sources={};
  for(const [p,text] of Object.entries({
   'lib/example.mjs':'export function run(){return 1;}',
+  // The trace always includes these production result-model targets.
+  'lib/qa-result-model.cjs':'module.exports = {};',
+  'lib/legacy-result-model.cjs':'module.exports = {};',
+  'lib/legacy-failure-cause.cjs':'module.exports = {};',
+  'lib/fixture-result-model.cjs':'module.exports = {};',
+  'lib/manual-result-model.cjs':'module.exports = {};',
   'scripts/example.mjs':"import {run} from '../lib/example.mjs';\nrun();",
   'tests/example.test.mjs':"import {run} from '../lib/example.mjs';\ntest('runs',()=>run());"
  }))sources[p]={text,sha256:'a'.repeat(64)};

@@ -1,5 +1,6 @@
 import {readPrivateJson} from '../lib/private-record-store.mjs';
 import {privateArtifactDirectory,readPrivateArtifact} from '../lib/private-artifact-files.mjs';
+import {assertClientArtifactValues,assertClientArtifactText} from '../lib/client-artifact-privacy.mjs';
 import { inspectExportPrivacy } from './privacy-guard.mjs';
 import {reconcile} from './report-evidence.mjs';
 import fs from 'node:fs';
@@ -32,6 +33,9 @@ export function loadReport(base, slug, {privateOnly=false}={}) {
     if((privateOnly&&!state)||(state&&(state.version!==1||state.status!=='COMPLETE'||typeof state.runId!=='string')))return null;
     const summaryFile=path.join(dir,'reports','client-summary.json');
     const raw=privateOnly?privateRead(summaryFile):state?readPrivateJson(path.resolve(summaryFile),16000000):read(summaryFile);
+    // A privately stored file can still contain unsafe content. Review the
+    // decoded values again before exposing it through the dashboard.
+    if(privateOnly){assertClientArtifactValues(cfg);assertClientArtifactValues(raw);}
     if(state&&raw.runId!==state.runId)return null;
     const clientName = raw.client?.name ?? raw.client ?? raw.clientName;
     const baseUrl = raw.baseUrl ?? raw.client?.url;
@@ -215,4 +219,10 @@ export function renderReport({contract:c,clientName,baseUrl,run,image,pair,conte
   if(financial) pages+=shell('Financial evidence',`<h1>Pricing &amp; totals</h1><div class="finance">${financial}</div>`);
   if(other||(!separate&&visual)) pages+=shell('Supporting records',`<h1>Supporting records</h1>${other}${separate?'':visual}`);
   return fs.readFileSync(new URL('./report.html',import.meta.url),'utf8').replace(/\{\{(title|pages)\}\}/g,(_,key)=>key==='pages'?pages:e(clientName));
+}
+
+export function renderPrivateReport(report){
+  const html=renderReport(report);
+  assertClientArtifactText(html);
+  return html;
 }
