@@ -1097,9 +1097,8 @@
       }
     },
     "lib/fixture-screenshot.mjs": {
-      "sha256": "89e5983a768e7032ac45a7aefd93bfc9e157d42690994fa41b49b8f64b36fa65",
+      "sha256": "910943c274a461f79c2bffbfb1a608a1977d91bfcba6b17efb08c707338f36ea",
       "exports": [
-        "VISUAL_MASK_POLICY",
         "captureMaskedFixture"
       ],
       "links": {
@@ -1216,7 +1215,7 @@
       }
     },
     "lib/fixture-visual-capture.mjs": {
-      "sha256": "052468771f69fc27f633a84c440d4e0ae05eb9845dac59501122b47ad7d5e59f",
+      "sha256": "3a931ae6f1598a399691d2115f85cf18c94d499446d761cd01c3e3661f54b394",
       "exports": [
         "captureFixtureVisual",
         "visualFixtureTarget"
@@ -1783,7 +1782,7 @@
       "links": {}
     },
     "lib/private-visual-evidence.mjs": {
-      "sha256": "4ef7ae412298d57440db39ed967b8450cd72302263dad4e1ca5ff3dfcbc97e28",
+      "sha256": "26652f3bafa5dddc546d75532723953a40e11a476593e003183f0702ed5b3739",
       "exports": [
         "readCompletedVisual",
         "readVisualReference",
@@ -2601,6 +2600,13 @@
       ],
       "links": {}
     },
+    "lib/visual-mask-policy.mjs": {
+      "sha256": "04cfbb247c28275135f37747643b51bb936a606eb51f90ac432d20b490a6c43e",
+      "exports": [
+        "VISUAL_MASK_POLICY"
+      ],
+      "links": {}
+    },
     "lib/woocommerce-store-readonly.mjs": {
       "sha256": "5bdb36590371c0210fa0ac14cf997903efd251971219126c1a772a79d4a1da44",
       "exports": [
@@ -2778,7 +2784,7 @@
       "links": {}
     },
     "scripts/compare-runs.mjs": {
-      "sha256": "df6550badb24e1970656690f87ab4657a8d9727d93190678af7adcc643d8afcb",
+      "sha256": "4b0631adc04f5475f61c02af755b26d3a38def6ccc6b1e847ac0fe59488f717c",
       "exports": [],
       "links": {}
     },

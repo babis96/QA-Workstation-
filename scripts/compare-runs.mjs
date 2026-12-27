@@ -58,7 +58,7 @@ try{
 }catch{
  console.error('INCOMPLETE: private comparison state requires review');process.exit(2);
 }
-const {v,cmp,cov,out,issues,sla}=result;
+const {v,cmp,out,issues,sla}=result;
 if (args.includes('--json')) console.log(JSON.stringify(out, null, 2));
 else {
   console.log(`Πρόταση: ${v.verdict.toUpperCase()}${v.reasons.length ? ' · ' + v.reasons.join(' · ') : ''}  (η τελική απόφαση είναι ανθρώπινη)`);

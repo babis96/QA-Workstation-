@@ -14,3 +14,7 @@ The new tests cover privacy, interrupted state, comparison concurrency and
 real Chromium captures. The workflow also runs the existing comparison and
 browser checks. Completion of the remaining checkpoints requires additional
 route-level or external acceptance evidence.
+
+The first CI run found a duplicate local declaration and a pinned source
+hash conflict. The mask policy now lives in a shared module, preserving the
+pinned screenshot source. The comparison command uses one coverage binding.
