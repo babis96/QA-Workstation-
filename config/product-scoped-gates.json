@@ -136,6 +136,13 @@
       "requiredNames": [
         "attested local delivery binds oracle and output bytes through independent review"
       ]
+    },
+    {
+      "file": "tests/output-execution-coverage.test.cjs",
+      "requiredNames": [
+        "coverage distinguishes called symbols from loaded modules and unrelated files",
+        "coverage observes actual Node calls without treating unused functions as executed"
+      ]
     }
   ]
 }

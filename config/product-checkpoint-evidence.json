@@ -83,12 +83,12 @@
       "remaining": "The inventory contains 72 candidates with two guarded path reviews. Client summaries and private PDF structure checks cover selected outputs. Traces, clipboard, temporary files, unmarked images and remaining export paths need separate review."
     },
     "FIX-002-06": {
-      "evidence": "certifications/PRODUCT-INCREMENT-083.md",
-      "remaining": "Local signed fixture captures bind scope, revision, case, browser, viewport, time and byte digest. A separate verifier checks the staged package against trusted keys and an expected digest. Other evidence types and production key provisioning remain unverified."
+      "evidence": "certifications/PRODUCT-INCREMENT-103.md",
+      "remaining": "The opt-in local fixture package binds all file hashes, scope and oracle revisions to a trusted signature. Other evidence types and production key provisioning remain unverified."
     },
     "FIX-002-07": {
-      "evidence": "certifications/PRODUCT-INCREMENT-083.md",
-      "remaining": "Signed local fixture packages reject changed bytes, foreign scope and expired receipts. Non-synthetic screenshot packages and attempts to remove the synthetic marker are denied. Other exporters and production trust provisioning remain open."
+      "evidence": "certifications/PRODUCT-INCREMENT-103.md",
+      "remaining": "The strict opt-in local path rejects altered bytes, scope and downgraded packages before review and publication. Other exporters and production trust provisioning remain open."
     },
     "FIX-003-03": {
       "evidence": "certifications/PRODUCT-INCREMENT-084.md",
@@ -99,8 +99,8 @@
       "remaining": "Local multi-finding comparison across three browsers, durable claim recovery, signed build verification and offline signing of independently pinned deployment bytes passed independent CI. Real merchant deployment provenance and an authorized staging retest remain unverified."
     },
     "FIX-007-03": {
-      "evidence": "certifications/PRODUCT-INCREMENT-083.md",
-      "remaining": "Fixture and exploratory provenance is checked. Signed local captures bind scope, age and exact bytes; non-synthetic screenshot packages are denied. Other evidence types and production key provisioning remain unverified."
+      "evidence": "certifications/PRODUCT-INCREMENT-103.md",
+      "remaining": "The opt-in local fixture package independently verifies signed capture and package bytes, scope and oracle bindings. Other evidence types and production key provisioning remain unverified."
     },
     "FIX-007-33": {
       "evidence": "tests/fixture-retest-matrix-browser.test.mjs",

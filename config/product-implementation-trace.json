@@ -55,7 +55,7 @@
       "links": {}
     },
     "config/product-scoped-gates.json": {
-      "sha256": "aea86efad9b0713e568579fef09bf85a71a623fd7c536cccfa4780462346073a",
+      "sha256": "be41a2811a4a81657fe7f0174b49fd59858a98ca643d766748ef407bbbf0c094",
       "exports": [],
       "links": {}
     },
@@ -1595,6 +1595,13 @@
       ],
       "links": {}
     },
+    "lib/output-execution-coverage.cjs": {
+      "sha256": "61ad908bfaaa7908af886ac2e7f7d0c7632109144d02008c8968747331691100",
+      "exports": [
+        "classifyOutputCoverage"
+      ],
+      "links": {}
+    },
     "lib/phase-eh-discovery.mjs": {
       "sha256": "7f7e13454c2337a8266acd77741d06fb036a2f2e94f02c40284b5385c51731a2",
       "exports": [
@@ -2211,6 +2218,14 @@
         "isProductSuitePath",
         "sourceDigest",
         "verifySuiteTap"
+      ],
+      "links": {}
+    },
+    "lib/product-implementation-trace.mjs": {
+      "sha256": "49c54c508849ab50108dc51fc1fd4397ad03cc4417437d373c64108ca284dc81",
+      "exports": [
+        "buildImplementationTrace",
+        "traceSourcePaths"
       ],
       "links": {}
     },
@@ -3319,6 +3334,16 @@
       "exports": [],
       "links": {}
     },
+    "scripts/audit-legacy-output-review.mjs": {
+      "sha256": "f6550899aa97399d9534e50311b919b7e743ae5a2a623d1afe17e3f61c193510",
+      "exports": [],
+      "links": {}
+    },
+    "scripts/audit-output-execution.mjs": {
+      "sha256": "3ea9453fbc176e4308bc5b095aff18b2d3c273c28e97af918e9e4d3f8b35efcb",
+      "exports": [],
+      "links": {}
+    },
     "scripts/audit-product-trace.py": {
       "sha256": "f8e6043ef4d849adabba41e0091cff65f97e1f6fe67c324006237fed285de337",
       "exports": [],
@@ -4041,6 +4066,14 @@
     "tests/manual-planner-result-model.test.mjs": {
       "sha256": "91c58c562035c6f42434e98b869de5549ee4fbf9fe641e1fc160983de78ec500",
       "exports": [],
+      "links": {}
+    },
+    "tests/output-execution-coverage.test.cjs": {
+      "sha256": "ef50021a3a565abeda335710196f98659ba2ee03524372f02d9375f12e8906ec",
+      "exports": [
+        "called",
+        "unused"
+      ],
       "links": {}
     },
     "tests/phase-eh-browser.test.mjs": {
