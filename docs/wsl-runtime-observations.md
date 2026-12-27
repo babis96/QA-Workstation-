@@ -34,3 +34,17 @@ or shell profiles. An interrupted or invalid download is removed. An
 existing destination is never overwritten. This optional installation
 requires network access to nodejs.org and the local tools curl, xz, tar,
 sha256sum and flock.
+
+## Check a supplied observation
+
+Run `python3 scripts/verify-wsl-observation.py /path/to/observation.log`
+from a checkout containing the reported commit. Use `-` to read standard
+input. The input may include installation output before the JSON report.
+The checker compares the commit's tree and lockfile, validates the reported
+runtime and recovery fields, and rejects inconsistent success claims.
+It exits with code 2 for an incomplete or invalid observation.
+
+The result checks consistency only. A pasted log cannot authenticate the
+machine or prove that commands ran. Checkpoint certification remains
+`NOT_PERFORMED`. Keep logs private and use separate authorized review for
+machine evidence.
