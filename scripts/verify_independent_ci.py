@@ -130,7 +130,7 @@ def run_independent(args):
             "source": args.source, "manifest": MANIFEST_SHA,
             "primaryReceipt": args.receipt, "independentReceipt": sha(body),
             "suites": result["suites"], "namedTests": result["namedTests"],
-            "orders": len(result["orders"])
+            "orders": len(result["orders"]), "executedBindings": result["executedBindings"]
         }, sort_keys=True), flush=True)
 
 

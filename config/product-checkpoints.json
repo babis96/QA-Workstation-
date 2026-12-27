@@ -17,8 +17,8 @@
       "id": "FIX-001-02",
       "description": "Σύγκρινε branches και παλιές πιστοποιήσεις με την παρούσα έκδοση. Για κάθε αρχικό ID συμπλήρωσε σύμβολο, ενεργό σημείο κλήσης και test.",
       "status": "PARTIAL",
-      "evidence": "config/product-implementation-trace.json",
-      "remaining": "The 200-row register records static symbol, caller and test candidates. 123 rows have a linked caller and test candidate. Per-ID semantic matching and independent execution evidence remain unverified."
+      "evidence": "certifications/PRODUCT-INCREMENT-073.md",
+      "remaining": "The 200-row register records static symbol and caller candidates. CI additionally binds 43 executed local test references to 41 original requirements. Remaining IDs and full semantic acceptance, including human review, remain unverified."
     },
     {
       "id": "FIX-001-03",
@@ -633,8 +633,8 @@
       "id": "FIX-008-03",
       "description": "Επανέλεγξε ανεξάρτητα κάθε αρχικό ID, κάθε γραμμή καταλόγου και κάθε ενεργή έξοδο. Κανένα υποχρεωτικό skip ως επιτυχία.",
       "status": "PARTIAL",
-      "evidence": "scripts/independent_product_audit.py",
-      "remaining": "The independent audit checks all 200 requirement records, 121 catalog rows, 92 checkpoints and the static export inventory. A separate CI runner independently reruns the mandatory gates. Per-ID semantic acceptance and output verification or explicit denial for every active route remain outstanding."
+      "evidence": "certifications/PRODUCT-INCREMENT-073.md",
+      "remaining": "The independent audit checks all 200 requirement records, 121 catalog rows, 92 checkpoints and the static export inventory. It validates 43 local test bindings for 41 original IDs against the independently verified receipt. Full per-ID acceptance and output verification or explicit denial for all active routes remain outstanding."
     },
     {
       "id": "FIX-008-04",

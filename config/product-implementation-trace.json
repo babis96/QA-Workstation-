@@ -44,6 +44,11 @@
       "exports": [],
       "links": {}
     },
+    "config/product-executed-test-evidence.json": {
+      "sha256": "1bc1382a1072a3423d53726d1ba4ba2d38fde8110d137fc1deab6980079bda9f",
+      "exports": [],
+      "links": {}
+    },
     "config/product-traceability.json": {
       "sha256": "bce56dc660775cdf70906c15674e77151730c3f65f3ea3c7742e910a209da7ee",
       "exports": [],
@@ -313,6 +318,11 @@
       "exports": [
         "buildServerReleaseCheck"
       ],
+      "links": {}
+    },
+    "docs/executed-test-evidence.md": {
+      "sha256": "92ad594c8892e0d863edfdb7e820391ef505edbf21f8471c014fd944763ec1bc",
+      "exports": [],
       "links": {}
     },
     "docs/fixture-evidence-boundary.md": {
@@ -908,6 +918,11 @@
       ],
       "links": {}
     },
+    "lib/executed_test_evidence.py": {
+      "sha256": "cacaee79223b09185c624243ad5970b7d19b3c210fcfb85c1dbfd2228c14be1d",
+      "exports": [],
+      "links": {}
+    },
     "lib/fixture-batch-budget.mjs": {
       "sha256": "bf7aa4768e23c8e6f7c3796377153bb8f3bb58e3c6bbabc851519da42220e184",
       "exports": [
@@ -1345,7 +1360,7 @@
       }
     },
     "lib/phase-eh-export-audit.mjs": {
-      "sha256": "e19ba9b6bf811453002ee5ddd67f97622d99259373810d007606c037febfaa5c",
+      "sha256": "483a5833149555646c85888f5220e1e3ed86a3efc1e41afddcc392bb07eaa29d",
       "exports": [
         "assertPublicMetadata",
         "checkExportInventory",
@@ -2729,7 +2744,7 @@
       "links": {}
     },
     "scripts/independent_product_audit.py": {
-      "sha256": "0bf9ad559d65fe49b96c4a7f4c823bf649e6124cdbd61acaa1286eb1a93d0e3a",
+      "sha256": "2a6d666ecdb14401202a3a8493300798baaf2991563d59d016e656d680881ebd",
       "exports": [],
       "links": {}
     },
@@ -2936,7 +2951,7 @@
       "links": {}
     },
     "scripts/verify_independent_ci.py": {
-      "sha256": "2dbbfdedc365dcb6ba462b7af82234703f806335036762c2933fbe4cb667db52",
+      "sha256": "efd1dc6880c2b560ff708057c9c3b567f749d2cf9620d3b763a94310dfc2dfc2",
       "exports": [],
       "links": {}
     },
@@ -3169,6 +3184,11 @@
     },
     "tests/publication-recovery.test.mjs": {
       "sha256": "839cc5aa10f8be5a84421236de8c435675950c0194309ad1ba2ce47cd0bc171e",
+      "exports": [],
+      "links": {}
+    },
+    "tests/python/test_executed_test_evidence.py": {
+      "sha256": "86c7eab857efab5962cf324b61f3f770617e9905c5afb1d5bcfcc4b11da628c6",
       "exports": [],
       "links": {}
     },

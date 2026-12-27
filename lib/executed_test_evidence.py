@@ -1,0 +1,85 @@
+"""Check explicit links between requirements, source calls and verified test receipts."""
+import hashlib
+import json
+import re
+from pathlib import Path
+
+EXPECTED_IDS = set("""APQA-003 APQA-004 APQA-005 APQA-007 APQA-014 APQA-015 ECJA-005 ECJA-013 ECJA-015 ECJA-017 QBE-005 QBE-010 QBE-015 QBE-016 QBE-019 QBE-050 QBE-051 QBE-052 QBE-054 QBE-055 QBE-058 QBE-068 QBE-069 QBE-070 RIE-005 RIE-006 RIE-014 RIE-021 RIE-023 RIE-026 RIE-027 RIE-032 RIE-033 RIE-036 UEA-005 UEA-008 UEA-011 UEA-014 UEA-019 UEA-021 UEA-037""".split())
+TEST_HEAD = re.compile(r"^[ \t]*test\((['\"])([^\r\n]*?)\1", re.M)
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def source_lines(root, trace, name):
+    require(isinstance(name, str) and re.fullmatch(r"[A-Za-z0-9_./-]+", name) and
+            not name.startswith("/") and all(x not in {"", ".", ".."} for x in name.split("/")),
+            "EVIDENCE_SOURCE_PATH")
+    file = root / name
+    require(file.is_file() and not file.is_symlink() and file.resolve().is_relative_to(root.resolve()),
+            "EVIDENCE_SOURCE_FILE")
+    raw = file.read_bytes()
+    require(name in trace["files"] and hashlib.sha256(raw).hexdigest() == trace["files"][name]["sha256"],
+            "EVIDENCE_SOURCE_HASH " + name)
+    return raw.decode("utf-8").splitlines()
+
+
+def validate_bindings(root, mapping, trace, requirements, manifest, receipt):
+    require(mapping.get("version") == 1 and isinstance(mapping.get("rows"), list), "EVIDENCE_MAP")
+    originals = {row["id"]: row for row in requirements}
+    require(len(originals) == len(requirements), "EVIDENCE_ORIGINAL_IDS")
+    suites = {s["file"]: set(s["requiredNames"]) for s in manifest["suites"]}
+    reports = {r["file"]: set(r["names"]) for r in receipt["reports"]}
+    require(len(suites) == len(manifest["suites"]) and len(reports) == len(receipt["reports"]),
+            "EVIDENCE_DUPLICATE_SUITE")
+    seen, ids, cache = set(), set(), {}
+
+    def lines(name):
+        if name not in cache:
+            cache[name] = source_lines(root, trace, name)
+        return cache[name]
+
+    for row in mapping["rows"]:
+        require(set(row) == {"id", "deliverable", "artifact", "symbol", "caller", "test", "scope"},
+                "EVIDENCE_ROW_FIELDS")
+        key, artifact, symbol = row["id"], row["artifact"], row["symbol"]
+        caller, test = row["caller"], row["test"]
+        require(key in originals and row["deliverable"] == originals[key]["deliverable"] and
+                isinstance(row["scope"], str) and 0 < len(row["scope"]) <= 200 and
+                re.fullmatch(r"[A-Za-z_$][A-Za-z0-9_$]*", symbol), "EVIDENCE_REQUIREMENT")
+        require(set(caller) == {"path", "line"} and set(test) == {"path", "line", "name"},
+                "EVIDENCE_LINK_FIELDS")
+        identity = (key, artifact, symbol, test["path"], test["name"])
+        require(identity not in seen, "EVIDENCE_DUPLICATE_BINDING")
+        seen.add(identity)
+        ids.add(key)
+        link = trace["files"].get(artifact, {}).get("links", {}).get(symbol, {})
+        require(caller in link.get("callerCandidates", []) and test in link.get("testCandidates", []),
+                "EVIDENCE_TRACE_LINK " + key)
+        require(test["name"] in suites.get(test["path"], set()) and
+                test["name"] in reports.get(test["path"], set()), "EVIDENCE_TEST_NOT_EXECUTED " + key)
+        lines(artifact)
+        pattern = re.compile(r"(?<![A-Za-z0-9_$])" + re.escape(symbol) + r"\s*\(")
+        for ref in (caller, test):
+            source = lines(ref["path"])
+            require(type(ref["line"]) is int and 0 < ref["line"] <= len(source) and
+                    pattern.search(source[ref["line"] - 1]), "EVIDENCE_CALL_LINE " + key)
+        test_source = "\n".join(lines(test["path"])[:test["line"]])
+        heads = list(TEST_HEAD.finditer(test_source))
+        require(heads and heads[-1].group(2) == test["name"], "EVIDENCE_TEST_NAME " + key)
+
+    require(ids == EXPECTED_IDS and len(seen) == 43, "EVIDENCE_BINDING_COVERAGE")
+    return {"requirements": len(ids), "bindings": len(seen), "scope": "local test evidence only"}
+
+
+def audit_bindings(root, manifest, receipt):
+    mapping = read_json(root / "config/product-executed-test-evidence.json")
+    trace = read_json(root / "config/product-implementation-trace.json")
+    requirements = read_json(root / "config/product-traceability.json")["requirements"]
+    return validate_bindings(root, mapping, trace, requirements, manifest, receipt)

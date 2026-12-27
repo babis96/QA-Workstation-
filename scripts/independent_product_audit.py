@@ -6,10 +6,13 @@ import json
 import os
 import re
 import subprocess
+import sys
 from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from lib.executed_test_evidence import audit_bindings
 ID = re.compile(r"(?:QBE|APQA|UEA|ECJA|RIE)-\d{3}\Z")
 HEX = re.compile(r"[a-f0-9]{64}\Z")
 PINNED_MANIFEST_COMMIT = "ead91e5fd182e96b58b082add2eb71a6798c7ec4"
@@ -241,7 +244,8 @@ def audit_gates(directory, expected_source, expected_manifest, expected_receipt)
         if file == "tests/phase-eh-browser.test.mjs":
             orders = order_evidence(tap.decode())
     require(len(orders) == 20, "MISSING_ORDER_EVIDENCE")
-    return {"suites": len(suites), "namedTests": total, "orders": orders}
+    return {"suites": len(suites), "namedTests": total, "orders": orders,
+            "executedBindings": audit_bindings(ROOT, manifest, receipt)}
 
 
 def main():
