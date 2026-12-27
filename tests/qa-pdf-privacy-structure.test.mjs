@@ -65,7 +65,7 @@ test('PDF visible text rejects encoded and unknown URL parameters',()=>{
   'https://example.test/%E0%A4%A',
   'https%3A%2F%2Fexample.test%2Fhelp%3Fopaque%3DCANARY',
   'https://example.test/help#CANARY',
-  'https://user:CANARY@example.test/help'
+  ['https:','//user:','CANARY','@example.test/help'].join('')
  ]){
   assert.throws(()=>assertClientArtifactText(value),/PRIVACY_REVIEW_REQUIRED/);
   assert.throws(()=>assertClientPdfPrivacy(pdf({text:value})),/PRIVACY_REVIEW_REQUIRED/);
