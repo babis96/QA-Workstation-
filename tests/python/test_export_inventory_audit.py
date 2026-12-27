@@ -39,6 +39,20 @@ class ExportInventoryAuditTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "EXPORT_INVENTORY_ROW"):
             audit_export_inventory(self.root)
 
+    def test_delegated_private_record_writer_is_inventoried(self):
+        delegated = self.root / "scripts/delegated.mjs"
+        delegated.write_text(
+            "import {writePrivateJson} from '../lib/private-record-store.mjs';\n"
+            "privatePath.assertPrivatePath(out); writePrivateJson(out, {tenantId});\n",
+            encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "EXPORT_INVENTORY_PATHS"):
+            audit_export_inventory(self.root)
+        row = {"path": "scripts/delegated.mjs", "sha256": sha(delegated.read_bytes()),
+               "assessment": "static", "signals": {"scope": True, "privacy": True, "approval": False},
+               "findings": ["APPROVAL_BINDING_UNCONFIRMED"], "disposition": "internal-review-required"}
+        self.write_register([self.row, row])
+        self.assertEqual(audit_export_inventory(self.root)["candidates"], 2)
+
     def test_unregistered_writer_and_duplicate_rows_are_rejected(self):
         (self.root / "scripts/new.mjs").write_text("fs.writeFileSync('out', 'data');", encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "EXPORT_INVENTORY_PATHS"):
