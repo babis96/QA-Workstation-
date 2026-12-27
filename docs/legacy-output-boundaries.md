@@ -76,3 +76,9 @@ Symlinks, hard links and special files are refused. An exclusive private
 intent record is written before deletion and a completion or incomplete
 receipt afterward. A receipt collision stops the operation. Only synthetic
 temporary files are used in automated pruning tests.
+
+Legacy test plans use a private engagement directory selected by the
+operator. Each plan is bound to the matching client configuration. Invalid
+records, linked files and unsafe paths are refused. Concurrent updates
+serialize under a kernel lock. The legacy dashboard endpoint refuses
+unreviewed storage and exposes no file contents on error.

@@ -78,11 +78,11 @@ try {
   assert.equal(history.at(-1).scopeChanges.filter(c => c.field === 'revision').length, 32);
   assert.equal(new Set(history.at(-1).fails).size, 17);
   assert.equal(await run([path.join(root, 'scripts/client-report.mjs'), 'results.json', 'Checkout Demo', 'delivery']), 0);
-  const pdfText = execFileSync('pdftotext', ['-layout',path.join(dir, 'delivery/report.pdf'),'-'], { encoding: 'utf8' });
+  const pdfText = execFileSync('pdftotext', ['-layout',path.join(dir, 'delivery.pending/report.pdf'),'-'], { encoding: 'utf8' });
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage();
-    for (const file of ['docs/index.html','delivery/index.html']) {
+    for (const file of ['docs/index.html','delivery.pending/index.html']) {
       await page.goto(pathToFileURL(path.join(dir, file)).href);
       await page.setViewportSize({width:360,height:800});
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),file + ': mobile horizontal overflow');
@@ -146,7 +146,7 @@ try {
     for(const bug of notes.bugs)Object.assign(bug,{tenantId:'fixture',orderId:'fixture-order',runId:'fixture-run'});
     fs.writeFileSync(notesPath,JSON.stringify(notes),{mode:0o600});
     assert.equal(await run([path.join(root,'scripts/client-report.mjs'),'results.json','Checkout Demo','combined','manual-qa.json']),0);
-    const combined = path.join(dir,'combined/report.pdf');
+    const combined = path.join(dir,'combined.pending/report.pdf');
     const extracted = execFileSync('pdftotext',['-layout',combined,'-'],{encoding:'utf8'}).replace(/\s+/g,' ');
     for (const v of [...Object.values(fields),'M-001','CART-VARIANT','CHECKOUT-ENTRY','Σχετική αποτυχία αυτοματισμού','variant (desktop)']) assert.ok(extracted.includes(v),v);
     assert.ok(!extracted.includes('Αποθήκευση ευρήματος'));
@@ -161,6 +161,6 @@ try {
     assert.equal(await run([path.join(root,'scripts/client-report.mjs'),'results.json','Checkout Demo','invalid','mismatch.json']),1);
     console.log('Combined PDF verified: manual fields, automatic failures, 640x320 screenshot and run isolation.');
   } finally { await browser.close(); }
-  if (process.env.QA_CHECKOUT_EXPORT) fs.cpSync(path.join(dir,'combined'), process.env.QA_CHECKOUT_EXPORT, { recursive: true });
+  if (process.env.QA_CHECKOUT_EXPORT) fs.cpSync(path.join(dir,'combined.pending'), process.env.QA_CHECKOUT_EXPORT, { recursive: true });
   console.log('Checkout regression verified in both dashboards and extracted PDF text.');
 } finally { server.close(); fs.rmSync(dir, { recursive: true, force: true }); }

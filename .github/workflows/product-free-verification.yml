@@ -52,12 +52,14 @@ jobs:
           python3 scripts/legacy_implementation_audit.py
           python3 scripts/legacy_resolution.py
           python3 scripts/audit_ecja_reuse.py
+          python3 scripts/verify-wsl-observation.py config/wsl-observations/f25b2d1.json
           node --test tests/implementation-trace.test.mjs
           node scripts/audit-implementation-trace.mjs --check
           node --test tests/legacy-crosswalk.test.mjs
           node --test tests/fixture-retest-matrix-browser.test.mjs
           node --test tests/private-render-stage.test.mjs tests/private-report-pdf.test.mjs tests/private-dashboard-boundary.test.mjs
           node --test tests/evidence-pruning.test.cjs
+          node --test tests/legacy-test-plans.test.mjs tests/dashboard-fixture-identities.test.mjs
           node scripts/check-history.mjs
           node scripts/verify-client-report.mjs
           node --test tests/client-artifact-privacy.test.mjs scripts/check-phase-b-d.integration.test.mjs
@@ -160,6 +162,7 @@ jobs:
           node --test tests/fixture-stop-monitor.test.mjs tests/legacy-operations-boundary.test.mjs tests/legacy-gate-output.test.mjs tests/legacy-egress-boundary.test.mjs tests/legacy-export-content.test.mjs
           node --test tests/private-report-pdf.test.mjs tests/private-dashboard-boundary.test.mjs
           node --test tests/evidence-pruning.test.cjs
+          node --test tests/legacy-test-plans.test.mjs tests/dashboard-fixture-identities.test.mjs
           node scripts/check-history.mjs
           node --test tests/client-audit-stop.test.mjs tests/private-screenshot-provenance.test.mjs tests/fixture-hygiene-tls.test.mjs
           node --test tests/qa-repair-webkit.test.mjs

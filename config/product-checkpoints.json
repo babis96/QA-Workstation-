@@ -45,22 +45,22 @@
       "id": "FIX-002-01",
       "description": "Βρες το ήδη εγκατεστημένο Node 24 στο ~/.local/opt και σε νέο μη διαδραστικό shell. Δεύτερη εκτέλεση χωρίς επανεγκατάσταση.",
       "status": "PARTIAL",
-      "evidence": "tests/runtime-preflight.test.mjs",
-      "remaining": "A clean shell resolves the newest existing Node 24 under the configured home. The user’s actual WSL installation and a second real shell remain unverified."
+      "evidence": "docs/wsl-runtime-observations.md",
+      "remaining": "The supplied WSL observation reports two matching clean-shell resolutions of Node 24.24.0. Its source tree and lockfile match Git. Machine authenticity and independent checkpoint review remain unverified."
     },
     {
       "id": "FIX-002-02",
       "description": "Έλεγξε έκδοση npm, lockfile, browser binaries, Poppler και γραμματοσειρές πριν από τα tests. Κατέγραψε αποκλίσεις από pinned εκδόσεις.",
       "status": "PARTIAL",
-      "evidence": "lib/runtime-preflight.mjs",
-      "remaining": "The preflight reports versions and missing dependencies and blocks the full gate. The pinned browser installation and actual WSL audit remain unverified."
+      "evidence": "docs/wsl-runtime-observations.md",
+      "remaining": "The supplied WSL observation reports the lockfile-matched Playwright version, PDF tools, Noto Sans and successful Chromium, Firefox and WebKit launches. Machine authenticity and independent checkpoint review remain unverified."
     },
     {
       "id": "FIX-002-03",
       "description": "Δοκίμασε καθαρό WSL, επανεκκίνηση μετά από διακοπή και επαναφορά backup με έλεγχο hash.",
       "status": "PARTIAL",
-      "evidence": "docs/qbe-recovery-drill.md",
-      "remaining": "The synthetic Linux drill exercises clean shell resolution, SIGKILL during an uncommitted SQLite transaction, online backup, trusted-hash restore and tenant isolation. The actual clean WSL installation, browser setup and machine-specific restart evidence remain unverified."
+      "evidence": "docs/wsl-runtime-observations.md",
+      "remaining": "The supplied WSL observation reports clean-shell repetition, SIGKILL during a write, online backup, trusted-hash restore and tenant isolation. The log is consistent with the pinned Git source. Machine authenticity and independent checkpoint review remain unverified."
     },
     {
       "id": "FIX-002-04",

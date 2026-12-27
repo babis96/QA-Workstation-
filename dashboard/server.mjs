@@ -376,7 +376,13 @@ const server = http.createServer((req, res) => {
     }).catch(error=>{if(!res.writableEnded)json(res,error.message==='BODY_TOO_LARGE'?413:400,{error:'INVALID_DRAFT_REQUEST'});});
     return;
   }
-  const pm=url.pathname.match(/^\/api\/clients\/([^/]+)\/plans$/);if(pm){return validSlug(pm[1])?json(res,200,{slug:pm[1],plans:loadTestPlans(engDir,pm[1])}):json(res,400,{error:'invalid_slug'});}
+  const pm=url.pathname.match(/^\/api\/clients\/([^/]+)\/plans$/);
+  if(pm){
+    if(req.method!=='GET')return json(res,405,{error:'METHOD_NOT_ALLOWED'});
+    if(!validSlug(pm[1]))return json(res,400,{error:'invalid_slug'});
+    try{return json(res,200,{slug:pm[1],plans:loadTestPlans(engDir,pm[1])});}
+    catch{return json(res,400,{error:'PLAN_REVIEW_REQUIRED'});}
+  }
   const ptm=url.pathname.match(/^\/api\/clients\/([^/]+)\/portal$/);if(ptm){if(!validSlug(ptm[1]))return json(res,400,{error:'invalid_slug'});const rep=loadReport(engDir,ptm[1]);const bugs=(rep?.contract?.checks||[]).filter(c=>c.status==='FAIL'||c.status==='WARN');return json(res,200,buildPortalView(ptm[1],rep?.contract,bugs));}
   if(url.pathname==='/api/scheduler/clients'){return json(res,200,{clients:listScheduledClients(engDir)});}
   return json(res, 404, { error: 'not_found' });

@@ -48,3 +48,29 @@ The result checks consistency only. A pasted log cannot authenticate the
 machine or prove that commands ran. Checkpoint certification remains
 `NOT_PERFORMED`. Keep logs private and use separate authorized review for
 machine evidence.
+
+## Supplied observation for f25b2d1
+
+The supplied log reports Node 24.24.0, repeated clean-shell resolution,
+Chromium, Firefox and WebKit launches, and a passing SQLite recovery drill.
+The consistency checker matched the Git tree and lockfile. The normalized
+[observation](../config/wsl-observations/f25b2d1.json) has SHA-256 `7cfd74300fca2250059be7c351448597fbdc066722675ef4db04e6c37a479ff8`.
+The supplied log's SHA-256 was `7bbc11274bc0222aadb76b64279f8bbf681e733cb98731776f17a9ed258b2ace`. The installation output is not stored.
+
+The checker could not establish machine authenticity. The report does not
+certify any checkpoint. At the time of this review, the lockfile and the
+runtime, shell resolver and recovery source files checked against the
+reported commit were unchanged. A later source change requires a fresh
+comparison or observation.
+
+To repeat the source comparison from the repository root, run
+
+```bash
+git diff --exit-code f25b2d1 -- package-lock.json scripts/qa-node.sh \
+  scripts/qa-wsl-evidence.mjs lib/runtime-preflight.mjs \
+  lib/qbe-recovery-drill.cjs lib/qbe-sqlite-recovery.cjs \
+  lib/qbe-store.cjs scripts/qbe-sqlite-recovery.mjs
+```
+
+An empty diff establishes equality for these files only. It does not
+authenticate the machine or certify the current full product.

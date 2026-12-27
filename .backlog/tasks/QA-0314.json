@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0314",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Record consistent WSL runtime observation",
+  "outcome": "Preserve the supplied WSL observation and its limited provenance.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Validate the supplied WSL observation against its Git tree and lockfile.",
+    "Record browser and recovery results without claiming machine authenticity.",
+    "Update the three affected checkpoint notes and run the observation validator."
+  ],
+  "scope": {
+    "include": [
+      "WSL observation evidence and checkpoint notes."
+    ],
+    "exclude": [
+      "Main, paid services, publication, live customer actions and independent checkpoint certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/README.md",
+      "purpose": "Backlog protocol."
+    },
+    {
+      "path": "lib/wsl_observation_validation.py",
+      "purpose": "Observation validation."
+    },
+    {
+      "path": "config/product-checkpoint-evidence.json",
+      "purpose": "Checkpoint notes."
+    }
+  ],
+  "outputs": [
+    "config/wsl-observations/f25b2d1.json",
+    "docs/wsl-runtime-observations.md",
+    "config/product-checkpoint-evidence.json"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "The supplied observation is bound to the historical Git source.",
+      "check": {
+        "kind": "file_contains",
+        "path": "config/wsl-observations/f25b2d1.json",
+        "text": "f25b2d1c6792a487e72ef96466b8697ac265f066"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "The observation notes retain the authentication limitation.",
+      "check": {
+        "kind": "file_contains",
+        "path": "docs/wsl-runtime-observations.md",
+        "text": "machine authenticity"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798354088,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798354088,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798354116,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

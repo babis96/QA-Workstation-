@@ -1,6 +1,6 @@
 # Product completion status
 
-Current engineering register: **22/92 locally verified (23.9%)**, 29 partial, 34 open and 7 blocked. Imported FIX tasks still require separate independent or human verification.
+Current engineering register: **55/92 locally verified (59.8%)**, 30 partial and 7 blocked. The counts come from [the checkpoint register](config/product-checkpoints.json). Imported FIX tasks still require separate independent or human verification.
 
 See [the complete checkpoint register](PRODUCT_CHECKPOINTS.md) for all 92 decisions and 53 phase packages. The pinned roadmap is in [docs](docs/QA-Product-Roadmap.md).
 
@@ -31,7 +31,7 @@ Additional partial work remains open
 | FIX-002-09 | Pinned mandatory local suite manifest and separate verifier process reject missing, skipped, duplicate and failed results. | Protected CI execution and complete historical coverage remain open. |
 | FIX-003-08/09 | Fixture preflight and explicit stored approval, scoped digest, atomic grant and revocation. Direct fixture audit requires the grant. | Real representative authentication, domain control and production activation remain open. |
 
-No release, live customer execution or commercial readiness is certified. The verified count is 19/92 (20.65%).
+No release, live customer execution or commercial readiness is certified. The sections below retain historical increment results.
 
 ## Live progress and recovery
 
@@ -71,7 +71,7 @@ Limits apply to guarded local fixture execution.
 | FIX-005-06 | VERIFIED | Fixture business rules resolve to separately pinned contracts. Approval binds the contract digest. Empty, unknown or mismatched expectations and incomplete UI/API observations cannot pass. |
 | FIX-005-08 | VERIFIED | Product failure, runner error, access blockage and incomplete data have distinct outcomes. Non-applicability requires signed scoped review of actual source bytes and is counted separately from passes. |
 
-The verified count is 19/92 (20.65%). Oracle contracts cover only the controlled fixture cases.
+At this earlier increment, 19/92 were locally verified. Oracle contracts cover only the controlled fixture cases.
 
 ## Browser and viewport matrix
 

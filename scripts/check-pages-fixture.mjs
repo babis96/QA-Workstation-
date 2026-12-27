@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync, spawn } from 'node:child_process';
 import os from 'node:os';
-import {prepareDashboardFixture} from '../tests/helpers/prepare-dashboard-fixture.mjs';
+import {prepareDashboardFixture,fixtureFailureIdentities} from '../tests/helpers/prepare-dashboard-fixture.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 execFileSync(process.execPath, [path.join(root, 'scripts/check-pilot-run.mjs')], { cwd: root, stdio: 'inherit' });
 // Keep customer configuration and generated reports untouched.
@@ -44,15 +44,18 @@ try {
     assert.equal(await run([path.join(root, 'dashboard.mjs')]), 0);
     const latest = JSON.parse(fs.readFileSync(path.join(dir, 'docs/history.json'))).at(-1);
     assert.equal(latest.fails.length, faulty ? 2 : 0);
-    assert.ok(latest.fails.every(n => n.includes('προορισμός συνδέσμου')));
+    const expected=fixtureFailureIdentities(dir,'προορισμός συνδέσμου a');
+    assert.equal(expected.length,faulty?2:0);
+    assert.deepEqual([...latest.fails].sort(),expected);
   }
   const exporter = path.join(root, 'scripts/client-report.mjs');
   assert.equal(await run([exporter, 'results.json', 'Other client', 'rejected']), 1);
   assert.ok(!fs.existsSync(path.join(dir, 'rejected')));
   assert.equal(await run([exporter, 'results.json', 'Fixture', 'delivery']), 0);
-  assert.equal(fs.readFileSync(path.join(dir, 'delivery/report.pdf')).subarray(0, 5).toString(), '%PDF-');
-  assert.deepEqual(fs.readdirSync(path.join(dir, 'delivery')).sort(), ['index.html', 'receipt.json', 'report.pdf']);
-  if (process.env.QA_DEMO_EXPORT) fs.cpSync(path.join(dir, 'delivery'), process.env.QA_DEMO_EXPORT, { recursive: true });
+  assert.ok(!fs.existsSync(path.join(dir,'delivery')));
+  assert.equal(fs.readFileSync(path.join(dir, 'delivery.pending/report.pdf')).subarray(0, 5).toString(), '%PDF-');
+  assert.deepEqual(fs.readdirSync(path.join(dir, 'delivery.pending')).sort(), ['index.html', 'receipt.json', 'report.pdf']);
+  if (process.env.QA_DEMO_EXPORT) fs.cpSync(path.join(dir, 'delivery.pending'), process.env.QA_DEMO_EXPORT, { recursive: true });
   // The unscoped legacy entrypoint must refuse to create a PDF.
   assert.notEqual(await run([path.join(root, 'report-pdf.mjs')]), 0);
   assert.equal(fs.existsSync(path.join(dir, 'docs/report.pdf')), false);

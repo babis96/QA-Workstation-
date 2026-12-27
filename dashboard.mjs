@@ -22,7 +22,7 @@ const r=JSON.parse(resultBytes.toString('utf8'));
 const strip = s => String(s || '').replace(/\u001b\[[0-9;]*m/g, '');
 const runKey=createHash('sha256').update(resultBytes).digest('hex');
 const failures = [], warns = [], perf = {}, crawl = {}, slow = {};
-const coverage = [], pricing = [], performance = [], legacyRows=[];
+const coverage = [], pricing = [], performance = [], legacyRows=[],renderScopes=[];
 const passed = new Set();
 const walk = (s, path) => {
   const p = s.title && !s.title.endsWith('.ts') ? s.title : path;
@@ -30,6 +30,9 @@ const walk = (s, path) => {
     const last = t.results[t.results.length - 1] || {};
     const annotation = (t.annotations || []).find(a => a.type === 'checkout-scope');
     const scope = annotation && JSON.parse(annotation.description);
+    const fixture = process.env.QA_SYNTHETIC_DEMO==='1' &&
+      (t.annotations || []).find(a=>a.type==='fixture-render-scope');
+    renderScopes.push(scope || (fixture && JSON.parse(fixture.description)) || null);
     const identity = scope && JSON.stringify([scope.client, scope.environment, scope.origin, scope.id, scope.variant, t.projectName]);
     const name = `${p} › ${sp.title} (${t.projectName})`;
     const legacyRow={identity:identity||null,name,specId:sp.id??null,project:t.projectName??null,
@@ -79,7 +82,7 @@ const st = r.stats || {};
 if (client && !Number.isFinite(Date.parse(st.startTime))) throw Error('Λείπει η ώρα της εκτέλεσης.');
 // Client data may only be rendered in an approved private staging directory.
 if(client&&!privateReport)requirePrivateClientRender({cwd:process.cwd(),site:client,runKey,
- scopes:coverage.map(c=>c.scope).filter(Boolean)});
+ scopes:renderScopes});
 if(!privateReport){
  const docs=path.resolve('docs');
  fs.mkdirSync(docs,{recursive:true,mode:0o700});

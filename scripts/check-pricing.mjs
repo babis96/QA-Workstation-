@@ -90,18 +90,18 @@ try {
     assert.equal(await run([path.join(root,'dashboard.mjs')]),0);
     if (!faulty) {
       assert.equal(await run([path.join(root,'scripts/client-report.mjs'),'results.json','Pricing Demo','baseline']),0);
-      const clean = execFileSync('pdftotext',['-layout',path.join(dir,'baseline/report.pdf'),'-'],{encoding:'utf8'}).replace(/\s+/g,' ');
+      const clean = execFileSync('pdftotext',['-layout',path.join(dir,'baseline.pending/report.pdf'),'-'],{encoding:'utf8'}).replace(/\s+/g,' ');
       for (const net of ['49,99 €','50,00 €','50,01 €']) assert.ok(clean.includes(net),net);
       assert.ok(!clean.includes('Αποκλίσεις ανά ποσό'));
     }
   }
   assert.equal(await run([path.join(root,'scripts/client-report.mjs'),'results.json','Pricing Demo','delivery']),0);
   const normalize = s => s.replace(/\s+/g,' ').trim();
-  const pdf = normalize(execFileSync('pdftotext',['-layout',path.join(dir,'delivery/report.pdf'),'-'],{encoding:'utf8'}));
+  const pdf = normalize(execFileSync('pdftotext',['-layout',path.join(dir,'delivery.pending/report.pdf'),'-'],{encoding:'utf8'}));
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage();
-    for (const file of ['docs/index.html','delivery/index.html']) {
+    for (const file of ['docs/index.html','delivery.pending/index.html']) {
       await page.goto(pathToFileURL(path.join(dir,file)).href);
       await page.setViewportSize({width:360,height:800});
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),file + ': mobile horizontal overflow');
@@ -120,7 +120,7 @@ try {
     }
   } finally { await browser.close(); }
   if (process.env.QA_PRICING_EXPORT) {
-    for (const name of ['baseline','delivery']) fs.cpSync(path.join(dir,name),path.join(process.env.QA_PRICING_EXPORT,name),{recursive:true});
+    for (const name of ['baseline','delivery']) fs.cpSync(path.join(dir,name+'.pending'),path.join(process.env.QA_PRICING_EXPORT,name),{recursive:true});
   }
   console.log('TB-010 verified: clean 32/32, injected 20/32, six exact UI/API PDF rows.');
 } finally { server.close(); fs.rmSync(dir,{recursive:true,force:true}); }

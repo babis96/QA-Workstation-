@@ -1,7 +1,7 @@
 [
   {
     "path": "dashboard.mjs",
-    "sha256": "ec23abfe9f62bfa3af4869665ada27e7d2b565e5c752d787a7d3c6fec876979e",
+    "sha256": "e0d20c76d009682a9d16d07ea0b53c2590a1225249041e144b9d4b7761e3cff5",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -244,7 +244,7 @@
   },
   {
     "path": "lib/private-render-stage.mjs",
-    "sha256": "f01e6e9fd39b66197c0189d2b6dde4c23e10fcf5be6f3f76cd94d445559239aa",
+    "sha256": "2a65775ea20e8f5c36a7ba1de81531b7a2e4f3048f7d4e2cf5f75542a771c8d4",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -330,7 +330,7 @@
   },
   {
     "path": "scripts/check-checkout.mjs",
-    "sha256": "b18b2d9032b2c17902896abeeff01fd1a49a659f5f6e5fb61d00241b0335b43f",
+    "sha256": "7f392ea29e2d956b8adda17209578a9512b16af6848b6c0ea57963c5850bdf5c",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -482,7 +482,7 @@
   },
   {
     "path": "scripts/check-pages-fixture.mjs",
-    "sha256": "c451927761bf0e00cdd7d42117f0d4c682e7bafd4bde6199088439bcd0b60e52",
+    "sha256": "31eb88946637df41115269be620f4b730cf131f627a39fa8be0d183dfe449837",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -528,7 +528,7 @@
   },
   {
     "path": "scripts/check-pricing.mjs",
-    "sha256": "0a3678c0938f55b64bda7ca4063afd3fe6ab343906cc91e428171f90cbe095c2",
+    "sha256": "fcd8e9ddf0f77367d5f987408b5982c390609ba554eab505d0052cd465bca61c",
     "assessment": "static",
     "signals": {
       "scope": false,
@@ -924,16 +924,14 @@
   },
   {
     "path": "scripts/test-plans.mjs",
-    "sha256": "41c9e9a46e58902a629e8b69decab9d3c2445dbb8a86354b78f1bbf5cc7fb997",
+    "sha256": "ad8153f8a9f4212eadda2a34769015518bafaaa1f3a9876048ebfcb662f0553c",
     "assessment": "static",
     "signals": {
-      "scope": false,
-      "privacy": false,
+      "scope": true,
+      "privacy": true,
       "approval": false
     },
     "findings": [
-      "SCOPE_BINDING_UNCONFIRMED",
-      "PRIVACY_REVIEW_REQUIRED",
       "APPROVAL_BINDING_UNCONFIRMED"
     ],
     "disposition": "internal-review-required"
