@@ -1,7 +1,7 @@
 [
   {
     "path": "dashboard.mjs",
-    "sha256": "e0d20c76d009682a9d16d07ea0b53c2590a1225249041e144b9d4b7761e3cff5",
+    "sha256": "9d6b739e5c74b5dedd8435a989b81a42a827e9771fbc6fd5e73554edf77e421f",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -228,6 +228,20 @@
     "disposition": "internal-review-required"
   },
   {
+    "path": "lib/private-fixture-export.mjs",
+    "sha256": "4229931ca9be3b304b2fa741d30d575c93b186da880e8ed4865871e1c09880da",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
     "path": "lib/private-record-store.mjs",
     "sha256": "8ed7006c232a475fd18f43ea03b228cdf99986543ed5ee33af00bec9732ad170",
     "assessment": "static",
@@ -330,7 +344,7 @@
   },
   {
     "path": "scripts/check-checkout.mjs",
-    "sha256": "abf09711cf5eac18a1c6b18279fad09000a5058fbb85f337eea0b5cf6cf9914e",
+    "sha256": "772446075ee77dac79434b15c63c7e9b4819aa64e1749b1629aa8d25694bdbbd",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -467,7 +481,7 @@
   },
   {
     "path": "scripts/check-pages-fixture.mjs",
-    "sha256": "2cba8c715c83270038f21535bd8ba1cb0f8cb17ed3e7346ccc44dfbe8f1c1c90",
+    "sha256": "0da4dfdc8a2d6c2182349a2a1d0c82f97bef93ced141067704609aa7677e4a01",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -497,7 +511,7 @@
   },
   {
     "path": "scripts/check-premium-pdf.mjs",
-    "sha256": "837688d17978fc0c1c53feb28582be7ffd6f06488ee80abd1659082d2186dac4",
+    "sha256": "6bfa52d46fcfabf47276c608fdde655321fd7c75cb1027d5c0f052f65ac4c3e8",
     "assessment": "static",
     "signals": {
       "scope": false,
@@ -513,7 +527,7 @@
   },
   {
     "path": "scripts/check-pricing.mjs",
-    "sha256": "fcd8e9ddf0f77367d5f987408b5982c390609ba554eab505d0052cd465bca61c",
+    "sha256": "3cfb23867c81d3f1471084e2f6a0a3ee96ad9ed09ff23a4aaeb2e56039e71ba4",
     "assessment": "static",
     "signals": {
       "scope": false,
@@ -544,7 +558,7 @@
   },
   {
     "path": "scripts/check-report-excellence.mjs",
-    "sha256": "92fb12487e795da7503eed95550c70f3cd4d3e8e03f53c964585a61bc5f9125a",
+    "sha256": "009e533c54c6dd3a78eef1b56d4103d9ca0e96d090a35c42f8701196e36fbe01",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -604,7 +618,7 @@
   },
   {
     "path": "scripts/client-report.mjs",
-    "sha256": "537e5630cb26562bd646c0a572208812172491233e1719ad318e1c9471b1ac0b",
+    "sha256": "b33df70575d1b0859bb26a6fa63b3010d9f9f05a6d4da8c48b907fa85fd0acf0",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -876,7 +890,7 @@
   },
   {
     "path": "scripts/shop-proof.mjs",
-    "sha256": "0bce2f5da846c1037945c2152e75bcbff50321972a867e749e5706b8b8143973",
+    "sha256": "9251b2a43caf91e438722299da272648b4a3dc25a9527ae7eb154452b98a1183",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -905,7 +919,7 @@
   },
   {
     "path": "scripts/test-premium-v4.mjs",
-    "sha256": "ccfd084fc3f52305e4922abbc72a2b4929aeda8dd50c37b3a5dd249216f5589f",
+    "sha256": "28941db1dd6886d0d873f2f53c0d8777ab0b00f4ed4a79b5209bd139aae38b06",
     "assessment": "static",
     "signals": {
       "scope": true,

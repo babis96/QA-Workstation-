@@ -177,7 +177,7 @@ try {
 } catch (error) {
  // Report only known codes. Child process errors and filesystem messages can
  // contain private paths, input values or rendered content.
- const codes=['approval_required','delivery_scope_mismatch','QBE_PRIVATE_GIT_WORKTREE_BLOCKED',
+ const codes=['MANUAL_SCOPE_MISMATCH','MANUAL_SOURCE_MISMATCH','EVIDENCE_SCOPE_MISMATCH','approval_required','delivery_scope_mismatch','QBE_PRIVATE_GIT_WORKTREE_BLOCKED',
   'CLIENT_ARTIFACT_PRIVACY_REVIEW_REQUIRED','FINANCIAL_SCOPE_MISMATCH','FINANCIAL_OBSERVATION_INVALID',
   'FINANCIAL_PRIVATE_REVIEW_REQUIRED','EVIDENCE_SCOPE_MISMATCH','INVALID_EVIDENCE_METADATA',
   'ACCESSIBILITY_SCOPE_MISMATCH','LOCALIZATION_SCOPE_MISMATCH','VISUAL_SCOPE_MISMATCH',

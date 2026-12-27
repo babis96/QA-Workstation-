@@ -60,7 +60,7 @@
       "links": {}
     },
     "dashboard.mjs": {
-      "sha256": "e0d20c76d009682a9d16d07ea0b53c2590a1225249041e144b9d4b7761e3cff5",
+      "sha256": "9d6b739e5c74b5dedd8435a989b81a42a827e9771fbc6fd5e73554edf77e421f",
       "exports": [],
       "links": {}
     },
@@ -87,11 +87,11 @@
             },
             {
               "path": "scripts/test-premium-v4.mjs",
-              "line": 49
+              "line": 50
             },
             {
               "path": "scripts/test-premium-v4.mjs",
-              "line": 96
+              "line": 97
             }
           ],
           "testCandidates": [
@@ -230,15 +230,15 @@
             },
             {
               "path": "scripts/test-premium-v4.mjs",
-              "line": 64
+              "line": 65
             },
             {
               "path": "scripts/test-premium-v4.mjs",
-              "line": 97
+              "line": 98
             },
             {
               "path": "scripts/test-premium-v4.mjs",
-              "line": 151
+              "line": 152
             }
           ],
           "testCandidates": []
@@ -258,7 +258,7 @@
           "callerCandidates": [
             {
               "path": "scripts/check-report-excellence.mjs",
-              "line": 75
+              "line": 79
             },
             {
               "path": "scripts/run-client-audit.mjs",
@@ -266,7 +266,7 @@
             },
             {
               "path": "scripts/shop-proof.mjs",
-              "line": 133
+              "line": 142
             },
             {
               "path": "scripts/verify-p0.mjs",
@@ -289,11 +289,11 @@
             },
             {
               "path": "scripts/check-report-excellence.mjs",
-              "line": 19
+              "line": 20
             },
             {
               "path": "scripts/check-report-excellence.mjs",
-              "line": 58
+              "line": 62
             },
             {
               "path": "scripts/qa-hub.mjs",
@@ -346,7 +346,7 @@
           "callerCandidates": [
             {
               "path": "scripts/check-report-excellence.mjs",
-              "line": 32
+              "line": 33
             },
             {
               "path": "scripts/qa-hub.mjs",
@@ -354,7 +354,7 @@
             },
             {
               "path": "scripts/shop-proof.mjs",
-              "line": 154
+              "line": 163
             }
           ],
           "testCandidates": []
@@ -384,7 +384,7 @@
       "links": {}
     },
     "docs/legacy-output-boundaries.md": {
-      "sha256": "06f5842267d9b48ef4b6500c49fe14da16f94a17cbc0c388565f6b5f9b4b2e27",
+      "sha256": "0097703e2e0e468a0c06e7c983e7c7419892a1135ab86d1d8e93a6f1bb7b6977",
       "exports": [],
       "links": {}
     },
@@ -1963,6 +1963,15 @@
       ],
       "links": {}
     },
+    "lib/private-fixture-export.mjs": {
+      "sha256": "4229931ca9be3b304b2fa741d30d575c93b186da880e8ed4865871e1c09880da",
+      "exports": [
+        "exportPrivateFixturePackage",
+        "preparePrivateFixtureExport",
+        "publishPrivateFixtureExport"
+      ],
+      "links": {}
+    },
     "lib/private-record-store.mjs": {
       "sha256": "8ed7006c232a475fd18f43ea03b228cdf99986543ed5ee33af00bec9732ad170",
       "exports": [
@@ -2203,8 +2212,8 @@
               "line": 545
             },
             {
-              "path": "lib/signed-fixture-package.mjs",
-              "line": 20
+              "path": "lib/private-fixture-export.mjs",
+              "line": 72
             }
           ],
           "testCandidates": [
@@ -2982,7 +2991,7 @@
       "links": {}
     },
     "scripts/check-checkout.mjs": {
-      "sha256": "abf09711cf5eac18a1c6b18279fad09000a5058fbb85f337eea0b5cf6cf9914e",
+      "sha256": "772446075ee77dac79434b15c63c7e9b4819aa64e1749b1629aa8d25694bdbbd",
       "exports": [],
       "links": {}
     },
@@ -3052,7 +3061,7 @@
       "links": {}
     },
     "scripts/check-pages-fixture.mjs": {
-      "sha256": "2cba8c715c83270038f21535bd8ba1cb0f8cb17ed3e7346ccc44dfbe8f1c1c90",
+      "sha256": "0da4dfdc8a2d6c2182349a2a1d0c82f97bef93ced141067704609aa7677e4a01",
       "exports": [],
       "links": {}
     },
@@ -3067,7 +3076,7 @@
       "links": {}
     },
     "scripts/check-premium-pdf.mjs": {
-      "sha256": "837688d17978fc0c1c53feb28582be7ffd6f06488ee80abd1659082d2186dac4",
+      "sha256": "6bfa52d46fcfabf47276c608fdde655321fd7c75cb1027d5c0f052f65ac4c3e8",
       "exports": [
         "checkPremiumPdf",
         "verifyA4Dimensions"
@@ -3075,7 +3084,7 @@
       "links": {}
     },
     "scripts/check-pricing.mjs": {
-      "sha256": "fcd8e9ddf0f77367d5f987408b5982c390609ba554eab505d0052cd465bca61c",
+      "sha256": "3cfb23867c81d3f1471084e2f6a0a3ee96ad9ed09ff23a4aaeb2e56039e71ba4",
       "exports": [],
       "links": {}
     },
@@ -3085,7 +3094,7 @@
       "links": {}
     },
     "scripts/check-report-excellence.mjs": {
-      "sha256": "92fb12487e795da7503eed95550c70f3cd4d3e8e03f53c964585a61bc5f9125a",
+      "sha256": "009e533c54c6dd3a78eef1b56d4103d9ca0e96d090a35c42f8701196e36fbe01",
       "exports": [],
       "links": {}
     },
@@ -3119,7 +3128,7 @@
       "links": {}
     },
     "scripts/client-report.mjs": {
-      "sha256": "537e5630cb26562bd646c0a572208812172491233e1719ad318e1c9471b1ac0b",
+      "sha256": "b33df70575d1b0859bb26a6fa63b3010d9f9f05a6d4da8c48b907fa85fd0acf0",
       "exports": [],
       "links": {}
     },
@@ -3319,7 +3328,7 @@
       "links": {}
     },
     "scripts/shop-proof.mjs": {
-      "sha256": "0bce2f5da846c1037945c2152e75bcbff50321972a867e749e5706b8b8143973",
+      "sha256": "9251b2a43caf91e438722299da272648b4a3dc25a9527ae7eb154452b98a1183",
       "exports": [],
       "links": {}
     },
@@ -3332,7 +3341,7 @@
       "links": {}
     },
     "scripts/test-premium-v4.mjs": {
-      "sha256": "ccfd084fc3f52305e4922abbc72a2b4929aeda8dd50c37b3a5dd249216f5589f",
+      "sha256": "28941db1dd6886d0d873f2f53c0d8777ab0b00f4ed4a79b5209bd139aae38b06",
       "exports": [],
       "links": {}
     },
@@ -3373,6 +3382,11 @@
     },
     "tests/client-audit-stop.test.mjs": {
       "sha256": "d2c6452e85b7101a4b9be05a114a1af2b4a54322524dd5acfe8fc34b00703395",
+      "exports": [],
+      "links": {}
+    },
+    "tests/client-report-diagnostics.test.mjs": {
+      "sha256": "52ceb15e0cca46d4c565f8cf35cf9cec6f2cd3607da0bb4c95052cec9e528c5e",
       "exports": [],
       "links": {}
     },
@@ -3662,6 +3676,16 @@
     },
     "tests/private-dashboard-boundary.test.mjs": {
       "sha256": "db82c00506d4f2f49b2749b1df4807368c085a55b0117c5eeb4e4b1e62b68f56",
+      "exports": [],
+      "links": {}
+    },
+    "tests/private-fixture-browser.test.mjs": {
+      "sha256": "5265b9fe36a11dbf77c14b974c28b50f910482226120217e12d71428a9acb52b",
+      "exports": [],
+      "links": {}
+    },
+    "tests/private-fixture-export.test.mjs": {
+      "sha256": "c99364613f24fcb5f2463bfc7c33097acee453cd819fe379db02785a55899b1a",
       "exports": [],
       "links": {}
     },

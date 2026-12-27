@@ -1,3 +1,4 @@
+import {preparePrivateFixtureExport,publishPrivateFixtureExport} from '../lib/private-fixture-export.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -50,7 +51,10 @@ try {
       await page.setViewportSize({width:640,height:800});
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
       await page.setViewportSize({width:1280,height:800});
-      if(process.env.QA_DEMO_EXPORT) fs.writeFileSync(path.join(process.env.QA_DEMO_EXPORT,'Demo_Shop_QA.pdf'),pdf);
+      if(process.env.QA_DEMO_EXPORT){
+        const plan=preparePrivateFixtureExport(process.env.QA_DEMO_EXPORT,['report.pdf']);
+        publishPrivateFixtureExport(plan,{'report.pdf':pdf});
+      }
     }
     if(id==='D07') assert.ok(count>2);
     if(id==='D08') assert.equal(await page.locator('figure img').evaluate(img=>img.naturalWidth),1440);

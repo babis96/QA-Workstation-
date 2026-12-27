@@ -1,3 +1,4 @@
+import {exportPrivateFixturePackage} from '../lib/private-fixture-export.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createServer } from 'node:http';
@@ -172,13 +173,13 @@ try {
     assert.equal(imported.bugs[0].source,linked);
     imported.bugs[0].source = 'unknown-source';
     fs.writeFileSync(path.join(dir,'wrong-source.json'),JSON.stringify(imported),{mode:0o600});
-    assert.equal(await run([path.join(root,'scripts/client-report.mjs'),'results.json','Checkout Demo','invalid-source','wrong-source.json'],'Η σχετική αποτυχία δεν ανήκει στην εκτέλεση.'),1);
+    assert.equal(await run([path.join(root,'scripts/client-report.mjs'),'results.json','Checkout Demo','invalid-source','wrong-source.json'],'MANUAL_SOURCE_MISMATCH'),1);
     imported.bugs[0].source=linked;
     imported.run = 'wrong-run';
     fs.writeFileSync(path.join(dir,'mismatch.json'),JSON.stringify(imported),{mode:0o600});
-    assert.equal(await run([path.join(root,'scripts/client-report.mjs'),'results.json','Checkout Demo','invalid','mismatch.json'],'Οι σημειώσεις ανήκουν σε διαφορετικό πελάτη ή εκτέλεση.'),1);
+    assert.equal(await run([path.join(root,'scripts/client-report.mjs'),'results.json','Checkout Demo','invalid','mismatch.json'],'MANUAL_SCOPE_MISMATCH'),1);
     console.log('Combined PDF verified: manual fields, automatic failures, 640x320 screenshot and run isolation.');
   } finally { await browser.close(); }
-  if (process.env.QA_CHECKOUT_EXPORT) fs.cpSync(path.join(dir,'combined.pending'), process.env.QA_CHECKOUT_EXPORT, { recursive: true });
+  if(process.env.QA_CHECKOUT_EXPORT)exportPrivateFixturePackage(path.join(dir,'combined.pending'),process.env.QA_CHECKOUT_EXPORT,'checkout');
   console.log('Checkout regression verified in both dashboards and extracted PDF text.');
 } finally { server.close(); fs.rmSync(dir, { recursive: true, force: true }); }

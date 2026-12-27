@@ -2,6 +2,9 @@ import { chromium, firefox, webkit } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
 import { createServer } from 'node:http';
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {preparePrivateFixtureExport,publishPrivateFixtureExport} from '../lib/private-fixture-export.mjs';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { loadReport,renderReport,digest } from '../dashboard/report-view.mjs';
@@ -57,7 +60,13 @@ const server=createServer((req,res)=>{
  if(pathname==='/orders'&&req.method==='POST')return json({id:orders.push(quote)-1});
  return json(quote);
 });
-const rows=[],slug='demo-shop',name='Demo Shop',dir='shop-proof/'+slug;
+const args=process.argv.slice(2);
+if(args.length&&!(args.length===2&&args[0]==='--out-dir'&&args[1]))
+ throw Error('FIXTURE_EXPORT_ARGUMENTS_INVALID');
+const output=preparePrivateFixtureExport(args[1],['report.pdf']);
+const scratch=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'qa-shop-proof-'));
+const rows=[],slug='demo-shop',name='Demo Shop',dir=path.join(scratch,slug);
+let finalPdf;
 const requiredIds=['CH','FF','WK','MOB','API-01','API-02','A11Y','PERF',...cases.map(c=>c[0])];
 const add=(id,observation,extra={})=>rows.push({id,status:'PASS',observation,...extra});
 const timestamp=new Date().toISOString();
@@ -146,15 +155,16 @@ const launch=async(engine,width)=>{
  fs.mkdirSync(dir+'/reports',{recursive:true});
  fs.writeFileSync(dir+'/client-config.json',JSON.stringify(cfg));
  fs.writeFileSync(dir+'/reports/client-summary.json',JSON.stringify(raw,null,2));
- const model=loadReport('shop-proof',slug);
+ const model=loadReport(scratch,slug);
  assert.equal(model.contract.policyDecision,'NO-GO');
  assert.deepEqual(model.contract.counts,{pass:15,warn:0,fail:1,total:16});
  assert.deepEqual(rows.map(r=>r.id).sort(),[...requiredIds].sort());
  const report=await ctx.newPage();
  await report.setContent(renderReport(model));
- const pdf=await report.pdf({format:'A4',printBackground:true,tagged:true,outline:true,path:'shop-proof/Demo_Shop_Full_QA.pdf'});
+ const pdf=await report.pdf({format:'A4',printBackground:true,tagged:true,outline:true});
  const txt=execFileSync('pdftotext',['-','-'],{input:pdf,encoding:'utf8'});
  for(const word of [...requiredIds,'66.00','62.00','NO-GO'])assert.ok(txt.includes(word),word);
+ finalPdf=pdf;
  console.log('SHOP_OK',model.contract.counts);
  }finally{await b.close()}
 };
@@ -162,4 +172,5 @@ try{
  for(const engine of [firefox,webkit])await launch(engine,1024);
  await launch(chromium,390);
  await launch(chromium,1024);
-}finally{server.close()}
+ if(output)publishPrivateFixtureExport(output,{'report.pdf':finalPdf});
+}finally{server.close();fs.rmSync(scratch,{recursive:true,force:true});}

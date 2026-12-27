@@ -1,3 +1,4 @@
+import {exportPrivateFixturePackage} from '../lib/private-fixture-export.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createServer } from 'node:http';
@@ -120,7 +121,7 @@ try {
     }
   } finally { await browser.close(); }
   if (process.env.QA_PRICING_EXPORT) {
-    for (const name of ['baseline','delivery']) fs.cpSync(path.join(dir,name+'.pending'),path.join(process.env.QA_PRICING_EXPORT,name),{recursive:true});
+    for(const name of ['baseline','delivery'])exportPrivateFixturePackage(path.join(dir,name+'.pending'),process.env.QA_PRICING_EXPORT,name);
   }
   console.log('TB-010 verified: clean 32/32, injected 20/32, six exact UI/API PDF rows.');
 } finally { server.close(); fs.rmSync(dir,{recursive:true,force:true}); }

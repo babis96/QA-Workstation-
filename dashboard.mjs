@@ -127,12 +127,12 @@ let manual = [];
 if (process.env.QA_MANUAL_FILE) {
   const notes = JSON.parse(fs.readFileSync(process.env.QA_MANUAL_FILE, 'utf8'));
   if (!client || notes.version !== 1 || notes.site !== client || notes.run !== runKey || !Array.isArray(notes.bugs))
-    throw Error('Οι σημειώσεις ανήκουν σε διαφορετικό πελάτη ή εκτέλεση.');
+    throw Error('MANUAL_SCOPE_MISMATCH');
   for (const bug of notes.bugs) {
     for (const key of ['title','steps','expected','actual','impact']) {
       if (typeof bug[key] !== 'string' || !bug[key].trim()) throw Error('Ελλιπές εύρημα: ' + key);
     }
-    if (bug.source && (typeof bug.source !== 'string' || !failures.some(f => (f.identity || f.name) === bug.source))) throw Error('Η σχετική αποτυχία δεν ανήκει στην εκτέλεση.');
+    if (bug.source && (typeof bug.source !== 'string' || !failures.some(f => (f.identity || f.name) === bug.source))) throw Error('MANUAL_SOURCE_MISMATCH');
     if (bug.decision && !['confirmed','needs-retest','not-a-bug'].includes(bug.decision)) throw Error('Μη έγκυρη απόφαση QA');
     if (bug.image && bug.evidenceApproved !== true) throw Error('Screenshot χωρίς ρητή έγκριση κοινοποίησης');
     if (bug.image && !/^data:image\/(png|jpeg);base64,[A-Za-z0-9+/]+=*$/.test(bug.image)) throw Error('Μη έγκυρη εικόνα');

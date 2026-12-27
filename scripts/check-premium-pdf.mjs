@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import {execFileSync} from 'node:child_process';
+import {requirePrivateOutputDirectory} from '../lib/legacy-private-output.mjs';
 const run=(bin,args)=>execFileSync(bin,args,{encoding:'utf8',maxBuffer:24*1024*1024});
 // Chromium rounds CSS millimetres to device units before writing the PDF.
 export function verifyA4Dimensions(info){
@@ -70,7 +71,8 @@ export function checkPremiumPdf(pdf,lang,{visualDirectory,maxPages=20}={}){
    results.push({page:i+1,width:w,height:h,inkRatio:Number((ink/pixel).toFixed(4))});
   }
   if(visualDirectory){
-   fs.mkdirSync(visualDirectory,{recursive:true});
+   requirePrivateOutputDirectory(path.dirname(visualDirectory),{root:path.dirname(visualDirectory)});
+   fs.mkdirSync(visualDirectory,{mode:0o700});
    run('pdftoppm',['-r','110','-png',pdf,path.join(visualDirectory,'page')]);
    fs.writeFileSync(path.join(visualDirectory,'visual-checks.json'),JSON.stringify({lang,pages,words,results},null,2));
   }

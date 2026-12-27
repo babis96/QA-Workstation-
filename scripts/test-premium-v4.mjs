@@ -9,6 +9,7 @@ import {createHash} from 'node:crypto';
 import {renderPremium} from '../dashboard/premium-report.mjs';
 import {buildReportIntelligence} from '../dashboard/report-intelligence.mjs';
 import {verifyA4Dimensions} from './check-premium-pdf.mjs';
+import {preparePrivateFixtureExport,publishPrivateFixtureExport} from '../lib/private-fixture-export.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -156,6 +157,7 @@ test('actual Playwright visibility failure is rendered as recorded, not invented
 
 if(process.env.PHASE_PDF_DIR)test('isolated EL/EN premium PDFs pass physical and visual checks',async t=>{
  const {chromium}=await import('playwright');
+ const output=preparePrivateFixtureExport(process.env.PHASE_PDF_DIR,['premium-el.pdf','premium-en.pdf','el','en']);
  const {checkPremiumPdf}=await import('./check-premium-pdf.mjs');
  const {data,bytes}=fixture(),dir=fs.mkdtempSync(path.join(os.tmpdir(),'qa-premium-v4-pdf-'));
  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
@@ -171,10 +173,13 @@ if(process.env.PHASE_PDF_DIR)test('isolated EL/EN premium PDFs pass physical and
  }finally{await browser.close()}
  for(const lang of ['el','en'])fs.writeFileSync(path.join(docs,'premium-'+lang+'.html'),renderPremium(data,lang));
  execFileSync(process.execPath,[path.join(root,'report-pdf.mjs')],{cwd:dir,env:{...process.env,QA_REPORT_SITE:data.client,QA_PREMIUM_REPORT:'1',QA_SYNTHETIC_DEMO:'1'}});
+ const pdfs={},visuals={};
  for(const lang of ['el','en']){
   const pdf=path.join(docs,'premium-'+lang+'.pdf');
-  fs.copyFileSync(pdf,path.join(process.env.PHASE_PDF_DIR,'premium-'+lang+'.pdf'));
-  checkPremiumPdf(pdf,lang,{visualDirectory:path.join(process.env.PHASE_PDF_DIR,lang),maxPages:8+Math.ceil(data.coverage.length/10)+data.manual.length});
+  visuals[lang]=path.join(dir,lang);
+  checkPremiumPdf(pdf,lang,{visualDirectory:visuals[lang],maxPages:8+Math.ceil(data.coverage.length/10)+data.manual.length});
   assert.doesNotMatch(execFileSync('pdftotext',[pdf,'-'],{encoding:'utf8'}),/CANARY_119/);
+  pdfs['premium-'+lang+'.pdf']=fs.readFileSync(pdf);
  }
+ publishPrivateFixtureExport(output,pdfs,visuals);
 });

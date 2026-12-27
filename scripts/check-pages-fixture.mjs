@@ -1,3 +1,4 @@
+import {exportPrivateFixturePackage} from '../lib/private-fixture-export.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createServer } from 'node:http';
@@ -57,7 +58,7 @@ try {
   assert.ok(!fs.existsSync(path.join(dir,'delivery')));
   assert.equal(fs.readFileSync(path.join(dir, 'delivery.pending/report.pdf')).subarray(0, 5).toString(), '%PDF-');
   assert.deepEqual(fs.readdirSync(path.join(dir, 'delivery.pending')).sort(), ['index.html', 'receipt.json', 'report.pdf']);
-  if (process.env.QA_DEMO_EXPORT) fs.cpSync(path.join(dir, 'delivery.pending'), process.env.QA_DEMO_EXPORT, { recursive: true });
+  if(process.env.QA_DEMO_EXPORT)exportPrivateFixturePackage(path.join(dir,'delivery.pending'),process.env.QA_DEMO_EXPORT,'delivery');
   // The unscoped legacy entrypoint must refuse to create a PDF.
   assert.notEqual(await run([path.join(root, 'report-pdf.mjs')],{unscoped:true}), 0);
   assert.equal(fs.existsSync(path.join(dir, 'docs/report.pdf')), false);

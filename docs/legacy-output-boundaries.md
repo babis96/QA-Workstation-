@@ -107,3 +107,15 @@ The QA hub uses the same private `QA_ENG_DIR` and
 the selected engagement directory. A preview requires a complete private run.
 The hub holds a kernel lock during each command. Native Windows cannot use
 the Linux writer lock, so protected commands fail closed. Run them in WSL.
+
+Synthetic report checks use a private temporary directory. Optional
+`QA_CHECKOUT_EXPORT`, `QA_PRICING_EXPORT` and `QA_DEMO_EXPORT` must point to
+the same absolute private directory as `QA_PRIVATE_LEGACY_OUTPUT_ROOT`.
+The checks create new named packages inside it and verify their receipts and
+PDF text before accepting them. Existing packages are never replaced.
+
+The shop proof accepts `--out-dir` for an optional private `report.pdf`.
+Premium PDF checks accept `PHASE_PDF_DIR` under the same private-root rule.
+Both publish only after the fixture checks succeed. Visual output is placed
+in new language directories with private permissions. These files are local
+synthetic evidence and do not authorize client delivery.
