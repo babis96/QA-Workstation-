@@ -15,5 +15,12 @@ only when the destination identifies the same inode.
 The Linux `flock` utility and directory locking are required. The exporter
 fails closed when the lock cannot be obtained. Legacy `.pending-*` files from
 older versions are not automatically deleted because they lack a bound intent.
-This mechanism covers individual file publication. A process killed between
-files in a multi-file bundle may leave a partial bundle for separate review.
+Multi-file bundles use a separate locked transaction. The writer stages and
+syncs every file, links destinations without replacement, and records a
+commit marker after syncing the destination directory. Recovery rolls back
+uncommitted links only when they still identify the staged inode. Committed
+files are preserved. A replaced or unsafe file stops recovery for review.
+
+Multiple destination names may be visible during publication. Consumers must
+verify the complete bundle and its receipts before use. The transaction
+recovers interrupted publication on the next export or explicit recovery.

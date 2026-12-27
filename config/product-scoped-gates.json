@@ -206,6 +206,11 @@
     {
       "file": "tests/implementation-trace.test.mjs",
       "requiredNames": [
+        "trace records lexical callers and named tests without certifying acceptance",
+        "trace rejects missing requirements and duplicate artifacts",
+        "trace rejects cycles and unknown task dependencies",
+        "source paths reject traversal and missing artifacts",
+        "an unrelated test cannot certify a candidate symbol",
         "trace retains existing test bindings when additional callers are added"
       ]
     },
@@ -215,6 +220,21 @@
         "private export recovers real SIGKILL at each publication phase",
         "private export preserves existing destinations and rejects unsafe recovery entries",
         "private export refuses shared roots unsafe names and redirected directories"
+      ]
+    },
+    {
+      "file": "tests/evidence-png-receipt.test.mjs",
+      "requiredNames": [
+        "signed screenshots accept structurally valid pixels and reject unsafe data at sealing",
+        "a trusted signature cannot publish malformed or metadata-bearing PNG evidence"
+      ]
+    },
+    {
+      "file": "tests/private-export-bundle-recovery.test.mjs",
+      "requiredNames": [
+        "bundle recovery rolls back incomplete links and preserves committed files after SIGKILL",
+        "bundle rollback preserves a concurrently created or replaced destination",
+        "bundle recovery refuses a substituted committed target without deleting it"
       ]
     }
   ]

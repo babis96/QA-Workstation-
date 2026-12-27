@@ -66,15 +66,15 @@
       "id": "FIX-002-04",
       "description": "T119 — Έλεγξε headers, cookies, nested JSON, κωδικοποιημένες URL, προσωπικά δεδομένα και άγνωστα πεδία με μοναδικούς συνθετικούς δείκτες.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-108.md",
-      "remaining": "The shared private writer now uses a recoverable locked transaction. The previously certified scoped checks require a fresh independent run against this source."
+      "evidence": "certifications/PRODUCT-INCREMENT-109.md",
+      "remaining": "The shared private writer and screenshot receipt validation changed. Previously scoped claims require fresh independent verification."
     },
     {
       "id": "FIX-002-05",
       "description": "T119 — Έλεγξε χωριστά traces, screenshots, logs, clipboard, προσωρινά αρχεία και τελικό PDF. Μπλόκαρε μη ελεγμένες εξόδους.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-108.md",
-      "remaining": "Private export recovery now exercises SIGKILL at six publication phases and preserves existing destinations. Other active export routes, unmarked image content and production trust still require independent review. Independent CI for this revision is pending."
+      "evidence": "certifications/PRODUCT-INCREMENT-109.md",
+      "remaining": "Private multi-file exports now recover from interrupted publication and signed PNGs reject malformed data and embedded metadata. Other active export paths, production trust and unmarked visual content remain unverified. Independent CI is pending."
     },
     {
       "id": "FIX-002-06",
@@ -87,8 +87,8 @@
       "id": "FIX-002-07",
       "description": "T120 — Απόρριψε μικτή προέλευση, παλιό run ή παραποιημένο αρχείο πριν από staging, έγκριση και παράδοση.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-108.md",
-      "remaining": "Private export recovery now exercises SIGKILL at six publication phases and preserves existing destinations. Other active export routes, unmarked image content and production trust still require independent review. Independent CI for this revision is pending."
+      "evidence": "certifications/PRODUCT-INCREMENT-109.md",
+      "remaining": "Private multi-file exports now recover from interrupted publication and signed PNGs reject malformed data and embedded metadata. Other active export paths, production trust and unmarked visual content remain unverified. Independent CI is pending."
     },
     {
       "id": "FIX-002-08",
@@ -115,8 +115,8 @@
       "id": "FIX-003-01",
       "description": "Σύνδεσε φόρμα πελάτη και παραγγελία με πραγματικά όρια ανάθεσης αντί της σταθερής contract.limits.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-108.md",
-      "remaining": "The shared private writer now uses a recoverable locked transaction. The previously certified scoped checks require a fresh independent run against this source."
+      "evidence": "certifications/PRODUCT-INCREMENT-109.md",
+      "remaining": "The shared private writer and screenshot receipt validation changed. Previously scoped claims require fresh independent verification."
     },
     {
       "id": "FIX-003-02",
@@ -143,36 +143,36 @@
       "id": "FIX-003-05",
       "description": "Έλεγξε πραγματικά selectors πριν από ενεργοποίηση. Ασαφής αντιστοίχιση δημιουργεί εξαίρεση.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-108.md",
-      "remaining": "The shared private writer now uses a recoverable locked transaction. The previously certified scoped checks require a fresh independent run against this source."
+      "evidence": "certifications/PRODUCT-INCREMENT-109.md",
+      "remaining": "The shared private writer and screenshot receipt validation changed. Previously scoped claims require fresh independent verification."
     },
     {
       "id": "FIX-003-06",
       "description": "Αντικατάστησε την ύπαρξη selector ως ένδειξη έγκρισης επιχειρηματικών κανόνων με έκδοση και ρητή επιβεβαίωση κάθε κανόνα.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-108.md",
-      "remaining": "The shared private writer now uses a recoverable locked transaction. The previously certified scoped checks require a fresh independent run against this source."
+      "evidence": "certifications/PRODUCT-INCREMENT-109.md",
+      "remaining": "The shared private writer and screenshot receipt validation changed. Previously scoped claims require fresh independent verification."
     },
     {
       "id": "FIX-003-07",
       "description": "Δέσμευσε αποθήκη, URL, πολιτική και scope στην ίδια παραγγελία και απόρριψε διαφορετικό storePath.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-108.md",
-      "remaining": "The shared private writer now uses a recoverable locked transaction. The previously certified scoped checks require a fresh independent run against this source."
+      "evidence": "certifications/PRODUCT-INCREMENT-109.md",
+      "remaining": "The shared private writer and screenshot receipt validation changed. Previously scoped claims require fresh independent verification."
     },
     {
       "id": "FIX-003-08",
       "description": "Σταμάτησε την εκτέλεση όταν υπάρχει operator_review_required ή ανοικτή υποχρεωτική εξαίρεση. Έλεγξε και την απευθείας είσοδο CLI.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-108.md",
-      "remaining": "The shared private writer now uses a recoverable locked transaction. The previously certified scoped checks require a fresh independent run against this source."
+      "evidence": "certifications/PRODUCT-INCREMENT-109.md",
+      "remaining": "The shared private writer and screenshot receipt validation changed. Previously scoped claims require fresh independent verification."
     },
     {
       "id": "FIX-003-09",
       "description": "Ενεργοποίησε μία φορά την εγκεκριμένη ανάθεση μετά το preflight και την επίλυση εξαιρέσεων. Δοκίμασε ταυτόχρονη ενεργοποίηση.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-108.md",
-      "remaining": "The shared private writer now uses a recoverable locked transaction. The previously certified scoped checks require a fresh independent run against this source."
+      "evidence": "certifications/PRODUCT-INCREMENT-109.md",
+      "remaining": "The shared private writer and screenshot receipt validation changed. Previously scoped claims require fresh independent verification."
     },
     {
       "id": "FIX-003-10",
@@ -255,8 +255,8 @@
       "id": "FIX-005-02",
       "description": "Διαχώρισε ρητά τοπικό περιβάλλον, staging και λειτουργία παραγωγής. Διατήρησε τον περιορισμό loopback στα fixtures.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-108.md",
-      "remaining": "The shared private writer now uses a recoverable locked transaction. The previously certified scoped checks require a fresh independent run against this source."
+      "evidence": "certifications/PRODUCT-INCREMENT-109.md",
+      "remaining": "The shared private writer and screenshot receipt validation changed. Previously scoped claims require fresh independent verification."
     },
     {
       "id": "FIX-005-03",
@@ -395,8 +395,8 @@
       "id": "FIX-007-02",
       "description": "**E-02** — Επιλεγμένα μυστικά και μικρό σχήμα metadata. **Κλείσιμο** — Τρέξε το T119 σε κάθε ενεργό exporter με ελεγχόμενα δεδομένα και έλεγξε το παραγόμενο αρχείο.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-108.md",
-      "remaining": "Private export recovery now exercises SIGKILL at six publication phases and preserves existing destinations. Other active export routes, unmarked image content and production trust still require independent review. Independent CI for this revision is pending."
+      "evidence": "certifications/PRODUCT-INCREMENT-109.md",
+      "remaining": "Private multi-file exports now recover from interrupted publication and signed PNGs reject malformed data and embedded metadata. Other active export paths, production trust and unmarked visual content remain unverified. Independent CI is pending."
     },
     {
       "id": "FIX-007-03",
@@ -409,8 +409,8 @@
       "id": "FIX-007-04",
       "description": "**E-04** — Στατική απογραφή και hashes. **Κλείσιμο** — Κλείσε με δοκιμή ή τεκμηριωμένη εξαίρεση κάθε διαδρομή Γ. Η ενημέρωση hash μόνη της δεν αρκεί.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-108.md",
-      "remaining": "Each of the 60 routes and 22 additional paths has a named behavioral test and a required entrypoint or function witness. Browser-dependent witnesses and independent CI for this revision remain pending."
+      "evidence": "certifications/PRODUCT-INCREMENT-109.md",
+      "remaining": "Named execution witnesses cover 60 routes and 22 additional paths. The previous CI failed on an incorrect test manifest. The corrected manifest and browser witnesses require a fresh independent run."
     },
     {
       "id": "FIX-007-05",
@@ -584,8 +584,8 @@
       "id": "FIX-007-29",
       "description": "**H-04** — Τελικό snapshot και callback CLI. **Κλείσιμο** — Ζωντανή οθόνη με πρόοδο, εμπόδια, επανεκκίνηση και stop. Τα αποτυχημένα βήματα πρέπει επίσης να ενημερώνουν την οθόνη.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-108.md",
-      "remaining": "The shared private writer now uses a recoverable locked transaction. The previously certified scoped checks require a fresh independent run against this source."
+      "evidence": "certifications/PRODUCT-INCREMENT-109.md",
+      "remaining": "The shared private writer and screenshot receipt validation changed. Previously scoped claims require fresh independent verification."
     },
     {
       "id": "FIX-007-30",

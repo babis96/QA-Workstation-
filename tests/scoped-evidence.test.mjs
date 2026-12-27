@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {sealFixtureCapture,verifyFixtureCapture} from '../lib/scoped-evidence.mjs';
 const expected={scope:{tenantId:'tenant_a',orderId:'order_a',runId:'run_a'},scopeRevision:'a'.repeat(64),
  caseId:'cart',engine:'chromium',viewport:{width:1280,height:720},findingId:'b'.repeat(64),maskPolicy:'fixture-private-fields-v1'};
-const bytes=Buffer.from('89504e470d0a1a0a010203','hex');
+const bytes=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=','base64');
 test('captures bind scope, revision, case, browser, viewport, finding and bytes',()=>{
  const capture=sealFixtureCapture({...expected,bytes});
  assert.equal(verifyFixtureCapture(capture,expected).size,bytes.length);

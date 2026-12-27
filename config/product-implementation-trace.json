@@ -55,12 +55,12 @@
       "links": {}
     },
     "config/product-scoped-ci-proofs.json": {
-      "sha256": "609afa7e0bbb93d0ea242da502e14be094a6eeaf6fef16b96e29958f7008d326",
+      "sha256": "33411891e4f20f751ef0cbffbf22861baa8590eaaadf591ec05717faf23a1347",
       "exports": [],
       "links": {}
     },
     "config/product-scoped-gates.json": {
-      "sha256": "461431436d8cfd91f8bedb18d7a0c6b93c49d305e5cbef49ce8d8027c260654d",
+      "sha256": "e631cb0724544d65cb873817e47748776c1676d6ccb32de0f4819a7bf61435ce",
       "exports": [],
       "links": {}
     },
@@ -573,7 +573,7 @@
       "links": {}
     },
     "docs/private-export-recovery.md": {
-      "sha256": "f49297be419480432aafbe244a2551bc5a8c332d91daaba4238a242cf58be478",
+      "sha256": "10de082a9883df41da5d5a85830f97e2bda178404d2d4cc13e178297a88f2ff1",
       "exports": [],
       "links": {}
     },
@@ -1233,15 +1233,22 @@
       ],
       "links": {}
     },
+    "lib/evidence-png.cjs": {
+      "sha256": "09601dbbd5a5f52f922a53a4df2e1652ac7638d35cf449c41214817b1bd7e658",
+      "exports": [
+        "inspectEvidencePng"
+      ],
+      "links": {}
+    },
     "lib/evidence-png.mjs": {
-      "sha256": "1e0fb83033e41f1bb1fccc403008014788679b5d9096473945fc3ad19f44dde8",
+      "sha256": "26dd21fa8a90bd06e46aeab04ca6d50b51fc517bfb44beb2f0598e939c7fb55f",
       "exports": [
         "inspectEvidencePng"
       ],
       "links": {}
     },
     "lib/evidence-receipt.cjs": {
-      "sha256": "dfbecbca98e598ec1c247d6522f258154c2cee069d21842e1cbe4a0e5cd37fc8",
+      "sha256": "686ab8722e7e6e9d27c629e5b179ee36740d26c3344cda06b76d8ee1f3503009",
       "exports": [
         "sealEvidenceReceipt",
         "validateEvidenceMetadata",
@@ -1700,7 +1707,7 @@
       "links": {}
     },
     "lib/legacy-private-output.mjs": {
-      "sha256": "7d881d32defb3ee504cc2a94db7abe29b342b61e1df67468c1029d40fef7d42a",
+      "sha256": "a08ea577619f9e4da9a7b73101dc79d38e7a136a7685f2f0215efae29795d730",
       "exports": [
         "requirePrivateOutputDirectory",
         "writePrivateBundle",
@@ -2446,8 +2453,9 @@
       "links": {}
     },
     "lib/private-export-transaction.mjs": {
-      "sha256": "83946267ddb79e002e5135d1bd2bcf2383fddad8fc23c5e1d3bb717702969c6f",
+      "sha256": "9b35177e919a2d034fd30b77412c201a98f3f011e4468b9dbb8542a9345f78df",
       "exports": [
+        "publishPrivateBundle",
         "publishPrivateBytes",
         "recoverPrivateExports"
       ],
@@ -2528,7 +2536,7 @@
       "links": {}
     },
     "lib/product-implementation-trace.mjs": {
-      "sha256": "0495dc222fa66fc8b2c83692d556baa748863a56f181b8b11ccc258bf67f78ac",
+      "sha256": "b63f8f828a13edbeac04909ec30dfcccfbdaf54b4b0ecfb04faf36ca075c9871",
       "exports": [
         "buildImplementationTrace",
         "traceSourcePaths"
@@ -3462,11 +3470,7 @@
             },
             {
               "path": "lib/legacy-private-output.mjs",
-              "line": 101
-            },
-            {
-              "path": "lib/legacy-private-output.mjs",
-              "line": 129
+              "line": 111
             },
             {
               "path": "lib/phase-eh-service.mjs",
@@ -3514,7 +3518,7 @@
             },
             {
               "path": "lib/private-export-transaction.mjs",
-              "line": 15
+              "line": 17
             },
             {
               "path": "lib/private-record-store.mjs",
@@ -4231,7 +4235,7 @@
       "links": {}
     },
     "lib/scoped-evidence.mjs": {
-      "sha256": "55494e89e89de572da53598fa2933455033a448e6d508bb0c4d3d064951fe9a8",
+      "sha256": "dd9fb5369d519485b3910ce4c9dfd6ce1eec633fa063230a9887db87868d52ba",
       "exports": [
         "sealFixtureCapture",
         "verifyFixtureCapture",
@@ -4246,6 +4250,11 @@
             }
           ],
           "testCandidates": [
+            {
+              "path": "tests/evidence-png-receipt.test.mjs",
+              "line": 48,
+              "name": "signed screenshots accept structurally valid pixels and reject unsafe data at sealing"
+            },
             {
               "path": "tests/qbe-evidence-rendering.test.mjs",
               "line": 36,
@@ -4940,6 +4949,11 @@
       "exports": [],
       "links": {}
     },
+    "tests/evidence-png-receipt.test.mjs": {
+      "sha256": "43478832ba6a1fe5297d45eda1059df9826de1dc5a238fa6870de6e059e6b78d",
+      "exports": [],
+      "links": {}
+    },
     "tests/evidence-pruning.test.cjs": {
       "sha256": "c1b0ca15cb86b3e70d36a27b4d9ad59b774718763f6b47166185f4a1480fc875",
       "exports": [],
@@ -5222,6 +5236,11 @@
       "exports": [],
       "links": {}
     },
+    "tests/private-export-bundle-recovery.test.mjs": {
+      "sha256": "10e2dbd1dbfbbef6542068eede44d90abe4046e839d498c1c4a246770222d9d8",
+      "exports": [],
+      "links": {}
+    },
     "tests/private-export-transaction.test.mjs": {
       "sha256": "e0133c4ab184a73c362418ead9649ab23bd20afb64a80fece67b648f21dfa402",
       "exports": [],
@@ -5438,7 +5457,7 @@
       "links": {}
     },
     "tests/scoped-evidence.test.mjs": {
-      "sha256": "280758a423d3686c81e61e144663e9a5d94eceb3b16c938e7c3c82ddb9858cbd",
+      "sha256": "471bf4286f7219f1211c61301fa7611a869ff05e502efb51e3843b1cb3c3ce0f",
       "exports": [],
       "links": {}
     },

@@ -16,7 +16,7 @@ function fixture(t){
  const scopeDigest=canonicalScopeDigest({scope,site,caseDigest,targetDigest});
  const viewport={width:1280,height:720},findingId='c'.repeat(64),fingerprint='d'.repeat(64);
  const captureId=sha(JSON.stringify([findingId,fingerprint]));
- const image=Buffer.from('89504e470d0a1a0a010203','hex');
+ const image=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=','base64');
  const imageSha=sha(image),name='evidence-'+imageSha+'.png';
  const files={};
  for(const [file,bytes] of [['index.html',Buffer.from('dashboard')],['report.pdf',Buffer.from('pdf')],[name,image]]){
