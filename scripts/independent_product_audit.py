@@ -79,7 +79,8 @@ def audit_export_inventory(root=ROOT):
             direct = re.search(r"writeFile|copyFile|createWriteStream|\.pdf\(|printToPDF", source)
             delegated = (("./private-record-store.mjs" in source and re.search(r"writePrivateBytes|writePrivateJson", source)) or
                          (("lib/legacy-private-output.mjs" in source or "./legacy-private-output.mjs" in source) and re.search(r"writePrivateExport|writePrivateBundle", source)) or
-                         ("legacy-gate-output.mjs" in source and "publishLegacyGateOutput" in source))
+                         ("legacy-gate-output.mjs" in source and "publishLegacyGateOutput" in source) or
+                         ("private-client-reports.mjs" in source and "withPrivateClientReports" in source))
             if not direct and not delegated:
                 continue
             rel = file.relative_to(root).as_posix()

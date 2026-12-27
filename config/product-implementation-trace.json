@@ -4,7 +4,7 @@
   "summary": {
     "requirements": 200,
     "blocked": 31,
-    "withStaticCallerAndTest": 124,
+    "withStaticCallerAndTest": 125,
     "independentlyVerified": 0
   },
   "phaseParents": [
@@ -132,7 +132,7 @@
             },
             {
               "path": "dashboard/report-view.mjs",
-              "line": 41
+              "line": 51
             },
             {
               "path": "dashboard/server.mjs",
@@ -161,7 +161,7 @@
           "callerCandidates": [
             {
               "path": "dashboard/report-view.mjs",
-              "line": 27
+              "line": 37
             },
             {
               "path": "dashboard/server.mjs",
@@ -169,7 +169,7 @@
             },
             {
               "path": "scripts/run-client-audit.mjs",
-              "line": 129
+              "line": 119
             },
             {
               "path": "scripts/verify-p0.mjs",
@@ -182,7 +182,7 @@
           "callerCandidates": [
             {
               "path": "dashboard/report-view.mjs",
-              "line": 13
+              "line": 14
             },
             {
               "path": "dashboard/server.mjs",
@@ -241,7 +241,7 @@
       }
     },
     "dashboard/report-view.mjs": {
-      "sha256": "95c4df0556486d0b30ea6a9976b8615528eb4bd4e97c1ca8ee918365699e0434",
+      "sha256": "503e4a97ec3a7da811ce9184d029485b608814e48b995f296dacff6594d8af72",
       "exports": [
         "digest",
         "loadReport",
@@ -256,15 +256,15 @@
             },
             {
               "path": "scripts/run-client-audit.mjs",
-              "line": 93
+              "line": 83
             },
             {
               "path": "scripts/run-client-audit.mjs",
-              "line": 101
+              "line": 91
             },
             {
               "path": "scripts/run-client-audit.mjs",
-              "line": 117
+              "line": 107
             }
           ],
           "testCandidates": []
@@ -288,7 +288,18 @@
               "line": 256
             }
           ],
-          "testCandidates": []
+          "testCandidates": [
+            {
+              "path": "tests/private-client-reports.test.mjs",
+              "line": 32,
+              "name": "interrupted and concurrent reports preserve prior data and block stale display"
+            },
+            {
+              "path": "tests/private-client-reports.test.mjs",
+              "line": 78,
+              "name": "late publication is rejected and interrupted replacement retains a private recovery copy"
+            }
+          ]
         },
         "renderReport": {
           "callerCandidates": [
@@ -337,6 +348,11 @@
     },
     "docs/legacy-output-boundaries.md": {
       "sha256": "7c4ca2b004ff2ece4d428131e6df776ff1817ce1577428d72134d9b61dd3e7aa",
+      "exports": [],
+      "links": {}
+    },
+    "docs/private-client-reports.md": {
+      "sha256": "1398e11bf1656cbb40722c841d2789280716905ac20e6066e08cd4f60126f3ce",
       "exports": [],
       "links": {}
     },
@@ -1360,7 +1376,7 @@
       }
     },
     "lib/phase-eh-export-audit.mjs": {
-      "sha256": "483a5833149555646c85888f5220e1e3ed86a3efc1e41afddcc392bb07eaa29d",
+      "sha256": "9fcf13dd5065ce00a7b3564d5978d3fd102a39f26f955d7415b92d4f2b6a862f",
       "exports": [
         "assertPublicMetadata",
         "checkExportInventory",
@@ -1723,6 +1739,13 @@
         "read",
         "required",
         "revision"
+      ],
+      "links": {}
+    },
+    "lib/private-client-reports.mjs": {
+      "sha256": "ac989f6193b6515534fc98338dee1e6b8ed013ff54d5afd24367cf9e84beb79a",
+      "exports": [
+        "withPrivateClientReports"
       ],
       "links": {}
     },
@@ -2647,7 +2670,7 @@
       "links": {}
     },
     "scripts/check-p0-browser.mjs": {
-      "sha256": "199d8b583564c41029f150d6f13a50c61bcddb8452c66d56a7e2e9cb51bbc7b9",
+      "sha256": "739d7abb77eccc5758476ce934bb976e9d408eca0617e2aa127c21bd17ca41e8",
       "exports": [],
       "links": {}
     },
@@ -2744,7 +2767,7 @@
       "links": {}
     },
     "scripts/independent_product_audit.py": {
-      "sha256": "2a6d666ecdb14401202a3a8493300798baaf2991563d59d016e656d680881ebd",
+      "sha256": "a508dc173b0708ff3ce7ce1a2550df898ceb0e8d117d263315b8a27bc9c9acec",
       "exports": [],
       "links": {}
     },
@@ -2864,7 +2887,7 @@
       "links": {}
     },
     "scripts/run-client-audit.mjs": {
-      "sha256": "05504a925c291d122b0e5789802c77f9f26510e3dc91b69d745a05d225bbda9c",
+      "sha256": "53af203ee47c9092abcfdd1e4d4306557ada9a860f738a4a71157a049cef5ce1",
       "exports": [],
       "links": {}
     },
@@ -3101,7 +3124,7 @@
       "links": {}
     },
     "tests/helpers/client-audit-privacy-canaries.mjs": {
-      "sha256": "43291341f12ba15b12fba9a0441834cb0dc2bb419560e8a3018c68dd7f6d16fc",
+      "sha256": "dbbfa814154b8a224f2cf9b49422bee66221b75eb23ba3a52f0c56697e386b08",
       "exports": [
         "verifyClientAuditCanaries"
       ],
@@ -3159,6 +3182,11 @@
     },
     "tests/privacy-boundary.test.mjs": {
       "sha256": "fc143331eeb88420d5ed0b0f21b7dfd6758f66ca3ba0d99bdeae20a8e2a54296",
+      "exports": [],
+      "links": {}
+    },
+    "tests/private-client-reports.test.mjs": {
+      "sha256": "dc183bb176136b666f72b21e3b8f793994553fb8847ec7d89b9268835a0f1eee",
       "exports": [],
       "links": {}
     },
@@ -7203,7 +7231,7 @@
         ]
       },
       "reviewReason": "Journey visualization must preserve missing steps and their provenance.",
-      "remaining": "No direct named test call was found in the inspected sources. AC2: Satisfy the original design acceptance: All affected stages and blocked checkout boundary correctly shown"
+      "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: All affected stages and blocked checkout boundary correctly shown"
     },
     {
       "id": "RIE-016",

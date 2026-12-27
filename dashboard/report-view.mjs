@@ -1,3 +1,4 @@
+import {readPrivateJson} from '../lib/private-record-store.mjs';
 import { inspectExportPrivacy } from './privacy-guard.mjs';
 import {reconcile} from './report-evidence.mjs';
 import fs from 'node:fs';
@@ -14,7 +15,16 @@ export function loadReport(base, slug) {
   try {
     const dir = path.join(base,slug);
     const cfg = read(path.join(dir,'client-config.json'));
-    const raw = read(path.join(dir,'reports','client-summary.json'));
+    const stateFile=path.join(dir,'reports','audit-state.json');
+    let state=null;
+    try{
+      fs.lstatSync(stateFile);
+      state=readPrivateJson(path.resolve(stateFile),1000000);
+      if(state.version!==1||state.status!=='COMPLETE'||typeof state.runId!=='string')return null;
+    }catch(error){if(error.code!=='ENOENT')throw error;}
+    const summaryFile=path.join(dir,'reports','client-summary.json');
+    const raw=state?readPrivateJson(path.resolve(summaryFile),16000000):read(summaryFile);
+    if(state&&raw.runId!==state.runId)return null;
     const clientName = raw.client?.name ?? raw.client ?? raw.clientName;
     const baseUrl = raw.baseUrl ?? raw.client?.url;
     const measuredAt = raw.timestamp ?? raw.measuredAt;

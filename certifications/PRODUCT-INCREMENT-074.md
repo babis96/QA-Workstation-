@@ -1,0 +1,13 @@
+# Product increment 074
+
+The legacy client-audit command binds output to a private configuration
+directory. A SQLite lock serializes report writers. The state is RUNNING
+before requests and COMPLETE only after the archived and current reports
+are written. An interrupted or rejected run retains prior data in private recovery copies
+and prevents the dashboard from presenting incomplete output as current.
+
+Tests exercise concurrent writers, SIGKILL recovery, path and scope
+rejection, and private permissions. Existing browser and privacy checks
+also exercise the updated command. Certification requires all workflow
+jobs to pass. In-place journey continuation and real customer acceptance
+remain open.

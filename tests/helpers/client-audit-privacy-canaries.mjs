@@ -48,7 +48,8 @@ export async function verifyClientAuditCanaries(t){
   if(unsafe){
    assert.notEqual(result.code,0);
    assert.equal(fs.existsSync(path.join(reports,'CLIENT_REPORT.md')),false);
-   assert.equal(JSON.parse(fs.readFileSync(path.join(reports,'client-summary.json'))).decision,'INCOMPLETE');
+   assert.equal(JSON.parse(fs.readFileSync(path.join(reports,'audit-state.json'))).status,'INCOMPLETE');
+   assert.equal(fs.existsSync(path.join(reports,'client-summary.json')),false);
    assert.equal(fs.existsSync(path.join(reports,'runs')),false);
   }else{
    assert.equal(result.code,0,result.stderr);

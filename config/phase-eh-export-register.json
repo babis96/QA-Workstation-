@@ -130,7 +130,7 @@
   },
   {
     "path": "lib/phase-eh-export-audit.mjs",
-    "sha256": "483a5833149555646c85888f5220e1e3ed86a3efc1e41afddcc392bb07eaa29d",
+    "sha256": "9fcf13dd5065ce00a7b3564d5978d3fd102a39f26f955d7415b92d4f2b6a862f",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -180,6 +180,20 @@
     "findings": [
       "SCOPE_BINDING_UNCONFIRMED",
       "PRIVACY_REVIEW_REQUIRED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "lib/private-client-reports.mjs",
+    "sha256": "ac989f6193b6515534fc98338dee1e6b8ed013ff54d5afd24367cf9e84beb79a",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
       "APPROVAL_BINDING_UNCONFIRMED"
     ],
     "disposition": "internal-review-required"
@@ -410,7 +424,7 @@
   },
   {
     "path": "scripts/check-p0-browser.mjs",
-    "sha256": "199d8b583564c41029f150d6f13a50c61bcddb8452c66d56a7e2e9cb51bbc7b9",
+    "sha256": "739d7abb77eccc5758476ce934bb976e9d408eca0617e2aa127c21bd17ca41e8",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -782,7 +796,7 @@
   },
   {
     "path": "scripts/run-client-audit.mjs",
-    "sha256": "05504a925c291d122b0e5789802c77f9f26510e3dc91b69d745a05d225bbda9c",
+    "sha256": "53af203ee47c9092abcfdd1e4d4306557ada9a860f738a4a71157a049cef5ce1",
     "assessment": "static",
     "signals": {
       "scope": true,

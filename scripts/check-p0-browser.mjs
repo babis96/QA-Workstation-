@@ -32,7 +32,7 @@ try {
   process.env.QBE_LOCAL_POLICY=policyFile;
   const slug='fixture';
   const dir=path.join(tmp,slug);
-  fs.mkdirSync(dir);
+  fs.mkdirSync(dir,{mode:0o700});
   const config=path.join(dir,'client-config.json');
   fs.writeFileSync(config,JSON.stringify({name:'Alpha Fixture',slug,baseUrl,
     hasApprovedPlan:true,plannedTotal:2,requiredIds:["CATALOG","VISUAL"],apiChecks:[{name:'CATALOG',method:'GET',path:'/',expectedStatus:200}]}));
