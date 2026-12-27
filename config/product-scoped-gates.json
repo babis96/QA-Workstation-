@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "scope": "local-assignment-and-privacy",
+  "suites": [
+    {
+      "file": "tests/qbe-order-scope.test.mjs",
+      "requiredNames": [
+        "accepted assignment quantities determine the order quote scope",
+        "foreign, changed and oversized accepted assignments are rejected",
+        "unbound loopback harness scope is limited to its synthetic cases"
+      ]
+    },
+    {
+      "file": "tests/qbe-cli-preflight-stop.test.mjs",
+      "requiredNames": [
+        "direct fixture CLI refuses open review before any request"
+      ]
+    },
+    {
+      "file": "tests/qa-pdf-privacy-structure.test.mjs",
+      "requiredNames": [
+        "PDF metadata is checked beyond visible text",
+        "PDF embedded files and JavaScript are refused before delivery",
+        "PDF name encodings and compressed object streams cannot hide actions",
+        "PDF page links reject private parameters and non-web actions",
+        "malformed PDF structures fail closed"
+      ]
+    }
+  ]
+}

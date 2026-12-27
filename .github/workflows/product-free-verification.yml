@@ -40,6 +40,8 @@ jobs:
       - name: Download Playwright browsers
         timeout-minutes: 11
         run: bash scripts/qa-ci-setup.sh browsers
+      - name: Verify scoped assignment and PDF privacy gates
+        run: python3 scripts/verify_scoped_gates.py
       - name: Verify backlog and planning records
         env:
           PYTHONDONTWRITEBYTECODE: '1'
@@ -173,6 +175,8 @@ jobs:
           bash scripts/qa-ci-setup.sh npm
           bash scripts/qa-ci-setup.sh system
           bash scripts/qa-ci-setup.sh browsers
+      - name: Independently verify scoped assignment and PDF privacy gates
+        run: python3 scripts/verify_scoped_gates.py
       - name: Independently exercise reviewed historical output routes
         timeout-minutes: 60
         run: node scripts/audit-legacy-output-review.mjs --run

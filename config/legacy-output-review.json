@@ -130,9 +130,9 @@
     {
       "id": "OUT-010",
       "path": "lib/phase-eh-service.mjs",
-      "sha256": "f750813e2441631018e78f6ad42b1ba479e9f0ca80a2b30a99dce57198f71f2a",
+      "sha256": "3b6774173011e5a16d576341f056f9a3f372b2cbe99dda928e478dbff146b126",
       "status": "bounded",
-      "behavior": "Fixture execution binds stored approval and reservation policy, then records machine timing.",
+      "behavior": "Fixture execution binds approval and reservation policy. The order quote derives from the accepted intake.",
       "remaining": "Other service paths require independent review.",
       "test": {
         "path": "tests/fixture-policy-binding.test.mjs",
@@ -1070,13 +1070,13 @@
     {
       "id": "EXP-017",
       "path": "lib/client-pdf-structure.mjs",
-      "sha256": "d9f992eb99a9075e161e5171279ad5c66040e06bca475dbd499742cc56dceacf",
+      "sha256": "8cb395de4428da0d23ff03b1ee56800af277e208db6469d77bb0c0b7b551c300",
       "status": "bounded",
-      "behavior": "Private scratch inspection rejects reported embedded files, JavaScript and unreviewed metadata.",
-      "remaining": "Raster content and other PDF actions require separate review.",
+      "behavior": "Private scratch inspection checks metadata, attachments, links and encoded active-action names.",
+      "remaining": "Raster content and unsupported PDF structures require separate review.",
       "test": {
         "path": "tests/qa-pdf-privacy-structure.test.mjs",
-        "sha256": "dfce39ed7148115de2da8b7eb215c167c442b9f678919da07d1f960c1f3cd9f1",
+        "sha256": "69042a53e0c2cb2859e09168ab65de7860244cf41f7340fd9093131361da3eb1",
         "name": "PDF metadata is checked beyond visible text",
         "witness": "inspectClientPdfStructure"
       }

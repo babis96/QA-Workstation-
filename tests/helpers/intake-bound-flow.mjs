@@ -90,6 +90,9 @@ export async function checkIntakeBoundFlow(executablePath){
   await assert.rejects(prepareFixtureOrder({...args,permission:{...permission,intakeBinding:{
    ...permission.intakeBinding,cases:[{id:'cart',sku:'OTHER',journey:'cart'}]}}}),/INTAKE_SCOPE_MISMATCH/);
   const review=await prepareFixtureOrder(args);
+  assert.deepEqual(review.quote,saved.draft.quote);
+  assert.deepEqual(review.quote.scope,{domains:1,languages:1,currencies:1,environments:1,
+   urls:1,skus:1,journeys:1,retests:0});
   store.approveFixtureExecution(scope,review.authorizationDigest,'fixture_reviewer');
   const beforePayment=shop.hits.length;
   await assert.rejects(executeFixtureOrder(args),/FIXTURE_BILLING_REQUIRED/);

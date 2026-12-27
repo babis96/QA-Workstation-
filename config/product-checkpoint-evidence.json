@@ -54,11 +54,7 @@
     "FIX-003-10": "certifications/PRODUCT-INCREMENT-067.md",
     "FIX-007-01": "certifications/PRODUCT-INCREMENT-067.md",
     "FIX-002-09": "certifications/PRODUCT-INCREMENT-067.md",
-    "FIX-002-08": "certifications/PRODUCT-INCREMENT-068.md",
-    "FIX-003-05": "certifications/PRODUCT-INCREMENT-091.md",
-    "FIX-003-06": "certifications/PRODUCT-INCREMENT-091.md",
-    "FIX-003-07": "certifications/PRODUCT-INCREMENT-091.md",
-    "FIX-003-09": "certifications/PRODUCT-INCREMENT-091.md"
+    "FIX-002-08": "certifications/PRODUCT-INCREMENT-068.md"
   },
   "partial": {
     "FIX-001-02": {
@@ -90,8 +86,8 @@
       "remaining": "Signed local fixture packages reject changed bytes, foreign scope and expired receipts. Non-synthetic screenshot packages and attempts to remove the synthetic marker are denied. Other exporters and production trust provisioning remain open."
     },
     "FIX-003-01": {
-      "evidence": "tests/phase-eh-browser.test.mjs",
-      "remaining": "Local intake creation and dashboard drafts validate tenant slugs, URLs, paths and private configuration values. Drafts cannot assert approval. Accepted scope and sandbox billing bind to execution. External adapters remain unverified."
+      "evidence": "certifications/PRODUCT-INCREMENT-092.md",
+      "remaining": "The fixture now derives quantities and the quote from the accepted intake, and rejects mismatched scope or quote. Independent browser and scoped gate verification of this revision remains pending. External adapters are outside the verified local scope."
     },
     "FIX-003-03": {
       "evidence": "certifications/PRODUCT-INCREMENT-084.md",
@@ -164,6 +160,22 @@
     "FIX-002-03": {
       "evidence": "docs/wsl-runtime-observations.md",
       "remaining": "The supplied WSL observation reports clean-shell repetition, SIGKILL during a write, online backup, trusted-hash restore and tenant isolation. The log is consistent with the pinned Git source. Machine authenticity and independent checkpoint review remain unverified."
+    },
+    "FIX-003-05": {
+      "evidence": "certifications/PRODUCT-INCREMENT-092.md",
+      "remaining": "The previously independently tested fixture service changed to derive the order quote from accepted intake. Repeat the independent gates for this exact source tree before restoring verification."
+    },
+    "FIX-003-06": {
+      "evidence": "certifications/PRODUCT-INCREMENT-092.md",
+      "remaining": "The previously independently tested fixture service changed to derive the order quote from accepted intake. Repeat the independent gates for this exact source tree before restoring verification."
+    },
+    "FIX-003-07": {
+      "evidence": "certifications/PRODUCT-INCREMENT-092.md",
+      "remaining": "The previously independently tested fixture service changed to derive the order quote from accepted intake. Repeat the independent gates for this exact source tree before restoring verification."
+    },
+    "FIX-003-09": {
+      "evidence": "certifications/PRODUCT-INCREMENT-092.md",
+      "remaining": "The previously independently tested fixture service changed to derive the order quote from accepted intake. Repeat the independent gates for this exact source tree before restoring verification."
     }
   },
   "blocked": {

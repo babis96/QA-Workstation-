@@ -47,12 +47,30 @@ class ScopedCiProofTests(unittest.TestCase):
         return validate(self.root, doc or self.doc, manifest or self.manifest, self.evidence, True)
 
     def test_exact_tree_and_named_checks_are_accepted(self):
-        self.assertEqual(self.check(), {"checkpoints": 4, "sourceFiles": 2, "commitVerified": True})
+        self.assertEqual(self.check(), {"checkpoints": 4, "pendingRetest": 0, "sourceFiles": 2, "commitVerified": True})
 
     def test_changed_source_is_rejected(self):
         (self.root / "lib/fixture.mjs").write_text("changed")
         with self.assertRaisesRegex(ValueError, "PROOF_SOURCE_CHANGED"):
             self.check()
+
+    def test_pending_retest_never_certifies_changed_source(self):
+        doc = copy.deepcopy(self.doc)
+        path = self.root / "lib/fixture.mjs"
+        path.write_text("changed")
+        proof = "certifications/PRODUCT-INCREMENT-001.md"
+        doc["pendingRetest"] = {"evidence": proof, "sourceChanges": {
+            "lib/fixture.mjs": hashlib.sha256(path.read_bytes()).hexdigest()}}
+        self.evidence = {"verified": {}, "partial": {key: {"evidence": proof} for key in IDS}}
+        self.assertEqual(self.check(doc)["checkpoints"], 0)
+        self.assertEqual(self.check(doc)["pendingRetest"], 4)
+        self.evidence["verified"][next(iter(IDS))] = proof
+        with self.assertRaisesRegex(ValueError, "PROOF_RETEST_REGISTER"):
+            self.check(doc)
+        self.evidence["verified"].clear()
+        path.write_text("changed again")
+        with self.assertRaisesRegex(ValueError, "PROOF_SOURCE_CHANGED"):
+            self.check(doc)
 
     def test_unexecuted_test_is_rejected(self):
         doc = copy.deepcopy(self.doc)

@@ -91,5 +91,11 @@
       ],
       "scope": "Fixture activation requires preflight and resolved exceptions and has one concurrent winner."
     }
+  },
+  "pendingRetest": {
+    "evidence": "certifications/PRODUCT-INCREMENT-092.md",
+    "sourceChanges": {
+      "lib/phase-eh-service.mjs": "3b6774173011e5a16d576341f056f9a3f372b2cbe99dda928e478dbff146b126"
+    }
   }
 }

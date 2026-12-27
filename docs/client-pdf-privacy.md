@@ -5,6 +5,9 @@ PDF bytes. Poppler inspects standard and custom metadata, reported page links,
 named embedded files and JavaScript. Unknown metadata fields, XMP, attachments,
 JavaScript, encryption and links with credentials, queries or fragments are
 refused. Metadata and allowed links also pass the structured privacy checks.
+The guard also scans PDF names, including hexadecimal name encodings, for
+active actions. It rejects compressed object streams and forms. This scan is
+conservative and can also reject matching names inside strings or streams.
 
 The tools require a private temporary directory and remove it after inspection.
 Missing tools, malformed output and timeouts stop release. The runtime

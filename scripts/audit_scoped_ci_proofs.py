@@ -48,6 +48,15 @@ def validate(root, document, manifest_bytes, evidence, require_commit=False):
     require(git(root, "cat-file", "-t", ci["sourceTree"]).strip() == b"tree", "PROOF_TREE_TYPE")
     files = document["sourceFiles"]
     require(isinstance(files, dict) and files, "PROOF_FILES")
+    pending = document.get("pendingRetest")
+    changes = pending.get("sourceChanges", {}) if pending else {}
+    if pending:
+        require(isinstance(changes, dict) and changes and
+                isinstance(pending.get("evidence"), str) and
+                re.fullmatch(r"certifications/PRODUCT-INCREMENT-\d{3}\.md", pending["evidence"]) and
+                (root / pending["evidence"]).is_file(), "PROOF_RETEST_INVALID")
+        require(set(changes) <= set(files), "PROOF_RETEST_FILES")
+    observed_changes = set()
     for name, digest in files.items():
         require(isinstance(name, str) and PATH.fullmatch(name) and
                 all(part not in ("", ".", "..") for part in name.split("/")) and
@@ -56,7 +65,12 @@ def validate(root, document, manifest_bytes, evidence, require_commit=False):
         require(file.is_file() and not file.is_symlink() and file.resolve().is_relative_to(root.resolve()),
                 "PROOF_FILE_MISSING " + name)
         previous = git(root, "show", ci["sourceTree"] + ":" + name)
-        require(sha(previous) == digest and sha(file.read_bytes()) == digest, "PROOF_SOURCE_CHANGED " + name)
+        actual = sha(file.read_bytes())
+        require(sha(previous) == digest, "PROOF_SOURCE_CHANGED " + name)
+        if actual != digest:
+            require(pending and changes.get(name) == actual, "PROOF_SOURCE_CHANGED " + name)
+            observed_changes.add(name)
+    require(observed_changes == set(changes), "PROOF_RETEST_FILES")
     manifest = json.loads(manifest_bytes)
     suites = {suite["file"]: set(suite["requiredNames"]) for suite in manifest["suites"]}
     proofs = document["proofs"]
@@ -64,15 +78,21 @@ def validate(root, document, manifest_bytes, evidence, require_commit=False):
     for key, proof in proofs.items():
         require(isinstance(proof.get("evidence"), str) and
                 re.fullmatch(r"certifications/PRODUCT-INCREMENT-\d{3}\.md", proof["evidence"]) and
-                evidence["verified"].get(key) == proof["evidence"] and
                 (root / proof["evidence"]).is_file(), "PROOF_REGISTER " + key)
+        if pending:
+            require(key not in evidence["verified"] and
+                    evidence["partial"].get(key, {}).get("evidence") == pending["evidence"],
+                    "PROOF_RETEST_REGISTER " + key)
+        else:
+            require(evidence["verified"].get(key) == proof["evidence"], "PROOF_REGISTER " + key)
         require(isinstance(proof["tests"], list) and proof["tests"] and
                 isinstance(proof["scope"], str) and proof["scope"].strip(), "PROOF_SCOPE " + key)
         for test in proof["tests"]:
             require(test["path"] in files and test["name"] in suites.get(test["path"], set()) and
                     test["name"] in (root / test["path"]).read_text(),
                     "PROOF_TEST_NOT_MANDATORY " + key)
-    return {"checkpoints": len(proofs), "sourceFiles": len(files), "commitVerified": commit_tree is not None}
+    return {"checkpoints": 0 if pending else len(proofs), "pendingRetest": len(proofs) if pending else 0,
+            "sourceFiles": len(files), "commitVerified": commit_tree is not None}
 
 
 def main():

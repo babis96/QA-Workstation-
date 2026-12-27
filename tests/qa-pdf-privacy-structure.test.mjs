@@ -35,6 +35,14 @@ test('PDF embedded files and JavaScript are refused before delivery',()=>{
  assert.throws(()=>assertClientPdfPrivacy(attachment),/EMBEDDED_FILES/);
  assert.throws(()=>assertClientPdfPrivacy(js),/JAVASCRIPT/);
 });
+test('PDF name encodings and compressed object streams cannot hide actions',()=>{
+ const encoded=pdf({catalog:'/OpenAction 6 0 R',objects:['<< /S /Java#53cript /J#53 (alert) >>']});
+ assert.throws(()=>inspectClientPdfStructure(encoded),/JAVASCRIPT/);
+ const compressed=pdf({objects:['<< /Type /Obj#53tm /Length 0 >>\\nstream\\nendstream']});
+ assert.throws(()=>inspectClientPdfStructure(compressed),/OBJECT_STREAM/);
+ const action=pdf({catalog:'/OpenAction << /S /Launch /F (example) >>'});
+ assert.throws(()=>inspectClientPdfStructure(action),/ACTIVE_ACTION/);
+});
 test('PDF page links reject private parameters and non-web actions',()=>{
  const linked=uri=>pdf({page:'/Annots [6 0 R]',objects:[
   '<< /Type /Annot /Subtype /Link /Rect [0 0 100 20] /A << /S /URI /URI ('+uri+') >> >>']});
