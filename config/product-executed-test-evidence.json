@@ -1073,6 +1073,54 @@
         "name": "exact resource grants bind purpose, method, origin, attempts and durable scope"
       },
       "scope": "Local request admission denies foreign origins, writes and exhausted grants."
+    },
+    {
+      "id": "RIE-035",
+      "deliverable": "Retest request",
+      "artifact": "lib/competitive-retest.mjs",
+      "symbol": "compareFixtureFindings",
+      "caller": {
+        "path": "lib/phase-eh-service.mjs",
+        "line": 604
+      },
+      "test": {
+        "path": "tests/fixture-retest-chromium.test.mjs",
+        "line": 45,
+        "name": "fixture retest compares actual Chromium observations and leaves missing engines unverified"
+      },
+      "scope": "Local Chromium retests compare matching observations and leave missing engines unverified."
+    },
+    {
+      "id": "RIE-038",
+      "deliverable": "Delivery idempotency",
+      "artifact": "lib/qbe-delivery.cjs",
+      "symbol": "inspectPackage",
+      "caller": {
+        "path": "lib/phase-eh-service.mjs",
+        "line": 510
+      },
+      "test": {
+        "path": "tests/publication-recovery.test.mjs",
+        "line": 88,
+        "name": "parallel publication has one winner and recovery rejects tampered or ambiguous folders"
+      },
+      "scope": "Local concurrent publication admits one winner and rejects tampered or ambiguous recovery folders."
+    },
+    {
+      "id": "UEA-017",
+      "deliverable": "State oracle",
+      "artifact": "lib/fixture-business-oracle.mjs",
+      "symbol": "requireFixtureObservations",
+      "caller": {
+        "path": "lib/phase-eh-service.mjs",
+        "line": 279
+      },
+      "test": {
+        "path": "tests/fixture-business-oracle.test.mjs",
+        "line": 17,
+        "name": "both sources and both repetitions must provide every approved field"
+      },
+      "scope": "The local pinned oracle requires approved fields in both UI and API repetitions."
     }
   ]
 }
