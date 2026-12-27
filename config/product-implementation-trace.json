@@ -404,7 +404,7 @@
       "links": {}
     },
     "docs/signed-fixture-evidence.md": {
-      "sha256": "defb46a1cedc4e9e5e3d5540868a907becbe8b74b9ebccdeae1358e0f00ca83c",
+      "sha256": "39dbb0625e2e19507fbd79a5d79c767af700fd04aec823b7f6ebd92a89ce8a15",
       "exports": [],
       "links": {}
     },
@@ -2685,6 +2685,10 @@
             {
               "path": "lib/qbe-intake-consent.cjs",
               "line": 12
+            },
+            {
+              "path": "scripts/verify-signed-fixture-package.mjs",
+              "line": 17
             }
           ],
           "testCandidates": []
@@ -3444,7 +3448,7 @@
       "links": {}
     },
     "scripts/verify-signed-fixture-package.mjs": {
-      "sha256": "c9a38a9acca570e04f2b1b228190e9a833c85ba28b6bdc1676a38bc95a501a86",
+      "sha256": "3c2617146b2e5aa6daa4e151c0915f3754aff24e53862d30811c320e444dd2b7",
       "exports": [],
       "links": {}
     },
@@ -3791,6 +3795,11 @@
     },
     "tests/private-screenshot-provenance.test.mjs": {
       "sha256": "f7bd284f01d2f3c123f61064dc416d23d5e47dc9a5321bbffcfbf2b00fb331a5",
+      "exports": [],
+      "links": {}
+    },
+    "tests/private-signed-package-trust.test.mjs": {
+      "sha256": "571b84a0df52561af0fe07da2deb2c518f5a804494dc70811a8cbd027e3d5758",
       "exports": [],
       "links": {}
     },

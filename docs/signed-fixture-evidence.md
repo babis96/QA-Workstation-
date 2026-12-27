@@ -37,3 +37,7 @@ Non-synthetic packages cannot contain screenshot evidence or fixture
 provenance fields. An authorized non-synthetic adapter must define and verify
 its own scoped provenance before such evidence can be published. Removing the
 synthetic marker from a fixture package does not bypass this check.
+
+The standalone verifier requires an operator-owned private trust registry and
+private parent directory. Linked, oversized, changed or publicly accessible
+registries are rejected.

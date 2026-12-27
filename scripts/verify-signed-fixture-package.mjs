@@ -1,8 +1,6 @@
-import fs from 'node:fs';
 import path from 'node:path';
 import {createPublicKey} from 'node:crypto';
-import {readPrivateJson} from '../lib/private-record-store.mjs';
-import {requirePrivateOutputDirectory} from '../lib/legacy-private-output.mjs';
+import privatePath from '../lib/qbe-private-path.cjs';
 import {verifySignedFixturePackage} from '../lib/signed-fixture-package.mjs';
 
 function main(args){
@@ -15,11 +13,10 @@ function main(args){
  if(flags.size!==5)throw Error('SIGNED_ARGUMENTS_REQUIRED');
  const directory=flags.get('--package'),trustFile=flags.get('--trust');
  if(!path.isAbsolute(directory)||!path.isAbsolute(trustFile))throw Error('SIGNED_ARGUMENTS_REQUIRED');
- requirePrivateOutputDirectory(path.dirname(trustFile),{root:path.dirname(trustFile)});
- const stat=fs.lstatSync(trustFile);
- if(!stat.isFile()||(stat.mode&0o077)!==0||(typeof process.getuid==='function'&&stat.uid!==process.getuid()))
-  throw Error('SIGNED_TRUST_FILE_INVALID');
- const config=readPrivateJson(trustFile,65536),parts=flags.get('--scope').split('/');
+ let config;
+ try{config=privatePath.readPrivateTrustJson(trustFile);}
+ catch{throw Error('SIGNED_TRUST_FILE_INVALID');}
+ const parts=flags.get('--scope').split('/');
  if(parts.length!==3||!config||Object.keys(config).sort().join(',')!=='signers,tenantId,version'||
   config.version!==1||!config.signers||typeof config.signers!=='object'||Array.isArray(config.signers))
   throw Error('SIGNED_TRUST_FILE_INVALID');

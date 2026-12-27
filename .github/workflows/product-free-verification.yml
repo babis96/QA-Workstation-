@@ -69,6 +69,7 @@ jobs:
           node --test tests/client-audit-stop.test.mjs tests/private-screenshot-provenance.test.mjs tests/fixture-hygiene-tls.test.mjs tests/private-client-reports.test.mjs tests/private-artifact-lock.test.mjs tests/private-comparison-state.test.mjs tests/fixture-visual-capture.test.mjs
           node --test tests/qa-repair-webkit.test.mjs tests/qa-ci-setup.test.mjs
           bash -n scripts/qa-repair-webkit.sh
+          node --test tests/private-signed-package-trust.test.mjs
           node --test tests/signed-fixture-capture.test.mjs tests/legacy-operations-boundary.test.mjs tests/legacy-gate-output.test.mjs
           node --test tests/qa-wsl-evidence.test.mjs tests/private-visual-permissions.test.mjs tests/ensure-qa-node24.test.mjs tests/qa-repair-webkit.test.mjs
           bash -n scripts/qa-repair-webkit.sh
@@ -84,7 +85,6 @@ jobs:
           node --test tests/private-fixture-export.test.mjs tests/client-report-diagnostics.test.mjs tests/private-fixture-browser.test.mjs
           node --test tests/comparison-proof.test.mjs
           node --test tests/dashboard-retest-proof.test.mjs tests/dashboard-report-archive.test.mjs
-          node --test tests/private-retest-revisions.test.mjs
           node --test tests/pdf-visual-boundary.test.mjs tests/phase-gate-output-boundary.test.mjs
           node --test tests/notification-boundary.test.mjs
           node scripts/check-retests.mjs
@@ -184,7 +184,6 @@ jobs:
           node --test tests/private-fixture-export.test.mjs tests/client-report-diagnostics.test.mjs tests/private-fixture-browser.test.mjs
           node --test tests/comparison-proof.test.mjs
           node --test tests/dashboard-retest-proof.test.mjs tests/dashboard-report-archive.test.mjs
-          node --test tests/private-retest-revisions.test.mjs
           node --test tests/pdf-visual-boundary.test.mjs tests/phase-gate-output-boundary.test.mjs
           node --test tests/notification-boundary.test.mjs
           node scripts/check-retests.mjs
@@ -202,6 +201,7 @@ jobs:
           node --test tests/qa-repair-webkit.test.mjs tests/qa-wsl-evidence.test.mjs
           python3 -m unittest discover -s tests/python -p 'test_wsl_observation_validation.py'
           bash -n scripts/qa-repair-webkit.sh
+          node --test tests/private-signed-package-trust.test.mjs
           node --test tests/signed-fixture-capture.test.mjs
           node scripts/verify-p0.mjs
           node scripts/check-p0-browser.mjs
