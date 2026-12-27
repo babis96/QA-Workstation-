@@ -5,6 +5,8 @@ import path from 'node:path';
 import {randomUUID} from 'node:crypto';
 import privatePath from './lib/qbe-private-path.cjs';
 import {requirePrivateClientRender} from './lib/private-render-stage.mjs';
+import {requirePrivateOutputDirectory} from './lib/legacy-private-output.mjs';
+import {readPrivateBytes} from './lib/private-record-store.mjs';
 import {loadExploratory} from './lib/competitive-exploratory-store.mjs';
 import {exploratoryPlan} from './lib/competitive-exploratory.mjs';
 import {listVerifiedScreenshots} from './lib/competitive-exploratory-evidence.mjs';
@@ -12,10 +14,13 @@ import fs from 'fs';
 import {groupFailures} from './lib/competitive-triage.mjs';
 import { coverageLedger } from './lib/competitive-coverage.mjs';
 import { createHash } from 'node:crypto';
-if (!fs.existsSync('results.json')) { console.log('δεν υπάρχει results.json'); process.exit(1); }
-const r = JSON.parse(fs.readFileSync('results.json', 'utf8'));
+const client=process.env.QA_REPORT_SITE;
+if(typeof client!=='string'||!client.trim()||client.length>200||/[\r\n\0]/.test(client))
+  throw Error('DASHBOARD_SITE_REQUIRED');
+const resultBytes=readPrivateBytes(path.resolve('results.json'),50000000);
+const r=JSON.parse(resultBytes.toString('utf8'));
 const strip = s => String(s || '').replace(/\u001b\[[0-9;]*m/g, '');
-const runKey = createHash('sha256').update(fs.readFileSync('results.json')).digest('hex');
+const runKey=createHash('sha256').update(resultBytes).digest('hex');
 const failures = [], warns = [], perf = {}, crawl = {}, slow = {};
 const coverage = [], pricing = [], performance = [], legacyRows=[];
 const passed = new Set();
@@ -64,7 +69,6 @@ const walk = (s, path) => {
 };
 for (const s of r.suites || []) walk(s, '');
 
-const client = process.env.QA_REPORT_SITE;
 const privateReport=process.env.QA_EXPLORATORY_REPORT_ROOT;
 if (client && (!coverage.length || coverage.some(c => c.site !== client))) {
   throw Error('Το αρχείο αποτελεσμάτων πρέπει να περιέχει αποκλειστικά το επιλεγμένο site.');
@@ -76,12 +80,18 @@ if (client && !Number.isFinite(Date.parse(st.startTime))) throw Error('Λείπ�
 // Client data may only be rendered in an approved private staging directory.
 if(client&&!privateReport)requirePrivateClientRender({cwd:process.cwd(),site:client,runKey,
  scopes:coverage.map(c=>c.scope).filter(Boolean)});
+if(!privateReport){
+ const docs=path.resolve('docs');
+ fs.mkdirSync(docs,{recursive:true,mode:0o700});
+ requirePrivateOutputDirectory(docs,{root:docs});
+}
 
 const run = { schemaVersion: 2, runKey, t: new Date(st.startTime ?? Date.now()).toISOString(), sha: (process.env.GITHUB_SHA || '').slice(0, 7),
   passed: st.expected || 0, failed: st.unexpected || 0, flaky: st.flaky || 0, skipped: st.skipped || 0,
   warns: new Set(warns).size, perf, performance, crawl, slow };
 let hist = [];
-if (!process.env.QA_EXPLORATORY_REPORT_ROOT && fs.existsSync('docs/history.json')) hist = JSON.parse(fs.readFileSync('docs/history.json', 'utf8'));
+if (!privateReport && fs.existsSync('docs/history.json'))
+  hist = JSON.parse(readPrivateBytes(path.resolve('docs/history.json'),50000000).toString('utf8'));
 const duplicateIndex = hist.findIndex(x => x.runKey === runKey);
 if (duplicateIndex >= 0 && duplicateIndex !== hist.length - 1) throw Error('Παλαιά εκτέλεση: δεν επιτρέπεται η αντικατάσταση νεότερου ιστορικού.');
 if (duplicateIndex >= 0) hist = hist.slice(0,duplicateIndex);
@@ -110,8 +120,6 @@ run.fixed = prevFails.filter(n => passed.has(n) && !failures.some(f => (f.identi
 run.pending = prevFails.filter(n => !run.fixed.includes(n) && !hard.includes(n));
 run.openFindings = [...new Set([...hard, ...run.pending])];
 hist = [...hist, run].slice(-200);
-fs.mkdirSync('docs', { recursive: true, mode: 0o700 });
-
 let manual = [];
 if (process.env.QA_MANUAL_FILE) {
   const notes = JSON.parse(fs.readFileSync(process.env.QA_MANUAL_FILE, 'utf8'));
@@ -295,9 +303,10 @@ if(process.env.QA_PREMIUM_REPORT==='1'&&!privateReport){
  fs.writeFileSync('docs/premium-technical-evidence.json',JSON.stringify(scrub({runKey,client,failures,coverage})),{mode:0o600,flag:'wx'});
 }
 const json = JSON.stringify(safe).replace(/</g, '\\u003c');
-const html = fs.readFileSync('dashboard.template.html', 'utf8').split('__DATA__').join(json);
+const html=readPrivateBytes(path.resolve('dashboard.template.html'),50000000).toString('utf8').split('__DATA__').join(json);
 if(privateReport){
  fs.mkdirSync(privateReport,{recursive:true,mode:0o700});
+ requirePrivateOutputDirectory(privateReport,{root:privateReport});
  const file=privatePath.assertPrivatePath(path.join(privateReport,'exploratory-'+runKey+'-'+randomUUID()+'.html'));
  fs.writeFileSync(file,html,{flag:'wx',mode:0o600});
  console.log('Private report generated');
@@ -305,7 +314,7 @@ if(privateReport){
 }
 for (const [file, body] of [['docs/index.html', html], ['docs/history.json', JSON.stringify(scrub(hist))]]) {
   const temp = file + '.' + process.pid + '.tmp';
-  try { fs.writeFileSync(temp, body, { flag: 'wx' }); fs.renameSync(temp, file); }
+  try { fs.writeFileSync(temp, body, { flag: 'wx',mode:0o600 }); fs.renameSync(temp, file); }
   finally { fs.rmSync(temp, { force: true }); }
 }
 if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `open_findings=${run.openFindings.length}\nnew_failures=${run.newFails.length}\nfixed=${run.fixed.length}\nfailed=${run.failed}\n`);

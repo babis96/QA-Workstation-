@@ -35,7 +35,7 @@
     "lib/onboarding/permission-guard.mjs": "aa356a29b8ab964070e79310a1eb78216082ea558e904d5777fa658b9751aca1",
     "lib/phase-eh-business.mjs": "e7a3713e5af8682ab515e83b59f8a4b6471a9deb99eaabe77e89f7ccdddc18d5",
     "lib/phase-eh-discovery.mjs": "7f7e13454c2337a8266acd77741d06fb036a2f2e94f02c40284b5385c51731a2",
-    "lib/phase-privacy.mjs": "401cdc483331aa0052c152be27857f21ed20b220e4fa0a64470b651d66d7f52c",
+    "lib/phase-privacy.mjs": "60efd6f774f3f25f701f8ee1434f1338ce7fc7a31f45ec9548082248e60757ce",
     "lib/qbe-execution-gateway.mjs": "765b3714d438b2afe3a19896f1433e5e852091801b0b02fa446b3ec34dabe306",
     "lib/qbe-order-fixture.cjs": "0c32664734ffa3062d0744f16b6df2891ad57925c658ad6e7099ffe25f579116",
     "lib/qbe-store.cjs": "f667d2d59da252f440c77c53a292dd19615e9cb6c0a8f55cb81d3df177b2b29f",
@@ -325,7 +325,7 @@
     },
     "privacy": {
       "path": "lib/phase-privacy.mjs",
-      "line": 32,
+      "line": 34,
       "anchor": "export function scrub",
       "role": "component"
     },
@@ -1512,6 +1512,13 @@
       "previousSha256": "8fd52915431cb6ed3485ec84799ca36eb499af19059a2ec3e66e2a25a0daf6a1",
       "sha256": "55494e89e89de572da53598fa2933455033a448e6d508bb0c4d3d064951fe9a8",
       "reason": "Add independently verifiable Ed25519 receipts to local fixture captures."
+    },
+    {
+      "path": "lib/phase-privacy.mjs",
+      "baseCommit": "06be6328854193ae121dbc41233a0aea36dc9891",
+      "previousSha256": "401cdc483331aa0052c152be27857f21ed20b220e4fa0a64470b651d66d7f52c",
+      "sha256": "60efd6f774f3f25f701f8ee1434f1338ce7fc7a31f45ec9548082248e60757ce",
+      "reason": "Preserve safe URL spelling in finding identities while stripping sensitive URL components."
     }
   ]
 }

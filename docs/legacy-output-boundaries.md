@@ -56,3 +56,12 @@ PDFs are checked as a batch using extracted text. New files are published
 exclusively with private permissions. Existing files are preserved. PDF text
 checks do not establish that arbitrary images or metadata are free of
 personal information. Client delivery still requires its separate approval.
+
+The dashboard also requires a named site and a private staging directory.
+Unscoped invocation is refused before reading results. Synthetic fixtures
+require explicit loopback scopes. Dashboard HTML and history are written with
+private permissions, and history reads reject symlinks. Exploratory reports
+require a separately scoped private output directory.
+Safe URL spelling is preserved during text scrubbing so finding identities
+remain stable across repeated history exports. URLs with credentials, queries
+or fragments are still stripped of those components.

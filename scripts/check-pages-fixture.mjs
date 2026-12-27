@@ -4,17 +4,21 @@ import { createServer } from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync, spawn } from 'node:child_process';
+import os from 'node:os';
+import {prepareDashboardFixture} from '../tests/helpers/prepare-dashboard-fixture.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 execFileSync(process.execPath, [path.join(root, 'scripts/check-pilot-run.mjs')], { cwd: root, stdio: 'inherit' });
 // Keep customer configuration and generated reports untouched.
-const dir = fs.mkdtempSync(path.join(root, '.qa-fixture-'));
+const dir=fs.mkdtempSync(path.join(os.tmpdir(),'qa-fixture-'));
+fs.symlinkSync(path.join(root,'node_modules'),path.join(dir,'node_modules'),'dir');
+let reportEnv={};
 let destination = '/cart';
 const server = createServer((req, res) => {
   res.setHeader('content-type', 'text/html; charset=utf-8');
   res.end('<html lang="el"><title>Shop</title><link rel="canonical" href="/"><h1>Shop</h1><input required><button>Buy</button><a href="' + destination + '">Cart</a></html>');
 });
 async function run(args) {
-  const env = { ...process.env };
+  const env = { ...process.env,...reportEnv };
   delete env.SITE_URL;
   const proc = spawn(process.execPath, args, { cwd: dir, env, stdio: 'inherit' });
   return new Promise((resolve, reject) => { proc.on('error', reject); proc.on('exit', resolve); });
@@ -36,6 +40,7 @@ try {
     assert.equal(code, faulty ? 1 : 0);
     assert.equal(report.stats.expected, faulty ? 20 : 22);
     assert.equal(report.stats.unexpected, faulty ? 2 : 0);
+    reportEnv=prepareDashboardFixture(dir,'Fixture',baseURL);
     assert.equal(await run([path.join(root, 'dashboard.mjs')]), 0);
     const latest = JSON.parse(fs.readFileSync(path.join(dir, 'docs/history.json'))).at(-1);
     assert.equal(latest.fails.length, faulty ? 2 : 0);

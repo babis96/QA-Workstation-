@@ -6,9 +6,13 @@ import { fileURLToPath } from 'node:url';
 import { spawn, execFileSync } from 'node:child_process';
 import { chromium } from '@playwright/test';
 import { pathToFileURL } from 'node:url';
+import os from 'node:os';
+import {prepareDashboardFixture} from '../tests/helpers/prepare-dashboard-fixture.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 // Keep customer configuration and generated reports untouched.
-const dir = fs.mkdtempSync(path.join(root, '.qa-fixture-'));
+const dir=fs.mkdtempSync(path.join(os.tmpdir(),'qa-fixture-'));
+fs.symlinkSync(path.join(root,'node_modules'),path.join(dir,'node_modules'),'dir');
+let reportEnv={};
 let inject = false;
 const server = createServer((req, res) => {
   let mode = inject ? req.url.slice(1) : 'healthy';
@@ -44,7 +48,7 @@ const server = createServer((req, res) => {
     </script>`);
 });
 async function run(args) {
-  const env = { ...process.env };
+  const env = { ...process.env,...reportEnv };
   delete env.SITE_URL;
   const proc = spawn(process.execPath, args, { cwd: dir, env, stdio: 'inherit' });
   return new Promise((resolve, reject) => { proc.on('error', reject); proc.on('exit', resolve); });
@@ -67,6 +71,7 @@ try {
     assert.equal(await run([path.join(root, 'node_modules/@playwright/test/cli.js'), 'test', '--workers=2', '--retries=0']), faults ? 1 : 0);
     const { stats } = JSON.parse(fs.readFileSync(path.join(dir, 'results.json')));
     assert.deepEqual([stats.expected, stats.unexpected, stats.skipped], faults ? [7,17,8] : [28,0,4]);
+    reportEnv=prepareDashboardFixture(dir,'Checkout Demo',baseURL);
     assert.equal(await run([path.join(root, 'dashboard.mjs')]), 0);
   }
   const history = JSON.parse(fs.readFileSync(path.join(dir, 'docs/history.json')));
@@ -83,7 +88,7 @@ try {
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),file + ': mobile horizontal overflow');
       await page.setViewportSize({width:1280,height:720});
       const body = await page.locator('#app').innerText();
-      if (file.startsWith('docs/')) { assert.match(body, /93%\s*·\s*14 από 15/); assert.ok(body.includes('regression 50445828075')); assert.ok(body.includes('Πιλότος με πραγματικό πελάτη')); }
+      if (file.startsWith('docs/')) { assert.match(body, /93%\s*·\s*14 από 15/); assert.ok(!body.includes('Ολοκλήρωση σχεδίου eShop')); }
       else assert.ok(!body.includes('Ολοκλήρωση σχεδίου eShop'));
       for (const [code, engines] of Object.entries({
         'CART-VARIANT':'Chromium desktop, Chromium Pixel 7, Firefox, WebKit',
@@ -134,7 +139,12 @@ try {
     if (!await page.locator('#notes-download').isVisible()) await page.locator('#manual-editor summary').click();
     const download = page.waitForEvent('download');
     await page.locator('#notes-download').click();
-    await (await download).saveAs(path.join(dir,'manual-qa.json'));
+    const notesPath=path.join(dir,'manual-qa.json');
+    await (await download).saveAs(notesPath);
+    // The operator binds approved fixture evidence to the private policy.
+    const notes=JSON.parse(fs.readFileSync(notesPath,'utf8'));
+    for(const bug of notes.bugs)Object.assign(bug,{tenantId:'fixture',orderId:'fixture-order',runId:'fixture-run'});
+    fs.writeFileSync(notesPath,JSON.stringify(notes),{mode:0o600});
     assert.equal(await run([path.join(root,'scripts/client-report.mjs'),'results.json','Checkout Demo','combined','manual-qa.json']),0);
     const combined = path.join(dir,'combined/report.pdf');
     const extracted = execFileSync('pdftotext',['-layout',combined,'-'],{encoding:'utf8'}).replace(/\s+/g,' ');

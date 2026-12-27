@@ -6,9 +6,13 @@ import { fileURLToPath } from 'node:url';
 import { spawn, execFileSync } from 'node:child_process';
 import { chromium } from '@playwright/test';
 import { pathToFileURL } from 'node:url';
+import os from 'node:os';
+import {prepareDashboardFixture} from '../tests/helpers/prepare-dashboard-fixture.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 // Keep customer configuration and generated reports untouched.
-const dir = fs.mkdtempSync(path.join(root, '.qa-fixture-'));
+const dir=fs.mkdtempSync(path.join(os.tmpdir(),'qa-fixture-'));
+fs.symlinkSync(path.join(root,'node_modules'),path.join(dir,'node_modules'),'dir');
+let reportEnv={};
 // Author-approved fixture contract. Expected amounts are literal cents independent of quote().
 const fields = ['subtotal','discount','net','vat','shipping','total'];
 const vectors = [
@@ -61,7 +65,7 @@ const server = createServer((req,res) => {
   </script>`);
 });
 async function run(args) {
-  const env = { ...process.env };
+  const env = { ...process.env,...reportEnv };
   delete env.SITE_URL;
   const proc = spawn(process.execPath, args, { cwd: dir, env, stdio: 'inherit' });
   return new Promise((resolve, reject) => { proc.on('error', reject); proc.on('exit', resolve); });
@@ -74,13 +78,15 @@ try {
   }
   const cases = vectors.map(([id,unit,quantity,coupon,...values])=>({id,sku:id,page:'/cart?sku='+id,api:'/quote',quantity,coupon,expected:Object.fromEntries(fields.map((f,i)=>[f,values[i]]))}));
   const selectors = Object.fromEntries([...fields,'apply','ready','quantity','coupon'].map(k=>[k,'#'+k]));
-  fs.writeFileSync(path.join(dir,'sites.json'),JSON.stringify({sites:[{name:'Pricing Demo',baseURL:'http://127.0.0.1:'+server.address().port,pricing:{rule,selectors,cases}}]}));
+  const baseURL='http://127.0.0.1:'+server.address().port;
+  fs.writeFileSync(path.join(dir,'sites.json'),JSON.stringify({sites:[{name:'Pricing Demo',baseURL,pricing:{rule,selectors,cases}}]}));
   for (const faulty of [false,true]) {
     inject = faulty;
     const code = await run([path.join(root,'node_modules/@playwright/test/cli.js'),'test','--workers=2','--retries=0']);
     const {stats} = JSON.parse(fs.readFileSync(path.join(dir,'results.json')));
     assert.equal(code,faulty ? 1 : 0);
     assert.deepEqual([stats.expected,stats.unexpected,stats.flaky,stats.skipped],faulty ? [20,12,0,0] : [32,0,0,0]);
+    reportEnv=prepareDashboardFixture(dir,'Pricing Demo',baseURL);
     assert.equal(await run([path.join(root,'dashboard.mjs')]),0);
     if (!faulty) {
       assert.equal(await run([path.join(root,'scripts/client-report.mjs'),'results.json','Pricing Demo','baseline']),0);

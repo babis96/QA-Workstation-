@@ -45,7 +45,7 @@
       "links": {}
     },
     "config/product-executed-test-evidence.json": {
-      "sha256": "3df6b6a0038f748030dcb20fe39acc3a60ba27a37a0480357ea6f112c50b8017",
+      "sha256": "59fabf440746d8baf260d078bfbee5d7cc4ab506196ee5e30594782718007b6c",
       "exports": [],
       "links": {}
     },
@@ -55,7 +55,7 @@
       "links": {}
     },
     "dashboard.mjs": {
-      "sha256": "173dcbd31522cb6f951816540a964711d5bba6bf56b35b2ea1e2d0019b05ab6b",
+      "sha256": "ec23abfe9f62bfa3af4869665ada27e7d2b565e5c752d787a7d3c6fec876979e",
       "exports": [],
       "links": {}
     },
@@ -74,7 +74,7 @@
           "callerCandidates": [
             {
               "path": "dashboard.mjs",
-              "line": 294
+              "line": 302
             },
             {
               "path": "lib/phase-eh-service.mjs",
@@ -347,7 +347,7 @@
       "links": {}
     },
     "docs/legacy-output-boundaries.md": {
-      "sha256": "2a744394005fea0304e679b1dd95b6004105734ed90224f37eaa35ada0e4c040",
+      "sha256": "b86a8418ae28f15241198f327831d92701ce5e8e82a08db361363641c115a382",
       "exports": [],
       "links": {}
     },
@@ -809,7 +809,7 @@
           "callerCandidates": [
             {
               "path": "dashboard.mjs",
-              "line": 283
+              "line": 291
             },
             {
               "path": "dashboard/server.mjs",
@@ -831,7 +831,7 @@
           "callerCandidates": [
             {
               "path": "dashboard.mjs",
-              "line": 281
+              "line": 289
             },
             {
               "path": "dashboard/server.mjs",
@@ -844,7 +844,7 @@
           "callerCandidates": [
             {
               "path": "dashboard.mjs",
-              "line": 282
+              "line": 290
             }
           ],
           "testCandidates": []
@@ -1648,7 +1648,7 @@
       "links": {}
     },
     "lib/phase-privacy.mjs": {
-      "sha256": "401cdc483331aa0052c152be27857f21ed20b220e4fa0a64470b651d66d7f52c",
+      "sha256": "60efd6f774f3f25f701f8ee1434f1338ce7fc7a31f45ec9548082248e60757ce",
       "exports": [
         "checkEvidence",
         "checkScope",
@@ -1708,6 +1708,11 @@
               "path": "tests/privacy-boundary.test.mjs",
               "line": 16,
               "name": "text redacts tokens, credentials and private contact data"
+            },
+            {
+              "path": "tests/private-dashboard-boundary.test.mjs",
+              "line": 14,
+              "name": "safe URL identities survive repeated privacy scrubbing"
             }
           ]
         },
@@ -1715,15 +1720,15 @@
           "callerCandidates": [
             {
               "path": "dashboard.mjs",
-              "line": 290
+              "line": 298
             },
             {
               "path": "dashboard.mjs",
-              "line": 295
+              "line": 303
             },
             {
               "path": "dashboard.mjs",
-              "line": 306
+              "line": 315
             },
             {
               "path": "scripts/compare-runs.mjs",
@@ -1740,6 +1745,11 @@
               "path": "tests/privacy-boundary.test.mjs",
               "line": 12,
               "name": "nested header names, encoded keys, personal data and unknown URL parameters are removed"
+            },
+            {
+              "path": "tests/private-dashboard-boundary.test.mjs",
+              "line": 15,
+              "name": "safe URL identities survive repeated privacy scrubbing"
             }
           ]
         }
@@ -2295,11 +2305,11 @@
           "callerCandidates": [
             {
               "path": "dashboard.mjs",
-              "line": 266
+              "line": 274
             },
             {
               "path": "dashboard.mjs",
-              "line": 301
+              "line": 310
             },
             {
               "path": "lib/client-artifact-privacy.mjs",
@@ -2678,7 +2688,12 @@
       "links": {}
     },
     "scripts/check-checkout.mjs": {
-      "sha256": "6c1fe9e6393b89a9daa0ed527f2f6abe63348f8cd94236e208374aaef5146770",
+      "sha256": "b18b2d9032b2c17902896abeeff01fd1a49a659f5f6e5fb61d00241b0335b43f",
+      "exports": [],
+      "links": {}
+    },
+    "scripts/check-competitive-dashboard.test.mjs": {
+      "sha256": "be43e315f6881d83685467a844e75418f01b14606f892fc6f6bc3cac9cbe1fe7",
       "exports": [],
       "links": {}
     },
@@ -2708,7 +2723,7 @@
       "links": {}
     },
     "scripts/check-history.mjs": {
-      "sha256": "751e72da0a4170cde5fdeb0bc7a3a3776b974e83cbedf5c602b0118dc5cd7aed",
+      "sha256": "faa304dda893ce9bfe431d2baa756a92a74475cbb2eeff1767d59ed97e43e29b",
       "exports": [],
       "links": {}
     },
@@ -2743,7 +2758,7 @@
       "links": {}
     },
     "scripts/check-pages-fixture.mjs": {
-      "sha256": "a4c43d3a543f5d6632128c2319de7624d48753523663dea0c2e8b93fdc16ea8d",
+      "sha256": "c451927761bf0e00cdd7d42117f0d4c682e7bafd4bde6199088439bcd0b60e52",
       "exports": [],
       "links": {}
     },
@@ -2766,7 +2781,7 @@
       "links": {}
     },
     "scripts/check-pricing.mjs": {
-      "sha256": "25ecae00e8ca1f4c0b9941946dd37093bb4c8a1cb1a1cffa794fabb87e2bf623",
+      "sha256": "0a3678c0938f55b64bda7ca4063afd3fe6ab343906cc91e428171f90cbe095c2",
       "exports": [],
       "links": {}
     },
@@ -3030,7 +3045,7 @@
       "links": {}
     },
     "scripts/verify-client-report.mjs": {
-      "sha256": "6602bee48a1393e7160e09eb35fe68771aab62f4e2a76359b211ba375c00f032",
+      "sha256": "2525f6559425ad2f7e93c89a3f08bf5db671c1f035d99e7821eb1b1c4df8f6fa",
       "exports": [],
       "links": {}
     },
@@ -3230,6 +3245,13 @@
       ],
       "links": {}
     },
+    "tests/helpers/prepare-dashboard-fixture.mjs": {
+      "sha256": "1b592c8198f3e9cc33e82c2cfefb4baae11cbefd6a6d7b063e443b68e77cfdcb",
+      "exports": [
+        "prepareDashboardFixture"
+      ],
+      "links": {}
+    },
     "tests/helpers/public-report-canaries.mjs": {
       "sha256": "9807361a10e2a2b9ea3c774006d6e1bd7e692a4f87c5a3b8a3b3496b966a3c6c",
       "exports": [
@@ -3290,6 +3312,11 @@
     },
     "tests/private-comparison-state.test.mjs": {
       "sha256": "90af38ddad7f6cc7f285acfe0046aa40b81be4f2ddbeb0c7bdb49d026342ddcd",
+      "exports": [],
+      "links": {}
+    },
+    "tests/private-dashboard-boundary.test.mjs": {
+      "sha256": "a366acf24609fb2ce7d89378aae9b76744fe7573f0706e246dc129f5e0a82dd0",
       "exports": [],
       "links": {}
     },
