@@ -75,7 +75,7 @@ try {
   fs.mkdirSync(visual,{mode:0o700});
   const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=','base64');
   const file=path.join(visual,'desktop-home.png');
-  fs.writeFileSync(file,png);
+  fs.writeFileSync(file,png,{mode:0o600});
   save({...data,referenceHash:digest(png)});
   assert.match(await (await report('alpha')).text(),/data:image/);
   assert.equal((await fetch(api+'/api/clients/beta/baseline')).status,404);
