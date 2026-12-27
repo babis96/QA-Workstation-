@@ -6,7 +6,9 @@ import subprocess
 import tempfile
 import unittest
 
-from scripts.audit_scoped_ci_proofs import IDS, SCOPED_IDS, validate
+from scripts.audit_scoped_ci_proofs import (
+    IDS, SCOPED_IDS, EXTENDED_TESTS, EXTENDED_SOURCES, require_extended_coverage, validate,
+)
 
 
 class ScopedCiProofTests(unittest.TestCase):
@@ -118,6 +120,16 @@ class ScopedCiProofTests(unittest.TestCase):
         manifest.write_text(json.dumps({"suites": []}))
         with self.assertRaisesRegex(ValueError, "PROOF_SCOPED_GATE_REMOVED"):
             self.check(doc)
+
+    def test_extended_proofs_require_every_named_check_and_source(self):
+        for key in EXTENDED_TESTS:
+            checks = [{"path": path, "name": name} for path, name in EXTENDED_TESTS[key]]
+            files = EXTENDED_SOURCES[key]
+            require_extended_coverage(key, {"tests": checks}, files)
+            with self.assertRaisesRegex(ValueError, "PROOF_EXTENDED_COVERAGE"):
+                require_extended_coverage(key, {"tests": checks[1:]}, files)
+            with self.assertRaisesRegex(ValueError, "PROOF_EXTENDED_COVERAGE"):
+                require_extended_coverage(key, {"tests": checks}, set())
 
 
 if __name__ == "__main__":

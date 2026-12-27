@@ -86,6 +86,22 @@
         "generated private handoff round trips through the control panel",
         "staging checks require a private destination and use local fixture outputs"
       ]
+    },
+    {
+      "file": "tests/client-artifact-private-values.test.mjs",
+      "requiredNames": [
+        "private header objects and pairs reject distinct markers at any depth",
+        "browser cookies and storage state cannot be exported as ordinary JSON",
+        "nested personal fields and encoded URL parameters reject private markers",
+        "raw text and nested JSON reject independent privacy canaries",
+        "unknown client summary fields are rejected before private export"
+      ]
+    },
+    {
+      "file": "tests/qbe-ecja-safety-cases.test.mjs",
+      "requiredNames": [
+        "ECJA-T119 Secrets are absent from structured logs and exports"
+      ]
     }
   ]
 }

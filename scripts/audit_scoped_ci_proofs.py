@@ -10,6 +10,45 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 IDS = {"FIX-003-05", "FIX-003-06", "FIX-003-07", "FIX-003-09"}
 SCOPED_IDS = {"FIX-003-01", "FIX-003-08"}
+EXTENDED_IDS = {"FIX-002-04", "FIX-005-02", "FIX-007-29"}
+EXTENDED_TESTS = {
+    "FIX-002-04": {
+        ("tests/client-artifact-private-values.test.mjs", "private header objects and pairs reject distinct markers at any depth"),
+        ("tests/client-artifact-private-values.test.mjs", "browser cookies and storage state cannot be exported as ordinary JSON"),
+        ("tests/client-artifact-private-values.test.mjs", "nested personal fields and encoded URL parameters reject private markers"),
+        ("tests/client-artifact-private-values.test.mjs", "raw text and nested JSON reject independent privacy canaries"),
+        ("tests/client-artifact-private-values.test.mjs", "unknown client summary fields are rejected before private export"),
+        ("tests/qbe-client-summary-fields.test.mjs", "client archives reject unknown fields at every supported nesting level"),
+        ("tests/qa-pdf-privacy-structure.test.mjs", "PDF visible text rejects encoded and unknown URL parameters"),
+        ("tests/qbe-ecja-safety-cases.test.mjs", "ECJA-T119 Secrets are absent from structured logs and exports"),
+    },
+    "FIX-005-02": {
+        ("tests/qbe-environment-boundary.test.mjs", "environment_boundary keeps runner and approval namespaces distinct"),
+        ("tests/qbe-environment-boundary.test.mjs", "environment matrix denies external and cross-runner execution by default"),
+        ("tests/qbe-environment-boundary.test.mjs", "fixture admission accepts numeric loopback only"),
+        ("tests/qbe-environment-boundary.test.mjs", "staging and production cannot obtain fixture request admission"),
+        ("tests/fixture-resource-grants.test.mjs", "exact resource grants bind purpose, method, origin, attempts and durable scope"),
+    },
+    "FIX-007-29": {
+        ("tests/fixture-live-progress.test.mjs", "live progress persists and stop revokes only the scoped execution"),
+        ("tests/fixture-live-progress.test.mjs", "actual fixture execution reports successful and unavailable browser steps"),
+        ("tests/fixture-live-progress.test.mjs", "live CLI run and watch restore the same persisted progress without new traffic"),
+        ("tests/fixture-live-progress.test.mjs", "a confirmed product failure is recorded in live progress"),
+        ("tests/qbe-live-screen.test.cjs", "live screen separates failures and skipped steps and clears stale data"),
+        ("tests/qbe-live-screen.test.cjs", "late polling cannot overwrite a newer stop result"),
+    },
+}
+EXTENDED_SOURCES = {
+    "FIX-002-04": {"lib/client-artifact-privacy.mjs", "lib/client-summary-fields.mjs",
+                   "lib/legacy-private-output.mjs", "lib/phase-privacy.mjs",
+                   "lib/client-pdf-structure.mjs", "dashboard/privacy-guard.mjs",
+                   "dashboard/report-evidence.mjs"},
+    "FIX-005-02": {"lib/qa-environment-boundary.mjs", "lib/fixture-resource-grants.mjs",
+                   "lib/qbe-execution-gateway.mjs"},
+    "FIX-007-29": {"lib/qbe-live-progress.cjs", "lib/fixture-live-server.mjs",
+                   "lib/fixture-live-restart.mjs", "scripts/phase-eh-live.mjs",
+                   "ui/fixture-live.js", "ui/fixture-live.html", "tests/helpers/fixture-live-restart-check.mjs"},
+}
 HEX = re.compile(r"[a-f0-9]{64}")
 SHA = re.compile(r"[a-f0-9]{40}")
 PATH = re.compile(r"[A-Za-z0-9_./-]+")
@@ -31,6 +70,12 @@ def git(root, *args, optional=False):
             return None
         raise ValueError("GIT_SOURCE_UNAVAILABLE " + args[0])
     return result.stdout
+
+
+def require_extended_coverage(key, proof, files):
+    observed = {(test["path"], test["name"]) for test in proof["tests"]}
+    require(EXTENDED_TESTS[key] <= observed and EXTENDED_SOURCES[key] <= set(files),
+            "PROOF_EXTENDED_COVERAGE " + key)
 
 
 def validate(root, document, manifest_bytes, evidence, require_commit=False):
@@ -73,7 +118,8 @@ def validate(root, document, manifest_bytes, evidence, require_commit=False):
             observed_changes.add(name)
     require(observed_changes == set(changes), "PROOF_RETEST_FILES")
     proofs = document["proofs"]
-    require(isinstance(proofs, dict) and set(proofs) in (IDS, IDS | SCOPED_IDS), "PROOF_CHECKPOINT_SET")
+    require(isinstance(proofs, dict) and set(proofs) in
+            (IDS, IDS | SCOPED_IDS, IDS | SCOPED_IDS | EXTENDED_IDS), "PROOF_CHECKPOINT_SET")
     manifest = json.loads(manifest_bytes)
     suites = {suite["file"]: set(suite["requiredNames"]) for suite in manifest["suites"]}
     if SCOPED_IDS <= set(proofs):
@@ -105,6 +151,8 @@ def validate(root, document, manifest_bytes, evidence, require_commit=False):
             require(test["path"] in files and test["name"] in suites.get(test["path"], set()) and
                     test["name"] in (root / test["path"]).read_text(),
                     "PROOF_TEST_NOT_MANDATORY " + key)
+        if key in EXTENDED_IDS:
+            require_extended_coverage(key, proof, files)
     return {"checkpoints": 0 if pending else len(proofs), "pendingRetest": len(proofs) if pending else 0,
             "sourceFiles": len(files), "commitVerified": commit_tree is not None}
 
