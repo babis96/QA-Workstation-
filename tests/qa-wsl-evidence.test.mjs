@@ -15,7 +15,7 @@ const fixture={mode:'local',root,home:os.homedir(),resolve:()=>({version:'24.0.0
  audit:()=>({ready:true,issues:[],warnings:[]}),
  launch:async()=>({chromium:'PASS',firefox:'PASS',webkit:'PASS'}),
  recover:async()=>({wslKernelDetected:/microsoft|wsl/i.test(os.release()),checks,
-  backupSha256:'a'.repeat(64),restoredSha256:'b'.repeat(64)})};
+  backupSha256:'a'.repeat(64),restoredSha256:'a'.repeat(64)})};
 
 test('local observations cannot certify checkpoints or claim WSL',async()=>{
  const r=await collectWslEvidence(fixture);
@@ -32,7 +32,9 @@ test('each failed observation prevents a successful status',async()=>{
   {resolve:()=>{throw Error('missing');}},
   {audit:()=>({ready:false,issues:['MISSING'],warnings:[]})},
   {launch:async()=>({chromium:'PASS',firefox:'FAIL',webkit:'PASS'})},
-  {recover:async()=>({wslKernelDetected:false,checks:{...checks,writerKilled:false}})}
+  {recover:async()=>({wslKernelDetected:false,checks:{...checks,writerKilled:false}})},
+  {recover:async()=>({wslKernelDetected:/microsoft|wsl/i.test(os.release()),checks,
+   backupSha256:'a'.repeat(64),restoredSha256:'b'.repeat(64)})}
  ]){
   const r=await collectWslEvidence({...fixture,...patch});
   assert.equal(r.status,'INCOMPLETE');assert.ok(r.issues.length);
@@ -72,7 +74,7 @@ test('browser failure categories omit raw paths and distinguish missing dependen
 });
 
 test('registered WSL signatures verify independently and reject altered or stale synthetic evidence',async t=>{
- const {generateKeyPairSync,createHash}=await import('node:crypto');
+ const {generateKeyPairSync,createHash,sign}=await import('node:crypto');
  const dir=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'qa-wsl-sign-'));
  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
  const {privateKey,publicKey}=generateKeyPairSync('ed25519'),other=generateKeyPairSync('ed25519');
@@ -88,10 +90,18 @@ test('registered WSL signatures verify independently and reject altered or stale
  const writeLog=value=>fs.writeFileSync(log,JSON.stringify(value,null,2),{mode:0o600});
  const verify=expected=>spawnSync('python3',['scripts/verify-wsl-observation.py',log,'--trust',trust,'--expected-commit',expected],
   {cwd:root,encoding:'utf8',timeout:30000});
+ const invalid=structuredClone(report);invalid.checks.recovery.restoredSha256='b'.repeat(64);
+ assert.throws(()=>signWslObservation(invalid,'test-machine',privatePem),/WSL_SIGNING_REJECTED/);
  const signed=signWslObservation(report,'test-machine',privatePem);
  writeTrust(publicKey);writeLog(signed);
  let result=verify(commit);assert.equal(result.status,0,result.stderr+result.stdout);
  assert.equal(JSON.parse(result.stdout).machineAuthenticity,'REGISTERED_SIGNER_VERIFIED');
+ const inconsistent=structuredClone(signed),badPayload=JSON.parse(Buffer.from(inconsistent.payload,'base64'));
+ badPayload.observation.checks.recovery.restoredSha256='b'.repeat(64);
+ const badBytes=Buffer.from(JSON.stringify(badPayload));inconsistent.payload=badBytes.toString('base64');
+ inconsistent.signature=sign(null,badBytes,privateKey).toString('base64');
+ writeLog(inconsistent);assert.equal(verify(commit).status,2);writeLog(signed);
+
  assert.equal(verify('0'.repeat(40)).status,2);
  writeTrust(other.publicKey);assert.equal(verify(commit).status,2);writeTrust(publicKey);
  const altered=structuredClone(signed),payload=JSON.parse(Buffer.from(altered.payload,'base64'));

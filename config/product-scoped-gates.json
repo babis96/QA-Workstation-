@@ -47,6 +47,16 @@
       "requiredNames": [
         "pdfdetach version exit 99 is accepted only with its version banner"
       ]
+    },
+    {
+      "file": "tests/dashboard-command-privacy.test.mjs",
+      "requiredNames": [
+        "dashboard streams lifecycle only when output contains split secrets",
+        "dashboard reports failure without exposing command or spawn errors",
+        "clipboard accepts only projected statuses and bounded retest commands",
+        "dashboard routes and clipboard use the reviewed boundaries",
+        "dashboard serves the clipboard boundary as a local JavaScript module"
+      ]
     }
   ]
 }

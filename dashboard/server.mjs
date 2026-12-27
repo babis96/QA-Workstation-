@@ -20,7 +20,7 @@ import { execFileSync } from 'node:child_process';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
-import { spawn } from 'node:child_process';
+import {streamPrivateCommandStatus} from '../lib/dashboard-command-stream.mjs';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -60,28 +60,6 @@ function listClients() {
     }).filter(Boolean);
 }
 
-function runCommandStream(res, cmd, args) {
-  res.writeHead(200, {
-    'content-type': 'text/event-stream; charset=utf-8',
-    'cache-control': 'no-cache',
-    'connection': 'keep-alive'
-  });
-  const send = (type, data) => res.write(`event: ${type}\ndata: ${JSON.stringify(data)}\n\n`);
-  send('log', `$ ${cmd} ${args.join(' ')}`);
-  const child = spawn(cmd, args, { cwd: root, shell: false });
-  child.stdout.on('data', d => send('log', String(d)));
-  child.stderr.on('data', d => send('log', String(d)));
-  child.on('close', code => {
-    send('done', { exitCode: code });
-    res.end();
-  });
-  child.on('error', err => {
-    send('log', `ERROR: ${err.message}`);
-    send('done', { exitCode: 1 });
-    res.end();
-  });
-}
-
 const server = http.createServer((req, res) => {
   res.setHeader('Cache-Control','no-store');
   const url = new URL(req.url || '/', 'http://127.0.0.1');
@@ -104,7 +82,7 @@ const server = http.createServer((req, res) => {
     res.end(html);
     return;
   }
-  if (req.method === 'GET' && ['/modules/competitive-exploratory-form.mjs','/modules/competitive-exploratory.mjs'].includes(url.pathname)) {
+  if (req.method === 'GET' && ['/modules/competitive-exploratory-form.mjs','/modules/competitive-exploratory.mjs','/modules/dashboard-clipboard.mjs'].includes(url.pathname)) {
     res.writeHead(200,{'content-type':'text/javascript; charset=utf-8','X-Content-Type-Options':'nosniff'});
     return res.end(fs.readFileSync(path.join(root,'lib',path.basename(url.pathname)),'utf8'));
   }
@@ -365,7 +343,7 @@ const server = http.createServer((req, res) => {
     return res.end(image);
   }
   if (url.pathname === '/api/run/verify') {
-    return runCommandStream(res, process.execPath, [path.join(root, 'scripts', 'run-ops-pipeline.mjs'),'--summary-only']);
+    return streamPrivateCommandStatus(res,process.execPath,[path.join(root,'scripts','run-ops-pipeline.mjs'),'--summary-only'],{cwd:root});
   }
   const auditMatch = url.pathname.match(/^\/api\/run\/audit\/([^/]+)$/);
   if (auditMatch) {
@@ -373,7 +351,7 @@ const server = http.createServer((req, res) => {
     if (!validSlug(slug)) return json(res,400,{error:'invalid_slug'});
     const cfg = path.join(engDir, slug, 'client-config.json');
     if (!hasClient(slug)) return json(res, 404, { error: 'missing_config' });
-    return runCommandStream(res, process.execPath, [path.join(root, 'scripts', 'run-client-audit.mjs'), cfg]);
+    return streamPrivateCommandStatus(res,process.execPath,[path.join(root,'scripts','run-client-audit.mjs'),cfg],{cwd:root});
   }
   const baseMatch = url.pathname.match(/^\/api\/run\/baseline\/([^/]+)$/);
   if (baseMatch) {
@@ -381,7 +359,7 @@ const server = http.createServer((req, res) => {
     if (!validSlug(slug)) return json(res,400,{error:'invalid_slug'});
     const cfg = path.join(engDir, slug, 'client-config.json');
     if (!hasClient(slug)) return json(res, 404, { error: 'missing_config' });
-    return runCommandStream(res, process.execPath, [path.join(root, 'scripts', 'init-visual-baseline.mjs'), cfg]);
+    return streamPrivateCommandStatus(res,process.execPath,[path.join(root,'scripts','init-visual-baseline.mjs'),cfg],{cwd:root});
   }
   if (url.pathname === '/api/run/intake') {
     if(req.method!=='POST')return json(res,405,{error:'METHOD_NOT_ALLOWED'});

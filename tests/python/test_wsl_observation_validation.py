@@ -74,6 +74,7 @@ class WslObservationValidationTests(unittest.TestCase):
     def test_success_requires_every_recovery_check_and_pinned_runtime(self):
         for change in (
             lambda r: r["checks"]["recovery"]["checks"].update(writerKilled=False),
+            lambda r: r["checks"]["recovery"].update(restoredSha256="b" * 64),
             lambda r: r["checks"]["runtime"].update(playwrightVersion="1.0.0"),
             lambda r: r["checks"]["cleanShell"].update(repeated=False),
             lambda r: r["source"].update(clean=False),

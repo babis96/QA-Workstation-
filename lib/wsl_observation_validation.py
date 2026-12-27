@@ -139,7 +139,8 @@ def validate_observation(report, root):
                    isinstance(recovery.get("checks"), dict) and
                    all(recovery["checks"].get(name) is True for name in RECOVERY_CHECKS) and
                    hex_digest(recovery.get("backupSha256"), 64) and
-                   hex_digest(recovery.get("restoredSha256"), 64))
+                   hex_digest(recovery.get("restoredSha256"), 64) and
+                   recovery["backupSha256"] == recovery["restoredSha256"])
     if not recovery_ok:
         reasons.append("RECOVERY_UNCONFIRMED")
     if status == "WSL_OBSERVED":

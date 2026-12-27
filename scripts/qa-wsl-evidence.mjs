@@ -111,7 +111,8 @@ export async function collectWslEvidence({mode,root=sourceRoot,runtimeRoot=root,
   const required=['cleanShellRepeated','onlineBackupDuringWrite','writerKilled','restartRolledBackUncommitted',
    'trustedHashRequired','tenantSetRequired','restoreWithoutOverwrite','restoredTenantIsolation'];
   if(result.wslKernelDetected!==wsl||!required.every(n=>result.checks?.[n]===true)||
-   !/^[a-f0-9]{64}$/.test(result.backupSha256)||!/^[a-f0-9]{64}$/.test(result.restoredSha256))
+   !/^[a-f0-9]{64}$/.test(result.backupSha256)||!/^[a-f0-9]{64}$/.test(result.restoredSha256)||
+   result.backupSha256!==result.restoredSha256)
    throw Error('RECOVERY_RESULT_INVALID');
   report.checks.recovery={status:'PASS',checks:result.checks,backupSha256:result.backupSha256,
    restoredSha256:result.restoredSha256};
@@ -125,6 +126,9 @@ export function signWslObservation(observation,signerId,keyBytes,issuedAt=Date.n
  if(observation?.schema!=='qa-runtime-observation-v1'||observation.scope!=='actual-wsl'||
   observation.status!=='WSL_OBSERVED'||observation.wslKernelDetected!==true||
   observation.source?.clean!==true||observation.checkpointCertification!=='NOT_PERFORMED'||
+  observation.checks?.recovery?.status!=='PASS'||
+  !/^[a-f0-9]{64}$/.test(observation.checks.recovery.backupSha256)||
+  observation.checks.recovery.backupSha256!==observation.checks.recovery.restoredSha256||
   typeof signerId!=='string'||!/^[a-z0-9][a-z0-9_-]{0,63}$/.test(signerId)||
   !Number.isSafeInteger(issuedAt)||issuedAt<1)throw Error('WSL_SIGNING_REJECTED');
  let key;

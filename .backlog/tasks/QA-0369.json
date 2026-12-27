@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0369",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Limit dashboard command and clipboard output",
+  "outcome": "Project command status and clipboard text without exposing raw process output.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Inspect dashboard command streams and clipboard actions.",
+    "Test synthetic split secrets, command failures and clipboard admission."
+  ],
+  "scope": {
+    "include": [
+      "Local dashboard status streams and clipboard output."
+    ],
+    "exclude": [
+      "Main, paid services, publication and live customer actions."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/reviews/FIX-002.json",
+      "purpose": "Reviewed checkpoint scope."
+    }
+  ],
+  "outputs": [
+    "dashboard/server.mjs",
+    "dashboard/index.html",
+    "lib/dashboard-command-stream.mjs",
+    "lib/dashboard-clipboard.mjs",
+    "tests/dashboard-command-privacy.test.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Prevent raw command output from reaching the dashboard stream.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/dashboard-command-stream.mjs",
+        "text": "streamPrivateCommandStatus"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798392402,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798392402,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798392402,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

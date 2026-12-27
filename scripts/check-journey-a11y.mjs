@@ -20,7 +20,7 @@ const server = createServer((req, res) => {
   const p = new URL(req.url, 'http://x').pathname;
   const respond = html => {
     const send = () => { res.setHeader('content-type', 'text/html; charset=utf-8'); res.end(html); };
-    let wait = p === '/product/1' ? Math.max(mode.delayAll,mode.delayProduct) : mode.delayAll;
+    let wait = p === '/product/1' ? Math.max(mode.delayAll,mode.delayProduct) : mode.delayAll; if (p === '/checkout' && mode.trap) wait = Math.max(wait, 150);
     if (p === '/' && ++homeHits === 1) wait = Math.max(wait, mode.delayFirst);
     wait ? setTimeout(send, wait) : send();
   };

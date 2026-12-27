@@ -30,8 +30,9 @@ async function toCheckout(page: Page, S: any) {
   await gotoGuarded(page, originOf(S) + S.cartPath, 'καλάθι');
   const co = page.locator(S.checkout).first();
   test.skip(await co.count() === 0, 'δεν βρέθηκε σύνδεσμος checkout');
-  await co.evaluate((el: HTMLElement) => el.click());
+  await co.click({ timeout: 15000 });
   await page.waitForLoadState('domcontentloaded');
+  await page.locator('form').first().waitFor({ state: 'visible', timeout: 15000 });
   if (await botBlocked(page)) { warn(test.info(), 'checkout: η σελίδα έδειξε έλεγχο ασφαλείας (bot protection)'); test.skip(true, 'bot protection'); }
 }
 

@@ -32,10 +32,10 @@
     {
       "id": "OUT-003",
       "path": "dashboard/server.mjs",
-      "sha256": "6f0e4b1a7ce748319738fcc7bc279499c8b881a16b2ad5c4b6cc48d83e43f99e",
+      "sha256": "e2b7059e691c8f311bb87a9868886ab774280ce30a214aad83af554c2ac5f4dc",
       "status": "bounded",
-      "behavior": "Private onboarding and handoff routes.",
-      "remaining": "Other server routes need separate review.",
+      "behavior": "Private onboarding and handoff routes. Command streams expose lifecycle status only.",
+      "remaining": "Other server routes and browser output require separate review.",
       "test": {
         "path": "tests/dashboard-private-routes.test.mjs",
         "sha256": "a052fe0af3083e5a1222cb5122fcabc3699685102d3b2821d2dd64236719b5f5",
@@ -298,7 +298,7 @@
     {
       "id": "OUT-022",
       "path": "scripts/check-journey-a11y.mjs",
-      "sha256": "306e6a41e49383108a4148e606c277edeb9342fb1b24371fce50e10a59cd0e3e",
+      "sha256": "29d6519ff231de3c048d5532a262903de9492f13c1380ed123ed83c19fc6a58b",
       "status": "bounded",
       "behavior": "Synthetic journey accessibility and performance checks.",
       "remaining": "Actual client measurements remain unverified.",
