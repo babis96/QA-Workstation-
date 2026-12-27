@@ -110,7 +110,7 @@ run.fixed = prevFails.filter(n => passed.has(n) && !failures.some(f => (f.identi
 run.pending = prevFails.filter(n => !run.fixed.includes(n) && !hard.includes(n));
 run.openFindings = [...new Set([...hard, ...run.pending])];
 hist = [...hist, run].slice(-200);
-fs.mkdirSync('docs', { recursive: true });
+fs.mkdirSync('docs', { recursive: true, mode: 0o700 });
 
 let manual = [];
 if (process.env.QA_MANUAL_FILE) {

@@ -16,7 +16,7 @@ function run(t,{evidence=false,evidenceForeign=false,financial=false,foreign=fal
  const results=JSON.stringify({stats:{startTime:'2026-01-01T00:00:00Z',expected:tests.filter(x=>x.status==='expected').length,unexpected:tests.filter(x=>x.status==='unexpected').length,flaky:tests.filter(x=>x.status==='flaky').length,skipped:tests.filter(x=>x.status==='skipped').length},suites:[{title:'Fixture',specs:[{title:'checkout',tests:tests.map(x=>({...x,projectName:x.projectName??'chromium',annotations:[{type:'checkout-scope',description:JSON.stringify(scope)}]}))}]}]});
  writeFileSync(join(dir,'results.json'),results);
  writeFileSync(join(dir,'dashboard.template.html'),readFileSync(join(root,'dashboard.template.html')));
- const env={...process.env,QA_REPORT_SITE:'Fixture'};
+ const env={...process.env,QA_REPORT_SITE:'Fixture',QA_SYNTHETIC_DEMO:'1'};
  for(const k of ['QA_APPROVED_COVERAGE_FILE','QA_MANUAL_FILE','GITHUB_OUTPUT'])delete env[k];
  if(approved){env.QA_APPROVED_COVERAGE_FILE=join(dir,'approved.json');writeFileSync(env.QA_APPROVED_COVERAGE_FILE,JSON.stringify({site:'Fixture',runKey:createHash('sha256').update(results).digest('hex'),requirements,...change}));}
  delete env.QA_FINANCIAL_FILE;

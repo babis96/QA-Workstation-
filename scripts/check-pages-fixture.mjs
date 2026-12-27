@@ -48,8 +48,9 @@ try {
   assert.equal(fs.readFileSync(path.join(dir, 'delivery/report.pdf')).subarray(0, 5).toString(), '%PDF-');
   assert.deepEqual(fs.readdirSync(path.join(dir, 'delivery')).sort(), ['index.html', 'receipt.json', 'report.pdf']);
   if (process.env.QA_DEMO_EXPORT) fs.cpSync(path.join(dir, 'delivery'), process.env.QA_DEMO_EXPORT, { recursive: true });
-  assert.equal(await run([path.join(root, 'report-pdf.mjs')]), 0);
-  assert.equal(fs.readFileSync(path.join(dir, 'docs/report.pdf')).subarray(0, 5).toString(), '%PDF-');
+  // The unscoped legacy entrypoint must refuse to create a PDF.
+  assert.notEqual(await run([path.join(root, 'report-pdf.mjs')]), 0);
+  assert.equal(fs.existsSync(path.join(dir, 'docs/report.pdf')), false);
 } finally {
   server.close();
   fs.rmSync(dir, { recursive: true, force: true });

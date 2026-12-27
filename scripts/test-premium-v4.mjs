@@ -157,10 +157,11 @@ test('actual Playwright visibility failure is rendered as recorded, not invented
 if(process.env.PHASE_PDF_DIR)test('isolated EL/EN premium PDFs pass physical and visual checks',async t=>{
  const {chromium}=await import('playwright');
  const {checkPremiumPdf}=await import('./check-premium-pdf.mjs');
- const {data}=fixture(),dir=fs.mkdtempSync(path.join(os.tmpdir(),'qa-premium-v4-pdf-'));
+ const {data,bytes}=fixture(),dir=fs.mkdtempSync(path.join(os.tmpdir(),'qa-premium-v4-pdf-'));
  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
  const docs=path.join(dir,'docs');
- fs.mkdirSync(docs,{recursive:true});
+ fs.mkdirSync(docs,{recursive:true,mode:0o700});
+ fs.writeFileSync(path.join(dir,'results.json'),bytes,{mode:0o600});
  fs.writeFileSync(path.join(docs,'index.html'),'<!doctype html><html><body><main id="app" data-ready="true">Synthetic report ready</main></body></html>');
  const browser=await chromium.launch();
  try{
@@ -169,7 +170,7 @@ if(process.env.PHASE_PDF_DIR)test('isolated EL/EN premium PDFs pass physical and
   Object.assign(data.manual[0],{image:'data:image/png;base64,'+(await page.screenshot()).toString('base64')});
  }finally{await browser.close()}
  for(const lang of ['el','en'])fs.writeFileSync(path.join(docs,'premium-'+lang+'.html'),renderPremium(data,lang));
- execFileSync(process.execPath,[path.join(root,'report-pdf.mjs')],{cwd:dir,env:{...process.env,QA_PREMIUM_REPORT:'1',QA_SYNTHETIC_DEMO:'1'}});
+ execFileSync(process.execPath,[path.join(root,'report-pdf.mjs')],{cwd:dir,env:{...process.env,QA_REPORT_SITE:data.client,QA_PREMIUM_REPORT:'1',QA_SYNTHETIC_DEMO:'1'}});
  for(const lang of ['el','en']){
   const pdf=path.join(docs,'premium-'+lang+'.pdf');
   fs.copyFileSync(pdf,path.join(process.env.PHASE_PDF_DIR,'premium-'+lang+'.pdf'));

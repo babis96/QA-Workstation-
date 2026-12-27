@@ -45,3 +45,14 @@ from its supplied signing key. Production trust provisioning remains separate.
 
 These checks cannot establish whether an arbitrary unmarked image or text
 contains personal information. Unreviewed binary formats remain blocked.
+
+The PDF entrypoint requires a named report site and a private staging
+directory outside a Git worktree. It accepts a bound client stage or an
+explicit synthetic fixture with loopback scopes. Results must contain only
+the selected site. The renderer uses the admitted HTML bytes with network
+access blocked and checks the stage again before writing.
+
+PDFs are checked as a batch using extracted text. New files are published
+exclusively with private permissions. Existing files are preserved. PDF text
+checks do not establish that arbitrary images or metadata are free of
+personal information. Client delivery still requires its separate approval.

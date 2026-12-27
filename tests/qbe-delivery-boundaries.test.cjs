@@ -56,7 +56,11 @@ test('PDF renderer completes while denying HTTP and WebSocket traffic', async t 
   });
   await new Promise((resolve,reject) => server.once('error',reject).listen(0,'127.0.0.1',resolve));
   const host = '127.0.0.1:' + server.address().port;
-  fs.mkdirSync(path.join(dir,'docs'));
+  fs.mkdirSync(path.join(dir,'docs'),{mode:0o700});
+  fs.writeFileSync(path.join(dir,'results.json'),JSON.stringify({suites:[{title:'Fixture',
+    specs:[{title:'Offline',tests:[{projectName:'chromium',status:'expected',results:[{status:'passed'}],
+      annotations:[{type:'checkout-scope',description:JSON.stringify({client:'fixture',environment:'local',
+        origin:'http://127.0.0.1',id:'offline',variant:'default'})}]}]}]}]}),{mode:0o600});
   fs.writeFileSync(path.join(dir,'docs/index.html'), `<!doctype html>
     <main id="app">Offline QA report</main>
     <script>
@@ -67,8 +71,10 @@ test('PDF renderer completes while denying HTTP and WebSocket traffic', async t 
         if (blocked) document.querySelector('#app').dataset.ready = 'true';
       });
     </script>`);
+  const env={...process.env,QA_REPORT_SITE:'Fixture',QA_SYNTHETIC_DEMO:'1'};
+  for(const key of Object.keys(env))if(/^(?:QA_PRIVATE_|QBE_)/.test(key))delete env[key];
   await promisify(execFile)(process.execPath, [path.resolve(__dirname,'../report-pdf.mjs')],
-    {cwd:dir, timeout:45000});
+    {cwd:dir,env,timeout:45000});
   assert.equal(connections, 0);
   const pdf = fs.readFileSync(path.join(dir,'docs/report.pdf'));
   assert.equal(pdf.subarray(0,5).toString(), '%PDF-');
