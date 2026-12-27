@@ -102,7 +102,7 @@
     {
       "id": "OUT-008",
       "path": "lib/phase-eh-export-audit.mjs",
-      "sha256": "7e036f568d2927bbc153ee647ddc5ed0bb1abce692f7b0c1d65dbe4d66f7ed13",
+      "sha256": "7e968f89ec10445936a7505d25efe8d95e05787e9417f0b0e324f6b3b4aab738",
       "status": "bounded",
       "behavior": "Inventory changes and closed public metadata.",
       "remaining": "Static inventory does not establish output safety.",
@@ -130,7 +130,7 @@
     {
       "id": "OUT-010",
       "path": "lib/phase-eh-service.mjs",
-      "sha256": "3b6774173011e5a16d576341f056f9a3f372b2cbe99dda928e478dbff146b126",
+      "sha256": "6476f1a3e3d2d683bf2c401b779168b8f259828ca0681f11f6c356e44ce8538e",
       "status": "bounded",
       "behavior": "Fixture execution binds approval and reservation policy. The order quote derives from the accepted intake.",
       "remaining": "Other service paths require independent review.",
@@ -179,8 +179,8 @@
       "test": {
         "path": "tests/private-report-pdf.test.mjs",
         "sha256": "f746ac118b8475bd37766a93d77293dc95be1df7c88777c7911c32895315efb8",
-        "name": "PDF batch rejects private text and invalid bytes before writing any file",
-        "witness": "private-render-stage.mjs"
+        "name": "PDF renderer uses admitted bytes and blocks network requests",
+        "witness": "report-pdf.mjs"
       }
     },
     {
@@ -191,9 +191,9 @@
       "behavior": "Handoff input and destination refusal.",
       "remaining": "Other handoff content needs review.",
       "test": {
-        "path": "tests/legacy-handoff-inputs.test.mjs",
-        "sha256": "43779cb8784521c5245964b4b0001d7beaf3c75ace4651bad28e46caf3a7c8f7",
-        "name": "handoff rejects linked inputs and unscoped destinations",
+        "path": "tests/legacy-output-direct-coverage.test.mjs",
+        "sha256": "129109ae40c5f6e980e2a7dedf037bdc5082e855e8d2fbdbc64ed913769de220",
+        "name": "direct private handoff and evidence retain the reviewed source",
         "witness": "build-client-handoff.mjs"
       }
     },
@@ -205,9 +205,9 @@
       "behavior": "Evidence report uses private scoped inputs.",
       "remaining": "Other report content needs review.",
       "test": {
-        "path": "tests/legacy-handoff-inputs.test.mjs",
-        "sha256": "43779cb8784521c5245964b4b0001d7beaf3c75ace4651bad28e46caf3a7c8f7",
-        "name": "handoff and evidence use the private readiness and summary",
+        "path": "tests/legacy-output-direct-coverage.test.mjs",
+        "sha256": "129109ae40c5f6e980e2a7dedf037bdc5082e855e8d2fbdbc64ed913769de220",
+        "name": "direct private handoff and evidence retain the reviewed source",
         "witness": "build-evidence-report.mjs"
       }
     },
@@ -613,7 +613,7 @@
       "test": {
         "path": "tests/evidence-pruning.test.cjs",
         "sha256": "c1b0ca15cb86b3e70d36a27b4d9ad59b774718763f6b47166185f4a1480fc875",
-        "name": "stale plans, unsafe links and unscoped directories are rejected",
+        "name": "CLI retains exclusive intent and receipt and refuses collisions",
         "witness": "prune-evidence.mjs"
       }
     },
@@ -821,10 +821,10 @@
       "behavior": "Private release readiness output and input validation.",
       "remaining": "External release approval remains unverified.",
       "test": {
-        "path": "tests/legacy-release-readiness.test.mjs",
-        "sha256": "7c6b70e510da015f233f7817d89403001167a12ee0d39dbeb0bb13d2c50af54f",
-        "name": "readiness rejects unscoped paths, links and malformed summaries",
-        "witness": "verify-release-readiness"
+        "path": "tests/legacy-output-direct-coverage.test.mjs",
+        "sha256": "129109ae40c5f6e980e2a7dedf037bdc5082e855e8d2fbdbc64ed913769de220",
+        "name": "direct private handoff and evidence retain the reviewed source",
+        "witness": "verify-release-readiness.mjs"
       }
     },
     {
@@ -1084,7 +1084,7 @@
     {
       "id": "EXP-018",
       "path": "lib/signed-fixture-staging.mjs",
-      "sha256": "60f35e5814ad0a9d6974bae08e036b5d77ede9498573dfcdffaae6965ae4fd9d",
+      "sha256": "60f91ae7c4d12c83b708cf93e67aa3f9e7a2c723fa0f91f414e3da157dcc23da",
       "status": "bounded",
       "behavior": "Explicit local fixture staging seals complete package bytes and oracle bindings before independent review.",
       "remaining": "The opt-in path does not authorize live customer delivery or certify every historical export.",
@@ -1094,12 +1094,48 @@
         "name": "attested local delivery binds oracle and output bytes through independent review",
         "witness": "stageAttestedFixtureDelivery"
       }
+    },
+    {
+      "id": "EXP-019",
+      "path": "lib/private-trace-summary.mjs",
+      "sha256": "a3778d4b2cd8a7eb86c217c3fcbd26de94242a0cadeeda2360f77f7355ef65a9",
+      "status": "bounded",
+      "behavior": "Signed trace bytes are verified and projected to fixed event counts.",
+      "remaining": "Recorder trust and other evidence types require separate review.",
+      "test": {
+        "path": "tests/private-trace-summary.test.mjs",
+        "sha256": "8208f6955c45bcee9417d30913b73ff4ad6c6461c84f5c22d6861aa76d6b5a56",
+        "name": "signed trace summaries disclose only approved counts and bind original bytes",
+        "witness": "summarizeSignedTrace"
+      }
+    },
+    {
+      "id": "EXP-020",
+      "path": "scripts/export-signed-trace-summary.mjs",
+      "sha256": "e967c4663a972c54e13355cf9dada388d3e6781006b593f48e5608225af56d1e",
+      "status": "bounded",
+      "behavior": "Private trace summary export requires a separate private trust policy.",
+      "remaining": "No raw trace or production trust is authorized by this command.",
+      "test": {
+        "path": "tests/private-trace-summary.test.mjs",
+        "sha256": "8208f6955c45bcee9417d30913b73ff4ad6c6461c84f5c22d6861aa76d6b5a56",
+        "name": "trace summary CLI requires a private independent trust policy and never prints trace data",
+        "witness": "export-signed-trace-summary.mjs"
+      }
     }
   ],
   "support": [
     {
       "path": "tests/helpers/run-legacy-fixture.mjs",
-      "sha256": "c0745016eaef940650b7c51da07134f46da8f151acfe7be21bc30f91015e4dd3"
+      "sha256": "cbf3eed9d46c4b0138304467aa6dcd5e4e1b017b3cb1973041b682df3ce39f52"
+    },
+    {
+      "path": "lib/evidence-receipt.cjs",
+      "sha256": "dfbecbca98e598ec1c247d6522f258154c2cee069d21842e1cbe4a0e5cd37fc8"
+    },
+    {
+      "path": "scripts/phase-trace.py",
+      "sha256": "3015bbf2c69066299027da1099839087520a0e375e88cb56f4efff57661f5884"
     }
   ]
 }

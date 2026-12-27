@@ -50,12 +50,12 @@
       "links": {}
     },
     "config/product-scoped-ci-proofs.json": {
-      "sha256": "c54ffeb9e9fb28dd113bce0b05bd6a666bdd9534f19734b0cc0a317aaf1c0878",
+      "sha256": "98043b67f716540c0d323506ab59450087613c64729bbdfb00b53c2d74c5a91b",
       "exports": [],
       "links": {}
     },
     "config/product-scoped-gates.json": {
-      "sha256": "be41a2811a4a81657fe7f0174b49fd59858a98ca643d766748ef407bbbf0c094",
+      "sha256": "91d955ffeb8a31d7050ca6e92e8aa62a1898c7e88f328b8f1a1a0af90b05e4b9",
       "exports": [],
       "links": {}
     },
@@ -868,11 +868,11 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 608
+              "line": 610
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 614
+              "line": 616
             }
           ],
           "testCandidates": [
@@ -921,7 +921,7 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 608
+              "line": 610
             }
           ],
           "testCandidates": []
@@ -978,7 +978,7 @@
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 616
+              "line": 618
             }
           ],
           "testCandidates": [
@@ -1084,7 +1084,7 @@
       "links": {}
     },
     "lib/evidence-receipt.cjs": {
-      "sha256": "3cc645752d240dcca74cfbd9a9369794b69f033fdb74ab749ae630749bbcfdbf",
+      "sha256": "dfbecbca98e598ec1c247d6522f258154c2cee069d21842e1cbe4a0e5cd37fc8",
       "exports": [
         "sealEvidenceReceipt",
         "validateEvidenceMetadata",
@@ -1596,9 +1596,10 @@
       "links": {}
     },
     "lib/output-execution-coverage.cjs": {
-      "sha256": "61ad908bfaaa7908af886ac2e7f7d0c7632109144d02008c8968747331691100",
+      "sha256": "c538942f4695048b80e7046068672de37829fa033c108912eb3b364f57f65a6c",
       "exports": [
-        "classifyOutputCoverage"
+        "classifyOutputCoverage",
+        "groupOutputTests"
       ],
       "links": {}
     },
@@ -1724,7 +1725,7 @@
       }
     },
     "lib/phase-eh-export-audit.mjs": {
-      "sha256": "7e036f568d2927bbc153ee647ddc5ed0bb1abce692f7b0c1d65dbe4d66f7ed13",
+      "sha256": "7e968f89ec10445936a7505d25efe8d95e05787e9417f0b0e324f6b3b4aab738",
       "exports": [
         "assertPublicMetadata",
         "checkExportInventory",
@@ -1746,7 +1747,7 @@
       "links": {}
     },
     "lib/phase-eh-service.mjs": {
-      "sha256": "3b6774173011e5a16d576341f056f9a3f372b2cbe99dda928e478dbff146b126",
+      "sha256": "6476f1a3e3d2d683bf2c401b779168b8f259828ca0681f11f6c356e44ce8538e",
       "exports": [
         "assertFixtureAuditIntegrity",
         "assertFixtureOrderAuthorized",
@@ -1907,7 +1908,12 @@
           ]
         },
         "recoverPublication": {
-          "callerCandidates": [],
+          "callerCandidates": [
+            {
+              "path": "lib/signed-fixture-staging.mjs",
+              "line": 63
+            }
+          ],
           "testCandidates": [
             {
               "path": "tests/publication-recovery.test.mjs",
@@ -1942,7 +1948,12 @@
           ]
         },
         "runRetest": {
-          "callerCandidates": [],
+          "callerCandidates": [
+            {
+              "path": "lib/signed-fixture-staging.mjs",
+              "line": 66
+            }
+          ],
           "testCandidates": [
             {
               "path": "tests/fixture-retest-recovery.test.mjs",
@@ -2185,6 +2196,14 @@
       ],
       "links": {}
     },
+    "lib/private-trace-summary.mjs": {
+      "sha256": "a3778d4b2cd8a7eb86c217c3fcbd26de94242a0cadeeda2360f77f7355ef65a9",
+      "exports": [
+        "exportSignedTraceSummary",
+        "summarizeSignedTrace"
+      ],
+      "links": {}
+    },
     "lib/private-visual-evidence.mjs": {
       "sha256": "26652f3bafa5dddc546d75532723953a40e11a476593e003183f0702ed5b3739",
       "exports": [
@@ -2222,7 +2241,7 @@
       "links": {}
     },
     "lib/product-implementation-trace.mjs": {
-      "sha256": "49c54c508849ab50108dc51fc1fd4397ad03cc4417437d373c64108ca284dc81",
+      "sha256": "b04cc26836b3f950f9b30bee91babbdbf5adef774a0b76ef04c8e588c7621af5",
       "exports": [
         "buildImplementationTrace",
         "traceSourcePaths"
@@ -2906,6 +2925,10 @@
               "line": 33
             },
             {
+              "path": "scripts/export-signed-trace-summary.mjs",
+              "line": 19
+            },
+            {
               "path": "scripts/verify-signed-fixture-package.mjs",
               "line": 17
             }
@@ -3277,10 +3300,12 @@
       "links": {}
     },
     "lib/signed-fixture-staging.mjs": {
-      "sha256": "60f35e5814ad0a9d6974bae08e036b5d77ede9498573dfcdffaae6965ae4fd9d",
+      "sha256": "60f91ae7c4d12c83b708cf93e67aa3f9e7a2c723fa0f91f414e3da157dcc23da",
       "exports": [
         "publishAttestedFixtureDelivery",
+        "recoverAttestedFixturePublication",
         "reviewAttestedFixtureDelivery",
+        "runAttestedFixtureRetest",
         "stageAttestedFixtureDelivery"
       ],
       "links": {}
@@ -3340,7 +3365,7 @@
       "links": {}
     },
     "scripts/audit-output-execution.mjs": {
-      "sha256": "3ea9453fbc176e4308bc5b095aff18b2d3c273c28e97af918e9e4d3f8b35efcb",
+      "sha256": "b7e9de6f1e067f5b686f0242e649b2fdb97ee04c61ae4e47cdd2c4eced7bb510",
       "exports": [],
       "links": {}
     },
@@ -3526,13 +3551,18 @@
       "exports": [],
       "links": {}
     },
+    "scripts/export-signed-trace-summary.mjs": {
+      "sha256": "e967c4663a972c54e13355cf9dada388d3e6781006b593f48e5608225af56d1e",
+      "exports": [],
+      "links": {}
+    },
     "scripts/handoff-add.mjs": {
       "sha256": "e53b4e0e227abc69be60945b5807ddbaea6d066ed88a6b056517e9df2e871492",
       "exports": [],
       "links": {}
     },
     "scripts/independent_product_audit.py": {
-      "sha256": "c835658948c9bc69acaaf37ff0360f12011c2e2b333a1688b93137d95ebadcdd",
+      "sha256": "da5a67108659e9509f51ae6b6568c5d0f5727e8138004a4cab53ddb045de5c8d",
       "exports": [],
       "links": {}
     },
@@ -3562,6 +3592,11 @@
     },
     "scripts/phase-eh-live.mjs": {
       "sha256": "ad2bfb156bd1a536e73ba44183ab674a8efe965541a8736fcfa08a14759a5920",
+      "exports": [],
+      "links": {}
+    },
+    "scripts/phase-trace.py": {
+      "sha256": "3015bbf2c69066299027da1099839087520a0e375e88cb56f4efff57661f5884",
       "exports": [],
       "links": {}
     },
@@ -3969,6 +4004,11 @@
       ],
       "links": {}
     },
+    "tests/helpers/coverage-child-fixture.cjs": {
+      "sha256": "ae66601bead05fd793be194e1c3e6cec760020887a9bd00ff89ae7d46cb7c9ef",
+      "exports": [],
+      "links": {}
+    },
     "tests/helpers/export-privacy-check.mjs": {
       "sha256": "0f29afe9e5f210e7e83a77b45dcc2fa31bbaea666423a5423d8b3d17a4b77601",
       "exports": [
@@ -4013,6 +4053,14 @@
       ],
       "links": {}
     },
+    "tests/helpers/run-legacy-fixture.mjs": {
+      "sha256": "cbf3eed9d46c4b0138304467aa6dcd5e4e1b017b3cb1973041b682df3ce39f52",
+      "exports": [
+        "legacyCoverageDirectory",
+        "runLegacyFixture"
+      ],
+      "links": {}
+    },
     "tests/intake-client-scope.test.mjs": {
       "sha256": "7703867e3eba636782cf6bbfcca446485771725d3eb581ebc046b5c2329d2e36",
       "exports": [],
@@ -4020,6 +4068,11 @@
     },
     "tests/journey-a11y.spec.ts": {
       "sha256": "5247e297d7a0a7a48a4ae0e42d51ee5b827b730ab04b4ce21660d6788465dbcc",
+      "exports": [],
+      "links": {}
+    },
+    "tests/legacy-coverage-forwarding.test.mjs": {
+      "sha256": "58bd27e075c1466def61e8262aca62a9fd21f44764a99542f3ee70e3a00a8fd4",
       "exports": [],
       "links": {}
     },
@@ -4048,6 +4101,11 @@
       "exports": [],
       "links": {}
     },
+    "tests/legacy-output-direct-coverage.test.mjs": {
+      "sha256": "129109ae40c5f6e980e2a7dedf037bdc5082e855e8d2fbdbc64ed913769de220",
+      "exports": [],
+      "links": {}
+    },
     "tests/legacy-release-readiness.test.mjs": {
       "sha256": "7c6b70e510da015f233f7817d89403001167a12ee0d39dbeb0bb13d2c50af54f",
       "exports": [],
@@ -4069,7 +4127,7 @@
       "links": {}
     },
     "tests/output-execution-coverage.test.cjs": {
-      "sha256": "ef50021a3a565abeda335710196f98659ba2ee03524372f02d9375f12e8906ec",
+      "sha256": "67d48092a96506a3d00aedda0635db2558e0bbcfd1a81430037d4072388cb02d",
       "exports": [
         "called",
         "unused"
@@ -4143,6 +4201,16 @@
     },
     "tests/private-signed-package-trust.test.mjs": {
       "sha256": "571b84a0df52561af0fe07da2deb2c518f5a804494dc70811a8cbd027e3d5758",
+      "exports": [],
+      "links": {}
+    },
+    "tests/private-trace-browser.test.mjs": {
+      "sha256": "17a5161977be5fa90638d0c2ad1b620066cc22bea859689bcfa52f833b9341d6",
+      "exports": [],
+      "links": {}
+    },
+    "tests/private-trace-summary.test.mjs": {
+      "sha256": "8208f6955c45bcee9417d30913b73ff4ad6c6461c84f5c22d6861aa76d6b5a56",
       "exports": [],
       "links": {}
     },

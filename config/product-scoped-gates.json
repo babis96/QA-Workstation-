@@ -128,7 +128,8 @@
       "requiredNames": [
         "signed package verification checks actual files and independently trusted scope",
         "recomputed file hashes cannot replace a signed package output",
-        "signed package rejects inconsistent rule revisions and oracle digests"
+        "signed package rejects inconsistent rule revisions and oracle digests",
+        "attested review publication recovery and retest reject a downgraded package"
       ]
     },
     {
@@ -141,7 +142,35 @@
       "file": "tests/output-execution-coverage.test.cjs",
       "requiredNames": [
         "coverage distinguishes called symbols from loaded modules and unrelated files",
-        "coverage observes actual Node calls without treating unused functions as executed"
+        "coverage observes actual Node calls without treating unused functions as executed",
+        "coverage groups bind each row to its exact named test"
+      ]
+    },
+    {
+      "file": "tests/legacy-coverage-forwarding.test.mjs",
+      "requiredNames": [
+        "legacy coverage forwarding accepts only owned private auditor directories",
+        "legacy fixture subprocess contributes actual coverage without forwarding other environment"
+      ]
+    },
+    {
+      "file": "tests/legacy-output-direct-coverage.test.mjs",
+      "requiredNames": [
+        "direct private handoff and evidence retain the reviewed source"
+      ]
+    },
+    {
+      "file": "tests/private-trace-summary.test.mjs",
+      "requiredNames": [
+        "signed trace summaries disclose only approved counts and bind original bytes",
+        "signed malformed traces are rejected before creating output",
+        "trace summary CLI requires a private independent trust policy and never prints trace data"
+      ]
+    },
+    {
+      "file": "tests/private-trace-browser.test.mjs",
+      "requiredNames": [
+        "a real local browser trace produces only signed aggregate evidence"
       ]
     }
   ]

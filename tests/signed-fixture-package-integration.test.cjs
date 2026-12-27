@@ -91,3 +91,35 @@ test('signed package rejects inconsistent rule revisions and oracle digests',asy
  p.options.expectedPackageDigest=inspectPackage(p.dir);
  assert.throws(p.verify,/SIGNED_PACKAGE_ORACLE_MISMATCH/);
 });
+
+test('attested review publication recovery and retest reject a downgraded package',async t=>{
+ const p=await signedPackage(t);
+ const {reviewDelivery,publishDelivery,recoverPublication,runRetest}=await import('../lib/phase-eh-service.mjs');
+ const {recoverAttestedFixturePublication,runAttestedFixtureRetest}=await import('../lib/signed-fixture-staging.mjs');
+ const scope=p.manifest.scope,scopeDigest=p.manifest.scopeDigest;
+ const proof={payload:{previewLanguage:'en'}};
+ // A valid older capture signature must never satisfy the package policy.
+ p.manifest.signedEvidencePolicy='ed25519-v1';
+ delete p.manifest.signedPackageReceipt;delete p.manifest.oracleBindings;
+ p.save();const digest=inspectPackage(p.dir);
+ p.options.expectedPackageDigest=digest;
+ assert.equal(p.verify().status,'PASS');
+ const store={
+  getSignedDeliveryReview:()=>proof,
+  getDeliveryApproval:()=>true,
+  getPublicationIntent:()=>({digest,scopeDigest}),
+  recordSignedDeliveryReview:()=>{throw Error('UNEXPECTED_REVIEW_WRITE');},
+  beginReviewedPublication:()=>{throw Error('UNEXPECTED_PUBLICATION_WRITE');}
+ };
+ const options={store,scope,scopeDigest,pending:p.dir,destination:p.dir+'-published',
+  proof,evidenceTrust:p.options.evidenceTrust,requirePackageAttestation:true};
+ assert.throws(()=>reviewDelivery(options),/SIGNED_PACKAGE_SCOPE_MISMATCH/);
+ assert.throws(()=>publishDelivery(options),/SIGNED_PACKAGE_SCOPE_MISMATCH/);
+ assert.throws(()=>recoverPublication(options),/SIGNED_PACKAGE_SCOPE_MISMATCH/);
+ assert.throws(()=>recoverAttestedFixturePublication({...options,requirePackageAttestation:false}),/SIGNED_PACKAGE_SCOPE_MISMATCH/);
+ const retest={store,originalScope:scope,originalDirectory:p.dir,originalDigest:digest,scopeDigest,
+  evidenceTrust:p.options.evidenceTrust};
+ await assert.rejects(runRetest({...retest,requirePackageAttestation:true}),/SIGNED_PACKAGE_SCOPE_MISMATCH/);
+ await assert.rejects(runAttestedFixtureRetest({...retest,requirePackageAttestation:false}),/SIGNED_PACKAGE_SCOPE_MISMATCH/);
+ assert.equal(fs.existsSync(options.destination),false);
+});

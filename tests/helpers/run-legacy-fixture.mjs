@@ -5,11 +5,29 @@ import path from 'node:path';
 import {spawn} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('../../',import.meta.url));
+// Forward coverage only to a private suite directory created by the output auditor.
+export function legacyCoverageDirectory(value){
+ if(typeof value!=='string'||!path.isAbsolute(value)||value!==path.resolve(value))return null;
+ try{
+  const parent=path.dirname(value),tmp=fs.realpathSync(os.tmpdir());
+  if(path.dirname(parent)!==tmp||!/^qa-output-coverage-[A-Za-z0-9]{6}$/.test(path.basename(parent))||
+   !/^suite-[A-Za-z0-9]{6}$/.test(path.basename(value)))return null;
+  for(const dir of [parent,value]){
+   const st=fs.lstatSync(dir);
+   if(!st.isDirectory()||st.isSymbolicLink()||(st.mode&0o077)!==0||
+    (typeof process.getuid==='function'&&st.uid!==process.getuid())||fs.realpathSync(dir)!==dir)return null;
+  }
+  return value;
+ }catch{return null;}
+}
+
 export async function runLegacyFixture(script,marker){
  const scratch=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'qa-route-test-'));
  const env={PATH:process.env.PATH,HOME:process.env.HOME,TMPDIR:scratch};
  for(const k of ['LANG','LC_ALL','CI','PLAYWRIGHT_BROWSERS_PATH','XDG_CACHE_HOME'])
   if(process.env[k]!==undefined)env[k]=process.env[k];
+ const coverage=legacyCoverageDirectory(process.env.NODE_V8_COVERAGE);
+ if(coverage)env.NODE_V8_COVERAGE=coverage;
  try{
   const result=await new Promise((resolve,reject)=>{
    const child=spawn(process.execPath,[path.join(root,script)],{cwd:root,env,detached:process.platform!=='win32',stdio:['ignore','pipe','pipe']});

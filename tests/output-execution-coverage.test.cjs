@@ -6,7 +6,7 @@ const os=require('node:os');
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
 const {spawnSync}=require('node:child_process');
-const {classifyOutputCoverage}=require('../lib/output-execution-coverage.cjs');
+const {classifyOutputCoverage,groupOutputTests}=require('../lib/output-execution-coverage.cjs');
 
 test('coverage distinguishes called symbols from loaded modules and unrelated files',()=>{
  const root=path.resolve('/tmp/qa-coverage-example'),target='lib/output.cjs';
@@ -32,4 +32,17 @@ test('coverage observes actual Node calls without treating unused functions as e
   assert.equal(classifyOutputCoverage(records,{root,target:'sample.cjs',witness:'called'}),'symbol-observed');
   assert.equal(classifyOutputCoverage(records,{root,target:'sample.cjs',witness:'unused'}),'module-observed');
  }finally{fs.rmSync(root,{recursive:true,force:true});}
+});
+
+test('coverage groups bind each row to its exact named test',()=>{
+ const rows=[
+  {id:'a',test:{path:'tests/a.test.cjs',name:'first'}},
+  {id:'b',test:{path:'tests/a.test.cjs',name:'second'}},
+  {id:'c',test:{path:'tests/a.test.cjs',name:'first'}},
+  {id:'d',test:{path:'tests/b.test.cjs',name:'first'}}
+ ];
+ const groups=groupOutputTests(rows);
+ assert.deepEqual(groups.map(g=>g.rows.map(r=>r.id)),[['a','c'],['b'],['d']]);
+ assert.throws(()=>groupOutputTests([...rows,rows[0]]),/ROWS_INVALID/);
+ assert.throws(()=>groupOutputTests([{id:'e',test:{path:'x',name:''}}]),/ROWS_INVALID/);
 });

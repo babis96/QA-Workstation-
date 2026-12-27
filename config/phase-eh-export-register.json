@@ -144,7 +144,7 @@
   },
   {
     "path": "lib/phase-eh-export-audit.mjs",
-    "sha256": "7e036f568d2927bbc153ee647ddc5ed0bb1abce692f7b0c1d65dbe4d66f7ed13",
+    "sha256": "7e968f89ec10445936a7505d25efe8d95e05787e9417f0b0e324f6b3b4aab738",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -171,7 +171,7 @@
   },
   {
     "path": "lib/phase-eh-service.mjs",
-    "sha256": "3b6774173011e5a16d576341f056f9a3f372b2cbe99dda928e478dbff146b126",
+    "sha256": "6476f1a3e3d2d683bf2c401b779168b8f259828ca0681f11f6c356e44ce8538e",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -285,6 +285,21 @@
     "disposition": "internal-review-required"
   },
   {
+    "path": "lib/private-trace-summary.mjs",
+    "sha256": "a3778d4b2cd8a7eb86c217c3fcbd26de94242a0cadeeda2360f77f7355ef65a9",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": false,
+      "approval": false
+    },
+    "findings": [
+      "PRIVACY_REVIEW_REQUIRED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
     "path": "lib/product-gate-output.mjs",
     "sha256": "b10afdbfe89af5fcd1ab1744617ea929915dee1cd8ee8c75f48b4f84fc127001",
     "assessment": "static",
@@ -329,7 +344,7 @@
   },
   {
     "path": "lib/signed-fixture-staging.mjs",
-    "sha256": "60f35e5814ad0a9d6974bae08e036b5d77ede9498573dfcdffaae6965ae4fd9d",
+    "sha256": "60f91ae7c4d12c83b708cf93e67aa3f9e7a2c723fa0f91f414e3da157dcc23da",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -717,6 +732,20 @@
   {
     "path": "scripts/competitive-financial-runner.mjs",
     "sha256": "db49478eeeed4308432380d3aa33faafe08b301e563293ec1dad0018093b02c5",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/export-signed-trace-summary.mjs",
+    "sha256": "e967c4663a972c54e13355cf9dada388d3e6781006b593f48e5608225af56d1e",
     "assessment": "static",
     "signals": {
       "scope": true,

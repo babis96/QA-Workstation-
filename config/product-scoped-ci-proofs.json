@@ -241,5 +241,11 @@
       ],
       "scope": "The local live screen records progress, blockers and confirmed failures, rejects stale polling after stop or recovery, and supports a separately approved restart. The CLI and screen share the persisted snapshot. Uncertain actions are never resumed in place."
     }
+  },
+  "pendingRetest": {
+    "evidence": "certifications/PRODUCT-INCREMENT-105.md",
+    "sourceChanges": {
+      "lib/phase-eh-service.mjs": "6476f1a3e3d2d683bf2c401b779168b8f259828ca0681f11f6c356e44ce8538e"
+    }
   }
 }
