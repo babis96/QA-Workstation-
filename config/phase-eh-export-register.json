@@ -328,6 +328,20 @@
     "disposition": "internal-review-required"
   },
   {
+    "path": "lib/signed-fixture-staging.mjs",
+    "sha256": "60f35e5814ad0a9d6974bae08e036b5d77ede9498573dfcdffaae6965ae4fd9d",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
     "path": "lib/verified-pdf-visuals.mjs",
     "sha256": "502b6de8f2c6e52d5a5687a1a2d42730deec6c3877514ded4d9ce35d6a8ebe7b",
     "assessment": "static",

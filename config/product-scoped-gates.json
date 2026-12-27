@@ -112,6 +112,30 @@
         "ECJA-T121 Cancellation prevents queued execution",
         "local safety observations remain bound to the source catalog titles"
       ]
+    },
+    {
+      "file": "tests/signed-package-attestation.test.cjs",
+      "requiredNames": [
+        "package attestation binds all file bytes and provenance to the exact manifest",
+        "package attestation rejects foreign scope, untrusted keys and stale signatures",
+        "package attestation rejects signature tampering and policy downgrades",
+        "package signer identity binds the actual public key as well as the signer ID",
+        "a separate process verifies package attestations using only the public key"
+      ]
+    },
+    {
+      "file": "tests/signed-fixture-package-integration.test.cjs",
+      "requiredNames": [
+        "signed package verification checks actual files and independently trusted scope",
+        "recomputed file hashes cannot replace a signed package output",
+        "signed package rejects inconsistent rule revisions and oracle digests"
+      ]
+    },
+    {
+      "file": "tests/signed-fixture-staging-browser.test.mjs",
+      "requiredNames": [
+        "attested local delivery binds oracle and output bytes through independent review"
+      ]
     }
   ]
 }

@@ -55,7 +55,7 @@
       "links": {}
     },
     "config/product-scoped-gates.json": {
-      "sha256": "8bbcb4901c0509fd01fc38c966aceab2e187f75a1d4d91150f289af624729695",
+      "sha256": "aea86efad9b0713e568579fef09bf85a71a623fd7c536cccfa4780462346073a",
       "exports": [],
       "links": {}
     },
@@ -1327,7 +1327,7 @@
             },
             {
               "path": "lib/qbe-evidence-provenance.cjs",
-              "line": 67
+              "line": 68
             }
           ],
           "testCandidates": [
@@ -1755,7 +1755,12 @@
       ],
       "links": {
         "assertFixtureAuditIntegrity": {
-          "callerCandidates": [],
+          "callerCandidates": [
+            {
+              "path": "lib/signed-fixture-staging.mjs",
+              "line": 15
+            }
+          ],
           "testCandidates": [
             {
               "path": "tests/fixture-audit-integrity.test.mjs",
@@ -1870,7 +1875,12 @@
           ]
         },
         "publishDelivery": {
-          "callerCandidates": [],
+          "callerCandidates": [
+            {
+              "path": "lib/signed-fixture-staging.mjs",
+              "line": 57
+            }
+          ],
           "testCandidates": [
             {
               "path": "tests/phase-eh-browser.test.mjs",
@@ -1900,7 +1910,12 @@
           ]
         },
         "reviewDelivery": {
-          "callerCandidates": [],
+          "callerCandidates": [
+            {
+              "path": "lib/signed-fixture-staging.mjs",
+              "line": 51
+            }
+          ],
           "testCandidates": [
             {
               "path": "tests/phase-eh-browser.test.mjs",
@@ -1940,7 +1955,12 @@
           ]
         },
         "stageDelivery": {
-          "callerCandidates": [],
+          "callerCandidates": [
+            {
+              "path": "lib/signed-fixture-staging.mjs",
+              "line": 21
+            }
+          ],
           "testCandidates": [
             {
               "path": "tests/ecja-t013.test.mjs",
@@ -2227,7 +2247,7 @@
           "callerCandidates": [
             {
               "path": "lib/qbe-evidence-provenance.cjs",
-              "line": 66
+              "line": 67
             }
           ],
           "testCandidates": [
@@ -2499,7 +2519,7 @@
       }
     },
     "lib/qbe-evidence-provenance.cjs": {
-      "sha256": "e5cf37d42f312d12c3b7bce226dd43a19a8962e6e7ecec78cc568d65288c1b12",
+      "sha256": "c2c980e292b459f194a94a8d33cd4e8f4a082c7c87c6d4681658b64ea46632e2",
       "exports": [
         "verifyEvidenceProvenance"
       ],
@@ -3221,7 +3241,7 @@
           "callerCandidates": [
             {
               "path": "lib/signed-fixture-package.mjs",
-              "line": 42
+              "line": 58
             }
           ],
           "testCandidates": [
@@ -3235,9 +3255,18 @@
       }
     },
     "lib/signed-fixture-package.mjs": {
-      "sha256": "dd34ab756f03b80985e554445505c0f44fd018cf18dc1584d2a40a9a7e5aabc5",
+      "sha256": "ab5917b2d7c153dc75415dc03c2fb560258b739ecee317415d4a8ecd7cbe471e",
       "exports": [
         "verifySignedFixturePackage"
+      ],
+      "links": {}
+    },
+    "lib/signed-fixture-staging.mjs": {
+      "sha256": "60f35e5814ad0a9d6974bae08e036b5d77ede9498573dfcdffaae6965ae4fd9d",
+      "exports": [
+        "publishAttestedFixtureDelivery",
+        "reviewAttestedFixtureDelivery",
+        "stageAttestedFixtureDelivery"
       ],
       "links": {}
     },

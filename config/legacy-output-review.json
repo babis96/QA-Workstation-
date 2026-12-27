@@ -1080,6 +1080,20 @@
         "name": "PDF metadata is checked beyond visible text",
         "witness": "inspectClientPdfStructure"
       }
+    },
+    {
+      "id": "EXP-018",
+      "path": "lib/signed-fixture-staging.mjs",
+      "sha256": "60f35e5814ad0a9d6974bae08e036b5d77ede9498573dfcdffaae6965ae4fd9d",
+      "status": "bounded",
+      "behavior": "Explicit local fixture staging seals complete package bytes and oracle bindings before independent review.",
+      "remaining": "The opt-in path does not authorize live customer delivery or certify every historical export.",
+      "test": {
+        "path": "tests/signed-fixture-staging-browser.test.mjs",
+        "sha256": "5b6006e651d09c9d438f3f50190656d4256ab37f15687e38aced302aa6c1e39e",
+        "name": "attested local delivery binds oracle and output bytes through independent review",
+        "witness": "stageAttestedFixtureDelivery"
+      }
     }
   ],
   "support": [
