@@ -13,7 +13,9 @@ function example(){
  const sources={};
  for(const [p,text] of Object.entries({
   'lib/example.mjs':'export function run(){return 1;}',
-  // The trace always includes these production result-model targets.
+  // The trace always includes these production review targets.
+  'lib/qbe-intake-history.cjs':'module.exports = {};',
+  'lib/qbe-intake-consent.cjs':'module.exports = {};',
   'lib/qa-result-model.cjs':'module.exports = {};',
   'lib/legacy-result-model.cjs':'module.exports = {};',
   'lib/legacy-failure-cause.cjs':'module.exports = {};',
