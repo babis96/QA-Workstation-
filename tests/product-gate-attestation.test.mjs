@@ -20,10 +20,13 @@ test('dashboard and CLI fail closed without independently pinned complete gate e
  const receiptSha=digest(receipt),args={root,directory:out,manifestSha,sourceSha,receiptSha};
  const env={PRODUCT_GATE_DIRECTORY:out,PRODUCT_MANIFEST_SHA:manifestSha,PRODUCT_SOURCE_SHA:sourceSha,PRODUCT_RECEIPT_SHA:receiptSha};
  assert.equal(verifyProductAttestation(args).status,'VERIFIED_LOCAL');
+ assert.equal(productGateDecision(env,root).localDecision,'GO');
  assert.equal(productGateDecision(env,root).releaseAuthorized,false);
  assert.equal(productGateDecision({},root).status,'INCOMPLETE');
+ assert.equal(productGateDecision({},root).localDecision,'NO_GO');
  fs.writeFileSync(path.join(out,'0.tap'),tap.replace('ok 1','not ok 1'));
  assert.equal(productGateDecision(env,root).status,'INCOMPLETE');
+ assert.equal(productGateDecision(env,root).localDecision,'NO_GO');
  fs.writeFileSync(path.join(out,'0.tap'),tap);
  fs.writeFileSync(path.join(out,'receipt.json'),receipt+' ');
  assert.throws(()=>verifyProductAttestation(args),/RECEIPT_MISMATCH/);

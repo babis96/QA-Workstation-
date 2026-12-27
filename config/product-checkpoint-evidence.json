@@ -50,7 +50,10 @@
     "FIX-001-04": "config/product-implementation-trace.json",
     "FIX-008-01": "certifications/PRODUCT-INCREMENT-051.md",
     "FIX-001-03": "config/product-legacy-resolved-map.json",
-    "FIX-001-05": "config/product-ecja-reuse.json"
+    "FIX-001-05": "config/product-ecja-reuse.json",
+    "FIX-003-10": "certifications/PRODUCT-INCREMENT-067.md",
+    "FIX-007-01": "certifications/PRODUCT-INCREMENT-067.md",
+    "FIX-002-09": "certifications/PRODUCT-INCREMENT-067.md"
   },
   "partial": {
     "FIX-001-02": {
@@ -84,10 +87,6 @@
     "FIX-002-08": {
       "evidence": "tests/fixture-authorization.test.mjs",
       "remaining": "Fixture stop and revocation checked. All execution paths remain."
-    },
-    "FIX-002-09": {
-      "evidence": "certifications/PRODUCT-INCREMENT-013.md",
-      "remaining": "CLI, dashboard and CI use the pinned mandatory manifest and fail closed on missing evidence. A second public standard runner independently reruns the named gates and checks Git parent, tree and source hashes. Protected external approval and release authorization remain separate."
     },
     "FIX-003-01": {
       "evidence": "tests/phase-eh-browser.test.mjs",
@@ -124,10 +123,6 @@
     "FIX-006-11": {
       "evidence": "tests/fixture-retest-matrix-browser.test.mjs",
       "remaining": "Local multi-finding comparison across three browsers and durable claim recovery are tested. Merchant version provenance and independently authorized staging retest remain unverified."
-    },
-    "FIX-007-01": {
-      "evidence": "tests/python/test_integrated_git_verifier.py",
-      "remaining": "The local verifier checks actual Git objects and hashes. The independent CI runner checks the event parent, commit, tree, source bytes and historically pinned manifest, then reruns the gates with Python validation. An independently approved protected manifest anchor is still required."
     },
     "FIX-007-03": {
       "evidence": "tests/qbe-evidence-provenance.test.cjs",

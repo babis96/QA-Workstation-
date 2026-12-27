@@ -47,6 +47,36 @@ class IndependentCiTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "SOURCE_SYMLINK"):
             verify.verify_source_rows(self.rows, self.root, self.tracked)
 
+    def test_php_and_htaccess_are_hashed_as_source(self):
+        for name in ("fixture.php", "fixture.htaccess"):
+            file = self.root / "lib" / name
+            file.write_bytes(b"original")
+            rel = "lib/" + name
+            self.rows.append({"path": rel, "sha256": hashlib.sha256(b"original").hexdigest()})
+            self.tracked.add(rel)
+        verify.verify_source_rows(self.rows, self.root, self.tracked)
+        (self.root / "lib/fixture.php").write_bytes(b"modified")
+        with self.assertRaisesRegex(ValueError, "SOURCE_SET_OR_DIGEST_CHANGED"):
+            verify.verify_source_rows(self.rows, self.root, self.tracked)
+
+    def test_valid_but_wrong_source_digest_is_rejected(self):
+        rows = [{"path": "lib/a.mjs", "sha256": "f" * 64}]
+        with self.assertRaisesRegex(ValueError, "SOURCE_SET_OR_DIGEST_CHANGED"):
+            verify.verify_source_rows(rows, self.root, self.tracked)
+
+    def test_valid_but_modified_manifest_is_rejected(self):
+        raw = (verify.ROOT / "config/product-mandatory-gates.json").read_bytes()
+        verify.audit.verify_manifest_pin(raw, raw)
+        with self.assertRaisesRegex(ValueError, "MANDATORY_MANIFEST_CHANGED"):
+            verify.audit.verify_manifest_pin(raw + b" ", raw)
+
+    def test_valid_but_wrong_tree_is_rejected(self):
+        commit, parent, tree = "a" * 40, "b" * 40, "c" * 40
+        replies = [f"{commit} {parent}\n".encode(), ("d" * 40 + "\n").encode()]
+        with patch.object(verify, "git", side_effect=replies):
+            with self.assertRaisesRegex(ValueError, "GIT_TREE"):
+                verify.check_identity(commit, parent, tree)
+
     def test_git_identity_requires_actual_parent_and_tree(self):
         commit, parent, tree = "a" * 40, "b" * 40, "c" * 40
         replies = [f"{commit} {parent}\n".encode(), f"{tree}\n".encode(), b""]

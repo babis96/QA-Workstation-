@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {digest,sourceDigest,verifySuiteTap,isProductSuitePath} from '../lib/product-gate-verifier.mjs';
+import {verifyProductAttestation} from '../lib/product-gate-attestation.mjs';
 import {auditRuntime} from '../lib/runtime-preflight.mjs';
 const [manifestSha,expectedSource,out]=process.argv.slice(2);
 if(!/^[a-f0-9]{64}$/.test(manifestSha||'')||!/^[a-f0-9]{64}$/.test(expectedSource||'')||!out||!path.isAbsolute(out))
@@ -30,6 +31,8 @@ for(const [index,suite] of manifest.suites.entries()){
 }
 if(sourceDigest(root)!==expectedSource||digest(fs.readFileSync('config/product-mandatory-gates.json'))!==manifestSha)
  throw Error('SOURCE_CHANGED_DURING_RUN');
-fs.writeFileSync(path.join(out,'receipt.json'),JSON.stringify({version:1,scope:manifest.scope,manifestSha,sourceSha:expectedSource,reports},null,2),
- {flag:'wx',mode:0o600});
-console.log('Verified local fixture suites. Release authorization remains separate.');
+const receipt=JSON.stringify({version:1,scope:manifest.scope,manifestSha,sourceSha:expectedSource,reports},null,2);
+fs.writeFileSync(path.join(out,'receipt.json'),receipt,{flag:'wx',mode:0o600});
+const decision=verifyProductAttestation({root,directory:out,manifestSha,sourceSha:expectedSource,receiptSha:digest(receipt)});
+if(decision.localDecision!=='GO'||decision.releaseAuthorized)throw Error('INVALID_LOCAL_DECISION');
+console.log('Local gate decision '+decision.localDecision+'. Release authorization remains separate.');

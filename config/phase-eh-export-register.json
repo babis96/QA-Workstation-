@@ -127,7 +127,7 @@
   },
   {
     "path": "lib/phase-eh-gates.mjs",
-    "sha256": "11ad1b20594eeabbb902600ecb9934ce6ac2a676fb660e1e73abe82a33dffe5e",
+    "sha256": "0575013accda7e7662dc6ee8c5ed74b137974e4ac2dac6c236f7da12dd80f97d",
     "assessment": "static",
     "signals": {
       "scope": false,
@@ -635,6 +635,21 @@
     "disposition": "internal-review-required"
   },
   {
+    "path": "scripts/inspect-woocommerce-store.mjs",
+    "sha256": "17762ec52e81af575baca9ccd19724449dd11edb2fa0daeb8a83eb51b99eaec3",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": false,
+      "approval": false
+    },
+    "findings": [
+      "PRIVACY_REVIEW_REQUIRED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
     "path": "scripts/intake-client.mjs",
     "sha256": "d3fcaa21a36b71ad9c89b848f7d85f9b7dfc7896c0c6abd69b060566ac3e6536",
     "assessment": "static",
@@ -908,7 +923,7 @@
   },
   {
     "path": "scripts/verify-product-gates.mjs",
-    "sha256": "9307104ac057eb11db2439cd5ff68bb207901cae25c7b0705abb3cb9d38a5588",
+    "sha256": "d8dec0ffa5332c44dee3b775e48c573b2213942c208a88d78465910da77389a3",
     "assessment": "static",
     "signals": {
       "scope": true,

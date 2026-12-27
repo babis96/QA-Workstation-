@@ -1,3 +1,4 @@
+import {productGateDecision} from '../lib/product-gate-attestation.mjs';
 import {dashboardAccess,readDashboardJson} from '../lib/dashboard-local-access.mjs';
 import {readDashboardPlan,saveDashboardPlan,createDashboardDraft,readDashboardHistory,dashboardManifest} from '../lib/dashboard-client-records.mjs';
 import {discoverOnboarding} from '../lib/competitive-onboarding-discovery.mjs';
@@ -104,6 +105,10 @@ const server = http.createServer((req, res) => {
     return;
   }
   if (url.pathname === '/portal/onboarding.html' || url.pathname === '/portal/operator-queue.html') { const f=path.join(process.cwd(),url.pathname.slice(1)); if(fs.existsSync(f)){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});return res.end(fs.readFileSync(f));} res.writeHead(404);return res.end('Not found'); }
+  if (url.pathname === '/api/product-gates') {
+    if(req.method!=='GET')return json(res,405,{error:'METHOD_NOT_ALLOWED'});
+    return json(res,200,productGateDecision(process.env,root));
+  }
   if (url.pathname === '/api/brand') {
     const bp = path.join(path.resolve(__dirname, '..'), 'brand.json');
     const brand = fs.existsSync(bp) ? JSON.parse(fs.readFileSync(bp, 'utf8')) : { name: 'QA Workstation', tagline: 'Independent Verification Suite', email: '', website: '', accent: '#2563eb', validityDays: 14 };

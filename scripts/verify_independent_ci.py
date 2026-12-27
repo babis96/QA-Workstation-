@@ -16,7 +16,7 @@ from scripts import independent_product_audit as audit
 
 MANIFEST_SHA = "5a447511f3de0fb1a427eda8fc7d940769c6bd6e2c66ffd40674e50404538584"
 EXCLUDED = {".git", "node_modules", "artifacts", "test-results", "playwright-report", "__pycache__"}
-SOURCE = re.compile(r"\.(?:mjs|cjs|js|ts|tsx|json|css|html|py|sh|png|lock)$")
+SOURCE = re.compile(r"\.(?:mjs|cjs|js|ts|tsx|json|css|html|py|sh|php|htaccess|png|lock)$")
 HEX40 = re.compile(r"[a-f0-9]{40}\Z")
 HEX64 = re.compile(r"[a-f0-9]{64}\Z")
 

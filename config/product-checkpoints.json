@@ -1,9 +1,8 @@
 {
   "version": 1,
   "checkpointCounts": {
-    "VERIFIED": 51,
-    "PARTIAL": 33,
-    "OPEN": 1,
+    "VERIFIED": 54,
+    "PARTIAL": 31,
     "BLOCKED": 7
   },
   "checkpoints": [
@@ -101,9 +100,9 @@
     {
       "id": "FIX-002-09",
       "description": "Εφάρμοσε κοινό υποχρεωτικό μητρώο gates σε CLI, CI και dashboard. Απαγόρευσε GO με ελλιπή στοιχεία.",
-      "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-013.md",
-      "remaining": "CLI, dashboard and CI use the pinned mandatory manifest and fail closed on missing evidence. A second public standard runner independently reruns the named gates and checks Git parent, tree and source hashes. Protected external approval and release authorization remain separate."
+      "status": "VERIFIED",
+      "evidence": "certifications/PRODUCT-INCREMENT-067.md",
+      "remaining": ""
     },
     {
       "id": "FIX-002-10",
@@ -178,9 +177,9 @@
     {
       "id": "FIX-003-10",
       "description": "Πιστοποίησε τον πρώτο πραγματικό adapter σε ανεξάρτητες εγκαταστάσεις και καθόρισε πότε απορρίπτεται μη υποστηριζόμενο κατάστημα.",
-      "status": "OPEN",
-      "evidence": "",
-      "remaining": "Acceptance evidence has not been recorded."
+      "status": "VERIFIED",
+      "evidence": "certifications/PRODUCT-INCREMENT-067.md",
+      "remaining": ""
     },
     {
       "id": "FIX-003-11",
@@ -388,9 +387,9 @@
     {
       "id": "FIX-007-01",
       "description": "**E-01** — Το test ελέγχει μορφή SHA και παρουσία αρχείων. **Κλείσιμο** — Σύγκρινε πραγματικό parent, tree και hashes με ανεξάρτητο manifest. Δοκίμασε διαφορετικό έγκυρο SHA.",
-      "status": "PARTIAL",
-      "evidence": "tests/python/test_integrated_git_verifier.py",
-      "remaining": "The local verifier checks actual Git objects and hashes. The independent CI runner checks the event parent, commit, tree, source bytes and historically pinned manifest, then reruns the gates with Python validation. An independently approved protected manifest anchor is still required."
+      "status": "VERIFIED",
+      "evidence": "certifications/PRODUCT-INCREMENT-067.md",
+      "remaining": ""
     },
     {
       "id": "FIX-007-02",

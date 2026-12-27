@@ -54,6 +54,11 @@
       "exports": [],
       "links": {}
     },
+    "dashboard/index.html": {
+      "sha256": "dd11acd82c6a4c1e27d4e21960a47307aebc62a7b0722df85b2bf33bc67532ba",
+      "exports": [],
+      "links": {}
+    },
     "dashboard/premium-report.mjs": {
       "sha256": "7fdcee55511716c3c20105c5cf39d44c47a87117ca473bdaf785b7c6224a466e",
       "exports": [
@@ -126,7 +131,7 @@
             },
             {
               "path": "dashboard/server.mjs",
-              "line": 390
+              "line": 395
             }
           ],
           "testCandidates": [
@@ -155,7 +160,7 @@
             },
             {
               "path": "dashboard/server.mjs",
-              "line": 389
+              "line": 394
             },
             {
               "path": "scripts/run-client-audit.mjs",
@@ -176,15 +181,15 @@
             },
             {
               "path": "dashboard/server.mjs",
-              "line": 38
+              "line": 39
             },
             {
               "path": "dashboard/server.mjs",
-              "line": 116
+              "line": 121
             },
             {
               "path": "dashboard/server.mjs",
-              "line": 137
+              "line": 142
             }
           ],
           "testCandidates": []
@@ -263,19 +268,19 @@
           "callerCandidates": [
             {
               "path": "dashboard/server.mjs",
-              "line": 43
+              "line": 44
             },
             {
               "path": "dashboard/server.mjs",
-              "line": 99
+              "line": 100
             },
             {
               "path": "dashboard/server.mjs",
-              "line": 239
+              "line": 244
             },
             {
               "path": "dashboard/server.mjs",
-              "line": 251
+              "line": 256
             }
           ],
           "testCandidates": []
@@ -284,11 +289,11 @@
           "callerCandidates": [
             {
               "path": "dashboard/server.mjs",
-              "line": 101
+              "line": 102
             },
             {
               "path": "dashboard/server.mjs",
-              "line": 277
+              "line": 282
             },
             {
               "path": "scripts/check-report-excellence.mjs",
@@ -304,7 +309,7 @@
       }
     },
     "dashboard/server.mjs": {
-      "sha256": "2337356a7717a4bc8cf355bc8060e0621d89fe5c500694e687a87b276c90462a",
+      "sha256": "5a33dd5165fe35f36f76c4d8b3eb8368acab64c06113bb540937bde54bb9be8e",
       "exports": [
         "buildServerReleaseCheck"
       ],
@@ -608,7 +613,7 @@
           "callerCandidates": [
             {
               "path": "dashboard/server.mjs",
-              "line": 196
+              "line": 201
             },
             {
               "path": "tests/competitive-exploratory-handoff.spec.mjs",
@@ -747,7 +752,7 @@
             },
             {
               "path": "dashboard/server.mjs",
-              "line": 149
+              "line": 154
             }
           ],
           "testCandidates": []
@@ -769,7 +774,7 @@
             },
             {
               "path": "dashboard/server.mjs",
-              "line": 149
+              "line": 154
             }
           ],
           "testCandidates": []
@@ -1288,7 +1293,7 @@
       "links": {}
     },
     "lib/phase-eh-gates.mjs": {
-      "sha256": "11ad1b20594eeabbb902600ecb9934ce6ac2a676fb660e1e73abe82a33dffe5e",
+      "sha256": "0575013accda7e7662dc6ee8c5ed74b137974e4ac2dac6c236f7da12dd80f97d",
       "exports": [
         "decisions",
         "inspectTap",
@@ -1653,6 +1658,24 @@
         "uuid",
         "writePrivateBytes",
         "writePrivateJson"
+      ],
+      "links": {}
+    },
+    "lib/product-gate-attestation.mjs": {
+      "sha256": "03c838d32693d816fa8b04e2897388fd8c9576e626fc86101cc6485457349220",
+      "exports": [
+        "productGateDecision",
+        "verifyProductAttestation"
+      ],
+      "links": {}
+    },
+    "lib/product-gate-verifier.mjs": {
+      "sha256": "73e9f96a1523b5ff134ce53cbe9556c7521e37fa3e336d43a216bf699ba3c962",
+      "exports": [
+        "digest",
+        "isProductSuitePath",
+        "sourceDigest",
+        "verifySuiteTap"
       ],
       "links": {}
     },
@@ -2392,6 +2415,15 @@
         }
       }
     },
+    "lib/woocommerce-store-readonly.mjs": {
+      "sha256": "5bdb36590371c0210fa0ac14cf997903efd251971219126c1a772a79d4a1da44",
+      "exports": [
+        "createWooReadonlyAdapter",
+        "normalizeWooScope",
+        "projectWooProduct"
+      ],
+      "links": {}
+    },
     "package.json": {
       "sha256": "14f0efd99b30b593f127ddfe0b65a85d05df6ba24714fc78633f6498092ad5c7",
       "exports": [],
@@ -2544,6 +2576,16 @@
       ],
       "links": {}
     },
+    "scripts/ci-loopback-forward.py": {
+      "sha256": "41baea26c0633acbf43c5129531d0e1f6858ba536afee3a7cce610a5728129f9",
+      "exports": [],
+      "links": {}
+    },
+    "scripts/ci-woocommerce-installations.sh": {
+      "sha256": "c333143e2e444997e30f143c8b348c4c1a574eb563c878cb689dd696af6b2b6c",
+      "exports": [],
+      "links": {}
+    },
     "scripts/client-report.mjs": {
       "sha256": "cd61a5465d2829b826f3a1a62799d3dbfdc2309b556af02ff89dd1e6486ca286",
       "exports": [],
@@ -2579,6 +2621,11 @@
       "exports": [
         "runFixtureVisual"
       ],
+      "links": {}
+    },
+    "scripts/inspect-woocommerce-store.mjs": {
+      "sha256": "17762ec52e81af575baca9ccd19724449dd11edb2fa0daeb8a83eb51b99eaec3",
+      "exports": [],
       "links": {}
     },
     "scripts/intake-client.mjs": {
@@ -2637,6 +2684,11 @@
     },
     "scripts/qa-node.sh": {
       "sha256": "c7601dae93cb01969b42ddda9d5d7b7ee5bcc1b1e3950e496036f6bb5c86b1ed",
+      "exports": [],
+      "links": {}
+    },
+    "scripts/qa-woocommerce.htaccess": {
+      "sha256": "fd5131bea4b0cab596bf93749110833aee5339310117a03fae3e470d9918f01a",
       "exports": [],
       "links": {}
     },
@@ -2711,6 +2763,11 @@
       ],
       "links": {}
     },
+    "scripts/seed-woocommerce-fixture.php": {
+      "sha256": "c44d4d6b7f49d72e7b1d691ddbaf00a1fd68d5837a38d7dbdad88d19959d81e9",
+      "exports": [],
+      "links": {}
+    },
     "scripts/shop-proof.mjs": {
       "sha256": "0bce2f5da846c1037945c2152e75bcbff50321972a867e749e5706b8b8143973",
       "exports": [],
@@ -2740,7 +2797,7 @@
       "links": {}
     },
     "scripts/verify-product-gates.mjs": {
-      "sha256": "9307104ac057eb11db2439cd5ff68bb207901cae25c7b0705abb3cb9d38a5588",
+      "sha256": "d8dec0ffa5332c44dee3b775e48c573b2213942c208a88d78465910da77389a3",
       "exports": [],
       "links": {}
     },
@@ -2750,7 +2807,7 @@
       "links": {}
     },
     "scripts/verify_independent_ci.py": {
-      "sha256": "8c448e7f40814ae5e6db5fd1c43365b49cd1774e10f1ea906c289e2dc7fc40fb",
+      "sha256": "2dbbfdedc365dcb6ba462b7af82234703f806335036762c2933fbe4cb667db52",
       "exports": [],
       "links": {}
     },
@@ -2929,8 +2986,13 @@
       "exports": [],
       "links": {}
     },
+    "tests/product-dashboard-gates.test.mjs": {
+      "sha256": "88ce761b6880289435c950aff2cfccf94b3308fcdf7cd907f435caf5713dc691",
+      "exports": [],
+      "links": {}
+    },
     "tests/product-gate-attestation.test.mjs": {
-      "sha256": "b96b1d1e78c19f9fe89bb58b0bb81793a30f0546fe015bbd17f0dd2be17995ba",
+      "sha256": "1a80b2d893c2b1db8d77d0b4e9c84df0229d35bbed5f0685cfbb845f472bd426",
       "exports": [],
       "links": {}
     },
@@ -2945,7 +3007,7 @@
       "links": {}
     },
     "tests/python/test_independent_ci.py": {
-      "sha256": "f6d302300c432416b19f2c4b86fdbe20534c15a4b4d31a9f5d121ead47f01fc6",
+      "sha256": "e581a0bc339c0b18ce267d4628e2a6ddd917bab981c37cfe81d4d99fe583a859",
       "exports": [],
       "links": {}
     },
@@ -3004,6 +3066,11 @@
       "exports": [],
       "links": {}
     },
+    "tests/source-manifest-extensions.test.mjs": {
+      "sha256": "99bf7e9e81e07f47cbbb28e388425026cfdf7c21164fe8e6cd4dbc59633c5f80",
+      "exports": [],
+      "links": {}
+    },
     "tests/sqlite-migration-gate.test.mjs": {
       "sha256": "12dca80ce6a0d677fe8337f341be0d2b1614fe3669432b3f0f461d75d39e27ef",
       "exports": [],
@@ -3011,6 +3078,16 @@
     },
     "tests/sqlite-recovery.test.mjs": {
       "sha256": "50c617ac54aa143d8ab6497703b679f213e67e819f24a4ad32529904b423dd28",
+      "exports": [],
+      "links": {}
+    },
+    "tests/woocommerce-real-installations.test.mjs": {
+      "sha256": "a143595d81b2513e3d97033017936087987ac5b7e0f70a6b8a37743f82ef15b8",
+      "exports": [],
+      "links": {}
+    },
+    "tests/woocommerce-store-readonly.test.mjs": {
+      "sha256": "783f96f0d2829f368141c1397aed5632cf338161cae15270af926f6e0cc8f34d",
       "exports": [],
       "links": {}
     },

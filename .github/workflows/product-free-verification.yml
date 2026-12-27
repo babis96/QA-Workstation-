@@ -62,6 +62,8 @@ jobs:
           node --test tests/dashboard-local-boundary.test.mjs tests/fixture-visual-capture.test.mjs
           node --test tests/competitive-private-boundary.test.mjs
           node --test tests/legacy-egress-boundary.test.mjs
+          node --test tests/woocommerce-store-readonly.test.mjs tests/source-manifest-extensions.test.mjs
+          node --test tests/product-gate-attestation.test.mjs tests/product-dashboard-gates.test.mjs
           node --test tests/qbe-recovery-drill.test.mjs tests/sqlite-recovery.test.mjs
           ./node_modules/.bin/playwright test tests/competitive-exploratory-evidence.spec.mjs tests/competitive-exploratory-store.spec.mjs tests/competitive-exploratory-handoff.spec.mjs tests/competitive-exploratory-onboarding.spec.mjs --project=desktop --reporter=line --retries=0 --workers=2
           node scripts/audit-legacy-crosswalk.mjs --check
@@ -115,7 +117,10 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y poppler-utils fonts-noto-core
       - name: Independently exercise synthetic crash recovery
-        run: node --test tests/qbe-recovery-drill.test.mjs tests/sqlite-recovery.test.mjs tests/legacy-egress-boundary.test.mjs
+        run: |
+          node --test tests/qbe-recovery-drill.test.mjs tests/sqlite-recovery.test.mjs tests/legacy-egress-boundary.test.mjs
+          node --test tests/woocommerce-store-readonly.test.mjs tests/source-manifest-extensions.test.mjs
+          node --test tests/product-gate-attestation.test.mjs tests/product-dashboard-gates.test.mjs
       - name: Independently rerun and verify mandatory gates
         env:
           PYTHONDONTWRITEBYTECODE: '1'
@@ -129,3 +134,20 @@ jobs:
           python3 scripts/verify_independent_ci.py \
             --commit "$EXPECTED_COMMIT" --parent "$EXPECTED_PARENT" --tree "$EXPECTED_TREE" \
             --source "$EXPECTED_SOURCE" --manifest "$EXPECTED_MANIFEST" --receipt "$PRIMARY_RECEIPT"
+
+  woocommerce:
+    if: github.event.repository.private == false && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/implementation/product-completion-20261226'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Test two independently installed WooCommerce stores
+        shell: bash
+        run: |
+          bash -n scripts/ci-woocommerce-installations.sh
+          bash scripts/ci-woocommerce-installations.sh
