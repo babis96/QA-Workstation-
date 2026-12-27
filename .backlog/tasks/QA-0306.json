@@ -7,7 +7,7 @@
   "title": "Validate serialized private export content and signed image bundles",
   "outcome": "Enforce content inspection at the shared legacy output boundary and verify signed screenshot bundles before persistence.",
   "status": "awaiting_verification",
-  "revision": 3,
+  "revision": 6,
   "priority": 2,
   "required": false,
   "required_capability": 2,
@@ -101,6 +101,24 @@
     },
     {
       "at": 1798348071,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798348666,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Repair optional JSON fields after the full CI regression."
+    },
+    {
+      "at": 1798348667,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798348668,
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"

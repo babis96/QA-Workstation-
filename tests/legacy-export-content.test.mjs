@@ -35,6 +35,7 @@ test('private serialized JSON rejects nested, encoded and non-string sensitive v
   assert.throws(()=>writePrivateExport(path.join(root,'report.json'),bytes(value),options),/PRIVACY_REVIEW_REQUIRED/);
   assert.deepEqual(fs.readdirSync(root),[]);
  }
+ assert.equal(assertClientArtifactValues({optional:undefined,items:[undefined]}),true);
  assert.equal(assertClientArtifactValues({headers:[{name:'Authorization',value:'[REDACTED]'}],
   safe:{status:'PASS',count:3}}),true);
  writePrivateExport(path.join(root,'report.json'),bytes({status:'PASS',count:3}),options);
