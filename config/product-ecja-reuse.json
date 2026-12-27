@@ -38,7 +38,7 @@
     "lib/phase-privacy.mjs": "60efd6f774f3f25f701f8ee1434f1338ce7fc7a31f45ec9548082248e60757ce",
     "lib/qbe-execution-gateway.mjs": "765b3714d438b2afe3a19896f1433e5e852091801b0b02fa446b3ec34dabe306",
     "lib/qbe-order-fixture.cjs": "0c32664734ffa3062d0744f16b6df2891ad57925c658ad6e7099ffe25f579116",
-    "lib/qbe-store.cjs": "f667d2d59da252f440c77c53a292dd19615e9cb6c0a8f55cb81d3df177b2b29f",
+    "lib/qbe-store.cjs": "a9f81f2e62b286f8305ba3447e31812c370e658d7809553e2f032c7e66d48117",
     "lib/scoped-evidence.mjs": "55494e89e89de572da53598fa2933455033a448e6d508bb0c4d3d064951fe9a8",
     "tests/accessibility.spec.ts": "dfb5cfece8b9d7ce45f80719116ef374e914e16c2f5765bf55a591f98d8f72f0",
     "tests/checkout-contract.ts": "efaa7e7d04c06f96ad1c067428b6e0518e5a6276de6d25f15387da43cf2cfa2b",
@@ -337,7 +337,7 @@
     },
     "store": {
       "path": "lib/qbe-store.cjs",
-      "line": 158,
+      "line": 165,
       "anchor": "setExecutionStop(stopped)",
       "role": "component"
     }
@@ -1501,10 +1501,10 @@
   "sourceRevisions": [
     {
       "path": "lib/qbe-store.cjs",
-      "baseCommit": "38e55dda0cf70eb00809fd69195c4044cb7ef22f",
-      "previousSha256": "053e5a1434c76c0a9dc64a875e8b4e0fc8a22e2e88c1d44cc670ad76a29a88e8",
-      "sha256": "f667d2d59da252f440c77c53a292dd19615e9cb6c0a8f55cb81d3df177b2b29f",
-      "reason": "Persist stop generations and bind cancellation across restarted fixture workers."
+      "baseCommit": "400b5d6ba5de2a7750b3c65a82bb7336e10a6e6a",
+      "previousSha256": "f667d2d59da252f440c77c53a292dd19615e9cb6c0a8f55cb81d3df177b2b29f",
+      "sha256": "a9f81f2e62b286f8305ba3447e31812c370e658d7809553e2f032c7e66d48117",
+      "reason": "Retain verified signed intake decisions for independent historical review."
     },
     {
       "path": "lib/scoped-evidence.mjs",

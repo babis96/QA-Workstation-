@@ -90,8 +90,8 @@
       "remaining": "Local intake creation and dashboard drafts validate tenant slugs, URLs, paths and private configuration values. Drafts cannot assert approval. Accepted scope and sandbox billing bind to execution. External adapters remain unverified."
     },
     "FIX-003-03": {
-      "evidence": "tests/qbe-intake-draft.test.mjs",
-      "remaining": "Signed domain attestations and representative scope checks are implemented. Independent domain verification and real trusted identities remain."
+      "evidence": "certifications/PRODUCT-INCREMENT-084.md",
+      "remaining": "Signed domain and representative proofs are retained and independently rechecked against supplied source bytes. Real domain control, trusted identity enrollment and an externally anchored history remain unverified."
     },
     "FIX-003-05": {
       "evidence": "tests/fixture-selector-preflight.test.mjs",

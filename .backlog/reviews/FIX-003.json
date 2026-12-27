@@ -60,20 +60,25 @@
       "spec_hash": "9a83d2833bf636b8aa49bfd54798736e2276036d1112df70e7a42ca7f8793686",
       "dependency_notes": "QA-0203 must be independently verified before assignment. Reuse the related requirement artifacts and preserve their own acceptance gates.",
       "disposition": "ready",
-      "reason": "Local signed evidence tests exist. Independent domain verification and trusted identities remain.",
+      "reason": "Signed local authority proofs are retained and independently rechecked against supplied source bytes. Real domain control and representative enrollment remain unverified.",
       "artifacts": [
         "lib/qbe-intake-consent.cjs",
-        "tests/qbe-intake-server.test.mjs"
+        "tests/qbe-intake-server.test.mjs",
+        "lib/qbe-intake-history.cjs",
+        "scripts/audit-intake-history.mjs",
+        "tests/qbe-intake-history.test.cjs"
       ],
       "related_requirements": [
         "APQA-002",
         "ECJA-004",
         "QBE-040"
       ],
-      "mapping_notes": "Authority verification requires independent domain and representative proof. Test keys do not establish real identity.",
+      "mapping_notes": "Admission and historical verification use separate signature checks. Local test keys do not establish real identity or a tamper-evident audit timeline.",
       "checks": {
         "AC1": [
-          "intake HTTP accepts only scoped signed evidence and records revocation"
+          "intake HTTP accepts only scoped signed evidence and records revocation",
+          "historical proofs reject tampering, foreign scope and missing evidence",
+          "read-only audit command requires private inputs and preserves the database"
         ]
       }
     },

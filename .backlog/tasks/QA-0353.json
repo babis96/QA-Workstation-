@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0353",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Verify retained intake consent history independently",
+  "outcome": "Retain signed intake proofs and verify historical scope, authority, consent and revocation without changing records.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Retain only verified signed proof fields in private intake records.",
+    "Verify historical signatures, exact draft revisions, source bytes and revocation against the private trust registry.",
+    "Exercise tampering, missing historical proof, cross-tenant scope and read-only CLI behavior."
+  ],
+  "scope": {
+    "include": [
+      "Offline comparison and private trust input."
+    ],
+    "exclude": [
+      "Live customer access, production key provisioning, paid services and main."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "lib/qbe-intake-consent.cjs",
+      "purpose": "Existing signed admission checks."
+    },
+    {
+      "path": "lib/qbe-store.cjs",
+      "purpose": "Private intake persistence."
+    },
+    {
+      "path": ".backlog/reviews/FIX-003.json",
+      "purpose": "Scope and overlap with FIX-003."
+    }
+  ],
+  "outputs": [
+    "lib/qbe-intake-history.cjs",
+    "lib/qbe-store.cjs",
+    "scripts/audit-intake-history.mjs",
+    "tests/qbe-intake-history.test.cjs",
+    "docs/intake-history-verification.md"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Historical signatures and revisions are independently checked.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/qbe-intake-history.cjs",
+        "text": "verifyIntakeHistory"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Signed proofs are retained with the private intake record.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/qbe-store.cjs",
+        "text": "signedProofs"
+      }
+    },
+    {
+      "id": "AC3",
+      "statement": "Tampering and missing evidence fail closed in executable tests.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/qbe-intake-history.test.cjs",
+        "text": "historical proofs reject tampering"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798383015,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798383016,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798383400,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

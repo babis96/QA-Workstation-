@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: intake derives quote from exact scope and rejects excess or mixed domains
+ok 1 - intake derives quote from exact scope and rejects excess or mixed domains
+  ---
+  duration_ms: 3.985908
+  type: 'test'
+  ...
+# Subtest: draft revisions persist per tenant and stale updates cannot overwrite
+ok 2 - draft revisions persist per tenant and stale updates cannot overwrite
+  ---
+  duration_ms: 17.357828
+  type: 'test'
+  ...
+# Subtest: signed consent expires or revokes and a changed scope requires new approval
+ok 3 - signed consent expires or revokes and a changed scope requires new approval
+  ---
+  duration_ms: 496.958813
+  type: 'test'
+  ...
+# Subtest: historical proofs reject tampering, foreign scope and missing evidence
+ok 4 - historical proofs reject tampering, foreign scope and missing evidence
+  ---
+  duration_ms: 76.384106
+  type: 'test'
+  ...
+# Subtest: read-only audit command requires private inputs and preserves the database
+ok 5 - read-only audit command requires private inputs and preserves the database
+  ---
+  duration_ms: 1394.462207
+  type: 'test'
+  ...
+# Subtest: intake session rejects shared paths, unsafe inputs and existing links before opening the database
+ok 6 - intake session rejects shared paths, unsafe inputs and existing links before opening the database
+  ---
+  duration_ms: 962.915209
+  type: 'test'
+  ...
+# Subtest: intake session removes only its own unchanged private link
+ok 7 - intake session removes only its own unchanged private link
+  ---
+  duration_ms: 352.80115
+  type: 'test'
+  ...
+# Subtest: intake session removes its own link after shutdown
+ok 8 - intake session removes its own link after shutdown
+  ---
+  duration_ms: 378.439002
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2057.55024

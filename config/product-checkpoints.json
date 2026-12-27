@@ -129,8 +129,8 @@
       "id": "FIX-003-03",
       "description": "Αντικατάστησε το authorityVerified=true της προσομοίωσης με αποδεικτικό ελέγχου domain και έλεγχο εξουσίας εκπροσώπου στη διαδρομή πελάτη.",
       "status": "PARTIAL",
-      "evidence": "tests/qbe-intake-draft.test.mjs",
-      "remaining": "Signed domain attestations and representative scope checks are implemented. Independent domain verification and real trusted identities remain."
+      "evidence": "certifications/PRODUCT-INCREMENT-084.md",
+      "remaining": "Signed domain and representative proofs are retained and independently rechecked against supplied source bytes. Real domain control, trusted identity enrollment and an externally anchored history remain unverified."
     },
     {
       "id": "FIX-003-04",

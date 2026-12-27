@@ -4,7 +4,7 @@
   "summary": {
     "requirements": 200,
     "blocked": 31,
-    "withStaticCallerAndTest": 125,
+    "withStaticCallerAndTest": 131,
     "independentlyVerified": 0
   },
   "phaseParents": [
@@ -375,6 +375,11 @@
     },
     "docs/fixture-evidence-boundary.md": {
       "sha256": "02acc219f1ed29666b708fa3fe8bd1c7159b502d3cdcd38e39a4fda84aa7699b",
+      "exports": [],
+      "links": {}
+    },
+    "docs/intake-history-verification.md": {
+      "sha256": "84b49e734315174a2d7d22b01fd28e014678e9b09a23e62cedd5dc1ee8fea8ff",
       "exports": [],
       "links": {}
     },
@@ -2328,7 +2333,7 @@
           "callerCandidates": [
             {
               "path": "lib/qbe-store.cjs",
-              "line": 198
+              "line": 205
             }
           ],
           "testCandidates": []
@@ -2514,6 +2519,29 @@
         }
       }
     },
+    "lib/qbe-intake-history.cjs": {
+      "sha256": "ba9b85bb13e20365ef4c365920c122e7beae3724490f0e1d9b2d71d56a9b0708",
+      "exports": [
+        "verifyIntakeHistory"
+      ],
+      "links": {
+        "verifyIntakeHistory": {
+          "callerCandidates": [
+            {
+              "path": "scripts/audit-intake-history.mjs",
+              "line": 47
+            }
+          ],
+          "testCandidates": [
+            {
+              "path": "tests/qbe-intake-history.test.cjs",
+              "line": 54,
+              "name": "historical proofs reject tampering, foreign scope and missing evidence"
+            }
+          ]
+        }
+      }
+    },
     "lib/qbe-intake-server.cjs": {
       "sha256": "3b37208b3696ba1ad5c7ef25a6be8f9bd59f98f80c307097e9c6f672ce47434d",
       "exports": [
@@ -2538,7 +2566,12 @@
       ],
       "links": {
         "draftIntake": {
-          "callerCandidates": [],
+          "callerCandidates": [
+            {
+              "path": "lib/qbe-intake-history.cjs",
+              "line": 77
+            }
+          ],
           "testCandidates": [
             {
               "path": "tests/qbe-intake-draft.test.mjs",
@@ -2685,6 +2718,10 @@
             {
               "path": "lib/qbe-intake-consent.cjs",
               "line": 12
+            },
+            {
+              "path": "lib/qbe-intake-history.cjs",
+              "line": 33
             },
             {
               "path": "scripts/verify-signed-fixture-package.mjs",
@@ -2869,7 +2906,7 @@
       }
     },
     "lib/qbe-store.cjs": {
-      "sha256": "f667d2d59da252f440c77c53a292dd19615e9cb6c0a8f55cb81d3df177b2b29f",
+      "sha256": "a9f81f2e62b286f8305ba3447e31812c370e658d7809553e2f032c7e66d48117",
       "exports": [
         "SCHEMA_VERSION",
         "assertStorePath",
@@ -3048,6 +3085,11 @@
     },
     "scripts/attest-store-build.mjs": {
       "sha256": "0b85d401c80fcb4145f0c6224f5750db2993264d2fc40f43c4bd838168737073",
+      "exports": [],
+      "links": {}
+    },
+    "scripts/audit-intake-history.mjs": {
+      "sha256": "d6a74cbbaf6b2736c73bd006e1fe4e1604deffa9a00f4cfea1f96a6f89367398",
       "exports": [],
       "links": {}
     },
@@ -3878,6 +3920,11 @@
       "exports": [],
       "links": {}
     },
+    "tests/qbe-intake-history.test.cjs": {
+      "sha256": "7ea07c8973350ba795afef5fa3f6d37967924e09000577e0e243cb3307569a4d",
+      "exports": [],
+      "links": {}
+    },
     "tests/qbe-intake-server.test.mjs": {
       "sha256": "592143b8f1863385c385707c7bf2c48c808007108222e7ffe485393c9edf0ee1",
       "exports": [],
@@ -4628,7 +4675,7 @@
         ]
       },
       "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
-      "remaining": "A direct test candidate exists. A matching product caller remains unverified. AC2: Satisfy the original design acceptance: Domain proof plus authority declaration; mismatch and expired proof rejected"
+      "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Domain proof plus authority declaration; mismatch and expired proof rejected"
     },
     {
       "id": "APQA-003",
@@ -4664,7 +4711,7 @@
         ]
       },
       "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
-      "remaining": "A direct test candidate exists. A matching product caller remains unverified. AC2: Satisfy the original design acceptance: Exact origin/path/action/budget/expiry; signed version and revocation tests"
+      "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Exact origin/path/action/budget/expiry; signed version and revocation tests"
     },
     {
       "id": "APQA-006",
@@ -4771,7 +4818,7 @@
         ]
       },
       "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
-      "remaining": "A direct test candidate exists. A matching product caller remains unverified. AC2: Satisfy the original design acceptance: Changed scope invalidates queued jobs; payment not authorization"
+      "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Changed scope invalidates queued jobs; payment not authorization"
     },
     {
       "id": "ECJA-001",
@@ -4878,7 +4925,7 @@
         ]
       },
       "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
-      "remaining": "A direct test candidate exists. A matching product caller remains unverified. AC2: Satisfy the original design acceptance: Reject unverified domain authority, expired consent and out-of-scope origin"
+      "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Reject unverified domain authority, expired consent and out-of-scope origin"
     },
     {
       "id": "ECJA-005",
@@ -5190,7 +5237,7 @@
         ]
       },
       "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
-      "remaining": "A direct test candidate exists. A matching product caller remains unverified. AC2: Satisfy the original design acceptance: Positive fixture plus deliberately failing negative fixture; evidence recorded"
+      "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Positive fixture plus deliberately failing negative fixture; evidence recorded"
     },
     {
       "id": "QBE-041",
@@ -5226,7 +5273,7 @@
         ]
       },
       "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
-      "remaining": "A direct test candidate exists. A matching product caller remains unverified. AC2: Satisfy the original design acceptance: Schema validation, replay and failure-path test; no external side effects"
+      "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Schema validation, replay and failure-path test; no external side effects"
     },
     {
       "id": "QBE-042",
