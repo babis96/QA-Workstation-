@@ -5,6 +5,7 @@ import collections
 import hashlib
 import json
 import re
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,6 +28,32 @@ def source_bytes(root, path):
     return file.read_bytes()
 
 
+def verify_source_revisions(document, root):
+    revisions = document.get("sourceRevisions", [])
+    require(isinstance(revisions, list), "SOURCE_REVISION_TYPE")
+    seen = set()
+    for entry in revisions:
+        require(isinstance(entry, dict) and set(entry) == {
+            "path", "baseCommit", "previousSha256", "sha256", "reason"}, "SOURCE_REVISION_SHAPE")
+        path, commit, previous, current = (entry[k] for k in ("path", "baseCommit", "previousSha256", "sha256"))
+        require(isinstance(path, str) and path not in seen and path in document["sourceHashes"] and
+                isinstance(commit, str) and re.fullmatch(r"[a-f0-9]{40}", commit) and
+                isinstance(previous, str) and re.fullmatch(r"[a-f0-9]{64}", previous) and
+                isinstance(current, str) and re.fullmatch(r"[a-f0-9]{64}", current) and previous != current and
+                isinstance(entry["reason"], str) and len(entry["reason"].strip()) >= 20, "SOURCE_REVISION_INVALID")
+        seen.add(path)
+        require(document["sourceHashes"][path] == current, "SOURCE_REVISION_CURRENT_HASH")
+        def git(*args):
+            try:
+                return subprocess.check_output(["git", *args], cwd=root, stderr=subprocess.PIPE, timeout=30)
+            except (OSError, subprocess.SubprocessError) as error:
+                raise ValueError("SOURCE_REVISION_HISTORY") from error
+        git("merge-base", "--is-ancestor", commit, "HEAD")
+        historical = git("show", commit + ":" + path)
+        prior_manifest = json.loads(git("show", commit + ":config/product-ecja-reuse.json"))
+        require(hashlib.sha256(historical).hexdigest() == previous and
+                prior_manifest["sourceHashes"].get(path) == previous, "SOURCE_REVISION_PREVIOUS_HASH")
+
 def validate(document, root=ROOT):
     require(document.get("version") == 1 and
             re.fullmatch(r"[a-f0-9]{40}", document.get("reviewBaseCommit", "")), "REVIEW_HEADER")
@@ -36,6 +63,7 @@ def validate(document, root=ROOT):
     require(isinstance(inspected, list) and len(inspected) == len(set(inspected)), "INSPECTION_PATHS")
     paths = {component["path"] for component in components.values()} | set(inspected) | {CATALOG}
     require(set(hashes) == paths and not paths.intersection(PLANNERS), "SOURCE_SET")
+    verify_source_revisions(document, root)
     sources = {}
     for path, digest in hashes.items():
         raw = source_bytes(root, path)

@@ -44,6 +44,17 @@ class ReuseAuditTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "COMPONENT_ANCHOR"):
             audit.validate(doc)
 
+    def test_source_revision_rejects_wrong_history_and_current_hash(self):
+        for key, value, reason in (
+            ("previousSha256", "f" * 64, "SOURCE_REVISION_PREVIOUS_HASH"),
+            ("sha256", "e" * 64, "SOURCE_REVISION_CURRENT_HASH"),
+            ("baseCommit", "a" * 40, "SOURCE_REVISION_HISTORY"),
+        ):
+            doc = copy.deepcopy(self.document)
+            doc["sourceRevisions"][0][key] = value
+            with self.assertRaisesRegex(ValueError, reason):
+                audit.validate(doc)
+
     def test_false_local_coverage_and_unknown_components_are_rejected(self):
         doc = copy.deepcopy(self.document)
         doc["cases"][0]["disposition"] = "local-case"
