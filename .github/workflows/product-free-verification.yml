@@ -60,6 +60,7 @@ jobs:
           node --test tests/private-render-stage.test.mjs tests/private-report-pdf.test.mjs tests/private-dashboard-boundary.test.mjs
           node --test tests/evidence-pruning.test.cjs
           node --test tests/legacy-test-plans.test.mjs tests/dashboard-fixture-identities.test.mjs
+          node --test tests/legacy-scheduler-boundary.test.mjs tests/legacy-release-readiness.test.mjs tests/legacy-handoff-inputs.test.mjs
           node scripts/check-history.mjs
           node scripts/verify-client-report.mjs
           node --test tests/client-artifact-privacy.test.mjs scripts/check-phase-b-d.integration.test.mjs
@@ -163,6 +164,7 @@ jobs:
           node --test tests/private-report-pdf.test.mjs tests/private-dashboard-boundary.test.mjs
           node --test tests/evidence-pruning.test.cjs
           node --test tests/legacy-test-plans.test.mjs tests/dashboard-fixture-identities.test.mjs
+          node --test tests/legacy-scheduler-boundary.test.mjs tests/legacy-release-readiness.test.mjs tests/legacy-handoff-inputs.test.mjs
           node scripts/check-history.mjs
           node --test tests/client-audit-stop.test.mjs tests/private-screenshot-provenance.test.mjs tests/fixture-hygiene-tls.test.mjs
           node --test tests/qa-repair-webkit.test.mjs

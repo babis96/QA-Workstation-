@@ -17,9 +17,11 @@ const server = createServer((req, res) => {
   res.setHeader('content-type', 'text/html; charset=utf-8');
   res.end('<html lang="el"><title>Shop</title><link rel="canonical" href="/"><h1>Shop</h1><input required><button>Buy</button><a href="' + destination + '">Cart</a></html>');
 });
-async function run(args) {
+async function run(args,{unscoped=false}={}) {
   const env = { ...process.env,...reportEnv };
   delete env.SITE_URL;
+  if(unscoped)for(const key of ['QA_REPORT_SITE','QA_SYNTHETIC_DEMO','QA_PRIVATE_RENDER_ROOT',
+    'QA_PRIVATE_RENDER_SCOPE_DIGEST','QA_EXPLORATORY_REPORT_ROOT','QA_PREMIUM_REPORT'])delete env[key];
   const proc = spawn(process.execPath, args, { cwd: dir, env, stdio: 'inherit' });
   return new Promise((resolve, reject) => { proc.on('error', reject); proc.on('exit', resolve); });
 }
@@ -57,7 +59,7 @@ try {
   assert.deepEqual(fs.readdirSync(path.join(dir, 'delivery.pending')).sort(), ['index.html', 'receipt.json', 'report.pdf']);
   if (process.env.QA_DEMO_EXPORT) fs.cpSync(path.join(dir, 'delivery.pending'), process.env.QA_DEMO_EXPORT, { recursive: true });
   // The unscoped legacy entrypoint must refuse to create a PDF.
-  assert.notEqual(await run([path.join(root, 'report-pdf.mjs')]), 0);
+  assert.notEqual(await run([path.join(root, 'report-pdf.mjs')],{unscoped:true}), 0);
   assert.equal(fs.existsSync(path.join(dir, 'docs/report.pdf')), false);
 } finally {
   server.close();

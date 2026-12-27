@@ -141,7 +141,7 @@
             },
             {
               "path": "dashboard/server.mjs",
-              "line": 401
+              "line": 405
             }
           ],
           "testCandidates": [
@@ -170,7 +170,7 @@
             },
             {
               "path": "dashboard/server.mjs",
-              "line": 400
+              "line": 404
             },
             {
               "path": "scripts/run-client-audit.mjs",
@@ -330,7 +330,7 @@
       }
     },
     "dashboard/server.mjs": {
-      "sha256": "507374458797366c35d20bfca914a251361a1c3d3ce4254bd6d712c26abe5192",
+      "sha256": "820a68ec07587d0b9f931695299dfc28e6d36e2b1956fd3fbb9be8896924b4ba",
       "exports": [
         "buildServerReleaseCheck"
       ],
@@ -352,7 +352,7 @@
       "links": {}
     },
     "docs/legacy-output-boundaries.md": {
-      "sha256": "25c194bc61d7b98b58d2e2823d41c507eac2eac0847fb7d0d055b93f84d85ec6",
+      "sha256": "bc7cfe0b12136d04ad06d13267dae220459b558c5e20b94232158d50305cc589",
       "exports": [],
       "links": {}
     },
@@ -1255,7 +1255,7 @@
       "links": {}
     },
     "lib/legacy-ops-runner.mjs": {
-      "sha256": "7a41afca86c93fbfbd96586de6bf9142be9222bfe08fa98a0804d6fb64a6d281",
+      "sha256": "3d7bc6492d8bad6415996deb85bc225507883836dda2b6d6306d0956785ca3eb",
       "exports": [
         "runLocalOps"
       ],
@@ -1770,7 +1770,7 @@
       }
     },
     "lib/pipeline-proof.mjs": {
-      "sha256": "24e0607f5f2189aebda81251860dbf835b432081c72b10e55c5a4e7fe9c34a27",
+      "sha256": "652f8344fcb37988c6910962da8f9183323d4c520280bf6ea0974221581027b7",
       "exports": [
         "decision",
         "digest",
@@ -2687,12 +2687,12 @@
       "links": {}
     },
     "scripts/build-client-handoff.mjs": {
-      "sha256": "28681b6d29dc4a4b9899343f0c08530e850f1a137f1b3f4c8c509d06bad7a9ad",
+      "sha256": "93c7f3817217c6f51ba7a3a213b261980d7c7bb742dbff50b4545b2e19ccb1ae",
       "exports": [],
       "links": {}
     },
     "scripts/build-evidence-report.mjs": {
-      "sha256": "4da99e7b80e715bd4490cda3900f5160209f40ca8b1cfe850b7c279339a8de35",
+      "sha256": "2dd3ec14bfb1fac0314841600dd6d3d17b58c04fffdb1bf2b262dffce64fb064",
       "exports": [],
       "links": {}
     },
@@ -2772,7 +2772,7 @@
       "links": {}
     },
     "scripts/check-pages-fixture.mjs": {
-      "sha256": "31eb88946637df41115269be620f4b730cf131f627a39fa8be0d183dfe449837",
+      "sha256": "2cba8c715c83270038f21535bd8ba1cb0f8cb17ed3e7346ccc44dfbe8f1c1c90",
       "exports": [],
       "links": {}
     },
@@ -3024,13 +3024,11 @@
       "links": {}
     },
     "scripts/run-scheduler.mjs": {
-      "sha256": "730bf1e7c7e98ea11000ca1b767807190df581b699b5dd6a3733419639c66194",
+      "sha256": "387d1482a42cdd2160e773ad827dc44faf540caca928bddb1570bf8e01f0ddb8",
       "exports": [
-        "acquireLock",
         "executeScheduledQbe",
         "listScheduledClients",
         "planScheduledRuns",
-        "releaseLock",
         "runSchedulerOnce"
       ],
       "links": {}
@@ -3074,7 +3072,7 @@
       "links": {}
     },
     "scripts/verify-release-readiness.mjs": {
-      "sha256": "c0cab9eb981c2ca7a76c39d5c464abf575438767c4217bb941fcc3524bd25d06",
+      "sha256": "208f5bfcc5cd8d21ca933c287b4139b2acce0be31d152a8f80b042eb6cc55acb",
       "exports": [],
       "links": {}
     },
@@ -3269,6 +3267,13 @@
       ],
       "links": {}
     },
+    "tests/helpers/legacy-pipeline-snapshot.mjs": {
+      "sha256": "1cb1a70f85ac7e2add1cb8f61eca556f4a4f5ffd671d44b91cb716a157068524",
+      "exports": [
+        "legacyPipelineSnapshot"
+      ],
+      "links": {}
+    },
     "tests/helpers/prepare-dashboard-fixture.mjs": {
       "sha256": "0bba6147d6542478c6b4c12d6c907925eec6e5475f0398ca45ff6b4c47778007",
       "exports": [
@@ -3295,8 +3300,23 @@
       "exports": [],
       "links": {}
     },
+    "tests/legacy-handoff-inputs.test.mjs": {
+      "sha256": "43779cb8784521c5245964b4b0001d7beaf3c75ace4651bad28e46caf3a7c8f7",
+      "exports": [],
+      "links": {}
+    },
     "tests/legacy-operations-boundary.test.mjs": {
       "sha256": "59ae492ffdb45b0baca091699a5957e7401d22a7869d6c7cddc19356808b0556",
+      "exports": [],
+      "links": {}
+    },
+    "tests/legacy-release-readiness.test.mjs": {
+      "sha256": "7c6b70e510da015f233f7817d89403001167a12ee0d39dbeb0bb13d2c50af54f",
+      "exports": [],
+      "links": {}
+    },
+    "tests/legacy-scheduler-boundary.test.mjs": {
+      "sha256": "8c12fcb023b016b42a03916e81dbcc0b4d71d47fb2bfd04e18b66a9716f6999d",
       "exports": [],
       "links": {}
     },

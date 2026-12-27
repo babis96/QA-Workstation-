@@ -384,7 +384,11 @@ const server = http.createServer((req, res) => {
     catch{return json(res,400,{error:'PLAN_REVIEW_REQUIRED'});}
   }
   const ptm=url.pathname.match(/^\/api\/clients\/([^/]+)\/portal$/);if(ptm){if(!validSlug(ptm[1]))return json(res,400,{error:'invalid_slug'});const rep=loadReport(engDir,ptm[1]);const bugs=(rep?.contract?.checks||[]).filter(c=>c.status==='FAIL'||c.status==='WARN');return json(res,200,buildPortalView(ptm[1],rep?.contract,bugs));}
-  if(url.pathname==='/api/scheduler/clients'){return json(res,200,{clients:listScheduledClients(engDir)});}
+  if(url.pathname==='/api/scheduler/clients'){
+    if(req.method!=='GET')return json(res,405,{error:'METHOD_NOT_ALLOWED'});
+    try{return json(res,200,{clients:listScheduledClients(engDir)});}
+    catch{return json(res,400,{error:'SCHEDULER_REVIEW_REQUIRED'});}
+  }
   return json(res, 404, { error: 'not_found' });
 });
 

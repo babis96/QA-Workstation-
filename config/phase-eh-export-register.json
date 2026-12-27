@@ -301,7 +301,7 @@
   },
   {
     "path": "scripts/build-client-handoff.mjs",
-    "sha256": "28681b6d29dc4a4b9899343f0c08530e850f1a137f1b3f4c8c509d06bad7a9ad",
+    "sha256": "93c7f3817217c6f51ba7a3a213b261980d7c7bb742dbff50b4545b2e19ccb1ae",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -315,7 +315,7 @@
   },
   {
     "path": "scripts/build-evidence-report.mjs",
-    "sha256": "4da99e7b80e715bd4490cda3900f5160209f40ca8b1cfe850b7c279339a8de35",
+    "sha256": "2dd3ec14bfb1fac0314841600dd6d3d17b58c04fffdb1bf2b262dffce64fb064",
     "assessment": "static",
     "signals": {
       "scope": false,
@@ -482,7 +482,7 @@
   },
   {
     "path": "scripts/check-pages-fixture.mjs",
-    "sha256": "31eb88946637df41115269be620f4b730cf131f627a39fa8be0d183dfe449837",
+    "sha256": "2cba8c715c83270038f21535bd8ba1cb0f8cb17ed3e7346ccc44dfbe8f1c1c90",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -894,15 +894,14 @@
   },
   {
     "path": "scripts/run-scheduler.mjs",
-    "sha256": "730bf1e7c7e98ea11000ca1b767807190df581b699b5dd6a3733419639c66194",
+    "sha256": "387d1482a42cdd2160e773ad827dc44faf540caca928bddb1570bf8e01f0ddb8",
     "assessment": "static",
     "signals": {
       "scope": true,
-      "privacy": false,
+      "privacy": true,
       "approval": false
     },
     "findings": [
-      "PRIVACY_REVIEW_REQUIRED",
       "APPROVAL_BINDING_UNCONFIRMED"
     ],
     "disposition": "internal-review-required"
@@ -999,7 +998,7 @@
   },
   {
     "path": "scripts/verify-release-readiness.mjs",
-    "sha256": "c0cab9eb981c2ca7a76c39d5c464abf575438767c4217bb941fcc3524bd25d06",
+    "sha256": "208f5bfcc5cd8d21ca933c287b4139b2acce0be31d152a8f80b042eb6cc55acb",
     "assessment": "static",
     "signals": {
       "scope": false,

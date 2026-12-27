@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0317",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Bind legacy handoff inputs to private reports",
+  "outcome": "Read handoff and evidence report inputs from the selected private output root.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Inspect the handoff and evidence report input paths.",
+    "Bind both readers to the private pipeline summary and readiness report.",
+    "Test collisions, symlinks and stale evidence using synthetic data."
+  ],
+  "scope": {
+    "include": [
+      "Legacy handoff and evidence report inputs."
+    ],
+    "exclude": [
+      "Main, paid services, publication, live customer execution and independent checkpoint certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/README.md",
+      "purpose": "Backlog protocol."
+    },
+    {
+      "path": "scripts/build-client-handoff.mjs",
+      "purpose": "Handoff entrypoint."
+    },
+    {
+      "path": "scripts/build-evidence-report.mjs",
+      "purpose": "Evidence report entrypoint."
+    }
+  ],
+  "outputs": [
+    "scripts/build-client-handoff.mjs",
+    "scripts/build-evidence-report.mjs",
+    "tests/legacy-handoff-inputs.test.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Handoff reads private artifacts.",
+      "check": {
+        "kind": "file_contains",
+        "path": "scripts/build-client-handoff.mjs",
+        "text": "readPrivateArtifact"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Tests cover unsafe input and output collisions.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/legacy-handoff-inputs.test.mjs",
+        "text": "collision"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798354493,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798354493,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798354798,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

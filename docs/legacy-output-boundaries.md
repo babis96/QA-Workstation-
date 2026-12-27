@@ -82,3 +82,14 @@ operator. Each plan is bound to the matching client configuration. Invalid
 records, linked files and unsafe paths are refused. Concurrent updates
 serialize under a kernel lock. The legacy dashboard endpoint refuses
 unreviewed storage and exposes no file contents on error.
+
+The legacy scheduler requires an explicitly selected private state directory
+in `QA_PRIVATE_SCHEDULER_ROOT`. It only previews plans. Concurrent runs use
+a kernel lock, and the dashboard reads only the selected tenant's state.
+Unsafe paths and mismatched tenant records are rejected.
+
+Release readiness, evidence reports and handoff read their inputs from
+`QA_PRIVATE_LEGACY_OUTPUT_ROOT`. Outputs are published exclusively inside
+that directory. A handoff binds the readiness receipt to the exact summary.
+The source revision must match a clean Git worktree. Skipped gates remain
+incomplete until their separate authorization and evidence are available.
