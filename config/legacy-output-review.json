@@ -18,10 +18,10 @@
     {
       "id": "OUT-002",
       "path": "dashboard/report-evidence.mjs",
-      "sha256": "3ecc55977c6d4d697a54836e3139a056ad8b89e9e744b46dc024b5b9980bc970",
+      "sha256": "a6ae4a218e22b03bae7a7d81e8952177edc5132d9cbe1c07d5ed62bbf894fe3d",
       "status": "bounded",
-      "behavior": "Archive destination, identity and privacy refusal.",
-      "remaining": "Other callers and report content need independent review.",
+      "behavior": "Archive destination, identity, supported summary fields and privacy refusal.",
+      "remaining": "Other callers, unstructured text, image contents and report output need independent review.",
       "test": {
         "path": "tests/dashboard-report-archive.test.mjs",
         "sha256": "8f755f3938c16ffd055f606350f10cf83521fee27a98a0bf1fc14ba4dc1a3836",
@@ -902,9 +902,9 @@
     {
       "id": "EXP-005",
       "path": "lib/private-client-reports.mjs",
-      "sha256": "62edad5f6272e3deaa1c7c2139790549b4b6485373ac0128d7082d013a158ed6",
+      "sha256": "dc0e3707df9ebcdc59f11fc3bc0b996fef374a7db0645e44f38f09b314f0379e",
       "status": "bounded",
-      "behavior": "Private report interruption and concurrency.",
+      "behavior": "Private report interruption, concurrency and summary field refusal before replacement.",
       "remaining": "Other callers and production evidence require separate review.",
       "test": {
         "path": "tests/private-client-reports.test.mjs",

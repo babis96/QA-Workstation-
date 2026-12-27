@@ -25,6 +25,27 @@
         "PDF page links reject private parameters and non-web actions",
         "malformed PDF structures fail closed"
       ]
+    },
+    {
+      "file": "tests/qbe-live-screen.test.cjs",
+      "requiredNames": [
+        "live screen separates failures and skipped steps and clears stale data",
+        "late polling cannot overwrite a newer stop result"
+      ]
+    },
+    {
+      "file": "tests/qbe-client-summary-fields.test.mjs",
+      "requiredNames": [
+        "client archives reject unknown fields at every supported nesting level",
+        "client publication rejects unknown fields before replacing a prior report",
+        "private dashboard rejects unknown fields in a completed stored report"
+      ]
+    },
+    {
+      "file": "tests/qa-pdfdetach-probe.test.mjs",
+      "requiredNames": [
+        "pdfdetach version exit 99 is accepted only with its version banner"
+      ]
     }
   ]
 }

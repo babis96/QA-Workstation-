@@ -9,6 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 IDS = {"FIX-003-05", "FIX-003-06", "FIX-003-07", "FIX-003-09"}
+SCOPED_IDS = {"FIX-003-01", "FIX-003-08"}
 HEX = re.compile(r"[a-f0-9]{64}")
 SHA = re.compile(r"[a-f0-9]{40}")
 PATH = re.compile(r"[A-Za-z0-9_./-]+")
@@ -71,10 +72,23 @@ def validate(root, document, manifest_bytes, evidence, require_commit=False):
             require(pending and changes.get(name) == actual, "PROOF_SOURCE_CHANGED " + name)
             observed_changes.add(name)
     require(observed_changes == set(changes), "PROOF_RETEST_FILES")
+    proofs = document["proofs"]
+    require(isinstance(proofs, dict) and set(proofs) in (IDS, IDS | SCOPED_IDS), "PROOF_CHECKPOINT_SET")
     manifest = json.loads(manifest_bytes)
     suites = {suite["file"]: set(suite["requiredNames"]) for suite in manifest["suites"]}
-    proofs = document["proofs"]
-    require(isinstance(proofs, dict) and set(proofs) == IDS, "PROOF_CHECKPOINT_SET")
+    if SCOPED_IDS <= set(proofs):
+        primary, independent = ci.get("scopedPrimaryReceipt", ""), ci.get("scopedIndependentReceipt", "")
+        require(HEX.fullmatch(primary) and HEX.fullmatch(independent) and int(primary, 16) > 0 and
+                int(independent, 16) > 0 and primary != independent, "PROOF_SCOPED_RECEIPTS")
+        scoped_bytes = git(root, "show", ci["sourceTree"] + ":config/product-scoped-gates.json")
+        require(ci.get("scopedManifestSha256") == sha(scoped_bytes), "PROOF_SCOPED_MANIFEST")
+        scoped = json.loads(scoped_bytes)
+        current = json.loads((root / "config/product-scoped-gates.json").read_bytes())
+        current_suites = {s["file"]: set(s["requiredNames"]) for s in current["suites"]}
+        for suite in scoped["suites"]:
+            path, names = suite["file"], set(suite["requiredNames"])
+            require(path in current_suites and names <= current_suites[path], "PROOF_SCOPED_GATE_REMOVED")
+            suites.setdefault(path, set()).update(names)
     for key, proof in proofs.items():
         require(isinstance(proof.get("evidence"), str) and
                 re.fullmatch(r"certifications/PRODUCT-INCREMENT-\d{3}\.md", proof["evidence"]) and

@@ -1,6 +1,7 @@
 import {readPrivateJson} from '../lib/private-record-store.mjs';
 import {privateArtifactDirectory,readPrivateArtifact} from '../lib/private-artifact-files.mjs';
 import {assertClientArtifactValues,assertClientArtifactText} from '../lib/client-artifact-privacy.mjs';
+import {assertClientSummaryFields} from '../lib/client-summary-fields.mjs';
 import { inspectExportPrivacy } from './privacy-guard.mjs';
 import {reconcile} from './report-evidence.mjs';
 import fs from 'node:fs';
@@ -35,7 +36,8 @@ export function loadReport(base, slug, {privateOnly=false}={}) {
     const raw=privateOnly?privateRead(summaryFile):state?readPrivateJson(path.resolve(summaryFile),16000000):read(summaryFile);
     // A privately stored file can still contain unsafe content. Review the
     // decoded values again before exposing it through the dashboard.
-    if(privateOnly){assertClientArtifactValues(cfg);assertClientArtifactValues(raw);}
+    if(privateOnly){assertClientArtifactValues(cfg);assertClientArtifactValues(raw);
+      if(state)assertClientSummaryFields(raw);}
     if(state&&raw.runId!==state.runId)return null;
     const clientName = raw.client?.name ?? raw.client ?? raw.clientName;
     const baseUrl = raw.baseUrl ?? raw.client?.url;

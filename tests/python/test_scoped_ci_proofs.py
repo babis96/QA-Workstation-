@@ -6,7 +6,7 @@ import subprocess
 import tempfile
 import unittest
 
-from scripts.audit_scoped_ci_proofs import IDS, validate
+from scripts.audit_scoped_ci_proofs import IDS, SCOPED_IDS, validate
 
 
 class ScopedCiProofTests(unittest.TestCase):
@@ -93,6 +93,31 @@ class ScopedCiProofTests(unittest.TestCase):
         self.evidence["verified"].clear()
         with self.assertRaisesRegex(ValueError, "PROOF_REGISTER"):
             self.check()
+
+    def test_scoped_gates_require_pinned_manifest_and_distinct_receipts(self):
+        manifest = self.root / "config/product-scoped-gates.json"
+        manifest.parent.mkdir()
+        raw = json.dumps({"suites": [{"file": "tests/example.test.mjs",
+                                      "requiredNames": ["fixture check"]}]}).encode()
+        manifest.write_bytes(raw)
+        self.git("add", ".")
+        self.git("commit", "-qm", "pin scoped gates")
+        doc = copy.deepcopy(self.doc)
+        doc["ci"].update(sourceCommit=self.git("rev-parse", "HEAD"),
+                         sourceTree=self.git("rev-parse", "HEAD^{tree}"),
+                         scopedManifestSha256=hashlib.sha256(raw).hexdigest(),
+                         scopedPrimaryReceipt="c" * 64, scopedIndependentReceipt="d" * 64)
+        for key in SCOPED_IDS:
+            doc["proofs"][key] = copy.deepcopy(next(iter(doc["proofs"].values())))
+            self.evidence["verified"][key] = "certifications/PRODUCT-INCREMENT-001.md"
+        self.assertEqual(self.check(doc)["checkpoints"], 6)
+        bad = copy.deepcopy(doc)
+        bad["ci"]["scopedIndependentReceipt"] = bad["ci"]["scopedPrimaryReceipt"]
+        with self.assertRaisesRegex(ValueError, "PROOF_SCOPED_RECEIPTS"):
+            self.check(bad)
+        manifest.write_text(json.dumps({"suites": []}))
+        with self.assertRaisesRegex(ValueError, "PROOF_SCOPED_GATE_REMOVED"):
+            self.check(doc)
 
 
 if __name__ == "__main__":

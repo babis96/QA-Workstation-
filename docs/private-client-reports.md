@@ -15,3 +15,16 @@ remain available in the private runs directory.
 
 The report command prints a verdict only. Existing directories with unsafe
 permissions or symlinks require operator review.
+
+## Summary field review
+
+Client report summaries use a closed list of supported fields at the top
+level and within rows, monetary evidence, retest history and visual metadata.
+Publication and archival reject unknown fields before replacing prior data.
+The private dashboard checks completed summaries again before displaying them.
+The existing value scanner still checks the contents of supported fields.
+
+This is a structural check. Unstructured text and images can contain information
+that automated scanning cannot recognize. Review remains necessary before a
+client receives a report. Adding a new summary field requires reviewing its
+contents and updating the field list and tests.
