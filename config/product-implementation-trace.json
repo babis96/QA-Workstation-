@@ -45,7 +45,7 @@
       "links": {}
     },
     "config/product-executed-test-evidence.json": {
-      "sha256": "989d78a1d895880e09ce18ef7ce70ded337138dd88327d49bf37ad5ba150a12d",
+      "sha256": "a4094fae8fc9120718a8a9879b93d746d176670f74a1a757c02aeb3b245232fa",
       "exports": [],
       "links": {}
     },
@@ -273,7 +273,13 @@
               "line": 79
             }
           ],
-          "testCandidates": []
+          "testCandidates": [
+            {
+              "path": "tests/dashboard-private-reports.test.mjs",
+              "line": 52,
+              "name": "dashboard never renders legacy incomplete or public client reports"
+            }
+          ]
         },
         "loadReport": {
           "callerCandidates": [
@@ -331,7 +337,7 @@
           "testCandidates": [
             {
               "path": "tests/dashboard-private-reports.test.mjs",
-              "line": 49,
+              "line": 58,
               "name": "dashboard never renders legacy incomplete or public client reports"
             }
           ]
@@ -442,7 +448,7 @@
           "callerCandidates": [
             {
               "path": "scripts/discover-site.mjs",
-              "line": 181
+              "line": 171
             }
           ],
           "testCandidates": []
@@ -477,7 +483,7 @@
           "callerCandidates": [
             {
               "path": "scripts/discover-site.mjs",
-              "line": 150
+              "line": 140
             }
           ],
           "testCandidates": [
@@ -500,7 +506,7 @@
             },
             {
               "path": "scripts/discover-site.mjs",
-              "line": 122
+              "line": 112
             }
           ],
           "testCandidates": []
@@ -531,7 +537,7 @@
             },
             {
               "path": "scripts/discover-site.mjs",
-              "line": 122
+              "line": 112
             }
           ],
           "testCandidates": [
@@ -550,7 +556,7 @@
             },
             {
               "path": "scripts/discover-site.mjs",
-              "line": 143
+              "line": 133
             }
           ],
           "testCandidates": []
@@ -563,7 +569,7 @@
             },
             {
               "path": "scripts/discover-site.mjs",
-              "line": 144
+              "line": 134
             }
           ],
           "testCandidates": [
@@ -734,7 +740,7 @@
           "callerCandidates": [
             {
               "path": "scripts/discover-site.mjs",
-              "line": 203
+              "line": 193
             }
           ],
           "testCandidates": []
@@ -751,7 +757,7 @@
           "callerCandidates": [
             {
               "path": "scripts/discover-site.mjs",
-              "line": 156
+              "line": 146
             }
           ],
           "testCandidates": []
@@ -784,7 +790,7 @@
           "callerCandidates": [
             {
               "path": "scripts/discover-site.mjs",
-              "line": 176
+              "line": 166
             }
           ],
           "testCandidates": []
@@ -929,7 +935,7 @@
             },
             {
               "path": "scripts/discover-site.mjs",
-              "line": 188
+              "line": 178
             }
           ],
           "testCandidates": []
@@ -2354,7 +2360,7 @@
             },
             {
               "path": "scripts/discover-site.mjs",
-              "line": 98
+              "line": 88
             }
           ],
           "testCandidates": [
@@ -3041,7 +3047,7 @@
       "links": {}
     },
     "scripts/check-p0-browser.mjs": {
-      "sha256": "739d7abb77eccc5758476ce934bb976e9d408eca0617e2aa127c21bd17ca41e8",
+      "sha256": "3250f338fdceb1fc36b55e25ad3d46b8b7d5abc4377d54a54b6903b027cf880c",
       "exports": [],
       "links": {}
     },
@@ -3128,7 +3134,7 @@
       "links": {}
     },
     "scripts/discover-site.mjs": {
-      "sha256": "e4a12c90a1f8221796ce38049e890df929f088d3edad0f9d5de5b93ffffb0af8",
+      "sha256": "ac4e9060954d571af91fc8b23410fdf98d2a75c74cd22ac419bee341364668f5",
       "exports": [],
       "links": {}
     },
@@ -3396,7 +3402,7 @@
       "links": {}
     },
     "tests/dashboard-private-reports.test.mjs": {
-      "sha256": "50e2f01a67da100259b30450a436bd639b401338264439d51efbe3bd3fe23197",
+      "sha256": "436cd6bf1e30ebd628a1b02c4ec1264b9b15590f79d28e431150f117b00edba3",
       "exports": [],
       "links": {}
     },

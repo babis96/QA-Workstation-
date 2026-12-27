@@ -35,7 +35,7 @@ try {
   fs.mkdirSync(dir,{mode:0o700});
   const config=path.join(dir,'client-config.json');
   fs.writeFileSync(config,JSON.stringify({name:'Alpha Fixture',slug,baseUrl,
-    hasApprovedPlan:true,plannedTotal:2,requiredIds:["CATALOG","VISUAL"],apiChecks:[{name:'CATALOG',method:'GET',path:'/',expectedStatus:200}]}));
+    hasApprovedPlan:true,plannedTotal:2,requiredIds:["CATALOG","VISUAL"],apiChecks:[{name:'CATALOG',method:'GET',path:'/',expectedStatus:200}]}),{mode:0o600});
   const run=script=>promisify(execFile)(process.execPath,['scripts/'+script+'.mjs',config],{timeout:60000});
   const capture=()=>run('init-visual-baseline').catch(e=>{if(e.code===2&&e.stdout.includes('REFERENCE_ONLY'))return e;throw e;});
   assert.match((await capture()).stdout,/REFERENCE_ONLY/);

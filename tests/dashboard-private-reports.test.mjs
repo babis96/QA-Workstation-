@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {randomUUID} from 'node:crypto';
 import {createDashboardDraft,readDashboardClientConfig} from '../lib/dashboard-client-records.mjs';
-import {loadReport,renderPrivateReport} from '../dashboard/report-view.mjs';
+import {digest,loadReport,renderPrivateReport} from '../dashboard/report-view.mjs';
 
 test('dashboard rejects shared and Git storage before creating client records',t=>{
  const root=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'qa-dashboard-storage-'));
@@ -45,6 +45,15 @@ test('dashboard never renders legacy incomplete or public client reports',{timeo
   assert.equal((await get('/report?slug=alpha')).status,200);
   const postExport=()=>fetch(origin+'/api/clients/alpha/export',{method:'POST',headers:{origin}});
   assert.equal((await postExport()).status,200);
+  const image=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=','base64');
+  const visual=path.join(dir,'visual-baseline');
+  fs.mkdirSync(visual,{mode:0o700});
+  fs.writeFileSync(path.join(visual,'desktop-home.png'),image,{mode:0o600});
+  save(summary,{...clean,referenceHash:digest(image)});
+  const visualResponse=await get('/report?slug=alpha');
+  assert.equal(visualResponse.status,200);
+  assert.match(await visualResponse.text(),/data:image\/png;base64,/);
+  save(summary,clean);
   const report=loadReport(base,'alpha',{privateOnly:true});
   assert.throws(()=>renderPrivateReport({...report,context:{scope:'contact alice@private.invalid'}}),/PRIVACY_REVIEW_REQUIRED/);
   save(summary,{...clean,context:{scope:'contact alice@private.invalid'}});

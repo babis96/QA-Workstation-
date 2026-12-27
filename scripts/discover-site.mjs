@@ -8,20 +8,26 @@ import {observeCapabilities,browseSelectors} from '../lib/competitive-adapters.m
 import {detectPlatform, discoveryGraph, planTests} from '../lib/competitive-discovery.mjs';
 import {collectFixtureFindings} from '../lib/qbe-fixture-findings.mjs';
 import { assertFixtureTarget, installFixtureBrowserGuard } from '../lib/qbe-execution-gateway.mjs';
+import {assertClientArtifactValues} from '../lib/client-artifact-privacy.mjs';
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
 import path from 'node:path';
 
 // Ανακαλύπτει τα selectors ενός eShop χωρίς να πατήσει «αγορά» και χωρίς να αλλάξει κάτι στο site (μόνο ανάγνωση).
-// Για πραγματικό site χρησιμοποιείται ΜΟΝΟ μέσα σε ανάθεση (ιδιωτικό repo ή τοπικά), με καταγεγραμμένη συναίνεση:
-//   node scripts/discover-site.mjs https://staging.shop.gr --engagement clients/shop-01-staging
-// Γεμίζει μόνο τα πεδία που είναι ακόμα TODO στο clients/<ανάθεση>/sites.json (search, product, add, cart, checkout).
-// Χωρίς --engagement δουλεύει μόνο σε loopback (δοκιμαστικό fixture) και τυπώνει το αποτέλεσμα, χωρίς να γράφει αρχεία.
+// Discovery is limited to loopback fixtures. Candidates are recorded for
+// review by the scoped onboarding workflow. Repository-relative writes are blocked.
 const { chromium } = createRequire(import.meta.url)('@playwright/test');
 const [, , urlArg, ...flags] = process.argv;
 const flag = n => { const i = flags.indexOf('--' + n); return i >= 0 ? flags[i + 1] : undefined; };
 const die = (m, c = 2) => { console.error(m); process.exit(c); };
-if (!urlArg) die('Χρήση: node scripts/discover-site.mjs https://site.gr --engagement clients/<πελάτης>-<περιβάλλον> [--journey <id>]');
+const printDiscovery=(value,pretty=false)=>{
+  assertClientArtifactValues(value);
+  console.log(JSON.stringify(value,null,pretty?2:undefined));
+};
+// The legacy mode wrote into a repository-relative client file.
+// Onboarding now stores candidates for review in the scoped private store.
+if(flags.includes('--engagement'))die('QBE_LEGACY_ENGAGEMENT_WRITE_BLOCKED');
+if (!urlArg) die('Usage: node scripts/discover-site.mjs http://127.0.0.1:PORT/ [--qbe-json]');
 let start;
 try { start = new URL(urlArg); } catch { die('Μη έγκυρο URL: ' + urlArg); }
 if (!/^https?:$/.test(start.protocol) || start.username || start.password) die('Επιτρέπονται μόνο http/https χωρίς στοιχεία σύνδεσης');
@@ -32,23 +38,7 @@ if(flags.includes('--execute-journey')&&(executeJourney!=='browse'||!flags.inclu
 if(executeJourney&&(start.pathname!=='/'||start.search||start.hash))throw Error('QBE_JOURNEY_TARGET_BLOCKED');
 const loopback = ['localhost', '127.0.0.1', '[::1]'].includes(start.hostname);
 
-// Έλεγχοι ανάθεσης: ιδιωτικός φάκελος, ίδιο origin, καταγεγραμμένη συναίνεση.
-let engagement = null;
-const engArg = flag('engagement');
-if (engArg) {
-  const root = path.resolve('clients'), dir = path.resolve(engArg);
-  if (!dir.startsWith(root + path.sep)) die('Το --engagement πρέπει να είναι φάκελος μέσα στο clients/ (ιδιωτικός, εκτός git).');
-  const read = f => { try { return JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); } catch { return die('Δεν διαβάζεται το ' + path.join(engArg, f)); } };
-  const cfg = read('sites.json'), pilot = read('pilot.json');
-  if (pilot.consent?.customerConsented !== true || pilot.consent?.privateStaging !== true)
-    die('Δεν έχει καταγραφεί συναίνεση πελάτη και ιδιωτικό staging στο pilot.json: δεν γίνεται ανακάλυψη.');
-  const site = cfg.sites?.[0];
-  if (!site || cfg.sites.length !== 1) die('Το sites.json της ανάθεσης πρέπει να έχει ένα site.');
-  if (new URL(site.baseURL).origin !== origin) die('Το URL δεν ταιριάζει με το baseURL της ανάθεσης (' + site.baseURL + ').');
-  const journey = site.checkoutScope?.journeys?.find(j => !flag('journey') || j.id === flag('journey'));
-  if (!journey?.selectors) die('Δεν βρέθηκε διαδρομή με selectors στο checkoutScope.');
-  engagement = { file: path.join(dir, 'sites.json'), cfg, journey };
-} else if (!loopback) die('Για πραγματικό site χρησιμοποίησε --engagement clients/<πελάτης>-<περιβάλλον> (απαιτείται συναίνεση στο pilot.json).');
+if (!loopback) die('QBE_EXTERNAL_EXECUTION_BLOCKED');
 
 const SEARCH = ['input[type=search]', '[role=search] input', 'input[name=q]', 'input[name=s]', 'input[name=search]', 'input[name=query]',
   "input[placeholder*='search' i]", "input[placeholder*='αναζήτηση' i]"];
@@ -200,7 +190,7 @@ try {
       }
     }
     const journeyExecution=executeJourney==='browse'?{id:'QCA-JOURNEY-BROWSE',mode:'read-only-observation',checks:['search','filters','product'].map(id=>({id,status:snapshots.some(s=>s.capabilities.includes(id))?'observed':'not-observed'})),functionalAssertions:functionalChecks!==null,functionalChecks}:null;
-    console.log(JSON.stringify({kind:'competitive-discovery-v1',platform:detectPlatform(snapshots.flatMap(s=>s.signals)),graph,plan,journeys:buildJourneys(plan),journeyExecution,pagesAttempted:attempted.size,adapters:snapshots.map(({url,adapter,selectors})=>({url,adapter,selectors}))}));
+    printDiscovery({kind:'competitive-discovery-v1',platform:detectPlatform(snapshots.flatMap(s=>s.signals)),graph,plan,journeys:buildJourneys(plan),journeyExecution,pagesAttempted:attempted.size,adapters:snapshots.map(({url,adapter,selectors})=>({url,adapter,selectors}))});
     return 0;
   }
   const platform = await page.evaluate(() => {
@@ -261,22 +251,14 @@ try {
 
   const found = Object.keys(cfg);
   if(flags.includes('--qbe-json')){
-    console.log(JSON.stringify({kind:'qbe-selector-discovery-v1',selectors:Object.fromEntries(found.map(k=>[k,{selector:cfg[k],source:'discover-site.mjs',verification:'candidate_requires_review'}])),missing:['search','product','add','cart','checkout'].filter(k=>!cfg[k])}));
+    printDiscovery({kind:'qbe-selector-discovery-v1',selectors:Object.fromEntries(found.map(k=>[k,{selector:cfg[k],source:'discover-site.mjs',verification:'candidate_requires_review'}])),missing:['search','product','add','cart','checkout'].filter(k=>!cfg[k])});
     return cfg.product ? 0 : 1;
   }
-  console.log(JSON.stringify(cfg, null, 2));
+  printDiscovery(cfg,true);
   for (const n of notes) console.log('• ' + n);
   for (const k of ['search', 'product', 'add', 'cart', 'checkout']) if (!cfg[k]) console.log('• Δεν βρέθηκε: ' + k + ' (συμπλήρωσέ το χειροκίνητα)');
 
-  if (engagement) {
-    const sel = engagement.journey.selectors, filled = [];
-    for (const k of found) if (sel[k] === 'TODO') { sel[k] = cfg[k]; filled.push(k); }
-    fs.writeFileSync(engagement.file, JSON.stringify(engagement.cfg, null, 2) + '\n', { mode: 0o600 });
-    const left = Object.keys(sel).filter(k => sel[k] === 'TODO');
-    console.log('✓ Γράφτηκαν στο ' + path.relative(process.cwd(), engagement.file) + ': ' + (filled.join(', ') || 'τίποτα νέο'));
-    console.log(left.length ? '• Παραμένουν TODO (θέλουν ανθρώπινη επιβεβαίωση): ' + left.join(', ') : '• Δεν έμεινε TODO στους selectors.');
-    console.log('Επόμενο: npm run preflight -- ' + path.relative(process.cwd(), path.dirname(engagement.file)) + ' --online');
-  }
+
   return cfg.product ? 0 : 1;
 } finally { await browser.close(); }
 }});

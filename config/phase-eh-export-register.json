@@ -452,7 +452,7 @@
   },
   {
     "path": "scripts/check-p0-browser.mjs",
-    "sha256": "739d7abb77eccc5758476ce934bb976e9d408eca0617e2aa127c21bd17ca41e8",
+    "sha256": "3250f338fdceb1fc36b55e25ad3d46b8b7d5abc4377d54a54b6903b027cf880c",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -632,20 +632,6 @@
   {
     "path": "scripts/competitive-financial-runner.mjs",
     "sha256": "c9102f3502fcc1f1fa3a74689c6e8586e38bbaf8c571e708a1354c31528d92d1",
-    "assessment": "static",
-    "signals": {
-      "scope": true,
-      "privacy": true,
-      "approval": false
-    },
-    "findings": [
-      "APPROVAL_BINDING_UNCONFIRMED"
-    ],
-    "disposition": "internal-review-required"
-  },
-  {
-    "path": "scripts/discover-site.mjs",
-    "sha256": "e4a12c90a1f8221796ce38049e890df929f088d3edad0f9d5de5b93ffffb0af8",
     "assessment": "static",
     "signals": {
       "scope": true,

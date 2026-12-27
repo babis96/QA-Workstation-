@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0328",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Close legacy discovery writes and repair private browser fixture",
+  "outcome": "Prevent discovery from writing client settings into the repository and keep the browser report fixture private.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Reject legacy engagement writes before browser launch.",
+    "Review discovery output values before printing.",
+    "Create the browser report fixture with private file permissions and verify both CI stages."
+  ],
+  "scope": {
+    "include": [
+      "Discovery output and private browser fixture."
+    ],
+    "exclude": [
+      "Main, paid services, publication, live customer execution and independent checkpoint certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/README.md",
+      "purpose": "Discovery and private browser fixture."
+    },
+    {
+      "path": "scripts/discover-site.mjs",
+      "purpose": "Discovery and private browser fixture."
+    },
+    {
+      "path": "scripts/check-p0-browser.mjs",
+      "purpose": "Discovery and private browser fixture."
+    },
+    {
+      "path": "tests/qbe-discovery-wiring.test.mjs",
+      "purpose": "Discovery and private browser fixture."
+    }
+  ],
+  "outputs": [
+    "scripts/discover-site.mjs",
+    "scripts/check-p0-browser.mjs",
+    "tests/qbe-discovery-wiring.test.mjs",
+    ".github/workflows/product-free-verification.yml"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Legacy engagement writes are blocked before navigation.",
+      "check": {
+        "kind": "file_contains",
+        "path": "scripts/discover-site.mjs",
+        "text": "QBE_LEGACY_ENGAGEMENT_WRITE_BLOCKED"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "The private browser fixture uses owner-only file permissions.",
+      "check": {
+        "kind": "file_contains",
+        "path": "scripts/check-p0-browser.mjs",
+        "text": "mode:0o600"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798357361,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798357362,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798357362,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}
