@@ -43,7 +43,7 @@
     "tests/accessibility.spec.ts": "dfb5cfece8b9d7ce45f80719116ef374e914e16c2f5765bf55a591f98d8f72f0",
     "tests/checkout-contract.ts": "efaa7e7d04c06f96ad1c067428b6e0518e5a6276de6d25f15387da43cf2cfa2b",
     "tests/checkout.spec.ts": "342d72c5e3775d8aa42ab0ccedb57368502ab1795ad9cad7820ac9ff817fac55",
-    "tests/journey-a11y.spec.ts": "05d00d791b9b01253442ad6f0f628386df9364269deee336e4a04a35817407cc",
+    "tests/journey-a11y.spec.ts": "5247e297d7a0a7a48a4ae0e42d51ee5b827b730ab04b4ce21660d6788465dbcc",
     "tests/pages.spec.ts": "d67c1df61af19b9dfe994b6f3164176d8011524d4de18d2f1b3d4efbe98ca8b4",
     "tests/performance.spec.ts": "8ca3e68a0937f6c6fa6223275362d222ea9a33b71758c259b57c2eb09c8fd6bc",
     "tests/responsive.spec.ts": "eb8c19affb604847d18039094c2bcb54cd4be478c698837d0de6f22a91c753b5",
@@ -163,7 +163,7 @@
     },
     "keyboard": {
       "path": "tests/journey-a11y.spec.ts",
-      "line": 90,
+      "line": 91,
       "anchor": "παγίδα πληκτρολογίου (το Tab δεν προχωρά)",
       "role": "test-only"
     },
@@ -229,7 +229,7 @@
     },
     "validation": {
       "path": "tests/journey-a11y.spec.ts",
-      "line": 105,
+      "line": 106,
       "anchor": "A11Y-FOCUS-ERROR",
       "role": "test-only"
     },
@@ -1519,6 +1519,13 @@
       "previousSha256": "401cdc483331aa0052c152be27857f21ed20b220e4fa0a64470b651d66d7f52c",
       "sha256": "60efd6f774f3f25f701f8ee1434f1338ce7fc7a31f45ec9548082248e60757ce",
       "reason": "Preserve safe URL spelling in finding identities while stripping sensitive URL components."
+    },
+    {
+      "path": "tests/journey-a11y.spec.ts",
+      "baseCommit": "0fb64a0298e51e58bddbb226530a42053e384553",
+      "previousSha256": "05d00d791b9b01253442ad6f0f628386df9364269deee336e4a04a35817407cc",
+      "sha256": "5247e297d7a0a7a48a4ae0e42d51ee5b827b730ab04b4ce21660d6788465dbcc",
+      "reason": "Wait for the checkout document and visible form after real navigation before evaluating accessibility and keyboard checks."
     }
   ]
 }
