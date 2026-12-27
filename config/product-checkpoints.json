@@ -18,7 +18,7 @@
       "description": "Σύγκρινε branches και παλιές πιστοποιήσεις με την παρούσα έκδοση. Για κάθε αρχικό ID συμπλήρωσε σύμβολο, ενεργό σημείο κλήσης και test.",
       "status": "PARTIAL",
       "evidence": "certifications/PRODUCT-INCREMENT-073.md",
-      "remaining": "The 200-row register records static symbol and caller candidates. A verified CI receipt can bind 60 local test references to 58 original requirements. Remaining IDs and full semantic acceptance, including human review, remain unverified."
+      "remaining": "The 200-row register records static symbol and caller candidates. A verified CI receipt can bind 64 local test references to 62 original requirements. Remaining IDs and full semantic acceptance, including human review, remain unverified."
     },
     {
       "id": "FIX-001-03",
@@ -73,8 +73,8 @@
       "id": "FIX-002-05",
       "description": "T119 — Έλεγξε χωριστά traces, screenshots, logs, clipboard, προσωρινά αρχεία και τελικό PDF. Μπλόκαρε μη ελεγμένες εξόδους.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-075.md",
-      "remaining": "Private client reports, visual captures and comparison ledgers now use scoped private storage and kernel writer locks. Incomplete visual captures are hidden. Other active export routes still require output-level tests or explicit denial."
+      "evidence": "tests/dashboard-private-reports.test.mjs",
+      "remaining": "Private client reports, dashboard and hub previews, visual captures and comparison ledgers require scoped private storage. Incomplete reports are hidden. Other active export routes still require output-level tests or explicit denial."
     },
     {
       "id": "FIX-002-06",
@@ -409,8 +409,8 @@
       "id": "FIX-007-04",
       "description": "**E-04** — Στατική απογραφή και hashes. **Κλείσιμο** — Κλείσε με δοκιμή ή τεκμηριωμένη εξαίρεση κάθε διαδρομή Γ. Η ενημέρωση hash μόνη της δεν αρκεί.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-075.md",
-      "remaining": "The static inventory checks direct and delegated writers for 69 candidates. Private client reports, visual captures and comparison ledgers join previously guarded outputs. Remaining routes need output-level tests or explicit denial."
+      "evidence": "config/phase-eh-export-register.json",
+      "remaining": "The static inventory checks direct and delegated writers for 70 candidates. Private client reports, hub and dashboard access, visual captures and comparison ledgers have local boundary tests. Remaining routes need output-level tests or explicit denial."
     },
     {
       "id": "FIX-007-05",
@@ -634,7 +634,7 @@
       "description": "Επανέλεγξε ανεξάρτητα κάθε αρχικό ID, κάθε γραμμή καταλόγου και κάθε ενεργή έξοδο. Κανένα υποχρεωτικό skip ως επιτυχία.",
       "status": "PARTIAL",
       "evidence": "certifications/PRODUCT-INCREMENT-073.md",
-      "remaining": "The independent audit checks all 200 requirement records, 121 catalog rows, 92 checkpoints and the static export inventory. It checks 60 local test bindings for 58 original IDs against the independently verified receipt. Full per-ID acceptance and output verification or explicit denial for all active routes remain outstanding."
+      "remaining": "The independent audit checks all 200 requirement records, 121 catalog rows, 92 checkpoints and the static export inventory. It checks 64 local test bindings for 62 original IDs against the independently verified receipt. Full per-ID acceptance and output verification or explicit denial for all active routes remain outstanding."
     },
     {
       "id": "FIX-008-04",

@@ -45,7 +45,7 @@
       "links": {}
     },
     "config/product-executed-test-evidence.json": {
-      "sha256": "247cbc92e3e0d575f39387fc51ecc405f08a0865f0fcfa8ec233dfb9f7abaa32",
+      "sha256": "989d78a1d895880e09ce18ef7ce70ded337138dd88327d49bf37ad5ba150a12d",
       "exports": [],
       "links": {}
     },
@@ -112,7 +112,7 @@
             },
             {
               "path": "tests/result-model-rendering.test.mjs",
-              "line": 111,
+              "line": 112,
               "name": "bilingual case details preserve source profile and attempt identities"
             }
           ]
@@ -137,11 +137,11 @@
             },
             {
               "path": "dashboard/report-view.mjs",
-              "line": 51
+              "line": 59
             },
             {
               "path": "dashboard/server.mjs",
-              "line": 405
+              "line": 416
             }
           ],
           "testCandidates": [
@@ -166,11 +166,11 @@
           "callerCandidates": [
             {
               "path": "dashboard/report-view.mjs",
-              "line": 37
+              "line": 45
             },
             {
               "path": "dashboard/server.mjs",
-              "line": 404
+              "line": 415
             },
             {
               "path": "scripts/run-client-audit.mjs",
@@ -187,19 +187,19 @@
           "callerCandidates": [
             {
               "path": "dashboard/report-view.mjs",
-              "line": 14
+              "line": 15
             },
             {
               "path": "dashboard/server.mjs",
-              "line": 39
+              "line": 44
             },
             {
               "path": "dashboard/server.mjs",
-              "line": 121
+              "line": 133
             },
             {
               "path": "dashboard/server.mjs",
-              "line": 142
+              "line": 153
             }
           ],
           "testCandidates": []
@@ -246,7 +246,7 @@
       }
     },
     "dashboard/report-view.mjs": {
-      "sha256": "503e4a97ec3a7da811ce9184d029485b608814e48b995f296dacff6594d8af72",
+      "sha256": "8085994065a5dfdc80adac0142fed713caf3f02bb0894c808e90ed8c789acc08",
       "exports": [
         "digest",
         "loadReport",
@@ -278,22 +278,27 @@
           "callerCandidates": [
             {
               "path": "dashboard/server.mjs",
-              "line": 44
+              "line": 40
             },
             {
-              "path": "dashboard/server.mjs",
-              "line": 100
+              "path": "scripts/check-report-excellence.mjs",
+              "line": 19
             },
             {
-              "path": "dashboard/server.mjs",
-              "line": 244
+              "path": "scripts/check-report-excellence.mjs",
+              "line": 58
             },
             {
-              "path": "dashboard/server.mjs",
-              "line": 256
+              "path": "scripts/qa-hub.mjs",
+              "line": 99
             }
           ],
           "testCandidates": [
+            {
+              "path": "tests/dashboard-private-reports.test.mjs",
+              "line": 40,
+              "name": "dashboard never renders legacy incomplete or public client reports"
+            },
             {
               "path": "tests/private-client-reports.test.mjs",
               "line": 32,
@@ -303,6 +308,11 @@
               "path": "tests/private-client-reports.test.mjs",
               "line": 78,
               "name": "late publication is rejected and interrupted replacement retains a private recovery copy"
+            },
+            {
+              "path": "tests/qa-hub-private.test.mjs",
+              "line": 74,
+              "name": "hub confines drafts, reports and previews to private storage"
             }
           ]
         },
@@ -310,11 +320,11 @@
           "callerCandidates": [
             {
               "path": "dashboard/server.mjs",
-              "line": 102
+              "line": 114
             },
             {
               "path": "dashboard/server.mjs",
-              "line": 282
+              "line": 293
             },
             {
               "path": "scripts/check-report-excellence.mjs",
@@ -322,7 +332,7 @@
             },
             {
               "path": "scripts/qa-hub.mjs",
-              "line": 92
+              "line": 101
             }
           ],
           "testCandidates": []
@@ -330,7 +340,7 @@
       }
     },
     "dashboard/server.mjs": {
-      "sha256": "820a68ec07587d0b9f931695299dfc28e6d36e2b1956fd3fbb9be8896924b4ba",
+      "sha256": "675f709792304dbaffb1d6fc41bd33a202cbc64fa3dcd2feaee53360b4537af1",
       "exports": [
         "buildServerReleaseCheck"
       ],
@@ -352,7 +362,7 @@
       "links": {}
     },
     "docs/legacy-output-boundaries.md": {
-      "sha256": "ec941da4fba9704f5cb87e9b97a252f6dfe572b1c1ec34ee5281242f574d4d65",
+      "sha256": "06f5842267d9b48ef4b6500c49fe14da16f94a17cbc0c388565f6b5f9b4b2e27",
       "exports": [],
       "links": {}
     },
@@ -679,7 +689,7 @@
           "callerCandidates": [
             {
               "path": "dashboard/server.mjs",
-              "line": 201
+              "line": 212
             },
             {
               "path": "tests/competitive-exploratory-handoff.spec.mjs",
@@ -818,7 +828,7 @@
             },
             {
               "path": "dashboard/server.mjs",
-              "line": 154
+              "line": 165
             }
           ],
           "testCandidates": []
@@ -840,7 +850,7 @@
             },
             {
               "path": "dashboard/server.mjs",
-              "line": 154
+              "line": 165
             }
           ],
           "testCandidates": []
@@ -919,10 +929,11 @@
       "links": {}
     },
     "lib/dashboard-client-records.mjs": {
-      "sha256": "47d5020e796d2c0cf5f90ec574898b326312fb8ef0affceee69e114a950cfb72",
+      "sha256": "ec3d341e524979ff3f961254ed0e83803f9da9b7997d3d8bad9c596248d1b926",
       "exports": [
         "createDashboardDraft",
         "dashboardManifest",
+        "readDashboardClientConfig",
         "readDashboardHistory",
         "readDashboardPlan",
         "saveDashboardPlan"
@@ -964,7 +975,7 @@
       "links": {}
     },
     "lib/executed_test_evidence.py": {
-      "sha256": "c4ec294d46ba49e66ef1d79f5e696111b4aca3d0278bc3d4ad29d45e4ccb3cc2",
+      "sha256": "0d9784376e312aa9110efcaec8fdeb5b86c9b65ad0bc025b261f272dec85ed4e",
       "exports": [],
       "links": {}
     },
@@ -1120,6 +1131,49 @@
         }
       }
     },
+    "lib/fixture-result-model.cjs": {
+      "sha256": "d1d21f5bcc2d65f8539868578ea3d2c73d43b82da45789fa4ec01fc48a737079",
+      "exports": [
+        "browserResultStatus",
+        "fixtureResultModel"
+      ],
+      "links": {
+        "browserResultStatus": {
+          "callerCandidates": [
+            {
+              "path": "lib/phase-eh-service.mjs",
+              "line": 422
+            }
+          ],
+          "testCandidates": []
+        },
+        "fixtureResultModel": {
+          "callerCandidates": [
+            {
+              "path": "lib/phase-eh-service.mjs",
+              "line": 351
+            }
+          ],
+          "testCandidates": [
+            {
+              "path": "tests/manual-planner-result-model.test.mjs",
+              "line": 21,
+              "name": "discovery plans remain blocked until an authorized execution supplies evidence"
+            },
+            {
+              "path": "tests/qa-result-model.test.cjs",
+              "line": 42,
+              "name": "fixture plans retain absent browsers and independently recorded API outcomes"
+            },
+            {
+              "path": "tests/qa-result-model.test.cjs",
+              "line": 73,
+              "name": "API-only failures preserve a successful browser observation"
+            }
+          ]
+        }
+      }
+    },
     "lib/fixture-screenshot.mjs": {
       "sha256": "910943c274a461f79c2bffbfb1a608a1977d91bfcba6b17efb08c707338f36ea",
       "exports": [
@@ -1246,6 +1300,33 @@
       ],
       "links": {}
     },
+    "lib/legacy-failure-cause.cjs": {
+      "sha256": "f71d88ac1f7978ee63eacc029ce7f33c8bfd686c76dbee41636a469777c1428d",
+      "exports": [
+        "classifyLegacyFailure"
+      ],
+      "links": {
+        "classifyLegacyFailure": {
+          "callerCandidates": [
+            {
+              "path": "dashboard/report-intelligence.mjs",
+              "line": 31
+            },
+            {
+              "path": "lib/legacy-result-model.cjs",
+              "line": 26
+            }
+          ],
+          "testCandidates": [
+            {
+              "path": "tests/qa-result-model.test.cjs",
+              "line": 63,
+              "name": "legacy retries and manual findings keep their actual scope"
+            }
+          ]
+        }
+      }
+    },
     "lib/legacy-gate-output.mjs": {
       "sha256": "1eb5a40b49059cbf9eea401d18e4a9aef7519113dbde9dd16d926ea43f412823",
       "exports": [
@@ -1270,6 +1351,61 @@
         "writePrivateReportPdfBundle"
       ],
       "links": {}
+    },
+    "lib/legacy-result-model.cjs": {
+      "sha256": "0abf903a2d27d89e3f4805ab4287c26618ef85a5d0fb1ef1ba33e977953adb8b",
+      "exports": [
+        "legacyCase",
+        "legacyResultModel"
+      ],
+      "links": {
+        "legacyCase": {
+          "callerCandidates": [
+            {
+              "path": "dashboard.mjs",
+              "line": 43
+            }
+          ],
+          "testCandidates": []
+        },
+        "legacyResultModel": {
+          "callerCandidates": [
+            {
+              "path": "dashboard.mjs",
+              "line": 296
+            }
+          ],
+          "testCandidates": [
+            {
+              "path": "tests/qa-result-model.test.cjs",
+              "line": 54,
+              "name": "legacy retries and manual findings keep their actual scope"
+            },
+            {
+              "path": "tests/qa-result-model.test.cjs",
+              "line": 85,
+              "name": "legacy view rejects altered retry summaries and preserves expected failures"
+            }
+          ]
+        }
+      }
+    },
+    "lib/manual-result-model.cjs": {
+      "sha256": "f700d90abefb3d6f9ea4896f9d77b46ca3de3354ba8060a6acc024eec720a464",
+      "exports": [
+        "manualResultParts"
+      ],
+      "links": {
+        "manualResultParts": {
+          "callerCandidates": [
+            {
+              "path": "lib/legacy-result-model.cjs",
+              "line": 41
+            }
+          ],
+          "testCandidates": []
+        }
+      }
     },
     "lib/notify.cjs": {
       "sha256": "3ca1dcaf1170bb9814d85fccb340a047794ff6c3dcbba89e5930f4ad179c9fac",
@@ -1862,6 +1998,128 @@
         "publicMarkdownText"
       ],
       "links": {}
+    },
+    "lib/qa-result-model.cjs": {
+      "sha256": "4f1a843b6ef2b6391cd61699714750d83cd30a37059aca2e5b31444225f57e40",
+      "exports": [
+        "assertResultModel",
+        "assertResultView",
+        "buildResultModel",
+        "descriptor",
+        "hash",
+        "key"
+      ],
+      "links": {
+        "assertResultModel": {
+          "callerCandidates": [],
+          "testCandidates": [
+            {
+              "path": "tests/manual-planner-result-model.test.mjs",
+              "line": 24,
+              "name": "discovery plans remain blocked until an authorized execution supplies evidence"
+            },
+            {
+              "path": "tests/manual-planner-result-model.test.mjs",
+              "line": 54,
+              "name": "private operator records enter the dashboard with scoped unverified evidence"
+            },
+            {
+              "path": "tests/qa-result-model.test.cjs",
+              "line": 15,
+              "name": "common results preserve missing attempts and separate findings from execution"
+            },
+            {
+              "path": "tests/qa-result-model.test.cjs",
+              "line": 66,
+              "name": "legacy retries and manual findings keep their actual scope"
+            }
+          ]
+        },
+        "assertResultView": {
+          "callerCandidates": [
+            {
+              "path": "dashboard.mjs",
+              "line": 297
+            },
+            {
+              "path": "dashboard/premium-report.mjs",
+              "line": 30
+            }
+          ],
+          "testCandidates": [
+            {
+              "path": "tests/manual-planner-result-model.test.mjs",
+              "line": 47,
+              "name": "private operator records enter the dashboard with scoped unverified evidence"
+            },
+            {
+              "path": "tests/qa-result-model.test.cjs",
+              "line": 20,
+              "name": "common results preserve missing attempts and separate findings from execution"
+            },
+            {
+              "path": "tests/qa-result-model.test.cjs",
+              "line": 77,
+              "name": "API-only failures preserve a successful browser observation"
+            },
+            {
+              "path": "tests/qa-result-model.test.cjs",
+              "line": 89,
+              "name": "legacy view rejects altered retry summaries and preserves expected failures"
+            }
+          ]
+        },
+        "buildResultModel": {
+          "callerCandidates": [
+            {
+              "path": "lib/fixture-result-model.cjs",
+              "line": 63
+            },
+            {
+              "path": "lib/legacy-result-model.cjs",
+              "line": 42
+            }
+          ],
+          "testCandidates": [
+            {
+              "path": "tests/qa-result-model.test.cjs",
+              "line": 14,
+              "name": "common results preserve missing attempts and separate findings from execution"
+            },
+            {
+              "path": "tests/qa-result-model.test.cjs",
+              "line": 34,
+              "name": "common results reject duplicate unknown and invalid evidence identities"
+            },
+            {
+              "path": "tests/result-model-rendering.test.mjs",
+              "line": 101,
+              "name": "bilingual case details preserve source profile and attempt identities"
+            }
+          ]
+        },
+        "hash": {
+          "callerCandidates": [
+            {
+              "path": "lib/fixture-result-model.cjs",
+              "line": 58
+            },
+            {
+              "path": "lib/legacy-result-model.cjs",
+              "line": 6
+            },
+            {
+              "path": "lib/legacy-result-model.cjs",
+              "line": 8
+            },
+            {
+              "path": "lib/legacy-result-model.cjs",
+              "line": 38
+            }
+          ],
+          "testCandidates": []
+        }
+      }
     },
     "lib/qbe-delivery.cjs": {
       "sha256": "7878b082cead66e4ee8e273ae4b50c34fd5fc13e69bc886d9377ed981bf9a465",
@@ -2742,7 +3000,7 @@
       "links": {}
     },
     "scripts/check-hub.mjs": {
-      "sha256": "2b814b7543ff5006527af29b28f76e34cf38e868847fc558e8253e56a29a2182",
+      "sha256": "0bca29cbd1c2daae1d5ce08fd6e20079a7a13ab508c83213bc866acbbb011981",
       "exports": [],
       "links": {}
     },
@@ -2930,7 +3188,7 @@
       "links": {}
     },
     "scripts/qa-hub.mjs": {
-      "sha256": "5d2866ca4ff328f5f121978120ec8150ff17243a21f4fe8e95a002c02095b507",
+      "sha256": "5c56a19a01dfeb674f9aac55ae2819118c086e2af9e183942e8a9f1165d4b57d",
       "exports": [],
       "links": {}
     },
@@ -3118,6 +3376,11 @@
     },
     "tests/dashboard-local-boundary.test.mjs": {
       "sha256": "ba45b208671bfe4aeeae0e44d45d7e768f8bcf2f0a5acfb4de414d5eb325705c",
+      "exports": [],
+      "links": {}
+    },
+    "tests/dashboard-private-reports.test.mjs": {
+      "sha256": "4125aba896ba99de8ad107f973468ce4d52a8556784ecb5f134f796f4c7382ac",
       "exports": [],
       "links": {}
     },
@@ -3411,7 +3674,7 @@
       "links": {}
     },
     "tests/python/test_executed_test_evidence.py": {
-      "sha256": "0e9664db86d7a74b152ed568cee1f3e5c25b5f92405540568a790fd6a939ff25",
+      "sha256": "4ee26b8e850056f5a5c5fdd91cf1f6938ac9f0b1d0055f354bced5c171dd856f",
       "exports": [],
       "links": {}
     },
@@ -3422,6 +3685,11 @@
     },
     "tests/python/test_wsl_observation_validation.py": {
       "sha256": "62070c633d5fe9b339261c626671ce2c751462bef06698f964b60ee5a7e752f2",
+      "exports": [],
+      "links": {}
+    },
+    "tests/qa-hub-private.test.mjs": {
+      "sha256": "b265906545ec500335867a12a2f331595addbb663bc47d2ecb84a1273d14c1f9",
       "exports": [],
       "links": {}
     },
@@ -3481,7 +3749,7 @@
       "links": {}
     },
     "tests/result-model-rendering.test.mjs": {
-      "sha256": "3d1cca85202da2c5f07331eaaedd916682178f6005917258722e91bac9093eb3",
+      "sha256": "3d5a5377276cdee50ac0c250d9f46fa9a5a9071cb0e3200f47e3a01c31753d30",
       "exports": [],
       "links": {}
     },

@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0326",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Bind synthetic report rendering scope",
+  "outcome": "Keep the mixed legacy report fixture inside the loopback-only synthetic rendering boundary.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Attach an explicit loopback fixture scope to each synthetic report row.",
+    "Preserve the unscoped legacy result behavior under test.",
+    "Rerun the mandatory rendering suite in CI."
+  ],
+  "scope": {
+    "include": [
+      "Synthetic report rendering fixture."
+    ],
+    "exclude": [
+      "Main, paid services, publication, live customer execution and independent checkpoint certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/README.md",
+      "purpose": "Backlog protocol."
+    },
+    {
+      "path": "tests/result-model-rendering.test.mjs",
+      "purpose": "Fixture and rendering boundary."
+    },
+    {
+      "path": "lib/private-render-stage.mjs",
+      "purpose": "Fixture and rendering boundary."
+    }
+  ],
+  "outputs": [
+    "tests/result-model-rendering.test.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "The synthetic legacy row has explicit fixture scope.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/result-model-rendering.test.mjs",
+        "text": "fixture-render-scope"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "The renderer requires private client scope.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/private-render-stage.mjs",
+        "text": "CLIENT_RENDER_PRIVATE_STAGE_REQUIRED"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798356700,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798356700,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798356700,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

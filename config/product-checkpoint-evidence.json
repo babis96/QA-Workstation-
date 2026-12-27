@@ -59,7 +59,7 @@
   "partial": {
     "FIX-001-02": {
       "evidence": "certifications/PRODUCT-INCREMENT-073.md",
-      "remaining": "The 200-row register records static symbol and caller candidates. A verified CI receipt can bind 60 local test references to 58 original requirements. Remaining IDs and full semantic acceptance, including human review, remain unverified."
+      "remaining": "The 200-row register records static symbol and caller candidates. A verified CI receipt can bind 64 local test references to 62 original requirements. Remaining IDs and full semantic acceptance, including human review, remain unverified."
     },
     "FIX-002-01": {
       "evidence": "docs/wsl-runtime-observations.md",
@@ -74,8 +74,8 @@
       "remaining": "Structured output and explicitly marked screenshot fields are checked with synthetic privacy canaries. Unmarked content and other export routes still require review."
     },
     "FIX-002-05": {
-      "evidence": "certifications/PRODUCT-INCREMENT-075.md",
-      "remaining": "Private client reports, visual captures and comparison ledgers now use scoped private storage and kernel writer locks. Incomplete visual captures are hidden. Other active export routes still require output-level tests or explicit denial."
+      "evidence": "tests/dashboard-private-reports.test.mjs",
+      "remaining": "Private client reports, dashboard and hub previews, visual captures and comparison ledgers require scoped private storage. Incomplete reports are hidden. Other active export routes still require output-level tests or explicit denial."
     },
     "FIX-002-06": {
       "evidence": "certifications/PRODUCT-INCREMENT-070.md",
@@ -138,8 +138,8 @@
       "remaining": "Client, dashboard, manual, exploratory, onboarding and local masked screenshot outputs have privacy checks. Unmarked screenshot content and other active routes still require review."
     },
     "FIX-007-04": {
-      "evidence": "certifications/PRODUCT-INCREMENT-075.md",
-      "remaining": "The static inventory checks direct and delegated writers for 69 candidates. Private client reports, visual captures and comparison ledgers join previously guarded outputs. Remaining routes need output-level tests or explicit denial."
+      "evidence": "config/phase-eh-export-register.json",
+      "remaining": "The static inventory checks direct and delegated writers for 70 candidates. Private client reports, hub and dashboard access, visual captures and comparison ledgers have local boundary tests. Remaining routes need output-level tests or explicit denial."
     },
     "FIX-007-10": {
       "evidence": "tests/phase-eh-browser.test.mjs",
@@ -171,7 +171,7 @@
     },
     "FIX-008-03": {
       "evidence": "certifications/PRODUCT-INCREMENT-073.md",
-      "remaining": "The independent audit checks all 200 requirement records, 121 catalog rows, 92 checkpoints and the static export inventory. It checks 60 local test bindings for 58 original IDs against the independently verified receipt. Full per-ID acceptance and output verification or explicit denial for all active routes remain outstanding."
+      "remaining": "The independent audit checks all 200 requirement records, 121 catalog rows, 92 checkpoints and the static export inventory. It checks 64 local test bindings for 62 original IDs against the independently verified receipt. Full per-ID acceptance and output verification or explicit denial for all active routes remain outstanding."
     },
     "FIX-002-03": {
       "evidence": "docs/wsl-runtime-observations.md",

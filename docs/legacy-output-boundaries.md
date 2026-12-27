@@ -101,3 +101,9 @@ directories are never replaced. Live pilot execution remains disabled.
 
 Manual QA entries also require a private `QA_ENG_DIR` outside the Git
 worktree. Shared directories, linked history and non-private files are refused.
+
+The QA hub uses the same private `QA_ENG_DIR` and
+`QA_PRIVATE_LEGACY_OUTPUT_ROOT` directories. Drafts and previews remain in
+the selected engagement directory. A preview requires a complete private run.
+The hub holds a kernel lock during each command. Native Windows cannot use
+the Linux writer lock, so protected commands fail closed. Run them in WSL.

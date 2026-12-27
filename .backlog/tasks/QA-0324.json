@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0324",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Require private dashboard client reports",
+  "outcome": "Reject shared and Git storage and incomplete client reports at the dashboard boundary.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Reject shared and Git storage and incomplete client reports at the dashboard boundary.",
+    "Exercise local synthetic records and verify rejection of unsafe storage.",
+    "Keep external execution and independent acceptance unverified."
+  ],
+  "scope": {
+    "include": [
+      "Require private dashboard client reports"
+    ],
+    "exclude": [
+      "Main, paid services, publication, live customer execution and independent checkpoint certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/README.md",
+      "purpose": "Backlog protocol."
+    },
+    {
+      "path": "dashboard/server.mjs",
+      "purpose": "Implementation and regression."
+    },
+    {
+      "path": "lib/dashboard-client-records.mjs",
+      "purpose": "Implementation and regression."
+    },
+    {
+      "path": "tests/dashboard-private-reports.test.mjs",
+      "purpose": "Implementation and regression."
+    }
+  ],
+  "outputs": [
+    "dashboard/server.mjs",
+    "lib/dashboard-client-records.mjs",
+    "tests/dashboard-private-reports.test.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Check the scoped implementation or regression.",
+      "check": {
+        "kind": "file_contains",
+        "path": "dashboard/server.mjs",
+        "text": "PRIVATE_STORAGE_NOT_CONFIGURED"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Check the scoped implementation or regression.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/dashboard-private-reports.test.mjs",
+        "text": "dashboard never renders legacy"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798356425,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798356426,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798356426,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

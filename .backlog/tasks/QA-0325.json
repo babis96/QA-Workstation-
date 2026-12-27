@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0325",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Bind executed result model evidence",
+  "outcome": "Trace local result ledger and legacy normalization to active callers and mandatory tests.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Record explicit result-model and legacy-normalization source targets.",
+    "Bind only executed local tests for the scoped behaviors.",
+    "Retain full semantic and human acceptance as unverified."
+  ],
+  "scope": {
+    "include": [
+      "Local result model and legacy normalization evidence."
+    ],
+    "exclude": [
+      "Main, paid services, publication, live customer execution and independent checkpoint certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/README.md",
+      "purpose": "Backlog protocol."
+    },
+    {
+      "path": "lib/product-implementation-trace.mjs",
+      "purpose": "Evidence mapping and verification."
+    },
+    {
+      "path": "lib/executed_test_evidence.py",
+      "purpose": "Evidence mapping and verification."
+    },
+    {
+      "path": "config/product-executed-test-evidence.json",
+      "purpose": "Evidence mapping and verification."
+    },
+    {
+      "path": "tests/python/test_executed_test_evidence.py",
+      "purpose": "Evidence mapping and verification."
+    }
+  ],
+  "outputs": [
+    "lib/product-implementation-trace.mjs",
+    "lib/executed_test_evidence.py",
+    "config/product-executed-test-evidence.json",
+    "tests/python/test_executed_test_evidence.py"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "The map binds the local legacy model.",
+      "check": {
+        "kind": "file_contains",
+        "path": "config/product-executed-test-evidence.json",
+        "text": "RIE-003"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "The result model is a source trace target.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/product-implementation-trace.mjs",
+        "text": "lib/legacy-result-model.cjs"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798356626,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798356627,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798356627,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

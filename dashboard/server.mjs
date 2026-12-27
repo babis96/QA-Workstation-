@@ -1,6 +1,7 @@
 import {productGateDecision} from '../lib/product-gate-attestation.mjs';
 import {dashboardAccess,readDashboardJson} from '../lib/dashboard-local-access.mjs';
-import {readDashboardPlan,saveDashboardPlan,createDashboardDraft,readDashboardHistory,dashboardManifest} from '../lib/dashboard-client-records.mjs';
+import {privateArtifactDirectory} from '../lib/private-artifact-files.mjs';
+import {readDashboardClientConfig,readDashboardPlan,saveDashboardPlan,createDashboardDraft,readDashboardHistory,dashboardManifest} from '../lib/dashboard-client-records.mjs';
 import {discoverOnboarding} from '../lib/competitive-onboarding-discovery.mjs';
 import {saveOnboarding,loadOnboarding,saveOnboardingReview,loadOnboardingReviews,loadExceptionDesk,saveExceptionDecision} from '../lib/competitive-onboarding-store.mjs';
 import {loadRevision,compareRevisions} from '../lib/competitive-retest.mjs';
@@ -33,17 +34,19 @@ function json(res, code, data) {
   res.end(JSON.stringify(data));
 }
 
+function hasClient(slug){
+ try{readDashboardClientConfig(engDir,slug);return true;}catch{return false;}
+}
+const privateReport=slug=>loadReport(engDir,slug,{privateOnly:true});
 function listClients() {
-  if (!fs.existsSync(engDir)) return [];
+  privateArtifactDirectory(engDir);
   return fs.readdirSync(engDir, { withFileTypes: true })
     .filter(d => d.isDirectory() && validSlug(d.name))
     .map(d => {
       const slug = d.name;
-      const base = path.join(engDir, slug);
-      const cfgPath = path.join(base, 'client-config.json');
-      const report = loadReport(engDir,slug);
       let cfg;
-      try { cfg = JSON.parse(fs.readFileSync(cfgPath,'utf8')); } catch {}
+      try { cfg=readDashboardClientConfig(engDir,slug); } catch { return null; }
+      const report=privateReport(slug);
       const rows = (report?.contract.checks || []).map(c=>({...c,level:c.severity,ms:c.latencyMs,details:c.observation}));
       return {
         slug, name:cfg?.name || slug, baseUrl:cfg?.baseUrl || '',
@@ -54,7 +57,7 @@ function listClients() {
         hasBaseline:!!report?.image,
         baselineUrl:report?.image ? '/api/clients/'+slug+'/baseline' : null
       };
-    });
+    }).filter(Boolean);
 }
 
 function runCommandStream(res, cmd, args) {
@@ -86,6 +89,15 @@ const server = http.createServer((req, res) => {
     const action=/^\/api\/(?:run\/(?:verify|audit\/|baseline\/)|hygiene\/)/.test(url.pathname);
     if(!dashboardAccess(req,{action}))return json(res,403,{error:'LOCAL_SAME_ORIGIN_REQUIRED'});
   }
+  // Client routes never fall back to a repository directory or shared storage.
+  const clientRoute=url.pathname==='/report' ||
+    /^\/api\/(?:clients(?:\/|$)|history\/|hygiene\/|portal\/|scheduler\/|run\/(?:audit\/|baseline\/|intake))/.test(url.pathname);
+  if(clientRoute){
+    try{
+      if(!process.env.QA_ENG_DIR||!path.isAbsolute(process.env.QA_ENG_DIR))throw Error('PRIVATE_ROOT_REQUIRED');
+      privateArtifactDirectory(engDir);
+    }catch{return json(res,503,{error:'PRIVATE_STORAGE_NOT_CONFIGURED'});}
+  }
   if (url.pathname === '/' || url.pathname === '/index.html') {
     const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
     res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
@@ -97,7 +109,7 @@ const server = http.createServer((req, res) => {
     return res.end(fs.readFileSync(path.join(root,'lib',path.basename(url.pathname)),'utf8'));
   }
   if (url.pathname === '/report') {
-    const report = loadReport(engDir,url.searchParams.get('slug'));
+    const report = privateReport(url.searchParams.get('slug'));
     if (!report) return json(res,404,{error:'NO DATA / BLOCKED'});
     const html = renderReport(report);
     res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
@@ -119,13 +131,12 @@ const server = http.createServer((req, res) => {
   if (url.pathname.startsWith('/api/hygiene/')) {
     const slug = url.pathname.replace('/api/hygiene/', '');
     if (!validSlug(slug)) return json(res,400,{error:'invalid_slug'});
-    const cfgPath = path.join(engDir, slug, 'client-config.json');
-    if (!fs.existsSync(cfgPath)) {
+    if (!hasClient(slug)) {
       res.writeHead(404, { 'content-type': 'application/json' });
       res.end(JSON.stringify({ ok: false, error: 'client_not_found' }));
       return;
     }
-    const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
+    const cfg = readDashboardClientConfig(engDir,slug);
     try {
       const out = execFileSync(process.execPath, [path.join(path.resolve(__dirname, '..'), 'scripts', 'run-hygiene-check.mjs'), cfg.baseUrl], { encoding: 'utf8', timeout: 15000 });
       res.writeHead(200, { 'content-type': 'application/json; charset=utf-8' });
@@ -148,7 +159,7 @@ const server = http.createServer((req, res) => {
     const tenantId=retestMatch[1],orderId=url.searchParams.get('orderId'),baseline=url.searchParams.get('baseline'),current=url.searchParams.get('current');
     if(req.method!=='GET'||![tenantId,orderId,baseline,current].every(v=>typeof v==='string'&&validSlug(v)))return json(res,400,{error:'INVALID_RETEST_REQUEST'});
     if(!['127.0.0.1','::1','::ffff:127.0.0.1'].includes(req.socket.remoteAddress)||! /^(127\.0\.0\.1|localhost)(:\d+)?$/.test(req.headers.host||'')||req.headers['sec-fetch-site']!=='same-origin')return json(res,403,{error:'LOCAL_SAME_ORIGIN_REQUIRED'});
-    if(!fs.existsSync(path.join(engDir,tenantId,'client-config.json')))return json(res,404,{error:'client_not_found'});
+    if(!hasClient(tenantId))return json(res,404,{error:'client_not_found'});
     const storage=process.env.QA_RETEST_ROOT;
     if(!storage||!path.isAbsolute(storage))return json(res,503,{error:'PRIVATE_STORAGE_NOT_CONFIGURED'});
     try{const scope={tenantId,orderId};return json(res,200,{baseline,current,rows:compareRevisions(loadRevision(storage,scope,baseline),loadRevision(storage,scope,current))});}
@@ -159,7 +170,7 @@ const server = http.createServer((req, res) => {
     const tenantId=onboardingMatch[1],orderId=url.searchParams.get('orderId');
     if(![tenantId,orderId].every(v=>typeof v==='string'&&/^[a-z0-9][a-z0-9_-]{0,63}$/.test(v)))return json(res,400,{error:'INVALID_SCOPE'});
     if(!['127.0.0.1','::1','::ffff:127.0.0.1'].includes(req.socket.remoteAddress)||! /^(127\.0\.0\.1|localhost)(:\d+)?$/.test(req.headers.host||'')||req.headers['sec-fetch-site']!=='same-origin')return json(res,403,{error:'LOCAL_SAME_ORIGIN_REQUIRED'});
-    if(!fs.existsSync(path.join(engDir,tenantId,'client-config.json')))return json(res,404,{error:'client_not_found'});
+    if(!hasClient(tenantId))return json(res,404,{error:'client_not_found'});
     const root=process.env.QA_ONBOARDING_ROOT,scope={tenantId,orderId};
     if(!root||!path.isAbsolute(root))return json(res,503,{error:'PRIVATE_STORAGE_NOT_CONFIGURED'});
     res.setHeader('Cache-Control','no-store');
@@ -185,7 +196,7 @@ const server = http.createServer((req, res) => {
     const slug = exploratoryMatch[1];
     const orderId = url.searchParams.get('orderId'), runId = url.searchParams.get('runId');
     if (!validSlug(slug) || !orderId || !runId || !validSlug(orderId) || !validSlug(runId) || [slug,orderId,runId].some(v=>v.length>128)) return json(res,400,{error:'INVALID_EXPLORATORY_SCOPE'});
-    if (!fs.existsSync(path.join(engDir,slug,'client-config.json'))) return json(res,404,{error:'client_not_found'});
+    if (!hasClient(slug)) return json(res,404,{error:'client_not_found'});
     const privateRoot = process.env.QA_EXPLORATORY_PRIVATE_ROOT;
     if (!privateRoot || !path.isAbsolute(privateRoot)) return json(res,503,{error:'PRIVATE_STORAGE_NOT_CONFIGURED'});
     // Local operator endpoint only; never expose through a public proxy.
@@ -241,7 +252,7 @@ const server = http.createServer((req, res) => {
   if (latestMatch) {
     const slug = latestMatch[1];
     if (!validSlug(slug)) return json(res, 400, { error: 'invalid_slug' });
-    const report = loadReport(engDir, slug);
+    const report = privateReport(slug);
     if (!report) return json(res, 404, { error: 'NO DATA / BLOCKED' });
     return json(res, 200, {
       slug,
@@ -253,7 +264,7 @@ const server = http.createServer((req, res) => {
   if (bugsMatch) {
     const slug = bugsMatch[1];
     if (!validSlug(slug)) return json(res, 400, { error: 'invalid_slug' });
-    const report = loadReport(engDir, slug);
+    const report = privateReport(slug);
     if (!report) return json(res, 404, { error: 'NO DATA / BLOCKED', bugs: [] });
     const bugs = (report.contract.checks || [])
       .filter(c => c.status === 'FAIL' || c.status === 'WARN' || c.severity === 'BLOCKER' || c.severity === 'CONDITION')
@@ -270,7 +281,7 @@ const server = http.createServer((req, res) => {
   if (exportMatch && req.method === 'POST') {
     const slug = exportMatch[1];
     if (!validSlug(slug)) return json(res, 400, { error: 'invalid_slug' });
-    const report = loadReport(engDir, slug);
+    const report = privateReport(slug);
     if (!report) return json(res, 404, { error: 'NO DATA / BLOCKED' });
     if (!report.contract.exportAllowed) {
       return json(res, 409, {
@@ -344,7 +355,7 @@ const server = http.createServer((req, res) => {
   if (imgMatch) {
     const slug = imgMatch[1];
     if (!validSlug(slug)) return json(res,400,{error:'invalid_slug'});
-    const image = loadReport(engDir,slug)?.image;
+    const image = privateReport(slug)?.image;
     if (!image) return json(res,404,{error:'missing_reference'});
     res.writeHead(200,{'Content-Type':'image/png'});
     return res.end(image);
@@ -357,7 +368,7 @@ const server = http.createServer((req, res) => {
     const slug = auditMatch[1];
     if (!validSlug(slug)) return json(res,400,{error:'invalid_slug'});
     const cfg = path.join(engDir, slug, 'client-config.json');
-    if (!fs.existsSync(cfg)) return json(res, 404, { error: 'missing_config' });
+    if (!hasClient(slug)) return json(res, 404, { error: 'missing_config' });
     return runCommandStream(res, process.execPath, [path.join(root, 'scripts', 'run-client-audit.mjs'), cfg]);
   }
   const baseMatch = url.pathname.match(/^\/api\/run\/baseline\/([^/]+)$/);
@@ -365,7 +376,7 @@ const server = http.createServer((req, res) => {
     const slug = baseMatch[1];
     if (!validSlug(slug)) return json(res,400,{error:'invalid_slug'});
     const cfg = path.join(engDir, slug, 'client-config.json');
-    if (!fs.existsSync(cfg)) return json(res, 404, { error: 'missing_config' });
+    if (!hasClient(slug)) return json(res, 404, { error: 'missing_config' });
     return runCommandStream(res, process.execPath, [path.join(root, 'scripts', 'init-visual-baseline.mjs'), cfg]);
   }
   if (url.pathname === '/api/run/intake') {
@@ -383,7 +394,7 @@ const server = http.createServer((req, res) => {
     try{return json(res,200,{slug:pm[1],plans:loadTestPlans(engDir,pm[1])});}
     catch{return json(res,400,{error:'PLAN_REVIEW_REQUIRED'});}
   }
-  const ptm=url.pathname.match(/^\/api\/clients\/([^/]+)\/portal$/);if(ptm){if(!validSlug(ptm[1]))return json(res,400,{error:'invalid_slug'});const rep=loadReport(engDir,ptm[1]);const bugs=(rep?.contract?.checks||[]).filter(c=>c.status==='FAIL'||c.status==='WARN');return json(res,200,buildPortalView(ptm[1],rep?.contract,bugs));}
+  const ptm=url.pathname.match(/^\/api\/clients\/([^/]+)\/portal$/);if(ptm){if(!validSlug(ptm[1]))return json(res,400,{error:'invalid_slug'});const rep=privateReport(ptm[1]);const bugs=(rep?.contract?.checks||[]).filter(c=>c.status==='FAIL'||c.status==='WARN');return json(res,200,buildPortalView(ptm[1],rep?.contract,bugs));}
   if(url.pathname==='/api/scheduler/clients'){
     if(req.method!=='GET')return json(res,405,{error:'METHOD_NOT_ALLOWED'});
     try{return json(res,200,{clients:listScheduledClients(engDir)});}

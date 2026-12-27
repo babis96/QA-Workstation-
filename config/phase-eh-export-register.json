@@ -86,7 +86,7 @@
   },
   {
     "path": "lib/dashboard-client-records.mjs",
-    "sha256": "47d5020e796d2c0cf5f90ec574898b326312fb8ef0affceee69e114a950cfb72",
+    "sha256": "ec3d341e524979ff3f961254ed0e83803f9da9b7997d3d8bad9c596248d1b926",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -400,21 +400,6 @@
     },
     "findings": [
       "PRIVACY_REVIEW_REQUIRED",
-      "APPROVAL_BINDING_UNCONFIRMED"
-    ],
-    "disposition": "internal-review-required"
-  },
-  {
-    "path": "scripts/check-hub.mjs",
-    "sha256": "2b814b7543ff5006527af29b28f76e34cf38e868847fc558e8253e56a29a2182",
-    "assessment": "static",
-    "signals": {
-      "scope": false,
-      "privacy": true,
-      "approval": false
-    },
-    "findings": [
-      "SCOPE_BINDING_UNCONFIRMED",
       "APPROVAL_BINDING_UNCONFIRMED"
     ],
     "disposition": "internal-review-required"
@@ -762,16 +747,14 @@
   },
   {
     "path": "scripts/qa-hub.mjs",
-    "sha256": "5d2866ca4ff328f5f121978120ec8150ff17243a21f4fe8e95a002c02095b507",
+    "sha256": "5c56a19a01dfeb674f9aac55ae2819118c086e2af9e183942e8a9f1165d4b57d",
     "assessment": "static",
     "signals": {
-      "scope": false,
-      "privacy": false,
+      "scope": true,
+      "privacy": true,
       "approval": false
     },
     "findings": [
-      "SCOPE_BINDING_UNCONFIRMED",
-      "PRIVACY_REVIEW_REQUIRED",
       "APPROVAL_BINDING_UNCONFIRMED"
     ],
     "disposition": "internal-review-required"

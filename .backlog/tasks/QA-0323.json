@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0323",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Confine legacy hub drafts and previews",
+  "outcome": "Require private engagement and output directories for hub operations.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Require private engagement and output directories for hub operations.",
+    "Exercise local synthetic records and verify rejection of unsafe storage.",
+    "Keep external execution and independent acceptance unverified."
+  ],
+  "scope": {
+    "include": [
+      "Confine legacy hub drafts and previews"
+    ],
+    "exclude": [
+      "Main, paid services, publication, live customer execution and independent checkpoint certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/README.md",
+      "purpose": "Backlog protocol."
+    },
+    {
+      "path": "scripts/qa-hub.mjs",
+      "purpose": "Implementation and regression."
+    },
+    {
+      "path": "dashboard/report-view.mjs",
+      "purpose": "Implementation and regression."
+    },
+    {
+      "path": "tests/qa-hub-private.test.mjs",
+      "purpose": "Implementation and regression."
+    }
+  ],
+  "outputs": [
+    "scripts/qa-hub.mjs",
+    "dashboard/report-view.mjs",
+    "tests/qa-hub-private.test.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Check the scoped implementation or regression.",
+      "check": {
+        "kind": "file_contains",
+        "path": "scripts/qa-hub.mjs",
+        "text": "privateArtifactDirectory"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Check the scoped implementation or regression.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/qa-hub-private.test.mjs",
+        "text": "hub confines drafts"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798356424,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798356424,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798356425,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

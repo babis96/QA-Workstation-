@@ -961,6 +961,70 @@
         "name": "bilingual printed reports preserve monetary units and the matching evidence image"
       },
       "scope": "Matching evidence image in the printed fixture report"
+    },
+    {
+      "id": "RIE-002",
+      "deliverable": "Canonical report model",
+      "artifact": "lib/qa-result-model.cjs",
+      "symbol": "buildResultModel",
+      "caller": {
+        "path": "lib/legacy-result-model.cjs",
+        "line": 42
+      },
+      "test": {
+        "path": "tests/qa-result-model.test.cjs",
+        "line": 14,
+        "name": "common results preserve missing attempts and separate findings from execution"
+      },
+      "scope": "Local canonical result model preserves missing observations and separates findings"
+    },
+    {
+      "id": "RIE-003",
+      "deliverable": "Legacy ingestion",
+      "artifact": "lib/legacy-result-model.cjs",
+      "symbol": "legacyResultModel",
+      "caller": {
+        "path": "dashboard.mjs",
+        "line": 296
+      },
+      "test": {
+        "path": "tests/qa-result-model.test.cjs",
+        "line": 54,
+        "name": "legacy retries and manual findings keep their actual scope"
+      },
+      "scope": "Legacy attempts and manual findings retain scope in the local dashboard"
+    },
+    {
+      "id": "RIE-004",
+      "deliverable": "Case ledger",
+      "artifact": "lib/qa-result-model.cjs",
+      "symbol": "buildResultModel",
+      "caller": {
+        "path": "lib/legacy-result-model.cjs",
+        "line": 42
+      },
+      "test": {
+        "path": "tests/qa-result-model.test.cjs",
+        "line": 14,
+        "name": "common results preserve missing attempts and separate findings from execution"
+      },
+      "scope": "Local ledger reconciles planned, executed and untested attempts"
+    },
+    {
+      "id": "RIE-007",
+      "deliverable": "Finding normalization",
+      "artifact": "lib/legacy-failure-cause.cjs",
+      "symbol": "classifyLegacyFailure",
+      "caller": {
+        "path": "lib/legacy-result-model.cjs",
+        "line": 26
+      },
+      "test": {
+        "path": "tests/qa-result-model.test.cjs",
+        "line": 63,
+        "name": "legacy retries and manual findings keep their actual scope"
+      },
+      "scope": "Known legacy assertion codes are distinguished from unclassified failures"
     }
   ]
 }

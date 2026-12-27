@@ -24,7 +24,8 @@ test('legacy dashboard and bilingual PDF retain the same result model and manual
   suites:[{title:'Shop · cart',specs:[
    {id:'one',title:'Cart',tests:[{projectName:'chromium',status:'unexpected',annotations:[annotation],
     results:[{status:'failed',error:{message:'CART-SUBTOTAL\nReceived: "23.98"'}}]}]},
-   {id:'two',title:'Checkout',tests:[{projectName:'chromium',status:'flaky',annotations:[],
+   {id:'two',title:'Checkout',tests:[{projectName:'chromium',status:'flaky',annotations:[
+    {type:'fixture-render-scope',description:JSON.stringify({client:'shop',environment:'fixture',origin:'http://127.0.0.1',id:'checkout',variant:'default'})}],
     results:[{status:'failed',error:{message:'CART-QUANTITY\nReceived: 2'}},{status:'passed'}]}]}
   ]}]};
  const bytes=Buffer.from(JSON.stringify(results)),runKey=sha(bytes);
