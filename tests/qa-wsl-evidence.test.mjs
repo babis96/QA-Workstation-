@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-import {collectWslEvidence} from '../scripts/qa-wsl-evidence.mjs';
+import {collectWslEvidence,classifyBrowserFailure} from '../scripts/qa-wsl-evidence.mjs';
 
 const root=fileURLToPath(new URL('..',import.meta.url));
 const checks=Object.fromEntries(['cleanShellRepeated','onlineBackupDuringWrite','writerKilled',
@@ -55,4 +55,18 @@ test('real local CLI exercises clean shells and interrupted SQLite recovery',t=>
  const r=JSON.parse(p.stdout);
  assert.equal(r.checks.cleanShell.status,'PASS');assert.equal(r.checks.recovery.status,'PASS');
  assert.equal(r.checkpointCertification,'NOT_PERFORMED');assert.notEqual(r.status,'WSL_OBSERVED');
+});
+
+test('browser failure categories omit raw paths and distinguish missing dependencies',async()=>{
+ assert.equal(classifyBrowserFailure(Error('Host system is missing dependencies to run browsers. Missing libraries: /private/path')),
+  'BROWSER_SYSTEM_LIBRARIES_MISSING');
+ assert.equal(classifyBrowserFailure(Error("Executable doesn't exist at /private/path")),'BROWSER_BINARY_MISSING');
+ assert.equal(classifyBrowserFailure(Error('Timeout 15000ms')),'BROWSER_TIMEOUT');
+ assert.equal(classifyBrowserFailure(Error('/private/path'),'page'),'BROWSER_PAGE_FAILED');
+ assert.equal(classifyBrowserFailure(Error('/private/path'),'close'),'BROWSER_CLOSE_FAILED');
+ const r=await collectWslEvidence({...fixture,launch:async()=>({
+  states:{chromium:'PASS',firefox:'PASS',webkit:'FAIL'},diagnostics:{webkit:'/private/path'}})});
+ assert.equal(r.status,'INCOMPLETE');
+ assert.deepEqual(r.checks.browserDiagnostics,{webkit:'BROWSER_LAUNCH_FAILED'});
+ assert.doesNotMatch(JSON.stringify(r),/private\/path/);
 });

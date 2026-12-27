@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0307",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Repair missing WebKit system dependencies in WSL",
+  "outcome": "Provide an explicitly authorized WebKit dependency repair and repeat actual WSL observations.",
+  "status": "awaiting_verification",
+  "revision": 7,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Inspect the reported WebKit host dependency failure and existing WSL evidence collector.",
+    "Require an explicit system-install option, use the pinned Playwright CLI, and rerun browser and WSL checks.",
+    "Test failure propagation without installing system packages in CI. Submit for independent verification.",
+    "Record bounded, non-sensitive browser failure categories in observations."
+  ],
+  "scope": {
+    "include": [
+      "WSL WebKit dependency repair and observation tooling."
+    ],
+    "exclude": [
+      "Main, paid services, publication, live customer actions and checkpoint certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/README.md",
+      "purpose": "Backlog protocol."
+    },
+    {
+      "path": "scripts/qa-wsl-evidence.mjs",
+      "purpose": "Existing WSL observation collector."
+    },
+    {
+      "path": "scripts/qa-node.sh",
+      "purpose": "Persistent Node resolver."
+    }
+  ],
+  "outputs": [
+    "scripts/qa-repair-webkit.sh",
+    "tests/qa-repair-webkit.test.mjs",
+    "docs/qa-wsl-webkit-repair.md",
+    "scripts/qa-wsl-evidence.mjs",
+    "tests/qa-wsl-evidence.test.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "An explicit opt-in repair uses the pinned Playwright CLI and runs the WSL observation.",
+      "check": {
+        "kind": "file_contains",
+        "path": "scripts/qa-repair-webkit.sh",
+        "text": "install-deps webkit"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Regression tests cover opt-in, command order and failure propagation.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/qa-repair-webkit.test.mjs",
+        "text": "failure"
+      }
+    },
+    {
+      "id": "AC3",
+      "statement": "WSL observations distinguish missing libraries, browser binaries and other launch failures without exposing raw errors.",
+      "check": {
+        "kind": "file_contains",
+        "path": "scripts/qa-wsl-evidence.mjs",
+        "text": "BROWSER_SYSTEM_LIBRARIES_MISSING"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798349141,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798349141,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798349273,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798349407,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Add redacted browser failure diagnostics to the WSL observation."
+    },
+    {
+      "at": 1798349407,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Include sanitized browser failure categories in the repair scope. | before=febcae38e9caf08aafe4a7fe1b69f54e71eae5d0f9cb9dfb5de869fd295772bd after=44a158ba137cd42bf192a8383f668665f5ddc1ac252038d5dfddaa5e2224ea8b"
+    },
+    {
+      "at": 1798349407,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798349473,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

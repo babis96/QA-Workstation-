@@ -59,8 +59,11 @@ jobs:
           node --test tests/private-render-stage.test.mjs
           node --test tests/client-artifact-privacy.test.mjs scripts/check-phase-b-d.integration.test.mjs
           node --test tests/client-audit-stop.test.mjs tests/private-screenshot-provenance.test.mjs tests/fixture-hygiene-tls.test.mjs tests/private-client-reports.test.mjs tests/private-artifact-lock.test.mjs tests/private-comparison-state.test.mjs tests/fixture-visual-capture.test.mjs
+          node --test tests/qa-repair-webkit.test.mjs
+          bash -n scripts/qa-repair-webkit.sh
           node --test tests/signed-fixture-capture.test.mjs tests/legacy-operations-boundary.test.mjs tests/legacy-gate-output.test.mjs
-          node --test tests/qa-wsl-evidence.test.mjs tests/private-visual-permissions.test.mjs tests/ensure-qa-node24.test.mjs
+          node --test tests/qa-wsl-evidence.test.mjs tests/private-visual-permissions.test.mjs tests/ensure-qa-node24.test.mjs tests/qa-repair-webkit.test.mjs
+          bash -n scripts/qa-repair-webkit.sh
           node scripts/verify-p0.mjs
           node scripts/check-p0-browser.mjs
           node --test tests/phase-eh.test.mjs tests/publication-recovery.test.mjs tests/privacy-boundary.test.mjs
@@ -147,6 +150,8 @@ jobs:
           node --test tests/woocommerce-store-readonly.test.mjs tests/source-manifest-extensions.test.mjs
           node --test tests/fixture-stop-monitor.test.mjs tests/legacy-operations-boundary.test.mjs tests/legacy-gate-output.test.mjs tests/legacy-egress-boundary.test.mjs tests/legacy-export-content.test.mjs
           node --test tests/client-audit-stop.test.mjs tests/private-screenshot-provenance.test.mjs tests/fixture-hygiene-tls.test.mjs
+          node --test tests/qa-repair-webkit.test.mjs
+          bash -n scripts/qa-repair-webkit.sh
           node --test tests/signed-fixture-capture.test.mjs
           node scripts/verify-p0.mjs
           node scripts/check-p0-browser.mjs

@@ -29,21 +29,38 @@ function cleanNode(root,home){
   throw Error('NODE_RESOLUTION_MISMATCH');
  return {version,selected:fs.realpathSync(selected)};
 }
+const browserFailureCodes=new Set(['BROWSER_SYSTEM_LIBRARIES_MISSING','BROWSER_BINARY_MISSING',
+ 'BROWSER_TIMEOUT','BROWSER_LAUNCH_FAILED','BROWSER_PAGE_FAILED','BROWSER_CLOSE_FAILED']);
+export function classifyBrowserFailure(error,stage='launch'){
+ if(stage==='close')return 'BROWSER_CLOSE_FAILED';
+ const message=String(error?.message||'');
+ if(/host system is missing dependencies|missing libraries|error while loading shared libraries|cannot open shared object file/i.test(message))
+  return 'BROWSER_SYSTEM_LIBRARIES_MISSING';
+ if(/executable (?:does not|doesn.t) exist|browser executable.*not found|ENOENT/i.test(message))
+  return 'BROWSER_BINARY_MISSING';
+ if(/timeout|timed out/i.test(message))return 'BROWSER_TIMEOUT';
+ return stage==='page'?'BROWSER_PAGE_FAILED':'BROWSER_LAUNCH_FAILED';
+}
 async function browserChecks(root){
  const require=createRequire(path.join(root,'package.json'));
  const playwright=require('playwright');
- const results={};
+ const states={},diagnostics={};
  for(const name of ['chromium','firefox','webkit']){
-  let browser;
+  let browser,stage='launch';
   try{
    browser=await playwright[name].launch({headless:true,timeout:15000});
+   stage='page';
    const page=await browser.newPage();
    await page.goto('about:blank',{timeout:5000});
-   results[name]='PASS';
-  }catch{results[name]='FAIL';}
-  finally{if(browser)try{await browser.close();}catch{results[name]='FAIL';}}
+   states[name]='PASS';
+  }catch(error){states[name]='FAIL';diagnostics[name]=classifyBrowserFailure(error,stage);}
+  finally{
+   if(browser)try{await browser.close();}catch{
+    states[name]='FAIL';diagnostics[name]='BROWSER_CLOSE_FAILED';
+   }
+  }
  }
- return results;
+ return {states,diagnostics};
 }
 export async function collectWslEvidence({mode,root=sourceRoot,runtimeRoot=root,home=process.env.HOME,
  release=os.release(),platform=process.platform,audit=auditRuntime,launch=browserChecks,
@@ -79,8 +96,13 @@ export async function collectWslEvidence({mode,root=sourceRoot,runtimeRoot=root,
   if(!result.ready)report.issues.push('RUNTIME_PREFLIGHT_FAILED');
  }catch{report.checks.runtime='FAIL';report.issues.push('RUNTIME_PREFLIGHT_FAILED');}
  try{
-  const results=await launch(runtimeRoot);
+  const observation=await launch(runtimeRoot),results=observation.states??observation;
   report.checks.browsers=results;
+  if(observation.diagnostics){
+   report.checks.browserDiagnostics=Object.fromEntries(['chromium','firefox','webkit']
+    .filter(n=>results[n]==='FAIL')
+    .map(n=>[n,browserFailureCodes.has(observation.diagnostics[n])?observation.diagnostics[n]:'BROWSER_LAUNCH_FAILED']));
+  }
   if(!['chromium','firefox','webkit'].every(n=>results[n]==='PASS'))report.issues.push('BROWSER_LAUNCH_FAILED');
  }catch{report.checks.browsers='FAIL';report.issues.push('BROWSER_LAUNCH_FAILED');}
  try{

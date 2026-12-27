@@ -361,6 +361,11 @@
       "exports": [],
       "links": {}
     },
+    "docs/qa-wsl-webkit-repair.md": {
+      "sha256": "0230352105f98d47ee83a8d3cdd5bab20c50c9d83c4168ae06ef6ee5d193c6a0",
+      "exports": [],
+      "links": {}
+    },
     "docs/signed-fixture-evidence.md": {
       "sha256": "b2de4b35d5bd0a204f4887a5828d64fb8831ac84fbd6a2083eb9c75abfaf1c7f",
       "exports": [],
@@ -2879,9 +2884,22 @@
       "exports": [],
       "links": {}
     },
+    "scripts/qa-repair-webkit.sh": {
+      "sha256": "a41eb713ec688a759106199b2b4d2f704bd1219ac0e7cd324c4f2d9fe5c6925e",
+      "exports": [],
+      "links": {}
+    },
     "scripts/qa-woocommerce.htaccess": {
       "sha256": "fd5131bea4b0cab596bf93749110833aee5339310117a03fae3e470d9918f01a",
       "exports": [],
+      "links": {}
+    },
+    "scripts/qa-wsl-evidence.mjs": {
+      "sha256": "7081fd868327c8f916fd129b9f59bbea0cd89cd021243955760f08e01df827a5",
+      "exports": [
+        "classifyBrowserFailure",
+        "collectWslEvidence"
+      ],
       "links": {}
     },
     "scripts/qbe-execute-fixture.mjs": {
@@ -3272,8 +3290,18 @@
       "exports": [],
       "links": {}
     },
+    "tests/qa-repair-webkit.test.mjs": {
+      "sha256": "9b29eb2e2df296aa94938eaaf52accc1575c0937937ce4b4ea6ae333a6cf859f",
+      "exports": [],
+      "links": {}
+    },
     "tests/qa-result-model.test.cjs": {
       "sha256": "d18a84a7ea0bd0bd2f02c932f5101a854a6c22516336f31b97fca434725f08ad",
+      "exports": [],
+      "links": {}
+    },
+    "tests/qa-wsl-evidence.test.mjs": {
+      "sha256": "1251ba98d130d42c8ec633b2c34612c038925df7ef75d9cdf28d9472e9ce7783",
       "exports": [],
       "links": {}
     },
