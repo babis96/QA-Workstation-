@@ -45,7 +45,7 @@
       "links": {}
     },
     "config/product-executed-test-evidence.json": {
-      "sha256": "3f212004f78a69e4ba9617462d17e43b82e10a3cc53edaad6d8c89b33d3d5570",
+      "sha256": "9384f09ad9dbaccc0adfcd68efb9836732ea5dd8128270e5469c14ffc482e709",
       "exports": [],
       "links": {}
     },
@@ -83,7 +83,7 @@
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 476
+              "line": 478
             },
             {
               "path": "scripts/test-premium-v4.mjs",
@@ -390,6 +390,11 @@
     },
     "docs/legacy-output-boundaries.md": {
       "sha256": "c84813cfd42dcc50f6c913b06e0cd5511e34bfc2f68a71773c802356767d906c",
+      "exports": [],
+      "links": {}
+    },
+    "docs/operator-time.md": {
+      "sha256": "f13d45329d16e2423bec00921b1c5cb01e3aa55a692bd405c8f17497eb88154e",
       "exports": [],
       "links": {}
     },
@@ -818,11 +823,11 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 604
+              "line": 606
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 610
+              "line": 612
             }
           ],
           "testCandidates": [
@@ -871,7 +876,7 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 604
+              "line": 606
             }
           ],
           "testCandidates": []
@@ -924,11 +929,11 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 501
+              "line": 503
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 612
+              "line": 614
             }
           ],
           "testCandidates": [
@@ -1057,7 +1062,7 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 340
+              "line": 342
             }
           ],
           "testCandidates": [
@@ -1096,7 +1101,7 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 279
+              "line": 281
             }
           ],
           "testCandidates": [
@@ -1111,19 +1116,19 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 70
+              "line": 71
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 93
+              "line": 94
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 106
+              "line": 107
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 212
+              "line": 214
             }
           ],
           "testCandidates": [
@@ -1155,11 +1160,11 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 136
+              "line": 137
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 216
+              "line": 218
             }
           ],
           "testCandidates": [
@@ -1174,7 +1179,7 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 127
+              "line": 128
             }
           ],
           "testCandidates": [
@@ -1198,7 +1203,7 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 422
+              "line": 424
             }
           ],
           "testCandidates": []
@@ -1207,7 +1212,7 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 351
+              "line": 353
             },
             {
               "path": "lib/qbe-evidence-provenance.cjs",
@@ -1248,7 +1253,7 @@
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 305
+              "line": 307
             }
           ],
           "testCandidates": []
@@ -1278,15 +1283,15 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 243
+              "line": 245
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 328
+              "line": 330
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 424
+              "line": 426
             }
           ],
           "testCandidates": [
@@ -1301,15 +1306,15 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 359
+              "line": 361
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 397
+              "line": 399
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 405
+              "line": 407
             }
           ],
           "testCandidates": []
@@ -1318,19 +1323,19 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 107
+              "line": 108
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 124
+              "line": 125
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 173
+              "line": 174
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 210
+              "line": 212
             }
           ],
           "testCandidates": [
@@ -1345,7 +1350,7 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 424
+              "line": 426
             }
           ],
           "testCandidates": []
@@ -1498,7 +1503,7 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 259
+              "line": 261
             }
           ],
           "testCandidates": [
@@ -1523,7 +1528,7 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 137
+              "line": 138
             }
           ],
           "testCandidates": [
@@ -1558,7 +1563,7 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 154
+              "line": 155
             }
           ],
           "testCandidates": []
@@ -1587,7 +1592,7 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 262
+              "line": 264
             }
           ],
           "testCandidates": [
@@ -1623,7 +1628,7 @@
       "links": {}
     },
     "lib/phase-eh-service.mjs": {
-      "sha256": "66d0d171c0e6777263c28dac775c8d0c073504334bac12b9f2426893a7b10ea1",
+      "sha256": "f750813e2441631018e78f6ad42b1ba479e9f0ca80a2b30a99dce57198f71f2a",
       "exports": [
         "assertFixtureAuditIntegrity",
         "assertFixtureOrderAuthorized",
@@ -1902,7 +1907,7 @@
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 385
+              "line": 387
             },
             {
               "path": "lib/public-report-text.mjs",
@@ -2216,19 +2221,19 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 107
+              "line": 108
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 211
-            },
-            {
-              "path": "lib/phase-eh-service.mjs",
-              "line": 212
+              "line": 213
             },
             {
               "path": "lib/phase-eh-service.mjs",
               "line": 214
+            },
+            {
+              "path": "lib/phase-eh-service.mjs",
+              "line": 216
             }
           ],
           "testCandidates": [
@@ -2253,15 +2258,15 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 510
+              "line": 512
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 514
+              "line": 516
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 545
+              "line": 547
             },
             {
               "path": "lib/private-fixture-export.mjs",
@@ -2295,11 +2300,11 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 567
+              "line": 569
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 581
+              "line": 583
             },
             {
               "path": "scripts/client-report.mjs",
@@ -2617,7 +2622,7 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 158
+              "line": 159
             }
           ],
           "testCandidates": [
@@ -2796,11 +2801,11 @@
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 140
+              "line": 141
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 229
+              "line": 231
             },
             {
               "path": "lib/qbe-selector-verification.mjs",
@@ -2906,7 +2911,7 @@
       }
     },
     "lib/qbe-store.cjs": {
-      "sha256": "a9f81f2e62b286f8305ba3447e31812c370e658d7809553e2f032c7e66d48117",
+      "sha256": "4a6fa7be5051f64fa371fed1af1b9ef3e0a2dbc87087439e4bde4472bcd9f32f",
       "exports": [
         "SCHEMA_VERSION",
         "assertStorePath",
@@ -2957,6 +2962,32 @@
         }
       }
     },
+    "lib/qbe-work-time.cjs": {
+      "sha256": "073f692425c25afbb750c56a4f3fd9b117a466579ace0ba75ce5ce3344980e6a",
+      "exports": [
+        "createWorkTime",
+        "installWorkTimeSchema",
+        "localClock",
+        "withMachineTime"
+      ],
+      "links": {
+        "withMachineTime": {
+          "callerCandidates": [
+            {
+              "path": "lib/phase-eh-service.mjs",
+              "line": 184
+            }
+          ],
+          "testCandidates": [
+            {
+              "path": "tests/qbe-work-time.test.cjs",
+              "line": 65,
+              "name": "machine failure is recorded and original error survives"
+            }
+          ]
+        }
+      }
+    },
     "lib/scoped-evidence.mjs": {
       "sha256": "55494e89e89de572da53598fa2933455033a448e6d508bb0c4d3d064951fe9a8",
       "exports": [
@@ -2969,7 +3000,7 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 307
+              "line": 309
             }
           ],
           "testCandidates": [
@@ -2999,7 +3030,7 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 437
+              "line": 439
             }
           ],
           "testCandidates": [
@@ -3358,6 +3389,11 @@
     },
     "scripts/qa-woocommerce.htaccess": {
       "sha256": "fd5131bea4b0cab596bf93749110833aee5339310117a03fae3e470d9918f01a",
+      "exports": [],
+      "links": {}
+    },
+    "scripts/qa-work-time.mjs": {
+      "sha256": "c95ce3da470d287bad5ddae481b8ae5f5cf98ca3adddb37324b97d645dc63884",
       "exports": [],
       "links": {}
     },
@@ -3942,6 +3978,11 @@
     },
     "tests/qbe-recovery-drill.test.mjs": {
       "sha256": "6a0f33672f00cd27c7bfab41fd3e0b4d63cc1aac03241276de1da81eff09b462",
+      "exports": [],
+      "links": {}
+    },
+    "tests/qbe-work-time.test.cjs": {
+      "sha256": "cbfcab0cec7c62967e00c11b524d8babf7f90e2a0457803b768d7350b7e0587b",
       "exports": [],
       "links": {}
     },

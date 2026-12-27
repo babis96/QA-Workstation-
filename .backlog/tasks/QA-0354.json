@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0354",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Instrument operator and machine time by stage",
+  "outcome": "Provide durable scoped time measurements for a future authorized operator pilot without claiming the 30-minute target.",
+  "status": "awaiting_verification",
+  "revision": 6,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Reuse the existing SQLite store for separate operator and machine time sessions.",
+    "Reject overlapping operator sessions and preserve uncertain intervals as incomplete.",
+    "Exercise restart, concurrency, clock changes and machine failures with synthetic tests.",
+    "Connect optional machine timing to the authorized fixture execution boundary."
+  ],
+  "scope": {
+    "include": [
+      "Offline comparison and private trust input."
+    ],
+    "exclude": [
+      "Live customer access, production key provisioning, paid services and main."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/reviews/FIX-008.json",
+      "purpose": "External operator timing remains required."
+    },
+    {
+      "path": "lib/qbe-store.cjs",
+      "purpose": "Existing durable SQLite store."
+    },
+    {
+      "path": "tests/qbe-economics-backup.test.cjs",
+      "purpose": "Existing economics and backup behavior."
+    }
+  ],
+  "outputs": [
+    "lib/qbe-work-time.cjs",
+    "lib/qbe-store.cjs",
+    "scripts/qa-work-time.mjs",
+    "tests/qbe-work-time.test.cjs",
+    "docs/operator-time.md",
+    "lib/phase-eh-service.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Time sessions are scoped, durable and distinguish operators and machines.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/qbe-work-time.cjs",
+        "text": "workTimeReport"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "An operator can record and inspect time locally.",
+      "check": {
+        "kind": "file_contains",
+        "path": "scripts/qa-work-time.mjs",
+        "text": "transitionWorkTime"
+      }
+    },
+    {
+      "id": "AC3",
+      "statement": "Uncertain intervals and concurrent sessions are tested.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/qbe-work-time.test.cjs",
+        "text": "interrupted intervals remain incomplete"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798383665,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798383666,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798383825,
+      "actor": "codex",
+      "action": "release",
+      "detail": "Expand the scoped work to connect machine timing to the existing authorized fixture runner."
+    },
+    {
+      "at": 1798383825,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Include the authorized execution boundary for real machine timing. | before=32e6596d14922fa348609495e3de4d0593d2f5b79858bca7cb7844b5056bab03 after=3df4ff93798f11c1c21d2f9e94b5027cc0b83c2707d6899a02c9b5d5e6556dc3"
+    },
+    {
+      "at": 1798383826,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798384922,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

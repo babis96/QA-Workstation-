@@ -16,6 +16,7 @@ function example(){
   // The trace always includes these production review targets.
   'lib/qbe-intake-history.cjs':'module.exports = {};',
   'lib/qbe-intake-consent.cjs':'module.exports = {};',
+  'lib/qbe-work-time.cjs':'module.exports = {};',
   'lib/qa-result-model.cjs':'module.exports = {};',
   'lib/legacy-result-model.cjs':'module.exports = {};',
   'lib/legacy-failure-cause.cjs':'module.exports = {};',

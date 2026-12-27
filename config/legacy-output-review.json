@@ -130,9 +130,9 @@
     {
       "id": "OUT-010",
       "path": "lib/phase-eh-service.mjs",
-      "sha256": "66d0d171c0e6777263c28dac775c8d0c073504334bac12b9f2426893a7b10ea1",
+      "sha256": "f750813e2441631018e78f6ad42b1ba479e9f0ca80a2b30a99dce57198f71f2a",
       "status": "bounded",
-      "behavior": "Fixture execution binds stored approval and reservation policy.",
+      "behavior": "Fixture execution binds stored approval and reservation policy, then records machine timing.",
       "remaining": "Other service paths require independent review.",
       "test": {
         "path": "tests/fixture-policy-binding.test.mjs",
