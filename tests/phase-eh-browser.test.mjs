@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
-import {createHmac} from 'node:crypto';
+import {createHmac,generateKeyPairSync} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {checkPrintedResults} from './helpers/printed-result-check.mjs';
 import {verifyPrintedCaptures} from './helpers/pdf-capture-check.mjs';
@@ -36,7 +36,7 @@ const scope={tenantId:'tenant_a',orderId:'order_a',runId:'run_a'};
 const executablePath=process.env.QA_EH_CHROMIUM||undefined;
 const cases=[{id:'cart',path:'/cart',selector:'#total',business:{oracleRef:'cart-quote-v1',expected:{totalMinor:2400,stock:5},
  uiSelectors:{totalMinor:'#total',stock:'#stock'},apiPath:'/api/quote'}}];
-let root,shop,store,audit,stage,output,oldPolicy,deliveryReviewer;
+let root,shop,store,audit,stage,output,oldPolicy,deliveryReviewer,evidenceKeys,evidenceTrust;
 // Explicit synthetic reviewer used only by the fixture tests.
 async function reviewFixture(args){
  const review=await prepareFixtureOrder(args);
@@ -55,6 +55,8 @@ function policy(currentScope=scope){
 before(async()=>{
  root=fs.mkdtempSync(path.join(os.tmpdir(),'qa-eh-browser-'));oldPolicy=process.env.QBE_LOCAL_POLICY;
  deliveryReviewer=testDeliveryReviewer(path.join(root,'delivery-trust.json'),'tenant_a');
+ evidenceKeys=generateKeyPairSync('ed25519');
+ evidenceTrust={tenantId:scope.tenantId,trustedKeys:new Map([['recorder_a',evidenceKeys.publicKey]]),maxAgeMs:3600000};
  policy();store=storeModule.openStore(path.join(root,'state.sqlite'));
  shop=await createShop(0,{fault:true});
 });
@@ -181,7 +183,8 @@ test('H-03 Chromium Firefox and WebKit execute scoped UI and API checks',{timeou
  await checkJourneyMatrix(executablePath);
  const permission={environment:'local-fixture',storeVersionDigest:'a'.repeat(64),resourceGrants:fixtureResourceGrants('cart'),status:'ACTIVE',expiresAt:new Date(Date.now()+300000).toISOString(),
   allowedOrigins:[new URL(shop.url).origin],scope,maxPages:10};
- const args={store,target:shop.url,scope,permission,executablePaths:executablePath?{chromium:executablePath}:{},cases};
+ const args={store,target:shop.url,scope,permission,executablePaths:executablePath?{chromium:executablePath}:{},cases,
+  evidenceSigner:{signerId:'recorder_a',privateKey:evidenceKeys.privateKey}};
  await assert.rejects(executeFixtureOrder(args),/approval_required/);
  await reviewFixture(args);
  const result=await executeFixtureOrder(args);
@@ -199,6 +202,7 @@ test('H-04 dashboard reports measured progress and browser attribution',()=>{
  assert.equal(snapshot.counts.unexpected,3);assert.equal(new Set(snapshot.results.map(r=>r.engine)).size,3);
 });
 test('H-05 bilingual PDF and screenshot package is staged privately',{timeout:300000},async()=>{
+ await assert.rejects(stageDelivery(audit,{directory:path.join(root,'missing-trust.pending'),requireSignedEvidence:true}),/SIGNED_EVIDENCE_TRUST_REQUIRED/);
  const prior=audit.results[0].reason;
  audit.results[0].reason='FORGED_REASON';
  try{
@@ -228,9 +232,9 @@ test('H-05 bilingual PDF and screenshot package is staged privately',{timeout:30
    findingId:actualId,evidenceSha256,reviewerId:'reviewer_a',decision:'approved',severity:'high',confidence:'high',
    impact:{en:'Reviewed displayed total mismatch.',el:'Ελεγμένη διαφορά εμφανιζόμενου συνόλου.'},
    issuedAt:now-1000,expiresAt:now+60000});
-  await assert.rejects(stageDelivery(audit,{directory:path.join(root,'forged-review.pending'),executablePath,
+  await assert.rejects(stageDelivery(audit,{directory:path.join(root,'forged-review.pending'),executablePath,evidenceTrust,requireSignedEvidence:true,
    assessments:[{...assessment,payload:{...assessment.payload,severity:'critical'}}]}),/SIGNATURE_INVALID/);
-  stage=await stageDelivery(audit,{directory:path.join(root,'order.pending'),site:'Controlled shop',executablePath,
+  stage=await stageDelivery(audit,{directory:path.join(root,'order.pending'),site:'Controlled shop',executablePath,evidenceTrust,requireSignedEvidence:true,
    assessments:[assessment]});
  }finally{reviewer.restore();}
  const receipt=JSON.parse(fs.readFileSync(path.join(stage.directory,'receipt.json')));
@@ -239,6 +243,26 @@ test('H-05 bilingual PDF and screenshot package is staged privately',{timeout:30
  assert.equal(new Set(provenance.map(p=>p.findingId)).size,6);
  assert.deepEqual(receipt.resultModel, dashboardSnapshot(audit).resultModel);
  output=stage.directory;
+ assert.equal(receipt.signedEvidencePolicy,'ed25519-v1');
+ assert.equal(receipt.signedCaptureReceipts.length,provenance.length);
+ const trustFile=path.join(root,'capture-trust.json');
+ fs.writeFileSync(trustFile,JSON.stringify({version:1,tenantId:scope.tenantId,
+  signers:{recorder_a:evidenceKeys.publicKey.export({type:'spki',format:'pem'}).toString()}}),{mode:0o600});
+ const verify=(directory,digest,tenant=scope.tenantId)=>JSON.parse(execFileSync(process.execPath,[
+  path.resolve('scripts/verify-signed-fixture-package.mjs'),'--package',directory,'--scope',
+  [tenant,scope.orderId,scope.runId].join('/'),'--digest',digest,'--trust',trustFile,'--max-age-ms','3600000'
+ ],{encoding:'utf8',stdio:['ignore','pipe','pipe']}));
+ assert.equal(verify(output,stage.digest).captures,provenance.length);
+ assert.throws(()=>verify(output,'f'.repeat(64)));
+ assert.throws(()=>verify(output,stage.digest,'tenant_b'));
+ const tampered=path.join(root,'tampered-signed.pending');
+ fs.cpSync(output,tampered,{recursive:true});
+ const tamperedFile=path.join(tampered,'receipt.json'),altered=JSON.parse(fs.readFileSync(tamperedFile,'utf8'));
+ const signature=altered.signedCaptureReceipts[0].signature;
+ altered.signedCaptureReceipts[0].signature=(signature[0]==='A'?'B':'A')+signature.slice(1);
+ fs.writeFileSync(tamperedFile,JSON.stringify(altered));
+ const tamperedDigest=delivery.inspectPackage(tampered);
+ assert.throws(()=>verify(tampered,tamperedDigest),error=>error.stderr.includes('EVIDENCE_SIGNATURE_INVALID'));
  assert.equal(delivery.inspectPackage(output),stage.digest);
  for(const lang of ['el','en']){
   assert.ok(fs.statSync(path.join(output,'premium-'+lang+'.pdf')).size>1000);
@@ -264,8 +288,11 @@ test('H-05 bilingual PDF and screenshot package is staged privately',{timeout:30
 });
 test('H-06 publication requires approval bound to the exact package',{timeout:120000},async()=>{
  await checkCapturePrivacy(executablePath);
- const publish=()=>publishDelivery({store,scope,pending:output,destination:path.join(root,'published'),scopeDigest:stage.scopeDigest});
- const review=proof=>reviewDelivery({store,scope,pending:output,scopeDigest:stage.scopeDigest,proof});
+ const publish=()=>publishDelivery({store,scope,pending:output,destination:path.join(root,'published'),scopeDigest:stage.scopeDigest,
+  requireSignedEvidence:true,evidenceTrust});
+ const review=proof=>reviewDelivery({store,scope,pending:output,scopeDigest:stage.scopeDigest,proof,requireSignedEvidence:true,evidenceTrust});
+ assert.throws(()=>reviewDelivery({store,scope,pending:output,scopeDigest:stage.scopeDigest,
+  proof:{payload:{previewLanguage:'en'}},requireSignedEvidence:true}),/TRUST_REQUIRED/);
  const info={directory:output,scopeDigest:stage.scopeDigest};
  assert.throws(publish,/DELIVERY_REVIEW_REQUIRED/);
  assert.equal(store.approveDelivery(scope,stage.digest,'operator_a'),true);
@@ -285,11 +312,11 @@ test('H-06 publication requires approval bound to the exact package',{timeout:12
 test('H-07 private delivery publishes atomically and completes 20 synthetic orders',{timeout:900000},async t=>{
  await checkCommerceBrowser(executablePath);
  const destination=path.join(root,'published');
- assert.throws(()=>publishDelivery({store,scope,pending:output,destination,scopeDigest:'0'.repeat(64)}),/SCOPE_MISMATCH/);
- const result=publishDelivery({store,scope,pending:output,destination,scopeDigest:stage.scopeDigest});
+ assert.throws(()=>publishDelivery({store,scope,pending:output,destination,scopeDigest:'0'.repeat(64),requireSignedEvidence:true,evidenceTrust}),/SCOPE_MISMATCH/);
+ const result=publishDelivery({store,scope,pending:output,destination,scopeDigest:stage.scopeDigest,requireSignedEvidence:true,evidenceTrust});
  output=result.destination;assert.equal(fs.existsSync(stage.directory),false);
  assert.throws(()=>reviewDelivery({store,scope,pending:output,scopeDigest:stage.scopeDigest,
-  proof:deliveryReviewer.proof(scope,{directory:output,scopeDigest:stage.scopeDigest},'reject')}),/REVIEW_FROZEN/);
+  proof:deliveryReviewer.proof(scope,{directory:output,scopeDigest:stage.scopeDigest},'reject'),requireSignedEvidence:true,evidenceTrust}),/REVIEW_FROZEN/);
 
  assert.equal(delivery.inspectPackage(output),stage.digest);
  assert.throws(()=>publishDelivery({store,scope,pending:output,destination,scopeDigest:stage.scopeDigest}),/DESTINATION/);
@@ -341,12 +368,14 @@ test('H-08 one scoped retest checks fixes after approved delivery',{timeout:3000
  const nextScope={...scope,runId:'retest_a'};
  policy(nextScope);shop.setFault(false);
  const args={store,originalScope:scope,originalDirectory:output,originalDigest:stage.digest,
-  scopeDigest:stage.scopeDigest,retestRun:'retest_a',target:shop.url,cases,
+  scopeDigest:stage.scopeDigest,retestRun:'retest_a',target:shop.url,cases,requireSignedEvidence:true,evidenceTrust,evidenceSigner:{signerId:'recorder_a',privateKey:evidenceKeys.privateKey},
   permission:{environment:'local-fixture',storeVersionDigest:'b'.repeat(64),resourceGrants:fixtureResourceGrants('cart'),status:'ACTIVE',expiresAt:new Date(Date.now()+300000).toISOString(),
    allowedOrigins:[new URL(shop.url).origin],scope:nextScope,maxPages:10},
   executablePaths:executablePath?{chromium:executablePath}:{}};
  await reviewFixture({store,target:shop.url,scope:nextScope,permission:args.permission,cases,executablePaths:args.executablePaths});
+ await assert.rejects(runRetest({...args,evidenceSigner:undefined}),/SIGNED_EVIDENCE_SIGNER_REQUIRED/);
  const result=await runRetest(args);
+ assert.equal(result.audit.evidenceSigningRequired,true);
  assert.ok(result.comparison.every(r=>r.status==='resolved'));
  assert.ok(result.audit.results.every(r=>r.status==='expected'));
  await assert.rejects(runRetest(args),/RETEST_ALREADY_USED/);

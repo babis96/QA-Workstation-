@@ -39,7 +39,7 @@
     "lib/qbe-execution-gateway.mjs": "765b3714d438b2afe3a19896f1433e5e852091801b0b02fa446b3ec34dabe306",
     "lib/qbe-order-fixture.cjs": "0c32664734ffa3062d0744f16b6df2891ad57925c658ad6e7099ffe25f579116",
     "lib/qbe-store.cjs": "f667d2d59da252f440c77c53a292dd19615e9cb6c0a8f55cb81d3df177b2b29f",
-    "lib/scoped-evidence.mjs": "8fd52915431cb6ed3485ec84799ca36eb499af19059a2ec3e66e2a25a0daf6a1",
+    "lib/scoped-evidence.mjs": "55494e89e89de572da53598fa2933455033a448e6d508bb0c4d3d064951fe9a8",
     "tests/accessibility.spec.ts": "dfb5cfece8b9d7ce45f80719116ef374e914e16c2f5765bf55a591f98d8f72f0",
     "tests/checkout-contract.ts": "efaa7e7d04c06f96ad1c067428b6e0518e5a6276de6d25f15387da43cf2cfa2b",
     "tests/checkout.spec.ts": "342d72c5e3775d8aa42ab0ccedb57368502ab1795ad9cad7820ac9ff817fac55",
@@ -331,7 +331,7 @@
     },
     "provenance": {
       "path": "lib/scoped-evidence.mjs",
-      "line": 28,
+      "line": 43,
       "anchor": "export function verifyFixtureCapture",
       "role": "component"
     },
@@ -1505,6 +1505,13 @@
       "previousSha256": "053e5a1434c76c0a9dc64a875e8b4e0fc8a22e2e88c1d44cc670ad76a29a88e8",
       "sha256": "f667d2d59da252f440c77c53a292dd19615e9cb6c0a8f55cb81d3df177b2b29f",
       "reason": "Persist stop generations and bind cancellation across restarted fixture workers."
+    },
+    {
+      "path": "lib/scoped-evidence.mjs",
+      "baseCommit": "96dd3abd2cff5e924e882e96c8904330cf01b5a2",
+      "previousSha256": "8fd52915431cb6ed3485ec84799ca36eb499af19059a2ec3e66e2a25a0daf6a1",
+      "sha256": "55494e89e89de572da53598fa2933455033a448e6d508bb0c4d3d064951fe9a8",
+      "reason": "Add independently verifiable Ed25519 receipts to local fixture captures."
     }
   ]
 }

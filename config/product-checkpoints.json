@@ -80,15 +80,15 @@
       "id": "FIX-002-06",
       "description": "T120 — Σύνδεσε κάθε τεκμήριο με tenant, order, run, scope, revision κανόνα, case, browser, χρόνο και digest πραγματικών bytes.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-069.md",
-      "remaining": "The local screenshot helper signs the tenant, order, run, scope revision, case, browser, viewport, finding, time and byte digest. Other evidence types and provisioning of trusted recorder keys remain unverified."
+      "evidence": "certifications/PRODUCT-INCREMENT-070.md",
+      "remaining": "Local fixture screenshots can carry Ed25519 receipts with scope, revision, case, browser, viewport, time and byte digest. The staged package can be independently verified with tenant-specific public keys and an externally pinned digest. Other evidence types and production key provisioning remain unverified."
     },
     {
       "id": "FIX-002-07",
       "description": "T120 — Απόρριψε μικτή προέλευση, παλιό run ή παραποιημένο αρχείο πριν από staging, έγκριση και παράδοση.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-069.md",
-      "remaining": "The local screenshot verifier rejects changed bytes, foreign scope, expired receipts and untrusted signers. Other evidence exporters and production trust provisioning remain unverified."
+      "evidence": "certifications/PRODUCT-INCREMENT-070.md",
+      "remaining": "The signed local fixture path rejects changed bytes, foreign scope, expired receipts and untrusted signers. A separate process verifies the staged package against an expected digest. Other exporters and production trust provisioning remain unverified."
     },
     {
       "id": "FIX-002-08",
@@ -402,8 +402,8 @@
       "id": "FIX-007-03",
       "description": "**E-03** — Έλεγχος βασικών πεδίων scope. **Κλείσιμο** — Επανυπολόγισε digest, ταυτότητα και προέλευση για κάθε πραγματικό τεκμήριο. Αλλαγή bytes μπλοκάρει export.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-069.md",
-      "remaining": "Fixture and exploratory provenance is checked. The local screenshot receipt verifies a trusted Ed25519 signer, exact scope, age and bytes. Other exporters and production key provisioning remain unverified."
+      "evidence": "certifications/PRODUCT-INCREMENT-070.md",
+      "remaining": "Fixture and exploratory provenance is checked. The optional signed fixture path verifies the trusted signer, exact scope, age and bytes during staging and in a separate package verifier. Other exporters and production key provisioning remain unverified."
     },
     {
       "id": "FIX-007-04",

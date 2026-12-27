@@ -78,12 +78,12 @@
       "remaining": "Legacy evidence, handoff and triage require private output. The scoped screenshot helper now writes a masked PNG and signed receipt without overwrite. Other active export routes still require output-level tests or explicit denial."
     },
     "FIX-002-06": {
-      "evidence": "certifications/PRODUCT-INCREMENT-069.md",
-      "remaining": "The local screenshot helper signs the tenant, order, run, scope revision, case, browser, viewport, finding, time and byte digest. Other evidence types and provisioning of trusted recorder keys remain unverified."
+      "evidence": "certifications/PRODUCT-INCREMENT-070.md",
+      "remaining": "Local fixture screenshots can carry Ed25519 receipts with scope, revision, case, browser, viewport, time and byte digest. The staged package can be independently verified with tenant-specific public keys and an externally pinned digest. Other evidence types and production key provisioning remain unverified."
     },
     "FIX-002-07": {
-      "evidence": "certifications/PRODUCT-INCREMENT-069.md",
-      "remaining": "The local screenshot verifier rejects changed bytes, foreign scope, expired receipts and untrusted signers. Other evidence exporters and production trust provisioning remain unverified."
+      "evidence": "certifications/PRODUCT-INCREMENT-070.md",
+      "remaining": "The signed local fixture path rejects changed bytes, foreign scope, expired receipts and untrusted signers. A separate process verifies the staged package against an expected digest. Other exporters and production trust provisioning remain unverified."
     },
     "FIX-003-01": {
       "evidence": "tests/phase-eh-browser.test.mjs",
@@ -122,8 +122,8 @@
       "remaining": "Local multi-finding comparison across three browsers and durable claim recovery are tested. Merchant version provenance and independently authorized staging retest remain unverified."
     },
     "FIX-007-03": {
-      "evidence": "certifications/PRODUCT-INCREMENT-069.md",
-      "remaining": "Fixture and exploratory provenance is checked. The local screenshot receipt verifies a trusted Ed25519 signer, exact scope, age and bytes. Other exporters and production key provisioning remain unverified."
+      "evidence": "certifications/PRODUCT-INCREMENT-070.md",
+      "remaining": "Fixture and exploratory provenance is checked. The optional signed fixture path verifies the trusted signer, exact scope, age and bytes during staging and in a separate package verifier. Other exporters and production key provisioning remain unverified."
     },
     "FIX-007-29": {
       "evidence": "tests/fixture-live-progress.test.mjs",
