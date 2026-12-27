@@ -22,7 +22,7 @@ export function verifyFindingOutputCanaries(t){
  assert.match(compare.stdout,/REDACTED/);
  const events=path.join(dir,'events.json');
  fs.writeFileSync(events,JSON.stringify({events:[{id:'finding_a',type:'new',severity:'critical',
-  title:'Authorization: Bearer CANARY_NOTIFY'}]}));
+  title:'Authorization: Bearer CANARY_NOTIFY'}]}),{mode:0o600});
  const notify=run('scripts/notify.mjs',['--events',events]);
  assert.equal(notify.status,0,notify.stderr);
  assert.match(notify.stdout,/DRY-RUN/);

@@ -82,3 +82,33 @@ test('late publication is rejected and interrupted replacement retains a private
   assert.equal(fs.statSync(path.join(reports,'recovery',snapshots[0],'client-summary.json')).mode&0o077,0);
  }finally{fs.rmSync(root,{recursive:true,force:true});}
 });
+
+test('private records admit one concurrent writer and preserve existing bytes',{timeout:20000},async t=>{
+ const {readPrivateBytes,writePrivateBytes}=await import('../lib/private-record-store.mjs');
+ const root=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'qa-record-race-'));
+ t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+ const file=path.join(root,'record.json'),url=new URL('../lib/private-record-store.mjs',import.meta.url).href;
+ const code=`import {writePrivateBytes} from ${JSON.stringify(url)};
+ try{writePrivateBytes(process.argv[1],Buffer.from(process.argv[2]),1000);}
+ catch(e){process.exitCode=e.message==='PRIVATE_RECORD_EXISTS'?10:20;}`;
+ const children=Array.from({length:8},(_,i)=>spawn(process.execPath,['--input-type=module','-e',code,file,String(i)],{stdio:'ignore'}));
+ const results=await Promise.all(children.map(p=>once(p,'close').then(([code])=>code)));
+ assert.equal(results.filter(x=>x===0).length,1);
+ assert.equal(results.filter(x=>x===10).length,7);
+ const winner=String(results.indexOf(0));
+ assert.equal(readPrivateBytes(file,1000).toString(),winner);
+ assert.equal(fs.statSync(file).mode&0o077,0);
+ assert.throws(()=>writePrivateBytes(file,Buffer.from('replacement'),1000),/PRIVATE_RECORD_EXISTS/);
+ assert.equal(fs.readFileSync(file,'utf8'),winner);
+ assert.deepEqual(fs.readdirSync(root),['record.json']);
+});
+
+test('private record publication refuses symlink destinations',async t=>{
+ const {writePrivateBytes}=await import('../lib/private-record-store.mjs');
+ const root=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'qa-record-link-'));
+ t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+ const target=path.join(root,'target'),link=path.join(root,'link');
+ fs.writeFileSync(target,'original',{mode:0o600});fs.symlinkSync(target,link);
+ assert.throws(()=>writePrivateBytes(link,Buffer.from('replacement'),1000));
+ assert.equal(fs.readFileSync(target,'utf8'),'original');
+});
