@@ -68,14 +68,14 @@
       "description": "T119 — Έλεγξε headers, cookies, nested JSON, κωδικοποιημένες URL, προσωπικά δεδομένα και άγνωστα πεδία με μοναδικούς συνθετικούς δείκτες.",
       "status": "PARTIAL",
       "evidence": "tests/privacy-boundary.test.mjs",
-      "remaining": "Structured scrubbing and client HTML/PDF checks are tested. The legacy client audit now rejects sensitive structured fields and secret-bearing URLs before archival or report output. Remaining routes need individual tests or explicit denial."
+      "remaining": "Structured scrubbing, client artifacts and manual QA history reject known secret and personal-data canaries. Manual intake also validates tenant paths. Additional output routes remain under review."
     },
     {
       "id": "FIX-002-05",
       "description": "T119 — Έλεγξε χωριστά traces, screenshots, logs, clipboard, προσωρινά αρχεία και τελικό PDF. Μπλόκαρε μη ελεγμένες εξόδους.",
       "status": "PARTIAL",
       "evidence": "tests/privacy-boundary.test.mjs",
-      "remaining": "Selected privacy boundaries are tested. Actual client PDFs are scanned before staging and publication, including recovery. Remaining active outputs still need individual tests or explicit denial. Evidence Markdown and offline triage output now also pass a shared privacy check and seeded file and console canaries. Comparison state and notification payloads also use checked redacted values. Remaining legacy routes still require review."
+      "remaining": "Client HTML/PDF, evidence Markdown, triage, legacy audit, comparisons and notifications have checks. Manual QA history and legacy handoff outputs now check privacy before writing. Other routes still require individual tests or explicit denial."
     },
     {
       "id": "FIX-002-06",
@@ -117,7 +117,7 @@
       "description": "Σύνδεσε φόρμα πελάτη και παραγγελία με πραγματικά όρια ανάθεσης αντί της σταθερής contract.limits.",
       "status": "PARTIAL",
       "evidence": "tests/phase-eh-browser.test.mjs",
-      "remaining": "Accepted intake lists bind to the local fixture execution, quote and signed sandbox billing. External adapters remain unverified."
+      "remaining": "Local intake creation now validates tenant slugs, URLs, paths and private configuration values. Accepted scope and sandbox billing bind to execution. External adapters remain unverified."
     },
     {
       "id": "FIX-003-02",
@@ -397,7 +397,7 @@
       "description": "**E-02** — Επιλεγμένα μυστικά και μικρό σχήμα metadata. **Κλείσιμο** — Τρέξε το T119 σε κάθε ενεργό exporter με ελεγχόμενα δεδομένα και έλεγξε το παραγόμενο αρχείο.",
       "status": "PARTIAL",
       "evidence": "tests/helpers/export-privacy-check.mjs",
-      "remaining": "Client HTML/PDF, evidence Markdown, triage and legacy client audit output are checked with seeded canaries. Other active export routes still need output-level tests or documented exclusions. Comparison state and notification payloads also use checked redacted values. Remaining legacy routes still require review."
+      "remaining": "Client artifacts, evidence Markdown, triage, legacy audit, manual QA history and handoff outputs check known privacy canaries or structured values. Other active export routes still need output-level tests or documented exclusions."
     },
     {
       "id": "FIX-007-03",
@@ -411,7 +411,7 @@
       "description": "**E-04** — Στατική απογραφή και hashes. **Κλείσιμο** — Κλείσε με δοκιμή ή τεκμηριωμένη εξαίρεση κάθε διαδρομή Γ. Η ενημέρωση hash μόνη της δεν αρκεί.",
       "status": "PARTIAL",
       "evidence": "config/phase-eh-export-register.json",
-      "remaining": "An independent inventory audit checks source hashes, candidate paths and recorded signals. Client report, evidence Markdown, triage and legacy client audit output have privacy checks. Remaining active routes still need output-level tests or explicit denial. Comparison state and notification payloads also use checked redacted values. Remaining legacy routes still require review."
+      "remaining": "The static inventory checks source hashes for 63 writer candidates. Client report, evidence, triage, audit, comparison, notification, manual QA and handoff routes have additional safeguards. Remaining routes still need output-level tests or explicit denial."
     },
     {
       "id": "FIX-007-05",

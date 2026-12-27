@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import {assertClientArtifactValues,assertClientArtifactText} from '../lib/client-artifact-privacy.mjs';
 
 const repoRoot = fileURLToPath(new URL('..', import.meta.url));
 
@@ -51,7 +52,6 @@ const payload = {
   },
 };
 
-fs.writeFileSync(path.join(outDir, 'handoff.json'), JSON.stringify(payload, null, 2) + '\n', 'utf8');
 
 const md = [
   '# QA Workstation — Client Handoff Summary',
@@ -65,10 +65,13 @@ const md = [
   '',
   '## Scope & Caveats',
   '- Gates with `SKIP_ENV` were not executed in the current environment and must be explicitly scoped per client engagement.',
-  '- Live production runs require `QA_ALLOW_LIVE_PROD=1` and redaction verification prior to delivery.',
+  '- Live access requires an independently approved scope and a supported adapter.',
   '',
 ].join('\n');
 
-fs.writeFileSync(path.join(outDir, 'HANDOFF.md'), md, 'utf8');
+assertClientArtifactValues(payload);
+assertClientArtifactText(md);
+fs.writeFileSync(path.join(outDir, 'handoff.json'), JSON.stringify(payload, null, 2) + '\n', {encoding:'utf8',mode:0o600});
+fs.writeFileSync(path.join(outDir, 'HANDOFF.md'), md, {encoding:'utf8',mode:0o600});
 console.log(JSON.stringify(payload, null, 2));
 if (verdict !== 'GO') process.exit(verdict==='INCOMPLETE'?2:1);

@@ -6,7 +6,7 @@ import {listVerifiedScreenshots} from '../lib/competitive-exploratory-evidence.m
 import {saveScreenshot,readScreenshot} from '../lib/competitive-exploratory-evidence.mjs';
 import {saveExploratory,loadExploratory} from '../lib/competitive-exploratory-store.mjs';
 import crypto from 'node:crypto';
-import { recordManualQa } from '../scripts/record-manual-qa.mjs';
+import { recordManualQa,manualQaRequestStatus,MANUAL_QA_BODY_LIMIT } from '../scripts/record-manual-qa.mjs';
 import { loadTestPlans } from '../scripts/test-plans.mjs';
 import { buildPortalView } from '../scripts/build-portal-view.mjs';
 import { listScheduledClients } from '../scripts/run-scheduler.mjs';
@@ -310,18 +310,26 @@ const server = http.createServer((req, res) => {
   }
   const mqaMatch = url.pathname.match(/^\/api\/clients\/([a-zA-Z0-9._-]+)\/manual-qa$/);
   if (mqaMatch && req.method === 'POST') {
-    const slug = mqaMatch[1];
-    let body = '';
-    req.on('data', (ch) => { body += ch; });
-    req.on('end', () => {
-      try {
-        const item = JSON.parse(body || '{}');
-        const saved = recordManualQa(path.join(process.cwd(), 'engagements'), slug, item);
-        res.writeHead(200, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ ok: true, entry: saved }));
-      } catch (e) {
-        res.writeHead(400, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ ok: false, error: e.message }));
+    const slug=mqaMatch[1],status=manualQaRequestStatus(req.headers);
+    if(status)return json(res,status,{ok:false,error:'MANUAL_QA_REQUEST_DENIED'});
+    if(!validSlug(slug))return json(res,400,{ok:false,error:'MANUAL_QA_SCOPE_INVALID'});
+    let size=0,overflow=false;const chunks=[];
+    req.on('data',chunk=>{
+      size+=chunk.length;
+      if(size>MANUAL_QA_BODY_LIMIT){overflow=true;chunks.length=0;return;}
+      if(!overflow)chunks.push(chunk);
+    });
+    req.on('error',()=>{if(!res.writableEnded)json(res,400,{ok:false,error:'MANUAL_QA_REQUEST_INVALID'});});
+    req.on('end',()=>{
+      if(res.writableEnded)return;
+      if(overflow)return json(res,413,{ok:false,error:'MANUAL_QA_BODY_TOO_LARGE'});
+      try{
+        const item=JSON.parse(Buffer.concat(chunks).toString('utf8'));
+        const entry=recordManualQa(engDir,slug,item);
+        return json(res,200,{ok:true,entry});
+      }catch(error){
+        return json(res,error.message==='MANUAL_QA_BUSY'?409:400,
+          {ok:false,error:error.message==='MANUAL_QA_BUSY'?'MANUAL_QA_BUSY':'MANUAL_QA_REVIEW_REQUIRED'});
       }
     });
     return;
