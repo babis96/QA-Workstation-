@@ -2,8 +2,8 @@
   "version": 1,
   "checkpointCounts": {
     "VERIFIED": 51,
-    "PARTIAL": 32,
-    "OPEN": 2,
+    "PARTIAL": 33,
+    "OPEN": 1,
     "BLOCKED": 7
   },
   "checkpoints": [
@@ -59,9 +59,9 @@
     {
       "id": "FIX-002-03",
       "description": "Δοκίμασε καθαρό WSL, επανεκκίνηση μετά από διακοπή και επαναφορά backup με έλεγχο hash.",
-      "status": "OPEN",
-      "evidence": "",
-      "remaining": "Acceptance evidence has not been recorded."
+      "status": "PARTIAL",
+      "evidence": "docs/qbe-recovery-drill.md",
+      "remaining": "The synthetic Linux drill exercises clean shell resolution, SIGKILL during an uncommitted SQLite transaction, online backup, trusted-hash restore and tenant isolation. The actual clean WSL installation, browser setup and machine-specific restart evidence remain unverified."
     },
     {
       "id": "FIX-002-04",

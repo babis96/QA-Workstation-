@@ -4,7 +4,7 @@
   "summary": {
     "requirements": 200,
     "blocked": 31,
-    "withStaticCallerAndTest": 123,
+    "withStaticCallerAndTest": 124,
     "independentlyVerified": 0
   },
   "phaseParents": [
@@ -2087,6 +2087,14 @@
         }
       }
     },
+    "lib/qbe-recovery-drill.cjs": {
+      "sha256": "1e567b05ba25b573d8abc3f99d5cc6721d3feee521245a6bbe81d7c2d3d9e560",
+      "exports": [
+        "isWslKernel",
+        "runRecoveryDrill"
+      ],
+      "links": {}
+    },
     "lib/qbe-recurring.cjs": {
       "sha256": "5bd7d2cfe3f0bb0b545f5d96f534cef95444f9c916c773ec8a5e0482f7ad9891",
       "exports": [
@@ -2156,7 +2164,16 @@
       ],
       "links": {
         "backupInstance": {
-          "callerCandidates": [],
+          "callerCandidates": [
+            {
+              "path": "lib/qbe-recovery-drill.cjs",
+              "line": 84
+            },
+            {
+              "path": "scripts/qbe-sqlite-recovery.mjs",
+              "line": 6
+            }
+          ],
           "testCandidates": [
             {
               "path": "tests/sqlite-recovery.test.mjs",
@@ -2176,7 +2193,24 @@
           ]
         },
         "restoreInstance": {
-          "callerCandidates": [],
+          "callerCandidates": [
+            {
+              "path": "lib/qbe-recovery-drill.cjs",
+              "line": 93
+            },
+            {
+              "path": "lib/qbe-recovery-drill.cjs",
+              "line": 95
+            },
+            {
+              "path": "lib/qbe-recovery-drill.cjs",
+              "line": 96
+            },
+            {
+              "path": "lib/qbe-recovery-drill.cjs",
+              "line": 97
+            }
+          ],
           "testCandidates": [
             {
               "path": "tests/sqlite-recovery.test.mjs",
@@ -2198,20 +2232,20 @@
         "openStore": {
           "callerCandidates": [
             {
+              "path": "lib/qbe-recovery-drill.cjs",
+              "line": 78
+            },
+            {
+              "path": "lib/qbe-recovery-drill.cjs",
+              "line": 89
+            },
+            {
+              "path": "lib/qbe-recovery-drill.cjs",
+              "line": 98
+            },
+            {
               "path": "lib/qbe-reserved-runner.mjs",
               "line": 21
-            },
-            {
-              "path": "lib/qbe-sqlite-recovery.cjs",
-              "line": 74
-            },
-            {
-              "path": "scripts/client-report.mjs",
-              "line": 44
-            },
-            {
-              "path": "scripts/client-report.mjs",
-              "line": 61
             }
           ],
           "testCandidates": [
@@ -2541,6 +2575,11 @@
       "exports": [],
       "links": {}
     },
+    "scripts/qa-node.sh": {
+      "sha256": "c7601dae93cb01969b42ddda9d5d7b7ee5bcc1b1e3950e496036f6bb5c86b1ed",
+      "exports": [],
+      "links": {}
+    },
     "scripts/qbe-execute-fixture.mjs": {
       "sha256": "bce2fb42041e41241b3ff90a2e14b8aa52ed2825ef0fd040137b69ae98e96e85",
       "exports": [],
@@ -2548,6 +2587,16 @@
     },
     "scripts/qbe-intake-serve.cjs": {
       "sha256": "f30300fb4e814e8aa7112c6b284e8cf7361ddebd1ba971aa068e9dd6307f4a06",
+      "exports": [],
+      "links": {}
+    },
+    "scripts/qbe-recovery-drill.mjs": {
+      "sha256": "e824b5340899885b9c545350728741bf2a0a26d523ece2897c88046e8918e26c",
+      "exports": [],
+      "links": {}
+    },
+    "scripts/qbe-sqlite-recovery.mjs": {
+      "sha256": "c97daf7bbdb5303e8ae18f761233e3444441af0c960e1e7def29eb50eee40427",
       "exports": [],
       "links": {}
     },
@@ -2850,6 +2899,11 @@
       "exports": [],
       "links": {}
     },
+    "tests/qbe-recovery-drill.test.mjs": {
+      "sha256": "6a0f33672f00cd27c7bfab41fd3e0b4d63cc1aac03241276de1da81eff09b462",
+      "exports": [],
+      "links": {}
+    },
     "tests/result-model-rendering.test.mjs": {
       "sha256": "3d1cca85202da2c5f07331eaaedd916682178f6005917258722e91bac9093eb3",
       "exports": [],
@@ -3102,7 +3156,7 @@
         ]
       },
       "reviewReason": "Planned checks require independent review; existing artifacts are reuse candidates.",
-      "remaining": "A direct test candidate exists. A matching product caller remains unverified. AC2: Satisfy the original design acceptance: Operator review of measured output and documented blocked cases"
+      "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Operator review of measured output and documented blocked cases"
     },
     {
       "id": "RIE-001",

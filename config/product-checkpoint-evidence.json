@@ -180,6 +180,10 @@
     "FIX-008-03": {
       "evidence": "scripts/independent_product_audit.py",
       "remaining": "The independent audit checks all 200 requirement records, 121 catalog rows, 92 checkpoints and the static export inventory. A separate CI runner independently reruns the mandatory gates. Per-ID semantic acceptance and output verification or explicit denial for every active route remain outstanding."
+    },
+    "FIX-002-03": {
+      "evidence": "docs/qbe-recovery-drill.md",
+      "remaining": "The synthetic Linux drill exercises clean shell resolution, SIGKILL during an uncommitted SQLite transaction, online backup, trusted-hash restore and tenant isolation. The actual clean WSL installation, browser setup and machine-specific restart evidence remain unverified."
     }
   },
   "blocked": {
