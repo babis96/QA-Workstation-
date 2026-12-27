@@ -350,7 +350,7 @@ const server = http.createServer((req, res) => {
     return res.end(image);
   }
   if (url.pathname === '/api/run/verify') {
-    return runCommandStream(res, process.execPath, [path.join(root, 'scripts', 'run-ops-pipeline.mjs')]);
+    return runCommandStream(res, process.execPath, [path.join(root, 'scripts', 'run-ops-pipeline.mjs'),'--summary-only']);
   }
   const auditMatch = url.pathname.match(/^\/api\/run\/audit\/([^/]+)$/);
   if (auditMatch) {

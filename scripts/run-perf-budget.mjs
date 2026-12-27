@@ -1,3 +1,5 @@
+import {prepareLegacyGateOutput,publishLegacyGateOutput} from '../lib/legacy-gate-output.mjs';
+import {assertClientArtifactValues} from '../lib/client-artifact-privacy.mjs';
 import {withReservedRunner} from '../lib/qbe-reserved-runner.mjs';
 import http from 'node:http';
 import fs from 'node:fs';
@@ -5,14 +7,18 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const repoRoot = fileURLToPath(new URL('..', import.meta.url));
-const outIdx = process.argv.indexOf('--out');
-const outRel = outIdx >= 0 && process.argv[outIdx + 1] ? process.argv[outIdx + 1] : null;
+const destination = prepareLegacyGateOutput(process.argv.slice(2));
 
 const targetUrl = process.env.QA_TARGET_URL || '';
 const totalRequests = Number(process.env.QA_PERF_REQUESTS || 20);
 const concurrency = Math.max(1, Number(process.env.QA_PERF_CONCURRENCY || 5));
 const maxP95Ms = Number(process.env.QA_PERF_MAX_P95_MS || 500);
 const maxErrorRate = Number(process.env.QA_PERF_MAX_ERROR_RATE || 0.05);
+
+if(!Number.isSafeInteger(totalRequests)||totalRequests<1||totalRequests>100||
+ !Number.isSafeInteger(concurrency)||concurrency<1||concurrency>10||
+ !Number.isFinite(maxP95Ms)||maxP95Ms<=0||!Number.isFinite(maxErrorRate)||maxErrorRate<0||maxErrorRate>1)
+ throw Error('PERF_BUDGET_LIMITS_INVALID');
 
 function percentile(sorted, p) {
   if (!sorted.length) return 0;
@@ -77,12 +83,9 @@ try {
     status: passed ? 'PASS' : 'FAIL',
   };
 
-  if (outRel) {
-    const outFull = path.resolve(repoRoot, outRel);
-    fs.mkdirSync(path.dirname(outFull), { recursive: true });
-    fs.writeFileSync(outFull, JSON.stringify(report, null, 2) + '\n', 'utf8');
-  }
+publishLegacyGateOutput(destination,report);
 
+  assertClientArtifactValues(report);
   console.log(JSON.stringify(report, null, 2));
   if (!passed) process.exitCode=1;
   };

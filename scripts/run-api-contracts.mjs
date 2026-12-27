@@ -1,3 +1,5 @@
+import {prepareLegacyGateOutput,publishLegacyGateOutput} from '../lib/legacy-gate-output.mjs';
+import {assertClientArtifactValues} from '../lib/client-artifact-privacy.mjs';
 import {withReservedRunner} from '../lib/qbe-reserved-runner.mjs';
 import { assertFixtureTarget } from '../lib/qbe-execution-gateway.mjs';
 import http from 'node:http';
@@ -16,7 +18,7 @@ function getArg(flag) {
 }
 
 const configRel = getArg('--config') || 'qa.targets.example.json';
-const outRel = getArg('--out') || null;
+const destination = prepareLegacyGateOutput(process.argv.slice(2));
 const timeoutMs = Number(getArg('--timeout') || process.env.QA_API_TIMEOUT_MS || 10000);
 const manifestPath = path.resolve(repoRoot, configRel);
 const manifest = JSON.parse(String(fs.readFileSync(manifestPath, 'utf8').replace(/^\uFEFF/, '')));
@@ -142,12 +144,9 @@ try {
     checks: results,
   };
 
-  if (outRel) {
-    const outFull = path.resolve(repoRoot, outRel);
-    fs.mkdirSync(path.dirname(outFull), { recursive: true });
-    fs.writeFileSync(outFull, JSON.stringify(report, null, 2) + '\n', 'utf8');
-  }
+publishLegacyGateOutput(destination,report);
 
+  assertClientArtifactValues(report);
   console.log(JSON.stringify(report, null, 2));
   if (failed > 0) process.exitCode=1;
   else if (executed === 0 || requiredSkipped > 0) process.exitCode=2;

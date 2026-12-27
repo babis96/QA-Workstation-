@@ -99,6 +99,21 @@
     "disposition": "internal-review-required"
   },
   {
+    "path": "lib/legacy-gate-output.mjs",
+    "sha256": "1eb5a40b49059cbf9eea401d18e4a9aef7519113dbde9dd16d926ea43f412823",
+    "assessment": "static",
+    "signals": {
+      "scope": false,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "SCOPE_BINDING_UNCONFIRMED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
     "path": "lib/legacy-private-output.mjs",
     "sha256": "fe7a79b7a3cc83d1d9bccf0ccda1ce896c720fb7e686dcb83fbc9bf4e555f175",
     "assessment": "static",
@@ -693,7 +708,7 @@
   },
   {
     "path": "scripts/qa-hub.mjs",
-    "sha256": "68872711634c1b150ac690bf3a3457893c1d8c9e577116e1cb5d4fded21cd4f1",
+    "sha256": "5d2866ca4ff328f5f121978120ec8150ff17243a21f4fe8e95a002c02095b507",
     "assessment": "static",
     "signals": {
       "scope": false,
@@ -737,32 +752,30 @@
   },
   {
     "path": "scripts/run-ai-eval-gate.mjs",
-    "sha256": "f8762a76d42ec8d191ee1c0c1c47673bafebaacfc110824a383eb0fc147b936d",
+    "sha256": "6ff5ef5ee3704b2a5ce2f7a8fc8efcf1647d2cc3e76d03d74b2ebeabca7e4089",
     "assessment": "static",
     "signals": {
       "scope": false,
-      "privacy": false,
+      "privacy": true,
       "approval": false
     },
     "findings": [
       "SCOPE_BINDING_UNCONFIRMED",
-      "PRIVACY_REVIEW_REQUIRED",
       "APPROVAL_BINDING_UNCONFIRMED"
     ],
     "disposition": "internal-review-required"
   },
   {
     "path": "scripts/run-api-contracts.mjs",
-    "sha256": "2c198613f32b3d2bb1294d2828f694b00543d5d4decb47e2a97159ce58fc1640",
+    "sha256": "597234b0c7522af024325ec9ade52ea5a8ed0a8c0c0e4a793565ca2114fe1d80",
     "assessment": "static",
     "signals": {
       "scope": false,
-      "privacy": false,
+      "privacy": true,
       "approval": false
     },
     "findings": [
       "SCOPE_BINDING_UNCONFIRMED",
-      "PRIVACY_REVIEW_REQUIRED",
       "APPROVAL_BINDING_UNCONFIRMED"
     ],
     "disposition": "internal-review-required"
@@ -783,7 +796,7 @@
   },
   {
     "path": "scripts/run-live-demo-audit.mjs",
-    "sha256": "49bff0b54e98f64c909b759e892673cf3071b1708100fff038cd306f1f085f18",
+    "sha256": "680b21a0d60daa7e0642c4267423036757d2aa6795b8fb7a0c08191fe23583d1",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -797,7 +810,7 @@
   },
   {
     "path": "scripts/run-ops-pipeline.mjs",
-    "sha256": "b6ff65dcbf8ab877c1ce758dd1a3c3eb23ea7b91b218b4599063e7546d3eae95",
+    "sha256": "a703275fdbd10b58a0df17749c4de2269c15de132a5fa19d4844dee0766ab91a",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -811,16 +824,15 @@
   },
   {
     "path": "scripts/run-perf-budget.mjs",
-    "sha256": "41e8ae76f2dd6847feb1500cd91ca1579d87a364a39d5935e106c1383c1babe5",
+    "sha256": "77b7a816619a84af6fbeb26615cf6fb9359d7b727712e2a77cdb855b5f160661",
     "assessment": "static",
     "signals": {
       "scope": false,
-      "privacy": false,
+      "privacy": true,
       "approval": false
     },
     "findings": [
       "SCOPE_BINDING_UNCONFIRMED",
-      "PRIVACY_REVIEW_REQUIRED",
       "APPROVAL_BINDING_UNCONFIRMED"
     ],
     "disposition": "internal-review-required"

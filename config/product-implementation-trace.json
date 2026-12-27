@@ -309,7 +309,7 @@
       }
     },
     "dashboard/server.mjs": {
-      "sha256": "5a33dd5165fe35f36f76c4d8b3eb8368acab64c06113bb540937bde54bb9be8e",
+      "sha256": "00c83187aa8eca7fdb015b27b7509d6f4eec03fee3aa13f863ab991da8f19a00",
       "exports": [
         "buildServerReleaseCheck"
       ],
@@ -317,6 +317,16 @@
     },
     "docs/fixture-evidence-boundary.md": {
       "sha256": "9838043198b95869317c5c778c7ac82f6fd808b6358c529d9c1f6cefe40051de",
+      "exports": [],
+      "links": {}
+    },
+    "docs/legacy-gate-output.md": {
+      "sha256": "cdedc2b7b82970c700c8358d8e554c057e771f78764fbab127a0d02415108ecc",
+      "exports": [],
+      "links": {}
+    },
+    "docs/legacy-output-boundaries.md": {
+      "sha256": "7c4ca2b004ff2ece4d428131e6df776ff1817ce1577428d72134d9b61dd3e7aa",
       "exports": [],
       "links": {}
     },
@@ -1174,6 +1184,21 @@
         "VISUAL_MASK_POLICY",
         "captureFixtureVisual",
         "visualFixtureTarget"
+      ],
+      "links": {}
+    },
+    "lib/legacy-gate-output.mjs": {
+      "sha256": "1eb5a40b49059cbf9eea401d18e4a9aef7519113dbde9dd16d926ea43f412823",
+      "exports": [
+        "prepareLegacyGateOutput",
+        "publishLegacyGateOutput"
+      ],
+      "links": {}
+    },
+    "lib/legacy-ops-runner.mjs": {
+      "sha256": "7a41afca86c93fbfbd96586de6bf9142be9222bfe08fa98a0804d6fb64a6d281",
+      "exports": [
+        "runLocalOps"
       ],
       "links": {}
     },
@@ -2704,7 +2729,7 @@
       "links": {}
     },
     "scripts/independent_product_audit.py": {
-      "sha256": "36e4af6d5f28e4d578ecd3148eb5b1431639bd2e6ab8711bd21723b5574ddd5c",
+      "sha256": "0bf9ad559d65fe49b96c4a7f4c823bf649e6124cdbd61acaa1286eb1a93d0e3a",
       "exports": [],
       "links": {}
     },
@@ -2770,7 +2795,7 @@
       "links": {}
     },
     "scripts/qa-hub.mjs": {
-      "sha256": "68872711634c1b150ac690bf3a3457893c1d8c9e577116e1cb5d4fded21cd4f1",
+      "sha256": "5d2866ca4ff328f5f121978120ec8150ff17243a21f4fe8e95a002c02095b507",
       "exports": [],
       "links": {}
     },
@@ -2814,12 +2839,12 @@
       "links": {}
     },
     "scripts/run-ai-eval-gate.mjs": {
-      "sha256": "f8762a76d42ec8d191ee1c0c1c47673bafebaacfc110824a383eb0fc147b936d",
+      "sha256": "6ff5ef5ee3704b2a5ce2f7a8fc8efcf1647d2cc3e76d03d74b2ebeabca7e4089",
       "exports": [],
       "links": {}
     },
     "scripts/run-api-contracts.mjs": {
-      "sha256": "2c198613f32b3d2bb1294d2828f694b00543d5d4decb47e2a97159ce58fc1640",
+      "sha256": "597234b0c7522af024325ec9ade52ea5a8ed0a8c0c0e4a793565ca2114fe1d80",
       "exports": [],
       "links": {}
     },
@@ -2834,17 +2859,19 @@
       "links": {}
     },
     "scripts/run-live-demo-audit.mjs": {
-      "sha256": "49bff0b54e98f64c909b759e892673cf3071b1708100fff038cd306f1f085f18",
-      "exports": [],
+      "sha256": "680b21a0d60daa7e0642c4267423036757d2aa6795b8fb7a0c08191fe23583d1",
+      "exports": [
+        "runLiveDemoAudit"
+      ],
       "links": {}
     },
     "scripts/run-ops-pipeline.mjs": {
-      "sha256": "b6ff65dcbf8ab877c1ce758dd1a3c3eb23ea7b91b218b4599063e7546d3eae95",
+      "sha256": "a703275fdbd10b58a0df17749c4de2269c15de132a5fa19d4844dee0766ab91a",
       "exports": [],
       "links": {}
     },
     "scripts/run-perf-budget.mjs": {
-      "sha256": "41e8ae76f2dd6847feb1500cd91ca1579d87a364a39d5935e106c1383c1babe5",
+      "sha256": "77b7a816619a84af6fbeb26615cf6fb9359d7b727712e2a77cdb855b5f160661",
       "exports": [],
       "links": {}
     },
@@ -3082,6 +3109,16 @@
     },
     "tests/legacy-egress-boundary.test.mjs": {
       "sha256": "340b607cf56c4e06d40d48df37e391d50b3005b4f7214c94445c15223ef9b651",
+      "exports": [],
+      "links": {}
+    },
+    "tests/legacy-gate-output.test.mjs": {
+      "sha256": "b425d784bce4ec9e50d8b1d2c69c33ff14416d5614140958171bcce6966f8691",
+      "exports": [],
+      "links": {}
+    },
+    "tests/legacy-operations-boundary.test.mjs": {
+      "sha256": "c012c47a2f3cf2a1051d94d7bd130e069bd036a9c7bb35322cb74ed609cb3611",
       "exports": [],
       "links": {}
     },

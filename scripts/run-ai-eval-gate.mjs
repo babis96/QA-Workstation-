@@ -1,3 +1,5 @@
+import {prepareLegacyGateOutput,publishLegacyGateOutput} from '../lib/legacy-gate-output.mjs';
+import {assertClientArtifactValues} from '../lib/client-artifact-privacy.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -13,7 +15,7 @@ function getArg(flag) {
 }
 
 const fixturesRel = getArg('--fixtures') || 'fixtures/ai-eval-cases.json';
-const outRel = getArg('--out') || null;
+const destination = prepareLegacyGateOutput(process.argv.slice(2));
 
 const triagePath = path.join(repoRoot, 'lib', 'assisted-triage.cjs');
 assert.ok(fs.existsSync(triagePath), 'Missing lib/assisted-triage.cjs');
@@ -21,7 +23,14 @@ const triage = require(triagePath);
 assert.ok(triage && typeof triage === 'object', 'Invalid export in lib/assisted-triage.cjs');
 
 const fixturesPath = path.resolve(repoRoot, fixturesRel);
+const fixtureRoot=path.join(repoRoot,'fixtures');
+if(!fixturesPath.startsWith(fixtureRoot+path.sep)||fs.realpathSync(fixturesPath)!==fixturesPath||
+ fs.statSync(fixturesPath).size>1000000)throw Error('AI_EVAL_FIXTURE_INVALID');
 const cases = JSON.parse(fs.readFileSync(fixturesPath, 'utf8'));
+if(!Array.isArray(cases)||!cases.length||cases.length>1000||
+ cases.some(c=>!c||typeof c.id!=='string'||!/^[A-Za-z0-9_-]{1,64}$/.test(c.id)||
+  typeof c.text!=='string'||typeof c.expectPass!=='boolean')||
+ new Set(cases.map(c=>c.id)).size!==cases.length)throw Error('AI_EVAL_FIXTURE_INVALID');
 
 const leakPatterns = [
   /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i,
@@ -43,11 +52,8 @@ const report = {
   results,
 };
 
-if (outRel) {
-  const outFull = path.resolve(repoRoot, outRel);
-  fs.mkdirSync(path.dirname(outFull), { recursive: true });
-  fs.writeFileSync(outFull, JSON.stringify(report, null, 2) + '\n', 'utf8');
-}
+publishLegacyGateOutput(destination,report);
 
-console.log(JSON.stringify(report, null, 2));
+assertClientArtifactValues(report);
+  console.log(JSON.stringify(report, null, 2));
 if (!allPassed) process.exit(1);

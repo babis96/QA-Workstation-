@@ -57,7 +57,7 @@ async function main(){
     fs.writeFileSync(path.join(lock,'pid'),String(process.pid));
     if(command==='verify'){
       ensure(!slug,'Unexpected verify arguments');
-      return await node('run-ops-pipeline','--out-dir','artifacts/hub-self-test');
+      return await node('run-ops-pipeline','--summary-only');
     }
     if(command==='sync'){
       ensure(!value && (!slug||slug==='--apply'),'Use sync [-Apply]');
