@@ -103,7 +103,7 @@
       "description": "Εφάρμοσε κοινό υποχρεωτικό μητρώο gates σε CLI, CI και dashboard. Απαγόρευσε GO με ελλιπή στοιχεία.",
       "status": "PARTIAL",
       "evidence": "certifications/PRODUCT-INCREMENT-013.md",
-      "remaining": "CLI, dashboard and CI configuration added. Protected CI run and independent anchors remain."
+      "remaining": "CLI, dashboard and CI use the pinned mandatory manifest and fail closed on missing evidence. A second public standard runner independently reruns the named gates and checks Git parent, tree and source hashes. Protected external approval and release authorization remain separate."
     },
     {
       "id": "FIX-002-10",
@@ -390,7 +390,7 @@
       "description": "**E-01** — Το test ελέγχει μορφή SHA και παρουσία αρχείων. **Κλείσιμο** — Σύγκρινε πραγματικό parent, tree και hashes με ανεξάρτητο manifest. Δοκίμασε διαφορετικό έγκυρο SHA.",
       "status": "PARTIAL",
       "evidence": "tests/python/test_integrated_git_verifier.py",
-      "remaining": "Local Git object and manifest checks pass. A protected independently approved manifest digest and independent CI verification are still required."
+      "remaining": "The local verifier checks actual Git objects and hashes. The independent CI runner checks the event parent, commit, tree, source bytes and historically pinned manifest, then reruns the gates with Python validation. An independently approved protected manifest anchor is still required."
     },
     {
       "id": "FIX-007-02",
@@ -635,7 +635,7 @@
       "description": "Επανέλεγξε ανεξάρτητα κάθε αρχικό ID, κάθε γραμμή καταλόγου και κάθε ενεργή έξοδο. Κανένα υποχρεωτικό skip ως επιτυχία.",
       "status": "PARTIAL",
       "evidence": "scripts/independent_product_audit.py",
-      "remaining": "The independent audit checks all 200 requirement records, 121 catalog rows, 92 checkpoints and the static export inventory. Per-ID semantic acceptance and output-level verification or explicit denial for every active route remain outstanding."
+      "remaining": "The independent audit checks all 200 requirement records, 121 catalog rows, 92 checkpoints and the static export inventory. A separate CI runner independently reruns the mandatory gates. Per-ID semantic acceptance and output verification or explicit denial for every active route remain outstanding."
     },
     {
       "id": "FIX-008-04",

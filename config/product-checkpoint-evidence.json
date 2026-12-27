@@ -87,7 +87,7 @@
     },
     "FIX-002-09": {
       "evidence": "certifications/PRODUCT-INCREMENT-013.md",
-      "remaining": "CLI, dashboard and CI configuration added. Protected CI run and independent anchors remain."
+      "remaining": "CLI, dashboard and CI use the pinned mandatory manifest and fail closed on missing evidence. A second public standard runner independently reruns the named gates and checks Git parent, tree and source hashes. Protected external approval and release authorization remain separate."
     },
     "FIX-003-01": {
       "evidence": "tests/phase-eh-browser.test.mjs",
@@ -127,7 +127,7 @@
     },
     "FIX-007-01": {
       "evidence": "tests/python/test_integrated_git_verifier.py",
-      "remaining": "Local Git object and manifest checks pass. A protected independently approved manifest digest and independent CI verification are still required."
+      "remaining": "The local verifier checks actual Git objects and hashes. The independent CI runner checks the event parent, commit, tree, source bytes and historically pinned manifest, then reruns the gates with Python validation. An independently approved protected manifest anchor is still required."
     },
     "FIX-007-03": {
       "evidence": "tests/qbe-evidence-provenance.test.cjs",
@@ -179,7 +179,7 @@
     },
     "FIX-008-03": {
       "evidence": "scripts/independent_product_audit.py",
-      "remaining": "The independent audit checks all 200 requirement records, 121 catalog rows, 92 checkpoints and the static export inventory. Per-ID semantic acceptance and output-level verification or explicit denial for every active route remain outstanding."
+      "remaining": "The independent audit checks all 200 requirement records, 121 catalog rows, 92 checkpoints and the static export inventory. A separate CI runner independently reruns the mandatory gates. Per-ID semantic acceptance and output verification or explicit denial for every active route remain outstanding."
     }
   },
   "blocked": {

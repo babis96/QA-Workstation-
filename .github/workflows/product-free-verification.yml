@@ -18,6 +18,11 @@ jobs:
     if: github.event.repository.private == false && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/implementation/product-completion-20261226'
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    outputs:
+      source: ${{ steps.gates.outputs.source }}
+      manifest: ${{ steps.gates.outputs.manifest }}
+      tree: ${{ steps.gates.outputs.tree }}
+      receipt: ${{ steps.gates.outputs.receipt }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -60,6 +65,7 @@ jobs:
           node scripts/audit-legacy-crosswalk.mjs --check
           python3 -m unittest discover -s tests/python -p 'test_*.py'
       - name: Run mandatory browser and Node gates
+        id: gates
         shell: bash
         run: |
           set -euo pipefail
@@ -71,6 +77,8 @@ jobs:
           after_source=$(node scripts/product-gate-inputs.mjs | node -p "JSON.parse(require('node:fs').readFileSync(0,'utf8')).sourceSha")
           test "$source" = "$after_source"
           echo "RECEIPT_SHA256 $receipt"
+          tree=$(git rev-parse 'HEAD^{tree}')
+          printf 'source=%s\nmanifest=%s\ntree=%s\nreceipt=%s\n' "$source" "$manifest" "$tree" "$receipt" >> "$GITHUB_OUTPUT"
           python3 scripts/independent_product_audit.py --gate-dir "$RUNNER_TEMP/qa-product-gates" --expected-source "$source" --expected-manifest "$manifest" --expected-receipt "$receipt"
           node -e 'const r=require(process.env.RUNNER_TEMP+"/qa-product-gates/receipt.json"); console.log(JSON.stringify({scope:r.scope,manifestSha:r.manifestSha,sourceSha:r.sourceSha,reports:r.reports},null,2))'
       - name: Show failing test diagnostics
@@ -84,3 +92,36 @@ jobs:
               awk '/^not ok / {show=1} /^# Subtest:|^1\.\./ {show=0} show {print}' "$file" | head -n 500 || true
             fi
           done
+
+  independent:
+    needs: verify
+    if: github.event.repository.private == false && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/implementation/product-completion-20261226' && needs.verify.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install local test dependencies
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          ./node_modules/.bin/playwright install --with-deps chromium firefox webkit
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils fonts-noto-core
+      - name: Independently rerun and verify mandatory gates
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          EXPECTED_COMMIT: ${{ github.sha }}
+          EXPECTED_PARENT: ${{ github.event.before }}
+          EXPECTED_SOURCE: ${{ needs.verify.outputs.source }}
+          EXPECTED_MANIFEST: ${{ needs.verify.outputs.manifest }}
+          EXPECTED_TREE: ${{ needs.verify.outputs.tree }}
+          PRIMARY_RECEIPT: ${{ needs.verify.outputs.receipt }}
+        run: |
+          python3 scripts/verify_independent_ci.py \
+            --commit "$EXPECTED_COMMIT" --parent "$EXPECTED_PARENT" --tree "$EXPECTED_TREE" \
+            --source "$EXPECTED_SOURCE" --manifest "$EXPECTED_MANIFEST" --receipt "$PRIMARY_RECEIPT"
