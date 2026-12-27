@@ -378,6 +378,11 @@
       "exports": [],
       "links": {}
     },
+    "docs/fixture-live-recovery.md": {
+      "sha256": "d3c286e4c8a3156e4f7fae75ff006d8955e3e72d377a0b7008fe284bcd7270d8",
+      "exports": [],
+      "links": {}
+    },
     "docs/intake-history-verification.md": {
       "sha256": "84b49e734315174a2d7d22b01fd28e014678e9b09a23e62cedd5dc1ee8fea8ff",
       "exports": [],
@@ -1149,6 +1154,23 @@
       ],
       "links": {}
     },
+    "lib/fixture-live-restart.mjs": {
+      "sha256": "c77ef1a4b927841cecc1279d29150e3e7a22e55dd6c4db4ee29623e52479072c",
+      "exports": [
+        "createFixtureRestartSupervisor",
+        "fixtureRestartScript",
+        "requireFixtureRestart",
+        "validateFixtureRestartPair"
+      ],
+      "links": {}
+    },
+    "lib/fixture-live-server.mjs": {
+      "sha256": "3a7afe98066f15775f573d718eb84542677f60f9f7de6c49b11e8e812b33afa3",
+      "exports": [
+        "createFixtureLiveServer"
+      ],
+      "links": {}
+    },
     "lib/fixture-resource-grants.mjs": {
       "sha256": "165aeea1d565b8b995173edf5e082424e272d68140f82d2f4607099688cbcb53",
       "exports": [
@@ -1322,6 +1344,10 @@
         "fixtureViewports": {
           "callerCandidates": [
             {
+              "path": "lib/fixture-live-restart.mjs",
+              "line": 24
+            },
+            {
               "path": "lib/phase-eh-service.mjs",
               "line": 108
             },
@@ -1332,10 +1358,6 @@
             {
               "path": "lib/phase-eh-service.mjs",
               "line": 174
-            },
-            {
-              "path": "lib/phase-eh-service.mjs",
-              "line": 212
             }
           ],
           "testCandidates": [
@@ -2602,6 +2624,13 @@
         "contactEligibility",
         "countryPolicy",
         "scoreCandidate"
+      ],
+      "links": {}
+    },
+    "lib/qbe-live-progress.cjs": {
+      "sha256": "1ef46d35a3c78ca23f1fdc66538ebf0486d4ed49f454287da226bd90ef2b54ad",
+      "exports": [
+        "createLiveProgress"
       ],
       "links": {}
     },
@@ -3966,6 +3995,11 @@
       "exports": [],
       "links": {}
     },
+    "tests/qbe-live-recovery.test.cjs": {
+      "sha256": "d822ce3a412cc4e54bd5b8e93d1b0fcc8168c90c8087940f07f8eb95e19d01dc",
+      "exports": [],
+      "links": {}
+    },
     "tests/qbe-migration-retry.test.cjs": {
       "sha256": "de84981ee5459fe966ee84cc8b9e6b753bd8685c916fa81ed6de8510d2263112",
       "exports": [],
@@ -4038,6 +4072,16 @@
     },
     "triage.mjs": {
       "sha256": "14794e32e17cb3376a71e2fe8f5e0eb2ef49985ac9f2ea92729e4e0a68f9dedb",
+      "exports": [],
+      "links": {}
+    },
+    "ui/fixture-live.html": {
+      "sha256": "115e0d008e4ff205508df334cdce0f01405b51641dec1b182eb05368c1175b92",
+      "exports": [],
+      "links": {}
+    },
+    "ui/fixture-live.js": {
+      "sha256": "2169269e5358d17cc68e8c70e6d05315009d3585ab74c2d8e6c65354e30758b6",
       "exports": [],
       "links": {}
     },

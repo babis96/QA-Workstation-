@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0355",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Recover stalled local fixture runs with explicit approval",
+  "outcome": "Provide atomic, operator-requested recovery for stale local fixture progress and fence the previous grant.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Require an authenticated same-origin operator request and an unchanged stale snapshot.",
+    "Revoke the old execution grant atomically before marking the run failed.",
+    "Exercise process death, competing updates, scope isolation and restart eligibility with synthetic data."
+  ],
+  "scope": {
+    "include": [
+      "Local fixture progress and operator recovery UI."
+    ],
+    "exclude": [
+      "Live customer actions, in-place replay of uncertain actions, paid services and main."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "lib/qbe-live-progress.cjs",
+      "purpose": "Existing durable progress and stop behavior."
+    },
+    {
+      "path": "lib/fixture-live-server.mjs",
+      "purpose": "Authenticated local operator interface."
+    },
+    {
+      "path": ".backlog/reviews/FIX-007.json",
+      "purpose": "Existing checkpoint scope and remaining gaps."
+    }
+  ],
+  "outputs": [
+    "lib/qbe-live-progress.cjs",
+    "lib/fixture-live-server.mjs",
+    "ui/fixture-live.js",
+    "ui/fixture-live.html",
+    "tests/qbe-live-recovery.test.cjs",
+    "docs/fixture-live-recovery.md"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Stale recovery fences the old execution grant.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/qbe-live-progress.cjs",
+        "text": "recoverFixtureProgress"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Recovery requires a same-origin authenticated request.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/fixture-live-server.mjs",
+        "text": "/api/recover"
+      }
+    },
+    {
+      "id": "AC3",
+      "statement": "Process death and stale snapshot races are tested.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/qbe-live-recovery.test.cjs",
+        "text": "killed worker"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798385076,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798385077,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798385354,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

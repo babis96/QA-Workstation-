@@ -584,8 +584,8 @@
       "id": "FIX-007-29",
       "description": "**H-04** — Τελικό snapshot και callback CLI. **Κλείσιμο** — Ζωντανή οθόνη με πρόοδο, εμπόδια, επανεκκίνηση και stop. Τα αποτυχημένα βήματα πρέπει επίσης να ενημερώνουν την οθόνη.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-074.md",
-      "remaining": "Local progress, failed steps and stop are tested. A separately approved fresh run can restart a stopped read-only journey. Interrupted client reports preserve prior data and hide stale output. In-place continuation, uncertain actions and the full customer operator application remain unverified."
+      "evidence": "certifications/PRODUCT-INCREMENT-086.md",
+      "remaining": "A stale local fixture run can be explicitly fenced and restarted only with separate approval. In-place continuation, uncertain actions and the full customer operator application remain unverified."
     },
     {
       "id": "FIX-007-30",
