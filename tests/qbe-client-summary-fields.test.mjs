@@ -68,3 +68,11 @@ test('private dashboard rejects unknown fields in a completed stored report',asy
  fs.writeFileSync(file,JSON.stringify(data));
  assert.equal(loadReport(root,cfg.slug,{privateOnly:true}),null);
 });
+
+test('legacy client checks use the same closed field review',()=>{
+ const s=summary();s.checks=s.rows;delete s.rows;
+ assert.equal(assertClientSummaryFields(s),true);
+ assert.throws(()=>assertClientSummaryFields({...s,rows:s.checks}),/UNKNOWN_FIELD/);
+ s.checks[0].extra='CANARY_UNCLASSIFIED';
+ assert.throws(()=>assertClientSummaryFields(s),/UNKNOWN_FIELD/);
+});

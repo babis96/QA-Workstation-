@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0368",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Preserve closed client review for legacy checks",
+  "outcome": "Accept legacy checks with the same closed field policy and reject mixed row formats.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Verify the actual legacy P0 report shape and reject unknown fields or ambiguous input.",
+    "Run named tests and the P0 regression in independent CI."
+  ],
+  "scope": {
+    "include": [
+      "Local private report summary validation."
+    ],
+    "exclude": [
+      "Main, paid services, publication and live customer actions."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/tasks/QA-0365.json",
+      "purpose": "Existing client summary review."
+    }
+  ],
+  "outputs": [
+    "lib/client-summary-fields.mjs",
+    "tests/qbe-client-summary-fields.test.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Validate legacy checks using the closed field schema.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/qbe-client-summary-fields.test.mjs",
+        "text": "legacy client checks use the same closed field review"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798390124,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798390125,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798390142,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

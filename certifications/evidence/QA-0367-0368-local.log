@@ -1,0 +1,30 @@
+{
+  "valid": true,
+  "tasks": 382
+}
+55/92 verified; 53 packages; {'VERIFIED': 55, 'PARTIAL': 30, 'BLOCKED': 7}
+SCOPED_CI_PROOFS {"checkpoints": 0, "commitVerified": false, "pendingRetest": 4, "sourceFiles": 32}
+Pinned candidate verified · 200 requirements · 121 cases · planning evidence only
+PINNED_MANDATORY_MANIFEST_VERIFIED 5a447511f3de0fb1a427eda8fc7d940769c6bd6e2c66ffd40674e50404538584
+INDEPENDENT_EXPORT_INVENTORY {"candidates": 72, "guardedPathReviews": 2, "remainingPathReviews": 70}
+INDEPENDENT_LEGACY_IMPLEMENTATION {"branchObjectsAvailable": 23, "matchingAncestorBlobs": 23}
+INDEPENDENT_LEGACY_RESOLUTION {"fixes": 92, "packages": 53, "references": 498, "requirements": 200, "reviewed": 4, "unresolved": 0}
+INDEPENDENT_ECJA_REUSE {"component": 73, "local-case": 19, "no-match": 17, "test-only": 12}
+INDEPENDENT_LEGACY_OUTPUT_LINKS 60 routes; 17 additional paths
+IMPLEMENTATION_TRACE_CHECK {"requirements":200,"blocked":31,"withStaticCallerAndTest":131,"independentlyVerified":0}
+6a7a87066298ecc77f9cfb760227d0bef044d4056c0bcaa6ac8ecabdd15e6ae4
+...................................................................................
+----------------------------------------------------------------------
+Ran 83 tests in 12.371s
+
+OK
+SCOPED_SUITE tests/qbe-order-scope.test.mjs 3
+SCOPED_SUITE tests/qbe-cli-preflight-stop.test.mjs 1
+SCOPED_SUITE tests/qa-pdf-privacy-structure.test.mjs 5
+SCOPED_SUITE tests/qbe-live-screen.test.cjs 2
+SCOPED_SUITE tests/qbe-client-summary-fields.test.mjs 4
+SCOPED_SUITE tests/qa-pdfdetach-probe.test.mjs 1
+SCOPED_REPORT {"commit": "be852086899f5742107a7a50f8e99a13e7303aea", "manifestSha256": "fcec72890348bf57946e20282163edb69b91e44179641f0a18bbefd2ea465fd5", "reports": [{"file": "tests/qbe-order-scope.test.mjs", "names": ["accepted assignment quantities determine the order quote scope", "foreign, changed and oversized accepted assignments are rejected", "unbound loopback harness scope is limited to its synthetic cases"], "sourceSha256": "aebe6facc320b13bdce5416cceacbe07174c9e91d7b514b422b97c8ae2f5af3e", "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "tapSha256": "0a737b6448fc100128f3c20b23762e6abfac18870b0ff2f586d666239ed11f6b"}, {"file": "tests/qbe-cli-preflight-stop.test.mjs", "names": ["direct fixture CLI refuses open review before any request"], "sourceSha256": "29c91756487b99dddab44f1d0b7db27523d2ddb1774e2b33fde5bce646794045", "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "tapSha256": "564ddabaafe3cb185c587f4001b334a64654fe870e8fa75b78db8b14dd91e5df"}, {"file": "tests/qa-pdf-privacy-structure.test.mjs", "names": ["PDF metadata is checked beyond visible text", "PDF embedded files and JavaScript are refused before delivery", "PDF name encodings and compressed object streams cannot hide actions", "PDF page links reject private parameters and non-web actions", "malformed PDF structures fail closed"], "sourceSha256": "69042a53e0c2cb2859e09168ab65de7860244cf41f7340fd9093131361da3eb1", "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "tapSha256": "46d9c403b80fe39bca4113795d85bb7ce7f0df1eabce495da2d9384da15dfea3"}, {"file": "tests/qbe-live-screen.test.cjs", "names": ["live screen separates failures and skipped steps and clears stale data", "late polling cannot overwrite a newer stop result"], "sourceSha256": "da602daa7e8c5f087ff61931b834199306f444e12b945f7607fe65bb8386f9e1", "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "tapSha256": "da45b027956226a1ec8667d137ff2bdaf8b4dd706a724cd36027b7799c61f877"}, {"file": "tests/qbe-client-summary-fields.test.mjs", "names": ["client archives reject unknown fields at every supported nesting level", "client publication rejects unknown fields before replacing a prior report", "private dashboard rejects unknown fields in a completed stored report", "legacy client checks use the same closed field review"], "sourceSha256": "05a69efc146554e446554ab7c736408e6a49fda01b56c33a8d154bf7dba32950", "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "tapSha256": "d7a58469b9c71d7216f28843bd85da7c7fa026be5f58b26aa0b7352520e67544"}, {"file": "tests/qa-pdfdetach-probe.test.mjs", "names": ["pdfdetach version exit 99 is accepted only with its version banner"], "sourceSha256": "20c2b4e3e879e92598b8b6da72a04f2e6f42c43f4d9d97519f38a3e5e86e06b4", "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "tapSha256": "37694fb20aae300649771de3607728e41530c9cf9c07b247ac7995f8b871fd4e"}], "version": 1, "worktreeClean": false}
+SCOPED_RECEIPT 8aa8078b02b0e59bc1bd800aa67a3d859dbf919a6d1b177f9d241f01f9bffbe2 suites 6 tests 16
+P0 HTTP, CLI, export, isolation and pixel checks passed
+PASS lifecycle, scope, pending retests, summary rejection and reopening

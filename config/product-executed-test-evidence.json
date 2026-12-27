@@ -1121,6 +1121,70 @@
         "name": "both sources and both repetitions must provide every approved field"
       },
       "scope": "The local pinned oracle requires approved fields in both UI and API repetitions."
+    },
+    {
+      "id": "QBE-002",
+      "deliverable": "Define SKU scope, exclusions, delivery promise and refund terms",
+      "artifact": "lib/qbe-product-contract.cjs",
+      "symbol": "draftQuote",
+      "caller": {
+        "path": "lib/fixture-order-scope.cjs",
+        "line": 19
+      },
+      "test": {
+        "path": "scripts/check-phase-b-d.integration.test.mjs",
+        "line": 61,
+        "name": "Phase B-D fixture flow binds quote, guarded execution and approved delivery to one scope"
+      },
+      "scope": "Local SKU quote scope and disabled sale"
+    },
+    {
+      "id": "ECJA-001",
+      "deliverable": "SKU contract",
+      "artifact": "lib/qbe-product-contract.cjs",
+      "symbol": "draftQuote",
+      "caller": {
+        "path": "lib/fixture-order-scope.cjs",
+        "line": 19
+      },
+      "test": {
+        "path": "scripts/check-phase-b-d.integration.test.mjs",
+        "line": 61,
+        "name": "Phase B-D fixture flow binds quote, guarded execution and approved delivery to one scope"
+      },
+      "scope": "Local SKU quote scope and disabled sale"
+    },
+    {
+      "id": "QBE-041",
+      "deliverable": "Scope questionnaire and staging/production permissions",
+      "artifact": "lib/qbe-intake.cjs",
+      "symbol": "draftIntake",
+      "caller": {
+        "path": "lib/qbe-intake-history.cjs",
+        "line": 77
+      },
+      "test": {
+        "path": "tests/qbe-intake-draft.test.mjs",
+        "line": 14,
+        "name": "intake derives quote from exact scope and rejects excess or mixed domains"
+      },
+      "scope": "Local scope questionnaire validates domain, URL, SKU, journey and declared environment"
+    },
+    {
+      "id": "ECJA-007",
+      "deliverable": "Onboarding",
+      "artifact": "lib/qbe-onboarding.cjs",
+      "symbol": "prepareOnboarding",
+      "caller": {
+        "path": "lib/phase-eh-service.mjs",
+        "line": 161
+      },
+      "test": {
+        "path": "tests/phase-eh.test.mjs",
+        "line": 271,
+        "name": "H-01 onboarding validates scope and keeps live execution disabled"
+      },
+      "scope": "Local onboarding validates scope and cannot authorize live execution"
     }
   ]
 }
