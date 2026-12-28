@@ -270,8 +270,12 @@
     {
       "file": "tests/qa-wsl-evidence.test.mjs",
       "requiredNames": [
-        "browser failure categories omit raw paths and distinguish missing dependencies",
+        "local observations cannot certify checkpoints or claim WSL",
+        "WSL mode rejects a non-WSL kernel before executing any checks",
+        "each failed observation prevents a successful status",
+        "different runtime lockfiles are rejected before execution",
         "real local CLI exercises clean shells and interrupted SQLite recovery",
+        "browser failure categories omit raw paths and distinguish missing dependencies",
         "registered WSL signatures verify independently and reject altered or stale synthetic evidence"
       ]
     }
