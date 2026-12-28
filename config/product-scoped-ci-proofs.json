@@ -1,18 +1,19 @@
 {
   "version": 1,
   "ci": {
-    "runId": 52307750084,
-    "sourceCommit": "bac498ba4461c00a6f8de527d0661fe9cafe6bfd",
-    "sourceTree": "f81d695938088df1fe0b4de8321d034f70729cbb",
-    "primaryReceipt": "4430ee4eae1f5c3d95a4eff762e6ac16b39862abdfa8944cbbd38cdd87c7cd22",
-    "independentReceipt": "9c3fcc0f79fe7ec9e41773dfc361039a64fc1b4a6464f96c2bf9e08379a2f79c",
+    "runId": 52334975825,
+    "sourceCommit": "f3ff59b41def5b13e6446331802dbb51a00badca",
+    "sourceTree": "8c76cecbf49621543f62adc3251045a3884bf54b",
+    "primaryReceipt": "441afe01a87436cefa1341c6eae2f9650a9d13f828ad157fe7d5717f4ebfd33a",
+    "independentReceipt": "9819dca0fda0a1760aba91b9198c143c5db4c49a1f32f54055cf11d849273ce9",
     "manifestSha256": "5a447511f3de0fb1a427eda8fc7d940769c6bd6e2c66ffd40674e50404538584",
-    "scopedPrimaryReceipt": "48e086170e2d34a13ad8093ce4d5b389ec959f70818cd255b69bcdcea0d98d96",
-    "scopedIndependentReceipt": "53a3cc7e60caf3a852e943a74f3efe7367105b8196f073c71b481d6d0d7ab9e0",
+    "scopedPrimaryReceipt": "6fc84e83a2b5ba1575e6d617d7de916330eaae14ac694296d94caf120ecde3a8",
+    "scopedIndependentReceipt": "63881af7df67b81367859c3ddee2d18594b324aae48e1451ba74ef19979c330b",
     "scopedManifestSha256": "aa7637bab7eb775d980d854dd168395cc0b57469e87ea3d7c94caac13b9d403b"
   },
   "sourceFiles": {
-    "config/legacy-output-review.json": "e9d6b4cce2ca1e19755090b752438387aadb91a4b9094c4720cc75c3c183f663",
+    ".github/workflows/product-free-verification.yml": "795966408e227872e57a8ea4e4442474b022b2f9515e3b933c22a4b635383409",
+    "config/legacy-output-review.json": "c00cf1b3757258f0db2025b0c9c2c3f8d4e95b3c1421bb5a221f0b127562b774",
     "config/legacy-output-witnesses.json": "a122e0939c46d736f04996322ef270e3cd77dd48f2255ccfcdab80b5e197b2a0",
     "dashboard.mjs": "9d6b739e5c74b5dedd8435a989b81a42a827e9771fbc6fd5e73554edf77e421f",
     "dashboard/privacy-guard.mjs": "f4dc010d2c3d577c66333e588861610a439b094925d4027b7a2fd6397e14699d",
@@ -28,6 +29,7 @@
     "lib/competitive-exploratory-store.mjs": "bff284ccedc7f02f86ef6fa8dff589bb559e9609ae9cc9ebb3f04b4f78eda4a3",
     "lib/competitive-onboarding-store.mjs": "8132dc247e75e747b53fefd6011b949b1ded4b43c2546181aa46ce4d95cd0376",
     "lib/competitive-retest.mjs": "8a1e485f7d13160596c1e6dd6c19c5c703827839e58182befb1fb197715dffc9",
+    "lib/competitive-selectors.mjs": "75d677e9ef2b9407c77a66931e44202e3f7bda208c403d1685013828c4ee4ece",
     "lib/dashboard-client-records.mjs": "ec3d341e524979ff3f961254ed0e83803f9da9b7997d3d8bad9c596248d1b926",
     "lib/evidence-png.cjs": "7d9b5c3c4ddd78c36459052f7910c5dd36d95929adf5e93e30bb45257fe845ef",
     "lib/evidence-png.mjs": "531fe25a9b223c0a10d53d3de6aa42d05532c626b5ff14b81910eea2faf7d4eb",
@@ -43,7 +45,7 @@
     "lib/fixture-stop-monitor.cjs": "dd10f0fdb4a9b044738316ab9825fc217cd3002bf40261a7bfb48a7ce22dfc80",
     "lib/fixture-viewports.mjs": "ad7e8e4f5341946ca1de697fa877ea70fbf36ea373d5a8c0026db32b70ebf540",
     "lib/legacy-gate-output.mjs": "1eb5a40b49059cbf9eea401d18e4a9aef7519113dbde9dd16d926ea43f412823",
-    "lib/legacy-private-output.mjs": "a08ea577619f9e4da9a7b73101dc79d38e7a136a7685f2f0215efae29795d730",
+    "lib/legacy-private-output.mjs": "b184190c33b8bb15bb3cd0b8ea7eb7c0f07a215646e079ad15bb75de2b391059",
     "lib/onboarding/models.mjs": "821ae5fd8a3c540d1fe07ef2fce92cbb3275dcf90454bacc38dbc0d393fd2d5d",
     "lib/onboarding/permission-guard.mjs": "aa356a29b8ab964070e79310a1eb78216082ea558e904d5777fa658b9751aca1",
     "lib/output-execution-coverage.cjs": "c5385b24362e1773eab8eb86cd0b2b6f62721139c7a5ddd69ca736a02c3ad0b0",
@@ -53,12 +55,12 @@
     "lib/phase-eh-service.mjs": "6476f1a3e3d2d683bf2c401b779168b8f259828ca0681f11f6c356e44ce8538e",
     "lib/phase-eh-visual.mjs": "81cb81c78a3993c9f4d8ee43c04b36f710c7a7c1ffeb0b43fd008bf76f724a75",
     "lib/phase-privacy.mjs": "60efd6f774f3f25f701f8ee1434f1338ce7fc7a31f45ec9548082248e60757ce",
-    "lib/private-artifact-files.mjs": "660e4ade75d7ba69c05b96cebf1632f04845a64f2ab24466c8f56d0a081720ea",
+    "lib/private-artifact-files.mjs": "0c098e759d289de88fd0764aba541c4a072a8b275f648570cd46de23900092d9",
     "lib/private-client-reports.mjs": "dc0e3707df9ebcdc59f11fc3bc0b996fef374a7db0645e44f38f09b314f0379e",
-    "lib/private-comparison-state.mjs": "2d81f10162ff2ef6e2d548c6a9dcd016278edb0cb9d294ddb1de1b52c72acd1c",
+    "lib/private-comparison-state.mjs": "b8f0541b3919479b7d3dfab1bf421516c970084f09623d6db7565b078cdca401",
     "lib/private-export-transaction.mjs": "9b35177e919a2d034fd30b77412c201a98f3f011e4468b9dbb8542a9345f78df",
     "lib/private-fixture-export.mjs": "6bd45e18d8b8a262e9a1a589c56dbf67918527aab241354ee383cbb2b661f693",
-    "lib/private-record-store.mjs": "9ee1e9ae9c86088f54369dec20c487990e8e9ca7eb69e113b6123b7f80ce915e",
+    "lib/private-record-store.mjs": "207fee9002c4f9bd2f0653a8792310fb1a73e0fa685692555d71c78500ad9511",
     "lib/private-render-stage.mjs": "2a65775ea20e8f5c36a7ba1de81531b7a2e4f3048f7d4e2cf5f75542a771c8d4",
     "lib/private-trace-summary.mjs": "a3778d4b2cd8a7eb86c217c3fcbd26de94242a0cadeeda2360f77f7355ef65a9",
     "lib/product-gate-output.mjs": "b10afdbfe89af5fcd1ab1744617ea929915dee1cd8ee8c75f48b4f84fc127001",
@@ -68,6 +70,7 @@
     "lib/qbe-domain-control.cjs": "491c5d4ea7d4085dd038ae946914435957a8cb24816f05004921b9576bffa1b2",
     "lib/qbe-execution-gateway.mjs": "765b3714d438b2afe3a19896f1433e5e852091801b0b02fa446b3ec34dabe306",
     "lib/qbe-fixture-billing.cjs": "2d28ddadc668fd9b48ab37ea4829c809884707467b8bdff93d68a5867ad4ea07",
+    "lib/qbe-host-stop.cjs": "d25676645eddbf2f465499a8fa2f6ac905f813f53a2a3d58cb04fb7e7d969ead",
     "lib/qbe-intake-consent.cjs": "713e76563d8739ba8c3371d91c7503959865f9389c407992b9f391e0d63c4a03",
     "lib/qbe-intake-history.cjs": "c2632f8ebface499245280e9227881e94cf19267b81e30b076412d62a7c5cec2",
     "lib/qbe-intake.cjs": "f5f40443b633544621036d6629a56c75060927e48daae0c5025c03f76ce9b6f4",
@@ -76,6 +79,7 @@
     "lib/qbe-private-evidence.cjs": "b4c9a9714c8a1d084345835bf3774cedddb7fe337771fe5816981dc2865bfbca",
     "lib/qbe-product-contract.cjs": "582526ee9c984ce21485951c82b455c51d56cf7db36400abce6137e87892b249",
     "lib/qbe-reserved-runner.mjs": "003845fe4d40a9a008f990b444b82720fb66c7bc206016c432ca06088311b7c7",
+    "lib/qbe-selector-verification.mjs": "026206c1bfad48a8ad799f28ce0de0a7572be18e2081d9966812d169b900ec89",
     "lib/qbe-sqlite-recovery.cjs": "c77f293e0e2c34f28102490982fa4c82ff79f333fd6217f0150cb07ad53de220",
     "lib/qbe-store.cjs": "4a6fa7be5051f64fa371fed1af1b9ef3e0a2dbc87087439e4bde4472bcd9f32f",
     "lib/qbe-work-time.cjs": "073f692425c25afbb750c56a4f3fd9b117a466579ace0ba75ce5ce3344980e6a",
@@ -83,12 +87,14 @@
     "lib/signed-fixture-staging.mjs": "60f91ae7c4d12c83b708cf93e67aa3f9e7a2c723fa0f91f414e3da157dcc23da",
     "lib/signed-private-artifact.mjs": "ae38b003abc02659633d57a89769e9b6b4f17f643097671070563e4d2f748d01",
     "lib/verified-pdf-visuals.mjs": "502b6de8f2c6e52d5a5687a1a2d42730deec6c3877514ded4d9ce35d6a8ebe7b",
+    "lib/windows-comparison-lock.cjs": "4cc7d6ecaa4c1370155a2488650f4117200961b35287ed379556beb2fe5c3074",
+    "lib/windows-private-path.cjs": "7546f097aaee68a30022c84fea183d65091684fa284be9c02f5b6437512738a0",
     "report-pdf.mjs": "7503b03b727d1e8c738cddcf65c97c19364d1d153ab7a7d825676d50cf22b766",
     "scripts/attest-store-build.mjs": "0b85d401c80fcb4145f0c6224f5750db2993264d2fc40f43c4bd838168737073",
     "scripts/audit-legacy-output-review.mjs": "f6550899aa97399d9534e50311b919b7e743ae5a2a623d1afe17e3f61c193510",
     "scripts/audit-output-execution.mjs": "b4bcf9daf1fdb863809e25704bc6fbfc717c459433da25321d5964a18f012e7d",
     "scripts/audit_legacy_output_review.py": "ef520428b7e999e026d68372fef448d501a89d7c5e6017e9c237e442653bb873",
-    "scripts/audit_scoped_ci_proofs.py": "7375171ba3347c8fa5e4881cbeada7a48e304d42985466a65554d65f7f70af43",
+    "scripts/audit_scoped_ci_proofs.py": "d1b345ed003fb68af48be740af329918678ffc5d402a8769d715f10ebfafa464",
     "scripts/build-client-handoff.mjs": "3ff7bd33196d27b0372d49b51cef2b3b4efa8519305089fd489f36c6dc0209ff",
     "scripts/build-evidence-report.mjs": "2dd3ec14bfb1fac0314841600dd6d3d17b58c04fffdb1bf2b262dffce64fb064",
     "scripts/check-checkout.mjs": "772446075ee77dac79434b15c63c7e9b4819aa64e1749b1629aa8d25694bdbbd",
@@ -107,7 +113,7 @@
     "scripts/check-pricing.mjs": "3cfb23867c81d3f1471084e2f6a0a3ee96ad9ed09ff23a4aaeb2e56039e71ba4",
     "scripts/check-public-policy.mjs": "8a381acfc383d1e610c781954e42f7a3a32f0b1affdbb9643c83e43cb4b7fc1c",
     "scripts/check-report-excellence.mjs": "ce75356fe39488f6ce2bf85b974369bd38c6b411026507c0ba9cfbb94d02e54b",
-    "scripts/check-retests.mjs": "b97bd898776708dcabc87aada696a1b298aac9adaa1729377975b9f734ee3011",
+    "scripts/check-retests.mjs": "47325eda0cb262806aa8ea2ec9f268e1f62c4f6d1e06c35e0494f7568e36c2c3",
     "scripts/check-sandbox.mjs": "baff5580c501d8b7a49b1ce6112a1b2b44bc251b5d3a7accb290ec5cdf9b24ee",
     "scripts/check-webkit-lifecycle.mjs": "915d209d8b87485a6a975baba4ebd6424696abbd1278a184cbb227647f21a21f",
     "scripts/client-report.mjs": "b33df70575d1b0859bb26a6fa63b3010d9f9f05a6d4da8c48b907fa85fd0acf0",
@@ -128,6 +134,7 @@
     "scripts/prune-evidence.mjs": "90963b6b1b90d8b8c21bbbe19f562eb8aa908ca8c9615f5becca530a6ae9ec39",
     "scripts/qa-domain-control.mjs": "e6e47b3706628db1d9c483e7105d778ea60970985fb6915760a853b6d645a5c0",
     "scripts/qa-hub.mjs": "5c56a19a01dfeb674f9aac55ae2819118c086e2af9e183942e8a9f1165d4b57d",
+    "scripts/qbe-host-stop.mjs": "bcc05c98e3726c336928a744949304b30ed6c5743e22eea210c9778e83f7e93e",
     "scripts/qbe-intake-serve.cjs": "fc4aa3d0136bd49bc3bb3d498c025c1d7e518eb6b833d520dbc29c6d3e5b399c",
     "scripts/record-manual-qa.mjs": "3b1eb040478ab567c580b00b2e32d4391da266a6f10f1a72af157b1a1615d402",
     "scripts/run-ai-eval-gate.mjs": "6ff5ef5ee3704b2a5ce2f7a8fc8efcf1647d2cc3e76d03d74b2ebeabca7e4089",
@@ -203,30 +210,27 @@
     "tests/qbe-discovery-wiring.test.mjs": "969720ea939c6b79adac016248b709153a807326ee5635fdaf419208c8cb36b8",
     "tests/qbe-ecja-safety-cases.test.mjs": "9b23da0136a3726daf1273929a6244e7ee9bed15256e53e7501946dfdf525c9d",
     "tests/qbe-environment-boundary.test.mjs": "91c6f0eb473e688b39f18834652c34436da69977ab7d7b4d3f7b7457f92d5ce1",
-    "tests/qbe-intake-session-files.test.mjs": "95f69495f967a24ebe391265c0646c6a3149232f27541409304f5d28bc183624",
-    "tests/qbe-live-screen.test.cjs": "da602daa7e8c5f087ff61931b834199306f444e12b945f7607fe65bb8386f9e1",
-    "tests/qbe-order-scope.test.mjs": "aebe6facc320b13bdce5416cceacbe07174c9e91d7b514b422b97c8ae2f5af3e",
-    "tests/signed-fixture-staging-browser.test.mjs": "56963191f0a2944551ed3753f47439f9dffe35bf94b599d32e3a371e236a7530",
-    "tests/signed-private-artifact.test.mjs": "833343a09874acbb0d9e1bf0781c64afb42edd3a3a84de0f7d25e3c8963f0361",
-    "tests/sqlite-recovery.test.mjs": "3d598ebf7f377e4c1a00a7e8d2bdcde4acffae83179a518cc7d1c63ad686a4e6",
-    "tests/woocommerce-store-readonly.test.mjs": "783f96f0d2829f368141c1397aed5632cf338161cae15270af926f6e0cc8f34d",
-    "triage.mjs": "14794e32e17cb3376a71e2fe8f5e0eb2ef49985ac9f2ea92729e4e0a68f9dedb",
-    "ui/fixture-live.html": "bd0acf12e470ba96042b264bf66d48ad6e9a3e6d2ae52f416b8022faf7d67b91",
-    "ui/fixture-live.js": "97c4095fc9b205a91a0d6901aba95465d7f57c5c3fa8791dc45b2a5c93d679cf",
-    "lib/qbe-host-stop.cjs": "d25676645eddbf2f465499a8fa2f6ac905f813f53a2a3d58cb04fb7e7d969ead",
-    "scripts/qbe-host-stop.mjs": "bcc05c98e3726c336928a744949304b30ed6c5743e22eea210c9778e83f7e93e",
     "tests/qbe-host-stop-browser.test.mjs": "305d7bdd30d8ff545f0db66024ee9336670896c9e1ef5b10e6bb05d21ea9e3b7",
     "tests/qbe-host-stop.test.mjs": "ab7b1f24e597c554846cf705b390998abb5bd51e5fc2b24bab3e0e4d321cbb01",
     "tests/qbe-http-stop.test.mjs": "ac87ed7b9ee417c608763342b4ca1e88ec65e4f8aa3379a8f138b0f0f30f3d4f",
+    "tests/qbe-intake-session-files.test.mjs": "95f69495f967a24ebe391265c0646c6a3149232f27541409304f5d28bc183624",
+    "tests/qbe-live-screen.test.cjs": "da602daa7e8c5f087ff61931b834199306f444e12b945f7607fe65bb8386f9e1",
     "tests/qbe-multiprocess-stop.test.mjs": "5b7868277bda8ee9641a971a346e2b914d5810dad3d1cd13c2097456747e1298",
-    "lib/qbe-selector-verification.mjs": "026206c1bfad48a8ad799f28ce0de0a7572be18e2081d9966812d169b900ec89",
-    "lib/competitive-selectors.mjs": "75d677e9ef2b9407c77a66931e44202e3f7bda208c403d1685013828c4ee4ece",
+    "tests/qbe-order-scope.test.mjs": "aebe6facc320b13bdce5416cceacbe07174c9e91d7b514b422b97c8ae2f5af3e",
+    "tests/selector-healing-browser.test.mjs": "30ff7b1a8afe8231ebd5e5d04aa1dbc43fbd7335d67140f65f94cb25a7acb8f4",
     "tests/selector-healing.test.mjs": "86ae5cb0a37a7d4f2840a36b2419c9fd9bbe72279754cd7532d7fe367975556e",
-    "tests/selector-healing-browser.test.mjs": "30ff7b1a8afe8231ebd5e5d04aa1dbc43fbd7335d67140f65f94cb25a7acb8f4"
+    "tests/signed-fixture-staging-browser.test.mjs": "56963191f0a2944551ed3753f47439f9dffe35bf94b599d32e3a371e236a7530",
+    "tests/signed-private-artifact.test.mjs": "833343a09874acbb0d9e1bf0781c64afb42edd3a3a84de0f7d25e3c8963f0361",
+    "tests/sqlite-recovery.test.mjs": "3d598ebf7f377e4c1a00a7e8d2bdcde4acffae83179a518cc7d1c63ad686a4e6",
+    "tests/windows-private-comparison.test.cjs": "665b8840f84fb8dcfb39a0acfe137997db215dcbe49319685b93faab3d05a2d7",
+    "tests/woocommerce-store-readonly.test.mjs": "783f96f0d2829f368141c1397aed5632cf338161cae15270af926f6e0cc8f34d",
+    "triage.mjs": "14794e32e17cb3376a71e2fe8f5e0eb2ef49985ac9f2ea92729e4e0a68f9dedb",
+    "ui/fixture-live.html": "bd0acf12e470ba96042b264bf66d48ad6e9a3e6d2ae52f416b8022faf7d67b91",
+    "ui/fixture-live.js": "97c4095fc9b205a91a0d6901aba95465d7f57c5c3fa8791dc45b2a5c93d679cf"
   },
   "proofs": {
     "FIX-003-05": {
-      "evidence": "certifications/PRODUCT-INCREMENT-133.md",
+      "evidence": "certifications/PRODUCT-INCREMENT-140.md",
       "tests": [
         {
           "path": "tests/fixture-selector-preflight.test.mjs",
@@ -236,7 +240,7 @@
       "scope": "Actual Chromium selector preflight accepts a unique selector and rejects ambiguous activation."
     },
     "FIX-003-06": {
-      "evidence": "certifications/PRODUCT-INCREMENT-133.md",
+      "evidence": "certifications/PRODUCT-INCREMENT-140.md",
       "tests": [
         {
           "path": "tests/fixture-rule-confirmation.test.mjs",
@@ -246,7 +250,7 @@
       "scope": "Versioned fixture business rules require individual matching confirmations."
     },
     "FIX-003-07": {
-      "evidence": "certifications/PRODUCT-INCREMENT-133.md",
+      "evidence": "certifications/PRODUCT-INCREMENT-140.md",
       "tests": [
         {
           "path": "tests/fixture-policy-binding.test.mjs",
@@ -256,7 +260,7 @@
       "scope": "Fixture order binds database path, target, scope and exact reservation policy."
     },
     "FIX-003-09": {
-      "evidence": "certifications/PRODUCT-INCREMENT-133.md",
+      "evidence": "certifications/PRODUCT-INCREMENT-140.md",
       "tests": [
         {
           "path": "tests/fixture-selector-preflight.test.mjs",
@@ -274,7 +278,7 @@
       "scope": "Fixture activation requires preflight and resolved exceptions and has one concurrent winner."
     },
     "FIX-003-01": {
-      "evidence": "certifications/PRODUCT-INCREMENT-133.md",
+      "evidence": "certifications/PRODUCT-INCREMENT-140.md",
       "tests": [
         {
           "path": "tests/qbe-order-scope.test.mjs",
@@ -292,7 +296,7 @@
       "scope": "The local fixture intake form binds the accepted quantities and quote to the order. The browser flow rejects mismatched assignments. External adapters are outside this scope."
     },
     "FIX-003-08": {
-      "evidence": "certifications/PRODUCT-INCREMENT-133.md",
+      "evidence": "certifications/PRODUCT-INCREMENT-140.md",
       "tests": [
         {
           "path": "tests/qbe-cli-preflight-stop.test.mjs",
@@ -302,7 +306,7 @@
       "scope": "The local direct fixture CLI refuses open review and missing execution grants before any network request."
     },
     "FIX-002-04": {
-      "evidence": "certifications/PRODUCT-INCREMENT-133.md",
+      "evidence": "certifications/PRODUCT-INCREMENT-140.md",
       "tests": [
         {
           "path": "tests/client-artifact-private-values.test.mjs",
@@ -340,7 +344,7 @@
       "scope": "Local client artifact text and structured values reject distinct private header, cookie, storage, personal-data and encoded URL canaries. Unknown client summary fields are rejected before private export. Arbitrary image pixels are outside this scope."
     },
     "FIX-005-02": {
-      "evidence": "certifications/PRODUCT-INCREMENT-133.md",
+      "evidence": "certifications/PRODUCT-INCREMENT-140.md",
       "tests": [
         {
           "path": "tests/fixture-resource-grants.test.mjs",
@@ -366,7 +370,7 @@
       "scope": "The local fixture, staging and production policy namespaces are explicitly separated. Only numeric loopback fixture targets receive admission. External runners remain disabled pending separately authorized adapters."
     },
     "FIX-007-29": {
-      "evidence": "certifications/PRODUCT-INCREMENT-133.md",
+      "evidence": "certifications/PRODUCT-INCREMENT-140.md",
       "tests": [
         {
           "path": "tests/fixture-live-progress.test.mjs",
@@ -398,7 +402,7 @@
   },
   "outputProof": {
     "checkpoint": "FIX-007-04",
-    "evidence": "certifications/PRODUCT-INCREMENT-133.md",
+    "evidence": "certifications/PRODUCT-INCREMENT-140.md",
     "primaryReceipt": "44125cd3e8a06bf568be7c47656a878dad5cfa61fafe74d1bef5c0c84780b995",
     "independentReceipt": "44125cd3e8a06bf568be7c47656a878dad5cfa61fafe74d1bef5c0c84780b995",
     "report": {
@@ -740,18 +744,6 @@
           "status": "entry-executed"
         }
       ]
-    }
-  },
-  "pendingRetest": {
-    "evidence": "certifications/PRODUCT-INCREMENT-139.md",
-    "sourceChanges": {
-      "config/legacy-output-review.json": "c00cf1b3757258f0db2025b0c9c2c3f8d4e95b3c1421bb5a221f0b127562b774",
-      "lib/legacy-private-output.mjs": "b184190c33b8bb15bb3cd0b8ea7eb7c0f07a215646e079ad15bb75de2b391059",
-      "lib/private-artifact-files.mjs": "0c098e759d289de88fd0764aba541c4a072a8b275f648570cd46de23900092d9",
-      "lib/private-comparison-state.mjs": "b8f0541b3919479b7d3dfab1bf421516c970084f09623d6db7565b078cdca401",
-      "lib/private-record-store.mjs": "207fee9002c4f9bd2f0653a8792310fb1a73e0fa685692555d71c78500ad9511",
-      "scripts/audit_scoped_ci_proofs.py": "d1b345ed003fb68af48be740af329918678ffc5d402a8769d715f10ebfafa464",
-      "scripts/check-retests.mjs": "47325eda0cb262806aa8ea2ec9f268e1f62c4f6d1e06c35e0494f7568e36c2c3"
     }
   }
 }

@@ -1,7 +1,23 @@
 {
   "verified": {
     "FIX-001-01": "config/product-baseline.json",
+    "FIX-001-03": "config/product-legacy-resolved-map.json",
+    "FIX-001-04": "config/product-implementation-trace.json",
+    "FIX-001-05": "config/product-ecja-reuse.json",
+    "FIX-002-04": "certifications/PRODUCT-INCREMENT-140.md",
+    "FIX-002-08": "certifications/PRODUCT-INCREMENT-068.md",
+    "FIX-002-09": "certifications/PRODUCT-INCREMENT-067.md",
     "FIX-002-10": "certifications/PRODUCT-INCREMENT-012.md",
+    "FIX-003-01": "certifications/PRODUCT-INCREMENT-140.md",
+    "FIX-003-02": "tests/qbe-intake-server.test.mjs",
+    "FIX-003-04": "tests/qbe-intake-draft.test.mjs",
+    "FIX-003-05": "certifications/PRODUCT-INCREMENT-140.md",
+    "FIX-003-06": "certifications/PRODUCT-INCREMENT-140.md",
+    "FIX-003-07": "certifications/PRODUCT-INCREMENT-140.md",
+    "FIX-003-08": "certifications/PRODUCT-INCREMENT-140.md",
+    "FIX-003-09": "certifications/PRODUCT-INCREMENT-140.md",
+    "FIX-003-10": "certifications/PRODUCT-INCREMENT-067.md",
+    "FIX-003-11": "certifications/PRODUCT-INCREMENT-042.md",
     "FIX-004-01": "tests/ecja-specifications.test.mjs",
     "FIX-004-02": "tests/ecja-t013.test.mjs",
     "FIX-004-03": "tests/ecja-execution-plan.test.mjs",
@@ -9,24 +25,22 @@
     "FIX-004-05": "certifications/PRODUCT-INCREMENT-003.md",
     "FIX-004-06": "certifications/PRODUCT-INCREMENT-004.md",
     "FIX-004-07": "certifications/PRODUCT-INCREMENT-005.md",
+    "FIX-005-02": "certifications/PRODUCT-INCREMENT-140.md",
     "FIX-005-03": "certifications/PRODUCT-INCREMENT-010.md",
     "FIX-005-04": "certifications/PRODUCT-INCREMENT-007.md",
     "FIX-005-06": "certifications/PRODUCT-INCREMENT-008.md",
     "FIX-005-07": "certifications/PRODUCT-INCREMENT-009.md",
     "FIX-005-08": "certifications/PRODUCT-INCREMENT-011.md",
-    "FIX-006-04": "certifications/PRODUCT-INCREMENT-006.md",
-    "FIX-006-05": "certifications/PRODUCT-INCREMENT-006.md",
-    "FIX-003-04": "tests/qbe-intake-draft.test.mjs",
-    "FIX-003-02": "tests/qbe-intake-server.test.mjs",
-    "FIX-006-09": "tests/publication-recovery.test.mjs",
-    "FIX-006-07": "tests/premium-financial-report.test.mjs",
     "FIX-006-01": "certifications/PRODUCT-INCREMENT-031.md",
     "FIX-006-02": "certifications/PRODUCT-INCREMENT-033.md",
-    "FIX-008-02": "certifications/PRODUCT-INCREMENT-035.md",
     "FIX-006-03": "certifications/PRODUCT-INCREMENT-039.md",
+    "FIX-006-04": "certifications/PRODUCT-INCREMENT-006.md",
+    "FIX-006-05": "certifications/PRODUCT-INCREMENT-006.md",
+    "FIX-006-07": "tests/premium-financial-report.test.mjs",
+    "FIX-006-09": "tests/publication-recovery.test.mjs",
+    "FIX-007-01": "certifications/PRODUCT-INCREMENT-067.md",
+    "FIX-007-04": "certifications/PRODUCT-INCREMENT-140.md",
     "FIX-007-05": "certifications/PRODUCT-INCREMENT-041.md",
-    "FIX-007-30": "certifications/PRODUCT-INCREMENT-041.md",
-    "FIX-003-11": "certifications/PRODUCT-INCREMENT-042.md",
     "FIX-007-06": "certifications/PRODUCT-INCREMENT-043.md",
     "FIX-007-07": "certifications/PRODUCT-INCREMENT-043.md",
     "FIX-007-08": "certifications/PRODUCT-INCREMENT-043.md",
@@ -46,15 +60,11 @@
     "FIX-007-26": "certifications/PRODUCT-INCREMENT-043.md",
     "FIX-007-27": "certifications/PRODUCT-INCREMENT-043.md",
     "FIX-007-28": "certifications/PRODUCT-INCREMENT-043.md",
+    "FIX-007-29": "certifications/PRODUCT-INCREMENT-140.md",
+    "FIX-007-30": "certifications/PRODUCT-INCREMENT-041.md",
     "FIX-007-31": "certifications/PRODUCT-INCREMENT-043.md",
-    "FIX-001-04": "config/product-implementation-trace.json",
     "FIX-008-01": "certifications/PRODUCT-INCREMENT-051.md",
-    "FIX-001-03": "config/product-legacy-resolved-map.json",
-    "FIX-001-05": "config/product-ecja-reuse.json",
-    "FIX-003-10": "certifications/PRODUCT-INCREMENT-067.md",
-    "FIX-007-01": "certifications/PRODUCT-INCREMENT-067.md",
-    "FIX-002-09": "certifications/PRODUCT-INCREMENT-067.md",
-    "FIX-002-08": "certifications/PRODUCT-INCREMENT-068.md"
+    "FIX-008-02": "certifications/PRODUCT-INCREMENT-035.md"
   },
   "partial": {
     "FIX-001-02": {
@@ -68,6 +78,10 @@
     "FIX-002-02": {
       "evidence": "docs/wsl-runtime-observations.md",
       "remaining": "The supplied WSL observation reports the lockfile-matched Playwright version, PDF tools, Noto Sans and successful Chromium, Firefox and WebKit launches. Machine authenticity and independent checkpoint review remain unverified."
+    },
+    "FIX-002-03": {
+      "evidence": "docs/wsl-runtime-observations.md",
+      "remaining": "The supplied WSL observation reports clean-shell repetition, SIGKILL during a write, online backup, trusted-hash restore and tenant isolation. The log is consistent with the pinned Git source. Machine authenticity and independent checkpoint review remain unverified."
     },
     "FIX-002-05": {
       "evidence": "certifications/PRODUCT-INCREMENT-119.md",
@@ -85,21 +99,25 @@
       "evidence": "certifications/PRODUCT-INCREMENT-119.md",
       "remaining": "Independent CI verified signed, scoped DNS TXT challenges and rejection of altered source bytes using loopback fixtures. Real domain control, independently enrolled representative identity and externally anchored history remain unverified."
     },
+    "FIX-005-05": {
+      "evidence": "certifications/PRODUCT-INCREMENT-134.md",
+      "remaining": "Independent CI exercised scoped financial fixtures and cooperative central stops across configured processes and a browser. Unconfigured programs, other source rows, merchant authorization and independent acceptance remain open."
+    },
+    "FIX-006-06": {
+      "evidence": "certifications/PRODUCT-INCREMENT-119.md",
+      "remaining": "Independent CI matched execution witnesses for all 60 historical routes and 22 additional paths. Unapproved outputs, arbitrary image content and external use require further review and enforcement."
+    },
     "FIX-006-11": {
       "evidence": "certifications/PRODUCT-INCREMENT-079.md",
       "remaining": "Local multi-finding comparison across three browsers, durable claim recovery, signed build verification and offline signing of independently pinned deployment bytes passed independent CI. Real merchant deployment provenance and an authorized staging retest remain unverified."
     },
-    "FIX-007-03": {
-      "evidence": "certifications/PRODUCT-INCREMENT-119.md",
-      "remaining": "Independent CI verified local signed screenshots, trace summaries, PDFs, logs and clipboard values against exact bytes, scope, signer and time. Other sources and production trust enrollment remain open."
-    },
-    "FIX-007-33": {
-      "evidence": "tests/fixture-retest-matrix-browser.test.mjs",
-      "remaining": "The local signed delivery and three-browser retest exercise simultaneous resolved, open and new findings, with duplicate refusal. SIGKILL recovery is separately tested. Actual designated-recipient receipt remains unverified."
-    },
     "FIX-007-02": {
       "evidence": "certifications/PRODUCT-INCREMENT-119.md",
       "remaining": "Independent CI verified scoped privacy checks, private multi-file recovery and signed PNG rejection of malformed data and embedded metadata. Other active exporters and production trust remain unverified."
+    },
+    "FIX-007-03": {
+      "evidence": "certifications/PRODUCT-INCREMENT-119.md",
+      "remaining": "Independent CI verified local signed screenshots, trace summaries, PDFs, logs and clipboard values against exact bytes, scope, signer and time. Other sources and production trust enrollment remain open."
     },
     "FIX-007-10": {
       "evidence": "tests/phase-eh-browser.test.mjs",
@@ -121,61 +139,13 @@
       "evidence": "tests/phase-eh-browser.test.mjs",
       "remaining": "Signed test-key approval, rejection, preview binding and recovery are exercised. An actual independent human review remains required."
     },
-    "FIX-006-06": {
-      "evidence": "certifications/PRODUCT-INCREMENT-119.md",
-      "remaining": "Independent CI matched execution witnesses for all 60 historical routes and 22 additional paths. Unapproved outputs, arbitrary image content and external use require further review and enforcement."
-    },
-    "FIX-005-05": {
-      "evidence": "certifications/PRODUCT-INCREMENT-134.md",
-      "remaining": "Independent CI exercised scoped financial fixtures and cooperative central stops across configured processes and a browser. Unconfigured programs, other source rows, merchant authorization and independent acceptance remain open."
+    "FIX-007-33": {
+      "evidence": "tests/fixture-retest-matrix-browser.test.mjs",
+      "remaining": "The local signed delivery and three-browser retest exercise simultaneous resolved, open and new findings, with duplicate refusal. SIGKILL recovery is separately tested. Actual designated-recipient receipt remains unverified."
     },
     "FIX-008-03": {
       "evidence": "certifications/PRODUCT-INCREMENT-137.md",
       "remaining": "At independently tested commit bac498b, 100 local bindings cover 97 distinct original IDs; 103 original IDs remain unmapped. Full per-ID semantic acceptance, remaining catalog and active output coverage, and independently authorized review remain open."
-    },
-    "FIX-002-03": {
-      "evidence": "docs/wsl-runtime-observations.md",
-      "remaining": "The supplied WSL observation reports clean-shell repetition, SIGKILL during a write, online backup, trusted-hash restore and tenant isolation. The log is consistent with the pinned Git source. Machine authenticity and independent checkpoint review remain unverified."
-    },
-    "FIX-003-05": {
-      "evidence": "certifications/PRODUCT-INCREMENT-139.md",
-      "remaining": "Changed private storage and Windows comparison code require fresh primary and independent CI replay before scoped recertification."
-    },
-    "FIX-003-06": {
-      "evidence": "certifications/PRODUCT-INCREMENT-139.md",
-      "remaining": "Changed private storage and Windows comparison code require fresh primary and independent CI replay before scoped recertification."
-    },
-    "FIX-003-07": {
-      "evidence": "certifications/PRODUCT-INCREMENT-139.md",
-      "remaining": "Changed private storage and Windows comparison code require fresh primary and independent CI replay before scoped recertification."
-    },
-    "FIX-003-09": {
-      "evidence": "certifications/PRODUCT-INCREMENT-139.md",
-      "remaining": "Changed private storage and Windows comparison code require fresh primary and independent CI replay before scoped recertification."
-    },
-    "FIX-003-01": {
-      "evidence": "certifications/PRODUCT-INCREMENT-139.md",
-      "remaining": "Changed private storage and Windows comparison code require fresh primary and independent CI replay before scoped recertification."
-    },
-    "FIX-003-08": {
-      "evidence": "certifications/PRODUCT-INCREMENT-139.md",
-      "remaining": "Changed private storage and Windows comparison code require fresh primary and independent CI replay before scoped recertification."
-    },
-    "FIX-002-04": {
-      "evidence": "certifications/PRODUCT-INCREMENT-139.md",
-      "remaining": "Changed private storage and Windows comparison code require fresh primary and independent CI replay before scoped recertification."
-    },
-    "FIX-005-02": {
-      "evidence": "certifications/PRODUCT-INCREMENT-139.md",
-      "remaining": "Changed private storage and Windows comparison code require fresh primary and independent CI replay before scoped recertification."
-    },
-    "FIX-007-29": {
-      "evidence": "certifications/PRODUCT-INCREMENT-139.md",
-      "remaining": "Changed private storage and Windows comparison code require fresh primary and independent CI replay before scoped recertification."
-    },
-    "FIX-007-04": {
-      "evidence": "certifications/PRODUCT-INCREMENT-139.md",
-      "remaining": "Changed private storage and Windows comparison code require fresh primary and independent CI replay before scoped recertification."
     }
   },
   "blocked": {
