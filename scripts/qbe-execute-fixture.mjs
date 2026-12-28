@@ -6,22 +6,36 @@ import {planFixtureExecution} from '../lib/qbe-execution-plan.mjs';
 import fs from 'node:fs';
 import storeModule from '../lib/qbe-store.cjs';
 import privatePath from '../lib/qbe-private-path.cjs';
+import consent from '../lib/qbe-recurring.cjs';
+import delivery from '../lib/qbe-delivery.cjs';
 const target=assertFixtureTarget(process.argv[2]).href;
 const policy=JSON.parse(fs.readFileSync(process.env.QBE_LOCAL_POLICY,'utf8'));
 const plan=planFixtureExecution({orderId:policy.scope.orderId});
 const scripts={smoke:'run-playwright-smoke.mjs',api:'run-api-contracts.mjs',a11y:'run-a11y-audit.mjs',performance:'run-perf-budget.mjs'};
 const recurring=process.argv.includes('--recurring');
 const store=recurring?storeModule.openStore(policy.storePath):null;
+let recurringScope=null,recurringAdmission=null,finished=false;
 try{
 if(recurring){
  const config=JSON.parse(fs.readFileSync(privatePath.assertPrivatePath(policy.testScopePath),'utf8'));
  if(config.target!==target)throw Error('recurring_target_mismatch');
- if(!store.claimRecurring(policy.scope,config))throw Error('recurring_claim_denied');
+ const admission=consent.loadRecurringConsent(policy,config);recurringAdmission=admission;
+ const due=store.dueRecurring(policy.scope.tenantId).find(j=>j.orderId===policy.scope.orderId&&j.scopeDigest===admission.configDigest);
+ if(!due||due.due<admission.firstDue)throw Error('RECURRING_DUE_INVALID');
+ const candidate={...policy.scope,runId:consent.recurringRunId(policy.scope,delivery.canonicalScopeDigest(config),due.due)};
+ if(!store.claimRecurring(candidate,config))throw Error('recurring_claim_denied');
+ recurringScope=candidate;
 }
 const results=[];
 const childEnv={...process.env};delete childEnv.NODE_TEST_CONTEXT;
 const fixtureTests={financial:['../tests/qbe-financial-browser.test.mjs','chromium'],firefox:['../tests/qbe-financial-browser.test.mjs','firefox'],webkit:['../tests/qbe-financial-browser.test.mjs','webkit'],'payment-fixture':['../tests/qbe-payment-plan.test.mjs','planned payment fixture']};
 for(const shard of plan.plan.scheduled){
+ if(recurring){
+  if(store.isExecutionStopped())throw Error('RECURRING_EXECUTION_STOPPED');
+  const current=consent.loadRecurringConsent(policy,JSON.parse(fs.readFileSync(privatePath.assertPrivatePath(policy.testScopePath),'utf8')));
+  if(current.configDigest!==recurringAdmission.configDigest||current.firstDue!==recurringAdmission.firstDue)
+   throw Error('RECURRING_CONSENT_CHANGED');
+ }
  if(Object.hasOwn(fixtureTests,shard.id)){
  const [file,pattern]=fixtureTests[shard.id];
  try{
@@ -41,7 +55,7 @@ for(const shard of plan.plan.scheduled){
  }catch{results.push({id:shard.id,status:'FAILED_OR_BLOCKED'});}
 }
 const complete=results.every(r=>r.status==='PASS')&&!plan.plan.partial;
-if(recurring)store.completeRecurring(policy.scope,complete?'PASS':'FAIL');
-console.log(JSON.stringify({mode:'fixture',liveAuthorized:false,results,uncovered:plan.plan.uncovered,customerCertified:false,complete:results.every(r=>r.status==='PASS')&&!plan.plan.partial}));
+if(recurring){store.completeRecurring(recurringScope,complete?'PASS':'FAIL');finished=true;}
+console.log(JSON.stringify({mode:'fixture',liveAuthorized:false,...(recurringScope?{recurringRunId:recurringScope.runId}:{}),results,uncovered:plan.plan.uncovered,customerCertified:false,complete:results.every(r=>r.status==='PASS')&&!plan.plan.partial}));
 
-}finally{store?.close();}
+}finally{try{if(recurringScope&&!finished)store.completeRecurring(recurringScope,'FAIL');}finally{store?.close();}}

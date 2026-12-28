@@ -289,6 +289,38 @@
         "name": "QBE-067 repeated manual exceptions produce a review-only backlog"
       },
       "scope": "Review-only proposals from repeated recorded exceptions in one private order"
+    },
+    {
+      "id": "QBE-060",
+      "deliverable": "Subscription consent, renewal terms and cancellation",
+      "artifact": "lib/qbe-recurring.cjs",
+      "symbol": "loadRecurringConsent",
+      "caller": {
+        "path": "scripts/qbe-scheduler-tick.mjs",
+        "line": 19
+      },
+      "test": {
+        "path": "tests/qbe-recurring-consent.test.mjs",
+        "line": 30,
+        "name": "QBE-060 subscription terms and scope require a trusted signed decision"
+      },
+      "scope": "Signed zero-cost fixture subscription terms and order scope"
+    },
+    {
+      "id": "QBE-061",
+      "deliverable": "Scheduled regression with approved scope and expiry",
+      "artifact": "lib/qbe-recurring.cjs",
+      "symbol": "loadRecurringConsent",
+      "caller": {
+        "path": "scripts/qbe-scheduler-tick.mjs",
+        "line": 19
+      },
+      "test": {
+        "path": "tests/qbe-recurring-consent.test.mjs",
+        "line": 53,
+        "name": "QBE-061 private consent loading rejects unsafe files"
+      },
+      "scope": "Private signed fixture consent, expiry and scope checked before dispatch"
     }
   ]
 }

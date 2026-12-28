@@ -319,6 +319,17 @@
         "QBE-067 foreign or malformed decisions cannot create proposals",
         "QBE-067 command reads the private records without deploying changes"
       ]
+    },
+    {
+      "file": "tests/qbe-recurring-consent.test.mjs",
+      "requiredNames": [
+        "QBE-060 subscription terms and scope require a trusted signed decision",
+        "QBE-061 scheduled consent expires and rejects changed or external targets",
+        "QBE-061 private consent loading rejects unsafe files",
+        "QBE-060 schedule creation and cancellation use the real local store",
+        "QBE-061 scheduler and executor refuse a due job without consent",
+        "QBE-061 distinct renewal occurrences use distinct durable claim identities"
+      ]
     }
   ]
 }

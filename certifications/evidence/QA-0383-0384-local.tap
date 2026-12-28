@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: QBE-060 subscription terms and scope require a trusted signed decision
+ok 1 - QBE-060 subscription terms and scope require a trusted signed decision
+  ---
+  duration_ms: 9.053334
+  type: 'test'
+  ...
+# Subtest: QBE-061 scheduled consent expires and rejects changed or external targets
+ok 2 - QBE-061 scheduled consent expires and rejects changed or external targets
+  ---
+  duration_ms: 5.617167
+  type: 'test'
+  ...
+# Subtest: QBE-061 private consent loading rejects unsafe files
+ok 3 - QBE-061 private consent loading rejects unsafe files
+  ---
+  duration_ms: 1.581328
+  type: 'test'
+  ...
+# Subtest: QBE-060 schedule creation and cancellation use the real local store
+ok 4 - QBE-060 schedule creation and cancellation use the real local store
+  ---
+  duration_ms: 458.810971
+  type: 'test'
+  ...
+# Subtest: QBE-061 scheduler and executor refuse a due job without consent
+ok 5 - QBE-061 scheduler and executor refuse a due job without consent
+  ---
+  duration_ms: 188.663
+  type: 'test'
+  ...
+# Subtest: QBE-061 distinct renewal occurrences use distinct durable claim identities
+ok 6 - QBE-061 distinct renewal occurrences use distinct durable claim identities
+  ---
+  duration_ms: 4.817565
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 814.441955
