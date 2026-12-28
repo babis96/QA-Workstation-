@@ -745,5 +745,17 @@
         }
       ]
     }
+  },
+  "pendingRetest": {
+    "evidence": "certifications/PRODUCT-INCREMENT-145.md",
+    "sourceChanges": {
+      "tests/dashboard-report-archive.test.mjs": "80acf612c24ae0f32e254c9950b984c306148a5f7d8915d7b8eff60a49b64090",
+      "tests/notification-boundary.test.mjs": "4b95f21d97edad8256d18f894b3e682a97e51201f76738d25ef14c45ba2d81e6",
+      "tests/pdf-visual-boundary.test.mjs": "9cb5ec3b454ce46bd3761fe7b8d00bbe9e3a7c5f0c8b29ad1846630ca0218b2c",
+      "tests/private-financial-output.test.mjs": "f03aa85ca39f9889c88a91e55d852b30bdba490fa47744b1b3311271c9a7fe85",
+      "tests/phase-gate-output-boundary.test.mjs": "51ee7ef1837ce289cf1c8575e726082fde4150a9cb89a6b96384b3a2de2d7c1e",
+      "tests/manual-qa-privacy.test.mjs": "4032d4a5831f621c69e3f4047c2c63a8923a4c8eb3d365e65ec00c18e1ad39c4",
+      "config/legacy-output-review.json": "db8be38cfea73414e7d5a9a04ee3a53be1f18f4ed3523314bf66f5350581e244"
+    }
   }
 }

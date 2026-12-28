@@ -4,18 +4,11 @@
     "FIX-001-03": "config/product-legacy-resolved-map.json",
     "FIX-001-04": "config/product-implementation-trace.json",
     "FIX-001-05": "config/product-ecja-reuse.json",
-    "FIX-002-04": "certifications/PRODUCT-INCREMENT-140.md",
     "FIX-002-08": "certifications/PRODUCT-INCREMENT-068.md",
     "FIX-002-09": "certifications/PRODUCT-INCREMENT-067.md",
     "FIX-002-10": "certifications/PRODUCT-INCREMENT-012.md",
-    "FIX-003-01": "certifications/PRODUCT-INCREMENT-140.md",
     "FIX-003-02": "tests/qbe-intake-server.test.mjs",
     "FIX-003-04": "tests/qbe-intake-draft.test.mjs",
-    "FIX-003-05": "certifications/PRODUCT-INCREMENT-140.md",
-    "FIX-003-06": "certifications/PRODUCT-INCREMENT-140.md",
-    "FIX-003-07": "certifications/PRODUCT-INCREMENT-140.md",
-    "FIX-003-08": "certifications/PRODUCT-INCREMENT-140.md",
-    "FIX-003-09": "certifications/PRODUCT-INCREMENT-140.md",
     "FIX-003-10": "certifications/PRODUCT-INCREMENT-067.md",
     "FIX-003-11": "certifications/PRODUCT-INCREMENT-042.md",
     "FIX-004-01": "tests/ecja-specifications.test.mjs",
@@ -25,7 +18,6 @@
     "FIX-004-05": "certifications/PRODUCT-INCREMENT-003.md",
     "FIX-004-06": "certifications/PRODUCT-INCREMENT-004.md",
     "FIX-004-07": "certifications/PRODUCT-INCREMENT-005.md",
-    "FIX-005-02": "certifications/PRODUCT-INCREMENT-140.md",
     "FIX-005-03": "certifications/PRODUCT-INCREMENT-010.md",
     "FIX-005-04": "certifications/PRODUCT-INCREMENT-007.md",
     "FIX-005-06": "certifications/PRODUCT-INCREMENT-008.md",
@@ -39,7 +31,6 @@
     "FIX-006-07": "tests/premium-financial-report.test.mjs",
     "FIX-006-09": "tests/publication-recovery.test.mjs",
     "FIX-007-01": "certifications/PRODUCT-INCREMENT-067.md",
-    "FIX-007-04": "certifications/PRODUCT-INCREMENT-140.md",
     "FIX-007-05": "certifications/PRODUCT-INCREMENT-041.md",
     "FIX-007-06": "certifications/PRODUCT-INCREMENT-043.md",
     "FIX-007-07": "certifications/PRODUCT-INCREMENT-043.md",
@@ -60,7 +51,6 @@
     "FIX-007-26": "certifications/PRODUCT-INCREMENT-043.md",
     "FIX-007-27": "certifications/PRODUCT-INCREMENT-043.md",
     "FIX-007-28": "certifications/PRODUCT-INCREMENT-043.md",
-    "FIX-007-29": "certifications/PRODUCT-INCREMENT-140.md",
     "FIX-007-30": "certifications/PRODUCT-INCREMENT-041.md",
     "FIX-007-31": "certifications/PRODUCT-INCREMENT-043.md",
     "FIX-008-01": "certifications/PRODUCT-INCREMENT-051.md",
@@ -146,6 +136,46 @@
     "FIX-008-03": {
       "evidence": "certifications/PRODUCT-INCREMENT-137.md",
       "remaining": "At independently tested commit bac498b, 100 local bindings cover 97 distinct original IDs; 103 original IDs remain unmapped. Full per-ID semantic acceptance, remaining catalog and active output coverage, and independently authorized review remain open."
+    },
+    "FIX-003-05": {
+      "evidence": "certifications/PRODUCT-INCREMENT-145.md",
+      "remaining": "Changed test fixtures and output review require a new primary and independent CI run. Independent operational acceptance remains separate."
+    },
+    "FIX-003-06": {
+      "evidence": "certifications/PRODUCT-INCREMENT-145.md",
+      "remaining": "Changed test fixtures and output review require a new primary and independent CI run. Independent operational acceptance remains separate."
+    },
+    "FIX-003-07": {
+      "evidence": "certifications/PRODUCT-INCREMENT-145.md",
+      "remaining": "Changed test fixtures and output review require a new primary and independent CI run. Independent operational acceptance remains separate."
+    },
+    "FIX-003-09": {
+      "evidence": "certifications/PRODUCT-INCREMENT-145.md",
+      "remaining": "Changed test fixtures and output review require a new primary and independent CI run. Independent operational acceptance remains separate."
+    },
+    "FIX-003-01": {
+      "evidence": "certifications/PRODUCT-INCREMENT-145.md",
+      "remaining": "Changed test fixtures and output review require a new primary and independent CI run. Independent operational acceptance remains separate."
+    },
+    "FIX-003-08": {
+      "evidence": "certifications/PRODUCT-INCREMENT-145.md",
+      "remaining": "Changed test fixtures and output review require a new primary and independent CI run. Independent operational acceptance remains separate."
+    },
+    "FIX-002-04": {
+      "evidence": "certifications/PRODUCT-INCREMENT-145.md",
+      "remaining": "Changed test fixtures and output review require a new primary and independent CI run. Independent operational acceptance remains separate."
+    },
+    "FIX-005-02": {
+      "evidence": "certifications/PRODUCT-INCREMENT-145.md",
+      "remaining": "Changed test fixtures and output review require a new primary and independent CI run. Independent operational acceptance remains separate."
+    },
+    "FIX-007-29": {
+      "evidence": "certifications/PRODUCT-INCREMENT-145.md",
+      "remaining": "Changed test fixtures and output review require a new primary and independent CI run. Independent operational acceptance remains separate."
+    },
+    "FIX-007-04": {
+      "evidence": "certifications/PRODUCT-INCREMENT-145.md",
+      "remaining": "Changed test fixtures and output review require a new primary and independent CI run. Independent operational acceptance remains separate."
     }
   },
   "blocked": {

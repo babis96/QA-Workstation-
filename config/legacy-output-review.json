@@ -24,7 +24,7 @@
       "remaining": "Other callers, unstructured text, image contents and report output need independent review.",
       "test": {
         "path": "tests/dashboard-report-archive.test.mjs",
-        "sha256": "8f755f3938c16ffd055f606350f10cf83521fee27a98a0bf1fc14ba4dc1a3836",
+        "sha256": "80acf612c24ae0f32e254c9950b984c306148a5f7d8915d7b8eff60a49b64090",
         "name": "archive refuses shared directories, symlink destinations, invalid IDs and private values",
         "witness": "archiveRun"
       }
@@ -122,7 +122,7 @@
       "remaining": "Full browser certification needs independent CI.",
       "test": {
         "path": "tests/phase-gate-output-boundary.test.mjs",
-        "sha256": "b474cfbcbb062cf3a0b6ede587cbbe6596c706d10199c7d667e08f02a33f6b4a",
+        "sha256": "51ee7ef1837ce289cf1c8575e726082fde4150a9cb89a6b96384b3a2de2d7c1e",
         "name": "a successful test that prints private data cannot persist raw logs",
         "witness": "phase-eh-gates.mjs"
       }
@@ -150,7 +150,7 @@
       "remaining": "Embedded image content requires separate trusted provenance.",
       "test": {
         "path": "tests/pdf-visual-boundary.test.mjs",
-        "sha256": "5d9bf041ce6ba822732b7f1a8d3cda6a402c9de09438d961c015cec03c6c5761",
+        "sha256": "9cb5ec3b454ce46bd3761fe7b8d00bbe9e3a7c5f0c8b29ad1846630ca0218b2c",
         "name": "visual output cannot target a shared directory or replace existing files",
         "witness": "phase-eh-visual.mjs"
       }
@@ -388,7 +388,7 @@
       "remaining": "Full successful rendering is exercised in browser CI.",
       "test": {
         "path": "tests/pdf-visual-boundary.test.mjs",
-        "sha256": "5d9bf041ce6ba822732b7f1a8d3cda6a402c9de09438d961c015cec03c6c5761",
+        "sha256": "9cb5ec3b454ce46bd3761fe7b8d00bbe9e3a7c5f0c8b29ad1846630ca0218b2c",
         "name": "visual output cannot target a shared directory or replace existing files",
         "witness": "check-premium-pdf.mjs"
       }
@@ -514,7 +514,7 @@
       "remaining": "Real merchant evidence remains unverified.",
       "test": {
         "path": "tests/private-financial-output.test.mjs",
-        "sha256": "72500d16085e9b5a177f84cd6d8897c3e9ea89267a17ee011190c1b4665a5224",
+        "sha256": "f03aa85ca39f9889c88a91e55d852b30bdba490fa47744b1b3311271c9a7fe85",
         "name": "financial output requires private inputs, exact scope and typed observations",
         "witness": "competitive-financial-runner.mjs"
       }
@@ -598,7 +598,7 @@
       "remaining": "Production delivery is disabled.",
       "test": {
         "path": "tests/notification-boundary.test.mjs",
-        "sha256": "43cafe083df616ed0ba6aebbad50b9a5fc10df79f847c909446cff43c8f9f7ab",
+        "sha256": "4b95f21d97edad8256d18f894b3e682a97e51201f76738d25ef14c45ba2d81e6",
         "name": "dry-run notification input must be private",
         "witness": "notify.mjs"
       }
@@ -640,7 +640,7 @@
       "remaining": "Other manual attachments require review.",
       "test": {
         "path": "tests/manual-qa-privacy.test.mjs",
-        "sha256": "5b1cf7e9f3128f16b087d68c5a866a0a4a04d19197b2970e9cde0ba04bf4da49",
+        "sha256": "4032d4a5831f621c69e3f4047c2c63a8923a4c8eb3d365e65ec00c18e1ad39c4",
         "name": "manual records are scoped, private and reject sensitive or malformed input",
         "witness": "record-manual-qa.mjs"
       }
@@ -1006,7 +1006,7 @@
       "remaining": "Other callers and production evidence require separate review.",
       "test": {
         "path": "tests/pdf-visual-boundary.test.mjs",
-        "sha256": "5d9bf041ce6ba822732b7f1a8d3cda6a402c9de09438d961c015cec03c6c5761",
+        "sha256": "9cb5ec3b454ce46bd3761fe7b8d00bbe9e3a7c5f0c8b29ad1846630ca0218b2c",
         "name": "visual rendering rejects private PDF text and unmarked fixtures",
         "witness": "renderCheckedPdfVisuals"
       }

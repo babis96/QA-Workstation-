@@ -11,7 +11,7 @@ test('dashboard rejects shared and Git storage before creating client records',t
  const root=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'qa-dashboard-storage-'));
  t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
  const shared=path.join(root,'shared'),git=path.join(root,'worktree');
- fs.mkdirSync(shared,{mode:0o755});fs.mkdirSync(git,{mode:0o700});fs.mkdirSync(path.join(git,'.git'));
+ fs.mkdirSync(shared,{mode:0o755});fs.chmodSync(shared,0o755);fs.mkdirSync(git,{mode:0o700});fs.mkdirSync(path.join(git,'.git'));
  const draft={slug:'alpha',name:'Alpha',baseUrl:'http://127.0.0.1/'};
  for(const dir of [shared,git]){
   assert.throws(()=>createDashboardDraft(dir,draft));

@@ -18,7 +18,7 @@ test('visual output cannot target a shared directory or replace existing files',
  t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
  const file=path.join(root,'report.pdf'),shared=path.join(root,'shared'),existing=path.join(root,'existing');
  fs.writeFileSync(file,fixturePdf('SYNTHETIC DEMO'),{mode:0o600});
- fs.mkdirSync(shared,{mode:0o755});fs.mkdirSync(existing,{mode:0o700});
+ fs.mkdirSync(shared,{mode:0o755});fs.chmodSync(shared,0o755);fs.mkdirSync(existing,{mode:0o700});
  assert.throws(()=>checkDeliveryVisual(file,'en',path.join(shared,'out')));
  assert.throws(()=>checkPremiumPdf(file,'en',{visualDirectory:path.join(shared,'out')}));
  assert.throws(()=>checkDeliveryVisual(file,'en',existing),/OUTPUT_EXISTS/);
