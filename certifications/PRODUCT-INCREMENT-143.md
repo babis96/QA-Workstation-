@@ -1,0 +1,7 @@
+# WSL navigation diagnostics
+
+The supplied WSL TAP for commit `3f17fac5d07b1f05117224f256c9d96793aa33da` shows two initial failures. In F-08, the synthetic Firefox fixture returned `NAVIGATION_UNAVAILABLE` while Chromium and WebKit returned expected observations. In H-03, the Firefox journey rows at three viewports were unavailable or failed after navigation, leaving 27 of 36 expected results. Later failures depend on audit data that H-03 did not produce. The sanitized reasons do not establish the underlying Firefox error.
+
+A separate diagnostic exercises loopback product, API and cart navigation through the existing reservation and browser guard using a temporary private store. It records stages and request failure messages and does not change the acceptance criteria. The unit suite includes negative tests and, on hosted CI with installed browsers, real guarded navigation for all three engines. No user WSL execution of this diagnostic is claimed here.
+
+The mandatory gate runner now prints a bounded excerpt of its first failed TAP result after the private output has been validated and written. This prevents a long list of downstream failures from hiding the initial cause. This is diagnostic infrastructure and does not independently complete an operational backlog task or alter checkpoint decisions. Actual Firefox navigation and the full WSL suites require subsequent verification.

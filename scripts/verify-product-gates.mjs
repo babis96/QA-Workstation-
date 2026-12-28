@@ -4,6 +4,7 @@ import {spawnSync} from 'node:child_process';
 import {digest,sourceDigest,verifySuiteTap,isProductSuitePath} from '../lib/product-gate-verifier.mjs';
 import {verifyProductAttestation} from '../lib/product-gate-attestation.mjs';
 import {auditRuntime} from '../lib/runtime-preflight.mjs';
+import {firstGateFailure} from '../lib/product-gate-diagnostics.mjs';
 import {createProductGateDirectory,writeProductGateOutput} from '../lib/product-gate-output.mjs';
 const [manifestSha,expectedSource,out]=process.argv.slice(2);
 if(!/^[a-f0-9]{64}$/.test(manifestSha||'')||!/^[a-f0-9]{64}$/.test(expectedSource||'')||!out||!path.isAbsolute(out))
@@ -25,7 +26,10 @@ for(const [index,suite] of manifest.suites.entries()){
  const tap=run.stdout||'',stderr=run.stderr||'';
  writeProductGateOutput(out,index+'.tap',tap);
  writeProductGateOutput(out,index+'.stderr',stderr);
- if(run.status!==0||run.error||run.signal)throw Error('SUITE_FAILED '+suite.file);
+ if(run.status!==0||run.error||run.signal){
+  console.error('FIRST_SUITE_FAILURE '+suite.file+'\n'+firstGateFailure(tap,stderr));
+  throw Error('SUITE_FAILED '+suite.file);
+ }
  const names=verifySuiteTap(tap,suite.requiredNames);
  reports.push({file:suite.file,names,tapSha256:digest(tap),stderrSha256:digest(stderr)});
  console.log(suite.file+' '+names.length+'/'+suite.requiredNames.length);
