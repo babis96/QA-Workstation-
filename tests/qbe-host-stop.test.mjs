@@ -61,3 +61,23 @@ test('central stop rejects missing, linked and non-private control stores',async
  fs.symlinkSync(target,link);assert.notEqual(run('stop',link).status,0);
  fs.chmodSync(target,0o644);assert.notEqual(run('stop',target).status,0);
 });
+
+test('replacing the central stop store aborts an active fixture request', {timeout:30000},async t=>{
+ const dir=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'qa-host-replace-'));
+ const host=path.join(dir,'host.sqlite'),policy=path.join(dir,'policy.json'),old=process.env.QBE_LOCAL_POLICY,hits=[];
+ let entered;const ready=new Promise(resolve=>entered=resolve);
+ const server=http.createServer((req,res)=>{hits.push(req.url);if(req.url==='/slow'){res.writeHead(200);res.write('partial');entered();return;}res.end('after');});
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ t.after(()=>{server.closeAllConnections();server.close();fs.rmSync(dir,{recursive:true,force:true});
+  if(old===undefined)delete process.env.QBE_LOCAL_POLICY;else process.env.QBE_LOCAL_POLICY=old;});
+ assert.equal(run('initialize',host).status,0);
+ const origin='http://127.0.0.1:'+server.address().port;
+ fs.writeFileSync(policy,JSON.stringify({scope:{tenantId:'tenant_a',orderId:'order_a',runId:'run_a'},
+  storePath:path.join(dir,'data.sqlite'),hostStopStorePath:host,targetOrigin:origin,
+  request:{requests:3,bytes:1000,costCents:0,freeVerified:true},limits:{requests:30,bytes:10000,active:3}}),{mode:0o600});
+ process.env.QBE_LOCAL_POLICY=policy;
+ const pending=withReservedRunner(origin,async r=>{await r.fetch(origin+'/slow');await r.fetch(origin+'/after');});
+ const stopped=assert.rejects(pending,/QBE_EXECUTION_STOPPED/);
+ await ready;fs.renameSync(host,host+'.old');assert.equal(run('initialize',host).status,0);
+ await stopped;assert.deepEqual(hits,['/slow']);
+});

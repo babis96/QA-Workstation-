@@ -7,7 +7,7 @@
   "title": "Coordinate a fixture stop across separate data stores",
   "outcome": "Coordinate local fixture cancellation across configured processes using separate data stores.",
   "status": "awaiting_verification",
-  "revision": 3,
+  "revision": 7,
   "priority": 2,
   "required": false,
   "required_capability": 2,
@@ -72,6 +72,15 @@
         "path": "tests/qbe-host-stop-browser.test.mjs",
         "text": "central fixture stop closes a real browser context with a different data store"
       }
+    },
+    {
+      "id": "AC3",
+      "statement": "Abort active requests if the shared control-store file is replaced.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/qbe-host-stop.test.mjs",
+        "text": "replacing the central stop store aborts an active fixture request"
+      }
     }
   ],
   "worker": "codex",
@@ -92,6 +101,30 @@
     },
     {
       "at": 1798427159,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798427505,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Verify the central store identity during an active run."
+    },
+    {
+      "at": 1798427505,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Prevent silent use of a replaced central stop store. | before=ffa6c5713e63480072f313ebc8b3bb1f64afb623c09aa01bb6b6a667c6ff99de after=59f485eac284038885d7dac45eff6e76d0a670cb1c95580a865c8ea419eca8a4"
+    },
+    {
+      "at": 1798427505,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798427507,
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"
