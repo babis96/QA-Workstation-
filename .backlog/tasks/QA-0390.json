@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0390",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Verify concurrent fixture stop across separate processes",
+  "outcome": "Demonstrate persistent stop generation across concurrent local processes sharing a database.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Read FIX-005-05 and its approved checkpoint review.",
+    "Use real subprocesses and loopback HTTP to observe stop, resume and a fresh reservation."
+  ],
+  "scope": {
+    "include": [
+      "Local shared-database cancellation behavior for FIX-005-05."
+    ],
+    "exclude": [
+      "Main, paid services, publication and live customer actions."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/reviews/FIX-005.json",
+      "purpose": "Reviewed checkpoint scope."
+    },
+    {
+      "path": "config/product-checkpoints.json",
+      "purpose": "Current checkpoint and remaining external evidence."
+    }
+  ],
+  "outputs": [
+    "tests/qbe-multiprocess-stop.test.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Stop concurrent in-flight requests in separate processes using the same store.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/qbe-multiprocess-stop.test.mjs",
+        "text": "persistent stop aborts concurrent subprocess transports and permits a fresh reservation"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798426865,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798426866,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798426866,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}
