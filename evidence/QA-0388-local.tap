@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: ECJA-T102 and T103 check actual scoped HTTP status and JSON fields
+ok 1 - ECJA-T102 and T103 check actual scoped HTTP status and JSON fields
+  ---
+  duration_ms: 67.233252
+  type: 'test'
+  ...
+# Subtest: ECJA-T105 does not follow a redirect to another origin
+ok 2 - ECJA-T105 does not follow a redirect to another origin
+  ---
+  duration_ms: 13.055841
+  type: 'test'
+  ...
+# Subtest: API fixture refuses invalid permission and path before a request
+ok 3 - API fixture refuses invalid permission and path before a request
+  ---
+  duration_ms: 1.369981
+  type: 'test'
+  ...
+# Subtest: fixture HTTP stops queued requests after 401
+ok 4 - fixture HTTP stops queued requests after 401
+  ---
+  duration_ms: 57.297239
+  type: 'test'
+  ...
+# Subtest: fixture HTTP stops queued requests after 403
+ok 5 - fixture HTTP stops queued requests after 403
+  ---
+  duration_ms: 14.171601
+  type: 'test'
+  ...
+# Subtest: fixture HTTP stops queued requests after 429
+ok 6 - fixture HTTP stops queued requests after 429
+  ---
+  duration_ms: 6.272867
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 317.79029
