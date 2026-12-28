@@ -50,12 +50,12 @@
       "links": {}
     },
     "config/product-executed-test-evidence.json": {
-      "sha256": "bc59ef812a5050be00b72a93280849da43febde36d2ecd670134b08923412c0e",
+      "sha256": "9a7c630458eef0a45f21fa8e5ee6fc30dd52db4f9dc32fd3fe00fde768639678",
       "exports": [],
       "links": {}
     },
     "config/product-scoped-ci-proofs.json": {
-      "sha256": "1af1fe0a884c6cc825cacf8a808fcd10aa1f141d7d5b4d3f2228cb504259f495",
+      "sha256": "5668c8514309424286e14e89db6b7fb347d7a39fff2ff97f53d4661d06ae9ae8",
       "exports": [],
       "links": {}
     },
@@ -1480,7 +1480,7 @@
           "callerCandidates": [
             {
               "path": "lib/qbe-reserved-runner.mjs",
-              "line": 79
+              "line": 91
             }
           ],
           "testCandidates": [
@@ -3319,11 +3319,11 @@
             },
             {
               "path": "lib/qbe-reserved-runner.mjs",
-              "line": 33
+              "line": 39
             },
             {
               "path": "lib/qbe-reserved-runner.mjs",
-              "line": 60
+              "line": 72
             },
             {
               "path": "lib/qbe-selector-verification.mjs",
@@ -3401,11 +3401,11 @@
           "callerCandidates": [
             {
               "path": "lib/qbe-reserved-runner.mjs",
-              "line": 80
+              "line": 92
             },
             {
               "path": "lib/qbe-reserved-runner.mjs",
-              "line": 82
+              "line": 94
             },
             {
               "path": "scripts/discover-site.mjs",
@@ -4431,7 +4431,7 @@
       }
     },
     "lib/qbe-reserved-runner.mjs": {
-      "sha256": "d34ea9183ffc0d9898e3c7bfae56f6eaea1b8df02b3cb69869028991e02459d8",
+      "sha256": "4aaaa12a29c01a7ab33e04d41ad89572fc744a45c8a079abea3cc92d36004258",
       "exports": [
         "withReservedRunner"
       ],

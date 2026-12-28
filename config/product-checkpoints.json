@@ -1,8 +1,8 @@
 {
   "version": 1,
   "checkpointCounts": {
-    "VERIFIED": 65,
-    "PARTIAL": 20,
+    "VERIFIED": 55,
+    "PARTIAL": 30,
     "BLOCKED": 7
   },
   "checkpoints": [
@@ -65,9 +65,9 @@
     {
       "id": "FIX-002-04",
       "description": "T119 — Έλεγξε headers, cookies, nested JSON, κωδικοποιημένες URL, προσωπικά δεδομένα και άγνωστα πεδία με μοναδικούς συνθετικούς δείκτες.",
-      "status": "VERIFIED",
-      "evidence": "certifications/PRODUCT-INCREMENT-112.md",
-      "remaining": ""
+      "status": "PARTIAL",
+      "evidence": "certifications/PRODUCT-INCREMENT-126.md",
+      "remaining": "Previously independently verified at certifications/PRODUCT-INCREMENT-112.md. The shared HTTP runner changed and requires renewed primary and independent CI verification."
     },
     {
       "id": "FIX-002-05",
@@ -114,9 +114,9 @@
     {
       "id": "FIX-003-01",
       "description": "Σύνδεσε φόρμα πελάτη και παραγγελία με πραγματικά όρια ανάθεσης αντί της σταθερής contract.limits.",
-      "status": "VERIFIED",
-      "evidence": "certifications/PRODUCT-INCREMENT-112.md",
-      "remaining": ""
+      "status": "PARTIAL",
+      "evidence": "certifications/PRODUCT-INCREMENT-126.md",
+      "remaining": "Previously independently verified at certifications/PRODUCT-INCREMENT-112.md. The shared HTTP runner changed and requires renewed primary and independent CI verification."
     },
     {
       "id": "FIX-003-02",
@@ -142,37 +142,37 @@
     {
       "id": "FIX-003-05",
       "description": "Έλεγξε πραγματικά selectors πριν από ενεργοποίηση. Ασαφής αντιστοίχιση δημιουργεί εξαίρεση.",
-      "status": "VERIFIED",
-      "evidence": "certifications/PRODUCT-INCREMENT-112.md",
-      "remaining": ""
+      "status": "PARTIAL",
+      "evidence": "certifications/PRODUCT-INCREMENT-126.md",
+      "remaining": "Previously independently verified at certifications/PRODUCT-INCREMENT-112.md. The shared HTTP runner changed and requires renewed primary and independent CI verification."
     },
     {
       "id": "FIX-003-06",
       "description": "Αντικατάστησε την ύπαρξη selector ως ένδειξη έγκρισης επιχειρηματικών κανόνων με έκδοση και ρητή επιβεβαίωση κάθε κανόνα.",
-      "status": "VERIFIED",
-      "evidence": "certifications/PRODUCT-INCREMENT-112.md",
-      "remaining": ""
+      "status": "PARTIAL",
+      "evidence": "certifications/PRODUCT-INCREMENT-126.md",
+      "remaining": "Previously independently verified at certifications/PRODUCT-INCREMENT-112.md. The shared HTTP runner changed and requires renewed primary and independent CI verification."
     },
     {
       "id": "FIX-003-07",
       "description": "Δέσμευσε αποθήκη, URL, πολιτική και scope στην ίδια παραγγελία και απόρριψε διαφορετικό storePath.",
-      "status": "VERIFIED",
-      "evidence": "certifications/PRODUCT-INCREMENT-112.md",
-      "remaining": ""
+      "status": "PARTIAL",
+      "evidence": "certifications/PRODUCT-INCREMENT-126.md",
+      "remaining": "Previously independently verified at certifications/PRODUCT-INCREMENT-112.md. The shared HTTP runner changed and requires renewed primary and independent CI verification."
     },
     {
       "id": "FIX-003-08",
       "description": "Σταμάτησε την εκτέλεση όταν υπάρχει operator_review_required ή ανοικτή υποχρεωτική εξαίρεση. Έλεγξε και την απευθείας είσοδο CLI.",
-      "status": "VERIFIED",
-      "evidence": "certifications/PRODUCT-INCREMENT-112.md",
-      "remaining": ""
+      "status": "PARTIAL",
+      "evidence": "certifications/PRODUCT-INCREMENT-126.md",
+      "remaining": "Previously independently verified at certifications/PRODUCT-INCREMENT-112.md. The shared HTTP runner changed and requires renewed primary and independent CI verification."
     },
     {
       "id": "FIX-003-09",
       "description": "Ενεργοποίησε μία φορά την εγκεκριμένη ανάθεση μετά το preflight και την επίλυση εξαιρέσεων. Δοκίμασε ταυτόχρονη ενεργοποίηση.",
-      "status": "VERIFIED",
-      "evidence": "certifications/PRODUCT-INCREMENT-112.md",
-      "remaining": ""
+      "status": "PARTIAL",
+      "evidence": "certifications/PRODUCT-INCREMENT-126.md",
+      "remaining": "Previously independently verified at certifications/PRODUCT-INCREMENT-112.md. The shared HTTP runner changed and requires renewed primary and independent CI verification."
     },
     {
       "id": "FIX-003-10",
@@ -254,9 +254,9 @@
     {
       "id": "FIX-005-02",
       "description": "Διαχώρισε ρητά τοπικό περιβάλλον, staging και λειτουργία παραγωγής. Διατήρησε τον περιορισμό loopback στα fixtures.",
-      "status": "VERIFIED",
-      "evidence": "certifications/PRODUCT-INCREMENT-112.md",
-      "remaining": ""
+      "status": "PARTIAL",
+      "evidence": "certifications/PRODUCT-INCREMENT-126.md",
+      "remaining": "Previously independently verified at certifications/PRODUCT-INCREMENT-112.md. The shared HTTP runner changed and requires renewed primary and independent CI verification."
     },
     {
       "id": "FIX-005-03",
@@ -408,9 +408,9 @@
     {
       "id": "FIX-007-04",
       "description": "**E-04** — Στατική απογραφή και hashes. **Κλείσιμο** — Κλείσε με δοκιμή ή τεκμηριωμένη εξαίρεση κάθε διαδρομή Γ. Η ενημέρωση hash μόνη της δεν αρκεί.",
-      "status": "VERIFIED",
-      "evidence": "certifications/PRODUCT-INCREMENT-112.md",
-      "remaining": ""
+      "status": "PARTIAL",
+      "evidence": "certifications/PRODUCT-INCREMENT-126.md",
+      "remaining": "Previously independently verified at certifications/PRODUCT-INCREMENT-112.md. The shared HTTP runner changed and requires renewed primary and independent CI verification."
     },
     {
       "id": "FIX-007-05",
@@ -583,9 +583,9 @@
     {
       "id": "FIX-007-29",
       "description": "**H-04** — Τελικό snapshot και callback CLI. **Κλείσιμο** — Ζωντανή οθόνη με πρόοδο, εμπόδια, επανεκκίνηση και stop. Τα αποτυχημένα βήματα πρέπει επίσης να ενημερώνουν την οθόνη.",
-      "status": "VERIFIED",
-      "evidence": "certifications/PRODUCT-INCREMENT-112.md",
-      "remaining": ""
+      "status": "PARTIAL",
+      "evidence": "certifications/PRODUCT-INCREMENT-126.md",
+      "remaining": "Previously independently verified at certifications/PRODUCT-INCREMENT-112.md. The shared HTTP runner changed and requires renewed primary and independent CI verification."
     },
     {
       "id": "FIX-007-30",

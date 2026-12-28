@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0387",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Stop fixture HTTP requests after authorization or rate-limit responses",
+  "outcome": "Stop further queued fixture HTTP requests after a 401, 403 or 429 response.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Read FIX-005-05 and its approved checkpoint review.",
+    "Exercise real loopback requests and confirm queued requests do not reach the server after a stop response."
+  ],
+  "scope": {
+    "include": [
+      "Local fixture HTTP response stop behavior for FIX-005-05."
+    ],
+    "exclude": [
+      "Main, paid services, publication and live customer actions."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/reviews/FIX-005.json",
+      "purpose": "Reviewed checkpoint scope."
+    },
+    {
+      "path": "config/product-checkpoints.json",
+      "purpose": "Current checkpoint and remaining external evidence."
+    }
+  ],
+  "outputs": [
+    "lib/qbe-reserved-runner.mjs",
+    "tests/qbe-http-stop.test.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Block sequential and queued fixture HTTP requests after 401, 403 or 429.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/qbe-http-stop.test.mjs",
+        "text": "fixture HTTP stops queued requests after"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798426076,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798426076,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798426094,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

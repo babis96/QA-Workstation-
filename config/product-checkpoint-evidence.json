@@ -54,17 +54,7 @@
     "FIX-003-10": "certifications/PRODUCT-INCREMENT-067.md",
     "FIX-007-01": "certifications/PRODUCT-INCREMENT-067.md",
     "FIX-002-09": "certifications/PRODUCT-INCREMENT-067.md",
-    "FIX-002-08": "certifications/PRODUCT-INCREMENT-068.md",
-    "FIX-003-05": "certifications/PRODUCT-INCREMENT-112.md",
-    "FIX-003-06": "certifications/PRODUCT-INCREMENT-112.md",
-    "FIX-003-07": "certifications/PRODUCT-INCREMENT-112.md",
-    "FIX-003-09": "certifications/PRODUCT-INCREMENT-112.md",
-    "FIX-003-01": "certifications/PRODUCT-INCREMENT-112.md",
-    "FIX-003-08": "certifications/PRODUCT-INCREMENT-112.md",
-    "FIX-002-04": "certifications/PRODUCT-INCREMENT-112.md",
-    "FIX-005-02": "certifications/PRODUCT-INCREMENT-112.md",
-    "FIX-007-29": "certifications/PRODUCT-INCREMENT-112.md",
-    "FIX-007-04": "certifications/PRODUCT-INCREMENT-112.md"
+    "FIX-002-08": "certifications/PRODUCT-INCREMENT-068.md"
   },
   "partial": {
     "FIX-001-02": {
@@ -146,6 +136,46 @@
     "FIX-002-03": {
       "evidence": "docs/wsl-runtime-observations.md",
       "remaining": "The supplied WSL observation reports clean-shell repetition, SIGKILL during a write, online backup, trusted-hash restore and tenant isolation. The log is consistent with the pinned Git source. Machine authenticity and independent checkpoint review remain unverified."
+    },
+    "FIX-003-05": {
+      "evidence": "certifications/PRODUCT-INCREMENT-126.md",
+      "remaining": "Previously independently verified at certifications/PRODUCT-INCREMENT-112.md. The shared HTTP runner changed and requires renewed primary and independent CI verification."
+    },
+    "FIX-003-06": {
+      "evidence": "certifications/PRODUCT-INCREMENT-126.md",
+      "remaining": "Previously independently verified at certifications/PRODUCT-INCREMENT-112.md. The shared HTTP runner changed and requires renewed primary and independent CI verification."
+    },
+    "FIX-003-07": {
+      "evidence": "certifications/PRODUCT-INCREMENT-126.md",
+      "remaining": "Previously independently verified at certifications/PRODUCT-INCREMENT-112.md. The shared HTTP runner changed and requires renewed primary and independent CI verification."
+    },
+    "FIX-003-09": {
+      "evidence": "certifications/PRODUCT-INCREMENT-126.md",
+      "remaining": "Previously independently verified at certifications/PRODUCT-INCREMENT-112.md. The shared HTTP runner changed and requires renewed primary and independent CI verification."
+    },
+    "FIX-003-01": {
+      "evidence": "certifications/PRODUCT-INCREMENT-126.md",
+      "remaining": "Previously independently verified at certifications/PRODUCT-INCREMENT-112.md. The shared HTTP runner changed and requires renewed primary and independent CI verification."
+    },
+    "FIX-003-08": {
+      "evidence": "certifications/PRODUCT-INCREMENT-126.md",
+      "remaining": "Previously independently verified at certifications/PRODUCT-INCREMENT-112.md. The shared HTTP runner changed and requires renewed primary and independent CI verification."
+    },
+    "FIX-002-04": {
+      "evidence": "certifications/PRODUCT-INCREMENT-126.md",
+      "remaining": "Previously independently verified at certifications/PRODUCT-INCREMENT-112.md. The shared HTTP runner changed and requires renewed primary and independent CI verification."
+    },
+    "FIX-005-02": {
+      "evidence": "certifications/PRODUCT-INCREMENT-126.md",
+      "remaining": "Previously independently verified at certifications/PRODUCT-INCREMENT-112.md. The shared HTTP runner changed and requires renewed primary and independent CI verification."
+    },
+    "FIX-007-29": {
+      "evidence": "certifications/PRODUCT-INCREMENT-126.md",
+      "remaining": "Previously independently verified at certifications/PRODUCT-INCREMENT-112.md. The shared HTTP runner changed and requires renewed primary and independent CI verification."
+    },
+    "FIX-007-04": {
+      "evidence": "certifications/PRODUCT-INCREMENT-126.md",
+      "remaining": "Previously independently verified at certifications/PRODUCT-INCREMENT-112.md. The shared HTTP runner changed and requires renewed primary and independent CI verification."
     }
   },
   "blocked": {
