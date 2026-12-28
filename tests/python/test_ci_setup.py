@@ -59,6 +59,7 @@ class CiSetupTests(unittest.TestCase):
                      for s in ("npm", "system", "browsers")]
         self.assertEqual(positions, sorted(positions))
         self.assertIn("cancel-in-progress: false", workflow)
+        self.assertIn("group: product-verification-${{ github.run_id }}", workflow)
         self.assertIn("timeout --signal=TERM --kill-after=20s", SCRIPT.read_text())
 
 

@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: product-verification-${{ github.ref }}
+  group: product-verification-${{ github.run_id }}
   cancel-in-progress: false
 
 jobs:
