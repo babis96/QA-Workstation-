@@ -4,7 +4,7 @@
   "summary": {
     "requirements": 200,
     "blocked": 31,
-    "withStaticCallerAndTest": 148,
+    "withStaticCallerAndTest": 158,
     "independentlyVerified": 0
   },
   "phaseParents": [
@@ -50,7 +50,7 @@
       "links": {}
     },
     "config/product-executed-test-evidence.json": {
-      "sha256": "fed12bc42abe42b85e3d463be00aeceda33b78490b9753c11ef982cb97cea8c2",
+      "sha256": "bc59ef812a5050be00b72a93280849da43febde36d2ecd670134b08923412c0e",
       "exports": [],
       "links": {}
     },
@@ -60,7 +60,7 @@
       "links": {}
     },
     "config/product-scoped-gates.json": {
-      "sha256": "625ba69dc4bf5ba490b98e04103364c38a5bf5beaf8586d11186ff8b24abcaa1",
+      "sha256": "7bdf72c13b60f9fd8bf05faa4985f6f8990ba777554c57ffda5004f263865d43",
       "exports": [],
       "links": {}
     },
@@ -678,7 +678,7 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-discovery.mjs",
-              "line": 170
+              "line": 184
             }
           ],
           "testCandidates": [
@@ -708,11 +708,11 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-discovery.mjs",
-              "line": 146
+              "line": 160
             },
             {
               "path": "lib/phase-eh-discovery.mjs",
-              "line": 169
+              "line": 183
             },
             {
               "path": "scripts/discover-site.mjs",
@@ -743,7 +743,7 @@
             },
             {
               "path": "lib/phase-eh-discovery.mjs",
-              "line": 144
+              "line": 158
             },
             {
               "path": "scripts/discover-site.mjs",
@@ -1164,27 +1164,180 @@
       }
     },
     "lib/competitive-selectors.mjs": {
-      "sha256": "94785dc2f14232a2d328284e75ea74a01e5087f98a94bc96d06704c202f44af9",
+      "sha256": "75d677e9ef2b9407c77a66931e44202e3f7bda208c403d1685013828c4ee4ece",
       "exports": [
-        "inspectSelector"
+        "checkHealingProposal",
+        "createHealingProposal",
+        "diagnoseSelectorFailure",
+        "inspectLocator",
+        "inspectSelector",
+        "promoteHealingProposal",
+        "recordHealingValidation",
+        "sealHealingApproval"
       ],
       "links": {
+        "checkHealingProposal": {
+          "callerCandidates": [
+            {
+              "path": "lib/phase-eh-discovery.mjs",
+              "line": 41
+            },
+            {
+              "path": "lib/qbe-selector-verification.mjs",
+              "line": 44
+            }
+          ],
+          "testCandidates": [
+            {
+              "path": "tests/selector-healing.test.mjs",
+              "line": 56,
+              "name": "UEA-027 ranks only exact contextual action matches and rejects destructive decoys"
+            }
+          ]
+        },
+        "createHealingProposal": {
+          "callerCandidates": [
+            {
+              "path": "lib/qbe-selector-verification.mjs",
+              "line": 39
+            }
+          ],
+          "testCandidates": [
+            {
+              "path": "tests/selector-healing.test.mjs",
+              "line": 53,
+              "name": "UEA-027 ranks only exact contextual action matches and rejects destructive decoys"
+            },
+            {
+              "path": "tests/selector-healing.test.mjs",
+              "line": 62,
+              "name": "UEA-028 validation requires a fresh read-only context and rejects uncertain writes"
+            }
+          ]
+        },
+        "diagnoseSelectorFailure": {
+          "callerCandidates": [
+            {
+              "path": "lib/qbe-selector-verification.mjs",
+              "line": 38
+            }
+          ],
+          "testCandidates": [
+            {
+              "path": "tests/selector-healing.test.mjs",
+              "line": 44,
+              "name": "UEA-026 distinguishes locator drift from functional and uncertain failures"
+            }
+          ]
+        },
+        "inspectLocator": {
+          "callerCandidates": [
+            {
+              "path": "lib/phase-eh-discovery.mjs",
+              "line": 52
+            },
+            {
+              "path": "lib/qbe-selector-verification.mjs",
+              "line": 24
+            }
+          ],
+          "testCandidates": [
+            {
+              "path": "tests/selector-healing-browser.test.mjs",
+              "line": 29,
+              "name": "real DOM inspection rejects overlays, decoys and ambiguous selectors"
+            },
+            {
+              "path": "tests/selector-healing.test.mjs",
+              "line": 40,
+              "name": "UEA-012 checks uniqueness visibility enablement hit testing and context"
+            }
+          ]
+        },
         "inspectSelector": {
           "callerCandidates": [
             {
               "path": "lib/phase-eh-discovery.mjs",
-              "line": 43
+              "line": 47
             },
             {
               "path": "lib/phase-eh-discovery.mjs",
-              "line": 50
+              "line": 57
+            },
+            {
+              "path": "lib/phase-eh-discovery.mjs",
+              "line": 64
+            },
+            {
+              "path": "lib/qbe-selector-verification.mjs",
+              "line": 37
+            },
+            {
+              "path": "lib/qbe-selector-verification.mjs",
+              "line": 61
             },
             {
               "path": "scripts/discover-site.mjs",
               "line": 178
             }
           ],
-          "testCandidates": []
+          "testCandidates": [
+            {
+              "path": "tests/selector-healing-browser.test.mjs",
+              "line": 23,
+              "name": "real DOM inspection rejects overlays, decoys and ambiguous selectors"
+            },
+            {
+              "path": "tests/selector-healing.test.mjs",
+              "line": 32,
+              "name": "UEA-012 checks uniqueness visibility enablement hit testing and context"
+            }
+          ]
+        },
+        "promoteHealingProposal": {
+          "callerCandidates": [
+            {
+              "path": "lib/phase-eh-discovery.mjs",
+              "line": 46
+            }
+          ],
+          "testCandidates": [
+            {
+              "path": "tests/selector-healing.test.mjs",
+              "line": 74,
+              "name": "UEA-029 promotion requires scoped signed approval and preserves the original failure"
+            }
+          ]
+        },
+        "recordHealingValidation": {
+          "callerCandidates": [
+            {
+              "path": "lib/qbe-selector-verification.mjs",
+              "line": 63
+            }
+          ],
+          "testCandidates": [
+            {
+              "path": "tests/selector-healing.test.mjs",
+              "line": 64,
+              "name": "UEA-028 validation requires a fresh read-only context and rejects uncertain writes"
+            }
+          ]
+        },
+        "sealHealingApproval": {
+          "callerCandidates": [],
+          "testCandidates": [
+            {
+              "path": "tests/selector-healing-browser.test.mjs",
+              "line": 69,
+              "name": "guarded fresh browser validates a reviewed read without executing actions"
+            },
+            {
+              "path": "tests/selector-healing.test.mjs",
+              "line": 84,
+              "name": "UEA-029 promotion requires scoped signed approval and preserves the original failure"
+            }
+          ]
         }
       }
     },
@@ -1279,7 +1432,7 @@
       "links": {}
     },
     "lib/executed_test_evidence.py": {
-      "sha256": "eccbd80ece71006b6449466f4c11ca3fe02fd685206f71e10de8058bd1bafe4c",
+      "sha256": "1a24dccaa15e08dee99437cadd9805e970d071d1c51a7556d520eab121fcb2fd",
       "exports": [],
       "links": {}
     },
@@ -1817,7 +1970,7 @@
       "links": {}
     },
     "lib/phase-eh-discovery.mjs": {
-      "sha256": "7f7e13454c2337a8266acd77741d06fb036a2f2e94f02c40284b5385c51731a2",
+      "sha256": "b02fb1ade4830003aabf7d41654f5dbc69ff0fd54467e6c93e628897a6e9668f",
       "exports": [
         "applyCookieDecision",
         "assessPageContext",
@@ -1932,6 +2085,16 @@
               "path": "tests/phase-eh-browser.test.mjs",
               "line": 163,
               "name": "F-08 ten controlled storefronts are discovered without per-shop code changes"
+            },
+            {
+              "path": "tests/selector-healing-browser.test.mjs",
+              "line": 70,
+              "name": "guarded fresh browser validates a reviewed read without executing actions"
+            },
+            {
+              "path": "tests/selector-healing.test.mjs",
+              "line": 88,
+              "name": "UEA-029 promotion requires scoped signed approval and preserves the original failure"
             }
           ]
         }
@@ -3078,11 +3241,11 @@
             },
             {
               "path": "lib/phase-eh-discovery.mjs",
-              "line": 57
+              "line": 71
             },
             {
               "path": "lib/phase-eh-discovery.mjs",
-              "line": 82
+              "line": 96
             },
             {
               "path": "lib/phase-eh-service.mjs",
@@ -3123,6 +3286,14 @@
             {
               "path": "lib/qbe-reserved-runner.mjs",
               "line": 60
+            },
+            {
+              "path": "lib/qbe-selector-verification.mjs",
+              "line": 35
+            },
+            {
+              "path": "lib/qbe-selector-verification.mjs",
+              "line": 44
             },
             {
               "path": "scripts/discover-site.mjs",
@@ -4102,7 +4273,7 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-discovery.mjs",
-              "line": 99
+              "line": 113
             },
             {
               "path": "lib/phase-eh-service.mjs",
@@ -4114,7 +4285,11 @@
             },
             {
               "path": "lib/qbe-selector-verification.mjs",
-              "line": 6
+              "line": 16
+            },
+            {
+              "path": "lib/qbe-selector-verification.mjs",
+              "line": 48
             },
             {
               "path": "scripts/init-visual-baseline.mjs",
@@ -4178,11 +4353,44 @@
       }
     },
     "lib/qbe-selector-verification.mjs": {
-      "sha256": "4a17e8dd603ee205101f82ce96dcd14e7860e6fbfcd223dd98487b7896680787",
+      "sha256": "2080b93faf43079064542496496d1a68416f9904bad36a56f4e0c166c4eb2e5d",
       "exports": [
+        "proposeFixtureHealing",
+        "validateFixtureSelectorHealing",
         "verifyFixtureSelectors"
       ],
-      "links": {}
+      "links": {
+        "proposeFixtureHealing": {
+          "callerCandidates": [],
+          "testCandidates": [
+            {
+              "path": "tests/selector-healing-browser.test.mjs",
+              "line": 61,
+              "name": "guarded fresh browser validates a reviewed read without executing actions"
+            },
+            {
+              "path": "tests/selector-healing.test.mjs",
+              "line": 54,
+              "name": "UEA-027 ranks only exact contextual action matches and rejects destructive decoys"
+            }
+          ]
+        },
+        "validateFixtureSelectorHealing": {
+          "callerCandidates": [],
+          "testCandidates": [
+            {
+              "path": "tests/selector-healing-browser.test.mjs",
+              "line": 67,
+              "name": "guarded fresh browser validates a reviewed read without executing actions"
+            },
+            {
+              "path": "tests/selector-healing.test.mjs",
+              "line": 69,
+              "name": "UEA-028 validation requires a fresh read-only context and rejects uncertain writes"
+            }
+          ]
+        }
+      }
     },
     "lib/qbe-sqlite-recovery.cjs": {
       "sha256": "c77f293e0e2c34f28102490982fa4c82ff79f333fd6217f0150cb07ad53de220",
@@ -5835,6 +6043,16 @@
       "exports": [],
       "links": {}
     },
+    "tests/selector-healing-browser.test.mjs": {
+      "sha256": "b91ac850d8d831819c253412d16fc313ae88dd34fb7964d5dbfcd809d475c753",
+      "exports": [],
+      "links": {}
+    },
+    "tests/selector-healing.test.mjs": {
+      "sha256": "86ae5cb0a37a7d4f2840a36b2419c9fd9bbe72279754cd7532d7fe367975556e",
+      "exports": [],
+      "links": {}
+    },
     "tests/shared-browser-budget.test.mjs": {
       "sha256": "f7220705e37ea3bee8c823456ba05d6567c43dff27f379e709ef0e763df9b2cf",
       "exports": [],
@@ -7359,7 +7577,7 @@
         ]
       },
       "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
-      "remaining": "No direct named test call was found in the inspected sources. AC2: Satisfy the original design acceptance: Greek Italian English French German labels, decimal separators, RTL fallback"
+      "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Greek Italian English French German labels, decimal separators, RTL fallback"
     },
     {
       "id": "UEA-007",
@@ -7394,7 +7612,7 @@
         ]
       },
       "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
-      "remaining": "No direct named test call was found in the inspected sources. AC2: Satisfy the original design acceptance: Role candidates from labels, structured data and context; distinguish buy-now from add-to-cart"
+      "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Role candidates from labels, structured data and context; distinguish buy-now from add-to-cart"
     },
     {
       "id": "UEA-008",
@@ -7534,7 +7752,7 @@
         ]
       },
       "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
-      "remaining": "No direct named test call was found in the inspected sources. AC2: Satisfy the original design acceptance: Role/name, label, stable attributes, scoped CSS; no broad submit fallback"
+      "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Role/name, label, stable attributes, scoped CSS; no broad submit fallback"
     },
     {
       "id": "QBE-043",
@@ -7569,7 +7787,7 @@
         ]
       },
       "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
-      "remaining": "No direct named test call was found in the inspected sources. AC2: Satisfy the original design acceptance: Positive fixture plus deliberately failing negative fixture; evidence recorded"
+      "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Positive fixture plus deliberately failing negative fixture; evidence recorded"
     },
     {
       "id": "UEA-012",
@@ -7604,7 +7822,7 @@
         ]
       },
       "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
-      "remaining": "No direct named test call was found in the inspected sources. AC2: Satisfy the original design acceptance: Uniqueness, visibility, enabled, hit-test and expected context; reject decoys"
+      "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Uniqueness, visibility, enabled, hit-test and expected context; reject decoys"
     },
     {
       "id": "UEA-013",
@@ -7639,7 +7857,7 @@
         ]
       },
       "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
-      "remaining": "No direct named test call was found in the inspected sources. AC2: Satisfy the original design acceptance: Held-out store families; report precision and abstention separately"
+      "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Held-out store families; report precision and abstention separately"
     },
     {
       "id": "UEA-018",
@@ -12576,7 +12794,7 @@
         ]
       },
       "reviewReason": "Healing candidates need evidence, ranking and validation before reviewed promotion. Ambiguous changes must abstain.",
-      "remaining": "No direct named test call was found in the inspected sources. AC2: Satisfy the original design acceptance: Separate locator drift from actual functional failure"
+      "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Separate locator drift from actual functional failure"
     },
     {
       "id": "UEA-027",
@@ -12611,7 +12829,7 @@
         ]
       },
       "reviewReason": "Healing candidates need evidence, ranking and validation before reviewed promotion. Ambiguous changes must abstain.",
-      "remaining": "No direct named test call was found in the inspected sources. AC2: Satisfy the original design acceptance: Re-identify same semantic target; reject similar destructive button"
+      "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Re-identify same semantic target; reject similar destructive button"
     },
     {
       "id": "UEA-028",
@@ -12646,7 +12864,7 @@
         ]
       },
       "reviewReason": "Healing candidates need evidence, ranking and validation before reviewed promotion. Ambiguous changes must abstain.",
-      "remaining": "No direct named test call was found in the inspected sources. AC2: Satisfy the original design acceptance: Fresh read-only context; no replay of uncertain writes; bounded attempts"
+      "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Fresh read-only context; no replay of uncertain writes; bounded attempts"
     },
     {
       "id": "UEA-029",
@@ -12681,7 +12899,7 @@
         ]
       },
       "reviewReason": "Healing candidates need evidence, ranking and validation before reviewed promotion. Ambiguous changes must abstain.",
-      "remaining": "No direct named test call was found in the inspected sources. AC2: Satisfy the original design acceptance: Versioned evidence and approval for material changes; preserve original failure"
+      "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Versioned evidence and approval for material changes; preserve original failure"
     },
     {
       "id": "UEA-033",

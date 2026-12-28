@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: UEA-012 checks uniqueness visibility enablement hit testing and context
+ok 1 - UEA-012 checks uniqueness visibility enablement hit testing and context
+  ---
+  duration_ms: 15.750315
+  type: 'test'
+  ...
+# Subtest: UEA-026 distinguishes locator drift from functional and uncertain failures
+ok 2 - UEA-026 distinguishes locator drift from functional and uncertain failures
+  ---
+  duration_ms: 0.41871
+  type: 'test'
+  ...
+# Subtest: UEA-027 ranks only exact contextual action matches and rejects destructive decoys
+ok 3 - UEA-027 ranks only exact contextual action matches and rejects destructive decoys
+  ---
+  duration_ms: 4.95858
+  type: 'test'
+  ...
+# Subtest: UEA-028 validation requires a fresh read-only context and rejects uncertain writes
+ok 4 - UEA-028 validation requires a fresh read-only context and rejects uncertain writes
+  ---
+  duration_ms: 3.245993
+  type: 'test'
+  ...
+# Subtest: UEA-029 promotion requires scoped signed approval and preserves the original failure
+ok 5 - UEA-029 promotion requires scoped signed approval and preserves the original failure
+  ---
+  duration_ms: 17.722112
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 761.673079

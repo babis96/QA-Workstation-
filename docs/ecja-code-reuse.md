@@ -8,7 +8,7 @@ These references do not certify merchant behavior or customer-gateway execution.
 | Case | Disposition | Reusable sources | Review |
 |---|---|---|---|
 | ECJA-T001 · Home loads and primary navigation visible | component | [visible](../tests/pages.spec.ts#L34), [read](../lib/phase-eh-discovery.mjs#L32) | Visible selectors and read-only navigation can be reused. A primary navigation contract is still needed. |
-| ECJA-T002 · Category links resolve | component | [discover](../lib/phase-eh-discovery.mjs#L80), [facts](../lib/fixture-discovery-facts.mjs#L34) | Discovery follows observed links and records failed navigation. Category-specific assertions remain. |
+| ECJA-T002 · Category links resolve | component | [discover](../lib/phase-eh-discovery.mjs#L94), [facts](../lib/fixture-discovery-facts.mjs#L34) | Discovery follows observed links and records failed navigation. Category-specific assertions remain. |
 | ECJA-T003 · Breadcrumb matches category | no-match |  | No breadcrumb-to-category comparison was identified in the inspected code. |
 | ECJA-T004 · Search known product | component | [browse](../lib/competitive-adapters.mjs#L31), [smokeSearch](../tests/smoke.spec.ts#L42) | Search controls and a configured search smoke test are reusable. Exact product results remain. |
 | ECJA-T005 · Search no results | component | [browse](../lib/competitive-adapters.mjs#L31) | The search input can be identified. Empty-result assertions remain. |
@@ -75,7 +75,7 @@ These references do not certify merchant behavior or customer-gateway execution.
 | ECJA-T066 · UI/API total parity | local-case | [lab](../lib/ecja-financial-lab.mjs#L57), [cases](../fixtures/ecja-financial-cases.mjs#L8), [finance](../lib/competitive-finance.mjs#L17) | The local financial case checks total in visible UI and API. |
 | ECJA-T067 · Horizontal overflow | component | [locale](../lib/competitive-localization.mjs#L1), [responsive](../tests/responsive.spec.ts#L17) | The localization and responsive tests measure horizontal page overflow at configured viewports. |
 | ECJA-T068 · Primary CTA visible | test-only | [covered](../tests/journey-a11y.spec.ts#L9), [visible](../tests/pages.spec.ts#L34) | The journey test can detect elements covering approved primary controls. CTA scope remains. |
-| ECJA-T069 · Cookie overlay obstruction | component | [covered](../tests/journey-a11y.spec.ts#L9), [cookie](../lib/phase-eh-discovery.mjs#L69) | The hit test detects covering elements and cookie controls can be inspected. Banner attribution remains. |
+| ECJA-T069 · Cookie overlay obstruction | component | [covered](../tests/journey-a11y.spec.ts#L9), [cookie](../lib/phase-eh-discovery.mjs#L83) | The hit test detects covering elements and cookie controls can be inspected. Banner attribution remains. |
 | ECJA-T070 · Sticky header obstruction | test-only | [covered](../tests/journey-a11y.spec.ts#L9) | The hit test detects a covering element. Sticky-header attribution is not explicit. |
 | ECJA-T071 · Touch target dimensions | no-match |  | No touch-target dimension assertion was identified. |
 | ECJA-T072 · Responsive menu | test-only | [covered](../tests/journey-a11y.spec.ts#L9), [visible](../tests/pages.spec.ts#L34) | The journey test checks menu visibility and obstruction. Responsive menu interaction remains. |
@@ -94,11 +94,11 @@ These references do not certify merchant behavior or customer-gateway execution.
 | ECJA-T085 · Dialog focus management | test-only | [validation](../tests/journey-a11y.spec.ts#L106), [keyboard](../tests/journey-a11y.spec.ts#L91) | The local validation test checks focus after an error. Dialog-specific restoration remains. |
 | ECJA-T086 · Document language | component | [language](../tests/pages.spec.ts#L30), [a11y](../lib/competitive-accessibility.mjs#L2) | The page test checks the declared language and Axe checks applicable language rules. |
 | ECJA-T087 · Error identification on authorized fixture | test-only | [validation](../tests/journey-a11y.spec.ts#L106) | The approved local validation test checks a visible error and focus on its field. |
-| ECJA-T088 · Same-origin broken links | component | [discover](../lib/phase-eh-discovery.mjs#L80), [smokeLinks](../tests/smoke.spec.ts#L27) | Discovery and the bounded internal-link smoke test detect failed navigation or responses. Redirect and origin guards need review. |
+| ECJA-T088 · Same-origin broken links | component | [discover](../lib/phase-eh-discovery.mjs#L94), [smokeLinks](../tests/smoke.spec.ts#L27) | Discovery and the bounded internal-link smoke test detect failed navigation or responses. Redirect and origin guards need review. |
 | ECJA-T089 · Failed images | test-only | [smokeImages](../tests/smoke.spec.ts#L18) | The smoke test detects completed images with zero natural width. Lazy and product-specific images remain. |
-| ECJA-T090 · Unexpected HTTP 5xx | component | [discover](../lib/phase-eh-discovery.mjs#L80), [smokeErrors](../tests/smoke.spec.ts#L11) | The smoke test collects failing responses. Exact 5xx attribution needs a separate assertion. |
+| ECJA-T090 · Unexpected HTTP 5xx | component | [discover](../lib/phase-eh-discovery.mjs#L94), [smokeErrors](../tests/smoke.spec.ts#L11) | The smoke test collects failing responses. Exact 5xx attribution needs a separate assertion. |
 | ECJA-T091 · JavaScript uncaught errors | test-only | [smokeErrors](../tests/smoke.spec.ts#L11) | The smoke test collects pageerror events and asserts none. Scope is the configured home page. |
-| ECJA-T092 · Network failures | component | [discover](../lib/phase-eh-discovery.mjs#L80) | Navigation failures are recorded. Subresource network-failure attribution remains. |
+| ECJA-T092 · Network failures | component | [discover](../lib/phase-eh-discovery.mjs#L94) | Navigation failures are recorded. Subresource network-failure attribution remains. |
 | ECJA-T093 · Mixed content observation | no-match |  | No mixed-content observation check was identified. |
 | ECJA-T094 · TLS browser warning observation | no-match |  | No TLS browser-warning observation check was identified. |
 | ECJA-T095 · Canonical and metadata presence | test-only | [pages](../tests/pages.spec.ts#L32), [seo](../tests/seo.spec.ts#L14) | The page and SEO tests check canonical, title and description. Site-specific metadata needs an approved contract. |
@@ -122,7 +122,7 @@ These references do not certify merchant behavior or customer-gateway execution.
 | ECJA-T113 · Unauthorized origin blocked | component | [guard](../lib/onboarding/permission-guard.mjs#L18), [gateway](../lib/qbe-execution-gateway.mjs#L19) | The permission guard and browser gateway reject an unauthorized origin. |
 | ECJA-T114 · Private address SSRF blocked | component | [origin](../lib/qbe-execution-gateway.mjs#L2) | The fixture target guard permits only explicit loopback addresses. External private targets are rejected. |
 | ECJA-T115 · 429 stops requests | component | [gateway](../lib/qbe-execution-gateway.mjs#L19) | The browser gateway stops on HTTP 429. |
-| ECJA-T116 · 401/403 classified blocked | component | [gateway](../lib/qbe-execution-gateway.mjs#L19), [discover](../lib/phase-eh-discovery.mjs#L80) | The browser gateway stops on 401 and 403. Discovery records navigation failure. |
+| ECJA-T116 · 401/403 classified blocked | component | [gateway](../lib/qbe-execution-gateway.mjs#L19), [discover](../lib/phase-eh-discovery.mjs#L94) | The browser gateway stops on 401 and 403. Discovery records navigation failure. |
 | ECJA-T117 · Production order submission blocked | component | [origin](../lib/qbe-execution-gateway.mjs#L2), [guard](../lib/onboarding/permission-guard.mjs#L18) | The fixture target guard blocks production origins and the action guard controls submission. |
 | ECJA-T118 · Unapproved POST blocked | component | [guard](../lib/onboarding/permission-guard.mjs#L18), [gateway](../lib/qbe-execution-gateway.mjs#L19) | The action guard and browser gateway reject unapproved write methods. |
 | ECJA-T119 · Secrets absent from logs | component | [privacy](../lib/phase-privacy.mjs#L34) | Structured and text scrubbing covers known secret fields. Output-specific canaries remain. |

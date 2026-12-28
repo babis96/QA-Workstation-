@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0381",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Promote independently reviewed revisions",
+  "outcome": "Require signed recorder and reviewer evidence and retain the original failure.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Review UEA-029 and its phase contract. Require signed recorder and reviewer evidence and retain the original failure.",
+    "Run the named local and guarded browser suites. Retain independent CI verification."
+  ],
+  "scope": {
+    "include": [
+      "Local scoped implementation of UEA-029."
+    ],
+    "exclude": [
+      "Main, paid services, publication and live customer actions."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/reviews/F.json",
+      "purpose": "Reviewed original scope."
+    }
+  ],
+  "outputs": [
+    "lib/competitive-selectors.mjs",
+    "lib/qbe-selector-verification.mjs",
+    "lib/phase-eh-discovery.mjs",
+    "tests/selector-healing.test.mjs",
+    "tests/selector-healing-browser.test.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Require signed recorder and reviewer evidence and retain the original failure.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/selector-healing.test.mjs",
+        "text": "UEA-029 promotion requires scoped signed approval and preserves the original failure"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798422262,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798422262,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798422263,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

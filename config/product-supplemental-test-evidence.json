@@ -193,6 +193,86 @@
         "name": "QBE-038 signed payment events reject tampering and replay after reopening"
       },
       "scope": "Local signed event validation, durable replay and foreign-order rejection"
+    },
+    {
+      "id": "UEA-012",
+      "deliverable": "Locator verifier",
+      "artifact": "lib/competitive-selectors.mjs",
+      "symbol": "inspectSelector",
+      "caller": {
+        "path": "lib/phase-eh-discovery.mjs",
+        "line": 47
+      },
+      "test": {
+        "path": "tests/selector-healing.test.mjs",
+        "line": 32,
+        "name": "UEA-012 checks uniqueness visibility enablement hit testing and context"
+      },
+      "scope": "Read-only DOM uniqueness, visibility, enabled state, hit testing and context"
+    },
+    {
+      "id": "UEA-026",
+      "deliverable": "Healing detector",
+      "artifact": "lib/competitive-selectors.mjs",
+      "symbol": "diagnoseSelectorFailure",
+      "caller": {
+        "path": "lib/qbe-selector-verification.mjs",
+        "line": 38
+      },
+      "test": {
+        "path": "tests/selector-healing.test.mjs",
+        "line": 44,
+        "name": "UEA-026 distinguishes locator drift from functional and uncertain failures"
+      },
+      "scope": "Separates locator drift, functional failure and uncertain writes"
+    },
+    {
+      "id": "UEA-027",
+      "deliverable": "Healing candidate ranking",
+      "artifact": "lib/competitive-selectors.mjs",
+      "symbol": "createHealingProposal",
+      "caller": {
+        "path": "lib/qbe-selector-verification.mjs",
+        "line": 39
+      },
+      "test": {
+        "path": "tests/selector-healing.test.mjs",
+        "line": 53,
+        "name": "UEA-027 ranks only exact contextual action matches and rejects destructive decoys"
+      },
+      "scope": "Exact contextual action matching and abstention for decoys"
+    },
+    {
+      "id": "UEA-028",
+      "deliverable": "Healing validation",
+      "artifact": "lib/competitive-selectors.mjs",
+      "symbol": "recordHealingValidation",
+      "caller": {
+        "path": "lib/qbe-selector-verification.mjs",
+        "line": 63
+      },
+      "test": {
+        "path": "tests/selector-healing.test.mjs",
+        "line": 64,
+        "name": "UEA-028 validation requires a fresh read-only context and rejects uncertain writes"
+      },
+      "scope": "Fresh guarded read-only validation and signed recorder evidence"
+    },
+    {
+      "id": "UEA-029",
+      "deliverable": "Healing promotion",
+      "artifact": "lib/competitive-selectors.mjs",
+      "symbol": "promoteHealingProposal",
+      "caller": {
+        "path": "lib/phase-eh-discovery.mjs",
+        "line": 46
+      },
+      "test": {
+        "path": "tests/selector-healing.test.mjs",
+        "line": 74,
+        "name": "UEA-029 promotion requires scoped signed approval and preserves the original failure"
+      },
+      "scope": "Signed review and recorder evidence for a new read-only revision"
     }
   ]
 }

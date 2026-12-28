@@ -34,7 +34,7 @@
     "lib/fixture-screenshot.mjs": "57d803f708fd59b6ccdfa21a05cf74b038af6d29d658782639bd1af113cb4ced",
     "lib/onboarding/permission-guard.mjs": "aa356a29b8ab964070e79310a1eb78216082ea558e904d5777fa658b9751aca1",
     "lib/phase-eh-business.mjs": "e7a3713e5af8682ab515e83b59f8a4b6471a9deb99eaabe77e89f7ccdddc18d5",
-    "lib/phase-eh-discovery.mjs": "7f7e13454c2337a8266acd77741d06fb036a2f2e94f02c40284b5385c51731a2",
+    "lib/phase-eh-discovery.mjs": "b02fb1ade4830003aabf7d41654f5dbc69ff0fd54467e6c93e628897a6e9668f",
     "lib/phase-privacy.mjs": "60efd6f774f3f25f701f8ee1434f1338ce7fc7a31f45ec9548082248e60757ce",
     "lib/qbe-execution-gateway.mjs": "765b3714d438b2afe3a19896f1433e5e852091801b0b02fa446b3ec34dabe306",
     "lib/qbe-order-fixture.cjs": "0c32664734ffa3062d0744f16b6df2891ad57925c658ad6e7099ffe25f579116",
@@ -67,7 +67,7 @@
     },
     "discover": {
       "path": "lib/phase-eh-discovery.mjs",
-      "line": 80,
+      "line": 94,
       "anchor": "export async function discoverFixture",
       "role": "component"
     },
@@ -211,7 +211,7 @@
     },
     "cookie": {
       "path": "lib/phase-eh-discovery.mjs",
-      "line": 69,
+      "line": 83,
       "anchor": "export async function inspectCookieDecision",
       "role": "component"
     },
@@ -1533,6 +1533,13 @@
       "previousSha256": "55494e89e89de572da53598fa2933455033a448e6d508bb0c4d3d064951fe9a8",
       "sha256": "dd9fb5369d519485b3910ce4c9dfd6ce1eec633fa063230a9887db87868d52ba",
       "reason": "Validate and normalize captured PNG bytes before signing and verify the same bytes at read time."
+    },
+    {
+      "path": "lib/phase-eh-discovery.mjs",
+      "baseCommit": "4a0ff17cec6e9f1181ac7c43043037b77c5461dd",
+      "previousSha256": "7f7e13454c2337a8266acd77741d06fb036a2f2e94f02c40284b5385c51731a2",
+      "sha256": "b02fb1ade4830003aabf7d41654f5dbc69ff0fd54467e6c93e628897a6e9668f",
+      "reason": "Verify reviewed read-only selector revisions in the current document before returning a locator."
     }
   ]
 }

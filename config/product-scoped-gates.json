@@ -292,6 +292,23 @@
         "QBE-037 fixture payment cannot issue a real hosted link",
         "QBE-038 signed payment events reject tampering and replay after reopening"
       ]
+    },
+    {
+      "file": "tests/selector-healing.test.mjs",
+      "requiredNames": [
+        "UEA-012 checks uniqueness visibility enablement hit testing and context",
+        "UEA-026 distinguishes locator drift from functional and uncertain failures",
+        "UEA-027 ranks only exact contextual action matches and rejects destructive decoys",
+        "UEA-028 validation requires a fresh read-only context and rejects uncertain writes",
+        "UEA-029 promotion requires scoped signed approval and preserves the original failure"
+      ]
+    },
+    {
+      "file": "tests/selector-healing-browser.test.mjs",
+      "requiredNames": [
+        "real DOM inspection rejects overlays, decoys and ambiguous selectors",
+        "guarded fresh browser validates a reviewed read without executing actions"
+      ]
     }
   ]
 }
