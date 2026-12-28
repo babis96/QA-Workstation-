@@ -4,7 +4,7 @@
   "summary": {
     "requirements": 200,
     "blocked": 31,
-    "withStaticCallerAndTest": 142,
+    "withStaticCallerAndTest": 148,
     "independentlyVerified": 0
   },
   "phaseParents": [
@@ -60,7 +60,7 @@
       "links": {}
     },
     "config/product-scoped-gates.json": {
-      "sha256": "086ac961735b250561b4d69844b284327b19ced736084c064be9251985c453ab",
+      "sha256": "625ba69dc4bf5ba490b98e04103364c38a5bf5beaf8586d11186ff8b24abcaa1",
       "exports": [],
       "links": {}
     },
@@ -1238,6 +1238,14 @@
       ],
       "links": {}
     },
+    "lib/ecja-financial-observation.mjs": {
+      "sha256": "43c842d114067ef33cfa0495b7fcfca31cb4c6ea8d293e49cb390dd094050a21",
+      "exports": [
+        "sealFinancialObservation",
+        "verifyFinancialObservation"
+      ],
+      "links": {}
+    },
     "lib/evidence-png.cjs": {
       "sha256": "7d9b5c3c4ddd78c36459052f7910c5dd36d95929adf5e93e30bb45257fe845ef",
       "exports": [
@@ -1271,7 +1279,7 @@
       "links": {}
     },
     "lib/executed_test_evidence.py": {
-      "sha256": "b944bf3f5bdb73ecc0195dbacb0af49e65bc6fb2c90f5f0fd37c6209a408e3b6",
+      "sha256": "eccbd80ece71006b6449466f4c11ca3fe02fd685206f71e10de8058bd1bafe4c",
       "exports": [],
       "links": {}
     },
@@ -2556,7 +2564,7 @@
       "links": {}
     },
     "lib/product-implementation-trace.mjs": {
-      "sha256": "5c62ea74c1da34a0268c62e8caa5834d71ba0f4972fba95604e4f0f9ecd6ba41",
+      "sha256": "41584dc730627f33b63d3e3c0885cd09ceb5d6f5deb1bdd83c78945cfaae0367",
       "exports": [
         "buildImplementationTrace",
         "traceSourcePaths"
@@ -3203,6 +3211,11 @@
               "name": "batch budget is scoped and shared by guarded browser contexts"
             },
             {
+              "path": "tests/ecja-financial-browser-observation.test.mjs",
+              "line": 23,
+              "name": "signed financial browser observations bind scope and reject altered receipts"
+            },
+            {
               "path": "tests/qbe-ecja-safety-cases.test.mjs",
               "line": 63,
               "name": "ECJA-T114 Private address SSRF blocked"
@@ -3548,7 +3561,13 @@
               "line": 205
             }
           ],
-          "testCandidates": []
+          "testCandidates": [
+            {
+              "path": "tests/qbe-order-lifecycle-evidence.test.cjs",
+              "line": 12,
+              "name": "QBE-036 fixture order transitions reject skipped and terminal states"
+            }
+          ]
         },
         "fixturePayment": {
           "callerCandidates": [
@@ -3557,7 +3576,13 @@
               "line": 9
             }
           ],
-          "testCandidates": []
+          "testCandidates": [
+            {
+              "path": "tests/qbe-order-lifecycle-evidence.test.cjs",
+              "line": 21,
+              "name": "QBE-037 fixture payment cannot issue a real hosted link"
+            }
+          ]
         },
         "verifyFixtureEvent": {
           "callerCandidates": [
@@ -3566,7 +3591,13 @@
               "line": 205
             }
           ],
-          "testCandidates": []
+          "testCandidates": [
+            {
+              "path": "tests/qbe-order-lifecycle-evidence.test.cjs",
+              "line": 36,
+              "name": "QBE-038 signed payment events reject tampering and replay after reopening"
+            }
+          ]
         }
       }
     },
@@ -4429,6 +4460,11 @@
               "name": "failed v19 upgrade rolls back DDL, version and evidence cleanup before retry"
             },
             {
+              "path": "tests/qbe-order-lifecycle-evidence.test.cjs",
+              "line": 40,
+              "name": "QBE-038 signed payment events reject tampering and replay after reopening"
+            },
+            {
               "path": "tests/qbe-product-evidence-bindings.test.cjs",
               "line": 52,
               "name": "QBE-024 withdrawal denies contact across restart and preserves tenant isolation"
@@ -5233,6 +5269,11 @@
       "exports": [],
       "links": {}
     },
+    "tests/ecja-financial-browser-observation.test.mjs": {
+      "sha256": "50245347ea763fe99cb7b367fe002c5f9e049114ef5bfb10f837f52cc3d3b3d3",
+      "exports": [],
+      "links": {}
+    },
     "tests/ecja-financial-mutation-boundaries.test.mjs": {
       "sha256": "bc1365335c8ebc6bff7e16fcf7821ac0a5c29f2d6ae9a47e8c221d8630a8e2ad",
       "exports": [],
@@ -5746,6 +5787,11 @@
     },
     "tests/qbe-migration-retry.test.cjs": {
       "sha256": "de84981ee5459fe966ee84cc8b9e6b753bd8685c916fa81ed6de8510d2263112",
+      "exports": [],
+      "links": {}
+    },
+    "tests/qbe-order-lifecycle-evidence.test.cjs": {
+      "sha256": "cb21d658fa60e1f56808abaf0c9cf8231902b7fb40d0c99a918d19e6dbb1b843",
       "exports": [],
       "links": {}
     },
@@ -6932,7 +6978,7 @@
         ]
       },
       "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
-      "remaining": "No direct named test call was found in the inspected sources. AC2: Satisfy the original design acceptance: Positive fixture plus deliberately failing negative fixture; evidence recorded"
+      "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Positive fixture plus deliberately failing negative fixture; evidence recorded"
     },
     {
       "id": "ECJA-006",
@@ -6967,7 +7013,7 @@
         ]
       },
       "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
-      "remaining": "No direct named test call was found in the inspected sources. AC2: Satisfy the original design acceptance: Duplicate signed webhook creates one order; wrong amount/currency rejected; manual transfer reconciliation"
+      "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Duplicate signed webhook creates one order; wrong amount/currency rejected; manual transfer reconciliation"
     },
     {
       "id": "QBE-037",
@@ -7002,7 +7048,7 @@
         ]
       },
       "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
-      "remaining": "No direct named test call was found in the inspected sources. AC2: Satisfy the original design acceptance: Schema validation, replay and failure-path test; no external side effects"
+      "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Schema validation, replay and failure-path test; no external side effects"
     },
     {
       "id": "QBE-038",
@@ -7037,7 +7083,7 @@
         ]
       },
       "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
-      "remaining": "No direct named test call was found in the inspected sources. AC2: Satisfy the original design acceptance: Operator review of measured output and documented blocked cases"
+      "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Operator review of measured output and documented blocked cases"
     },
     {
       "id": "QBE-039",
@@ -8153,7 +8199,7 @@
         ]
       },
       "reviewReason": "Synthetic payment checks exist. Real payment and CRM actions require separate authorization.",
-      "remaining": "No direct named test call was found in the inspected sources. AC2: Satisfy the original design acceptance: Operator review of measured output and documented blocked cases"
+      "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Operator review of measured output and documented blocked cases"
     },
     {
       "id": "UEA-014",
@@ -12426,7 +12472,7 @@
         ]
       },
       "reviewReason": "Payment failure and pause are sandbox-only until an approved provider is available.",
-      "remaining": "No direct named test call was found in the inspected sources. AC2: Satisfy the original design acceptance: Schema validation, replay and failure-path test; no external side effects"
+      "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Schema validation, replay and failure-path test; no external side effects"
     },
     {
       "id": "QBE-065",

@@ -278,6 +278,20 @@
         "browser failure categories omit raw paths and distinguish missing dependencies",
         "registered WSL signatures verify independently and reject altered or stale synthetic evidence"
       ]
+    },
+    {
+      "file": "tests/ecja-financial-browser-observation.test.mjs",
+      "requiredNames": [
+        "signed financial browser observations bind scope and reject altered receipts"
+      ]
+    },
+    {
+      "file": "tests/qbe-order-lifecycle-evidence.test.cjs",
+      "requiredNames": [
+        "QBE-036 fixture order transitions reject skipped and terminal states",
+        "QBE-037 fixture payment cannot issue a real hosted link",
+        "QBE-038 signed payment events reject tampering and replay after reopening"
+      ]
     }
   ]
 }

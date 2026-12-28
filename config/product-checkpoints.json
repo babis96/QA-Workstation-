@@ -17,8 +17,8 @@
       "id": "FIX-001-02",
       "description": "Σύγκρινε branches και παλιές πιστοποιήσεις με την παρούσα έκδοση. Για κάθε αρχικό ID συμπλήρωσε σύμβολο, ενεργό σημείο κλήσης και test.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-113.md",
-      "remaining": "83 local test bindings cover 80 of 200 original IDs. The other 120 IDs lack a verified binding. Full semantic acceptance and human review remain open."
+      "evidence": "certifications/PRODUCT-INCREMENT-116.md",
+      "remaining": "86 scoped local test bindings cover 83 of 200 original IDs. The other 117 IDs lack a verified binding. Full semantic acceptance and human review remain open. Independent CI for this revision is pending."
     },
     {
       "id": "FIX-001-03",
@@ -276,8 +276,8 @@
       "id": "FIX-005-05",
       "description": "Πιστοποίησε θετικό και αρνητικό δείγμα ανά γραμμή Β και ξεχωριστή απόρριψη χωρίς άδεια.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-107.md",
-      "remaining": "Twenty financial variants now have local HTTP positive tests and 200 independent UI/API amount mutations, plus revision and session rejection. Local API, redirect and payment boundaries are also tested. Other source rows, signed browser receipts, host-wide cancellation and independent acceptance remain open. Independent CI for this revision is pending."
+      "evidence": "certifications/PRODUCT-INCREMENT-116.md",
+      "remaining": "Twenty local financial variants have HTTP mutation checks and signed browser UI/API observations across Chromium, Firefox and WebKit. Local API, redirect and payment boundaries are tested. Other source rows, host-wide cancellation, merchant authorization and independent acceptance remain open. Independent CI for this revision is pending."
     },
     {
       "id": "FIX-005-06",
@@ -633,8 +633,8 @@
       "id": "FIX-008-03",
       "description": "Επανέλεγξε ανεξάρτητα κάθε αρχικό ID, κάθε γραμμή καταλόγου και κάθε ενεργή έξοδο. Κανένα υποχρεωτικό skip ως επιτυχία.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-113.md",
-      "remaining": "The independent audit checks all 200 original records, 121 catalog rows and 92 checkpoints. The mandatory and supplemental gates cover 83 local bindings for 80 original IDs. Remaining IDs, complete semantic acceptance and external review remain open."
+      "evidence": "certifications/PRODUCT-INCREMENT-116.md",
+      "remaining": "The audit checks 200 original records, 121 catalog rows and 92 checkpoints. Mandatory and supplemental gates cover 86 scoped local bindings for 83 original IDs. Full per-ID semantic acceptance, remaining catalog execution and external review remain open. Independent CI for this revision is pending."
     },
     {
       "id": "FIX-008-04",

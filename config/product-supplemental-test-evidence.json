@@ -145,6 +145,54 @@
         "name": "QBE-032 offer drafts reject excess scope and cannot authorize sending"
       },
       "scope": "Local offer scope validation and disabled sending"
+    },
+    {
+      "id": "QBE-036",
+      "deliverable": "Order state machine and cancellation/refund policy",
+      "artifact": "lib/qbe-order-fixture.cjs",
+      "symbol": "advanceOrder",
+      "caller": {
+        "path": "lib/qbe-store.cjs",
+        "line": 205
+      },
+      "test": {
+        "path": "tests/qbe-order-lifecycle-evidence.test.cjs",
+        "line": 12,
+        "name": "QBE-036 fixture order transitions reject skipped and terminal states"
+      },
+      "scope": "Local fixture state transitions and terminal-state rejection"
+    },
+    {
+      "id": "QBE-037",
+      "deliverable": "Hosted payment link adapter with manual bank-transfer fallback",
+      "artifact": "lib/qbe-order-fixture.cjs",
+      "symbol": "fixturePayment",
+      "caller": {
+        "path": "lib/qbe-execution-plan.mjs",
+        "line": 9
+      },
+      "test": {
+        "path": "tests/qbe-order-lifecycle-evidence.test.cjs",
+        "line": 21,
+        "name": "QBE-037 fixture payment cannot issue a real hosted link"
+      },
+      "scope": "Local payment fixture refuses real payment links"
+    },
+    {
+      "id": "QBE-038",
+      "deliverable": "Signed webhook verification, replay protection and idempotency",
+      "artifact": "lib/qbe-order-fixture.cjs",
+      "symbol": "verifyFixtureEvent",
+      "caller": {
+        "path": "lib/qbe-store.cjs",
+        "line": 205
+      },
+      "test": {
+        "path": "tests/qbe-order-lifecycle-evidence.test.cjs",
+        "line": 36,
+        "name": "QBE-038 signed payment events reject tampering and replay after reopening"
+      },
+      "scope": "Local signed event validation, durable replay and foreign-order rejection"
     }
   ]
 }
