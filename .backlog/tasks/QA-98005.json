@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-98005",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Reconcile independently tested requirement bindings",
+  "outcome": "Record the exact original-ID binding coverage of the completed primary and independent CI runs without treating partial coverage as complete.",
+  "status": "awaiting_verification",
+  "revision": 6,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Compare the mandatory and supplemental mapping files to the independently tested tree.",
+    "Record exact distinct-ID and binding counts and preserve the remaining unverified scope.",
+    "Record the independently rerun central stop tests and their limits."
+  ],
+  "scope": {
+    "include": [
+      "FIX-001-02 and FIX-008-03 scoped evidence counts and generated checkpoint register.",
+      "FIX-005-05 fixture-stop CI evidence without claiming coverage of unrelated processes."
+    ],
+    "exclude": [
+      "Main, paid services, publication, customer actions, changing task completion state, or asserting missing coverage."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "config/product-executed-test-evidence.json",
+      "purpose": "Mandatory test bindings."
+    },
+    {
+      "path": "config/product-supplemental-test-evidence.json",
+      "purpose": "Supplemental test bindings."
+    },
+    {
+      "path": "config/product-checkpoint-evidence.json",
+      "purpose": "Current partial checkpoint descriptions."
+    }
+  ],
+  "outputs": [
+    "config/product-checkpoint-evidence.json",
+    "config/product-checkpoints.json",
+    "PRODUCT_CHECKPOINTS.md",
+    "PRODUCT_COMPLETION_STATUS.md",
+    "certifications/PRODUCT-INCREMENT-134.md"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "The evidence states the actual verified binding counts.",
+      "check": {
+        "kind": "file_contains",
+        "path": "certifications/PRODUCT-INCREMENT-134.md",
+        "text": "94 bindings across 91 distinct original IDs"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "The checkpoint remains partial.",
+      "check": {
+        "kind": "file_contains",
+        "path": "config/product-checkpoints.json",
+        "text": "109 original IDs"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798435704,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798435704,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798435794,
+      "actor": "codex",
+      "action": "release",
+      "detail": "Include independently rerun scoped fixture-stop evidence in the same CI reconciliation."
+    },
+    {
+      "at": 1798435794,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Include bounded fixture-stop evidence from the same independent run. | before=c9ff9be742dd3129b2f02c3e49d61706067b13b1417cd755ae3d0c375ea544c8 after=9c8a7597f876298edba7c0f25d61aa0b1093cbb97175b29f2a4d65a5fab8005c"
+    },
+    {
+      "at": 1798435794,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798435826,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

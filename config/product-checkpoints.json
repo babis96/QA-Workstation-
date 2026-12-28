@@ -17,8 +17,8 @@
       "id": "FIX-001-02",
       "description": "Σύγκρινε branches και παλιές πιστοποιήσεις με την παρούσα έκδοση. Για κάθε αρχικό ID συμπλήρωσε σύμβολο, ενεργό σημείο κλήσης και test.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-119.md",
-      "remaining": "Independent CI verified 86 scoped local test bindings for 83 of 200 original IDs. The other 117 IDs still lack verified bindings. Full semantic acceptance and human review remain open."
+      "evidence": "certifications/PRODUCT-INCREMENT-134.md",
+      "remaining": "At independently tested commit 8f765ff, 94 local bindings covered 91 original IDs; 109 original IDs had no verified binding. Full semantic acceptance, human review and independent confirmation of later source changes remain open."
     },
     {
       "id": "FIX-001-03",
@@ -276,8 +276,8 @@
       "id": "FIX-005-05",
       "description": "Πιστοποίησε θετικό και αρνητικό δείγμα ανά γραμμή Β και ξεχωριστή απόρριψη χωρίς άδεια.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-119.md",
-      "remaining": "Independent CI verified 20 local financial variants, 200 HTTP amount mutations and signed UI/API browser observations in three engines. Local API, redirect and payment boundaries are tested. Other source rows, host-wide cancellation, merchant authorization and independent acceptance remain open."
+      "evidence": "certifications/PRODUCT-INCREMENT-134.md",
+      "remaining": "Independent CI exercised scoped financial fixtures and cooperative central stops across configured processes and a browser. Unconfigured programs, other source rows, merchant authorization and independent acceptance remain open."
     },
     {
       "id": "FIX-005-06",
@@ -633,8 +633,8 @@
       "id": "FIX-008-03",
       "description": "Επανέλεγξε ανεξάρτητα κάθε αρχικό ID, κάθε γραμμή καταλόγου και κάθε ενεργή έξοδο. Κανένα υποχρεωτικό skip ως επιτυχία.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-119.md",
-      "remaining": "Independent CI checked 200 original records, 121 catalog rows and 92 checkpoints. Mandatory and supplemental gates verified 86 scoped local bindings for 83 original IDs. Full per-ID semantic acceptance, remaining catalog execution and external review remain open."
+      "evidence": "certifications/PRODUCT-INCREMENT-134.md",
+      "remaining": "At independently tested commit 8f765ff, 94 local bindings covered 91 original IDs; 109 original IDs had no verified binding. Full per-ID semantic acceptance, remaining catalog execution, external review and independent confirmation of later source changes remain open."
     },
     {
       "id": "FIX-008-04",

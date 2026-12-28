@@ -9,6 +9,8 @@ The roadmap contains 92 non-overlapping FIX checkpoints across eight groups. The
 Primary and independent CI restored ten scoped fixture decisions at the tested
 commit; see [increment 133](certifications/PRODUCT-INCREMENT-133.md). This
 does not authorize live customer execution or replace operational sign-off.
+At that tested commit, 94 local test bindings covered 91 of the 200 original
+IDs; 109 had no verified binding. See [increment 134](certifications/PRODUCT-INCREMENT-134.md).
 
 ## Historical snapshots
 
