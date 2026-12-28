@@ -20,3 +20,9 @@ applies only to configured cooperating fixture runners. Unconfigured programs,
 remaining catalog rows and actual merchant authorization remain unverified;
 FIX-005-05 therefore remains partial. Earlier financial coverage is recorded
 in [increment 119](PRODUCT-INCREMENT-119.md).
+
+Both CI jobs also tested finding reviews with a tenant-scoped reviewer identity,
+local OIDC authentication, a decision-bound signature, and identity revocation.
+These are local fixtures with test identities. FIX-006-08 stays blocked and
+FIX-007-25 stays partial until a real identity provider, an enrolled reviewer,
+and the required independent human decision are available.

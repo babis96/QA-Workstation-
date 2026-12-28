@@ -7,7 +7,7 @@
   "title": "Provision the actual regression and WooCommerce CI prerequisites",
   "outcome": "Run local regression checks on the supported Node and PDF stack and run the real two-store WooCommerce check as a separate required job.",
   "status": "awaiting_verification",
-  "revision": 3,
+  "revision": 7,
   "priority": 2,
   "required": false,
   "required_capability": 2,
@@ -42,7 +42,8 @@
     }
   ],
   "outputs": [
-    ".github/workflows/qbe-unit-regressions.yml"
+    ".github/workflows/qbe-unit-regressions.yml",
+    "certifications/PRODUCT-INCREMENT-135.md"
   ],
   "permissions": [
     "read",
@@ -73,6 +74,15 @@
         "path": ".github/workflows/qbe-unit-regressions.yml",
         "text": "bash scripts/ci-woocommerce-installations.sh"
       }
+    },
+    {
+      "id": "AC3",
+      "statement": "Retain the actual CI run for independent review.",
+      "check": {
+        "kind": "file_contains",
+        "path": "certifications/PRODUCT-INCREMENT-135.md",
+        "text": "52231439222"
+      }
     }
   ],
   "worker": "codex",
@@ -93,6 +103,30 @@
     },
     {
       "at": 1798435490,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798436219,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Record the completed full regression and two-store CI evidence."
+    },
+    {
+      "at": 1798436220,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Attach the observed regression and WooCommerce CI run. | before=90fe32748802049d98afdf6e041693212f6c60fdc08d295b828e7800006fb48c after=9f46dd3c28223fb1aedd4a8907d3939b103db9644832f4e00194930679bc936c"
+    },
+    {
+      "at": 1798436234,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798436260,
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"

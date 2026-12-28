@@ -7,7 +7,7 @@
   "title": "Reconcile independently tested requirement bindings",
   "outcome": "Record the exact original-ID binding coverage of the completed primary and independent CI runs without treating partial coverage as complete.",
   "status": "awaiting_verification",
-  "revision": 6,
+  "revision": 10,
   "priority": 2,
   "required": false,
   "required_capability": 2,
@@ -17,12 +17,14 @@
   "instructions": [
     "Compare the mandatory and supplemental mapping files to the independently tested tree.",
     "Record exact distinct-ID and binding counts and preserve the remaining unverified scope.",
-    "Record the independently rerun central stop tests and their limits."
+    "Record the independently rerun central stop tests and their limits.",
+    "Record the local OIDC and reviewer tests without claiming real enrollment or human approval."
   ],
   "scope": {
     "include": [
       "FIX-001-02 and FIX-008-03 scoped evidence counts and generated checkpoint register.",
-      "FIX-005-05 fixture-stop CI evidence without claiming coverage of unrelated processes."
+      "FIX-005-05 fixture-stop CI evidence without claiming coverage of unrelated processes.",
+      "FIX-006-08 and FIX-007-25 local OIDC evidence while retaining external human blockers."
     ],
     "exclude": [
       "Main, paid services, publication, customer actions, changing task completion state, or asserting missing coverage."
@@ -116,6 +118,30 @@
     },
     {
       "at": 1798435826,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798436108,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Reconcile local OIDC and reviewer tests from the same independent CI run."
+    },
+    {
+      "at": 1798436109,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Include locally tested reviewer identity coverage without changing blocked status. | before=9c8a7597f876298edba7c0f25d61aa0b1093cbb97175b29f2a4d65a5fab8005c after=da99e23fea79f471644fea314f81e194a249de384b63d8e248c93dd6c6feddf3"
+    },
+    {
+      "at": 1798436109,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798436164,
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"

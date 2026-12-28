@@ -124,8 +124,8 @@
       "remaining": "Local synthetic UI and API checks cover coupon allocation, inclusive and exclusive VAT, rounding, shipping thresholds and five parity fields across three browsers. Authorized merchant staging UI and API evidence remains required."
     },
     "FIX-007-25": {
-      "evidence": "tests/phase-eh.test.mjs",
-      "remaining": "Signed fixture reviews bind severity, confidence and bilingual impact to the finding and capture. The new OIDC identity integration awaits independent CI, real reviewer enrollment and an independent human decision."
+      "evidence": "certifications/PRODUCT-INCREMENT-134.md",
+      "remaining": "Independent CI exercised scoped finding review, local OIDC and reviewer identity revocation. A real enrolled reviewer and an independent human decision remain required."
     },
     "FIX-007-32": {
       "evidence": "tests/phase-eh-browser.test.mjs",
@@ -152,7 +152,7 @@
     "FIX-003-12": "External approval of terms, pricing, tax and payment is required.",
     "FIX-005-01": "Private staging and permission for state changes and cleanup are required.",
     "FIX-005-09": "External production authorization and independent policy review are required.",
-    "FIX-006-08": "Local OIDC and reviewer-role integration is implemented pending independent CI. Real identity-provider enrollment and an independent human decision remain required.",
+    "FIX-006-08": "Independent CI passed local OIDC and reviewer-role fixtures. Real identity-provider enrollment and an independent human decision remain required.",
     "FIX-006-10": "Actual designated-recipient delivery, revocation and deletion evidence are required.",
     "FIX-008-04": "Actual operator time must be measured.",
     "FIX-008-05": "External pilot and commercial evidence are required."

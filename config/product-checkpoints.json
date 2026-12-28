@@ -361,7 +361,7 @@
       "description": "Πρόσθεσε έλεγχο ταυτότητας και ρόλου εγκρίνοντος. Αλλαγή οποιουδήποτε αρχείου απαιτεί νέα έγκριση.",
       "status": "BLOCKED",
       "evidence": "",
-      "remaining": "Local OIDC and reviewer-role integration is implemented pending independent CI. Real identity-provider enrollment and an independent human decision remain required."
+      "remaining": "Independent CI passed local OIDC and reviewer-role fixtures. Real identity-provider enrollment and an independent human decision remain required."
     },
     {
       "id": "FIX-006-09",
@@ -556,8 +556,8 @@
       "id": "FIX-007-25",
       "description": "**G-10** — Προκαθορισμένη φράση και severity unassessed. **Κλείσιμο** — Αξιολόγηση σοβαρότητας, εμπιστοσύνης και επιπτώσεων με συγκεκριμένη απόδειξη και έγκριση χειριστή.",
       "status": "PARTIAL",
-      "evidence": "tests/phase-eh.test.mjs",
-      "remaining": "Signed fixture reviews bind severity, confidence and bilingual impact to the finding and capture. The new OIDC identity integration awaits independent CI, real reviewer enrollment and an independent human decision."
+      "evidence": "certifications/PRODUCT-INCREMENT-134.md",
+      "remaining": "Independent CI exercised scoped finding review, local OIDC and reviewer identity revocation. A real enrolled reviewer and an independent human decision remain required."
     },
     {
       "id": "FIX-007-26",
