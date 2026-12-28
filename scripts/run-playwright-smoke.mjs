@@ -1,4 +1,7 @@
-﻿import fs from 'node:fs';
+import evidence from '../lib/qbe-private-evidence.cjs';
+import privatePath from '../lib/qbe-private-path.cjs';
+import {withReservedRunner} from '../lib/qbe-reserved-runner.mjs';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -19,12 +22,16 @@ if (!targetUrl) {
   process.exit(0);
 }
 
+const screenshotPath = process.env.QBE_SCREENSHOT_PATH;
+if(screenshotPath) privatePath.assertPrivatePath(screenshotPath);
 const { chromium } = await import('playwright');
 const consoleErrors = [];
 const pageErrors = [];
+await withReservedRunner(targetUrl, async ({guard})=>{
 const browser = await chromium.launch();
 try {
-  const context = await browser.newContext();
+  const context = await browser.newContext({serviceWorkers:'block'});
+  await guard(context);
   const page = await context.newPage();
   page.on('console', msg => { if (msg.type() === 'error') consoleErrors.push(msg.text()); });
   page.on('pageerror', err => pageErrors.push(err.message));
@@ -33,6 +40,7 @@ try {
   const durationMs = Date.now() - started;
   const httpStatus = res ? res.status() : 0;
   const title = await page.title();
+  if(screenshotPath) await evidence.capturePrivateScreenshot(page,screenshotPath);
   const ok = httpStatus >= 200 && httpStatus < 400 && pageErrors.length === 0;
   const report = {
     gate: 'TB-041-playwright-smoke',
@@ -47,7 +55,9 @@ try {
     status: ok ? (consoleErrors.length === 0 ? 'PASS' : 'WARN') : 'FAIL',
   };
   console.log(JSON.stringify(report, null, 2));
-  if (!ok) process.exit(1);
+  if (!ok) process.exitCode=1;
 } finally {
   await browser.close();
 }
+
+});

@@ -1,0 +1,187 @@
+{
+  "group": "005",
+  "unresolved": [],
+  "tasks": {
+    "FIX-005-01": {
+      "spec_hash": "ba20b3539020902a021d45f32ba2734dba6df88dac0f13e2fb0dec5644f28f6c",
+      "dependency_notes": "Independent QA-0205 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "blocked",
+      "reason": "Full state-changing private staging and cleanup require an authorized staging installation.",
+      "artifacts": [],
+      "related_requirements": [
+        "UEA-016",
+        "ECJA-010"
+      ],
+      "mapping_notes": "Full state-changing private staging and cleanup require an authorized staging installation.",
+      "checks": {
+        "AC1": []
+      }
+    },
+    "FIX-005-02": {
+      "spec_hash": "6de4021a3b4e891b267ae3c336fa3641a110a7710f18555ee0b621d616e22153",
+      "dependency_notes": "Independent QA-0205 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Loopback fixture isolation exists. Separate staging and production policy remains necessary.",
+      "artifacts": [
+        "lib/qbe-execution-gateway.mjs",
+        "lib/fixture-resource-grants.mjs"
+      ],
+      "related_requirements": [
+        "APQA-001",
+        "UEA-002"
+      ],
+      "mapping_notes": "Loopback fixture isolation exists. Separate staging and production policy remains necessary.",
+      "checks": {
+        "AC1": [
+          "environment_boundary"
+        ]
+      }
+    },
+    "FIX-005-03": {
+      "spec_hash": "b82859d023505ea0e107c97e13d3b9d7fa0f3ea6012b2ca36aeedba63af7eb7e",
+      "dependency_notes": "Independent QA-0205 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Named tests cover the local fixture. An independent verifier must inspect their scope and results.",
+      "artifacts": [
+        "lib/fixture-resource-grants.mjs",
+        "lib/qbe-store.cjs",
+        "tests/fixture-resource-grants.test.mjs"
+      ],
+      "related_requirements": [
+        "APQA-005",
+        "APQA-003"
+      ],
+      "mapping_notes": "Local resource grants enforce scoped paths, methods and attempt limits.",
+      "checks": {
+        "AC1": [
+          "exact resource grants bind purpose, method, origin, attempts and durable scope"
+        ]
+      }
+    },
+    "FIX-005-04": {
+      "spec_hash": "6af62343db846ec753eb35ee664952f2c6d66cb9d69a42a3b9d0b29de38ec55f",
+      "dependency_notes": "Independent QA-0205 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Named tests cover the local fixture. An independent verifier must inspect their scope and results.",
+      "artifacts": [
+        "lib/fixture-batch-budget.mjs",
+        "lib/qbe-execution-gateway.mjs",
+        "tests/shared-browser-budget.test.mjs"
+      ],
+      "related_requirements": [
+        "UEA-037",
+        "APQA-014"
+      ],
+      "mapping_notes": "Local browser budget checks cover request, byte, page and time exhaustion.",
+      "checks": {
+        "AC1": [
+          "request and byte budgets are shared across browser contexts",
+          "revocation and elapsed time block requests before fetch",
+          "page budget counts navigation across browsers and stops midway without another fetch"
+        ]
+      }
+    },
+    "FIX-005-05": {
+      "spec_hash": "44031a71ba7106f3beaa63edd751e9f79f775d97c9175f664109c7ade604a541",
+      "dependency_notes": "Independent QA-0205 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Seeded fixture coverage is partial. Verify a positive, negative and denial for each source row.",
+      "artifacts": [
+        "lib/phase-eh-business.mjs",
+        "tests/phase-eh.test.mjs"
+      ],
+      "related_requirements": [
+        "APQA-022",
+        "UEA-035"
+      ],
+      "mapping_notes": "Seeded fixture coverage is partial. Verify a positive, negative and denial for each source row.",
+      "checks": {
+        "AC1": [
+          "positive_negative_and_denied_per_row"
+        ]
+      }
+    },
+    "FIX-005-06": {
+      "spec_hash": "91acc65ebecf34ca99c2428e6c2e39c83dc041babe965f233fc30922304b1d07",
+      "dependency_notes": "Independent QA-0205 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Named tests cover the local fixture. An independent verifier must inspect their scope and results.",
+      "artifacts": [
+        "lib/fixture-business-oracle.mjs",
+        "fixtures/business-oracles.json",
+        "tests/fixture-business-oracle.test.mjs"
+      ],
+      "related_requirements": [
+        "UEA-017",
+        "UEA-018",
+        "QBE-051"
+      ],
+      "mapping_notes": "Pinned contracts reject missing and mismatched observations. Independent merchant approval remains separate.",
+      "checks": {
+        "AC1": [
+          "only pinned nonempty oracle contracts can authorize business assertions",
+          "both sources and both repetitions must provide every approved field"
+        ]
+      }
+    },
+    "FIX-005-07": {
+      "spec_hash": "2c15c2a813e47f35a4c4f0ab9a39150851b8dc1b931c3c01c481f62a83946711",
+      "dependency_notes": "Independent QA-0205 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Named tests cover the local fixture. An independent verifier must inspect their scope and results. The full matrix requires all three configured browser engines.",
+      "artifacts": [
+        "lib/fixture-viewports.mjs",
+        "tests/fixture-viewports.test.mjs"
+      ],
+      "related_requirements": [
+        "QBE-052",
+        "ECJA-012"
+      ],
+      "mapping_notes": "Three engines and four emulated viewports are represented; unavailable engines remain blocked.",
+      "checks": {
+        "AC1": [
+          "viewport dimensions are bounded and uniquely identified",
+          "four approved viewports run in three browsers and unavailable engines remain visible"
+        ]
+      }
+    },
+    "FIX-005-08": {
+      "spec_hash": "3d47c95eeabab090e9fa268c2aaa3b996c6f3305783c17ac16e88066a883693b",
+      "dependency_notes": "Independent QA-0205 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "ready",
+      "reason": "Named tests cover the local fixture. An independent verifier must inspect their scope and results.",
+      "artifacts": [
+        "lib/fixture-outcomes.mjs",
+        "lib/ecja-applicability.mjs",
+        "tests/fixture-outcomes.test.mjs",
+        "tests/ecja-applicability.test.mjs"
+      ],
+      "related_requirements": [
+        "RIE-004",
+        "RIE-007"
+      ],
+      "mapping_notes": "Local outcome categories distinguish product, runner, access and data failures.",
+      "checks": {
+        "AC1": [
+          "runner, access and incomplete data failures retain distinct reasons",
+          "non-applicability requires signed scoped review and actual source bytes"
+        ]
+      }
+    },
+    "FIX-005-09": {
+      "spec_hash": "fd679f29205c2d49f9651a4b12eb3935e71fc73b62e3670cf223205dfa13f19c",
+      "dependency_notes": "Independent QA-0205 review is required before assignment. Reuse the mapped requirements and their evidence.",
+      "disposition": "blocked",
+      "reason": "Production functions require explicit external authorization and policy review. The local fixture remains loopback-only.",
+      "artifacts": [],
+      "related_requirements": [
+        "APQA-001",
+        "ECJA-021"
+      ],
+      "mapping_notes": "Production functions require explicit external authorization and policy review. The local fixture remains loopback-only.",
+      "checks": {
+        "AC1": []
+      }
+    }
+  }
+}

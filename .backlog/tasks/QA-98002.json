@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-98002",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Make read-only selector validation wait for fixture resources",
+  "outcome": "Reject attempted non-document fixture resources before certifying selector healing.",
+  "status": "awaiting_verification",
+  "revision": 7,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Inspect the failing selector-healing browser test and guarded navigation.",
+    "Wait for the fixture document load and keep all unexpected requests blocked."
+  ],
+  "scope": {
+    "include": [
+      "Loopback fixture selector validation and its traceability update."
+    ],
+    "exclude": [
+      "Main, paid services, publication, real customer operations, and independent verification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "tests/selector-healing-browser.test.mjs",
+      "purpose": "Observed failing scoped browser test."
+    },
+    {
+      "path": "lib/qbe-selector-verification.mjs",
+      "purpose": "Read-only guarded validation."
+    },
+    {
+      "path": "lib/qbe-execution-gateway.mjs",
+      "purpose": "Existing request guard."
+    }
+  ],
+  "outputs": [
+    "lib/qbe-selector-verification.mjs",
+    "config/product-implementation-trace.json",
+    "tests/selector-healing-browser.test.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "The guarded validation waits until fixture document resources have settled.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/qbe-selector-verification.mjs",
+        "text": "waitUntil:'load'"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798427678,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798427679,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798435462,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798435462,
+      "actor": "codex",
+      "action": "release",
+      "detail": "Include the targeted browser regression in the task outputs."
+    },
+    {
+      "at": 1798435463,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Repeat the existing real browser regression to exercise the observed timing race. | before=8dfcb9b421db4f36b24600a41cf535e1b7a36666415466b57528b695cb058e40 after=7348173d6ce1b9297760ae2def2ce2ebe81501ce7328399ff389c18d0fa69d13"
+    },
+    {
+      "at": 1798435463,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798435489,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

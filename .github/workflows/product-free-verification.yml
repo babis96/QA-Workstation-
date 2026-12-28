@@ -1,0 +1,265 @@
+name: Product verification on public standard runner
+
+on:
+  push:
+    branches:
+      - implementation/product-completion-20261226
+
+permissions:
+  contents: read
+
+concurrency:
+  group: product-verification-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    # Standard GitHub-hosted runners are free for public repositories.
+    if: github.event.repository.private == false && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/implementation/product-completion-20261226'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    outputs:
+      source: ${{ steps.gates.outputs.source }}
+      manifest: ${{ steps.gates.outputs.manifest }}
+      tree: ${{ steps.gates.outputs.tree }}
+      receipt: ${{ steps.gates.outputs.receipt }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install pinned npm dependencies
+        timeout-minutes: 7
+        run: bash scripts/qa-ci-setup.sh npm
+      - name: Install browser and PDF system dependencies
+        timeout-minutes: 35
+        run: bash scripts/qa-ci-setup.sh system
+      - name: Download Playwright browsers
+        timeout-minutes: 11
+        run: bash scripts/qa-ci-setup.sh browsers
+      - name: Verify scoped assignment and PDF privacy gates
+        run: python3 scripts/verify_scoped_gates.py
+      - name: Verify backlog and planning records
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          python3 .backlog/backlog.py --root . lint
+          python3 scripts/build-product-checkpoints.py --check
+          python3 scripts/audit_scoped_ci_proofs.py --require-commit
+          python3 scripts/audit-product-trace.py --check --verify-sources
+          python3 scripts/independent_product_audit.py --check-manifest-only
+          python3 scripts/independent_product_audit.py --check-export-inventory
+          python3 scripts/legacy_implementation_audit.py
+          python3 scripts/legacy_resolution.py
+          python3 scripts/audit_ecja_reuse.py
+          python3 scripts/verify-wsl-observation.py config/wsl-observations/f25b2d1.json
+          node --test tests/implementation-trace.test.mjs
+          node scripts/audit-implementation-trace.mjs --check
+          node --test tests/legacy-crosswalk.test.mjs
+          node --test tests/fixture-retest-matrix-browser.test.mjs
+          node --test tests/private-render-stage.test.mjs tests/private-report-pdf.test.mjs tests/private-dashboard-boundary.test.mjs tests/private-record-permissions.test.mjs
+          node --test tests/evidence-pruning.test.cjs
+          node --test tests/legacy-test-plans.test.mjs tests/dashboard-fixture-identities.test.mjs
+          node --test tests/legacy-scheduler-boundary.test.mjs tests/legacy-release-readiness.test.mjs tests/legacy-handoff-inputs.test.mjs
+          node --test tests/legacy-onboarding-boundary.test.mjs tests/qa-hub-private.test.mjs tests/dashboard-private-reports.test.mjs tests/dashboard-private-routes.test.mjs
+          node scripts/check-engagement.mjs && node scripts/check-launch-onboarding.mjs && node scripts/check-pilot-run.mjs
+          node scripts/check-history.mjs
+          node scripts/verify-client-report.mjs
+          node --test tests/client-artifact-privacy.test.mjs tests/qa-pdf-privacy-structure.test.mjs scripts/check-phase-b-d.integration.test.mjs
+          node --test tests/client-audit-stop.test.mjs tests/private-screenshot-provenance.test.mjs tests/fixture-hygiene-tls.test.mjs tests/private-client-reports.test.mjs tests/private-artifact-lock.test.mjs tests/private-comparison-state.test.mjs tests/fixture-visual-capture.test.mjs
+          node --test tests/qa-repair-webkit.test.mjs tests/qa-ci-setup.test.mjs
+          bash -n scripts/qa-repair-webkit.sh
+          node --test tests/private-signed-package-trust.test.mjs
+          node --test tests/signed-fixture-capture.test.mjs tests/legacy-operations-boundary.test.mjs tests/legacy-gate-output.test.mjs
+          node --test tests/qa-wsl-evidence.test.mjs tests/private-visual-permissions.test.mjs tests/ensure-qa-node24.test.mjs tests/qa-repair-webkit.test.mjs
+          bash -n scripts/qa-repair-webkit.sh
+          node scripts/verify-p0.mjs
+          node scripts/check-p0-browser.mjs
+          node --test tests/phase-eh.test.mjs tests/publication-recovery.test.mjs tests/privacy-boundary.test.mjs
+          node --test tests/fixture-policy-matrix.test.mjs tests/discovery-family-corpus-browser.test.mjs
+          node --test tests/ecja-financial-lab.test.mjs
+          node --test tests/manual-qa-privacy.test.mjs tests/live-demo-policy.test.mjs tests/intake-client-scope.test.mjs
+          node --test tests/dashboard-local-boundary.test.mjs tests/fixture-visual-capture.test.mjs
+          node --test tests/competitive-private-boundary.test.mjs
+          node --test tests/legacy-egress-boundary.test.mjs tests/legacy-export-content.test.mjs tests/qbe-discovery-wiring.test.mjs tests/handoff-note-private.test.mjs tests/private-financial-output.test.mjs
+          node --test tests/private-fixture-export.test.mjs tests/client-report-diagnostics.test.mjs tests/private-fixture-browser.test.mjs
+          node --test tests/comparison-proof.test.mjs
+          node --test tests/dashboard-retest-proof.test.mjs tests/dashboard-report-archive.test.mjs
+          node --test tests/pdf-visual-boundary.test.mjs tests/phase-gate-output-boundary.test.mjs
+          node --test tests/notification-boundary.test.mjs
+          node scripts/check-retests.mjs
+          node scripts/check-webkit-lifecycle.mjs
+          node --test scripts/check-competitive-dashboard-browser.test.mjs
+          node --test tests/woocommerce-store-readonly.test.mjs tests/source-manifest-extensions.test.mjs
+          node --test tests/fixture-stop-monitor.test.mjs
+
+          node --test tests/product-gate-attestation.test.mjs tests/product-dashboard-gates.test.mjs tests/product-gate-output-boundary.test.mjs
+          node --test tests/qbe-recovery-drill.test.mjs tests/sqlite-recovery.test.mjs
+          ./node_modules/.bin/playwright test tests/competitive-exploratory-evidence.spec.mjs tests/competitive-exploratory-store.spec.mjs tests/competitive-exploratory-handoff.spec.mjs tests/competitive-exploratory-onboarding.spec.mjs --project=desktop --reporter=line --retries=0 --workers=2
+          node scripts/audit-legacy-crosswalk.mjs --check
+          node scripts/audit-legacy-output-review.mjs --check
+          python3 -m unittest discover -s tests/python -p 'test_*.py'
+      - name: Exercise reviewed historical output routes
+        timeout-minutes: 60
+        run: node scripts/audit-legacy-output-review.mjs --run
+      - name: Run QA Business Engine regression suites
+        run: node --test --test-concurrency=2 tests/qbe-*.test.cjs tests/qbe-*.test.mjs
+      - name: Verify scoped synthetic report fixtures
+        timeout-minutes: 20
+        run: |
+          node scripts/check-pages-fixture.mjs
+          node scripts/check-pricing.mjs
+          node scripts/check-checkout.mjs
+      - name: Run mandatory browser and Node gates
+        id: gates
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/product-gate-inputs.mjs > "$RUNNER_TEMP/qa-product-inputs.json"
+          manifest=$(node -p "require(process.env.RUNNER_TEMP+'/qa-product-inputs.json').manifestSha")
+          source=$(node -p "require(process.env.RUNNER_TEMP+'/qa-product-inputs.json').sourceSha")
+          node scripts/verify-product-gates.mjs "$manifest" "$source" "$RUNNER_TEMP/qa-product-gates"
+          receipt=$(sha256sum "$RUNNER_TEMP/qa-product-gates/receipt.json" | cut -d ' ' -f 1)
+          after_source=$(node scripts/product-gate-inputs.mjs | node -p "JSON.parse(require('node:fs').readFileSync(0,'utf8')).sourceSha")
+          test "$source" = "$after_source"
+          echo "RECEIPT_SHA256 $receipt"
+          tree=$(git rev-parse 'HEAD^{tree}')
+          printf 'source=%s\nmanifest=%s\ntree=%s\nreceipt=%s\n' "$source" "$manifest" "$tree" "$receipt" >> "$GITHUB_OUTPUT"
+          python3 scripts/independent_product_audit.py --gate-dir "$RUNNER_TEMP/qa-product-gates" --expected-source "$source" --expected-manifest "$manifest" --expected-receipt "$receipt"
+          node -e 'const r=require(process.env.RUNNER_TEMP+"/qa-product-gates/receipt.json"); console.log(JSON.stringify({scope:r.scope,manifestSha:r.manifestSha,sourceSha:r.sourceSha,reports:r.reports},null,2))'
+      - name: Show failing test diagnostics
+        if: failure()
+        shell: bash
+        run: |
+          shopt -s nullglob
+          for file in "$RUNNER_TEMP/qa-product-gates/"*.tap; do
+            if grep -q '^not ok ' "$file"; then
+              echo "Failure in $(basename "$file")"
+              awk '/^not ok / {show=1} /^# Subtest:|^1\.\./ {show=0} show {print}' "$file" | head -n 500 || true
+            fi
+          done
+
+      - name: Diagnose failed local operations checks
+        if: failure()
+        continue-on-error: true
+        shell: bash
+        run: |
+          set +e
+          for script in check-ops check-ops-lib-contracts check-fault-injection check-secrets build-trust-snapshot; do
+            node "scripts/$script.mjs" > "$RUNNER_TEMP/qa-$script.log" 2>&1
+            code=$?
+            echo "LOCAL_DIAGNOSTIC $script exit=$code"
+            if [ "$code" -ne 0 ]; then
+              tail -n 35 "$RUNNER_TEMP/qa-$script.log"
+            fi
+          done
+
+  independent:
+    needs: verify
+    if: github.event.repository.private == false && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/implementation/product-completion-20261226' && needs.verify.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install local test dependencies
+        run: |
+          bash scripts/qa-ci-setup.sh npm
+          bash scripts/qa-ci-setup.sh system
+          bash scripts/qa-ci-setup.sh browsers
+      - name: Independently verify scoped assignment and PDF privacy gates
+        run: python3 scripts/verify_scoped_gates.py
+      - name: Independently exercise reviewed historical output routes
+        timeout-minutes: 60
+        run: node scripts/audit-legacy-output-review.mjs --run
+      - name: Independently exercise synthetic crash recovery
+        run: |
+          node --test --test-concurrency=2 tests/qbe-*.test.cjs tests/qbe-*.test.mjs
+          node --test tests/qbe-recovery-drill.test.mjs tests/sqlite-recovery.test.mjs tests/legacy-egress-boundary.test.mjs
+          node --test tests/woocommerce-store-readonly.test.mjs tests/source-manifest-extensions.test.mjs
+          node --test tests/fixture-stop-monitor.test.mjs tests/legacy-operations-boundary.test.mjs tests/legacy-gate-output.test.mjs tests/legacy-egress-boundary.test.mjs tests/legacy-export-content.test.mjs tests/qbe-discovery-wiring.test.mjs tests/handoff-note-private.test.mjs tests/private-financial-output.test.mjs
+          node --test tests/private-fixture-export.test.mjs tests/client-report-diagnostics.test.mjs tests/private-fixture-browser.test.mjs
+          node --test tests/comparison-proof.test.mjs
+          node --test tests/dashboard-retest-proof.test.mjs tests/dashboard-report-archive.test.mjs
+          node --test tests/pdf-visual-boundary.test.mjs tests/phase-gate-output-boundary.test.mjs
+          node --test tests/notification-boundary.test.mjs
+          node scripts/check-retests.mjs
+          node scripts/check-webkit-lifecycle.mjs
+          node --test scripts/check-competitive-dashboard-browser.test.mjs
+          node --test tests/private-report-pdf.test.mjs tests/private-dashboard-boundary.test.mjs
+          node --test tests/private-client-reports.test.mjs tests/qa-ci-setup.test.mjs tests/private-record-permissions.test.mjs
+          node --test tests/evidence-pruning.test.cjs
+          node --test tests/legacy-test-plans.test.mjs tests/dashboard-fixture-identities.test.mjs
+          node --test tests/legacy-scheduler-boundary.test.mjs tests/legacy-release-readiness.test.mjs tests/legacy-handoff-inputs.test.mjs
+          node --test tests/legacy-onboarding-boundary.test.mjs tests/qa-hub-private.test.mjs tests/dashboard-private-reports.test.mjs tests/dashboard-private-routes.test.mjs
+          node scripts/check-engagement.mjs && node scripts/check-launch-onboarding.mjs && node scripts/check-pilot-run.mjs
+          node scripts/check-history.mjs
+          node --test tests/client-audit-stop.test.mjs tests/private-screenshot-provenance.test.mjs tests/fixture-hygiene-tls.test.mjs
+          node --test tests/qa-repair-webkit.test.mjs tests/qa-wsl-evidence.test.mjs
+          python3 -m unittest discover -s tests/python -p 'test_wsl_observation_validation.py'
+          bash -n scripts/qa-repair-webkit.sh
+          node --test tests/private-signed-package-trust.test.mjs
+          node --test tests/signed-fixture-capture.test.mjs
+          node scripts/verify-p0.mjs
+          node scripts/check-p0-browser.mjs
+          node --test tests/product-gate-attestation.test.mjs tests/product-dashboard-gates.test.mjs tests/product-gate-output-boundary.test.mjs
+      - name: Independently rerun and verify mandatory gates
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          EXPECTED_COMMIT: ${{ github.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          EXPECTED_SOURCE: ${{ needs.verify.outputs.source }}
+          EXPECTED_MANIFEST: ${{ needs.verify.outputs.manifest }}
+          EXPECTED_TREE: ${{ needs.verify.outputs.tree }}
+          PRIMARY_RECEIPT: ${{ needs.verify.outputs.receipt }}
+        run: |
+          set -euo pipefail
+          expected_parent=$(bash scripts/qa-push-identity.sh "$EXPECTED_COMMIT" "$PUSH_BEFORE")
+          python3 scripts/verify_independent_ci.py \
+            --commit "$EXPECTED_COMMIT" --parent "$expected_parent" --tree "$EXPECTED_TREE" \
+            --source "$EXPECTED_SOURCE" --manifest "$EXPECTED_MANIFEST" --receipt "$PRIMARY_RECEIPT"
+
+  woocommerce:
+    if: github.event.repository.private == false && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/implementation/product-completion-20261226'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Test two independently installed WooCommerce stores
+        shell: bash
+        run: |
+          bash -n scripts/ci-woocommerce-installations.sh
+          bash scripts/ci-woocommerce-installations.sh
+  windows-private:
+    # Standard hosted runners are free for public repositories.
+    if: github.event.repository.private == false && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/implementation/product-completion-20261226'
+    runs-on: windows-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify native private ACLs and crash recovery
+        run: node --test tests/windows-private-comparison.test.cjs
+      - name: Verify native retest lifecycle
+        run: node scripts/check-retests.mjs
+      - name: Verify native hub remains fail closed
+        run: node scripts/check-hub.mjs --powershell

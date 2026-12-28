@@ -1,3 +1,7 @@
+import {readPrivateJson} from '../lib/private-record-store.mjs';
+import {privateArtifactDirectory,readPrivateArtifact} from '../lib/private-artifact-files.mjs';
+import {assertClientArtifactValues,assertClientArtifactText} from '../lib/client-artifact-privacy.mjs';
+import {assertClientSummaryFields} from '../lib/client-summary-fields.mjs';
 import { inspectExportPrivacy } from './privacy-guard.mjs';
 import {reconcile} from './report-evidence.mjs';
 import fs from 'node:fs';
@@ -9,12 +13,32 @@ export const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const read = file => JSON.parse(fs.readFileSync(file,'utf8').replace(/^\uFEFF/,''));
 const escape = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 
-export function loadReport(base, slug) {
+export function loadReport(base, slug, {privateOnly=false}={}) {
   if (!validSlug(slug)) return null;
   try {
     const dir = path.join(base,slug);
-    const cfg = read(path.join(dir,'client-config.json'));
-    const raw = read(path.join(dir,'reports','client-summary.json'));
+    const privateRead=file=>{
+      const bytes=readPrivateArtifact(path.resolve(file),16000000);
+      if(!bytes)throw Error('PRIVATE_REPORT_REQUIRED');
+      return JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/,''));
+    };
+    if(privateOnly){privateArtifactDirectory(path.resolve(base));privateArtifactDirectory(path.resolve(dir));}
+    const cfg = (privateOnly?privateRead:read)(path.join(dir,'client-config.json'));
+    const stateFile=path.join(dir,'reports','audit-state.json');
+    let state=null;
+    if(privateOnly)state=privateRead(stateFile);
+    else try{
+      fs.lstatSync(stateFile);
+      state=readPrivateJson(path.resolve(stateFile),1000000);
+    }catch(error){if(error.code!=='ENOENT')throw error;}
+    if((privateOnly&&!state)||(state&&(state.version!==1||state.status!=='COMPLETE'||typeof state.runId!=='string')))return null;
+    const summaryFile=path.join(dir,'reports','client-summary.json');
+    const raw=privateOnly?privateRead(summaryFile):state?readPrivateJson(path.resolve(summaryFile),16000000):read(summaryFile);
+    // A privately stored file can still contain unsafe content. Review the
+    // decoded values again before exposing it through the dashboard.
+    if(privateOnly){assertClientArtifactValues(cfg);assertClientArtifactValues(raw);
+      if(state)assertClientSummaryFields(raw);}
+    if(state&&raw.runId!==state.runId)return null;
     const clientName = raw.client?.name ?? raw.client ?? raw.clientName;
     const baseUrl = raw.baseUrl ?? raw.client?.url;
     const measuredAt = raw.timestamp ?? raw.measuredAt;
@@ -30,8 +54,8 @@ export function loadReport(base, slug) {
     if (raw.referenceHash) {
       const file = path.join(dir,'visual-baseline','desktop-home.png');
       if (fs.existsSync(file)) {
-        const bytes = fs.readFileSync(file);
-        if (digest(bytes) === raw.referenceHash && bytes.length > 24 &&
+        const bytes = privateOnly ? readPrivateArtifact(path.resolve(file),16000000) : fs.readFileSync(file);
+        if (bytes && digest(bytes) === raw.referenceHash && bytes.length > 24 &&
             bytes.subarray(0,8).toString('hex') === '89504e470d0a1a0a') image = bytes;
       }
     }
@@ -46,8 +70,8 @@ export function loadReport(base, slug) {
       const file=path.join(dir,'visual-baseline','candidate.png');
       if (candidate.slug===slug && candidate.baseUrl===baseUrl && baseline.hash===raw.referenceHash &&
           fs.existsSync(file) && comparison.canCompare && Number.isFinite(comparison.diffPct)) {
-        const bytes=fs.readFileSync(file);
-        if(digest(bytes)===candidate.hash) pair={bytes,comparison,capturedAt:candidate.capturedAt};
+        const bytes=privateOnly ? readPrivateArtifact(path.resolve(file),16000000) : fs.readFileSync(file);
+        if(bytes && digest(bytes)===candidate.hash) pair={bytes,comparison,capturedAt:candidate.capturedAt};
       }
     }
     return {pair,contract:{...contract,checks},clientName,baseUrl,run:raw.runId || measuredAt,image,context};
@@ -197,4 +221,10 @@ export function renderReport({contract:c,clientName,baseUrl,run,image,pair,conte
   if(financial) pages+=shell('Financial evidence',`<h1>Pricing &amp; totals</h1><div class="finance">${financial}</div>`);
   if(other||(!separate&&visual)) pages+=shell('Supporting records',`<h1>Supporting records</h1>${other}${separate?'':visual}`);
   return fs.readFileSync(new URL('./report.html',import.meta.url),'utf8').replace(/\{\{(title|pages)\}\}/g,(_,key)=>key==='pages'?pages:e(clientName));
+}
+
+export function renderPrivateReport(report){
+  const html=renderReport(report);
+  assertClientArtifactText(html);
+  return html;
 }

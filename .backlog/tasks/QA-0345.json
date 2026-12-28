@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0345",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Recheck stored retest evidence before release",
+  "outcome": "Prevent open, malformed or unsupported retest records from yielding a GO report.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Recheck stored closure against the current scoped rows and prior failing builds.",
+    "Keep reopened and outstanding findings non-GO.",
+    "Test tampered records, missing evidence and the private hub retest lifecycle."
+  ],
+  "scope": {
+    "include": [
+      "Prevent open, malformed or unsupported retest records from yielding a GO report."
+    ],
+    "exclude": [
+      "Main, paid services, publication, live customer execution and independent checkpoint certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "lib/dashboard-retest-proof.mjs",
+      "purpose": "Scoped release decision and evidence checks."
+    },
+    {
+      "path": "dashboard/decision-policy.mjs",
+      "purpose": "Scoped release decision and evidence checks."
+    },
+    {
+      "path": "dashboard/report-contract.mjs",
+      "purpose": "Scoped release decision and evidence checks."
+    },
+    {
+      "path": "tests/dashboard-retest-proof.test.mjs",
+      "purpose": "Scoped release decision and evidence checks."
+    }
+  ],
+  "outputs": [
+    "lib/dashboard-retest-proof.mjs",
+    "dashboard/decision-policy.mjs",
+    "dashboard/report-contract.mjs",
+    "tests/dashboard-retest-proof.test.mjs",
+    "scripts/check-report-excellence.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Saved retest closure is checked against the current scope.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/dashboard-retest-proof.mjs",
+        "text": "retestDisposition"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Reopened findings prevent GO.",
+      "check": {
+        "kind": "file_contains",
+        "path": "dashboard/decision-policy.mjs",
+        "text": "retests === 'open'"
+      }
+    },
+    {
+      "id": "AC3",
+      "statement": "Tampered evidence is tested.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/dashboard-retest-proof.test.mjs",
+        "text": "release decisions require a consistent scoped retest"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798364665,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798364665,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798364665,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for independent verification"
+    }
+  ],
+  "provenance": null
+}

@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0357",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Inspect PDF metadata and embedded content before client release",
+  "outcome": "Reject private metadata, embedded files and JavaScript reported by Poppler in client PDFs.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Inspect PDF standard and custom metadata and XMP using Poppler.",
+    "Reject embedded files and JavaScript before delivery.",
+    "Validate reported page links and run real synthetic PDF canaries."
+  ],
+  "scope": {
+    "include": [
+      "A bounded improvement for FIX-002-04, FIX-002-05 and FIX-007-02."
+    ],
+    "exclude": [
+      "Live staging or production operations, paid services and main."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "lib/client-artifact-privacy.mjs",
+      "purpose": "Existing text and structured privacy checks."
+    },
+    {
+      "path": "tests/helpers/fixture-pdf.mjs",
+      "purpose": "Existing synthetic PDF fixture."
+    },
+    {
+      "path": ".backlog/reviews/FIX-002.json",
+      "purpose": "Checkpoint scope and crosswalk."
+    }
+  ],
+  "outputs": [
+    "lib/client-pdf-structure.mjs",
+    "lib/client-artifact-privacy.mjs",
+    "tests/qa-pdf-privacy-structure.test.mjs",
+    "docs/client-pdf-privacy.md"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "PDF structure inspection runs before release.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/client-artifact-privacy.mjs",
+        "text": "inspectClientPdfStructure"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Structural tests cover metadata and attachments.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/qa-pdf-privacy-structure.test.mjs",
+        "text": "embedded files"
+      }
+    },
+    {
+      "id": "AC3",
+      "statement": "Structural tests cover scripts and links.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/qa-pdf-privacy-structure.test.mjs",
+        "text": "JavaScript"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798385992,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798385993,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798386344,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

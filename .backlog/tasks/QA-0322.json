@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0322",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Verify scoped checkout reporting and rejection reasons",
+  "outcome": "Keep client report assertions scoped to executed cases and check exact rejection reasons.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Derive checkout success and execution counts from the synthetic results.",
+    "Check that client reports exclude the global roadmap.",
+    "Verify source and run mismatch rejections independently."
+  ],
+  "scope": {
+    "include": [
+      "Repair the scoped checkout synthetic regression."
+    ],
+    "exclude": [
+      "Main, paid services, publication, live customer execution and independent checkpoint certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/README.md",
+      "purpose": "Backlog protocol."
+    },
+    {
+      "path": "scripts/check-checkout.mjs",
+      "purpose": "Checkout regression."
+    },
+    {
+      "path": "dashboard.template.html",
+      "purpose": "Report display contract."
+    }
+  ],
+  "outputs": [
+    "scripts/check-checkout.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Checkout checks executed cases from the report.",
+      "check": {
+        "kind": "file_contains",
+        "path": "scripts/check-checkout.mjs",
+        "text": "currentStats"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Checkout checks source rejection explicitly.",
+      "check": {
+        "kind": "file_contains",
+        "path": "scripts/check-checkout.mjs",
+        "text": "Η σχετική αποτυχία δεν ανήκει στην εκτέλεση."
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798355899,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798355899,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798355900,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

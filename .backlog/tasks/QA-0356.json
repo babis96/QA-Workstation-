@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0356",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Separate fixture, staging and production execution boundaries",
+  "outcome": "Enforce explicit runner ownership and default denial for each environment without enabling external execution.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Define distinct environment and runner boundaries with no implicit fallback.",
+    "Keep the fixture restricted to numeric loopback and deny staging and production on the fixture runner.",
+    "Test the complete environment and runner matrix without external requests."
+  ],
+  "scope": {
+    "include": [
+      "Local execution boundary for FIX-005-02 and its policy crosswalk."
+    ],
+    "exclude": [
+      "Live staging or production operations, paid services and main."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "lib/fixture-resource-grants.mjs",
+      "purpose": "Existing fixture admission boundary."
+    },
+    {
+      "path": "lib/qbe-execution-gateway.mjs",
+      "purpose": "Numeric loopback validation."
+    },
+    {
+      "path": ".backlog/reviews/FIX-005.json",
+      "purpose": "Reviewed checkpoint scope."
+    }
+  ],
+  "outputs": [
+    "lib/qa-environment-boundary.mjs",
+    "lib/fixture-resource-grants.mjs",
+    "tests/qbe-environment-boundary.test.mjs",
+    "docs/fixture-environment-boundaries.md"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Environment and runner policies are explicitly distinct.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/qa-environment-boundary.mjs",
+        "text": "evaluateEnvironmentBoundary"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Fixture execution uses the environment boundary.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/fixture-resource-grants.mjs",
+        "text": "evaluateEnvironmentBoundary"
+      }
+    },
+    {
+      "id": "AC3",
+      "statement": "The environment matrix is tested.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/qbe-environment-boundary.test.mjs",
+        "text": "environment_boundary"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798385555,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798385555,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798385643,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

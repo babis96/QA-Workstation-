@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0339",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Bind dashboard retests to scoped build evidence",
+  "outcome": "Keep unresolved findings open until a matching check passes on a distinct non-failing build.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Validate the declared environment, scope revision and check identity.",
+    "Retain failing build history across skipped runs and reject incomplete historical records.",
+    "Exercise duplicate, reopened and bounded-history cases."
+  ],
+  "scope": {
+    "include": [
+      "Local dashboard retest and archive evidence."
+    ],
+    "exclude": [
+      "Main, paid services, publication, live customer execution and independent checkpoint certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "dashboard/report-evidence.mjs",
+      "purpose": "Existing dashboard evidence behavior."
+    }
+  ],
+  "outputs": [
+    "dashboard/report-evidence.mjs",
+    "lib/dashboard-retest-proof.mjs",
+    "tests/dashboard-retest-proof.test.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Required behavior has executable regression coverage.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/dashboard-retest-proof.mjs",
+        "text": "historyOverflow"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Required behavior has executable regression coverage.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/dashboard-retest-proof.test.mjs",
+        "text": "skipped runs retain"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798360821,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798360831,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798360831,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

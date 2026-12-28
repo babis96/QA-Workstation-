@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0330",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Repair private browser fixtures and verify dashboard routes",
+  "outcome": "Use real private dashboard drafts in browser fixtures and signed scope for screenshot tests.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Create valid private dashboard and onboarding fixture records.",
+    "Supply scoped signing metadata to screenshot tests.",
+    "Exercise private onboarding and handoff routes over loopback HTTP."
+  ],
+  "scope": {
+    "include": [
+      "Private dashboard browser fixtures and scoped route regressions."
+    ],
+    "exclude": [
+      "Main, paid services, publication, live customer execution and independent checkpoint certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/README.md",
+      "purpose": "Private route fixture and regression."
+    },
+    {
+      "path": "tests/competitive-exploratory-handoff.spec.mjs",
+      "purpose": "Private route fixture and regression."
+    },
+    {
+      "path": "tests/competitive-exploratory-onboarding.spec.mjs",
+      "purpose": "Private route fixture and regression."
+    },
+    {
+      "path": "tests/qbe-private-screenshot.test.mjs",
+      "purpose": "Private route fixture and regression."
+    },
+    {
+      "path": "tests/dashboard-private-routes.test.mjs",
+      "purpose": "Private route fixture and regression."
+    }
+  ],
+  "outputs": [
+    "tests/competitive-exploratory-handoff.spec.mjs",
+    "tests/competitive-exploratory-onboarding.spec.mjs",
+    "tests/qbe-private-screenshot.test.mjs",
+    "tests/dashboard-private-routes.test.mjs",
+    ".github/workflows/product-free-verification.yml"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Browser fixtures use the private dashboard draft writer.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/competitive-exploratory-onboarding.spec.mjs",
+        "text": "createDashboardDraft"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Screenshot fixtures supply signed scope metadata.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/qbe-private-screenshot.test.mjs",
+        "text": "generateKeyPairSync"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798357826,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798357827,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798357827,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

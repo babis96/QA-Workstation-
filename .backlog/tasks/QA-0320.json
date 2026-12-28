@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0320",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Protect manual QA history storage",
+  "outcome": "Require private non-Git storage and private history files for manual observations.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Require an absolute owned private engagement root.",
+    "Reject linked, shared and non-private history files.",
+    "Exercise concurrent writes and rejected worktree paths."
+  ],
+  "scope": {
+    "include": [
+      "Protect manual QA history storage."
+    ],
+    "exclude": [
+      "Main, paid services, publication, live customer execution and independent checkpoint certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/README.md",
+      "purpose": "Backlog protocol."
+    },
+    {
+      "path": "scripts/record-manual-qa.mjs",
+      "purpose": "Inspected implementation or regression."
+    },
+    {
+      "path": "tests/manual-qa-privacy.test.mjs",
+      "purpose": "Inspected implementation or regression."
+    }
+  ],
+  "outputs": [
+    "scripts/record-manual-qa.mjs",
+    "tests/manual-qa-privacy.test.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Private directory required.",
+      "check": {
+        "kind": "file_contains",
+        "path": "scripts/record-manual-qa.mjs",
+        "text": "privateArtifactDirectory"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Worktree rejection is tested.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/manual-qa-privacy.test.mjs",
+        "text": "manual records refuse Git worktrees"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798355506,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798355507,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798355507,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

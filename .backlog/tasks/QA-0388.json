@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0388",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Exercise scoped fixture API contracts and redirects",
+  "outcome": "Observe local fixture API status and schema while refusing cross-origin redirects.",
+  "status": "awaiting_verification",
+  "revision": 7,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Read FIX-005-05 and its approved checkpoint review.",
+    "Exercise loopback API responses and a cross-origin redirect without external requests."
+  ],
+  "scope": {
+    "include": [
+      "Local fixture API tests for ECJA-T102 through ECJA-T105."
+    ],
+    "exclude": [
+      "Main, paid services, publication and live customer actions."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/reviews/FIX-005.json",
+      "purpose": "Reviewed checkpoint scope."
+    },
+    {
+      "path": "config/product-checkpoints.json",
+      "purpose": "Current checkpoint and remaining external evidence."
+    }
+  ],
+  "outputs": [
+    "lib/ecja-fixture-api.mjs",
+    "tests/qbe-ecja-api-fixture.test.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Check a local API response and reject incorrect status or schema.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/qbe-ecja-api-fixture.test.mjs",
+        "text": "ECJA-T102 and T103 check actual scoped HTTP status and JSON fields"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Reject a cross-origin redirect before a foreign request.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/qbe-ecja-api-fixture.test.mjs",
+        "text": "ECJA-T105 does not follow a redirect to another origin"
+      }
+    },
+    {
+      "id": "AC3",
+      "statement": "Classify actual slow fixture responses and authentication refusal.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/qbe-ecja-api-fixture.test.mjs",
+        "text": "ECJA-T104 reports an observed response slower than the approved fixture limit"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798426445,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798426445,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798426446,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798426652,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Add real local latency and authentication refusal coverage."
+    },
+    {
+      "at": 1798426653,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Include latency and authorization refusal observations. | before=604cef519409cddf50cb4141e7de4111bcd90aaf597fe1907a553dda3bc401e6 after=bb471fa8b3ee34cfd57b1b1da7fb40cb763d235296f21ad135e19cb487afdd74"
+    },
+    {
+      "at": 1798426653,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798426654,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

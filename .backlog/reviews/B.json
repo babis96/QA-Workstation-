@@ -1,0 +1,823 @@
+{
+  "phase": "B",
+  "unresolved": [],
+  "tasks": {
+    "APQA-002": {
+      "spec_hash": "507b0c67a7a703dd4019650dd086e38b70457bc316a9f179d314c8d62a4eab9b",
+      "dependency_notes": "Declared prerequisites: QA-0102, UEA-002. Reuse signed intake and scoped revisions. External identity trust and invalidation of queued work still need verification.",
+      "disposition": "ready",
+      "reason": "Planned acceptance checks and reuse candidates require independent review.",
+      "artifacts": [
+        "lib/qbe-intake-consent.cjs",
+        "lib/qbe-intake.cjs",
+        "tests/qbe-intake-server.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "APQA-002 scoped Authority verification"
+        ],
+        "AC2": [
+          "Domain proof plus authority declaration; mismatch and expired proof rejected"
+        ]
+      }
+    },
+    "APQA-003": {
+      "spec_hash": "cfab17629e96a26428d6b00b7fd3df80cf594dae9a4275158847210e95073642",
+      "dependency_notes": "Declared prerequisites: QA-0102, APQA-002. Reuse signed intake and scoped revisions. External identity trust and invalidation of queued work still need verification.",
+      "disposition": "ready",
+      "reason": "Planned acceptance checks and reuse candidates require independent review.",
+      "artifacts": [
+        "lib/qbe-intake-consent.cjs",
+        "lib/qbe-intake.cjs",
+        "tests/qbe-intake-server.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "APQA-003 scoped Scope manifest"
+        ],
+        "AC2": [
+          "Exact origin/path/action/budget/expiry; signed version and revocation tests"
+        ]
+      }
+    },
+    "APQA-004": {
+      "spec_hash": "187d8936e6b3417d1833644abe73e534e5f6171f512ae95bb01dbac7fa7d13e2",
+      "dependency_notes": "Declared prerequisites: QA-0102, APQA-003. Reuse preflight and exception gates. Fixture review does not certify external onboarding.",
+      "disposition": "ready",
+      "reason": "Planned acceptance checks and reuse candidates require independent review.",
+      "artifacts": [
+        "lib/qbe-onboarding.cjs",
+        "lib/phase-eh-service.mjs",
+        "tests/fixture-authorization.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "APQA-004 scoped Prepayment eligibility"
+        ],
+        "AC2": [
+          "Unsupported shop blocked before charge; coverage preview reconciles 121 IDs"
+        ]
+      }
+    },
+    "APQA-016": {
+      "spec_hash": "59d42f1aee0f11d3271244db8b41e1846f1a82cc512bb108e8fcb82f81de41be",
+      "dependency_notes": "Declared prerequisites: QA-0102, UEA-018. Use pinned business contracts. Source provenance and explicit merchant approval require separate checks.",
+      "disposition": "ready",
+      "reason": "Planned acceptance checks and reuse candidates require independent review.",
+      "artifacts": [
+        "lib/fixture-business-oracle.mjs",
+        "fixtures/business-oracles.json"
+      ],
+      "checks": {
+        "AC1": [
+          "APQA-016 scoped Rule extraction"
+        ],
+        "AC2": [
+          "Candidate public rules with source and date; never auto-approve"
+        ]
+      }
+    },
+    "APQA-017": {
+      "spec_hash": "8295a981c5b94fec2935c2c18a3a238b9dcf00f598f92611bdd1768da8301d7e",
+      "dependency_notes": "Declared prerequisites: QA-0102, APQA-016. Use pinned business contracts. Source provenance and explicit merchant approval require separate checks.",
+      "disposition": "ready",
+      "reason": "Planned acceptance checks and reuse candidates require independent review.",
+      "artifacts": [
+        "lib/fixture-business-oracle.mjs",
+        "fixtures/business-oracles.json"
+      ],
+      "checks": {
+        "AC1": [
+          "APQA-017 scoped Adaptive questionnaire"
+        ],
+        "AC2": [
+          "Group missing facts, one review screen, no selector questions"
+        ]
+      }
+    },
+    "APQA-018": {
+      "spec_hash": "c519bbb156b946dde7d9136ed8e8077e4fc5e429c9d13526a38eecedeb7a8814",
+      "dependency_notes": "Declared prerequisites: QA-0102, APQA-003. Reuse signed intake and scoped revisions. External identity trust and invalidation of queued work still need verification.",
+      "disposition": "ready",
+      "reason": "Planned acceptance checks and reuse candidates require independent review.",
+      "artifacts": [
+        "lib/qbe-intake-consent.cjs",
+        "lib/qbe-intake.cjs",
+        "tests/qbe-intake-server.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "APQA-018 scoped Consent revision"
+        ],
+        "AC2": [
+          "Changed scope invalidates queued jobs; payment not authorization"
+        ]
+      }
+    },
+    "ECJA-001": {
+      "spec_hash": "d5f03b3c325b30f4d4a2035884e20219aec941bac0403a4c3b3e6524f10724c1",
+      "dependency_notes": "Declared prerequisites: QA-0102, QBE-001. Reuse versioned quote limits and exact list validation. Commercial terms remain disabled pending approval.",
+      "disposition": "ready",
+      "reason": "Planned acceptance checks and reuse candidates require independent review.",
+      "artifacts": [
+        "lib/qbe-product-contract.cjs",
+        "lib/qbe-intake.cjs",
+        "tests/qbe-intake-draft.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "ECJA-001 scoped SKU contract"
+        ],
+        "AC2": [
+          "Reject unsupported scope before payment; version price and deliverables; test 30/31 pages and 5/6 products"
+        ]
+      }
+    },
+    "ECJA-002": {
+      "spec_hash": "c89bcacb6367a2f4d1ef7389d9b48371fd08cd4c6aca0a28c7adee1884700e39",
+      "dependency_notes": "Declared prerequisites: QA-0102, UEA-035. Reuse adapter discovery and controlled themes. Independent platform qualification remains separate.",
+      "disposition": "ready",
+      "reason": "Planned acceptance checks and reuse candidates require independent review.",
+      "artifacts": [
+        "lib/competitive-adapters.mjs",
+        "lib/phase-eh-discovery.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "ECJA-002 scoped Platform qualification"
+        ],
+        "AC2": [
+          "Label 100 fixture snapshots per supported adapter; precision >=95%; unknown never silently mapped"
+        ]
+      }
+    },
+    "ECJA-003": {
+      "spec_hash": "2ed6c79acf3c0e22c504b71cb25df1ff195d74646f9c07922598404c49b31f7f",
+      "dependency_notes": "Declared prerequisites: QA-0102, ECJA-001. Local bilingual form previews price and exclusions. Actual purchase and tax approval remain disabled.",
+      "disposition": "ready",
+      "reason": "Planned acceptance checks and reuse candidates require independent review.",
+      "artifacts": [
+        "ui/qbe-intake.html",
+        "tests/qbe-intake-server.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "ECJA-003 scoped Landing page"
+        ],
+        "AC2": [
+          "Test mobile/desktop purchase flow, explicit exclusions, price/tax display and accessible form"
+        ]
+      }
+    },
+    "ECJA-004": {
+      "spec_hash": "5440b4adc4ab7a5f4ed7ffc1f42499cac9ffe927bde2f304069cbfca2f392f73",
+      "dependency_notes": "Declared prerequisites: QA-0102, APQA-002. Reuse signed intake and scoped revisions. External identity trust and invalidation of queued work still need verification.",
+      "disposition": "ready",
+      "reason": "Planned acceptance checks and reuse candidates require independent review.",
+      "artifacts": [
+        "lib/qbe-intake-consent.cjs",
+        "lib/qbe-intake.cjs",
+        "tests/qbe-intake-server.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "ECJA-004 scoped Authority and consent"
+        ],
+        "AC2": [
+          "Reject unverified domain authority, expired consent and out-of-scope origin"
+        ]
+      }
+    },
+    "ECJA-005": {
+      "spec_hash": "fd1040f8d5a4bbffb0abab2699b9204f4afc40044f850a9d3c7c1e09a9580332",
+      "dependency_notes": "Declared prerequisites: QA-0102, APQA-004. Reuse preflight and exception gates. Fixture review does not certify external onboarding.",
+      "disposition": "ready",
+      "reason": "Planned acceptance checks and reuse candidates require independent review.",
+      "artifacts": [
+        "lib/qbe-onboarding.cjs",
+        "lib/phase-eh-service.mjs",
+        "tests/fixture-authorization.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "ECJA-005 scoped Preflight"
+        ],
+        "AC2": [
+          "Simulate blocked site, CAPTCHA, login wall and unsupported platform; no payment invitation"
+        ]
+      }
+    },
+    "ECJA-006": {
+      "spec_hash": "3bcd5505fc837861288e5e5d8e3c0304cba2bb729ba28fc3b5dbf21753412572",
+      "dependency_notes": "Declared prerequisites: QA-0102, QBE-036. Reuse signed fixture events and lifecycle. Real payment and manual reconciliation are not certified.",
+      "disposition": "ready",
+      "reason": "Planned acceptance checks and reuse candidates require independent review.",
+      "artifacts": [
+        "lib/qbe-order-fixture.cjs",
+        "tests/qbe-payment-plan.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "ECJA-006 scoped Order and payment"
+        ],
+        "AC2": [
+          "Duplicate signed webhook creates one order; wrong amount/currency rejected; manual transfer reconciliation"
+        ]
+      }
+    },
+    "ECJA-007": {
+      "spec_hash": "b2ad4c1cf726cf4556eb2318e67f5429f013e85dc36f6a03c5c037f94b7f6efe",
+      "dependency_notes": "Declared prerequisites: QA-0102, UEA-025. Reuse preflight and exception gates. Fixture review does not certify external onboarding.",
+      "disposition": "ready",
+      "reason": "Planned acceptance checks and reuse candidates require independent review.",
+      "artifacts": [
+        "lib/qbe-onboarding.cjs",
+        "lib/phase-eh-service.mjs",
+        "tests/fixture-authorization.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "ECJA-007 scoped Onboarding"
+        ],
+        "AC2": [
+          "Generate existing sites.json/checkoutScope/pricing schema; invalid rule blocks dependent cases"
+        ]
+      }
+    },
+    "ECJA-008": {
+      "spec_hash": "9869f097862889b1d18c6b79b3040e7d81c80df25b0340867313eec96209c412",
+      "dependency_notes": "Declared prerequisites: QA-0102, UEA-031. Reuse adapter discovery and controlled themes. Independent platform qualification remains separate.",
+      "disposition": "ready",
+      "reason": "Planned acceptance checks and reuse candidates require independent review.",
+      "artifacts": [
+        "lib/competitive-adapters.mjs",
+        "lib/phase-eh-discovery.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "ECJA-008 scoped Adapter architecture"
+        ],
+        "AC2": [
+          "Contract tests for Shopify and WooCommerce; no hardcoded selectors shared across unrelated sites"
+        ]
+      }
+    },
+    "QBE-002": {
+      "spec_hash": "f772005070086eaaab8080f8c30098bbe28a0833805c84d8493bca5658881d5a",
+      "dependency_notes": "Declared prerequisites: QA-0102, ECJA-001. Reuse versioned quote limits and exact list validation. Commercial terms remain disabled pending approval.",
+      "disposition": "ready",
+      "reason": "Planned acceptance checks and reuse candidates require independent review.",
+      "artifacts": [
+        "lib/qbe-product-contract.cjs",
+        "lib/qbe-intake.cjs",
+        "tests/qbe-intake-draft.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-002 scoped Define SKU scope, exclusions, delivery promise and refund terms"
+        ],
+        "AC2": [
+          "Schema validation, replay and failure-path test; no external side effects"
+        ]
+      }
+    },
+    "QBE-035": {
+      "spec_hash": "27df12c73f8dcbf03ee2120dbfa8690cc67d9594282d4d3e827522aaa7587a79",
+      "dependency_notes": "Declared prerequisites: QA-0102, QBE-002. Reuse versioned quote limits and exact list validation. Commercial terms remain disabled pending approval.",
+      "disposition": "ready",
+      "reason": "Planned acceptance checks and reuse candidates require independent review.",
+      "artifacts": [
+        "lib/qbe-product-contract.cjs",
+        "lib/qbe-intake.cjs",
+        "tests/qbe-intake-draft.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-035 scoped Quote generation with scope and price version"
+        ],
+        "AC2": [
+          "Operator review of measured output and documented blocked cases"
+        ]
+      }
+    },
+    "QBE-036": {
+      "spec_hash": "9e5f2c7f3461519013bf019a7fac6d5839f6f20b094b6c1bdbc690ca500af998",
+      "dependency_notes": "Declared prerequisites: QA-0102, QBE-035. Reuse signed fixture events and lifecycle. Real payment and manual reconciliation are not certified.",
+      "disposition": "ready",
+      "reason": "Planned acceptance checks and reuse candidates require independent review.",
+      "artifacts": [
+        "lib/qbe-order-fixture.cjs",
+        "tests/qbe-payment-plan.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-036 scoped Order state machine and cancellation/refund policy"
+        ],
+        "AC2": [
+          "Positive fixture plus deliberately failing negative fixture; evidence recorded"
+        ]
+      }
+    },
+    "QBE-037": {
+      "spec_hash": "47f1b7675d72848c1fa3de8f4f29f1f8f505372b62b9ad97d712fb3cf11e6bb7",
+      "dependency_notes": "Declared prerequisites: QA-0102, QBE-036. Reuse signed fixture events and lifecycle. Real payment and manual reconciliation are not certified.",
+      "disposition": "ready",
+      "reason": "Planned acceptance checks and reuse candidates require independent review.",
+      "artifacts": [
+        "lib/qbe-order-fixture.cjs",
+        "tests/qbe-payment-plan.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-037 scoped Hosted payment link adapter with manual bank-transfer fallback"
+        ],
+        "AC2": [
+          "Schema validation, replay and failure-path test; no external side effects"
+        ]
+      }
+    },
+    "QBE-038": {
+      "spec_hash": "7d923dbbdf50646dc7d152beed1a619301eb708cbec256ac5deafcd60a2a9ad1",
+      "dependency_notes": "Declared prerequisites: QA-0102, QBE-037. Reuse signed fixture events and lifecycle. Real payment and manual reconciliation are not certified.",
+      "disposition": "ready",
+      "reason": "Planned acceptance checks and reuse candidates require independent review.",
+      "artifacts": [
+        "lib/qbe-order-fixture.cjs",
+        "tests/qbe-payment-plan.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-038 scoped Signed webhook verification, replay protection and idempotency"
+        ],
+        "AC2": [
+          "Operator review of measured output and documented blocked cases"
+        ]
+      }
+    },
+    "QBE-039": {
+      "spec_hash": "1213c8e1e1dff4bcbfcad482cfedc86e0578b8440910a3c772299a04cd8cb47e",
+      "dependency_notes": "Declared prerequisites: QA-0102, QBE-036. Invoice and tax export require accountant-approved terms and cannot be certified without that approval.",
+      "disposition": "blocked",
+      "reason": "Invoice and tax export require accountant-approved terms and cannot be certified without that approval.",
+      "artifacts": [],
+      "checks": {
+        "AC1": [],
+        "AC2": []
+      }
+    },
+    "QBE-040": {
+      "spec_hash": "f8170cffc264ea91c7d8a2b967ff6f8f359d53c0bff8f94bcc36e38003c0affb",
+      "dependency_notes": "Declared prerequisites: QA-0102, APQA-002. Reuse signed intake and scoped revisions. External identity trust and invalidation of queued work still need verification.",
+      "disposition": "ready",
+      "reason": "Planned acceptance checks and reuse candidates require independent review.",
+      "artifacts": [
+        "lib/qbe-intake-consent.cjs",
+        "lib/qbe-intake.cjs",
+        "tests/qbe-intake-server.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-040 scoped Customer identity and domain authority verification"
+        ],
+        "AC2": [
+          "Positive fixture plus deliberately failing negative fixture; evidence recorded"
+        ]
+      }
+    },
+    "QBE-041": {
+      "spec_hash": "71f2a354664d4cda6d19a6ebb26bf305c0a84699080f1aed05f8c1d6eb2c186a",
+      "dependency_notes": "Declared prerequisites: QA-0102, APQA-003. Reuse signed intake and scoped revisions. External identity trust and invalidation of queued work still need verification.",
+      "disposition": "ready",
+      "reason": "Planned acceptance checks and reuse candidates require independent review.",
+      "artifacts": [
+        "lib/qbe-intake-consent.cjs",
+        "lib/qbe-intake.cjs",
+        "tests/qbe-intake-server.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-041 scoped Scope questionnaire and staging/production permissions"
+        ],
+        "AC2": [
+          "Schema validation, replay and failure-path test; no external side effects"
+        ]
+      }
+    },
+    "QBE-042": {
+      "spec_hash": "041405329bd5cf7d5ef3d6c08edd0901de5e68593484b1e59b7d7af6a012fd98",
+      "dependency_notes": "Declared prerequisites: QA-0102, QBE-041. Reuse preflight and exception gates. Fixture review does not certify external onboarding.",
+      "disposition": "ready",
+      "reason": "Planned acceptance checks and reuse candidates require independent review.",
+      "artifacts": [
+        "lib/qbe-onboarding.cjs",
+        "lib/phase-eh-service.mjs",
+        "tests/fixture-authorization.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-042 scoped Reuse existing new-engagement and preflight scripts"
+        ],
+        "AC2": [
+          "Operator review of measured output and documented blocked cases"
+        ]
+      }
+    },
+    "QBE-043": {
+      "spec_hash": "3c698ca4a9bea14cf8c24c0370d07abe3ffe3e0c9977b48cae4aaf28e35ef8f2",
+      "dependency_notes": "Declared prerequisites: QA-0102, UEA-011. Reuse locator candidates and validation. Test ambiguous targets and held-out calibration separately.",
+      "disposition": "ready",
+      "reason": "Planned acceptance checks and reuse candidates require independent review.",
+      "artifacts": [
+        "lib/qbe-selector-verification.mjs",
+        "lib/competitive-selectors.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-043 scoped Platform adapter selector discovery and confidence gate"
+        ],
+        "AC2": [
+          "Positive fixture plus deliberately failing negative fixture; evidence recorded"
+        ]
+      }
+    },
+    "QBE-044": {
+      "spec_hash": "8652f1923a4c5557ec389499129c47f1e091647a788356ed2b88e7e51de3c437",
+      "dependency_notes": "Declared prerequisites: QA-0102, APQA-017. Use pinned business contracts. Source provenance and explicit merchant approval require separate checks.",
+      "disposition": "ready",
+      "reason": "Planned acceptance checks and reuse candidates require independent review.",
+      "artifacts": [
+        "lib/fixture-business-oracle.mjs",
+        "fixtures/business-oracles.json"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-044 scoped Business rule questionnaire for tax, shipping, coupons and rounding"
+        ],
+        "AC2": [
+          "Schema validation, replay and failure-path test; no external side effects"
+        ]
+      }
+    },
+    "QBE-045": {
+      "spec_hash": "39a86ead6707f7ae38c0c4c71aaa907240a4ea580c355e93fee040c502898a25",
+      "dependency_notes": "Declared prerequisites: QA-0102, QBE-004. Secret references require least privilege and expiry; test rejection without exposing secrets.",
+      "disposition": "ready",
+      "reason": "Planned acceptance checks and reuse candidates require independent review.",
+      "artifacts": [
+        "lib/qbe-private-path.cjs",
+        "lib/qbe-store.cjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-045 scoped Secret references, least privilege and expiry"
+        ],
+        "AC2": [
+          "Operator review of measured output and documented blocked cases"
+        ]
+      }
+    },
+    "QBE-046": {
+      "spec_hash": "89e53b2b542617e82b91bfe4494da3e3d56eea0acb141d8456810a36d6671e89",
+      "dependency_notes": "Declared prerequisites: QA-0102, UEA-023. Use pinned business contracts. Source provenance and explicit merchant approval require separate checks.",
+      "disposition": "ready",
+      "reason": "Planned acceptance checks and reuse candidates require independent review.",
+      "artifacts": [
+        "lib/fixture-business-oracle.mjs",
+        "fixtures/business-oracles.json"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-046 scoped Generate versioned checkoutScope and pricing profiles"
+        ],
+        "AC2": [
+          "Positive fixture plus deliberately failing negative fixture; evidence recorded"
+        ]
+      }
+    },
+    "QBE-047": {
+      "spec_hash": "3b0c8b7b27f96a801c55db848baaf9530435da91ea0c7756de388cad0d5b4eec",
+      "dependency_notes": "Declared prerequisites: QA-0102, UEA-030. Reuse preflight and exception gates. Fixture review does not certify external onboarding.",
+      "disposition": "ready",
+      "reason": "Planned acceptance checks and reuse candidates require independent review.",
+      "artifacts": [
+        "lib/qbe-onboarding.cjs",
+        "lib/phase-eh-service.mjs",
+        "tests/fixture-authorization.test.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "QBE-047 scoped Exception desk for unresolved selectors or missing permissions"
+        ],
+        "AC2": [
+          "Schema validation, replay and failure-path test; no external side effects"
+        ]
+      }
+    },
+    "UEA-004": {
+      "spec_hash": "aeac309065dda97444abdff621b80a4778ebdeb395eab3fa692a54f3100d7445",
+      "dependency_notes": "Declared prerequisites: QA-0102, UEA-003. Reuse bounded discovery. Snapshot provenance, unknown classifications and graph edges need explicit checks.",
+      "disposition": "ready",
+      "reason": "Planned acceptance checks and reuse candidates require independent review.",
+      "artifacts": [
+        "lib/phase-eh-discovery.mjs",
+        "lib/competitive-discovery.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "UEA-004 scoped Snapshot collector"
+        ],
+        "AC2": [
+          "Capture sanitized DOM, accessibility tree and layout; no secrets or unapproved mutations"
+        ]
+      }
+    },
+    "UEA-005": {
+      "spec_hash": "f9b3db0a1993fae9230e8b46e3f38d06e633859456546905b4fd668def381386",
+      "dependency_notes": "Declared prerequisites: QA-0102, UEA-004. Reuse bounded discovery. Snapshot provenance, unknown classifications and graph edges need explicit checks.",
+      "disposition": "ready",
+      "reason": "Planned acceptance checks and reuse candidates require independent review.",
+      "artifacts": [
+        "lib/phase-eh-discovery.mjs",
+        "lib/competitive-discovery.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "UEA-005 scoped Fingerprint classifier"
+        ],
+        "AC2": [
+          "Mixed and spoofed platform fixtures; unknown instead of forced classification"
+        ]
+      }
+    },
+    "UEA-006": {
+      "spec_hash": "733442eecf6c4bb88cf3832ae5d1850a192b7f629b514c93db053e6227267af9",
+      "dependency_notes": "Declared prerequisites: QA-0102, UEA-004. Reuse locale and semantic candidates. Check multilingual labels, decimal separators and action distinctions.",
+      "disposition": "ready",
+      "reason": "Planned acceptance checks and reuse candidates require independent review.",
+      "artifacts": [
+        "lib/competitive-localization.mjs",
+        "lib/competitive-selectors.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "UEA-006 scoped Locale engine"
+        ],
+        "AC2": [
+          "Greek Italian English French German labels, decimal separators, RTL fallback"
+        ]
+      }
+    },
+    "UEA-007": {
+      "spec_hash": "2d635f1134fe9e2d5786b9ee6c3d44fd19749a19fffd5ef4606d34a2aa781966",
+      "dependency_notes": "Declared prerequisites: QA-0102, UEA-006. Reuse locale and semantic candidates. Check multilingual labels, decimal separators and action distinctions.",
+      "disposition": "ready",
+      "reason": "Planned acceptance checks and reuse candidates require independent review.",
+      "artifacts": [
+        "lib/competitive-localization.mjs",
+        "lib/competitive-selectors.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "UEA-007 scoped Semantic vocabulary"
+        ],
+        "AC2": [
+          "Role candidates from labels, structured data and context; distinguish buy-now from add-to-cart"
+        ]
+      }
+    },
+    "UEA-008": {
+      "spec_hash": "758fc2d3527dc77c8539242f99094755b72a9be0f2a53235712a96687142d484",
+      "dependency_notes": "Declared prerequisites: QA-0102, UEA-007. Reuse bounded discovery. Snapshot provenance, unknown classifications and graph edges need explicit checks.",
+      "disposition": "ready",
+      "reason": "Planned acceptance checks and reuse candidates require independent review.",
+      "artifacts": [
+        "lib/phase-eh-discovery.mjs",
+        "lib/competitive-discovery.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "UEA-008 scoped Page classifier"
+        ],
+        "AC2": [
+          "Home/category/product/cart/checkout/error/login states; unknown for ambiguous pages"
+        ]
+      }
+    },
+    "UEA-009": {
+      "spec_hash": "ccd461019bdf92d16fdc40accd89f75390cc336ab56cb83fc7a164b29f02656b",
+      "dependency_notes": "Declared prerequisites: QA-0102, UEA-008. Reuse bounded discovery. Snapshot provenance, unknown classifications and graph edges need explicit checks.",
+      "disposition": "ready",
+      "reason": "Planned acceptance checks and reuse candidates require independent review.",
+      "artifacts": [
+        "lib/phase-eh-discovery.mjs",
+        "lib/competitive-discovery.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "UEA-009 scoped Product identity"
+        ],
+        "AC2": [
+          "Link SKU/variant/offer observations with provenance; no guessed SKU"
+        ]
+      }
+    },
+    "UEA-010": {
+      "spec_hash": "0a53274663d934f41d1c08f27d1d2532c71184136a1d4851e8d4443bc26f11bd",
+      "dependency_notes": "Declared prerequisites: QA-0102, UEA-009. Reuse bounded discovery. Snapshot provenance, unknown classifications and graph edges need explicit checks.",
+      "disposition": "ready",
+      "reason": "Planned acceptance checks and reuse candidates require independent review.",
+      "artifacts": [
+        "lib/phase-eh-discovery.mjs",
+        "lib/competitive-discovery.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "UEA-010 scoped Knowledge graph"
+        ],
+        "AC2": [
+          "Deduplicate state nodes; preserve edges, scope and evidence"
+        ]
+      }
+    },
+    "UEA-011": {
+      "spec_hash": "67be5a1b4a56f805cb64e4074d5cc820ac12c46e365d02ffd6a04b4a822350c5",
+      "dependency_notes": "Declared prerequisites: QA-0102, UEA-007. Reuse locator candidates and validation. Test ambiguous targets and held-out calibration separately.",
+      "disposition": "ready",
+      "reason": "Planned acceptance checks and reuse candidates require independent review.",
+      "artifacts": [
+        "lib/qbe-selector-verification.mjs",
+        "lib/competitive-selectors.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "UEA-011 scoped Locator generator"
+        ],
+        "AC2": [
+          "Role/name, label, stable attributes, scoped CSS; no broad submit fallback"
+        ]
+      }
+    },
+    "UEA-012": {
+      "spec_hash": "e2d10ecd2688a8c9692fa728133047afabdac03881c7ca836ca85879e6a81f22",
+      "dependency_notes": "Declared prerequisites: QA-0102, UEA-011. Reuse locator candidates and validation. Test ambiguous targets and held-out calibration separately.",
+      "disposition": "ready",
+      "reason": "Planned acceptance checks and reuse candidates require independent review.",
+      "artifacts": [
+        "lib/qbe-selector-verification.mjs",
+        "lib/competitive-selectors.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "UEA-012 scoped Locator verifier"
+        ],
+        "AC2": [
+          "Uniqueness, visibility, enabled, hit-test and expected context; reject decoys"
+        ]
+      }
+    },
+    "UEA-013": {
+      "spec_hash": "b2aab42e147e7bf3101402c60d9c7e7b9ef41abf81372d2b940eb5fb28b73209",
+      "dependency_notes": "Declared prerequisites: QA-0102, UEA-012. Reuse locator candidates and validation. Test ambiguous targets and held-out calibration separately.",
+      "disposition": "ready",
+      "reason": "Planned acceptance checks and reuse candidates require independent review.",
+      "artifacts": [
+        "lib/qbe-selector-verification.mjs",
+        "lib/competitive-selectors.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "UEA-013 scoped Confidence calibration"
+        ],
+        "AC2": [
+          "Held-out store families; report precision and abstention separately"
+        ]
+      }
+    },
+    "UEA-018": {
+      "spec_hash": "2fca2fc3d8648decb9752519c43b4e9e0359b862885677ef5dec115159c306b9",
+      "dependency_notes": "Declared prerequisites: QA-0102, UEA-002. Use pinned business contracts. Source provenance and explicit merchant approval require separate checks.",
+      "disposition": "ready",
+      "reason": "Planned acceptance checks and reuse candidates require independent review.",
+      "artifacts": [
+        "lib/fixture-business-oracle.mjs",
+        "fixtures/business-oracles.json"
+      ],
+      "checks": {
+        "AC1": [
+          "UEA-018 scoped Rule registry"
+        ],
+        "AC2": [
+          "Approved rule provenance and version; contradictory or missing rules blocked"
+        ]
+      }
+    },
+    "UEA-023": {
+      "spec_hash": "33c758acf3fbea1ec84ebfbe74e6e7d60957abe06796390811a1107efaa4e277",
+      "dependency_notes": "Declared prerequisites: QA-0102, UEA-021. Reuse configuration projection and review gates. Activation requires atomic approval and rollback.",
+      "disposition": "ready",
+      "reason": "Planned acceptance checks and reuse candidates require independent review.",
+      "artifacts": [
+        "lib/competitive-handoff.mjs",
+        "lib/competitive-exception-desk.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "UEA-023 scoped Config projection"
+        ],
+        "AC2": [
+          "Generate sites.json/checkoutScope/pricing draft; schema and revision validation"
+        ]
+      }
+    },
+    "UEA-024": {
+      "spec_hash": "5cb3a97bf9c660be75ea2a50be2f8ab1b79b9b50d96dcf93ac2dd344d5f1a2bf",
+      "dependency_notes": "Declared prerequisites: QA-0102, UEA-023. Reuse configuration projection and review gates. Activation requires atomic approval and rollback.",
+      "disposition": "ready",
+      "reason": "Planned acceptance checks and reuse candidates require independent review.",
+      "artifacts": [
+        "lib/competitive-handoff.mjs",
+        "lib/competitive-exception-desk.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "UEA-024 scoped Preflight integration"
+        ],
+        "AC2": [
+          "Offline checks before any network; production remains blocked"
+        ]
+      }
+    },
+    "UEA-025": {
+      "spec_hash": "75ddcff3fe544c6cbdc18afe211061657168d845021611f24389a04c2a7eea5a",
+      "dependency_notes": "Declared prerequisites: QA-0102, UEA-024. Reuse configuration projection and review gates. Activation requires atomic approval and rollback.",
+      "disposition": "ready",
+      "reason": "Planned acceptance checks and reuse candidates require independent review.",
+      "artifacts": [
+        "lib/competitive-handoff.mjs",
+        "lib/competitive-exception-desk.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "UEA-025 scoped Atomic activation"
+        ],
+        "AC2": [
+          "Private candidate config, diff, approval, lock, rollback; never overwrite approved revision"
+        ]
+      }
+    },
+    "UEA-030": {
+      "spec_hash": "532c803ddf850eb9ebc16e49dbb66d955b3678d53ed54d5e124c7b16d20be7ad",
+      "dependency_notes": "Declared prerequisites: QA-0102, UEA-021. Reuse configuration projection and review gates. Activation requires atomic approval and rollback.",
+      "disposition": "ready",
+      "reason": "Planned acceptance checks and reuse candidates require independent review.",
+      "artifacts": [
+        "lib/competitive-handoff.mjs",
+        "lib/competitive-exception-desk.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "UEA-030 scoped Exception desk"
+        ],
+        "AC2": [
+          "Group missing facts, ask minimal merchant question; no selector editing for routine cases"
+        ]
+      }
+    },
+    "UEA-031": {
+      "spec_hash": "b75a0459cb803000a303fbe3b0b7954b63fa900143bf8d9918223b74a6be41a7",
+      "dependency_notes": "Declared prerequisites: QA-0102, UEA-012. Reuse adapter discovery and controlled themes. Independent platform qualification remains separate.",
+      "disposition": "ready",
+      "reason": "Planned acceptance checks and reuse candidates require independent review.",
+      "artifacts": [
+        "lib/competitive-adapters.mjs",
+        "lib/phase-eh-discovery.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "UEA-031 scoped Adapter Shopify"
+        ],
+        "AC2": [
+          "Theme and cart drawer variations; hosted checkout blocked unless authorized"
+        ]
+      }
+    },
+    "UEA-032": {
+      "spec_hash": "d87983dbf2f6e6ede5f77d7f12fdb47853afcb8b1dd000640961be8fc64257f7",
+      "dependency_notes": "Declared prerequisites: QA-0102, UEA-012. Reuse adapter discovery and controlled themes. Independent platform qualification remains separate.",
+      "disposition": "ready",
+      "reason": "Planned acceptance checks and reuse candidates require independent review.",
+      "artifacts": [
+        "lib/competitive-adapters.mjs",
+        "lib/phase-eh-discovery.mjs"
+      ],
+      "checks": {
+        "AC1": [
+          "UEA-032 scoped Adapter WooCommerce"
+        ],
+        "AC2": [
+          "Classic and block checkout variations; plugin conflicts and AJAX"
+        ]
+      }
+    }
+  }
+}

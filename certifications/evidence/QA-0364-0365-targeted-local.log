@@ -1,0 +1,35 @@
+✔ client audit and hygiene use the reserved scope and stop before additional requests (2307.487572ms)
+✔ dashboard rejects shared and Git storage before creating client records (16.073568ms)
+✔ dashboard never renders legacy incomplete or public client reports (1261.646343ms)
+✔ report archives are private, exclusive and retain the original bytes (15.899266ms)
+✔ archive refuses shared directories, symlink destinations, invalid IDs and private values (1.803765ms)
+✔ a different declared build and identical scoped check are required to close (3.962185ms)
+✔ unscoped historical failures and duplicate check IDs cannot establish a fix (0.838974ms)
+✔ skipped runs retain the original failure and all failing builds (3.296983ms)
+✔ a different tenant never inherits a prior register (0.189535ms)
+✔ legacy incomplete registers cannot be upgraded by assuming the latest build (0.351018ms)
+✔ bounded failure history cannot silently discard a failing build (0.366722ms)
+✔ release decisions require a consistent scoped retest and reject reopened findings (4.939376ms)
+✔ interrupted and concurrent reports preserve prior data and block stale display (350.933584ms)
+✔ private report directories reject symlinks and untrusted scopes (4.298918ms)
+✔ late publication is rejected and interrupted replacement retains a private recovery copy (223.632938ms)
+✔ private records admit one concurrent writer and preserve existing bytes (469.149922ms)
+✔ private record publication refuses symlink destinations (1.175069ms)
+✔ safe URL identities survive repeated privacy scrubbing (13.786074ms)
+✔ unscoped dashboard refuses output before reading results (286.784201ms)
+✔ dashboard rejects foreign sites, remote synthetic scopes and Git worktrees (650.27373ms)
+✔ scoped dashboard writes private files and refuses symlinked history (329.923711ms)
+✔ hub confines drafts, reports and previews to private storage (3840.637708ms)
+✔ client archives reject unknown fields at every supported nesting level (18.634874ms)
+✔ client publication rejects unknown fields before replacing a prior report (83.835216ms)
+✔ private dashboard rejects unknown fields in a completed stored report (23.433147ms)
+✔ live screen separates failures and skipped steps and clears stale data (33.728997ms)
+✔ late polling cannot overwrite a newer stop result (1.823586ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4272.584827

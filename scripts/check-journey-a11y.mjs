@@ -1,14 +1,14 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createServer } from 'node:http';
-import path from 'node:path';
+import path from 'node:path'; import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
 
 // Αποδεικτικό για ΤΒ-011 (προσβασιμότητα διαδρομών) και ΤΒ-012 (διάμεσος μετρήσεων απόδοσης):
 // τρέχει τα τεστ σε τοπικό κατάστημα με ελεγχόμενες βλάβες και ελέγχει ότι πιάνονται (και μόνο αυτές).
 const root = fileURLToPath(new URL('../', import.meta.url));
-const dir = fs.mkdtempSync(path.join(root, '.qa-fixture-'));
+const dir=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'.qa-fixture-')); fs.symlinkSync(path.join(root,'node_modules'),path.join(dir,'node_modules'),'dir');
 const mode = { overlay: false, trap: false, noring: false, unlabeled: false, lostfocus: false, delayFirst: 0, delayAll: 0, delayProduct: 0 };
 let homeHits = 0;
 
@@ -20,7 +20,7 @@ const server = createServer((req, res) => {
   const p = new URL(req.url, 'http://x').pathname;
   const respond = html => {
     const send = () => { res.setHeader('content-type', 'text/html; charset=utf-8'); res.end(html); };
-    let wait = p === '/product/1' ? Math.max(mode.delayAll,mode.delayProduct) : mode.delayAll;
+    let wait = p === '/product/1' ? Math.max(mode.delayAll,mode.delayProduct) : mode.delayAll; if (p === '/checkout' && mode.trap) wait = Math.max(wait, 150);
     if (p === '/' && ++homeHits === 1) wait = Math.max(wait, mode.delayFirst);
     wait ? setTimeout(send, wait) : send();
   };

@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0342",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Protect Phase E–H certification output",
+  "outcome": "Require private exclusive directories and reject sensitive test logs before persistence.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Require private directories outside the worktree.",
+    "Validate TAP, stderr and receipt values before writing.",
+    "Exercise sensitive output and symlink rejection."
+  ],
+  "scope": {
+    "include": [
+      "Local PDF visual and test certification output boundaries."
+    ],
+    "exclude": [
+      "Main, paid services, publication, live customer execution and independent checkpoint certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "lib/phase-eh-gates.mjs",
+      "purpose": "Existing output boundary."
+    }
+  ],
+  "outputs": [
+    "lib/phase-eh-gates.mjs",
+    "scripts/phase-eh-certify.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Required behavior has executable regression coverage.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/phase-gate-output-boundary.test.mjs",
+        "text": "cannot persist raw logs"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Required behavior has executable regression coverage.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/phase-eh-gates.mjs",
+        "text": "CERTIFICATION_DIRECTORY_NOT_EMPTY"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798361167,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798361167,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798361168,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

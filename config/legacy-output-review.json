@@ -1,0 +1,1177 @@
+{
+  "version": 1,
+  "routes": [
+    {
+      "id": "OUT-001",
+      "path": "dashboard.mjs",
+      "sha256": "9d6b739e5c74b5dedd8435a989b81a42a827e9771fbc6fd5e73554edf77e421f",
+      "status": "bounded",
+      "behavior": "Synthetic dashboard scope and rendering identity.",
+      "remaining": "Other report inputs and egress remain unreviewed.",
+      "test": {
+        "path": "tests/dashboard-fixture-identities.test.mjs",
+        "sha256": "b9a05ab2de70f76458198197b85657933fc07815dde8cb53b7f7036d7b4203f2",
+        "name": "fixture scopes authorize rendering without changing finding identities",
+        "witness": "dashboard.mjs"
+      }
+    },
+    {
+      "id": "OUT-002",
+      "path": "dashboard/report-evidence.mjs",
+      "sha256": "a6ae4a218e22b03bae7a7d81e8952177edc5132d9cbe1c07d5ed62bbf894fe3d",
+      "status": "bounded",
+      "behavior": "Archive destination, identity, supported summary fields and privacy refusal.",
+      "remaining": "Other callers, unstructured text, image contents and report output need independent review.",
+      "test": {
+        "path": "tests/dashboard-report-archive.test.mjs",
+        "sha256": "8f755f3938c16ffd055f606350f10cf83521fee27a98a0bf1fc14ba4dc1a3836",
+        "name": "archive refuses shared directories, symlink destinations, invalid IDs and private values",
+        "witness": "archiveRun"
+      }
+    },
+    {
+      "id": "OUT-003",
+      "path": "dashboard/server.mjs",
+      "sha256": "e2b7059e691c8f311bb87a9868886ab774280ce30a214aad83af554c2ac5f4dc",
+      "status": "bounded",
+      "behavior": "Private onboarding and handoff routes. Command streams expose lifecycle status only.",
+      "remaining": "Other server routes and browser output require separate review.",
+      "test": {
+        "path": "tests/dashboard-private-routes.test.mjs",
+        "sha256": "a052fe0af3083e5a1222cb5122fcabc3699685102d3b2821d2dd64236719b5f5",
+        "name": "private onboarding and handoff routes accept valid scoped drafts only",
+        "witness": "dashboard/server.mjs"
+      }
+    },
+    {
+      "id": "OUT-004",
+      "path": "lib/client-scheduler.cjs",
+      "sha256": "c0b431beae6c4be1ce87e5c6a4dff3f9b5799aba89a1d3a56d5235d17d8af536",
+      "status": "denied",
+      "behavior": "Unsafe legacy file lock is disabled.",
+      "remaining": "Transactional scheduler execution is tested separately.",
+      "test": {
+        "path": "tests/legacy-client-lock-denial.test.mjs",
+        "sha256": "0be91a333acb3c3c2aa52e31fa82ba50c022041d57154f5a0650bb5f61b0941e",
+        "name": "legacy client locks cannot create or remove files",
+        "witness": "client-scheduler.cjs"
+      }
+    },
+    {
+      "id": "OUT-005",
+      "path": "lib/competitive-exploratory-evidence.mjs",
+      "sha256": "0ef0d49eed8cc5b7370fea6e17f0fc8bfe80eda9639add6eadcd9bbc576b45b3",
+      "status": "bounded",
+      "behavior": "Scoped exploratory screenshot storage and reads.",
+      "remaining": "Unmarked pixel content remains subject to review.",
+      "test": {
+        "path": "tests/competitive-private-boundary.test.mjs",
+        "sha256": "6b19c6e31f8b8372128d2bf3430718b2939cf2ccd6d84baf1e9d1ebcdeff6bfa",
+        "name": "exploratory records and image bytes remain bound to tenant, order and run",
+        "witness": "competitive-exploratory-evidence.mjs"
+      }
+    },
+    {
+      "id": "OUT-006",
+      "path": "lib/competitive-exploratory-store.mjs",
+      "sha256": "bff284ccedc7f02f86ef6fa8dff589bb559e9609ae9cc9ebb3f04b4f78eda4a3",
+      "status": "bounded",
+      "behavior": "Scoped exploratory record storage and reads.",
+      "remaining": "Other record shapes require review.",
+      "test": {
+        "path": "tests/competitive-private-boundary.test.mjs",
+        "sha256": "6b19c6e31f8b8372128d2bf3430718b2939cf2ccd6d84baf1e9d1ebcdeff6bfa",
+        "name": "exploratory records and image bytes remain bound to tenant, order and run",
+        "witness": "competitive-exploratory-store.mjs"
+      }
+    },
+    {
+      "id": "OUT-007",
+      "path": "lib/competitive-onboarding-store.mjs",
+      "sha256": "8132dc247e75e747b53fefd6011b949b1ded4b43c2546181aa46ce4d95cd0376",
+      "status": "bounded",
+      "behavior": "Onboarding records and review decisions.",
+      "remaining": "Other onboarding entrypoints require review.",
+      "test": {
+        "path": "tests/competitive-private-boundary.test.mjs",
+        "sha256": "6b19c6e31f8b8372128d2bf3430718b2939cf2ccd6d84baf1e9d1ebcdeff6bfa",
+        "name": "onboarding persists projected observations and independently rechecks reviews and decisions",
+        "witness": "competitive-onboarding-store.mjs"
+      }
+    },
+    {
+      "id": "OUT-008",
+      "path": "lib/phase-eh-export-audit.mjs",
+      "sha256": "e8110fd9bf3191ccd2d78e68de1fb53d9bc2c295ca2b4d372e9cbbc89b3a8188",
+      "status": "bounded",
+      "behavior": "Inventory changes and closed public metadata.",
+      "remaining": "Static inventory does not establish output safety.",
+      "test": {
+        "path": "tests/phase-eh.test.mjs",
+        "sha256": "accb798dc33775eb6f1aa21cf2c87f5dfd24e46792899de322507fad8a99ad6b",
+        "name": "E-04 legacy export inventory detects changes and public schema rejects extra fields",
+        "witness": "phase-eh-export-audit.mjs"
+      }
+    },
+    {
+      "id": "OUT-009",
+      "path": "lib/phase-eh-gates.mjs",
+      "sha256": "18c7dbe7c901b6ea8d3bbde1add2a0e5968e4bcb0328971c25c72c35497cbd2b",
+      "status": "bounded",
+      "behavior": "Private gate output rejects sensitive logs.",
+      "remaining": "Full browser certification needs independent CI.",
+      "test": {
+        "path": "tests/phase-gate-output-boundary.test.mjs",
+        "sha256": "b474cfbcbb062cf3a0b6ede587cbbe6596c706d10199c7d667e08f02a33f6b4a",
+        "name": "a successful test that prints private data cannot persist raw logs",
+        "witness": "phase-eh-gates.mjs"
+      }
+    },
+    {
+      "id": "OUT-010",
+      "path": "lib/phase-eh-service.mjs",
+      "sha256": "6476f1a3e3d2d683bf2c401b779168b8f259828ca0681f11f6c356e44ce8538e",
+      "status": "bounded",
+      "behavior": "Fixture execution binds approval and reservation policy. The order quote derives from the accepted intake.",
+      "remaining": "Other service paths require independent review.",
+      "test": {
+        "path": "tests/fixture-policy-binding.test.mjs",
+        "sha256": "903bf1a7c6ffffe45204792d485551877478f6f6ca14196ab7dc29ddb33368c8",
+        "name": "fixture approval binds the database scope target and exact reservation policy",
+        "witness": "phase-eh-service.mjs"
+      }
+    },
+    {
+      "id": "OUT-011",
+      "path": "lib/phase-eh-visual.mjs",
+      "sha256": "81cb81c78a3993c9f4d8ee43c04b36f710c7a7c1ffeb0b43fd008bf76f724a75",
+      "status": "bounded",
+      "behavior": "Visual output destination refusal.",
+      "remaining": "Embedded image content requires separate trusted provenance.",
+      "test": {
+        "path": "tests/pdf-visual-boundary.test.mjs",
+        "sha256": "5d9bf041ce6ba822732b7f1a8d3cda6a402c9de09438d961c015cec03c6c5761",
+        "name": "visual output cannot target a shared directory or replace existing files",
+        "witness": "phase-eh-visual.mjs"
+      }
+    },
+    {
+      "id": "OUT-012",
+      "path": "lib/qbe-private-evidence.cjs",
+      "sha256": "b4c9a9714c8a1d084345835bf3774cedddb7fe337771fe5816981dc2865bfbca",
+      "status": "bounded",
+      "behavior": "Signed private screenshot scope and byte checks.",
+      "remaining": "Production signer provisioning and arbitrary pixel content remain unverified.",
+      "test": {
+        "path": "tests/private-screenshot-provenance.test.mjs",
+        "sha256": "f7bd284f01d2f3c123f61064dc416d23d5e47dc9a5321bbffcfbf2b00fb331a5",
+        "name": "private screenshot bytes and scope verify across a recorder restart",
+        "witness": "qbe-private-evidence.cjs"
+      }
+    },
+    {
+      "id": "OUT-013",
+      "path": "report-pdf.mjs",
+      "sha256": "7503b03b727d1e8c738cddcf65c97c19364d1d153ab7a7d825676d50cf22b766",
+      "status": "bounded",
+      "behavior": "Rendered PDF admission and privacy rejection.",
+      "remaining": "Other PDF render paths require review.",
+      "test": {
+        "path": "tests/private-report-pdf.test.mjs",
+        "sha256": "f746ac118b8475bd37766a93d77293dc95be1df7c88777c7911c32895315efb8",
+        "name": "PDF renderer uses admitted bytes and blocks network requests",
+        "witness": "report-pdf.mjs"
+      }
+    },
+    {
+      "id": "OUT-014",
+      "path": "scripts/build-client-handoff.mjs",
+      "sha256": "3ff7bd33196d27b0372d49b51cef2b3b4efa8519305089fd489f36c6dc0209ff",
+      "status": "bounded",
+      "behavior": "Handoff input and destination refusal.",
+      "remaining": "Other handoff content needs review.",
+      "test": {
+        "path": "tests/legacy-output-direct-coverage.test.mjs",
+        "sha256": "129109ae40c5f6e980e2a7dedf037bdc5082e855e8d2fbdbc64ed913769de220",
+        "name": "direct private handoff and evidence retain the reviewed source",
+        "witness": "build-client-handoff.mjs"
+      }
+    },
+    {
+      "id": "OUT-015",
+      "path": "scripts/build-evidence-report.mjs",
+      "sha256": "2dd3ec14bfb1fac0314841600dd6d3d17b58c04fffdb1bf2b262dffce64fb064",
+      "status": "bounded",
+      "behavior": "Evidence report uses private scoped inputs.",
+      "remaining": "Other report content needs review.",
+      "test": {
+        "path": "tests/legacy-output-direct-coverage.test.mjs",
+        "sha256": "129109ae40c5f6e980e2a7dedf037bdc5082e855e8d2fbdbc64ed913769de220",
+        "name": "direct private handoff and evidence retain the reviewed source",
+        "witness": "build-evidence-report.mjs"
+      }
+    },
+    {
+      "id": "OUT-016",
+      "path": "scripts/check-checkout.mjs",
+      "sha256": "772446075ee77dac79434b15c63c7e9b4819aa64e1749b1629aa8d25694bdbbd",
+      "status": "bounded",
+      "behavior": "Synthetic checkout and PDF isolation.",
+      "remaining": "Real client checkout and delivery remain unverified.",
+      "test": {
+        "path": "tests/legacy-browser-fixture-commands.test.mjs",
+        "sha256": "3f6df6e2e7f1fc33c449e5ee146a702897bbdf728e51ad7f18719652f28a37df",
+        "name": "checkout fixture checks isolated reports",
+        "witness": "check-checkout.mjs"
+      }
+    },
+    {
+      "id": "OUT-017",
+      "path": "scripts/check-delivery.mjs",
+      "sha256": "db5d88e0f0efd82b6ad7aaa960f27e1a19b184d136abd6f16694c40fdc91c5b1",
+      "status": "bounded",
+      "behavior": "Synthetic PDF interruption and recovery checks.",
+      "remaining": "Production delivery requires separate approval.",
+      "test": {
+        "path": "tests/legacy-browser-fixture-commands.test.mjs",
+        "sha256": "3f6df6e2e7f1fc33c449e5ee146a702897bbdf728e51ad7f18719652f28a37df",
+        "name": "delivery fixture checks recovery and private PDF output",
+        "witness": "check-delivery.mjs"
+      }
+    },
+    {
+      "id": "OUT-018",
+      "path": "scripts/check-engagement.mjs",
+      "sha256": "7af669da4eb752fdb928a96baacda2bbcaf0750af19e7a1f481aeda8d4fa4497",
+      "status": "bounded",
+      "behavior": "Synthetic engagement and preflight scope validation.",
+      "remaining": "Other operator inputs remain unreviewed.",
+      "test": {
+        "path": "tests/legacy-fixture-commands.test.mjs",
+        "sha256": "8cec086c2b09073ea76e2782e53cc59857731e77e98e1ab0da807dc6dabd90f3",
+        "name": "engagement checks reject unsafe scope",
+        "witness": "check-engagement.mjs"
+      }
+    },
+    {
+      "id": "OUT-019",
+      "path": "scripts/check-extra.mjs",
+      "sha256": "256bac136030c6cb13921de30e72abdec30df678ad36f9f99193b5b6c955ae22",
+      "status": "bounded",
+      "behavior": "Synthetic clean and faulty site checks.",
+      "remaining": "Other site configurations remain unverified.",
+      "test": {
+        "path": "tests/legacy-browser-fixture-commands.test.mjs",
+        "sha256": "3f6df6e2e7f1fc33c449e5ee146a702897bbdf728e51ad7f18719652f28a37df",
+        "name": "extra fixture checks detect defects without false findings",
+        "witness": "check-extra.mjs"
+      }
+    },
+    {
+      "id": "OUT-020",
+      "path": "scripts/check-history.mjs",
+      "sha256": "faa304dda893ce9bfe431d2baa756a92a74475cbb2eeff1767d59ed97e43e29b",
+      "status": "bounded",
+      "behavior": "Synthetic history identity and isolation checks.",
+      "remaining": "Production histories remain unverified.",
+      "test": {
+        "path": "tests/legacy-fixture-commands.test.mjs",
+        "sha256": "8cec086c2b09073ea76e2782e53cc59857731e77e98e1ab0da807dc6dabd90f3",
+        "name": "history checks preserve identities and isolation",
+        "witness": "check-history.mjs"
+      }
+    },
+    {
+      "id": "OUT-021",
+      "path": "scripts/check-hub.mjs",
+      "sha256": "0bca29cbd1c2daae1d5ce08fd6e20079a7a13ab508c83213bc866acbbb011981",
+      "status": "bounded",
+      "behavior": "Private hub command and retest fixture checks.",
+      "remaining": "Production authentication remains unverified.",
+      "test": {
+        "path": "tests/legacy-fixture-commands.test.mjs",
+        "sha256": "8cec086c2b09073ea76e2782e53cc59857731e77e98e1ab0da807dc6dabd90f3",
+        "name": "hub checks private commands",
+        "witness": "check-hub.mjs"
+      }
+    },
+    {
+      "id": "OUT-022",
+      "path": "scripts/check-journey-a11y.mjs",
+      "sha256": "29d6519ff231de3c048d5532a262903de9492f13c1380ed123ed83c19fc6a58b",
+      "status": "bounded",
+      "behavior": "Synthetic journey accessibility and performance checks.",
+      "remaining": "Actual client measurements remain unverified.",
+      "test": {
+        "path": "tests/legacy-browser-fixture-commands.test.mjs",
+        "sha256": "3f6df6e2e7f1fc33c449e5ee146a702897bbdf728e51ad7f18719652f28a37df",
+        "name": "journey fixture checks accessibility and performance",
+        "witness": "check-journey-a11y.mjs"
+      }
+    },
+    {
+      "id": "OUT-023",
+      "path": "scripts/check-launch-onboarding.mjs",
+      "sha256": "487248c9cc00b88245cdf88a2341635c4e79862209e1934d0c66bba75d853ce1",
+      "status": "bounded",
+      "behavior": "Synthetic onboarding consent and scope checks.",
+      "remaining": "External onboarding remains unverified.",
+      "test": {
+        "path": "tests/legacy-fixture-commands.test.mjs",
+        "sha256": "8cec086c2b09073ea76e2782e53cc59857731e77e98e1ab0da807dc6dabd90f3",
+        "name": "launch onboarding rejects incomplete consent",
+        "witness": "check-launch-onboarding.mjs"
+      }
+    },
+    {
+      "id": "OUT-024",
+      "path": "scripts/check-ops.mjs",
+      "sha256": "74091b4e01d6df91f109240df167332f4c1d21ac7ef7d099e53b8fb90628cfb0",
+      "status": "bounded",
+      "behavior": "Local operations and output guard checks.",
+      "remaining": "Live and paid gates remain separately authorized.",
+      "test": {
+        "path": "tests/legacy-fixture-commands.test.mjs",
+        "sha256": "8cec086c2b09073ea76e2782e53cc59857731e77e98e1ab0da807dc6dabd90f3",
+        "name": "operations checks validate local gates",
+        "witness": "check-ops.mjs"
+      }
+    },
+    {
+      "id": "OUT-025",
+      "path": "scripts/check-p0-browser.mjs",
+      "sha256": "3250f338fdceb1fc36b55e25ad3d46b8b7d5abc4377d54a54b6903b027cf880c",
+      "status": "bounded",
+      "behavior": "Synthetic browser visual change and PDF checks.",
+      "remaining": "Trusted client visual provenance remains separate.",
+      "test": {
+        "path": "tests/legacy-browser-fixture-commands.test.mjs",
+        "sha256": "3f6df6e2e7f1fc33c449e5ee146a702897bbdf728e51ad7f18719652f28a37df",
+        "name": "P0 browser fixture checks visual changes",
+        "witness": "check-p0-browser.mjs"
+      }
+    },
+    {
+      "id": "OUT-026",
+      "path": "scripts/check-pages-fixture.mjs",
+      "sha256": "0da4dfdc8a2d6c2182349a2a1d0c82f97bef93ced141067704609aa7677e4a01",
+      "status": "bounded",
+      "behavior": "Synthetic page checks and report export.",
+      "remaining": "Other report inputs remain unreviewed.",
+      "test": {
+        "path": "tests/legacy-browser-fixture-commands.test.mjs",
+        "sha256": "3f6df6e2e7f1fc33c449e5ee146a702897bbdf728e51ad7f18719652f28a37df",
+        "name": "pages fixture checks clean and faulty reports",
+        "witness": "check-pages-fixture.mjs"
+      }
+    },
+    {
+      "id": "OUT-027",
+      "path": "scripts/check-pilot-run.mjs",
+      "sha256": "b245736d1109477ce9f8bc45b626184d8a544b32fbe88cf76156e5a1d29a0acb",
+      "status": "bounded",
+      "behavior": "Synthetic pilot listing and artifact isolation.",
+      "remaining": "Live pilot execution remains disabled.",
+      "test": {
+        "path": "tests/legacy-fixture-commands.test.mjs",
+        "sha256": "8cec086c2b09073ea76e2782e53cc59857731e77e98e1ab0da807dc6dabd90f3",
+        "name": "pilot checks isolate generated artifacts",
+        "witness": "check-pilot-run.mjs"
+      }
+    },
+    {
+      "id": "OUT-028",
+      "path": "scripts/check-premium-pdf.mjs",
+      "sha256": "ea0393c7d755bf0ba1f196ec0da2a4611ed5acb77fb450d57746bd1c1bb9dff2",
+      "status": "bounded",
+      "behavior": "Premium visual output destination refusal.",
+      "remaining": "Full successful rendering is exercised in browser CI.",
+      "test": {
+        "path": "tests/pdf-visual-boundary.test.mjs",
+        "sha256": "5d9bf041ce6ba822732b7f1a8d3cda6a402c9de09438d961c015cec03c6c5761",
+        "name": "visual output cannot target a shared directory or replace existing files",
+        "witness": "check-premium-pdf.mjs"
+      }
+    },
+    {
+      "id": "OUT-029",
+      "path": "scripts/check-pricing.mjs",
+      "sha256": "3cfb23867c81d3f1471084e2f6a0a3ee96ad9ed09ff23a4aaeb2e56039e71ba4",
+      "status": "bounded",
+      "behavior": "Synthetic pricing and PDF reconciliation.",
+      "remaining": "Actual merchant pricing rules remain unverified.",
+      "test": {
+        "path": "tests/legacy-browser-fixture-commands.test.mjs",
+        "sha256": "3f6df6e2e7f1fc33c449e5ee146a702897bbdf728e51ad7f18719652f28a37df",
+        "name": "pricing fixture checks exact financial rows",
+        "witness": "check-pricing.mjs"
+      }
+    },
+    {
+      "id": "OUT-030",
+      "path": "scripts/check-public-policy.mjs",
+      "sha256": "8a381acfc383d1e610c781954e42f7a3a32f0b1affdbb9643c83e43cb4b7fc1c",
+      "status": "bounded",
+      "behavior": "Public demo rejects foreign configuration and credentials.",
+      "remaining": "Other public entrypoints require review.",
+      "test": {
+        "path": "tests/legacy-fixture-commands.test.mjs",
+        "sha256": "8cec086c2b09073ea76e2782e53cc59857731e77e98e1ab0da807dc6dabd90f3",
+        "name": "public policy rejects private configuration",
+        "witness": "check-public-policy.mjs"
+      }
+    },
+    {
+      "id": "OUT-031",
+      "path": "scripts/check-report-excellence.mjs",
+      "sha256": "ce75356fe39488f6ce2bf85b974369bd38c6b411026507c0ba9cfbb94d02e54b",
+      "status": "bounded",
+      "behavior": "Synthetic report layout and decision checks.",
+      "remaining": "Production report content and provenance remain unverified.",
+      "test": {
+        "path": "tests/legacy-browser-fixture-commands.test.mjs",
+        "sha256": "3f6df6e2e7f1fc33c449e5ee146a702897bbdf728e51ad7f18719652f28a37df",
+        "name": "report excellence checks reject reopened findings",
+        "witness": "check-report-excellence.mjs"
+      }
+    },
+    {
+      "id": "OUT-032",
+      "path": "scripts/check-retests.mjs",
+      "sha256": "47325eda0cb262806aa8ea2ec9f268e1f62c4f6d1e06c35e0494f7568e36c2c3",
+      "status": "bounded",
+      "behavior": "Synthetic retest lifecycle and missing evidence checks.",
+      "remaining": "Production build provenance remains unverified.",
+      "test": {
+        "path": "tests/legacy-browser-fixture-commands.test.mjs",
+        "sha256": "3f6df6e2e7f1fc33c449e5ee146a702897bbdf728e51ad7f18719652f28a37df",
+        "name": "retest fixture checks pending and reopened findings",
+        "witness": "check-retests.mjs"
+      }
+    },
+    {
+      "id": "OUT-033",
+      "path": "scripts/check-sandbox.mjs",
+      "sha256": "baff5580c501d8b7a49b1ce6112a1b2b44bc251b5d3a7accb290ec5cdf9b24ee",
+      "status": "bounded",
+      "behavior": "Synthetic API, payment and CRM fault checks.",
+      "remaining": "Live transactions remain disabled.",
+      "test": {
+        "path": "tests/legacy-browser-fixture-commands.test.mjs",
+        "sha256": "3f6df6e2e7f1fc33c449e5ee146a702897bbdf728e51ad7f18719652f28a37df",
+        "name": "sandbox fixture checks payment and API failures",
+        "witness": "check-sandbox.mjs"
+      }
+    },
+    {
+      "id": "OUT-034",
+      "path": "scripts/check-webkit-lifecycle.mjs",
+      "sha256": "915d209d8b87485a6a975baba4ebd6424696abbd1278a184cbb227647f21a21f",
+      "status": "bounded",
+      "behavior": "Synthetic browser-specific finding lifecycle.",
+      "remaining": "Real browser provenance remains separate.",
+      "test": {
+        "path": "tests/legacy-browser-fixture-commands.test.mjs",
+        "sha256": "3f6df6e2e7f1fc33c449e5ee146a702897bbdf728e51ad7f18719652f28a37df",
+        "name": "WebKit lifecycle checks browser-specific findings",
+        "witness": "check-webkit-lifecycle.mjs"
+      }
+    },
+    {
+      "id": "OUT-035",
+      "path": "scripts/client-report.mjs",
+      "sha256": "b33df70575d1b0859bb26a6fa63b3010d9f9f05a6d4da8c48b907fa85fd0acf0",
+      "status": "bounded",
+      "behavior": "Foreign manual source and run diagnostic boundaries.",
+      "remaining": "Other export paths and unmarked pixels require review.",
+      "test": {
+        "path": "tests/client-report-diagnostics.test.mjs",
+        "sha256": "52ceb15e0cca46d4c565f8cf35cf9cec6f2cd3607da0bb4c95052cec9e528c5e",
+        "name": "client export returns bounded distinct codes for foreign manual source and run",
+        "witness": "client-report.mjs"
+      }
+    },
+    {
+      "id": "OUT-036",
+      "path": "scripts/compare-runs.mjs",
+      "sha256": "63695d21719cbae2415b09db444ac5bd6d8e397fc62a89a88dd757e5b857aa5a",
+      "status": "bounded",
+      "behavior": "Scoped comparison and private ledger rejection.",
+      "remaining": "Build identity is operator-declared in the legacy path.",
+      "test": {
+        "path": "tests/comparison-proof.test.mjs",
+        "sha256": "98edaa0d862a240b040d6140817520fcfc01d6d2707c6e4066cd43524f14585b",
+        "name": "foreign or same-build retests cannot close or expose a private ledger",
+        "witness": "compare-runs.mjs"
+      }
+    },
+    {
+      "id": "OUT-037",
+      "path": "scripts/competitive-financial-runner.mjs",
+      "sha256": "db49478eeeed4308432380d3aa33faafe08b301e563293ec1dad0018093b02c5",
+      "status": "bounded",
+      "behavior": "Financial input and output scope.",
+      "remaining": "Real merchant evidence remains unverified.",
+      "test": {
+        "path": "tests/private-financial-output.test.mjs",
+        "sha256": "72500d16085e9b5a177f84cd6d8897c3e9ea89267a17ee011190c1b4665a5224",
+        "name": "financial output requires private inputs, exact scope and typed observations",
+        "witness": "competitive-financial-runner.mjs"
+      }
+    },
+    {
+      "id": "OUT-038",
+      "path": "scripts/discover-site.mjs",
+      "sha256": "ac4e9060954d571af91fc8b23410fdf98d2a75c74cd22ac419bee341364668f5",
+      "status": "bounded",
+      "behavior": "Legacy engagement write is denied before execution.",
+      "remaining": "Other discovery outputs require review.",
+      "test": {
+        "path": "tests/qbe-discovery-wiring.test.mjs",
+        "sha256": "969720ea939c6b79adac016248b709153a807326ee5635fdaf419208c8cb36b8",
+        "name": "legacy engagement writes are rejected before browser or policy access",
+        "witness": "discover-site.mjs"
+      }
+    },
+    {
+      "id": "OUT-039",
+      "path": "scripts/handoff-add.mjs",
+      "sha256": "e53b4e0e227abc69be60945b5807ddbaea6d066ed88a6b056517e9df2e871492",
+      "status": "bounded",
+      "behavior": "Private handoff note output.",
+      "remaining": "Other note input content needs review.",
+      "test": {
+        "path": "tests/handoff-note-private.test.mjs",
+        "sha256": "6fdb157e4d4fee7d112772e0c9b9ef551ea664cc021a812c7439b02fdcf9b6f3",
+        "name": "handoff notes stay in private storage and never modify the tracked log",
+        "witness": "handoff-add.mjs"
+      }
+    },
+    {
+      "id": "OUT-040",
+      "path": "scripts/init-visual-baseline.mjs",
+      "sha256": "d0bd339d5a98978186656bc3b68814422ad993480b643e716068b7ecc744234c",
+      "status": "bounded",
+      "behavior": "Nonfixture visual capture refusal.",
+      "remaining": "Successful browser capture and unmarked pixels require separate review.",
+      "test": {
+        "path": "tests/fixture-visual-capture.test.mjs",
+        "sha256": "b89488df28ee71280d4d816a57873b008587b9a03a2c86f3e3e1b2b86b8b9ecd",
+        "name": "visual capture rejects nonfixture targets before creating output",
+        "witness": "init-visual-baseline.mjs"
+      }
+    },
+    {
+      "id": "OUT-041",
+      "path": "scripts/intake-client.mjs",
+      "sha256": "3209a5a06c69eb0b34ff8806c7d3aa91c8fb819f0eb384c44926f47bb4c64986",
+      "status": "bounded",
+      "behavior": "Scoped private intake creation.",
+      "remaining": "External adapter and authenticated intake remain unverified.",
+      "test": {
+        "path": "tests/intake-client-scope.test.mjs",
+        "sha256": "7703867e3eba636782cf6bbfcca446485771725d3eb581ebc046b5c2329d2e36",
+        "name": "intake validates scope and writes only the selected private directory",
+        "witness": "intake-client.mjs"
+      }
+    },
+    {
+      "id": "OUT-042",
+      "path": "scripts/new-engagement.mjs",
+      "sha256": "f78cc932f12acfff9d9e985402938e60fd48ca275470a32d7f4f03bc4cba2a8a",
+      "status": "bounded",
+      "behavior": "Private non-overwriting engagement scaffolding.",
+      "remaining": "External onboarding remains unverified.",
+      "test": {
+        "path": "tests/legacy-onboarding-boundary.test.mjs",
+        "sha256": "6c4c940da18955cb9630e73ba40855fd9a2ef1a63c83f007fab02ff2a134d2ed",
+        "name": "engagement scaffolding requires a private root and preserves existing orders",
+        "witness": "new-engagement.mjs"
+      }
+    },
+    {
+      "id": "OUT-043",
+      "path": "scripts/notify.mjs",
+      "sha256": "1cb973ca7b35ebc16902559ff5b65caeef520dd92905f505340464bb638e4a55",
+      "status": "bounded",
+      "behavior": "Notification CLI requires private dry-run input.",
+      "remaining": "Production delivery is disabled.",
+      "test": {
+        "path": "tests/notification-boundary.test.mjs",
+        "sha256": "43cafe083df616ed0ba6aebbad50b9a5fc10df79f847c909446cff43c8f9f7ab",
+        "name": "dry-run notification input must be private",
+        "witness": "notify.mjs"
+      }
+    },
+    {
+      "id": "OUT-044",
+      "path": "scripts/prune-evidence.mjs",
+      "sha256": "90963b6b1b90d8b8c21bbbe19f562eb8aa908ca8c9615f5becca530a6ae9ec39",
+      "status": "bounded",
+      "behavior": "Pruning rejects stale or unsafe scope.",
+      "remaining": "Operator-approved production deletion remains unverified.",
+      "test": {
+        "path": "tests/evidence-pruning.test.cjs",
+        "sha256": "c1b0ca15cb86b3e70d36a27b4d9ad59b774718763f6b47166185f4a1480fc875",
+        "name": "CLI retains exclusive intent and receipt and refuses collisions",
+        "witness": "prune-evidence.mjs"
+      }
+    },
+    {
+      "id": "OUT-045",
+      "path": "scripts/qa-hub.mjs",
+      "sha256": "5c56a19a01dfeb674f9aac55ae2819118c086e2af9e183942e8a9f1165d4b57d",
+      "status": "bounded",
+      "behavior": "Hub private output and preview routes.",
+      "remaining": "Production authentication remains unverified.",
+      "test": {
+        "path": "tests/qa-hub-private.test.mjs",
+        "sha256": "9e3ffc65392bf057b1783f649270ff2877af5fc4edc7cf7a94bd41472b5c21c1",
+        "name": "hub confines drafts, reports and previews to private storage",
+        "witness": "qa-hub.mjs"
+      }
+    },
+    {
+      "id": "OUT-046",
+      "path": "scripts/record-manual-qa.mjs",
+      "sha256": "3b1eb040478ab567c580b00b2e32d4391da266a6f10f1a72af157b1a1615d402",
+      "status": "bounded",
+      "behavior": "Manual records reject unsafe inputs.",
+      "remaining": "Other manual attachments require review.",
+      "test": {
+        "path": "tests/manual-qa-privacy.test.mjs",
+        "sha256": "5b1cf7e9f3128f16b087d68c5a866a0a4a04d19197b2970e9cde0ba04bf4da49",
+        "name": "manual records are scoped, private and reject sensitive or malformed input",
+        "witness": "record-manual-qa.mjs"
+      }
+    },
+    {
+      "id": "OUT-047",
+      "path": "scripts/run-ai-eval-gate.mjs",
+      "sha256": "6ff5ef5ee3704b2a5ce2f7a8fc8efcf1647d2cc3e76d03d74b2ebeabca7e4089",
+      "status": "bounded",
+      "behavior": "Legacy AI gate output admission.",
+      "remaining": "Provider and live evaluation remain disabled.",
+      "test": {
+        "path": "tests/legacy-gate-output.test.mjs",
+        "sha256": "b425d784bce4ec9e50d8b1d2c69c33ff14416d5614140958171bcce6966f8691",
+        "name": "legacy gate destinations are private, exclusive and validated before execution",
+        "witness": "run-ai-eval-gate"
+      }
+    },
+    {
+      "id": "OUT-048",
+      "path": "scripts/run-api-contracts.mjs",
+      "sha256": "597234b0c7522af024325ec9ade52ea5a8ed0a8c0c0e4a793565ca2114fe1d80",
+      "status": "bounded",
+      "behavior": "API contract gate output admission.",
+      "remaining": "External API execution remains blocked.",
+      "test": {
+        "path": "tests/legacy-gate-output.test.mjs",
+        "sha256": "b425d784bce4ec9e50d8b1d2c69c33ff14416d5614140958171bcce6966f8691",
+        "name": "legacy gate destinations are private, exclusive and validated before execution",
+        "witness": "run-api-contracts"
+      }
+    },
+    {
+      "id": "OUT-049",
+      "path": "scripts/run-client-audit.mjs",
+      "sha256": "275066f98cdb176ff6a1db45f885b75ea3a05ceac52777d15efd4cb6dcb9b902",
+      "status": "bounded",
+      "behavior": "Scoped audit stop and restart.",
+      "remaining": "Production identity and external execution remain unverified.",
+      "test": {
+        "path": "tests/client-audit-stop.test.mjs",
+        "sha256": "d2c6452e85b7101a4b9be05a114a1af2b4a54322524dd5acfe8fc34b00703395",
+        "name": "client audit and hygiene use the reserved scope and stop before additional requests",
+        "witness": "run-client-audit"
+      }
+    },
+    {
+      "id": "OUT-050",
+      "path": "scripts/run-live-demo-audit.mjs",
+      "sha256": "680b21a0d60daa7e0642c4267423036757d2aa6795b8fb7a0c08191fe23583d1",
+      "status": "bounded",
+      "behavior": "Mocked live demo enforces approval and output boundaries.",
+      "remaining": "Real live requests require separate authorization.",
+      "test": {
+        "path": "tests/legacy-operations-boundary.test.mjs",
+        "sha256": "59ae492ffdb45b0baca091699a5957e7401d22a7869d6c7cddc19356808b0556",
+        "name": "live demo checks all approvals and output before any mocked request",
+        "witness": "run-live-demo-audit.mjs"
+      }
+    },
+    {
+      "id": "OUT-051",
+      "path": "scripts/run-ops-pipeline.mjs",
+      "sha256": "9e19c1824a2d4b6deaf5719781b4fddd99e569da870fedd3e7cdc637f1e60ec4",
+      "status": "bounded",
+      "behavior": "Local operations output is private and exclusive.",
+      "remaining": "Separately authorized gates remain incomplete.",
+      "test": {
+        "path": "tests/legacy-operations-boundary.test.mjs",
+        "sha256": "59ae492ffdb45b0baca091699a5957e7401d22a7869d6c7cddc19356808b0556",
+        "name": "local operations require a private output root and preserve existing files",
+        "witness": "run-ops-pipeline.mjs"
+      }
+    },
+    {
+      "id": "OUT-052",
+      "path": "scripts/run-perf-budget.mjs",
+      "sha256": "77b7a816619a84af6fbeb26615cf6fb9359d7b727712e2a77cdb855b5f160661",
+      "status": "bounded",
+      "behavior": "Performance gate output admission and bounds.",
+      "remaining": "Live performance measurements remain blocked.",
+      "test": {
+        "path": "tests/legacy-gate-output.test.mjs",
+        "sha256": "b425d784bce4ec9e50d8b1d2c69c33ff14416d5614140958171bcce6966f8691",
+        "name": "legacy gate destinations are private, exclusive and validated before execution",
+        "witness": "run-perf-budget"
+      }
+    },
+    {
+      "id": "OUT-053",
+      "path": "scripts/run-scheduler.mjs",
+      "sha256": "387d1482a42cdd2160e773ad827dc44faf540caca928bddb1570bf8e01f0ddb8",
+      "status": "bounded",
+      "behavior": "Private scheduler planning and denied legacy execution.",
+      "remaining": "Real authorized recurring execution remains unverified.",
+      "test": {
+        "path": "tests/legacy-scheduler-boundary.test.mjs",
+        "sha256": "8c12fcb023b016b42a03916e81dbcc0b4d71d47fb2bfd04e18b66a9716f6999d",
+        "name": "scheduler plans private tenants and never executes legacy apply",
+        "witness": "run-scheduler"
+      }
+    },
+    {
+      "id": "OUT-054",
+      "path": "scripts/shop-proof.mjs",
+      "sha256": "9251b2a43caf91e438722299da272648b4a3dc25a9527ae7eb154452b98a1183",
+      "status": "bounded",
+      "behavior": "Synthetic cross-browser shop and PDF checks.",
+      "remaining": "Live shop execution remains unverified.",
+      "test": {
+        "path": "tests/legacy-browser-fixture-commands.test.mjs",
+        "sha256": "3f6df6e2e7f1fc33c449e5ee146a702897bbdf728e51ad7f18719652f28a37df",
+        "name": "shop proof checks browser reports and totals",
+        "witness": "shop-proof.mjs"
+      }
+    },
+    {
+      "id": "OUT-055",
+      "path": "scripts/test-plans.mjs",
+      "sha256": "ad8153f8a9f4212eadda2a34769015518bafaaa1f3a9876048ebfcb662f0553c",
+      "status": "bounded",
+      "behavior": "Scoped private test plans.",
+      "remaining": "Other plan integrations require review.",
+      "test": {
+        "path": "tests/legacy-test-plans.test.mjs",
+        "sha256": "565a7b3e1d7e74518eaf5cafbb3ff23fc4720c6c5ac09e3eef07e253a0a13ce2",
+        "name": "legacy plans enforce private storage and tenant isolation",
+        "witness": "test-plans"
+      }
+    },
+    {
+      "id": "OUT-056",
+      "path": "scripts/test-premium-v4.mjs",
+      "sha256": "28941db1dd6886d0d873f2f53c0d8777ab0b00f4ed4a79b5209bd139aae38b06",
+      "status": "bounded",
+      "behavior": "Synthetic premium report content and privacy checks.",
+      "remaining": "Visual PDF certification requires separate browser gates.",
+      "test": {
+        "path": "tests/legacy-browser-fixture-commands.test.mjs",
+        "sha256": "3f6df6e2e7f1fc33c449e5ee146a702897bbdf728e51ad7f18719652f28a37df",
+        "name": "premium fixture checks complete and escaped evidence",
+        "witness": "test-premium-v4.mjs"
+      }
+    },
+    {
+      "id": "OUT-057",
+      "path": "scripts/verify-client-report.mjs",
+      "sha256": "2525f6559425ad2f7e93c89a3f08bf5db671c1f035d99e7821eb1b1c4df8f6fa",
+      "status": "bounded",
+      "behavior": "Synthetic dashboard rendering and coverage checks.",
+      "remaining": "Real client content still needs review.",
+      "test": {
+        "path": "tests/legacy-fixture-commands.test.mjs",
+        "sha256": "8cec086c2b09073ea76e2782e53cc59857731e77e98e1ab0da807dc6dabd90f3",
+        "name": "client report checks coverage and escaped evidence",
+        "witness": "verify-client-report.mjs"
+      }
+    },
+    {
+      "id": "OUT-058",
+      "path": "scripts/verify-p0.mjs",
+      "sha256": "3897c6c40c1a8fd521cca30d1504cb2ecfa1cdb2d0915c1616d3f0497370242b",
+      "status": "bounded",
+      "behavior": "Synthetic P0 report, isolation and comparison checks.",
+      "remaining": "Production authentication remains unverified.",
+      "test": {
+        "path": "tests/legacy-fixture-commands.test.mjs",
+        "sha256": "8cec086c2b09073ea76e2782e53cc59857731e77e98e1ab0da807dc6dabd90f3",
+        "name": "P0 checks isolate client reports",
+        "witness": "verify-p0.mjs"
+      }
+    },
+    {
+      "id": "OUT-059",
+      "path": "scripts/verify-release-readiness.mjs",
+      "sha256": "208f5bfcc5cd8d21ca933c287b4139b2acce0be31d152a8f80b042eb6cc55acb",
+      "status": "bounded",
+      "behavior": "Private release readiness output and input validation.",
+      "remaining": "External release approval remains unverified.",
+      "test": {
+        "path": "tests/legacy-output-direct-coverage.test.mjs",
+        "sha256": "129109ae40c5f6e980e2a7dedf037bdc5082e855e8d2fbdbc64ed913769de220",
+        "name": "direct private handoff and evidence retain the reviewed source",
+        "witness": "verify-release-readiness.mjs"
+      }
+    },
+    {
+      "id": "OUT-060",
+      "path": "triage.mjs",
+      "sha256": "14794e32e17cb3376a71e2fe8f5e0eb2ef49985ac9f2ea92729e4e0a68f9dedb",
+      "status": "bounded",
+      "behavior": "Private local triage output.",
+      "remaining": "Paid triage and live egress remain disabled.",
+      "test": {
+        "path": "tests/legacy-egress-boundary.test.mjs",
+        "sha256": "76f2f2f1a5bd6d9c66c490146b13706b993388623e4e6e5abf8afdb93ffa8107",
+        "name": "local triage writes only to the private root and never to a CI summary",
+        "witness": "triage.mjs"
+      }
+    }
+  ],
+  "additional": [
+    {
+      "id": "EXP-001",
+      "path": "lib/dashboard-client-records.mjs",
+      "sha256": "ec3d341e524979ff3f961254ed0e83803f9da9b7997d3d8bad9c596248d1b926",
+      "status": "bounded",
+      "behavior": "Private dashboard draft and handoff scope.",
+      "remaining": "Other callers and production evidence require separate review.",
+      "test": {
+        "path": "tests/dashboard-private-routes.test.mjs",
+        "sha256": "a052fe0af3083e5a1222cb5122fcabc3699685102d3b2821d2dd64236719b5f5",
+        "name": "private onboarding and handoff routes accept valid scoped drafts only",
+        "witness": "createDashboardDraft"
+      }
+    },
+    {
+      "id": "EXP-002",
+      "path": "lib/legacy-gate-output.mjs",
+      "sha256": "1eb5a40b49059cbf9eea401d18e4a9aef7519113dbde9dd16d926ea43f412823",
+      "status": "bounded",
+      "behavior": "Legacy gate output admission.",
+      "remaining": "Other callers and production evidence require separate review.",
+      "test": {
+        "path": "tests/legacy-gate-output.test.mjs",
+        "sha256": "b425d784bce4ec9e50d8b1d2c69c33ff14416d5614140958171bcce6966f8691",
+        "name": "legacy gate destinations are private, exclusive and validated before execution",
+        "witness": "prepareLegacyGateOutput"
+      }
+    },
+    {
+      "id": "EXP-003",
+      "path": "lib/legacy-private-output.mjs",
+      "sha256": "b184190c33b8bb15bb3cd0b8ea7eb7c0f07a215646e079ad15bb75de2b391059",
+      "status": "bounded",
+      "behavior": "Exclusive private bundle and collision handling.",
+      "remaining": "Other callers and production evidence require separate review.",
+      "test": {
+        "path": "tests/legacy-egress-boundary.test.mjs",
+        "sha256": "76f2f2f1a5bd6d9c66c490146b13706b993388623e4e6e5abf8afdb93ffa8107",
+        "name": "a bundle collision leaves existing content and no partial new files",
+        "witness": "writePrivateBundle"
+      }
+    },
+    {
+      "id": "EXP-004",
+      "path": "lib/private-artifact-files.mjs",
+      "sha256": "0c098e759d289de88fd0764aba541c4a072a8b275f648570cd46de23900092d9",
+      "status": "bounded",
+      "behavior": "Kernel lock exclusion and crash release.",
+      "remaining": "Other callers and production evidence require separate review.",
+      "test": {
+        "path": "tests/private-artifact-lock.test.mjs",
+        "sha256": "18787184e295c376d6e5de83397d5b0057be58c5452b4b4e138775e693d52c51",
+        "name": "private kernel lock excludes separate processes and releases on SIGKILL",
+        "witness": "acquirePrivateArtifactLock"
+      }
+    },
+    {
+      "id": "EXP-005",
+      "path": "lib/private-client-reports.mjs",
+      "sha256": "dc0e3707df9ebcdc59f11fc3bc0b996fef374a7db0645e44f38f09b314f0379e",
+      "status": "bounded",
+      "behavior": "Private report interruption, concurrency and summary field refusal before replacement.",
+      "remaining": "Other callers and production evidence require separate review.",
+      "test": {
+        "path": "tests/private-client-reports.test.mjs",
+        "sha256": "b29e6f027abb6d123fe65b405f731478b8b09a2fd657990b50b687d824040c0e",
+        "name": "interrupted and concurrent reports preserve prior data and block stale display",
+        "witness": "withPrivateClientReports"
+      }
+    },
+    {
+      "id": "EXP-006",
+      "path": "lib/private-comparison-state.mjs",
+      "sha256": "b8f0541b3919479b7d3dfab1bf421516c970084f09623d6db7565b078cdca401",
+      "status": "bounded",
+      "behavior": "Scoped comparison state serialization.",
+      "remaining": "Other callers and production evidence require separate review.",
+      "test": {
+        "path": "tests/private-comparison-state.test.mjs",
+        "sha256": "90af38ddad7f6cc7f285acfe0046aa40b81be4f2ddbeb0c7bdb49d026342ddcd",
+        "name": "comparison state serializes writers and preserves the previous state on failure",
+        "witness": "withPrivateComparisonState"
+      }
+    },
+    {
+      "id": "EXP-007",
+      "path": "lib/private-fixture-export.mjs",
+      "sha256": "6bd45e18d8b8a262e9a1a589c56dbf67918527aab241354ee383cbb2b661f693",
+      "status": "bounded",
+      "behavior": "Fixture export collision and PDF privacy checks.",
+      "remaining": "Other callers and production evidence require separate review.",
+      "test": {
+        "path": "tests/private-fixture-export.test.mjs",
+        "sha256": "28ba8ce9675293a8c96e4b4fd77265ab9c0377a1c338164c6bba60fb32ab53aa",
+        "name": "fixture exports preserve collisions and reject private PDF content",
+        "witness": "publishPrivateFixtureExport"
+      }
+    },
+    {
+      "id": "EXP-008",
+      "path": "lib/private-record-store.mjs",
+      "sha256": "207fee9002c4f9bd2f0653a8792310fb1a73e0fa685692555d71c78500ad9511",
+      "status": "bounded",
+      "behavior": "Exclusive private record publication.",
+      "remaining": "Other callers and production evidence require separate review.",
+      "test": {
+        "path": "tests/private-client-reports.test.mjs",
+        "sha256": "b29e6f027abb6d123fe65b405f731478b8b09a2fd657990b50b687d824040c0e",
+        "name": "private records admit one concurrent writer and preserve existing bytes",
+        "witness": "writePrivateBytes"
+      }
+    },
+    {
+      "id": "EXP-009",
+      "path": "lib/private-render-stage.mjs",
+      "sha256": "2a65775ea20e8f5c36a7ba1de81531b7a2e4f3048f7d4e2cf5f75542a771c8d4",
+      "status": "bounded",
+      "behavior": "Private rendering stage binding.",
+      "remaining": "Other callers and production evidence require separate review.",
+      "test": {
+        "path": "tests/private-render-stage.test.mjs",
+        "sha256": "d1ec4cc50f71dc21a8f457e1f5057ba06e806ab9da6d05913377bfa0dc6413e5",
+        "name": "private stage binds the policy scope and exact result bytes",
+        "witness": "requirePrivateClientRender"
+      }
+    },
+    {
+      "id": "EXP-010",
+      "path": "lib/product-gate-output.mjs",
+      "sha256": "b10afdbfe89af5fcd1ab1744617ea929915dee1cd8ee8c75f48b4f84fc127001",
+      "status": "bounded",
+      "behavior": "Private gate output validation.",
+      "remaining": "Other callers and production evidence require separate review.",
+      "test": {
+        "path": "tests/product-gate-output-boundary.test.mjs",
+        "sha256": "302f74aaa2baed0677cd044e181df5554f2728674e5c9dcdf56286c744cb8de4",
+        "name": "product gate output is private, exclusive and scanned before persistence, with hardlink rejection",
+        "witness": "writeProductGateOutput"
+      }
+    },
+    {
+      "id": "EXP-011",
+      "path": "lib/qbe-sqlite-recovery.cjs",
+      "sha256": "c77f293e0e2c34f28102490982fa4c82ff79f333fd6217f0150cb07ad53de220",
+      "status": "bounded",
+      "behavior": "Scoped backup and non-overwriting restore.",
+      "remaining": "Other callers and production evidence require separate review.",
+      "test": {
+        "path": "tests/sqlite-recovery.test.mjs",
+        "sha256": "3d598ebf7f377e4c1a00a7e8d2bdcde4acffae83179a518cc7d1c63ad686a4e6",
+        "name": "instance backup and migrated restore verify hash and exact tenant set without overwriting",
+        "witness": "backupInstance"
+      }
+    },
+    {
+      "id": "EXP-012",
+      "path": "lib/verified-pdf-visuals.mjs",
+      "sha256": "502b6de8f2c6e52d5a5687a1a2d42730deec6c3877514ded4d9ce35d6a8ebe7b",
+      "status": "bounded",
+      "behavior": "PDF visual admission checks.",
+      "remaining": "Other callers and production evidence require separate review.",
+      "test": {
+        "path": "tests/pdf-visual-boundary.test.mjs",
+        "sha256": "5d9bf041ce6ba822732b7f1a8d3cda6a402c9de09438d961c015cec03c6c5761",
+        "name": "visual rendering rejects private PDF text and unmarked fixtures",
+        "witness": "renderCheckedPdfVisuals"
+      }
+    },
+    {
+      "id": "EXP-013",
+      "path": "scripts/inspect-woocommerce-store.mjs",
+      "sha256": "17762ec52e81af575baca9ccd19724449dd11edb2fa0daeb8a83eb51b99eaec3",
+      "status": "bounded",
+      "behavior": "Read-only WooCommerce CLI output isolation.",
+      "remaining": "Other callers and production evidence require separate review.",
+      "test": {
+        "path": "tests/woocommerce-store-readonly.test.mjs",
+        "sha256": "783f96f0d2829f368141c1397aed5632cf338161cae15270af926f6e0cc8f34d",
+        "name": "the private CLI binds scope and refuses to replace an evidence file",
+        "witness": "inspect-woocommerce-store.mjs"
+      }
+    },
+    {
+      "id": "EXP-014",
+      "path": "scripts/qbe-intake-serve.cjs",
+      "sha256": "fc4aa3d0136bd49bc3bb3d498c025c1d7e518eb6b833d520dbc29c6d3e5b399c",
+      "status": "bounded",
+      "behavior": "Private intake session link lifecycle.",
+      "remaining": "Other callers and production evidence require separate review.",
+      "test": {
+        "path": "tests/qbe-intake-session-files.test.mjs",
+        "sha256": "95f69495f967a24ebe391265c0646c6a3149232f27541409304f5d28bc183624",
+        "name": "intake session removes only its own unchanged private link",
+        "witness": "qbe-intake-serve.cjs"
+      }
+    },
+    {
+      "id": "EXP-015",
+      "path": "scripts/attest-store-build.mjs",
+      "sha256": "0b85d401c80fcb4145f0c6224f5750db2993264d2fc40f43c4bd838168737073",
+      "status": "bounded",
+      "behavior": "Offline build attestation requires a private signer, an independently pinned deployment digest and exact scope.",
+      "remaining": "An authorized operator must establish real deployment and provision trusted public keys separately.",
+      "test": {
+        "path": "tests/comparison-proof.test.mjs",
+        "sha256": "98edaa0d862a240b040d6140817520fcfc01d6d2707c6e4066cd43524f14585b",
+        "name": "offline build signing binds independently pinned bytes and refuses unsafe files",
+        "witness": "attest-store-build.mjs"
+      }
+    },
+    {
+      "id": "EXP-016",
+      "path": "lib/competitive-retest.mjs",
+      "sha256": "8a1e485f7d13160596c1e6dd6c19c5c703827839e58182befb1fb197715dffc9",
+      "status": "bounded",
+      "behavior": "Private scoped revision history rejects unsafe files, public directories and replacement.",
+      "remaining": "External review of production revision history remains separate.",
+      "test": {
+        "path": "tests/private-retest-revisions.test.mjs",
+        "sha256": "de512871521157ee60f9fddb4f7194171c4408d36be5ece99dc58143414b5dbe",
+        "name": "revision storage rejects public roots, unsafe files and replacement",
+        "witness": "saveRevision"
+      }
+    },
+    {
+      "id": "EXP-017",
+      "path": "lib/client-pdf-structure.mjs",
+      "sha256": "8cb395de4428da0d23ff03b1ee56800af277e208db6469d77bb0c0b7b551c300",
+      "status": "bounded",
+      "behavior": "Private scratch inspection checks metadata, attachments, links and encoded active-action names.",
+      "remaining": "Raster content and unsupported PDF structures require separate review.",
+      "test": {
+        "path": "tests/qa-pdf-privacy-structure.test.mjs",
+        "sha256": "9d38fd175aa390ccd6f4035f17d7345ae40fb83ac9b891a5f158ac61561e36d0",
+        "name": "PDF metadata is checked beyond visible text",
+        "witness": "inspectClientPdfStructure"
+      }
+    },
+    {
+      "id": "EXP-018",
+      "path": "lib/signed-fixture-staging.mjs",
+      "sha256": "60f91ae7c4d12c83b708cf93e67aa3f9e7a2c723fa0f91f414e3da157dcc23da",
+      "status": "bounded",
+      "behavior": "Explicit local fixture staging seals complete package bytes and oracle bindings before independent review.",
+      "remaining": "The opt-in path does not authorize live customer delivery or certify every historical export.",
+      "test": {
+        "path": "tests/signed-fixture-staging-browser.test.mjs",
+        "sha256": "56963191f0a2944551ed3753f47439f9dffe35bf94b599d32e3a371e236a7530",
+        "name": "attested local delivery binds oracle and output bytes through independent review",
+        "witness": "stageAttestedFixtureDelivery"
+      }
+    },
+    {
+      "id": "EXP-019",
+      "path": "lib/private-trace-summary.mjs",
+      "sha256": "a3778d4b2cd8a7eb86c217c3fcbd26de94242a0cadeeda2360f77f7355ef65a9",
+      "status": "bounded",
+      "behavior": "Signed trace bytes are verified and projected to fixed event counts.",
+      "remaining": "Recorder trust and other evidence types require separate review.",
+      "test": {
+        "path": "tests/private-trace-summary.test.mjs",
+        "sha256": "8208f6955c45bcee9417d30913b73ff4ad6c6461c84f5c22d6861aa76d6b5a56",
+        "name": "signed trace summaries disclose only approved counts and bind original bytes",
+        "witness": "summarizeSignedTrace"
+      }
+    },
+    {
+      "id": "EXP-020",
+      "path": "scripts/export-signed-trace-summary.mjs",
+      "sha256": "e967c4663a972c54e13355cf9dada388d3e6781006b593f48e5608225af56d1e",
+      "status": "bounded",
+      "behavior": "Private trace summary export requires a separate private trust policy.",
+      "remaining": "No raw trace or production trust is authorized by this command.",
+      "test": {
+        "path": "tests/private-trace-summary.test.mjs",
+        "sha256": "8208f6955c45bcee9417d30913b73ff4ad6c6461c84f5c22d6861aa76d6b5a56",
+        "name": "trace summary CLI requires a private independent trust policy and never prints trace data",
+        "witness": "export-signed-trace-summary.mjs"
+      }
+    },
+    {
+      "id": "EXP-021",
+      "path": "lib/signed-private-artifact.mjs",
+      "sha256": "ae38b003abc02659633d57a89769e9b6b4f17f643097671070563e4d2f748d01",
+      "status": "bounded",
+      "behavior": "Signed private PDF, log and clipboard values are verified against an external scope and content policy.",
+      "remaining": "Production signer enrollment and other output routes require separate review.",
+      "test": {
+        "path": "tests/signed-private-artifact.test.mjs",
+        "sha256": "833343a09874acbb0d9e1bf0781c64afb42edd3a3a84de0f7d25e3c8963f0361",
+        "name": "signed log export checks bytes scope trust time and preserves existing output",
+        "witness": "exportPrivateArtifact"
+      }
+    },
+    {
+      "id": "EXP-022",
+      "path": "scripts/export-signed-private-artifact.mjs",
+      "sha256": "29247991a16c1faf8fe22b35b62a2355d5a464c3de4100fdb322a74ee700529b",
+      "status": "bounded",
+      "behavior": "The private artifact CLI requires a separate private trust policy and an exclusive output.",
+      "remaining": "The CLI does not provision production signing keys or authorize arbitrary files.",
+      "test": {
+        "path": "tests/signed-private-artifact.test.mjs",
+        "sha256": "833343a09874acbb0d9e1bf0781c64afb42edd3a3a84de0f7d25e3c8963f0361",
+        "name": "private artifact CLI requires separate private trust and never prints input data",
+        "witness": "exportPrivateArtifact"
+      }
+    }
+  ],
+  "support": [
+    {
+      "path": "tests/helpers/run-legacy-fixture.mjs",
+      "sha256": "cbf3eed9d46c4b0138304467aa6dcd5e4e1b017b3cb1973041b682df3ce39f52"
+    },
+    {
+      "path": "lib/evidence-receipt.cjs",
+      "sha256": "686ab8722e7e6e9d27c629e5b179ee36740d26c3344cda06b76d8ee1f3503009"
+    },
+    {
+      "path": "scripts/phase-trace.py",
+      "sha256": "3015bbf2c69066299027da1099839087520a0e375e88cb56f4efff57661f5884"
+    },
+    {
+      "path": "lib/private-export-transaction.mjs",
+      "sha256": "9b35177e919a2d034fd30b77412c201a98f3f011e4468b9dbb8542a9345f78df"
+    },
+    {
+      "path": "lib/evidence-png.cjs",
+      "sha256": "7d9b5c3c4ddd78c36459052f7910c5dd36d95929adf5e93e30bb45257fe845ef"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+TAP version 13
+# Subtest: direct execution requires a stored, matching, non-revoked approval
+ok 1 - direct execution requires a stored, matching, non-revoked approval
+  ---
+  duration_ms: 17.197966
+  type: 'test'
+  ...
+# Subtest: trace records lexical callers and named tests without certifying acceptance
+ok 2 - trace records lexical callers and named tests without certifying acceptance
+  ---
+  duration_ms: 12.880008
+  type: 'test'
+  ...
+# Subtest: trace rejects missing requirements and duplicate artifacts
+ok 3 - trace rejects missing requirements and duplicate artifacts
+  ---
+  duration_ms: 7.15185
+  type: 'test'
+  ...
+# Subtest: trace rejects cycles and unknown task dependencies
+ok 4 - trace rejects cycles and unknown task dependencies
+  ---
+  duration_ms: 5.475869
+  type: 'test'
+  ...
+# Subtest: source paths reject traversal and missing artifacts
+ok 5 - source paths reject traversal and missing artifacts
+  ---
+  duration_ms: 2.539661
+  type: 'test'
+  ...
+# Subtest: an unrelated test cannot certify a candidate symbol
+ok 6 - an unrelated test cannot certify a candidate symbol
+  ---
+  duration_ms: 3.6358
+  type: 'test'
+  ...
+# Subtest: SQLite online backup preserves idempotent economics and tenant isolation
+ok 7 - SQLite online backup preserves idempotent economics and tenant isolation
+  ---
+  duration_ms: 36.725697
+  type: 'test'
+  ...
+# Subtest: failed v19 upgrade rolls back DDL, version and evidence cleanup before retry
+ok 8 - failed v19 upgrade rolls back DDL, version and evidence cleanup before retry
+  ---
+  duration_ms: 48.22608
+  type: 'test'
+  ...
+# Subtest: operator pauses exclude idle time and machine time is reported separately
+ok 9 - operator pauses exclude idle time and machine time is reported separately
+  ---
+  duration_ms: 7.329778
+  type: 'test'
+  ...
+# Subtest: overlap, stale revisions, wrong actors and wrong scopes fail closed
+ok 10 - overlap, stale revisions, wrong actors and wrong scopes fail closed
+  ---
+  duration_ms: 2.952652
+  type: 'test'
+  ...
+# Subtest: interrupted intervals remain incomplete after a clock change
+ok 11 - interrupted intervals remain incomplete after a clock change
+  ---
+  duration_ms: 2.348623
+  type: 'test'
+  ...
+# Subtest: machine failure is recorded and original error survives
+ok 12 - machine failure is recorded and original error survives
+  ---
+  duration_ms: 15.884279
+  type: 'test'
+  ...
+# Subtest: SQLite persists transitions and prevents event updates or deletes
+ok 13 - SQLite persists transitions and prevents event updates or deletes
+  ---
+  duration_ms: 8.981848
+  type: 'test'
+  ...
+# Subtest: schema 28 migrates to 29 without losing existing records
+ok 14 - schema 28 migrates to 29 without losing existing records
+  ---
+  duration_ms: 14.774475
+  type: 'test'
+  ...
+# Subtest: concurrent processes cannot start overlapping operator sessions
+ok 15 - concurrent processes cannot start overlapping operator sessions
+  ---
+  duration_ms: 110.415108
+  type: 'test'
+  ...
+# Subtest: a killed process leaves an active session that can only be abandoned or closed with a comparable clock
+ok 16 - a killed process leaves an active session that can only be abandoned or closed with a comparable clock
+  ---
+  duration_ms: 132.325062
+  type: 'test'
+  ...
+# Subtest: private CLI records operator transitions and rejects unsafe input
+ok 17 - private CLI records operator transitions and rejects unsafe input
+  ---
+  duration_ms: 1097.477608
+  type: 'test'
+  ...
+# Subtest: authorized fixture failures record machine time and rejected requests record nothing
+ok 18 - authorized fixture failures record machine time and rejected requests record nothing
+  ---
+  duration_ms: 687.1203
+  type: 'test'
+  ...
+# Subtest: instance backup and migrated restore verify hash and exact tenant set without overwriting
+ok 19 - instance backup and migrated restore verify hash and exact tenant set without overwriting
+  ---
+  duration_ms: 64.783227
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2515.912827

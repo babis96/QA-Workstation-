@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: central fixture stop aborts separate processes with different stores
+ok 1 - central fixture stop aborts separate processes with different stores
+  ---
+  duration_ms: 648.169443
+  type: 'test'
+  ...
+# Subtest: central stop rejects missing, linked and non-private control stores
+ok 2 - central stop rejects missing, linked and non-private control stores
+  ---
+  duration_ms: 312.192913
+  type: 'test'
+  ...
+# Subtest: replacing the central stop store aborts an active fixture request
+ok 3 - replacing the central stop store aborts an active fixture request
+  ---
+  duration_ms: 218.301947
+  type: 'test'
+  ...
+# Subtest: fixture HTTP stops queued requests after 401
+ok 4 - fixture HTTP stops queued requests after 401
+  ---
+  duration_ms: 60.752317
+  type: 'test'
+  ...
+# Subtest: fixture HTTP stops queued requests after 403
+ok 5 - fixture HTTP stops queued requests after 403
+  ---
+  duration_ms: 19.150197
+  type: 'test'
+  ...
+# Subtest: fixture HTTP stops queued requests after 429
+ok 6 - fixture HTTP stops queued requests after 429
+  ---
+  duration_ms: 9.430937
+  type: 'test'
+  ...
+# Subtest: persistent stop aborts concurrent subprocess transports and permits a fresh reservation
+ok 7 - persistent stop aborts concurrent subprocess transports and permits a fresh reservation
+  ---
+  duration_ms: 253.384429
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1336.248399

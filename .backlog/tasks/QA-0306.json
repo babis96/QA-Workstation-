@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0306",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Validate serialized private export content and signed image bundles",
+  "outcome": "Enforce content inspection at the shared legacy output boundary and verify signed screenshot bundles before persistence.",
+  "status": "awaiting_verification",
+  "revision": 6,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Inspect the shared legacy private writer and its callers.",
+    "Reject unreviewed output formats and private structured values before creating any files. Require a verified scoped receipt for PNG bundles.",
+    "Run serialized-content, existing egress and screenshot regressions. Submit for independent verification."
+  ],
+  "scope": {
+    "include": [
+      "Shared legacy private export content boundary and local signed screenshot bundles."
+    ],
+    "exclude": [
+      "Main, paid services, publication, live customer actions and checkpoint certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/README.md",
+      "purpose": "Backlog protocol and independent verification rules."
+    },
+    {
+      "path": "lib/legacy-private-output.mjs",
+      "purpose": "Shared legacy writer."
+    },
+    {
+      "path": "lib/evidence-receipt.cjs",
+      "purpose": "Scoped signed evidence verifier."
+    }
+  ],
+  "outputs": [
+    ".github/workflows/product-free-verification.yml",
+    "config/phase-eh-export-register.json",
+    "config/product-executed-test-evidence.json",
+    "config/product-implementation-trace.json",
+    "docs/legacy-output-boundaries.md",
+    "lib/client-artifact-privacy.mjs",
+    "lib/legacy-private-output.mjs",
+    "lib/qbe-private-evidence.cjs",
+    "tests/legacy-export-content.test.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "The shared writer validates serialized content and signed image receipts before writing.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/legacy-private-output.mjs",
+        "text": "verifyEvidenceReceipt"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Regression tests cover private fields, encoding, duplicate keys and signed screenshot tampering.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/legacy-export-content.test.mjs",
+        "text": "a screenshot bundle requires a valid scoped signature"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798348070,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798348070,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798348071,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798348666,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Repair optional JSON fields after the full CI regression."
+    },
+    {
+      "at": 1798348667,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798348668,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

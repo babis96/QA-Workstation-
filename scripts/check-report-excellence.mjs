@@ -1,3 +1,4 @@
+import {preparePrivateFixtureExport,publishPrivateFixtureExport} from '../lib/private-fixture-export.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -50,7 +51,10 @@ try {
       await page.setViewportSize({width:640,height:800});
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
       await page.setViewportSize({width:1280,height:800});
-      if(process.env.QA_DEMO_EXPORT) fs.writeFileSync(path.join(process.env.QA_DEMO_EXPORT,'Demo_Shop_QA.pdf'),pdf);
+      if(process.env.QA_DEMO_EXPORT){
+        const plan=preparePrivateFixtureExport(process.env.QA_DEMO_EXPORT,['report.pdf']);
+        publishPrivateFixtureExport(plan,{'report.pdf':pdf});
+      }
     }
     if(id==='D07') assert.ok(count>2);
     if(id==='D08') assert.equal(await page.locator('figure img').evaluate(img=>img.naturalWidth),1440);
@@ -73,7 +77,7 @@ try {
   fs.mkdirSync(path.join(dir,'visual-baseline'));
   fs.writeFileSync(path.join(dir,'visual-baseline','desktop-home.png'),bytes);
   await check('D08',fixture([ok],{referenceHash:digest(bytes)}),'GO',['Reference only']);
-  await check('D09',fixture([ok],{context:{build:'b2',retests:[{id:'BUG-9',state:'Reopened',previousBuild:'b1'}]}}),'GO',['BUG-9','Reopened']);
+  await check('D09',fixture([ok],{context:{build:'b2',retests:[{id:'BUG-9',state:'Reopened',previousBuild:'b1'}]}}),'NO-GO',['BUG-9','Reopened']);
   await check('D10',fixture([ok],{slug:'foreign'}),null);
   assert.equal(fixture([ok],{context:{scope:'synthetic_pii'}}),null);
   await check('D11',fixture([{id:'LIST',status:'WARN',owner:'Product owner',due:'2026-12-24'}]),'GO WITH CONDITIONS',['Product owner','2026-12-24']);

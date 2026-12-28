@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0332",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Protect engagement setup output and clean up failed scaffolds",
+  "outcome": "Keep private engagement paths out of terminal output and remove only files created during a failed setup.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Suppress private paths and supplied values in CLI output.",
+    "Create scaffold files exclusively and clean up only matching files after failure.",
+    "Test success, rejected credentials and injected file creation failure."
+  ],
+  "scope": {
+    "include": [
+      "Engagement scaffolding, terminal output and private onboarding regressions."
+    ],
+    "exclude": [
+      "Main, paid services, publication, live customer execution and independent checkpoint certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "scripts/new-engagement.mjs",
+      "purpose": "Engagement setup boundary."
+    },
+    {
+      "path": "tests/legacy-onboarding-boundary.test.mjs",
+      "purpose": "Engagement setup boundary."
+    },
+    {
+      "path": "lib/private-artifact-files.mjs",
+      "purpose": "Engagement setup boundary."
+    }
+  ],
+  "outputs": [
+    "scripts/new-engagement.mjs",
+    "tests/legacy-onboarding-boundary.test.mjs",
+    ".github/workflows/product-free-verification.yml"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "The CLI does not echo private paths or supplied values.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/legacy-onboarding-boundary.test.mjs",
+        "text": "engagement CLI does not disclose private paths"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Failed scaffold creation cleans up its own files.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/legacy-onboarding-boundary.test.mjs",
+        "text": "failed engagement scaffolding removes only its own incomplete files"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798358280,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798358281,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798358281,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

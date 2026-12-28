@@ -1,0 +1,306 @@
+{
+  "verified": {
+    "FIX-001-01": "config/product-baseline.json",
+    "FIX-001-03": "config/product-legacy-resolved-map.json",
+    "FIX-001-04": "config/product-implementation-trace.json",
+    "FIX-001-05": "config/product-ecja-reuse.json",
+    "FIX-002-04": "certifications/PRODUCT-INCREMENT-140.md",
+    "FIX-002-08": "certifications/PRODUCT-INCREMENT-068.md",
+    "FIX-002-09": "certifications/PRODUCT-INCREMENT-067.md",
+    "FIX-002-10": "certifications/PRODUCT-INCREMENT-012.md",
+    "FIX-003-01": "certifications/PRODUCT-INCREMENT-140.md",
+    "FIX-003-02": "tests/qbe-intake-server.test.mjs",
+    "FIX-003-04": "tests/qbe-intake-draft.test.mjs",
+    "FIX-003-05": "certifications/PRODUCT-INCREMENT-140.md",
+    "FIX-003-06": "certifications/PRODUCT-INCREMENT-140.md",
+    "FIX-003-07": "certifications/PRODUCT-INCREMENT-140.md",
+    "FIX-003-08": "certifications/PRODUCT-INCREMENT-140.md",
+    "FIX-003-09": "certifications/PRODUCT-INCREMENT-140.md",
+    "FIX-003-10": "certifications/PRODUCT-INCREMENT-067.md",
+    "FIX-003-11": "certifications/PRODUCT-INCREMENT-042.md",
+    "FIX-004-01": "tests/ecja-specifications.test.mjs",
+    "FIX-004-02": "tests/ecja-t013.test.mjs",
+    "FIX-004-03": "tests/ecja-execution-plan.test.mjs",
+    "FIX-004-04": "certifications/PRODUCT-INCREMENT-002.md",
+    "FIX-004-05": "certifications/PRODUCT-INCREMENT-003.md",
+    "FIX-004-06": "certifications/PRODUCT-INCREMENT-004.md",
+    "FIX-004-07": "certifications/PRODUCT-INCREMENT-005.md",
+    "FIX-005-02": "certifications/PRODUCT-INCREMENT-140.md",
+    "FIX-005-03": "certifications/PRODUCT-INCREMENT-010.md",
+    "FIX-005-04": "certifications/PRODUCT-INCREMENT-007.md",
+    "FIX-005-06": "certifications/PRODUCT-INCREMENT-008.md",
+    "FIX-005-07": "certifications/PRODUCT-INCREMENT-009.md",
+    "FIX-005-08": "certifications/PRODUCT-INCREMENT-011.md",
+    "FIX-006-01": "certifications/PRODUCT-INCREMENT-031.md",
+    "FIX-006-02": "certifications/PRODUCT-INCREMENT-033.md",
+    "FIX-006-03": "certifications/PRODUCT-INCREMENT-039.md",
+    "FIX-006-04": "certifications/PRODUCT-INCREMENT-006.md",
+    "FIX-006-05": "certifications/PRODUCT-INCREMENT-006.md",
+    "FIX-006-07": "tests/premium-financial-report.test.mjs",
+    "FIX-006-09": "tests/publication-recovery.test.mjs",
+    "FIX-007-01": "certifications/PRODUCT-INCREMENT-067.md",
+    "FIX-007-04": "certifications/PRODUCT-INCREMENT-140.md",
+    "FIX-007-05": "certifications/PRODUCT-INCREMENT-041.md",
+    "FIX-007-06": "certifications/PRODUCT-INCREMENT-043.md",
+    "FIX-007-07": "certifications/PRODUCT-INCREMENT-043.md",
+    "FIX-007-08": "certifications/PRODUCT-INCREMENT-043.md",
+    "FIX-007-09": "certifications/PRODUCT-INCREMENT-043.md",
+    "FIX-007-11": "certifications/PRODUCT-INCREMENT-043.md",
+    "FIX-007-12": "certifications/PRODUCT-INCREMENT-043.md",
+    "FIX-007-13": "certifications/PRODUCT-INCREMENT-043.md",
+    "FIX-007-14": "certifications/PRODUCT-INCREMENT-043.md",
+    "FIX-007-15": "certifications/PRODUCT-INCREMENT-043.md",
+    "FIX-007-17": "certifications/PRODUCT-INCREMENT-043.md",
+    "FIX-007-18": "certifications/PRODUCT-INCREMENT-043.md",
+    "FIX-007-20": "certifications/PRODUCT-INCREMENT-043.md",
+    "FIX-007-21": "certifications/PRODUCT-INCREMENT-043.md",
+    "FIX-007-22": "certifications/PRODUCT-INCREMENT-043.md",
+    "FIX-007-23": "certifications/PRODUCT-INCREMENT-043.md",
+    "FIX-007-24": "certifications/PRODUCT-INCREMENT-043.md",
+    "FIX-007-26": "certifications/PRODUCT-INCREMENT-043.md",
+    "FIX-007-27": "certifications/PRODUCT-INCREMENT-043.md",
+    "FIX-007-28": "certifications/PRODUCT-INCREMENT-043.md",
+    "FIX-007-29": "certifications/PRODUCT-INCREMENT-140.md",
+    "FIX-007-30": "certifications/PRODUCT-INCREMENT-041.md",
+    "FIX-007-31": "certifications/PRODUCT-INCREMENT-043.md",
+    "FIX-008-01": "certifications/PRODUCT-INCREMENT-051.md",
+    "FIX-008-02": "certifications/PRODUCT-INCREMENT-035.md"
+  },
+  "partial": {
+    "FIX-001-02": {
+      "evidence": "certifications/PRODUCT-INCREMENT-137.md",
+      "remaining": "At independently tested commit bac498b, 100 local bindings cover 97 distinct original IDs; 103 original IDs remain unmapped. Full per-ID semantic acceptance, remaining catalog and active output coverage, and independently authorized review remain open."
+    },
+    "FIX-002-01": {
+      "evidence": "docs/wsl-runtime-observations.md",
+      "remaining": "The supplied WSL observation reports two matching clean-shell resolutions of Node 24.24.0. Its source tree and lockfile match Git. Machine authenticity and independent checkpoint review remain unverified."
+    },
+    "FIX-002-02": {
+      "evidence": "docs/wsl-runtime-observations.md",
+      "remaining": "The supplied WSL observation reports the lockfile-matched Playwright version, PDF tools, Noto Sans and successful Chromium, Firefox and WebKit launches. Machine authenticity and independent checkpoint review remain unverified."
+    },
+    "FIX-002-03": {
+      "evidence": "docs/wsl-runtime-observations.md",
+      "remaining": "The supplied WSL observation reports clean-shell repetition, SIGKILL during a write, online backup, trusted-hash restore and tenant isolation. The log is consistent with the pinned Git source. Machine authenticity and independent checkpoint review remain unverified."
+    },
+    "FIX-002-05": {
+      "evidence": "certifications/PRODUCT-INCREMENT-119.md",
+      "remaining": "Independent CI verified private multi-file recovery, signed PNG structure, and scoped text, PDF, trace and clipboard checks. Other active export paths, production trust and unmarked visual content remain unverified."
+    },
+    "FIX-002-06": {
+      "evidence": "certifications/PRODUCT-INCREMENT-119.md",
+      "remaining": "Independent CI verified local signed screenshot, trace, PDF, log and clipboard receipts bound to bytes and scope. Production signer enrollment and remaining evidence sources still require verification."
+    },
+    "FIX-002-07": {
+      "evidence": "certifications/PRODUCT-INCREMENT-119.md",
+      "remaining": "Independent CI verified rejection of changed signed bytes and scope and recovery of private multi-file exports. Other active export paths, production trust and unmarked visual content remain unverified."
+    },
+    "FIX-003-03": {
+      "evidence": "certifications/PRODUCT-INCREMENT-119.md",
+      "remaining": "Independent CI verified signed, scoped DNS TXT challenges and rejection of altered source bytes using loopback fixtures. Real domain control, independently enrolled representative identity and externally anchored history remain unverified."
+    },
+    "FIX-005-05": {
+      "evidence": "certifications/PRODUCT-INCREMENT-134.md",
+      "remaining": "Independent CI exercised scoped financial fixtures and cooperative central stops across configured processes and a browser. Unconfigured programs, other source rows, merchant authorization and independent acceptance remain open."
+    },
+    "FIX-006-06": {
+      "evidence": "certifications/PRODUCT-INCREMENT-119.md",
+      "remaining": "Independent CI matched execution witnesses for all 60 historical routes and 22 additional paths. Unapproved outputs, arbitrary image content and external use require further review and enforcement."
+    },
+    "FIX-006-11": {
+      "evidence": "certifications/PRODUCT-INCREMENT-079.md",
+      "remaining": "Local multi-finding comparison across three browsers, durable claim recovery, signed build verification and offline signing of independently pinned deployment bytes passed independent CI. Real merchant deployment provenance and an authorized staging retest remain unverified."
+    },
+    "FIX-007-02": {
+      "evidence": "certifications/PRODUCT-INCREMENT-119.md",
+      "remaining": "Independent CI verified scoped privacy checks, private multi-file recovery and signed PNG rejection of malformed data and embedded metadata. Other active exporters and production trust remain unverified."
+    },
+    "FIX-007-03": {
+      "evidence": "certifications/PRODUCT-INCREMENT-119.md",
+      "remaining": "Independent CI verified local signed screenshots, trace summaries, PDFs, logs and clipboard values against exact bytes, scope, signer and time. Other sources and production trust enrollment remain open."
+    },
+    "FIX-007-10": {
+      "evidence": "tests/phase-eh-browser.test.mjs",
+      "remaining": "A controlled checkout stop is tested. Authorized private staging and cleanup evidence remain required."
+    },
+    "FIX-007-16": {
+      "evidence": "tests/helpers/commerce-sandbox-check.mjs",
+      "remaining": "The isolated commerce API tests SKU and quantity boundaries. The local financial lab also checks exact integer quantity and price results across three browsers. Authorized staging evidence remains required."
+    },
+    "FIX-007-19": {
+      "evidence": "tests/helpers/commerce-sandbox-check.mjs",
+      "remaining": "Local synthetic UI and API checks cover coupon allocation, inclusive and exclusive VAT, rounding, shipping thresholds and five parity fields across three browsers. Authorized merchant staging UI and API evidence remains required."
+    },
+    "FIX-007-25": {
+      "evidence": "certifications/PRODUCT-INCREMENT-134.md",
+      "remaining": "Independent CI exercised scoped finding review, local OIDC and reviewer identity revocation. A real enrolled reviewer and an independent human decision remain required."
+    },
+    "FIX-007-32": {
+      "evidence": "tests/phase-eh-browser.test.mjs",
+      "remaining": "Signed test-key approval, rejection, preview binding and recovery are exercised. An actual independent human review remains required."
+    },
+    "FIX-007-33": {
+      "evidence": "tests/fixture-retest-matrix-browser.test.mjs",
+      "remaining": "The local signed delivery and three-browser retest exercise simultaneous resolved, open and new findings, with duplicate refusal. SIGKILL recovery is separately tested. Actual designated-recipient receipt remains unverified."
+    },
+    "FIX-008-03": {
+      "evidence": "certifications/PRODUCT-INCREMENT-137.md",
+      "remaining": "At independently tested commit bac498b, 100 local bindings cover 97 distinct original IDs; 103 original IDs remain unmapped. Full per-ID semantic acceptance, remaining catalog and active output coverage, and independently authorized review remain open."
+    }
+  },
+  "blocked": {
+    "FIX-003-12": "External approval of terms, pricing, tax and payment is required.",
+    "FIX-005-01": "Private staging and permission for state changes and cleanup are required.",
+    "FIX-005-09": "External production authorization and independent policy review are required.",
+    "FIX-006-08": "Independent CI passed local OIDC and reviewer-role fixtures. Real identity-provider enrollment and an independent human decision remain required.",
+    "FIX-006-10": "Actual designated-recipient delivery, revocation and deletion evidence are required.",
+    "FIX-008-04": "Actual operator time must be measured.",
+    "FIX-008-05": "External pilot and commercial evidence are required."
+  },
+  "phases": {
+    "J-01": {
+      "status": "PARTIAL",
+      "reason": "Pinned source and local Node tests. Clean WSL installation and rollback remain."
+    },
+    "J-02": {
+      "status": "PARTIAL",
+      "reason": "Historical branch artifacts for TB-036–058 now match reachable ancestor blobs. Per-ID semantic integration and ambiguous references remain unverified."
+    },
+    "J-03": {
+      "status": "PARTIAL",
+      "reason": "Fixture scope and SQLite recovery tested. Full common contract remains."
+    },
+    "J-04": {
+      "status": "PARTIAL",
+      "reason": "Mandatory local verifier and CI configuration added. Protected CI and historical coverage remain."
+    },
+    "J-05": {
+      "status": "PARTIAL",
+      "reason": "Fixture privacy and capture tests pass. All legacy exports remain."
+    },
+    "K-01": {
+      "status": "PARTIAL",
+      "reason": "Scoped intake form, draft, signed consent and accepted plan exist. Execution binding and commercial approval remain."
+    },
+    "K-02": {
+      "status": "PARTIAL",
+      "reason": "Local capability-scoped bilingual form, persistence and signed attestations exist. External identity and independent domain verification remain."
+    },
+    "K-03": {
+      "status": "PARTIAL",
+      "reason": "Fixture oracle and exception gates exist. Full merchant rule approval remains."
+    },
+    "K-04": {
+      "status": "PARTIAL",
+      "reason": "Fixture budgets and resource grants tested. Other execution environments remain."
+    },
+    "L-01": {
+      "status": "PARTIAL",
+      "reason": "T013 fixture runner and report tested. Full acceptance remains scoped to local fixtures."
+    },
+    "L-04": {
+      "status": "PARTIAL",
+      "reason": "T013 tested in 12 emulated combinations. Full agreed store journey remains."
+    },
+    "L-05": {
+      "status": "PARTIAL",
+      "reason": "20 synthetic orders tested. Distinct full lifecycle scenarios remain."
+    },
+    "M-01": {
+      "status": "PARTIAL",
+      "reason": "Scoped local live progress, failed steps, stop and monitoring restart are tested. Full operator application and safe execution restart remain."
+    },
+    "M-02": {
+      "status": "PARTIAL",
+      "reason": "Fixture findings and screenshots tested. Full manual workflow remains."
+    },
+    "M-03": {
+      "status": "PARTIAL",
+      "reason": "Local bilingual PDF rendering and monetary context tests pass. Full client and developer acceptance remains."
+    },
+    "M-04": {
+      "status": "PARTIAL",
+      "reason": "Local approval and atomic publication tested. Real recipient and identity remain."
+    },
+    "M-05": {
+      "status": "PARTIAL",
+      "reason": "Fixture comparisons and durable retest claims cover interruption and refuse uncertain repeats. Real version provenance and full browser integration remain."
+    },
+    "N-01": {
+      "status": "BLOCKED",
+      "reason": "Private staging and written permission required."
+    },
+    "N-02": {
+      "status": "BLOCKED",
+      "reason": "Real consenting merchant and developer verification required."
+    },
+    "N-03": {
+      "status": "BLOCKED",
+      "reason": "External commercial, tax and privacy approval required."
+    },
+    "N-04": {
+      "status": "BLOCKED",
+      "reason": "Real paid order and recipient evidence required."
+    },
+    "O-01": {
+      "status": "PARTIAL",
+      "reason": "One customer-gateway fixture runner is registered. A separate local-only financial lab implements 18 cases and 20 variants. The remaining 120 gateway case runners and independent merchant coverage remain unverified."
+    },
+    "O-06": {
+      "status": "PARTIAL",
+      "reason": "Coverage ledger and synthetic benchmark exist. Independent blind benchmark remains."
+    },
+    "P-01": {
+      "status": "PARTIAL",
+      "reason": "Fixture discovery exists. Broader independent storefront evidence remains."
+    },
+    "P-02": {
+      "status": "PARTIAL",
+      "reason": "Controlled themes tested. Independent installations and pilot evidence remain."
+    },
+    "Q-01": {
+      "status": "PARTIAL",
+      "reason": "Fixture environment and grants separated. Production policy remains disabled."
+    },
+    "Q-02": {
+      "status": "PARTIAL",
+      "reason": "Exact fixture resource grants and budgets tested. Real production policy remains."
+    },
+    "Q-03": {
+      "status": "BLOCKED",
+      "reason": "Independent review and authorized merchant pilot required."
+    },
+    "S-01": {
+      "status": "PARTIAL",
+      "reason": "Tenant-scoped SQLite tests exist. Authenticated portal roles remain."
+    },
+    "S-02": {
+      "status": "PARTIAL",
+      "reason": "SQLite reservations and instance recovery tested. Full service recovery remains."
+    },
+    "S-04": {
+      "status": "BLOCKED",
+      "reason": "Five recurring clients over two months are required."
+    },
+    "T-03": {
+      "status": "BLOCKED",
+      "reason": "Ten real paid orders and measured operator time are required."
+    },
+    "T-04": {
+      "status": "BLOCKED",
+      "reason": "Three consecutive months of actual revenue and labor measurements are required."
+    },
+    "U-01": {
+      "status": "BLOCKED",
+      "reason": "A clean user WSL installation and recovery test are required."
+    },
+    "U-02": {
+      "status": "BLOCKED",
+      "reason": "Full evidence and real owner and developer reviews are required."
+    },
+    "U-03": {
+      "status": "BLOCKED",
+      "reason": "Full acceptance and commercial evidence are required."
+    }
+  }
+}

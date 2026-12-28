@@ -31,7 +31,7 @@ export function evaluateReportContract(input = {}) {
   for (const c of checks) if (['PASS','WARN','FAIL'].includes(c.status)) counts[c.status.toLowerCase()]++;
   const completed = counts.pass + counts.warn + counts.fail;
   const known = input.hasApprovedPlan === true && Number.isSafeInteger(plannedTotal) && plannedTotal > 0;
-  const decision = evaluateDecision({...input, checks, invalid:blockers.length > 0});
+  const decision = evaluateDecision({...input, checks, retestEvidenceRows:input.rows ?? input.checks, invalid:blockers.length > 0});
   return {
     runId:input.runId || null, reportId:'QA-' + String(slug || '').toUpperCase(), revision:input.revision || 'rev-1',
     measuredAt:input.measuredAt || input.timestamp || null, exportedAt:new Date().toISOString(),

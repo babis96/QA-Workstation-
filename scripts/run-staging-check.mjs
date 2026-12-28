@@ -1,14 +1,25 @@
-import { execFileSync } from 'node:child_process';
-import fs from 'node:fs';
+import {execFileSync} from 'node:child_process';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import {fileURLToPath} from 'node:url';
+import {parseArgs} from 'node:util';
+import {requirePrivateOutputDirectory} from '../lib/legacy-private-output.mjs';
 
-const repoRoot = fileURLToPath(new URL('..', import.meta.url));
-const outIdx = process.argv.indexOf('--out-dir');
-const outDir = path.resolve(repoRoot, outIdx >= 0 ? process.argv[outIdx + 1] : 'artifacts/staging-latest');
-fs.mkdirSync(outDir, { recursive: true });
-
-execFileSync(process.execPath, ['scripts/run-api-contracts.mjs', '--out', path.join(outDir, 'api-contracts.json')], { cwd: repoRoot, stdio: 'inherit', env: process.env });
-execFileSync(process.execPath, ['scripts/run-perf-budget.mjs', '--out', path.join(outDir, 'perf-budget.json')], { cwd: repoRoot, stdio: 'inherit', env: process.env });
-
-console.log(JSON.stringify({ gate: 'TB-053-staging-check', overallStatus: 'GO' }, null, 2));
+const root=fileURLToPath(new URL('..',import.meta.url));
+try{
+ const {values}=parseArgs({options:{'out-dir':{type:'string'},config:{type:'string'}}});
+ const directory=requirePrivateOutputDirectory(values['out-dir'],{root:process.env.QA_PRIVATE_LEGACY_OUTPUT_ROOT});
+ const config=values.config||'config/qa.targets.staging.example.json';
+ if(config!=='config/qa.targets.staging.example.json')throw Error('STAGING_CONFIG_REVIEW_REQUIRED');
+ const env={};
+ for(const key of ['PATH','HOME','USERPROFILE','SystemRoot','SYSTEMROOT','TEMP','TMP','TMPDIR','LANG','LC_ALL'])
+  if(typeof process.env[key]==='string')env[key]=process.env[key];
+ env.QA_PRIVATE_LEGACY_OUTPUT_ROOT=directory;
+ const options={cwd:root,env,stdio:'pipe',timeout:300000,maxBuffer:16000000};
+ execFileSync(process.execPath,['scripts/run-api-contracts.mjs','--config',config,
+  '--out',path.join(directory,'api-contracts.json')],options);
+ execFileSync(process.execPath,['scripts/run-perf-budget.mjs','--out',path.join(directory,'perf-budget.json')],options);
+ console.log(JSON.stringify({gate:'TB-053-staging-check',overallStatus:'GO',scope:'local fixture'}));
+}catch{
+ console.error('STAGING_CHECK_REVIEW_REQUIRED');
+ process.exitCode=2;
+}

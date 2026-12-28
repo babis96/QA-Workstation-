@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0346",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Protect local intake session files",
+  "outcome": "Reject unsafe intake paths and remove only the unchanged link owned by the session.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Publish private records with an exclusive filesystem link.",
+    "Require private owned intake paths before opening the database.",
+    "Remove only the unchanged session link and exercise concurrent writers and shutdown."
+  ],
+  "scope": {
+    "include": [
+      "Prevent concurrent record replacement and preserve files replaced outside the intake session."
+    ],
+    "exclude": [
+      "Main, paid services, publication, live customer execution and independent checkpoint certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "scripts/qbe-intake-serve.cjs",
+      "purpose": "Local intake session boundary."
+    },
+    {
+      "path": "tests/qbe-intake-session-files.test.mjs",
+      "purpose": "Local intake session boundary."
+    }
+  ],
+  "outputs": [
+    "scripts/qbe-intake-serve.cjs",
+    "tests/qbe-intake-session-files.test.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Require private intake directories.",
+      "check": {
+        "kind": "file_contains",
+        "path": "scripts/qbe-intake-serve.cjs",
+        "text": "INTAKE_PRIVATE_DIRECTORY_REQUIRED"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Verify collision and cleanup behavior.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/qbe-intake-session-files.test.mjs",
+        "text": "intake session removes only its own unchanged private link"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798364665,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798364665,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798364665,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for independent verification"
+    }
+  ],
+  "provenance": null
+}

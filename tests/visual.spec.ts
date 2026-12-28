@@ -11,6 +11,7 @@ for (const S of loadSites()) {
     test.skip(off(S, 'visual'), 'απενεργοποιημένο στο sites.json');
     for (const p of paths) {
       test(`στιγμιότυπο ${p}`, async ({ page }) => {
+        if (S.baseURL !== 'https://practicesoftwaretesting.com' || S.name !== 'practicesoftwaretesting.com') throw Error('QBE_PRIVATE_VISUAL_BASELINE_BLOCKED');
         await page.goto(new URL(p, S.baseURL).toString());
         await page.waitForLoadState('networkidle').catch(() => {});
         await page.waitForTimeout(800);

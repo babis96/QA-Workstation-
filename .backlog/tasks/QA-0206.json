@@ -1,0 +1,496 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0206",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Review FIX-006 contracts",
+  "outcome": "Independently review the contracts and requirement crosswalk for FIX-006.",
+  "status": "awaiting_verification",
+  "revision": 70,
+  "priority": 1,
+  "required": true,
+  "required_capability": 3,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Generate checkpoint-review-template 006 and inspect the pinned checkpoint register and current implementation.",
+    "For each checkpoint record its scope, related requirement IDs, dependencies, artifacts and named checks.",
+    "Record blockers and existing coverage. Avoid duplicating work already performed under a requirement.",
+    "Write .backlog/reviews/FIX-006.json and submit for independent review."
+  ],
+  "scope": {
+    "include": [
+      "Contract review for FIX-006; no product execution."
+    ],
+    "exclude": [
+      "Main branch changes, paid services, publication and live customer actions without explicit authorization."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "config/product-checkpoints.json",
+      "purpose": "Pinned checkpoint descriptions, status and evidence."
+    },
+    {
+      "path": "config/product-traceability.json",
+      "purpose": "Separate planning requirement IDs for the crosswalk."
+    },
+    {
+      "path": "PRODUCT_CHECKPOINTS.md",
+      "purpose": "Human-readable checkpoint register."
+    }
+  ],
+  "outputs": [
+    ".backlog/reviews/FIX-006.json"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 20,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "The FIX-006 review covers each checkpoint, its requirement crosswalk, scope and named checks.",
+      "check": {
+        "kind": "checkpoint_review",
+        "path": ".backlog/reviews/FIX-006.json",
+        "group": "006"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798271697,
+      "actor": "migration",
+      "action": "add",
+      "detail": "Imported into backlog protocol v1"
+    },
+    {
+      "at": 1798272907,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798272966,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798293120,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Review omitted the two SIGKILL boundary tests and did not identify the missing store-version comparison evidence."
+    },
+    {
+      "at": 1798293121,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798293205,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798293440,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "The screenshot review also needs the missing, duplicate and pixel-mask checks, and PDF coverage remains incomplete."
+    },
+    {
+      "at": 1798293441,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798293441,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798293539,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Allow future corrections requested by the independent reviewer; the original three local claims have been used."
+    },
+    {
+      "at": 1798293539,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Allow review iterations without changing acceptance or verification requirements. | before=4ca9d99fae826be262d9535a9ab406768177f43595e611e310883156c5506db1 after=5b3802907c7feaf82a729f102d911d2b0833e0df06723cbdd36c1d73495acccf"
+    },
+    {
+      "at": 1798293540,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798293540,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798295944,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Record the new finding-level retest implementation and the remaining browser and version-evidence checks."
+    },
+    {
+      "at": 1798295944,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798295945,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798298363,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Record actual Chromium finding comparison and the no-claim regression."
+    },
+    {
+      "at": 1798298364,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798298364,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798298903,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Record observed financial and business failure causes."
+    },
+    {
+      "at": 1798298903,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Allow additional evidence corrections after the six local review attempts. Acceptance and independent verification remain unchanged. | before=5b3802907c7feaf82a729f102d911d2b0833e0df06723cbdd36c1d73495acccf after=d1e1f1ef0107fbf6f3d455eecc2839c1a1dd3295c3a4003b16703bf2f73cc06c"
+    },
+    {
+      "at": 1798298904,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798298905,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798299732,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Record durable fixture retest recovery and its interruption boundaries."
+    },
+    {
+      "at": 1798299732,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798299733,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798302696,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Review integrity of fixture audit results and cross-check report and receipt summaries."
+    },
+    {
+      "at": 1798302697,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798302811,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798304457,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Review a common result model for planner, browser, API, manual and legacy report evidence."
+    },
+    {
+      "at": 1798304457,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798304457,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798305759,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Extend the result model to discovery and scoped manual records, and verify browser/API attribution."
+    },
+    {
+      "at": 1798305759,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798305870,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798306052,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Reconcile bilingual PDF counts and enforce early rejection of unbound audits after regression checks."
+    },
+    {
+      "at": 1798306052,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798306053,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798306228,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Reconcile scenario summaries with separate API findings and preserve the premium section contract."
+    },
+    {
+      "at": 1798306344,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Allow one further evidence review after the scenario-summary regression fix. Acceptance and independent verification remain unchanged. | before=d1e1f1ef0107fbf6f3d455eecc2839c1a1dd3295c3a4003b16703bf2f73cc06c after=6326cda96757a7ba02cb78b4bc2af40e67d5971a335a69c2239c3fcc671f4878"
+    },
+    {
+      "at": 1798306345,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798306345,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798306825,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Record physical report variants and the stricter audit binding checks found by the public browser gate."
+    },
+    {
+      "at": 1798306825,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Allow one further evidence review after the browser-gate failure. Acceptance and independent verification remain unchanged. | before=6326cda96757a7ba02cb78b4bc2af40e67d5971a335a69c2239c3fcc671f4878 after=dce7c9137e37dcefaf34f5a268cab639b171d0680ac24798375f93d7298d45b0"
+    },
+    {
+      "at": 1798306826,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798306826,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798307081,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Record the completed local bilingual report variant checks for FIX-006-07."
+    },
+    {
+      "at": 1798307082,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Allow one further review after physical report checks. Acceptance and independent verification remain unchanged. | before=dce7c9137e37dcefaf34f5a268cab639b171d0680ac24798375f93d7298d45b0 after=a7a703b970da3212b49425c656bba695ca24d68a2fc15e2fa9df9996024f9146"
+    },
+    {
+      "at": 1798307082,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798307083,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798307271,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Review per-case report details and the browser viewport test after the GitHub gate."
+    },
+    {
+      "at": 1798307271,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Allow one further evidence review after the viewport assertion fix. Acceptance and independent verification remain unchanged. | before=a7a703b970da3212b49425c656bba695ca24d68a2fc15e2fa9df9996024f9146 after=9ab66eb161bd158a4043cfb530c7d3290917b8586387a9efb8314d51c6f4a516"
+    },
+    {
+      "at": 1798307272,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798307272,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798307383,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Record the passed three-browser common-model tests and case-level report reconciliation."
+    },
+    {
+      "at": 1798307383,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Allow one further evidence review after the browser gate. Acceptance and independent verification remain unchanged. | before=9ab66eb161bd158a4043cfb530c7d3290917b8586387a9efb8314d51c6f4a516 after=5cf673e6e0e1327f504f5700cfd14a2087441bae42de7b704328147049177c9e"
+    },
+    {
+      "at": 1798307384,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798307384,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798307759,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Review independent receipt checks for financial and business failure causes."
+    },
+    {
+      "at": 1798307760,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Allow one further evidence review after receipt classification checks. Acceptance and independent verification remain unchanged. | before=5cf673e6e0e1327f504f5700cfd14a2087441bae42de7b704328147049177c9e after=fa3a20b73523e9b668696e0c6ca0716c54dddb8f107ca7505bd8b375444a6d1d"
+    },
+    {
+      "at": 1798307760,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798307760,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798308272,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Record the completed full-browser case-level report reconciliation."
+    },
+    {
+      "at": 1798308272,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Allow one further evidence review after the successful browser gate. Acceptance and independent verification remain unchanged. | before=fa3a20b73523e9b668696e0c6ca0716c54dddb8f107ca7505bd8b375444a6d1d after=fb5f6bf6b30f5a72646d1dd807c88b40b28ba9228823c80b8e886dc5fd292040"
+    },
+    {
+      "at": 1798308273,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798308273,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798311435,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Review the tested legacy failure cause reporting and bilingual output."
+    },
+    {
+      "at": 1798311435,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Permit one further evidence review. Acceptance and independent verification remain unchanged. | before=fb5f6bf6b30f5a72646d1dd807c88b40b28ba9228823c80b8e886dc5fd292040 after=454a76224584c65662ef22ccd53ad88366992936d0d19ece993dc4f32b92fe1c"
+    },
+    {
+      "at": 1798311436,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798311436,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

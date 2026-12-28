@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-98003",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Restore scoped fixture evidence after independent CI",
+  "outcome": "Bind eligible local fixture checkpoints to primary and independent CI results from the same tested commit.",
+  "status": "awaiting_verification",
+  "revision": 10,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Read the latest successful primary and independent CI logs and existing scoped proof rules.",
+    "Rebuild local checkpoint and source bindings from the exact tested Git tree.",
+    "Preserve the independent operational backlog requirements and record external limitations."
+  ],
+  "scope": {
+    "include": [
+      "Locally scoped checkpoint evidence and regenerated register after verified CI."
+    ],
+    "exclude": [
+      "Main, paid services, publication, customer actions, and operational trusted-verifier signatures."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "config/product-scoped-ci-proofs.json",
+      "purpose": "Existing source and receipt bindings."
+    },
+    {
+      "path": "config/product-checkpoint-evidence.json",
+      "purpose": "Local engineering evidence statuses."
+    },
+    {
+      "path": "scripts/audit_scoped_ci_proofs.py",
+      "purpose": "Exact verification requirements."
+    }
+  ],
+  "outputs": [
+    "config/product-scoped-ci-proofs.json",
+    "config/product-checkpoint-evidence.json",
+    "config/product-checkpoints.json",
+    "PRODUCT_CHECKPOINTS.md",
+    "PRODUCT_COMPLETION_STATUS.md",
+    "certifications/PRODUCT-INCREMENT-133.md",
+    "config/product-implementation-trace.json"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "The scoped proof names the independently tested commit.",
+      "check": {
+        "kind": "file_contains",
+        "path": "config/product-scoped-ci-proofs.json",
+        "text": "f06e8ce5006c3a6b74be5b5b57e32607325f8686"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "The local evidence describes independent CI and its limitations.",
+      "check": {
+        "kind": "file_contains",
+        "path": "certifications/PRODUCT-INCREMENT-133.md",
+        "text": "52215072294"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798435104,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798435105,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798435219,
+      "actor": "codex",
+      "action": "release",
+      "detail": "Include the required regenerated implementation trace in task outputs."
+    },
+    {
+      "at": 1798435219,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Record the trace regeneration required by the scoped proof change. | before=657d8da0545ecec45f838163d0ff4ab4a48539658403fe0f787ef037ddcae9be after=59c162745b77441e6ace40805659abd5e8494dc0425fcf055d775a5a90e54f47"
+    },
+    {
+      "at": 1798435220,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798435247,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798437273,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Bind the fixture decisions to the newer completed independent CI run."
+    },
+    {
+      "at": 1798437273,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Pin the later tested commit without changing checkpoint scope. | before=59c162745b77441e6ace40805659abd5e8494dc0425fcf055d775a5a90e54f47 after=ad10d02bfebbf485248c194f00f80a4221f3f67d0c7073bab3d33543a0453cff"
+    },
+    {
+      "at": 1798437274,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798437360,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

@@ -51,7 +51,7 @@ textarea{min-height:3em}.finding{padding:12px 0;border-top:1px solid #aebebe}.fi
 try {
 const D = __DATA__;
 const H = D.history, L = H[H.length - 1] || {};
-const esc = s => String(s).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
+const esc = s => String(s ?? '—').replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
 const total = x => (x.passed || 0) + (x.failed || 0) + (x.flaky || 0);
 const rate = x => total(x) ? Math.round(100 * (x.passed || 0) / total(x)) : 0;
 function chart(vals, color, unit) {
@@ -69,12 +69,46 @@ let h = '<div class="k">' +
   '<div class="c"><b class="warn">' + (L.flaky || 0) + '</b><small>ασταθή</small></div>' +
   '<div class="c"><b>' + (L.warns || 0) + '</b><small>προειδοποιήσεις</small></div></div>';
 h = (D.client ? '<h2>Αναφορά ελέγχου · ' + esc(D.client) + '</h2>' : '') + '<p>Εκτέλεση UTC · ' + esc(L.t.slice(0,19).replace('T',' ')) + (L.sha ? ' · commit <code>' + esc(L.sha) + '</code>' : '') + '</p>' + h;
-h += '<p>Εκτελέστηκαν ' + total(L) + ' από ' + (total(L) + L.skipped) + ' περιπτώσεις · Παραλείψεις ' + L.skipped + '</p>';
+h += '<p>Εκτελέστηκαν ' + total(L) + ' από ' + (total(L) + (L.skipped || 0)) + ' περιπτώσεις · Παραλείψεις ' + (L.skipped || 0) + '</p>';
+if (D.resultModel) {
+ const m=D.resultModel;
+ h+='<section><h2>Καταγραφές εκτέλεσης</h2><p>SHA-256 · <code>'+esc(m.digest)+'</code></p><table><thead><tr><th>Πηγή</th><th>Επιτυχία</th><th>Αποτυχία</th><th>Ασταθή</th><th>Παράλειψη</th><th>Μπλοκαρισμένα</th><th>Χωρίς δοκιμή</th></tr></thead><tbody>';
+ for(const source of ['planner','browser','api','manual','legacy']){
+  const rows=m.entries.filter(r=>r.source===source);
+  if(!rows.length)continue;
+  h+='<tr><td>'+esc(source)+'</td>'+['passed','failed','flaky','skipped','blocked','untested'].map(status=>'<td>'+rows.filter(r=>r.status===status).length+'</td>').join('')+'</tr>';
+ }
+ h+='</tbody></table><p>Οι χειροκίνητες καταγραφές χειριστή χρειάζονται ανεξάρτητη επαλήθευση.</p><p>Χειροκίνητα ευρήματα · '+m.findings.filter(f=>f.origin==='manual').length+'</p>';
+ const reasons=m.entries.filter(r=>r.reason&&['failed','blocked'].includes(r.status));
+ if(reasons.length){
+  h+='<h3>Καταγεγραμμένες αιτίες αποτυχίας</h3><table><thead><tr><th>Δοκιμή</th><th>Προσπάθεια</th><th>Προφίλ</th><th>Πηγή</th><th>Αιτία</th></tr></thead><tbody>';
+  for(const r of reasons)h+='<tr>'+[r.caseId,r.attempt,r.profile,r.source,r.reason].map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>';
+  h+='</tbody></table>';
+ }
+ h+='</section>';
+}
 if (D.errors.length) h += '<h2>Σφάλματα εκτέλεσης</h2><ul>' + D.errors.map(e => '<li>' + esc(e) + '</li>').join('') + '</ul>';
 const browserLabel = p => ({ desktop:'Chromium desktop', mobile:'Chromium Pixel 7', Firefox:'Firefox', WebKit:'WebKit' }[p] || p);
 const projects = [...new Set(D.coverage.map(c => c.project))];
 h += '<p>Περιβάλλοντα δοκιμής · ' + projects.map(p => esc(p === 'mobile' ? 'Chromium · εξομοίωση Pixel 7' : p === 'desktop' ? 'Desktop Chromium' : p)).join(' / ') + '</p>';
 h += '<div id="manual-list"></div>';
+if(D.retestComparison){
+ const R=D.retestComparison;
+ h+='<section id="retest-report"><h2>Retest · Revision comparison</h2><p>Baseline: '+esc(R.baseline||'Captured initial baseline')+' · Current: '+esc(R.current)+'</p>';
+ h+='<table><thead><tr><th>Case ID</th><th>Browser</th><th>Before</th><th>After</th><th>State</th></tr></thead><tbody>';
+ for(const r of R.rows)h+='<tr><td>'+esc(r.caseId)+'</td><td>'+esc(r.browser)+'</td><td>'+esc(r.before)+'</td><td>'+esc(r.after)+'</td><td>'+esc(r.state)+'</td></tr>';
+ h+='</tbody></table></section>';
+}
+if(Array.isArray(D.exploratoryFindings)){
+ h += '<h2>Exploratory QA · Ιδιωτική αναφορά</h2><p>Χειροκίνητες παρατηρήσεις, χωρίς ανεξάρτητη επαλήθευση. Τα hashes πιστοποιούν μόνο την ακεραιότητα των αρχείων.</p>';
+ for(const r of D.exploratoryFindings){
+ h += '<article class="finding"><h3>'+esc(r.charterId)+' · '+esc(r.status)+'</h3><dl><dt>Βήματα</dt><dd>'+esc(r.steps.join('\\n'))+'</dd><dt>Αναμενόμενο</dt><dd>'+esc(r.expected)+'</dd><dt>Πραγματικό</dt><dd>'+esc(r.actual)+'</dd><dt>Επίπτωση</dt><dd>'+esc(r.impact)+'</dd></dl>';
+ for(const e of r.evidence)h += '<p>Screenshot · '+esc(e.bytes)+' bytes · SHA-256 <code>'+esc(e.sha256)+'</code></p>';
+ h += '</article>';
+ }
+ if(!D.exploratoryFindings.length)h += '<p>Δεν υπάρχουν αποθηκευμένες παρατηρήσεις.</p>';
+}
+
 const browsersByFault = new Map();
 for (const c of D.coverage.filter(c => c.scope && c.status === 'unexpected')) {
   const finding = D.failures.find(f => f.identity === c.identity);
@@ -139,7 +173,7 @@ if (journeys.length) {
       'CHECKOUT-FORM': 'Η συμφωνημένη φόρμα δεν εμφανίστηκε.'
     };
     h += '<li><b>' + esc(s.id) + ' · ' + esc(c.devices.join(' / ')) + '</b> · ' + esc(result) + (code ? '<br>' + esc(code) + ' · ' + esc(impact[code]) : '') + '<br>' +
-      esc([s.client, s.environment, s.origin + s.path, 'έκδοση ' + s.revision, 'SKU ' + s.sku, s.variant, '×' + s.quantity, s.subtotal + ' ' + s.currency, 'έγκριση ' + s.approvedOn].join(' · ')) + '</li>';
+      esc([s.client, s.environment, (s.origin ?? '—') + (s.path ?? ''), 'έκδοση ' + (s.revision ?? '—'), 'SKU ' + (s.sku ?? '—'), s.variant, '×' + (s.quantity ?? '—'), (s.subtotal ?? '—') + ' ' + (s.currency ?? ''), 'έγκριση ' + (s.approvedOn ?? '—')].join(' · ')) + '</li>';
   }
   h += '</ul>';
 }
@@ -179,6 +213,51 @@ const labels = { expected: 'Αναμενόμενο αποτέλεσμα', unexpe
 h += '<h2>Παράρτημα · Κάλυψη ανά σενάριο και συσκευή</h2><table><thead><tr><th>Περίπτωση</th><th>Αποτέλεσμα</th><th>Προσπάθειες</th></tr></thead><tbody>';
 for (const c of D.coverage) h += '<tr><td>' + esc(c.name) + '</td><td>' + esc(labels[c.status] || c.status) + (c.reason ? '<br>' + esc(c.reason) : '') + '</td><td>' + c.attempts + '</td></tr>';
 document.getElementById('app').innerHTML = h + '</tbody></table>';
+const cc = D.competitiveCoverage;
+const panel = document.createElement('section');
+panel.textContent = cc ? 'Εγκεκριμένο πεδίο αγοράς: '+cc.total+' | Εκτελέστηκαν: '+(cc.executedCoverage === null ? 'N/A' : (cc.executedCoverage*100).toFixed(1)+'%')+' | Επιτυχίες: '+cc.counts.passed+' | Αποτυχίες: '+cc.counts.failed+' | Αποκλεισμένα: '+cc.counts.blocked+' | Παραλείψεις: '+cc.counts.skipped+' | Αδοκίμαστα: '+cc.counts.untested : 'Εγκεκριμένη κάλυψη αγοράς: μη διαθέσιμη';
+document.getElementById('app').prepend(panel);
+const financial = document.createElement('section');
+financial.id='financial-discrepancies';
+financial.textContent = D.financialDiscrepancies === null || D.financialDiscrepancies === undefined ? 'Οικονομικά τεκμήρια: μη διαθέσιμα' : 'Οικονομικές αποκλίσεις (ελάχιστες νομισματικές μονάδες): '+D.financialDiscrepancies.length;
+for(const row of D.financialDiscrepancies || []){const line=document.createElement('p');line.textContent=row.source.toUpperCase()+' '+({subtotalMinor:'Υποσύνολο',discountMinor:'Έκπτωση',shippingMinor:'Μεταφορικά',taxMinor:'Φόρος',totalMinor:'Πληρωτέο'}[row.field] ?? row.field)+' | αναμενόμενο '+row.expected+' | πραγματικό '+row.actual;financial.appendChild(line);}
+document.getElementById('app').prepend(financial);
+if(D.localizationAudits?.length){
+ const section=document.createElement('section');section.id='competitive-localization';
+ const h=document.createElement('h2');h.textContent='Γλώσσα και τοπικοποίηση';section.appendChild(h);
+ for(const a of D.localizationAudits){const p=document.createElement('p');p.textContent=a.route+' | '+a.locale+' | '+a.direction+' | '+a.findings.length+' αποκλίσεις';section.appendChild(p);for(const f of a.findings){const line=document.createElement('p');line.textContent=f.kind+' '+(f.selector||'');section.appendChild(line);}}
+ const note=document.createElement('p');note.textContent='Η ποιότητα μετάφρασης απαιτεί ανθρώπινο έλεγχο.';section.appendChild(note);document.getElementById('app').prepend(section);
+}
+if(D.visualAudits?.length){
+ const section=document.createElement('section');section.id='competitive-visual';
+ const h=document.createElement('h2');h.textContent='Οπτικές αποκλίσεις';section.appendChild(h);
+ for(const a of D.visualAudits){const p=document.createElement('p');p.textContent=a.route+' | '+a.device+' | '+a.changedPixels+'/'+a.totalPixels+' pixels | '+(a.ratio*100).toFixed(3)+'% | όριο '+(a.tolerance*100).toFixed(3)+'% | '+(a.status==='changed'?'Οπτική αλλαγή':'Εντός ορίου');section.appendChild(p);}
+ document.getElementById('app').prepend(section);
+}
+if(D.performanceLab?.length){
+ const section=document.createElement('section');section.id='competitive-performance';
+ const h=document.createElement('h2');h.textContent='Απόδοση — εργαστηριακές μετρήσεις';section.appendChild(h);
+ for(const a of D.performanceLab){const p=document.createElement('p');p.textContent=a.route+' | '+a.profile+' | '+a.sampleCount+' μετρήσεις | LCP '+Math.round(a.medians.lcp)+' ms | CLS '+a.medians.cls.toFixed(3)+' | TTFB '+Math.round(a.medians.ttfb)+' ms';section.appendChild(p);for(const f of a.findings){const warning=document.createElement('p');warning.textContent='Υπέρβαση ορίου: '+f.metric.toUpperCase()+' '+f.median.toFixed(3)+' / '+f.threshold;section.appendChild(warning);}}
+ const note=document.createElement('p');note.textContent='Ίδιο browser context, απενεργοποιημένη cache. Ελεγχόμενη καθυστέρηση απόκρισης, χωρίς περιορισμό εύρους ζώνης upstream. Δεν είναι δεδομένα πραγματικών χρηστών.';section.appendChild(note);document.getElementById('app').prepend(section);
+}
+if(D.accessibilityAudits?.length){
+ const section=document.createElement('section');section.id='competitive-accessibility';
+ const h=document.createElement('h2');h.textContent='Προσβασιμότητα — αυτοματοποιημένοι έλεγχοι';section.appendChild(h);
+ for(const a of D.accessibilityAudits){const p=document.createElement('p');p.textContent=a.route+' | Αποτυχίες πληκτρολογίου: '+a.keyboardFailures+'/'+a.keyboardChecks+' | '+a.violations.map(v=>v.id+' ('+v.count+')').join(', ');section.appendChild(p);}
+ const note=document.createElement('p');note.textContent='Απαιτείται χειροκίνητος έλεγχος. Δεν αποτελεί πιστοποίηση WCAG.';section.appendChild(note);document.getElementById('app').prepend(section);
+}
+if(D.evidenceMetadata?.length){
+ const section=document.createElement('section');section.id='competitive-evidence';
+ const heading=document.createElement('h2');heading.textContent='Αποδεικτικά στοιχεία — απαιτείται ιδιωτικός έλεγχος';section.appendChild(heading);
+ for(const e of D.evidenceMetadata){const line=document.createElement('p');line.textContent=({screenshot:'Στιγμιότυπο',trace:'Ίχνος εκτέλεσης',video:'Βίντεο'}[e.kind])+' | '+e.size+' bytes | SHA-256: '+e.sha256;section.appendChild(line);}
+ document.getElementById('app').prepend(section);
+}
+if(D.triageGroups?.length){
+ const triage=document.createElement('section');triage.id='offline-triage';
+ const heading=document.createElement('h2');heading.textContent='Αυτόματη αξιολόγηση ευρημάτων — μη επιβεβαιωμένες υποθέσεις';triage.appendChild(heading);
+ for(const g of D.triageGroups){const line=document.createElement('p');line.textContent=g.name+' | '+({real_bug:'Πιθανό σφάλμα προϊόντος',environment:'Περιβάλλον',test_issue:'Πρόβλημα δοκιμής',flaky:'Ασταθής δοκιμή',unknown:'Άγνωστο'}[g.category]??'Άγνωστο')+' | '+({high:'Υψηλή',medium:'Μεσαία',low:'Χαμηλή',unassessed:'Μη αξιολογημένη'}[g.severity]??'Μη αξιολογημένη')+' | '+g.projects.join(', ')+' | Εμφανίσεις: '+g.occurrences+' | '+({ENVIRONMENT_SIGNAL:'Ελέγξτε τη σύνδεση και την εγκατάσταση του προγράμματος περιήγησης.',TEST_SIGNAL:'Ελέγξτε τον επιλογέα ή τη σύνταξη της δοκιμής.',FINANCIAL_ASSERTION:'Συγκρίνετε τους εγκεκριμένους οικονομικούς κανόνες με UI και API. Ελέγξτε την αποφυγή διπλών παραγγελιών.',CONTRACT_ASSERTION:'Συγκρίνετε την πραγματική απόκριση με την εγκεκριμένη σύμβαση API.',RETRY_RECOVERED:'Εξετάστε την αποτυχημένη προσπάθεια και επαναλάβετε υπό ίδιες συνθήκες.',INSUFFICIENT_EVIDENCE:'Συλλέξτε αναπαραγώγιμα βήματα και τεκμήρια.'}[g.reason]??'Απαιτείται διερεύνηση.');triage.appendChild(line);}
+ document.getElementById('app').prepend(triage);
+}
 if (typeof document.querySelector === 'function') {
   const sites = [...new Set(D.coverage.map(c => c.site))];
   const site = D.client || (sites.length === 1 && sites[0]);

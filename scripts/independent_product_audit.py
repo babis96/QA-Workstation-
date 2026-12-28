@@ -1,0 +1,284 @@
+#!/usr/bin/env python3
+"""Read pinned source rows and mandatory gate receipts independently."""
+import argparse
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from lib.executed_test_evidence import audit_bindings
+ID = re.compile(r"(?:QBE|APQA|UEA|ECJA|RIE)-\d{3}\Z")
+HEX = re.compile(r"[a-f0-9]{64}\Z")
+PINNED_MANIFEST_COMMIT = "ead91e5fd182e96b58b082add2eb71a6798c7ec4"
+PINNED_MANIFEST_SHA = "5a447511f3de0fb1a427eda8fc7d940769c6bd6e2c66ffd40674e50404538584"
+SUITE = re.compile(r"(?:tests|scripts)/(?:[A-Za-z0-9._-]+/)*[A-Za-z0-9._-]+\.test\.(?:mjs|cjs)\Z")
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def original(commit, path):
+    require(re.fullmatch(r"[a-f0-9]{40}", commit) is not None, "INVALID_COMMIT")
+    return subprocess.check_output(["git", "show", commit + ":" + path], cwd=ROOT, text=True, encoding="utf-8")
+
+
+def columns(line):
+    if not (line.startswith("|") and line.endswith("|")):
+        return []
+    return [x.strip() for x in line[1:-1].split("|")]
+
+
+def verify_manifest_pin(current, pinned):
+    require(sha(pinned) == PINNED_MANIFEST_SHA, "HISTORICAL_MANIFEST_HASH")
+    require(current == pinned, "MANDATORY_MANIFEST_CHANGED")
+
+
+def audit_manifest_pin():
+    path = "config/product-mandatory-gates.json"
+    pinned = original(PINNED_MANIFEST_COMMIT, path).encode("utf-8")
+    verify_manifest_pin((ROOT / path).read_bytes(), pinned)
+
+def audit_export_inventory(root=ROOT):
+    """Independently verify the static writer inventory without certifying output."""
+    register = read_json(root / "config/phase-eh-export-register.json")
+    require(isinstance(register, list), "EXPORT_REGISTER_TYPE")
+    indexed = {}
+    for row in register:
+        require(isinstance(row, dict) and isinstance(row.get("path"), str) and
+                row["path"] not in indexed, "EXPORT_DUPLICATE_OR_INVALID")
+        indexed[row["path"]] = row
+    actual = {}
+    for current, dirs, names in os.walk(root, followlinks=False):
+        directory = Path(current)
+        at_root = directory == root
+        dirs[:] = [d for d in dirs if d not in {".git", "node_modules", "artifacts"}
+                   and (not at_root or d in {"scripts", "dashboard", "lib"})
+                   and not (directory / d).is_symlink()]
+        for name in names:
+            file = directory / name
+            if file.is_symlink() or file.suffix not in {".mjs", ".cjs"} or name.endswith((".test.mjs", ".test.cjs")):
+                continue
+            raw = file.read_bytes()
+            source = raw.decode("utf-8")
+            direct = re.search(r"writeFile|copyFile|createWriteStream|\.pdf\(|printToPDF", source)
+            delegated = (("./private-export-transaction.mjs" in source and "publishPrivateBytes" in source) or
+                         ("private-record-store.mjs" in source and re.search(r"writePrivateBytes|writePrivateJson", source)) or
+                         (("lib/legacy-private-output.mjs" in source or "./legacy-private-output.mjs" in source) and re.search(r"writePrivateExport|writePrivateBundle|writePrivateReportPdfBundle", source)) or
+                         ("legacy-gate-output.mjs" in source and "publishLegacyGateOutput" in source) or
+                         ("private-client-reports.mjs" in source and "withPrivateClientReports" in source) or
+                         ("private-artifact-files.mjs" in source and "writePrivateArtifact" in source) or
+                         ("private-comparison-state.mjs" in source and "withPrivateComparisonState" in source) or
+                         ("private-trace-summary.mjs" in source and "exportSignedTraceSummary" in source) or
+                         ("signed-private-artifact.mjs" in source and "exportPrivateArtifact" in source))
+            if not direct and not delegated:
+                continue
+            rel = file.relative_to(root).as_posix()
+            signals = {
+                "scope": bool(re.search(r"scope|tenantId|runKey", source, re.I)),
+                "privacy": bool(re.search(r"scrub|redact|privacy|privatePath|assertPrivatePath", source, re.I)),
+                "approval": bool(re.search(r"requireApproval|approveDelivery|PUBLISH_APPROVED", source, re.I)),
+            }
+            findings = []
+            if not signals["scope"]:
+                findings.append("SCOPE_BINDING_UNCONFIRMED")
+            if not signals["privacy"]:
+                findings.append("PRIVACY_REVIEW_REQUIRED")
+            if not signals["approval"]:
+                findings.append("APPROVAL_BINDING_UNCONFIRMED")
+            guarded = rel in {"scripts/client-report.mjs", "lib/phase-eh-service.mjs"}
+            actual[rel] = {"path": rel, "sha256": sha(raw), "assessment": "static", "signals": signals,
+                           "findings": findings,
+                           "disposition": "guarded-path-review" if guarded else "internal-review-required"}
+    require(set(indexed) == set(actual), "EXPORT_INVENTORY_PATHS missing=" +
+            ",".join(sorted(set(actual) - set(indexed))) + " extra=" +
+            ",".join(sorted(set(indexed) - set(actual))))
+    for path, row in actual.items():
+        require(indexed[path] == row, "EXPORT_INVENTORY_ROW_" + path)
+    guarded = sum(r["disposition"] == "guarded-path-review" for r in actual.values())
+    return {"candidates": len(actual), "guardedPathReviews": guarded,
+            "remainingPathReviews": len(actual) - guarded}
+
+
+def audit_sources():
+    baseline = read_json(ROOT / "config/product-baseline.json")
+    commit = baseline["candidate"]["commit"]
+    trace = read_json(ROOT / "config/product-traceability.json")
+    require(trace["sourceCommit"] == commit, "TRACE_COMMIT")
+    backlog = original(commit, "PRODUCT_MASTER_BACKLOG.md").splitlines()
+    design = original(commit, "design/QA_BUSINESS_ENGINE_MASTER_DESIGN.md").splitlines()
+    source_rows = {}
+    for number, line in enumerate(backlog, 1):
+        c = columns(line)
+        if len(c) == 8 and c[0].isdigit() and ID.fullmatch(c[1]):
+            require(c[1] not in source_rows, "DUPLICATE_SOURCE_ID")
+            source_rows[c[1]] = (number, c[1:])
+    rows = trace["requirements"]
+    require(len(source_rows) == len(rows) == len({r["id"] for r in rows}) == 200, "REQUIREMENT_COUNT")
+    mapping_count = 0
+    for row in rows:
+        number, fields = source_rows[row["id"]]
+        actual = [row[k] for k in ("id", "phase", "prerequisite", "deliverable", "reuseAnchor",
+                                   "sourceDisposition", "historicalStatus")]
+        require(row["backlogLine"] == number and actual == fields, "REQUIREMENT_SOURCE_" + row["id"])
+        require(row["planningMappings"], "MISSING_MAPPING_" + row["id"])
+        for mapping in row["planningMappings"]:
+            c = columns(design[mapping["designLine"] - 1])
+            require(c == [row["id"]] + mapping["columns"], "DESIGN_SOURCE_" + row["id"])
+            mapping_count += 1
+        task = read_json(ROOT / ".backlog/tasks" / (row["id"] + ".json"))
+        require(task["id"] == row["id"], "TASK_ID_" + row["id"])
+    catalog = json.loads(original(commit, "lib/ecja-catalog.json"))["cases"]
+    tables = json.loads(original(commit, "lib/ecja-specifications.json"))["tables"]
+    ids = ["ECJA-T%03d" % i for i in range(1, 122)]
+    require([c["id"] for c in catalog] == ids and len(tables) == 6, "CATALOG_SOURCE")
+    indexed = []
+    for table in tables:
+        require(len(table) == 121 and {r["id"] for r in table} == set(ids), "SPEC_IDS")
+        indexed.append({r["id"]: r["fields"] for r in table})
+    require([c["id"] for c in trace["cases"]] == ids, "CATALOG_IDS")
+    for row, source in zip(trace["cases"], catalog):
+        require(row["title"] == source["title"] and row["executionStatus"] == "UNVERIFIED", "CATALOG_ROW_" + row["id"])
+        require(row["specificationFields"] == [t[row["id"]] for t in indexed], "SPEC_ROW_" + row["id"])
+    roadmap = (ROOT / "docs/QA-Product-Roadmap.md").read_text(encoding="utf-8")
+    fixes = re.findall(r"^- \[ \] \*\*(FIX-\d{3}-\d{2})\*\*\s*(.*)$", roadmap, re.M)
+    checkpoint_rows = read_json(ROOT / "config/product-checkpoints.json")["checkpoints"]
+    require(len(fixes) == len(dict(fixes)) == len(checkpoint_rows) == 92, "FIX_COUNT")
+    require([(r["id"], r["description"]) for r in checkpoint_rows] == fixes, "FIX_SOURCE")
+    for key, _ in fixes:
+        require(read_json(ROOT / ".backlog/tasks" / (key + ".json"))["id"] == key, "TASK_ID_" + key)
+    return {"requirements": len(rows), "planningMappings": mapping_count, "catalogRows": len(catalog),
+            "specificationRows": sum(map(len, tables)), "checkpoints": len(fixes),
+            "exportInventory": audit_export_inventory()}
+
+
+def verify_tap(text, required):
+    require(required and len(required) == len(set(required)), "REQUIRED_NAMES")
+    lines = text.splitlines()
+    require(text.endswith("\n") and lines and lines[0] == "TAP version 13", "TAP_HEADER")
+    plans = [(i, int(m.group(1))) for i, line in enumerate(lines) if (m := re.fullmatch(r"1\.\.(\d+)\s*", line))]
+    require(len(plans) == 1 and plans[0][1] == len(required), "TAP_PLAN")
+    plan = plans[0][0]
+    results = []
+    for i, line in enumerate(lines):
+        m = re.fullmatch(r"(ok|not ok) (\d+) - (.*)", line)
+        if m:
+            require(i < plan and m[1] == "ok" and not re.search(r"#\s*(SKIP|TODO)\b", m[3], re.I), "TAP_NONPASS")
+            results.append((int(m[2]), m[3]))
+    require([n for n, _ in results] == list(range(1, len(required) + 1)), "TAP_NUMBERS")
+    names = [name for _, name in results]
+    require(len(set(names)) == len(names) and set(names) == set(required), "TAP_NAMES")
+    for label, count in (("tests", len(required)), ("pass", len(required)), ("fail", 0),
+                         ("cancelled", 0), ("skipped", 0), ("todo", 0)):
+        values = [(i, int(m[1])) for i, line in enumerate(lines)
+                  if (m := re.fullmatch(r"# " + label + r" (\d+)\s*", line))]
+        require(len(values) == 1 and values[0][0] > plan and values[0][1] == count, "TAP_SUMMARY_" + label)
+    require(re.fullmatch(r"# duration_ms \d+(?:\.\d+)?\s*", lines[-1]) is not None, "TAP_TRAILER")
+    return names
+
+
+def order_evidence(tap):
+    orders = []
+    for line in tap.splitlines():
+        if not line.startswith("# {"):
+            continue
+        try:
+            row = json.loads(line[2:])
+        except json.JSONDecodeError:
+            continue
+        if not all(k in row for k in ("scenario", "scope", "expected", "actual", "receipt", "printed")):
+            continue
+        require(HEX.fullmatch(row["receipt"]) and all(HEX.fullmatch(row["printed"].get(k, "")) for k in ("el", "en")),
+                "ORDER_DIGEST")
+        require(set(row["visual"]) == {"el", "en"}, "ORDER_VISUAL_LANGUAGES")
+        for lang in ("el", "en"):
+            visual = row["visual"][lang]
+            require(type(visual["pages"]) is int and 1 <= visual["pages"] <= 100 and
+                    type(visual["embeddedCaptures"]) is int and visual["embeddedCaptures"] >= 0 and
+                    (not row["expected"]["findings"] or visual["embeddedCaptures"] > 0), "ORDER_VISUAL")
+        require(sorted(r["engine"] for r in row["actual"]) == ["chromium", "firefox", "webkit"], "ORDER_BROWSERS")
+        for actual in row["actual"]:
+            require(actual["status"] == row["expected"]["status"] and
+                    sorted(actual["findings"]) == sorted(row["expected"]["findings"]), "ORDER_EXPECTATION")
+        orders.append(row)
+    require(len(orders) == len({r["scenario"] for r in orders}) == 20, "ORDER_COUNT")
+    require(len({r["scope"]["orderId"] for r in orders}) == 20 and len({r["receipt"] for r in orders}) == 20,
+            "ORDER_IDENTITY")
+    return orders
+
+
+def verify_receipt_bytes(raw, expected):
+    require(isinstance(expected, str) and HEX.fullmatch(expected), "RECEIPT_ANCHOR")
+    require(sha(raw) == expected, "RECEIPT_HASH")
+    return json.loads(raw)
+
+
+def audit_gates(directory, expected_source, expected_manifest, expected_receipt):
+    require(HEX.fullmatch(expected_source) and HEX.fullmatch(expected_manifest), "EXPECTED_HASH")
+    raw = (ROOT / "config/product-mandatory-gates.json").read_bytes()
+    require(sha(raw) == expected_manifest, "MANIFEST_HASH")
+    manifest = json.loads(raw)
+    receipt = verify_receipt_bytes((directory / "receipt.json").read_bytes(), expected_receipt)
+    require(receipt["version"] == manifest["version"] and receipt["scope"] == manifest["scope"] and
+            receipt["sourceSha"] == expected_source and receipt["manifestSha"] == expected_manifest, "GATE_RECEIPT")
+    suites, reports = manifest["suites"], receipt["reports"]
+    require(len(suites) == len(reports) > 0 and len({s["file"] for s in suites}) == len(suites), "SUITE_COUNT")
+    total, orders = 0, []
+    for index, (suite, report) in enumerate(zip(suites, reports)):
+        file = suite["file"]
+        require(SUITE.fullmatch(file) and ".." not in file.split("/") and (ROOT / file).is_file()
+                and report["file"] == file, "SUITE_PATH")
+        tap = (directory / (str(index) + ".tap")).read_bytes()
+        stderr = (directory / (str(index) + ".stderr")).read_bytes()
+        require(sha(tap) == report["tapSha256"] and sha(stderr) == report["stderrSha256"], "SUITE_HASH_" + file)
+        names = verify_tap(tap.decode(), suite["requiredNames"])
+        require(names == report["names"], "SUITE_NAMES_" + file)
+        total += len(names)
+        if file == "tests/phase-eh-browser.test.mjs":
+            orders = order_evidence(tap.decode())
+    require(len(orders) == 20, "MISSING_ORDER_EVIDENCE")
+    return {"suites": len(suites), "namedTests": total, "orders": orders,
+            "executedBindings": audit_bindings(ROOT, manifest, receipt)}
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check-manifest-only", action="store_true")
+    parser.add_argument("--check-export-inventory", action="store_true")
+    parser.add_argument("--gate-dir", type=Path)
+    parser.add_argument("--expected-source")
+    parser.add_argument("--expected-manifest")
+    parser.add_argument("--expected-receipt")
+    args = parser.parse_args()
+    audit_manifest_pin()
+    if args.check_export_inventory:
+        print("INDEPENDENT_EXPORT_INVENTORY " + json.dumps(audit_export_inventory(), sort_keys=True))
+        return
+    if args.check_manifest_only:
+        print("PINNED_MANDATORY_MANIFEST_VERIFIED " + PINNED_MANIFEST_SHA)
+        return
+    require(args.gate_dir and args.expected_source and args.expected_manifest and args.expected_receipt, "MISSING_GATE_ARGUMENTS")
+    sources = audit_sources()
+    gates = audit_gates(args.gate_dir, args.expected_source, args.expected_manifest, args.expected_receipt)
+    for order in gates.pop("orders"):
+        print("ORDER_EVIDENCE " + json.dumps(order, ensure_ascii=False, sort_keys=True))
+    print("INDEPENDENT_LOCAL_AUDIT " + json.dumps({"sources": sources, "gates": gates}, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

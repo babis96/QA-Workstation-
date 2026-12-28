@@ -1,4 +1,7 @@
-﻿import fs from 'node:fs';
+import evidence from '../lib/qbe-private-evidence.cjs';
+import privatePath from '../lib/qbe-private-path.cjs';
+import {withReservedRunner} from '../lib/qbe-reserved-runner.mjs';
+import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
@@ -25,15 +28,20 @@ if (!targetUrl) {
   process.exit(0);
 }
 
+const screenshotPath = process.env.QBE_SCREENSHOT_PATH;
+if(screenshotPath) privatePath.assertPrivatePath(screenshotPath);
 const { chromium } = await import('playwright');
 const { default: AxeBuilder } = await import('@axe-core/playwright');
 
+await withReservedRunner(targetUrl, async ({guard})=>{
 const browser = await chromium.launch();
 try {
-  const context = await browser.newContext();
+  const context = await browser.newContext({serviceWorkers:'block'});
+  await guard(context);
   const page = await context.newPage();
   await page.goto(targetUrl, { waitUntil: 'domcontentloaded', timeout: 20000 });
   const title = await page.title();
+  if(screenshotPath) await evidence.capturePrivateScreenshot(page,screenshotPath);
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
   const report = {
     gate: 'TB-042-a11y-audit',
@@ -49,3 +57,5 @@ try {
 } finally {
   await browser.close();
 }
+
+});

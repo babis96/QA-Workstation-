@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0347",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Bound browser setup on a pinned CI image",
+  "outcome": "Prevent transient system dependency downloads from exhausting the browser setup budget.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Recheck stored closure against the current scoped rows and prior failing builds.",
+    "Keep reopened and outstanding findings non-GO.",
+    "Test tampered records, missing evidence and the private hub retest lifecycle."
+  ],
+  "scope": {
+    "include": [
+      "Prevent open, malformed or unsupported retest records from yielding a GO report."
+    ],
+    "exclude": [
+      "Main, paid services, publication, live customer execution and independent checkpoint certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "scripts/qa-ci-setup.sh",
+      "purpose": "CI setup and failure propagation."
+    },
+    {
+      "path": ".github/workflows/product-free-verification.yml",
+      "purpose": "CI setup and failure propagation."
+    },
+    {
+      "path": "tests/qa-ci-setup.test.mjs",
+      "purpose": "CI setup and failure propagation."
+    }
+  ],
+  "outputs": [
+    "scripts/qa-ci-setup.sh",
+    ".github/workflows/product-free-verification.yml",
+    "tests/qa-ci-setup.test.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Browser dependency installation has a bounded timeout.",
+      "check": {
+        "kind": "file_contains",
+        "path": "scripts/qa-ci-setup.sh",
+        "text": "bounded 1800"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Setup failures are exercised without installing packages.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/qa-ci-setup.test.mjs",
+        "text": "CI setup bounds each install stage and propagates failures"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798364665,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798364665,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798364665,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for independent verification"
+    }
+  ],
+  "provenance": null
+}

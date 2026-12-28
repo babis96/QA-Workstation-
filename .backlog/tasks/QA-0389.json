@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0389",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Allow independent verification of successive commits",
+  "outcome": "Prevent a long verification run from delaying verification of a later commit.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Read the product verification workflow.",
+    "Check that separate workflow runs use distinct concurrency groups and retain zero-cost public-runner restrictions."
+  ],
+  "scope": {
+    "include": [
+      "Product verification workflow scheduling."
+    ],
+    "exclude": [
+      "Main, paid services, publication and live customer actions."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".github/workflows/product-free-verification.yml",
+      "purpose": "Existing product CI workflow."
+    }
+  ],
+  "outputs": [
+    ".github/workflows/product-free-verification.yml",
+    "tests/python/test_ci_setup.py"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Use a separate concurrency group for each verification run.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/python/test_ci_setup.py",
+        "text": "group: product-verification-${{ github.run_id }}"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798426581,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798426581,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798426581,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

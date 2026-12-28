@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "scope": "Namespace selection for ambiguous textual references only. This does not certify product behavior.",
+  "decisions": [
+    {
+      "owner": "QBE-059",
+      "field": "deliverable",
+      "namespace": "TB",
+      "id": "TB-015",
+      "target": "TB/workstation/TB-015",
+      "contextSha256": "e0fd008e47d02811dafe395698b7926841e5f0bd6c1593502f050b1164d1f85e",
+      "reason": "The source concerns a real consenting customer pilot, delivery or retest. Workstation TB-015 covers pilot, delivery, feedback and retest. Competitive TB-015 covers localization."
+    },
+    {
+      "owner": "QBE-059",
+      "field": "planningMapping/0/1",
+      "namespace": "TB",
+      "id": "TB-015",
+      "target": "TB/workstation/TB-015",
+      "contextSha256": "e0fd008e47d02811dafe395698b7926841e5f0bd6c1593502f050b1164d1f85e",
+      "reason": "The source concerns a real consenting customer pilot, delivery or retest. Workstation TB-015 covers pilot, delivery, feedback and retest. Competitive TB-015 covers localization."
+    },
+    {
+      "owner": "N-02",
+      "field": "packageDescription",
+      "namespace": "TB",
+      "id": "TB-015",
+      "target": "TB/workstation/TB-015",
+      "contextSha256": "0ce1497b8992bfd6e15a6492b5dc260367eaf02112377f05d109c978503f83c1",
+      "reason": "The source concerns a real consenting customer pilot, delivery or retest. Workstation TB-015 covers pilot, delivery, feedback and retest. Competitive TB-015 covers localization."
+    },
+    {
+      "owner": "FIX-008-05",
+      "field": "fixDescription",
+      "namespace": "TB",
+      "id": "TB-015",
+      "target": "TB/workstation/TB-015",
+      "contextSha256": "5e00429ceae688df965474d8ee2d7ef6affe5bd76937e74334546cfe22923992",
+      "reason": "The source concerns a real consenting customer pilot, delivery or retest. Workstation TB-015 covers pilot, delivery, feedback and retest. Competitive TB-015 covers localization."
+    }
+  ]
+}

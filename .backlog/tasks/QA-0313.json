@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0313",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Protect legacy test plan storage",
+  "outcome": "Bind legacy test plans to private tenant storage and reject unsafe reads and writes.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Inspect the legacy test plan reader and writer.",
+    "Validate tenant paths, private files and plan contents.",
+    "Test unsafe paths, privacy and concurrent updates using synthetic data."
+  ],
+  "scope": {
+    "include": [
+      "Legacy test plan storage and dashboard read endpoint."
+    ],
+    "exclude": [
+      "Main, paid services, publication, live customer actions and checkpoint certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/README.md",
+      "purpose": "Backlog protocol."
+    },
+    {
+      "path": "scripts/test-plans.mjs",
+      "purpose": "Legacy plan storage."
+    },
+    {
+      "path": "dashboard/server.mjs",
+      "purpose": "Legacy plan endpoint."
+    }
+  ],
+  "outputs": [
+    "scripts/test-plans.mjs",
+    "dashboard/server.mjs",
+    "tests/legacy-test-plans.test.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Legacy plan storage uses private artifact boundaries.",
+      "check": {
+        "kind": "file_contains",
+        "path": "scripts/test-plans.mjs",
+        "text": "acquirePrivateArtifactLock"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Tests exercise private paths and tenant isolation.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/legacy-test-plans.test.mjs",
+        "text": "tenant isolation"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798353558,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798353559,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798353954,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

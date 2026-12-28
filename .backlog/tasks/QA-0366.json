@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0366",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Recognize the Poppler pdfdetach version response",
+  "outcome": "Accept the documented pdfdetach version banner with exit 99 while rejecting other failures.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Check the actual pdfdetach version response and reject invalid banners or failure codes.",
+    "Run named local and independent CI gates."
+  ],
+  "scope": {
+    "include": [
+      "Local runtime preflight."
+    ],
+    "exclude": [
+      "Main, paid services, publication and live customer actions."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/reviews/FIX-002.json",
+      "purpose": "Reviewed runtime checkpoint scope."
+    }
+  ],
+  "outputs": [
+    "lib/runtime-preflight.mjs",
+    "tests/qa-pdfdetach-probe.test.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Accept only the pdfdetach version response when exit is 99.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/runtime-preflight.mjs",
+        "text": "detachVersion"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798389614,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798389615,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798389615,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

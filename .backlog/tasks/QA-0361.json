@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0361",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Derive fixture assignment scope from accepted intake",
+  "outcome": "Bind the quote to actual accepted quantities and reject changes during preflight.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Bind the quote to actual accepted quantities and reject changes during preflight.",
+    "Run the named local tests and require independent CI verification."
+  ],
+  "scope": {
+    "include": [
+      "Local fixture and privacy verification only."
+    ],
+    "exclude": [
+      "Main, paid services, publication and live customer actions."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/reviews/FIX-003.json",
+      "purpose": "Reviewed checkpoint scope."
+    }
+  ],
+  "outputs": [
+    "lib/fixture-order-scope.cjs",
+    "tests/qbe-order-scope.test.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Bind the quote to actual accepted quantities and reject changes during preflight.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/fixture-order-scope.cjs",
+        "text": "fixtureOrderScope"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798388369,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798388370,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798388370,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

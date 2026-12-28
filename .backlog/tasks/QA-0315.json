@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0315",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Scope legacy scheduler state to private storage",
+  "outcome": "Prevent scheduler preview and locking from writing into the repository or accepting unsafe paths.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Inspect the legacy scheduler state and lock handling.",
+    "Require private scoped storage and kernel-backed locking.",
+    "Test concurrent access, unsafe paths and dry-run behavior with synthetic data."
+  ],
+  "scope": {
+    "include": [
+      "Legacy scheduler state, dashboard read endpoint and synthetic tests."
+    ],
+    "exclude": [
+      "Main, paid services, publication, live customer execution and independent checkpoint certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/README.md",
+      "purpose": "Backlog protocol."
+    },
+    {
+      "path": "scripts/run-scheduler.mjs",
+      "purpose": "Legacy scheduler."
+    },
+    {
+      "path": "lib/private-artifact-files.mjs",
+      "purpose": "Private locking and file helpers."
+    }
+  ],
+  "outputs": [
+    "scripts/run-scheduler.mjs",
+    "dashboard/server.mjs",
+    "tests/legacy-scheduler-boundary.test.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Scheduler uses private kernel locks.",
+      "check": {
+        "kind": "file_contains",
+        "path": "scripts/run-scheduler.mjs",
+        "text": "acquirePrivateArtifactLock"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Tests cover unsafe paths and concurrent runs.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/legacy-scheduler-boundary.test.mjs",
+        "text": "concurrent"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798354276,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798354276,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798354797,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

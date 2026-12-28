@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0331",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Keep handoff notes outside the public worktree",
+  "outcome": "Save reviewed handoff notes to an explicit private directory and preserve the tracked log.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Require an owned private output root for handoff notes.",
+    "Review note content before writing an exclusive private file.",
+    "Test rejection of public paths and private data without modifying the tracked log."
+  ],
+  "scope": {
+    "include": [
+      "Handoff note script, instructions and private output tests."
+    ],
+    "exclude": [
+      "Main, paid services, publication, live customer execution and independent checkpoint certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/README.md",
+      "purpose": "Handoff note storage boundary."
+    },
+    {
+      "path": "scripts/handoff-add.mjs",
+      "purpose": "Handoff note storage boundary."
+    },
+    {
+      "path": "HANDOFF.md",
+      "purpose": "Handoff note storage boundary."
+    },
+    {
+      "path": "lib/legacy-private-output.mjs",
+      "purpose": "Handoff note storage boundary."
+    }
+  ],
+  "outputs": [
+    "scripts/handoff-add.mjs",
+    "HANDOFF.md",
+    "tests/handoff-note-private.test.mjs",
+    ".github/workflows/product-free-verification.yml"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "The note writer requires private output storage.",
+      "check": {
+        "kind": "file_contains",
+        "path": "scripts/handoff-add.mjs",
+        "text": "QA_PRIVATE_LEGACY_OUTPUT_ROOT"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "A regression checks that the tracked handoff remains unchanged.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/handoff-note-private.test.mjs",
+        "text": "fs.readFileSync(tracked)"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798358000,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798358001,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798358001,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0310",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Guard legacy PDF rendering and private publication",
+  "outcome": "Require a scoped private render stage and validate all PDF text before exclusive publication.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Inspect the legacy PDF entrypoint and existing private render contract.",
+    "Reject unscoped rendering and unsafe destination paths, validate the PDF batch before writing, and preserve existing files.",
+    "Exercise private, malformed and collision paths and submit for independent review."
+  ],
+  "scope": {
+    "include": [
+      "Legacy PDF render entrypoint, private output checks and synthetic regression fixtures."
+    ],
+    "exclude": [
+      "Main, paid services, publication, live customer actions and checkpoint certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/README.md",
+      "purpose": "Backlog protocol."
+    },
+    {
+      "path": "report-pdf.mjs",
+      "purpose": "Legacy PDF entrypoint."
+    },
+    {
+      "path": "lib/private-render-stage.mjs",
+      "purpose": "Existing scoped render admission."
+    },
+    {
+      "path": "lib/legacy-private-output.mjs",
+      "purpose": "Private output boundary."
+    }
+  ],
+  "outputs": [
+    "report-pdf.mjs",
+    "lib/private-render-stage.mjs",
+    "lib/legacy-private-output.mjs",
+    "tests/private-report-pdf.test.mjs",
+    "docs/legacy-output-boundaries.md"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Unscoped rendering and changed inputs are rejected.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/private-render-stage.mjs",
+        "text": "preparePrivatePdfRender"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "All PDF bytes are checked before private exclusive output.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/legacy-private-output.mjs",
+        "text": "assertClientPdfPrivacy"
+      }
+    },
+    {
+      "id": "AC3",
+      "statement": "Regression covers invalid, changed and colliding outputs.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/private-report-pdf.test.mjs",
+        "text": "collision"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798351513,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798351514,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798351924,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

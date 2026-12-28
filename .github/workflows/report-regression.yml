@@ -20,7 +20,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
+      - run: npm ci
       - run: node scripts/verify-client-report.mjs
         if: matrix.gate == 'report'
       - run: node scripts/check-history.mjs
@@ -35,19 +36,21 @@ jobs:
         if: matrix.gate == 'report'
       - run: node scripts/check-rules.mjs
         if: matrix.gate == 'report'
-      - run: node scripts/check-ops.mjs
-          node scripts/run-ops-pipeline.mjs
+      - run: |
+          node scripts/check-ops.mjs
         if: matrix.gate == 'report'
       - run: node scripts/check-secrets.mjs
         if: matrix.gate == 'report'
-      - run: npm install
       - run: npx playwright install --with-deps ${{ (matrix.gate == 'checkout' || matrix.gate == 'pricing') && 'chromium firefox webkit' || 'chromium' }}
       - run: sudo apt-get install -y poppler-utils
         if: matrix.gate == 'report' || matrix.gate == 'checkout' || matrix.gate == 'pricing'
-      - run: node scripts/check-pages-fixture.mjs
+      - run: |
+          mkdir -m 700 "$QA_DEMO_EXPORT"
+          node scripts/check-pages-fixture.mjs
         if: matrix.gate == 'report'
         env:
           QA_DEMO_EXPORT: ${{ runner.temp }}/demo-delivery
+          QA_PRIVATE_LEGACY_OUTPUT_ROOT: ${{ runner.temp }}/demo-delivery
       - uses: actions/upload-artifact@v4
         if: matrix.gate == 'report'
         with:
@@ -56,20 +59,26 @@ jobs:
           if-no-files-found: error
       - run: node scripts/check-delivery.mjs
         if: matrix.gate == 'report'
-      - run: node scripts/check-checkout.mjs
+      - run: |
+          mkdir -m 700 "$QA_CHECKOUT_EXPORT"
+          node scripts/check-checkout.mjs
         if: matrix.gate == 'checkout'
         env:
           QA_CHECKOUT_EXPORT: ${{ runner.temp }}/checkout-report
+          QA_PRIVATE_LEGACY_OUTPUT_ROOT: ${{ runner.temp }}/checkout-report
       - uses: actions/upload-artifact@v4
         if: matrix.gate == 'checkout'
         with:
           name: checkout-fault-report
           path: ${{ runner.temp }}/checkout-report
           if-no-files-found: error
-      - run: node scripts/check-pricing.mjs
+      - run: |
+          mkdir -m 700 "$QA_PRICING_EXPORT"
+          node scripts/check-pricing.mjs
         if: matrix.gate == 'pricing'
         env:
           QA_PRICING_EXPORT: ${{ runner.temp }}/pricing-report
+          QA_PRIVATE_LEGACY_OUTPUT_ROOT: ${{ runner.temp }}/pricing-report
       - uses: actions/upload-artifact@v4
         if: matrix.gate == 'pricing'
         with:

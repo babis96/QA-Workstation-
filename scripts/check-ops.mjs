@@ -19,7 +19,7 @@ const cli = (script, args, opt = {}) => spawnSync(process.execPath, [path.join(r
 // Όταν ο server τρέχει μέσα σε αυτή τη διεργασία, το CLI πρέπει να ξεκινά ασύγχρονα (το spawnSync θα τον μπλόκαρε).
 const cliA = (script, args) => new Promise(res => { const p = spawn(process.execPath, [path.join(root, 'scripts', script), ...args], { cwd: root }); let out = ''; p.stdout.on('data', d => out += d); p.stderr.on('data', d => out += d); p.on('close', code => res({ status: code, stdout: out })); });
 // Αναφορά τύπου Playwright JSON
-const report = list => ({ suites: [...new Set(list.map(x => x.file))].map(f => ({ title: f, file: f, suites: [{ title: 'Site · suite', specs: list.filter(x => x.file === f).map(x => ({ title: x.title, file: f, tests: [{ projectName: x.project || 'desktop', status: x.status, results: x.msg ? [{ errors: [{ message: x.msg }] }] : x.status==='expected' ? [{status:'passed'}] : [] }] })) }] })) });
+const report = list => ({ slug:'fixture',environment:'local',baseUrl:'http://127.0.0.1/',scopeRevision:1,baselineDigest:'a'.repeat(64),buildRevision:'fixture', suites: [...new Set(list.map(x => x.file))].map(f => ({ title: f, file: f, suites: [{ title: 'Site · suite', specs: list.filter(x => x.file === f).map(x => ({ title: x.title, file: f, tests: [{ projectName: x.project || 'desktop', status: x.status, results: x.msg ? [{ errors: [{ message: x.msg }] }] : x.status==='expected' ? [{status:'passed'}] : [] }] })) }] })) });
 const t = (file, title, status, project, msg) => ({ file, title, status, project, msg });
 
 // ΤΒ-016 σταθερότητα
@@ -77,7 +77,7 @@ const t = (file, title, status, project, msg) => ({ file, title, status, project
   ok(!F.slaStatus(r.state.findings[id], Date.parse('2026-12-06T08:00:00Z')).overdue && F.slaStatus(r.state.findings[id], Date.parse('2026-12-06T10:00:00Z')).overdue, 'SLA 24ω από το επανάνοιγμα');
   ok(F.issueDraft(id, r.state.findings[id]).body.includes('qa-fingerprint:' + id), 'αποτύπωμα στο issue');
   // CLI end-to-end
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'qa-ops-')), w = (name, o) => { const p = path.join(dir, name); fs.writeFileSync(p, JSON.stringify(o)); return p; };
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'qa-ops-')), w = (name, o) => { const p = path.join(dir, name); fs.writeFileSync(p, JSON.stringify(o),{mode:0o600}); return p; };
   const prev = w('prev.json', report([t('pricing.spec.ts', 'ok', 'expected')])), bad = w('bad.json', report(base)), good = w('good.json', report([t('pricing.spec.ts', 'ok', 'expected')]));
   eq(cli('compare-runs.mjs', [prev, bad, '--gate', '--required', 'pricing.spec.ts']).status, 1, 'CLI: no-go με --gate'); eq(cli('compare-runs.mjs', [prev, good, '--gate', '--required', 'pricing.spec.ts']).status, 0, 'CLI: go');
   const sp = path.join(dir, 'state.json'); cli('compare-runs.mjs', [prev, bad, '--state', sp, '--write-state']); ok(Object.keys(JSON.parse(fs.readFileSync(sp, 'utf8')).findings).length === 3, 'CLI: αποθήκευση κατάστασης');
@@ -106,7 +106,7 @@ const t = (file, title, status, project, msg) => ({ file, title, status, project
   ok(N.slackPayload(r.messages[0]).text.includes('εύρημα e') && N.teamsPayload(r.messages[0])['@type'] === 'MessageCard', 'μορφές Slack και Teams');
   const got = []; const srv = http.createServer((q, s) => { let b = ''; q.on('data', d => b += d); q.on('end', () => { got.push(JSON.parse(b)); s.statusCode = q.url === '/bad' ? 500 : 200; s.end(); }); });
   await new Promise(r => srv.listen(0, '127.0.0.1', r)); const port = srv.address().port;
-  eq(await N.post(`http://127.0.0.1:${port}/ok`, N.slackPayload(r.messages[0])), 200); eq(await N.post(`http://127.0.0.1:${port}/bad`, { text: 'x' }), 500); ok(got.length === 2 && got[0].text, 'webhook παραλήφθηκε');
+  eq(await N.post(`http://127.0.0.1:${port}/ok`, N.slackPayload(r.messages[0]),srv), 200); eq(await N.post(`http://127.0.0.1:${port}/bad`, { text: 'x' },srv), 500); ok(got.length === 2 && got[0].text, 'webhook παραλήφθηκε');
   srv.close();
 }
 
@@ -117,15 +117,24 @@ const t = (file, title, status, project, msg) => ({ file, title, status, project
   ok(!/nick@|6912345678|4111|GR16|abcdefghijkl/.test(x.text), 'προσωπικά στοιχεία κρύφτηκαν'); eq(Object.keys(x.found).sort(), ['card', 'email', 'iban', 'phone', 'token'], 'είδη που βρέθηκαν');
   eq(red('Παραγγελία ORD-123456789012, SKU T-42, τιμή 49,99 €, κωδικός προϊόντος 1234 5678 9012 3456').text, 'Παραγγελία ORD-123456789012, SKU T-42, τιμή 49,99 €, κωδικός προϊόντος 1234 5678 9012 3456', 'δεν αγγίζει παραγγελίες, SKU, τιμές και αριθμούς που δεν είναι κάρτα');
   ok(red('password=hunter2 token: abc123').text === 'password=[κρυφό] token: [κρυφό]', 'κρυφά πεδία'); // qa-allow-secret
-  const dir = fs.mkdtempSync(path.join(root, '.qa-ops-')), old = Date.now() - 40 * 864e5, mk = (f, age) => { const p = path.join(dir, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, 'abc'); const tm = (Date.now() - age * 864e5) / 1000; fs.utimesSync(p, tm, tm); };
+  const fixtureRoot=fs.mkdtempSync(path.join(os.tmpdir(),'qa-ops-')),dir=path.join(fixtureRoot,'evidence');
+  fs.mkdirSync(dir,{mode:0o700});
+  const mk=(f,age)=>{const p=path.join(dir,f);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,'abc');const tm=(Date.now()-age*864e5)/1000;fs.utimesSync(p,tm,tm);};
   mk('old/a.png', 40); mk('old/b.png', 31); mk('new/c.png', 2); mk('d.json', 100);
-  const dry = E.pruneDir(dir, { days: 30, dryRun: true, root }); eq(dry.length, 3, 'dry-run βρίσκει 3'); ok(fs.existsSync(path.join(dir, 'old/a.png')), 'dry-run δεν διαγράφει');
-  const gone = E.pruneDir(dir, { days: 30, root }); eq(gone.map(g => g.file.split('/').pop()).sort(), ['a.png', 'b.png', 'd.json']);
+  const dry=E.pruneDir(dir,{days:30,root:fixtureRoot});eq(dry.length,3,'dry-run βρίσκει 3');ok(fs.existsSync(path.join(dir,'old/a.png')),'dry-run δεν διαγράφει');
+  const plan=E.planPrune(dir,{days:30,root:fixtureRoot});
+  const gone=E.pruneDir(dir,{days:30,root:fixtureRoot,dryRun:false,expectedPlanSha256:plan.sha256});eq(gone.map(g=>g.file.split('/').pop()).sort(),['a.png','b.png','d.json']);
   ok(!fs.existsSync(path.join(dir, 'old')) && fs.existsSync(path.join(dir, 'new/c.png')), 'διαγράφηκαν μόνο τα παλιά και τα κενά φάκελοι');
-  for (const bad of [root, os.tmpdir(), path.join(root, '.git'), path.join(root, '..')]) assert.throws(() => E.pruneDir(bad, { days: 30, root }), /Μη επιτρεπτός/); n += 4;
-  assert.throws(() => E.pruneDir(dir, { days: 0, root }), /θετικός/); n++;
-  const log = path.join(dir, '..', '.qa-ops-log.json'); mk('x/old.txt', 50); ok(cli('prune-evidence.mjs', [dir, '--days', '30', '--log', log]).status === 0 && JSON.parse(fs.readFileSync(log, 'utf8'))[0].removed.length === 1, 'CLI γράφει απόδειξη διαγραφής');
-  fs.rmSync(dir, { recursive: true, force: true }); fs.rmSync(log, { force: true });
+  for(const bad of [fixtureRoot,os.tmpdir(),path.join(root,'.git'),root])assert.throws(()=>E.pruneDir(bad,{days:30,root:fixtureRoot}),/Μη επιτρεπτός/);n+=4;
+  assert.throws(()=>E.pruneDir(dir,{days:0,root:fixtureRoot}),/θετικός/);n++;
+  const log=path.join(fixtureRoot,'receipt.json');mk('x/old.txt',50);
+  const env={...process.env,QA_PRIVATE_EVIDENCE_ROOT:fixtureRoot};
+  const preview=cli('prune-evidence.mjs',[dir,'--days','30'],{env});
+  const sha=JSON.parse(preview.stdout).planSha256;
+  ok(preview.status===0&&fs.existsSync(path.join(dir,'x/old.txt')),'CLI προεπισκόπηση χωρίς διαγραφή');
+  const execution=cli('prune-evidence.mjs',[dir,'--days','30','--execute','--plan-sha256',sha,'--log',log],{env});
+  ok(execution.status===0&&JSON.parse(fs.readFileSync(log,'utf8')).removed.length===1,'CLI γράφει απόδειξη διαγραφής');
+  fs.rmSync(fixtureRoot,{recursive:true,force:true});
 }
 
 // ΤΒ-020 μυστικά

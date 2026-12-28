@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-98009",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Support protected native Windows comparison state",
+  "outcome": "Validate native Windows private ACLs and recover comparison locks after process termination.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Validate native Windows DACLs with the operating system.",
+    "Serialize comparison writes with SQLite and release locks after termination.",
+    "Exercise real Windows rejection, concurrency and recovery in CI."
+  ],
+  "scope": {
+    "include": [
+      "Native Windows private comparison storage and its CI tests."
+    ],
+    "exclude": [
+      "Main, paid services, live actions, changes to original acceptance or independent review."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "lib/private-comparison-state.mjs",
+      "purpose": "Existing private comparison and storage contract"
+    },
+    {
+      "path": "lib/private-artifact-files.mjs",
+      "purpose": "Existing private comparison and storage contract"
+    },
+    {
+      "path": "scripts/check-retests.mjs",
+      "purpose": "Existing private comparison and storage contract"
+    }
+  ],
+  "outputs": [
+    "lib/windows-private-path.cjs",
+    "lib/windows-comparison-lock.cjs",
+    "tests/windows-private-comparison.test.cjs",
+    "certifications/PRODUCT-INCREMENT-139.md"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Native Windows private paths reject unauthorized ACLs.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/windows-private-path.cjs",
+        "text": "WINDOWS_PRIVATE_PATH_INVALID"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Native Windows comparison locking uses SQLite and recovers after a terminated writer.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/windows-private-comparison.test.cjs",
+        "text": "terminated writer"
+      }
+    },
+    {
+      "id": "AC3",
+      "statement": "Record actual platform test results and remaining limitations.",
+      "check": {
+        "kind": "file_contains",
+        "path": "certifications/PRODUCT-INCREMENT-139.md",
+        "text": "Windows"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798474278,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798474279,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798474326,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

@@ -1,3 +1,7 @@
+import {prepareLegacyGateOutput,publishLegacyGateOutput} from '../lib/legacy-gate-output.mjs';
+import {assertClientArtifactValues} from '../lib/client-artifact-privacy.mjs';
+import {withReservedRunner} from '../lib/qbe-reserved-runner.mjs';
+import { assertFixtureTarget } from '../lib/qbe-execution-gateway.mjs';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -14,7 +18,7 @@ function getArg(flag) {
 }
 
 const configRel = getArg('--config') || 'qa.targets.example.json';
-const outRel = getArg('--out') || null;
+const destination = prepareLegacyGateOutput(process.argv.slice(2));
 const timeoutMs = Number(getArg('--timeout') || process.env.QA_API_TIMEOUT_MS || 10000);
 const manifestPath = path.resolve(repoRoot, configRel);
 const manifest = JSON.parse(String(fs.readFileSync(manifestPath, 'utf8').replace(/^\uFEFF/, '')));
@@ -26,6 +30,7 @@ const isProdGuardWarning =
 let server = null;
 let baseUrl = overrideUrl.replace(/\/+$/, '');
 
+if (baseUrl) assertFixtureTarget(baseUrl);
 if (!baseUrl) {
   server = http.createServer((req, res) => {
     if (req.url === '/health') {
@@ -49,6 +54,7 @@ if (!baseUrl) {
 const isLoopback = /^https?:\/\/(127\.0\.0\.1|localhost)(:|\/|$)/i.test(baseUrl);
 
 try {
+  const run=async ({fetch:request})=>{
   const results = [];
   let failed = 0;
 
@@ -85,7 +91,9 @@ try {
     let responseData;
     try {
       const requestPath = typeof resolvedPath === 'string' && resolvedPath.length > 0 ? resolvedPath : check.path;
-      const res = await fetch(`${baseUrl}${requestPath}`, { method, headers, signal: controller.signal });
+      const target = assertFixtureTarget(`${baseUrl}${requestPath}`);
+      if (target.origin !== new URL(baseUrl).origin) throw Error('QBE_ORIGIN_MISMATCH');
+      const res = await request(target, { method, headers, signal: controller.signal, redirect: 'manual' });
       const latencyMs = Date.now() - start;
       const respHeaders = {};
       res.headers.forEach((v, k) => { respHeaders[k] = v; });
@@ -136,15 +144,15 @@ try {
     checks: results,
   };
 
-  if (outRel) {
-    const outFull = path.resolve(repoRoot, outRel);
-    fs.mkdirSync(path.dirname(outFull), { recursive: true });
-    fs.writeFileSync(outFull, JSON.stringify(report, null, 2) + '\n', 'utf8');
-  }
+publishLegacyGateOutput(destination,report);
 
+  assertClientArtifactValues(report);
   console.log(JSON.stringify(report, null, 2));
-  if (failed > 0) process.exit(1);
-  if (executed === 0 || requiredSkipped > 0) process.exit(2);
+  if (failed > 0) process.exitCode=1;
+  else if (executed === 0 || requiredSkipped > 0) process.exitCode=2;
+  };
+  if(overrideUrl) await withReservedRunner(baseUrl,run);
+  else await run({fetch});
 } finally {
   if (server) server.close();
 }

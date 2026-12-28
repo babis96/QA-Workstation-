@@ -43,6 +43,22 @@ for (const S of loadSites()) {
         if(paid) expect(body.orders[0],'PAYMENT-ORDER-AMOUNT').toMatchObject({amount:c.payment.amount,currency:c.payment.currency});
       });
     }
+    for(const mode of ['timeout-before','timeout-after'] as const) {
+      test('PAYMENT-'+mode,async({page,request})=>{
+        const token=crypto.randomUUID();
+        await page.route('**/*',r=>new URL(r.request().url()).origin===origin.origin?r.continue():r.abort());
+        await page.goto(route(c.payment.path,token));
+        await page.locator('#outcome').selectOption(mode);
+        await page.locator('#submit').click();
+        await expect(page.locator('#status')).toHaveText('timeout');
+        const read=async()=>{const r=await request.get(route(c.payment.ledger,token),{maxRedirects:0});expect(r.status()).toBe(200);return (await r.json()).orders;};
+        expect(await read()).toHaveLength(mode==='timeout-after'?1:0);
+        await page.locator('#outcome').selectOption('success');
+        await page.locator('#submit').click();
+        await expect(page.locator('#status')).toHaveText('success');
+        expect(await read()).toHaveLength(1);
+      });
+    }
     test('CRM-RECEIPT',async({page,request})=>{
       const token=crypto.randomUUID();
       await page.route('**/*',r=>new URL(r.request().url()).origin===origin.origin?r.continue():r.abort());

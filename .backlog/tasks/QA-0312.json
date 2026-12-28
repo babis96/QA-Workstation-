@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0312",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Scope evidence pruning to an approved private plan",
+  "outcome": "Require a private root and an explicit matching plan before deleting evidence.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Inspect the evidence pruning entrypoint and current tests.",
+    "Preview deletions by default and bind execution to a private root and unchanged plan.",
+    "Test collisions, symlinks and stale plans with synthetic files."
+  ],
+  "scope": {
+    "include": [
+      "Evidence pruning CLI and synthetic regression tests."
+    ],
+    "exclude": [
+      "Main, paid services, publication, live customer actions and checkpoint certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/README.md",
+      "purpose": "Backlog protocol."
+    },
+    {
+      "path": "lib/evidence.cjs",
+      "purpose": "Evidence pruning implementation."
+    },
+    {
+      "path": "scripts/prune-evidence.mjs",
+      "purpose": "Pruning entrypoint."
+    }
+  ],
+  "outputs": [
+    "lib/evidence.cjs",
+    "scripts/prune-evidence.mjs",
+    "tests/evidence-pruning.test.cjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Deletion requires a matching explicit plan.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/evidence.cjs",
+        "text": "PRUNE_PLAN_MISMATCH"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Synthetic tests cover stale and unsafe plans.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/evidence-pruning.test.cjs",
+        "text": "stale"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798353043,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798353043,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798353348,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

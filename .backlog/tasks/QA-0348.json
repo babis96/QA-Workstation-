@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0348",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Review historical output routes and disable unsafe locks",
+  "outcome": "Bind all historical output routes to scoped executable tests and disable the legacy file lock.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Bind the 60 historical routes to current source and test hashes.",
+    "Run scoped synthetic tests in primary and independent CI.",
+    "Disable the check-then-write legacy lock and retain transactional admission."
+  ],
+  "scope": {
+    "include": [
+      "Bind all historical output routes to scoped executable tests and disable the legacy file lock."
+    ],
+    "exclude": [
+      "Main, paid services, publication, live customer execution and independent checkpoint certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "config/legacy-output-review.json",
+      "purpose": "Historical output review and scoped execution."
+    },
+    {
+      "path": "scripts/audit-legacy-output-review.mjs",
+      "purpose": "Historical output review and scoped execution."
+    },
+    {
+      "path": "scripts/audit_legacy_output_review.py",
+      "purpose": "Historical output review and scoped execution."
+    },
+    {
+      "path": "lib/client-scheduler.cjs",
+      "purpose": "Historical output review and scoped execution."
+    },
+    {
+      "path": "tests/legacy-client-lock-denial.test.mjs",
+      "purpose": "Historical output review and scoped execution."
+    },
+    {
+      "path": "tests/legacy-fixture-commands.test.mjs",
+      "purpose": "Historical output review and scoped execution."
+    },
+    {
+      "path": "tests/legacy-browser-fixture-commands.test.mjs",
+      "purpose": "Historical output review and scoped execution."
+    }
+  ],
+  "outputs": [
+    "config/legacy-output-review.json",
+    "scripts/audit-legacy-output-review.mjs",
+    "scripts/audit_legacy_output_review.py",
+    "lib/client-scheduler.cjs",
+    "tests/legacy-client-lock-denial.test.mjs",
+    "tests/legacy-fixture-commands.test.mjs",
+    "tests/legacy-browser-fixture-commands.test.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Legacy file locks are disabled.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/client-scheduler.cjs",
+        "text": "LEGACY_CLIENT_LOCK_DISABLED"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Route tests execute with strict TAP verification.",
+      "check": {
+        "kind": "file_contains",
+        "path": "scripts/audit-legacy-output-review.mjs",
+        "text": "verifySuiteTap"
+      }
+    },
+    {
+      "id": "AC3",
+      "statement": "Independent source linkage is checked.",
+      "check": {
+        "kind": "file_contains",
+        "path": "scripts/audit_legacy_output_review.py",
+        "text": "INDEPENDENT_LEGACY_OUTPUT_LINKS"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798365553,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798365553,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798365553,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for independent verification"
+    }
+  ],
+  "provenance": null
+}

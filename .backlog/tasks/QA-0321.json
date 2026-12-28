@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0321",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Extend scoped executed-test bindings",
+  "outcome": "Link additional local acceptance fragments to named mandatory tests and real callers.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Review resource classification, viewport identity, adapter binding and report evidence tests.",
+    "Bind only source-linked named mandatory test cases.",
+    "Reject missing, stale and unexecuted bindings without closing original acceptance."
+  ],
+  "scope": {
+    "include": [
+      "Extend scoped executed-test bindings."
+    ],
+    "exclude": [
+      "Main, paid services, publication, live customer execution and independent checkpoint certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/README.md",
+      "purpose": "Backlog protocol."
+    },
+    {
+      "path": "config/product-executed-test-evidence.json",
+      "purpose": "Inspected implementation or regression."
+    },
+    {
+      "path": "lib/executed_test_evidence.py",
+      "purpose": "Inspected implementation or regression."
+    }
+  ],
+  "outputs": [
+    "config/product-executed-test-evidence.json",
+    "lib/executed_test_evidence.py",
+    "tests/python/test_executed_test_evidence.py"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Evidence validator requires the reviewed IDs.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/executed_test_evidence.py",
+        "text": "UEA-031"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Evidence map includes resource classification.",
+      "check": {
+        "kind": "file_contains",
+        "path": "config/product-executed-test-evidence.json",
+        "text": "APQA-006"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798355508,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798355508,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798355508,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

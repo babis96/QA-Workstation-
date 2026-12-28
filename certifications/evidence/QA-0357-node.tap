@@ -1,0 +1,24 @@
+✔ visual rendering rejects private PDF text and unmarked fixtures (691.25405ms)
+✔ visual output cannot target a shared directory or replace existing files (13.058388ms)
+✔ visual metadata has a closed numeric schema (1.39556ms)
+✔ fixture exports require an owned private root before work starts (1522.140196ms)
+✔ fixture exports preserve collisions and reject private PDF content (684.120657ms)
+✔ invalid visual artifacts leave no partial export (558.161754ms)
+✔ visual exports are private, bound to the PDF and cannot replace existing output (1672.167404ms)
+✔ synthetic package export verifies scope and digests and preserves existing output (271.262633ms)
+✔ PDF metadata is checked beyond visible text (1413.930047ms)
+✔ PDF embedded files and JavaScript are refused before delivery (373.182855ms)
+✔ PDF page links reject private parameters and non-web actions (904.563895ms)
+✔ malformed PDF structures fail closed (34.99412ms)
+✔ a clean shell resolves the newest existing Node 24 twice without installation (175.057176ms)
+✔ a persistent Node can run in a clean shell and a missing installation fails closed (147.217209ms)
+✔ runtime audit records lockfile tools and browser presence without claiming launches (17.960893ms)
+✔ runtime audit blocks mismatched versions missing tools browsers and fonts (5.297611ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5307.848458

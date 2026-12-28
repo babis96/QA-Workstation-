@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0351",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Verify registered WSL observation signatures",
+  "outcome": "Bind optional local WSL observations to separately registered signer keys and expected source commits.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Sign successful WSL observations only with an operator-provided Ed25519 key.",
+    "Verify the detached payload against a private external trust registry and pinned commit.",
+    "Reject stale, altered, unregistered, or local-only observations without certifying a checkpoint."
+  ],
+  "scope": {
+    "include": [
+      "Offline comparison and private trust input."
+    ],
+    "exclude": [
+      "Live customer access, production key provisioning, paid services and main."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "scripts/qa-wsl-evidence.mjs",
+      "purpose": "Observation collector and optional signing."
+    },
+    {
+      "path": "lib/wsl_observation_validation.py",
+      "purpose": "Independent signature and consistency verification."
+    },
+    {
+      "path": "tests/qa-wsl-evidence.test.mjs",
+      "purpose": "Cross-language synthetic verification tests."
+    }
+  ],
+  "outputs": [
+    "scripts/qa-wsl-evidence.mjs",
+    "lib/wsl_observation_validation.py",
+    "scripts/verify-wsl-observation.py",
+    "tests/qa-wsl-evidence.test.mjs",
+    "docs/wsl-runtime-observations.md"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Signing is limited to complete WSL observations.",
+      "check": {
+        "kind": "file_contains",
+        "path": "scripts/qa-wsl-evidence.mjs",
+        "text": "signWslObservation"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Independent trust and expected source commit are required.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/wsl_observation_validation.py",
+        "text": "verify_signed_observation"
+      }
+    },
+    {
+      "id": "AC3",
+      "statement": "Cross-language tampering and stale evidence are tested.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/qa-wsl-evidence.test.mjs",
+        "text": "registered WSL signatures verify independently"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798370112,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798370112,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798370112,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for independent verification"
+    }
+  ],
+  "provenance": null
+}

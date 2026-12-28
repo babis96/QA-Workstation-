@@ -1,3 +1,4 @@
+import {exportPrivateFixturePackage} from '../lib/private-fixture-export.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createServer } from 'node:http';
@@ -6,9 +7,13 @@ import { fileURLToPath } from 'node:url';
 import { spawn, execFileSync } from 'node:child_process';
 import { chromium } from '@playwright/test';
 import { pathToFileURL } from 'node:url';
+import os from 'node:os';
+import {prepareDashboardFixture} from '../tests/helpers/prepare-dashboard-fixture.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 // Keep customer configuration and generated reports untouched.
-const dir = fs.mkdtempSync(path.join(root, '.qa-fixture-'));
+const dir=fs.mkdtempSync(path.join(os.tmpdir(),'qa-fixture-'));
+fs.symlinkSync(path.join(root,'node_modules'),path.join(dir,'node_modules'),'dir');
+let reportEnv={};
 let inject = false;
 const server = createServer((req, res) => {
   let mode = inject ? req.url.slice(1) : 'healthy';
@@ -43,11 +48,20 @@ const server = createServer((req, res) => {
     el('checkout').onclick = () => el('form').hidden = false;
     </script>`);
 });
-async function run(args) {
-  const env = { ...process.env };
+async function run(args, expectedError) {
+  const env = { ...process.env,...reportEnv };
   delete env.SITE_URL;
-  const proc = spawn(process.execPath, args, { cwd: dir, env, stdio: 'inherit' });
-  return new Promise((resolve, reject) => { proc.on('error', reject); proc.on('exit', resolve); });
+  const proc = spawn(process.execPath, args, { cwd: dir, env, stdio: expectedError ? ['ignore','ignore','pipe'] : 'inherit' });
+  let stderr='';
+  if (expectedError) proc.stderr.on('data', chunk => { stderr += chunk; });
+  return new Promise((resolve, reject) => {
+    proc.on('error', reject);
+    proc.on('close', code => {
+      if (expectedError && (code !== 1 || !stderr.includes(expectedError)))
+        return reject(Error('Expected report rejection ' + expectedError + ', got ' + code + ': ' + stderr));
+      resolve(code);
+    });
+  });
 }
 try {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -67,23 +81,31 @@ try {
     assert.equal(await run([path.join(root, 'node_modules/@playwright/test/cli.js'), 'test', '--workers=2', '--retries=0']), faults ? 1 : 0);
     const { stats } = JSON.parse(fs.readFileSync(path.join(dir, 'results.json')));
     assert.deepEqual([stats.expected, stats.unexpected, stats.skipped], faults ? [7,17,8] : [28,0,4]);
+    reportEnv=prepareDashboardFixture(dir,'Checkout Demo',baseURL);
     assert.equal(await run([path.join(root, 'dashboard.mjs')]), 0);
   }
   const history = JSON.parse(fs.readFileSync(path.join(dir, 'docs/history.json')));
   assert.equal(history.at(-1).scopeChanges.filter(c => c.field === 'revision').length, 32);
   assert.equal(new Set(history.at(-1).fails).size, 17);
   assert.equal(await run([path.join(root, 'scripts/client-report.mjs'), 'results.json', 'Checkout Demo', 'delivery']), 0);
-  const pdfText = execFileSync('pdftotext', ['-layout',path.join(dir, 'delivery/report.pdf'),'-'], { encoding: 'utf8' });
+  const pdfText = execFileSync('pdftotext', ['-layout',path.join(dir, 'delivery.pending/report.pdf'),'-'], { encoding: 'utf8' });
+  const currentStats=JSON.parse(fs.readFileSync(path.join(dir,'results.json'),'utf8')).stats;
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage();
-    for (const file of ['docs/index.html','delivery/index.html']) {
+    for (const file of ['docs/index.html','delivery.pending/index.html']) {
       await page.goto(pathToFileURL(path.join(dir, file)).href);
       await page.setViewportSize({width:360,height:800});
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),file + ': mobile horizontal overflow');
       await page.setViewportSize({width:1280,height:720});
       const body = await page.locator('#app').innerText();
-      if (file.startsWith('docs/')) { assert.match(body, /93%\s*·\s*14 από 15/); assert.ok(body.includes('regression 50445828075')); assert.ok(body.includes('Πιλότος με πραγματικό πελάτη')); }
+      if (file.startsWith('docs/')) {
+        const executed=currentStats.expected+currentStats.unexpected+currentStats.flaky;
+        const percent=Math.round(100*currentStats.expected/executed);
+        assert.ok(body.includes(percent+'%'));
+        assert.ok(body.includes('Εκτελέστηκαν '+executed+' από '+(executed+currentStats.skipped)+' περιπτώσεις'));
+        assert.ok(!body.includes('Ολοκλήρωση σχεδίου eShop'));
+      }
       else assert.ok(!body.includes('Ολοκλήρωση σχεδίου eShop'));
       for (const [code, engines] of Object.entries({
         'CART-VARIANT':'Chromium desktop, Chromium Pixel 7, Firefox, WebKit',
@@ -134,9 +156,15 @@ try {
     if (!await page.locator('#notes-download').isVisible()) await page.locator('#manual-editor summary').click();
     const download = page.waitForEvent('download');
     await page.locator('#notes-download').click();
-    await (await download).saveAs(path.join(dir,'manual-qa.json'));
+    const notesPath=path.join(dir,'manual-qa.json');
+    await (await download).saveAs(notesPath);
+    fs.chmodSync(notesPath,0o600);
+    // The operator binds approved fixture evidence to the private policy.
+    const notes=JSON.parse(fs.readFileSync(notesPath,'utf8'));
+    for(const bug of notes.bugs)Object.assign(bug,{tenantId:'fixture',orderId:'fixture-order',runId:'fixture-run'});
+    fs.writeFileSync(notesPath,JSON.stringify(notes),{mode:0o600});
     assert.equal(await run([path.join(root,'scripts/client-report.mjs'),'results.json','Checkout Demo','combined','manual-qa.json']),0);
-    const combined = path.join(dir,'combined/report.pdf');
+    const combined = path.join(dir,'combined.pending/report.pdf');
     const extracted = execFileSync('pdftotext',['-layout',combined,'-'],{encoding:'utf8'}).replace(/\s+/g,' ');
     for (const v of [...Object.values(fields),'M-001','CART-VARIANT','CHECKOUT-ENTRY','Σχετική αποτυχία αυτοματισμού','variant (desktop)']) assert.ok(extracted.includes(v),v);
     assert.ok(!extracted.includes('Αποθήκευση ευρήματος'));
@@ -144,13 +172,14 @@ try {
     const imported = JSON.parse(fs.readFileSync(path.join(dir,'manual-qa.json')));
     assert.equal(imported.bugs[0].source,linked);
     imported.bugs[0].source = 'unknown-source';
-    fs.writeFileSync(path.join(dir,'wrong-source.json'),JSON.stringify(imported));
-    assert.equal(await run([path.join(root,'scripts/client-report.mjs'),'results.json','Checkout Demo','invalid-source','wrong-source.json']),1);
+    fs.writeFileSync(path.join(dir,'wrong-source.json'),JSON.stringify(imported),{mode:0o600});
+    assert.equal(await run([path.join(root,'scripts/client-report.mjs'),'results.json','Checkout Demo','invalid-source','wrong-source.json'],'MANUAL_SOURCE_MISMATCH'),1);
+    imported.bugs[0].source=linked;
     imported.run = 'wrong-run';
-    fs.writeFileSync(path.join(dir,'mismatch.json'),JSON.stringify(imported));
-    assert.equal(await run([path.join(root,'scripts/client-report.mjs'),'results.json','Checkout Demo','invalid','mismatch.json']),1);
+    fs.writeFileSync(path.join(dir,'mismatch.json'),JSON.stringify(imported),{mode:0o600});
+    assert.equal(await run([path.join(root,'scripts/client-report.mjs'),'results.json','Checkout Demo','invalid','mismatch.json'],'MANUAL_SCOPE_MISMATCH'),1);
     console.log('Combined PDF verified: manual fields, automatic failures, 640x320 screenshot and run isolation.');
   } finally { await browser.close(); }
-  if (process.env.QA_CHECKOUT_EXPORT) fs.cpSync(path.join(dir,'combined'), process.env.QA_CHECKOUT_EXPORT, { recursive: true });
+  if(process.env.QA_CHECKOUT_EXPORT)exportPrivateFixturePackage(path.join(dir,'combined.pending'),process.env.QA_CHECKOUT_EXPORT,'checkout');
   console.log('Checkout regression verified in both dashboards and extracted PDF text.');
 } finally { server.close(); fs.rmSync(dir, { recursive: true, force: true }); }

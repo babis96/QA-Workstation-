@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0308",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Bind additional scoped requirement tests to independent execution receipts",
+  "outcome": "Extend fail-closed local evidence bindings to ten directly tested requirement fragments.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Review original deliverables and exact source, caller and test references.",
+    "Bind only narrowly described local behavior to named mandatory tests and the independent receipt.",
+    "Exercise missing, changed and duplicate evidence, regenerate trace and submit for independent review."
+  ],
+  "scope": {
+    "include": [
+      "Local test evidence for ten explicitly scoped requirement fragments."
+    ],
+    "exclude": [
+      "Main, paid services, publication, live customer actions and checkpoint certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/README.md",
+      "purpose": "Backlog protocol."
+    },
+    {
+      "path": "config/product-executed-test-evidence.json",
+      "purpose": "Existing source-to-test bindings."
+    },
+    {
+      "path": "lib/executed_test_evidence.py",
+      "purpose": "Independent evidence binding validator."
+    }
+  ],
+  "outputs": [
+    "config/product-executed-test-evidence.json",
+    "lib/executed_test_evidence.py",
+    "tests/python/test_executed_test_evidence.py",
+    "config/product-implementation-trace.json"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "The selected bindings validate against source and the independent execution receipt.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/executed_test_evidence.py",
+        "text": "EVIDENCE_TEST_NOT_EXECUTED"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Regression tests reject missing or altered test evidence.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/python/test_executed_test_evidence.py",
+        "text": "test_missing_execution_and_changed_source_links_fail_closed"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798349823,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798349824,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798349931,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

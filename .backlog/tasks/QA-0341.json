@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0341",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Bind visual exports to checked PDF bytes",
+  "outcome": "Reject substituted page images and unreviewed visual metadata.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Render private synthetic PDF bytes to a temporary directory.",
+    "Compare all published page images to a fresh rendering and restrict metadata to numeric fields.",
+    "Exercise substituted images and shared destination refusal."
+  ],
+  "scope": {
+    "include": [
+      "Local PDF visual and test certification output boundaries."
+    ],
+    "exclude": [
+      "Main, paid services, publication, live customer execution and independent checkpoint certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "lib/verified-pdf-visuals.mjs",
+      "purpose": "Existing output boundary."
+    }
+  ],
+  "outputs": [
+    "lib/verified-pdf-visuals.mjs",
+    "lib/private-fixture-export.mjs",
+    "lib/phase-eh-visual.mjs",
+    "scripts/check-premium-pdf.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Required behavior has executable regression coverage.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/pdf-visual-boundary.test.mjs",
+        "text": "closed numeric schema"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Required behavior has executable regression coverage.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/private-fixture-export.test.mjs",
+        "text": "bound to the PDF"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798361166,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798361166,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798361167,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

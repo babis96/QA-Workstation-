@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0370",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Verify WSL backup and restore digest equality",
+  "outcome": "Reject inconsistent backup and restore hashes at collection, signing and verification.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Check the recovery receipt contract and compare both digests.",
+    "Exercise mismatched hashes in collector, signer and independent validator."
+  ],
+  "scope": {
+    "include": [
+      "Local WSL evidence consistency and signed observation validation."
+    ],
+    "exclude": [
+      "Main, paid services, publication and live customer actions."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/reviews/FIX-002.json",
+      "purpose": "Reviewed checkpoint scope."
+    }
+  ],
+  "outputs": [
+    "lib/wsl_observation_validation.py",
+    "scripts/qa-wsl-evidence.mjs",
+    "tests/qa-wsl-evidence.test.mjs",
+    "tests/python/test_wsl_observation_validation.py"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Reject mismatched backup and restore hashes.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/wsl_observation_validation.py",
+        "text": "backupSha256"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798392402,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798392402,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798392402,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

@@ -1,0 +1,6 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {detectPlatform,discoveryGraph,planTests} from '../lib/competitive-discovery.mjs';
+test('four platforms and unknown',()=>{for(const [signal,name] of [['cdn.shopify.com','Shopify'],['woocommerce','WooCommerce'],['Magento_Ui','Magento'],['prestashop','PrestaShop'],['generic','unknown']])assert.equal(detectPlatform([signal]).platform,name);assert.equal(detectPlatform(['woocommerce','prestashop']).platform,'unknown');});
+test('bounded cyclic graph rejects foreign and query links',()=>{const g=discoveryGraph('http://localhost/',[{url:'http://localhost/',links:['/product','https://example.com','/cart?add=1']},{url:'http://localhost/product',links:['/'],capabilities:['product']}]);assert.equal(g.nodes.length,2);assert.equal(g.edges.length,2);assert.equal(discoveryGraph('http://localhost/',[{url:'http://localhost/',links:['/product']}],1).truncated,true);assert.throws(()=>discoveryGraph('https://example.com',[]),/FIXTURE_ONLY/);});
+test('planner never invents or authorizes business rules',()=>{const g={nodes:[{observed:true,capabilities:['product','checkout']}]};const p=planTests(g,{product:'SKU matches'});assert.equal(p[0].status,'review-required');assert.equal(p[1].status,'missing-oracle');assert.ok(p.every(x=>!x.executionAuthorized));});

@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0352",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Protect registered reviewer trust files",
+  "outcome": "Require owner-private, stable regular files for all registered reviewer trust roots.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Reject shared, linked, oversized or changed trust registries.",
+    "Use the same strict private trust reader for intake, billing, adapter, finding, delivery and ECJA reviews.",
+    "Exercise signed review rejection for unsafe files and rerun the dependent suites."
+  ],
+  "scope": {
+    "include": [
+      "Offline comparison and private trust input."
+    ],
+    "exclude": [
+      "Live customer access, production key provisioning, paid services and main."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "lib/qbe-private-path.cjs",
+      "purpose": "Private trust registry reader."
+    },
+    {
+      "path": "tests/ecja-review-evidence.test.mjs",
+      "purpose": "Review trust rejection tests."
+    }
+  ],
+  "outputs": [
+    "lib/qbe-private-path.cjs",
+    "lib/qbe-delivery-reviews.cjs",
+    "lib/qbe-adapter-registry.cjs",
+    "lib/qbe-fixture-billing.cjs",
+    "lib/qbe-intake-consent.cjs",
+    "lib/finding-assessment.mjs",
+    "lib/ecja-review-evidence.mjs",
+    "tests/ecja-review-evidence.test.mjs",
+    "docs/fixture-evidence-boundary.md"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Trust registry requires a private stable file.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/qbe-private-path.cjs",
+        "text": "readPrivateTrustJson"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Review integrations use the shared reader.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/qbe-delivery-reviews.cjs",
+        "text": "readPrivateTrustJson(file)"
+      }
+    },
+    {
+      "id": "AC3",
+      "statement": "Unsafe permissions and links are tested.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/ecja-review-evidence.test.mjs",
+        "text": "PRIVATE_TRUST_INVALID"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798371167,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798371167,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798371167,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for independent verification"
+    }
+  ],
+  "provenance": null
+}

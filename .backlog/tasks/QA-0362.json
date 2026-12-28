@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0362",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Reject active PDF names across Poppler versions",
+  "outcome": "Check encoded PDF action names and reject compressed object streams.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Check encoded PDF action names and reject compressed object streams.",
+    "Run the named local tests and require independent CI verification."
+  ],
+  "scope": {
+    "include": [
+      "Local fixture and privacy verification only."
+    ],
+    "exclude": [
+      "Main, paid services, publication and live customer actions."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/reviews/FIX-003.json",
+      "purpose": "Reviewed checkpoint scope."
+    }
+  ],
+  "outputs": [
+    "lib/client-pdf-structure.mjs",
+    "tests/qa-pdf-privacy-structure.test.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Check encoded PDF action names and reject compressed object streams.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/client-pdf-structure.mjs",
+        "text": "assertPassivePdfNames"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798388371,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798388371,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798388372,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

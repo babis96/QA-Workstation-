@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0371",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Wait for checkout navigation before accessibility checks",
+  "outcome": "Keep keyboard and field checks bound to the loaded checkout document.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Reproduce the navigation race with a delayed checkout fixture.",
+    "Run the historical output route checks independently."
+  ],
+  "scope": {
+    "include": [
+      "Local checkout navigation and delayed fixture regression."
+    ],
+    "exclude": [
+      "Main, paid services, publication and live customer actions."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/reviews/FIX-002.json",
+      "purpose": "Reviewed checkpoint scope."
+    }
+  ],
+  "outputs": [
+    "tests/journey-a11y.spec.ts",
+    "scripts/check-journey-a11y.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Wait for checkout navigation and a visible form.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/journey-a11y.spec.ts",
+        "text": "await co.click({ timeout: 15000 });"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798392402,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798392402,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798392402,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

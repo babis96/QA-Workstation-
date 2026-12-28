@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0367",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Bind scoped contract and intake tests to original requirements",
+  "outcome": "Link four additional original requirements to their active callers and mandatory local tests.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Review the original contract and intake requirements and reuse existing tests.",
+    "Validate source links and independently execute the mandatory tests."
+  ],
+  "scope": {
+    "include": [
+      "Bounded local contract, intake and onboarding evidence."
+    ],
+    "exclude": [
+      "Main, paid services, publication and live customer actions."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/reviews/FIX-001.json",
+      "purpose": "Reviewed traceability scope."
+    },
+    {
+      "path": "config/product-executed-test-evidence.json",
+      "purpose": "Existing source bindings."
+    }
+  ],
+  "outputs": [
+    "config/product-executed-test-evidence.json",
+    "lib/executed_test_evidence.py"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Add bounded source and test links without closing original requirements.",
+      "check": {
+        "kind": "file_contains",
+        "path": "config/product-executed-test-evidence.json",
+        "text": "QBE-041"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798389908,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798389909,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798390060,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

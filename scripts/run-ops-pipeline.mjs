@@ -1,128 +1,34 @@
-import { execFileSync } from 'node:child_process';
-import fs from 'node:fs';
 import path from 'node:path';
-import { createRequire } from 'node:module';
-import { fileURLToPath } from 'node:url';
+import fs from 'node:fs';
+import {assertClientArtifactValues,assertClientArtifactText} from '../lib/client-artifact-privacy.mjs';
+import {runLocalOps} from '../lib/legacy-ops-runner.mjs';
+import {requirePrivateOutputDirectory,writePrivateBundle} from '../lib/legacy-private-output.mjs';
 
-const require = createRequire(import.meta.url);
-const repoRoot = fileURLToPath(new URL('..', import.meta.url));
-const { summarizeGates } = require(path.join(repoRoot, 'lib', 'gate-report.cjs'));
-
-const outArgIdx = process.argv.indexOf('--out-dir');
-const outDirRel = outArgIdx >= 0 && process.argv[outArgIdx + 1]
-  ? process.argv[outArgIdx + 1]
-  : 'artifacts/pipeline-latest';
-const outDir = path.resolve(repoRoot, outDirRel);
-fs.mkdirSync(outDir, { recursive: true });
-
-const steps = [
-  { id: 'TB-OPS', name: 'ops', script: 'scripts/check-ops.mjs', required: true, args: [] },
-  { id: 'TB-036', name: 'contracts', script: 'scripts/check-ops-lib-contracts.mjs', required: true, args: [] },
-  { id: 'TB-037', name: 'fault-injection', script: 'scripts/check-fault-injection.mjs', required: true, args: [] },
-  { id: 'TB-SEC', name: 'secrets', script: 'scripts/check-secrets.mjs', required: true, args: [] },
-  { id: 'TB-039', name: 'trust-snapshot', script: 'scripts/build-trust-snapshot.mjs', required: true, args: [] },
-  { id: 'TB-040', name: 'api-contracts', script: 'scripts/run-api-contracts.mjs', required: false, args: ['--out', path.join(outDir, 'api-contracts.json')] },
-  { id: 'TB-041', name: 'playwright-smoke', script: 'scripts/run-playwright-smoke.mjs', required: false, args: [] },
-  { id: 'TB-042', name: 'a11y-audit', script: 'scripts/run-a11y-audit.mjs', required: false, args: [] },
-  { id: 'TB-043', name: 'perf-budget', script: 'scripts/run-perf-budget.mjs', required: false, args: ['--out', path.join(outDir, 'perf-budget.json')] },
-  { id: 'TB-044', name: 'visual-diff', script: 'scripts/run-visual-diff.mjs', required: false, args: [] },
-  { id: 'TB-045', name: 'ai-eval-gate', script: 'scripts/run-ai-eval-gate.mjs', required: false, args: ['--out', path.join(outDir, 'ai-eval.json')] },
-];
-
-import {revision} from '../lib/pipeline-proof.mjs';
-fs.rmSync(path.join(outDir,'summary.json'),{force:true});
-const results = [];
-
-for (const step of steps) {
-  const fullPath = path.join(repoRoot, step.script);
-  const start = Date.now();
-
-  if (!fs.existsSync(fullPath)) {
-    results.push({
-      id: step.id,
-      name: step.name,
-      status: step.required ? 'FAIL' : 'SKIP_ENV',
-      mode: 'missing',
-      durationMs: 0,
-      reason: 'script not present on base branch',
-      artifacts: [],
-    });
-    continue;
-  }
-
-  const outIdx = step.args.indexOf('--out');
-  const expectedArtifact = outIdx >= 0 ? step.args[outIdx + 1] : null;
-
-  try {
-    const stdout = execFileSync(process.execPath, [fullPath, ...step.args], {
-      cwd: repoRoot,
-      encoding: 'utf8',
-      stdio: ['ignore', 'pipe', 'pipe'],
-    }).trim();
-
-    let parsed = null;
-    try {
-      const jsonStart = stdout.indexOf('{');
-      if (jsonStart >= 0) parsed = JSON.parse(stdout.slice(jsonStart));
-    } catch {
-      parsed = null;
-    }
-
-    const status = parsed?.status ?? parsed?.overallStatus;
-    const isSkipEnv = ['SKIP_ENV','READY_TO_RUN'].includes(status);
-    if ((status && !isSkipEnv && !['PASS','GO','OK'].includes(status)) ||
-        (isSkipEnv && step.required)) throw new Error('Unsuccessful gate');
-    const artifacts = expectedArtifact && fs.existsSync(expectedArtifact)
-      ? [path.relative(repoRoot, expectedArtifact).replace(/\\/g, '/')]
-      : [];
-
-    results.push({
-      id: step.id,
-      name: step.name,
-      status: isSkipEnv ? 'SKIP_ENV' : 'PASS',
-      mode: (parsed && parsed.mode) || (isSkipEnv ? 'env-gated' : 'executed'),
-      durationMs: Date.now() - start,
-      reason: (parsed && parsed.reason) || '',
-      artifacts,
-    });
-  } catch (err) { const isInc = err && err.status === 2; results.push({
-      id: step.id,
-      name: step.name,
-      status: isInc ? 'SKIP_ENV' : 'FAIL',
-      mode: 'executed',
-      durationMs: Date.now() - start,
-      reason: `exit ${err.status ?? 1}`,
-      artifacts: [],
-    });
-  }
+try{
+ const args=process.argv.slice(2);
+ if(args.length===1&&args[0]==='--summary-only'){
+  const summary=runLocalOps();assertClientArtifactValues(summary);
+  console.log(JSON.stringify({scope:summary.scope,status:summary.overallStatus,passed:summary.passed,skipped:summary.skipped,failed:summary.failed,failedGates:summary.gates.filter(g=>g.status==='FAIL').map(g=>g.id)}));
+  process.exitCode=summary.failed?1:summary.skipped?2:0;
+ }else{
+ if(args.length!==2||args[0]!=='--out-dir')throw Error('OPS_PRIVATE_OUTPUT_REQUIRED');
+ const root=process.env.QA_PRIVATE_LEGACY_OUTPUT_ROOT,out=requirePrivateOutputDirectory(args[1],{root});
+ for(const name of ['summary.json','evidence.md']){
+  const file=path.join(out,name);
+  try{fs.lstatSync(file);throw Error('OPS_OUTPUT_EXISTS');}
+  catch(error){if(error.code!=='ENOENT')throw error;}
+ }
+ const summary=runLocalOps();
+ assertClientArtifactValues(summary);
+ const markdown=['# Local QA operations','','Status '+summary.overallStatus,'',
+  '| Gate | Status |','|---|---|',...summary.gates.map(g=>'| '+g.id+' | '+g.status+' |'),''].join('\n');
+ assertClientArtifactText(markdown);
+ writePrivateBundle(out,{'summary.json':Buffer.from(JSON.stringify(summary,null,2)+'\n'),
+  'evidence.md':Buffer.from(markdown)},{root});
+ console.log(JSON.stringify({status:summary.overallStatus,passed:summary.passed,skipped:summary.skipped,failed:summary.failed}));
+ process.exitCode=summary.failed?1:summary.skipped?2:0;
+ }
+}catch(error){
+ console.error('Local operations blocked:',/^OPS_[A-Z_]+$|^LEGACY_PRIVATE_[A-Z_]+$/.test(error.message||'')?error.message:'PRIVATE_OUTPUT_REVIEW_REQUIRED');
+ process.exitCode=2;
 }
-
-const summary = {
-  revision: revision(),
-  scope: 'Technical verification only. Skipped capabilities are not certified.',
-  timestamp: new Date().toISOString(),
-  ...summarizeGates(results),
-};
-if (summary.failed > 0) summary.overallStatus = 'NO-GO';
-else if (summary.skipped > 0) summary.overallStatus = 'INCOMPLETE';
-
-fs.writeFileSync(path.join(outDir, 'summary.json'), JSON.stringify(summary, null, 2) + '\n', 'utf8');
-
-const mdLines = [
-  '# QA Workstation Unified Pipeline Report',
-  '',
-  `- **Timestamp:** ${summary.timestamp}`,
-  `- **Overall Status:** **${summary.overallStatus}**`,
-  `- **Counts:** ${summary.passed} PASS / ${summary.skipped} SKIP_ENV / ${summary.failed} FAIL (total ${summary.total})`,
-  '',
-  '| Gate | Check | Status | Mode | Duration (ms) | Artifacts | Notes |',
-  '|---|---|---|---|---:|---|---|',
-  ...summary.gates.map(
-    (g) => `| ${g.id} | ${g.name} | ${g.status} | ${g.mode} | ${g.durationMs} | ${(g.artifacts || []).join(', ') || '-'} | ${g.reason || '-'} |`
-  ),
-  '',
-];
-fs.writeFileSync(path.join(outDir, 'evidence.md'), mdLines.join('\n'), 'utf8');
-
-console.log(JSON.stringify(summary, null, 2));
-if (summary.overallStatus !== 'GO') process.exit(summary.overallStatus==='NO-GO'?1:2);

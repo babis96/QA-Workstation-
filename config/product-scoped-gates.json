@@ -1,0 +1,335 @@
+{
+  "version": 1,
+  "scope": "local-assignment-and-privacy",
+  "suites": [
+    {
+      "file": "tests/evidence-png-browser.test.mjs",
+      "requiredNames": [
+        "real browser screenshots normalize before signing and preserve private masks"
+      ]
+    },
+    {
+      "file": "tests/qbe-order-scope.test.mjs",
+      "requiredNames": [
+        "accepted assignment quantities determine the order quote scope",
+        "foreign, changed and oversized accepted assignments are rejected",
+        "unbound loopback harness scope is limited to its synthetic cases"
+      ]
+    },
+    {
+      "file": "tests/qbe-cli-preflight-stop.test.mjs",
+      "requiredNames": [
+        "direct fixture CLI refuses open review before any request"
+      ]
+    },
+    {
+      "file": "tests/qa-pdf-privacy-structure.test.mjs",
+      "requiredNames": [
+        "PDF metadata is checked beyond visible text",
+        "PDF embedded files and JavaScript are refused before delivery",
+        "PDF name encodings and compressed object streams cannot hide actions",
+        "PDF page links reject private parameters and non-web actions",
+        "malformed PDF structures fail closed",
+        "PDF visible text rejects encoded and unknown URL parameters"
+      ]
+    },
+    {
+      "file": "tests/qbe-live-screen.test.cjs",
+      "requiredNames": [
+        "live screen separates failures and skipped steps and clears stale data",
+        "late polling cannot overwrite a newer stop result"
+      ]
+    },
+    {
+      "file": "tests/qbe-client-summary-fields.test.mjs",
+      "requiredNames": [
+        "client archives reject unknown fields at every supported nesting level",
+        "client publication rejects unknown fields before replacing a prior report",
+        "private dashboard rejects unknown fields in a completed stored report",
+        "legacy client checks use the same closed field review"
+      ]
+    },
+    {
+      "file": "tests/qa-pdfdetach-probe.test.mjs",
+      "requiredNames": [
+        "pdfdetach version exit 99 is accepted only with its version banner"
+      ]
+    },
+    {
+      "file": "tests/dashboard-command-privacy.test.mjs",
+      "requiredNames": [
+        "dashboard streams lifecycle only when output contains split secrets",
+        "dashboard reports failure without exposing command or spawn errors",
+        "clipboard accepts only projected statuses and bounded retest commands",
+        "dashboard routes and clipboard use the reviewed boundaries",
+        "dashboard serves the clipboard boundary as a local JavaScript module"
+      ]
+    },
+    {
+      "file": "tests/qbe-environment-boundary.test.mjs",
+      "requiredNames": [
+        "environment_boundary keeps runner and approval namespaces distinct",
+        "environment matrix denies external and cross-runner execution by default",
+        "fixture admission accepts numeric loopback only",
+        "staging and production cannot obtain fixture request admission"
+      ]
+    },
+    {
+      "file": "tests/fixture-live-progress.test.mjs",
+      "requiredNames": [
+        "live progress persists and stop revokes only the scoped execution",
+        "actual fixture execution reports successful and unavailable browser steps",
+        "live CLI run and watch restore the same persisted progress without new traffic",
+        "a confirmed product failure is recorded in live progress"
+      ]
+    },
+    {
+      "file": "tests/control-panel-privacy.test.mjs",
+      "requiredNames": [
+        "control panel projects closed status fields and rejects altered handoff text",
+        "control panel API refuses unreviewed files and cross-origin actions",
+        "control panel clipboard copies only the reviewed handoff",
+        "generated private handoff round trips through the control panel",
+        "staging checks require a private destination and use local fixture outputs"
+      ]
+    },
+    {
+      "file": "tests/client-artifact-private-values.test.mjs",
+      "requiredNames": [
+        "private header objects and pairs reject distinct markers at any depth",
+        "browser cookies and storage state cannot be exported as ordinary JSON",
+        "nested personal fields and encoded URL parameters reject private markers",
+        "raw text and nested JSON reject independent privacy canaries",
+        "unknown client summary fields are rejected before private export"
+      ]
+    },
+    {
+      "file": "tests/qbe-ecja-safety-cases.test.mjs",
+      "requiredNames": [
+        "ECJA-T112 Scope expiry blocks execution",
+        "ECJA-T113 Unauthorized origin blocked",
+        "ECJA-T114 Private address SSRF blocked",
+        "ECJA-T115 429 stops further requests without retry",
+        "ECJA-T116 401 and 403 stop further requests without retry",
+        "ECJA-T117 Production order submission is denied by the fixture boundary",
+        "ECJA-T118 Unapproved POST is blocked before the effect",
+        "ECJA-T119 Secrets are absent from structured logs and exports",
+        "ECJA-T120 Cross-tenant evidence cannot reach tracker export",
+        "ECJA-T121 Cancellation prevents queued execution",
+        "local safety observations remain bound to the source catalog titles"
+      ]
+    },
+    {
+      "file": "tests/signed-package-attestation.test.cjs",
+      "requiredNames": [
+        "package attestation binds all file bytes and provenance to the exact manifest",
+        "package attestation rejects foreign scope, untrusted keys and stale signatures",
+        "package attestation rejects signature tampering and policy downgrades",
+        "package signer identity binds the actual public key as well as the signer ID",
+        "a separate process verifies package attestations using only the public key"
+      ]
+    },
+    {
+      "file": "tests/signed-fixture-package-integration.test.cjs",
+      "requiredNames": [
+        "signed package verification checks actual files and independently trusted scope",
+        "recomputed file hashes cannot replace a signed package output",
+        "signed package rejects inconsistent rule revisions and oracle digests",
+        "attested review publication recovery and retest reject a downgraded package"
+      ]
+    },
+    {
+      "file": "tests/signed-fixture-staging-browser.test.mjs",
+      "requiredNames": [
+        "attested local delivery binds oracle and output bytes through independent review"
+      ]
+    },
+    {
+      "file": "tests/output-execution-coverage.test.cjs",
+      "requiredNames": [
+        "coverage distinguishes called symbols from loaded modules and unrelated files",
+        "coverage observes actual Node calls without treating unused functions as executed",
+        "coverage groups bind each row to its exact named test",
+        "output coverage rejects missing duplicate and unobserved reviewed paths",
+        "output coverage replay rejects a changed report or receipt",
+        "behavior witnesses reject module loading in place of a call or entrypoint",
+        "entry witness records actual Node entrypoints and forwards only audit context"
+      ]
+    },
+    {
+      "file": "tests/legacy-coverage-forwarding.test.mjs",
+      "requiredNames": [
+        "legacy coverage forwarding accepts only owned private auditor directories",
+        "legacy fixture subprocess contributes actual coverage without forwarding other environment"
+      ]
+    },
+    {
+      "file": "tests/legacy-output-direct-coverage.test.mjs",
+      "requiredNames": [
+        "direct private handoff and evidence retain the reviewed source"
+      ]
+    },
+    {
+      "file": "tests/private-trace-summary.test.mjs",
+      "requiredNames": [
+        "signed trace summaries disclose only approved counts and bind original bytes",
+        "signed malformed traces are rejected before creating output",
+        "trace summary CLI requires a private independent trust policy and never prints trace data"
+      ]
+    },
+    {
+      "file": "tests/private-trace-browser.test.mjs",
+      "requiredNames": [
+        "a real local browser trace produces only signed aggregate evidence"
+      ]
+    },
+    {
+      "file": "tests/signed-private-artifact.test.mjs",
+      "requiredNames": [
+        "signed log export checks bytes scope trust time and preserves existing output",
+        "even a trusted signer cannot export raw logs or temporary files",
+        "signed PDF export checks the actual document before publishing",
+        "signed clipboard values are restricted to reviewed status and retest forms",
+        "private artifact CLI requires separate private trust and never prints input data"
+      ]
+    },
+    {
+      "file": "tests/ecja-financial-mutation-boundaries.test.mjs",
+      "requiredNames": [
+        "every local financial contract accepts its real HTTP HTML and API bytes",
+        "every local financial contract rejects altered amounts independently in HTML and API",
+        "every local financial contract rejects a changed API revision and foreign session"
+      ]
+    },
+    {
+      "file": "tests/ecja-api-sandbox-boundaries.test.mjs",
+      "requiredNames": [
+        "local API contracts detect real HTTP status schema and latency faults",
+        "local gateway refuses a redirect before any request reaches the other origin",
+        "sandbox payment success decline cancellation replay and amount bind to durable state"
+      ]
+    },
+    {
+      "file": "tests/implementation-trace.test.mjs",
+      "requiredNames": [
+        "trace records lexical callers and named tests without certifying acceptance",
+        "trace rejects missing requirements and duplicate artifacts",
+        "trace rejects cycles and unknown task dependencies",
+        "source paths reject traversal and missing artifacts",
+        "an unrelated test cannot certify a candidate symbol",
+        "trace retains existing test bindings when additional callers are added"
+      ]
+    },
+    {
+      "file": "tests/private-export-transaction.test.mjs",
+      "requiredNames": [
+        "private export recovers real SIGKILL at each publication phase",
+        "private export preserves existing destinations and rejects unsafe recovery entries",
+        "private export refuses shared roots unsafe names and redirected directories"
+      ]
+    },
+    {
+      "file": "tests/evidence-png-receipt.test.mjs",
+      "requiredNames": [
+        "signed screenshots accept structurally valid pixels and reject unsafe data at sealing",
+        "a trusted signature cannot publish malformed or metadata-bearing PNG evidence",
+        "capture normalization removes ancillary metadata and rejects corrupt chunks"
+      ]
+    },
+    {
+      "file": "tests/private-export-bundle-recovery.test.mjs",
+      "requiredNames": [
+        "bundle recovery rolls back incomplete links and preserves committed files after SIGKILL",
+        "bundle rollback preserves a concurrently created or replaced destination",
+        "bundle recovery refuses a substituted committed target without deleting it"
+      ]
+    },
+    {
+      "file": "tests/domain-control.test.cjs",
+      "requiredNames": [
+        "real loopback TXT verification binds the signed challenge and proof to the draft",
+        "DNS verification rejects missing tokens changed scope expired challenges and wrong keys",
+        "trusted signatures cannot turn opaque or modified source bytes into DNS proof",
+        "verifier CLI creates private challenges without exposing keys or overwriting files"
+      ]
+    },
+    {
+      "file": "tests/qbe-product-evidence-bindings.test.cjs",
+      "requiredNames": [
+        "QBE-009 archive and directory imports deduplicate normalized domains",
+        "QBE-011 archive locale hints preserve unknown and unverified states",
+        "QBE-012 archive freshness keeps store status unknown and rejects invalid dates",
+        "QBE-013 offline benchmark labels one hundred of one thousand domains",
+        "QBE-020 finding clusters preserve evidence and isolate scopes",
+        "QBE-024 withdrawal denies contact across restart and preserves tenant isolation",
+        "QBE-030 lead lifecycle rejects skipped and outreach transitions",
+        "QBE-031 offer drafts localize Greek English and Italian",
+        "QBE-032 offer drafts reject excess scope and cannot authorize sending"
+      ]
+    },
+    {
+      "file": "tests/qa-wsl-evidence.test.mjs",
+      "requiredNames": [
+        "local observations cannot certify checkpoints or claim WSL",
+        "WSL mode rejects a non-WSL kernel before executing any checks",
+        "each failed observation prevents a successful status",
+        "different runtime lockfiles are rejected before execution",
+        "real local CLI exercises clean shells and interrupted SQLite recovery",
+        "browser failure categories omit raw paths and distinguish missing dependencies",
+        "registered WSL signatures verify independently and reject altered or stale synthetic evidence"
+      ]
+    },
+    {
+      "file": "tests/ecja-financial-browser-observation.test.mjs",
+      "requiredNames": [
+        "signed financial browser observations bind scope and reject altered receipts"
+      ]
+    },
+    {
+      "file": "tests/qbe-order-lifecycle-evidence.test.cjs",
+      "requiredNames": [
+        "QBE-036 fixture order transitions reject skipped and terminal states",
+        "QBE-037 fixture payment cannot issue a real hosted link",
+        "QBE-038 signed payment events reject tampering and replay after reopening"
+      ]
+    },
+    {
+      "file": "tests/selector-healing.test.mjs",
+      "requiredNames": [
+        "UEA-012 checks uniqueness visibility enablement hit testing and context",
+        "UEA-026 distinguishes locator drift from functional and uncertain failures",
+        "UEA-027 ranks only exact contextual action matches and rejects destructive decoys",
+        "UEA-028 validation requires a fresh read-only context and rejects uncertain writes",
+        "UEA-029 promotion requires scoped signed approval and preserves the original failure"
+      ]
+    },
+    {
+      "file": "tests/selector-healing-browser.test.mjs",
+      "requiredNames": [
+        "real DOM inspection rejects overlays, decoys and ambiguous selectors",
+        "guarded fresh browser validates a reviewed read without executing actions"
+      ]
+    },
+    {
+      "file": "tests/qbe-recurring-improvements.test.mjs",
+      "requiredNames": [
+        "QBE-067 repeated manual exceptions produce a review-only backlog",
+        "QBE-067 repeated decisions in one draft do not count as recurrence",
+        "QBE-067 proposals exclude notes and isolate tenant and order",
+        "QBE-067 foreign or malformed decisions cannot create proposals",
+        "QBE-067 command reads the private records without deploying changes"
+      ]
+    },
+    {
+      "file": "tests/qbe-recurring-consent.test.mjs",
+      "requiredNames": [
+        "QBE-060 subscription terms and scope require a trusted signed decision",
+        "QBE-061 scheduled consent expires and rejects changed or external targets",
+        "QBE-061 private consent loading rejects unsafe files",
+        "QBE-060 schedule creation and cancellation use the real local store",
+        "QBE-061 scheduler and executor refuse a due job without consent",
+        "QBE-061 distinct renewal occurrences use distinct durable claim identities"
+      ]
+    }
+  ]
+}

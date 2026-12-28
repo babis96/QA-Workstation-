@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0316",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Protect release readiness report output",
+  "outcome": "Read and write readiness evidence only inside explicitly selected private storage.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Inspect the release readiness command and its inputs.",
+    "Require a private root and exclusive output publication.",
+    "Test malformed, private and colliding inputs using synthetic reports."
+  ],
+  "scope": {
+    "include": [
+      "Legacy release readiness CLI and synthetic regression tests."
+    ],
+    "exclude": [
+      "Main, paid services, publication, live customer execution and independent checkpoint certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/README.md",
+      "purpose": "Backlog protocol."
+    },
+    {
+      "path": "scripts/verify-release-readiness.mjs",
+      "purpose": "Readiness entrypoint."
+    },
+    {
+      "path": "lib/pipeline-proof.mjs",
+      "purpose": "Readiness decision rules."
+    }
+  ],
+  "outputs": [
+    "scripts/verify-release-readiness.mjs",
+    "tests/legacy-release-readiness.test.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Readiness output requires private storage.",
+      "check": {
+        "kind": "file_contains",
+        "path": "scripts/verify-release-readiness.mjs",
+        "text": "writePrivateExport"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Tests reject output collisions and unsafe paths.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/legacy-release-readiness.test.mjs",
+        "text": "collision"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798354397,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798354397,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798354798,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

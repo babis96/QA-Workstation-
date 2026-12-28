@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0311",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Require scoped private dashboard output",
+  "outcome": "Reject unscoped dashboard exports before reading or writing report data.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Inspect dashboard admission and historical fixture callers.",
+    "Require a scoped private stage or an explicitly local synthetic fixture before output.",
+    "Exercise unscoped, mixed-site and scoped cases and submit for independent review."
+  ],
+  "scope": {
+    "include": [
+      "Dashboard admission and synthetic fixture callers."
+    ],
+    "exclude": [
+      "Main, paid services, publication, live customer actions and checkpoint certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/README.md",
+      "purpose": "Backlog protocol."
+    },
+    {
+      "path": "dashboard.mjs",
+      "purpose": "Dashboard export entrypoint."
+    },
+    {
+      "path": "lib/private-render-stage.mjs",
+      "purpose": "Private rendering contract."
+    }
+  ],
+  "outputs": [
+    "dashboard.mjs",
+    "lib/private-render-stage.mjs",
+    "tests/private-dashboard-boundary.test.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Unscoped dashboard output is refused.",
+      "check": {
+        "kind": "file_contains",
+        "path": "dashboard.mjs",
+        "text": "DASHBOARD_SITE_REQUIRED"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Regression covers scoped and unscoped output.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/private-dashboard-boundary.test.mjs",
+        "text": "unscoped"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798352183,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798352184,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798352716,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

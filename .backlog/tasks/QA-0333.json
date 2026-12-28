@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0333",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Protect financial evidence input and output",
+  "outcome": "Bind financial evidence to private inputs and an exact run, with exclusive private output.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Require private owned input and output directories.",
+    "Validate observed financial fields before writing evidence.",
+    "Test foreign scope, invalid fields, public permissions and output collisions."
+  ],
+  "scope": {
+    "include": [
+      "Financial evidence runner, staged report inputs and regression tests."
+    ],
+    "exclude": [
+      "Main, paid services, publication, live customer execution and independent checkpoint certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "scripts/competitive-financial-runner.mjs",
+      "purpose": "Financial evidence boundary."
+    },
+    {
+      "path": "scripts/client-report.mjs",
+      "purpose": "Financial evidence boundary."
+    },
+    {
+      "path": "lib/competitive-finance.mjs",
+      "purpose": "Financial evidence boundary."
+    },
+    {
+      "path": "lib/private-artifact-files.mjs",
+      "purpose": "Financial evidence boundary."
+    }
+  ],
+  "outputs": [
+    "scripts/competitive-financial-runner.mjs",
+    "scripts/client-report.mjs",
+    "scripts/check-competitive-dashboard-browser.test.mjs",
+    "tests/private-financial-output.test.mjs",
+    ".github/workflows/product-free-verification.yml"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "The runner reads private artifacts and writes an exclusive private export.",
+      "check": {
+        "kind": "file_contains",
+        "path": "scripts/competitive-financial-runner.mjs",
+        "text": "writePrivateExport"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Regression covers invalid observations and private permissions.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/private-financial-output.test.mjs",
+        "text": "financial output requires private inputs"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798358455,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798358455,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798358456,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

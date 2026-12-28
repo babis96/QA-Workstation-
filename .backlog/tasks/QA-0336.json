@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0336",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Repair scoped PDF evidence fixtures and safe diagnostics",
+  "outcome": "Exercise a real synthetic trace archive with scoped metadata and preserve bounded mismatch codes.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Build a synthetic trace archive and bind its digest and scope.",
+    "Expose only known evidence and observation mismatch codes.",
+    "Run the PDF regression with Chromium in both CI jobs."
+  ],
+  "scope": {
+    "include": [
+      "Client report diagnostics and synthetic PDF regression fixtures."
+    ],
+    "exclude": [
+      "Main, paid services, publication, live customer execution and independent checkpoint certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "scripts/client-report.mjs",
+      "purpose": "Scoped PDF regression."
+    },
+    {
+      "path": "scripts/check-competitive-dashboard-browser.test.mjs",
+      "purpose": "Scoped PDF regression."
+    },
+    {
+      "path": "scripts/phase-trace.py",
+      "purpose": "Scoped PDF regression."
+    }
+  ],
+  "outputs": [
+    "scripts/client-report.mjs",
+    "scripts/check-competitive-dashboard-browser.test.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "The fixture hashes a real trace archive.",
+      "check": {
+        "kind": "file_contains",
+        "path": "scripts/check-competitive-dashboard-browser.test.mjs",
+        "text": "traceHash"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Scope mismatch diagnostics are bounded.",
+      "check": {
+        "kind": "file_contains",
+        "path": "scripts/client-report.mjs",
+        "text": "ACCESSIBILITY_SCOPE_MISMATCH"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798359144,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798359144,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798359145,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

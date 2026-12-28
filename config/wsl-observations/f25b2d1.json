@@ -1,0 +1,80 @@
+{
+  "schema": "qa-runtime-observation-v1",
+  "scope": "actual-wsl",
+  "status": "WSL_OBSERVED",
+  "checkpointCertification": "NOT_PERFORMED",
+  "wslKernelDetected": true,
+  "source": {
+    "commit": "f25b2d1c6792a487e72ef96466b8697ac265f066",
+    "tree": "483b1f46e10d6ef1ff36f60ffe63ddd611ccc345",
+    "clean": true,
+    "lockSha256": "4ad86fd96d669d7aa198932e40add44b4192388500465a6d5c409b0a84bb655e"
+  },
+  "checks": {
+    "cleanShell": {
+      "status": "PASS",
+      "version": "24.24.0",
+      "repeated": true
+    },
+    "runtime": {
+      "status": "PASS",
+      "node": "24.24.0",
+      "npm": {
+        "version": "11.21.3",
+        "pinned": null
+      },
+      "lock": {
+        "version": 3,
+        "playwright": "1.66.1"
+      },
+      "playwrightVersion": "1.66.1",
+      "pdfTools": {
+        "pdfinfo": {
+          "present": true,
+          "version": "26.01.0"
+        },
+        "pdftotext": {
+          "present": true,
+          "version": "26.01.0"
+        },
+        "pdftoppm": {
+          "present": true,
+          "version": "26.01.0"
+        },
+        "pdffonts": {
+          "present": true,
+          "version": "26.01.0"
+        },
+        "pdfimages": {
+          "present": true,
+          "version": "26.01.0"
+        }
+      },
+      "notoSans": true,
+      "issues": [],
+      "warnings": []
+    },
+    "browsers": {
+      "chromium": "PASS",
+      "firefox": "PASS",
+      "webkit": "PASS"
+    },
+    "recovery": {
+      "status": "PASS",
+      "checks": {
+        "cleanShellRepeated": true,
+        "onlineBackupDuringWrite": true,
+        "writerKilled": true,
+        "restartRolledBackUncommitted": true,
+        "trustedHashRequired": true,
+        "tenantSetRequired": true,
+        "restoreWithoutOverwrite": true,
+        "restoredTenantIsolation": true
+      },
+      "backupSha256": "25ee485e9b54c82e70157c2b24f70b44524baf4d2d3ece933dfe0c4d95025d0c",
+      "restoredSha256": "25ee485e9b54c82e70157c2b24f70b44524baf4d2d3ece933dfe0c4d95025d0c"
+    },
+    "browserDiagnostics": {}
+  },
+  "issues": []
+}

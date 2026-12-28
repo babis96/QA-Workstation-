@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0309",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Validate WSL observation consistency against pinned Git sources",
+  "outcome": "Check pasted WSL observations against their source commit and lockfile without certifying the machine.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Inspect the WSL observation schema and the existing runtime repair tooling.",
+    "Validate source provenance and fail closed on inconsistent success claims.",
+    "Test malformed, incomplete, duplicate and altered observations. Submit for independent review."
+  ],
+  "scope": {
+    "include": [
+      "Offline consistency checking of user-supplied WSL observations."
+    ],
+    "exclude": [
+      "Main, paid services, publication, live customer actions and checkpoint certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/README.md",
+      "purpose": "Backlog protocol."
+    },
+    {
+      "path": "scripts/qa-wsl-evidence.mjs",
+      "purpose": "Observation schema producer."
+    }
+  ],
+  "outputs": [
+    "lib/wsl_observation_validation.py",
+    "scripts/verify-wsl-observation.py",
+    "tests/python/test_wsl_observation_validation.py",
+    "docs/wsl-runtime-observations.md",
+    "lib/product-implementation-trace.mjs",
+    "config/product-implementation-trace.json"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "The offline checker validates source tree and lockfile hashes and never certifies a checkpoint.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/wsl_observation_validation.py",
+        "text": "NOT_PERFORMED"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Regression tests reject altered and inconsistent observations.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/python/test_wsl_observation_validation.py",
+        "text": "test_success_claim_with_failed_browser_is_rejected"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798350141,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798350142,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798350288,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

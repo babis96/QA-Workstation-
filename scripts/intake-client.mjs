@@ -2,6 +2,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import readline from 'node:readline/promises';
 import { stdin as input, stdout as output } from 'node:process';
+import {validSlug} from '../dashboard/report-contract.mjs';
+import {assertClientArtifactValues} from '../lib/client-artifact-privacy.mjs';
+import privatePath from '../lib/qbe-private-path.cjs';
+import {privateArtifactDirectory} from '../lib/private-artifact-files.mjs';
+import {writePrivateExport} from '../lib/legacy-private-output.mjs';
 function argVal(name) {
   const i = process.argv.indexOf(name);
   return i >= 0 && i + 1 < process.argv.length ? process.argv[i + 1] : null;
@@ -28,16 +33,34 @@ if (!nonInteractive) {
     rl.close();
   }
 }
-slug = (slug || 'demo-shop').trim();
+slug = (slug || 'local-demo').trim();
 name = (name || slug).trim();
 baseUrl = (baseUrl || 'https://fakestoreapi.com').trim();
 apiProductPath = (apiProductPath || '/products/1').trim();
 apiListPath = (apiListPath || '/products?limit=3').trim();
 notFoundPath = (notFoundPath || '/products/99999999').trim();
 healthPath = healthPath.trim();
-const dir = path.join(process.cwd(), 'engagements', slug);
-fs.mkdirSync(dir, { recursive: true });
-const cfg = { slug, name, createdAt: new Date().toISOString(), mode: 'readonly', baseUrl, healthPath, checks: { product: apiProductPath, list: apiListPath, notFound: notFoundPath }, gates: { failOnMissingHeaders: false } };
-const file = path.join(dir, 'client-config.json');
-fs.writeFileSync(file, JSON.stringify(cfg, null, 2) + '\n', 'utf8');
-console.log('Saved:', file);
+if(!validSlug(slug)||name.length>200)throw Error('INTAKE_SCOPE_INVALID');
+let base;
+try{base=new URL(baseUrl);}catch{throw Error('INTAKE_URL_INVALID');}
+if(!['http:','https:'].includes(base.protocol)||base.username||base.password||base.search||base.hash)
+ throw Error('INTAKE_URL_INVALID');
+for(const route of [apiProductPath,apiListPath,notFoundPath,...(healthPath?[healthPath]:[])]){
+ let url;try{url=new URL(route,base);}catch{throw Error('INTAKE_PATH_INVALID');}
+ if(!route.startsWith('/')||route.startsWith('//')||url.origin!==base.origin||url.username||url.password||url.hash)
+  throw Error('INTAKE_PATH_INVALID');
+}
+const cfg={slug,name,createdAt:new Date().toISOString(),mode:'readonly',baseUrl,healthPath,
+ checks:{product:apiProductPath,list:apiListPath,notFound:notFoundPath},gates:{failOnMissingHeaders:false}};
+assertClientArtifactValues(cfg);
+if(!process.env.QA_ENG_DIR||!path.isAbsolute(process.env.QA_ENG_DIR))
+ throw Error('INTAKE_PRIVATE_ROOT_REQUIRED');
+const root=privatePath.assertPrivatePath(process.env.QA_ENG_DIR);
+fs.mkdirSync(root,{recursive:true,mode:0o700});
+privateArtifactDirectory(root);
+const dir=path.join(root,slug);
+fs.mkdirSync(dir,{recursive:true,mode:0o700});
+privateArtifactDirectory(dir);
+const file=path.join(dir,'client-config.json');
+writePrivateExport(file,Buffer.from(JSON.stringify(cfg,null,2)+'\n'),{root:dir});
+console.log('Private intake created');

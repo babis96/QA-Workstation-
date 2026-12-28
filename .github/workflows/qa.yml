@@ -10,6 +10,18 @@ on:
         description: Έγκριση οπτικών αλλαγών (ενημέρωση βάσεων εικόνας)
         type: boolean
         default: false
+      publish_report:
+        description: Publish the reviewed demo dashboard and report to main
+        type: boolean
+        default: false
+      manage_issues:
+        description: Create, update or close the demo QA issue
+        type: boolean
+        default: false
+      send_notifications:
+        description: Send demo QA notifications to configured destinations
+        type: boolean
+        default: false
 permissions:
   contents: write
   issues: write
@@ -55,7 +67,7 @@ jobs:
             test-results
           retention-days: 14
       - name: Δημοσίευση dashboard, PDF και βάσεων εικόνας
-        if: always() && steps.t.outcome != 'skipped' && steps.t.outcome != '' && steps.pdf.outcome == 'success'
+        if: github.event_name == 'workflow_dispatch' && inputs.publish_report && always() && steps.t.outcome != 'skipped' && steps.t.outcome != '' && steps.pdf.outcome == 'success'
         continue-on-error: true
         run: |
           git config user.name "qa-autopilot[bot]"
@@ -65,11 +77,10 @@ jobs:
           git add tests/visual.spec.ts-snapshots 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "dashboard [skip ci]"
-            git pull --rebase -X theirs -q
             git push
           fi
       - name: Issue για τις αποτυχίες (ένα ανοιχτό, με σχόλια)
-        if: steps.t.outcome == 'failure'
+        if: github.event_name == 'workflow_dispatch' && inputs.manage_issues && steps.t.outcome == 'failure'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -81,14 +92,14 @@ jobs:
             gh issue create --label qa-autopilot --title "QA - αποτυχίες $(date +%F)" --body-file report.md
           fi
       - name: Κλείσιμο του issue όταν όλα περάσουν
-        if: steps.t.outcome == 'success' && steps.dash.outputs.open_findings == '0' && steps.dash.outcome == 'success'
+        if: github.event_name == 'workflow_dispatch' && inputs.manage_issues && steps.t.outcome == 'success' && steps.dash.outputs.open_findings == '0' && steps.dash.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           N=$(gh issue list --label qa-autopilot --state open --json number -q '.[0].number')
           if [ -n "$N" ]; then gh issue close "$N" --comment "✅ Όλοι οι έλεγχοι πέρασαν στο τελευταίο τρέξιμο."; fi
       - name: Ειδοποίηση για ΝΕΕΣ αποτυχίες (προαιρετικά, με secrets)
-        if: steps.t.outcome == 'failure' && steps.dash.outputs.new_failures != '0'
+        if: github.event_name == 'workflow_dispatch' && inputs.send_notifications && steps.t.outcome == 'failure' && steps.dash.outputs.new_failures != '0'
         env:
           TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}

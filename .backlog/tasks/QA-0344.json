@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0344",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Restrict notification output and transport",
+  "outcome": "Require private preview inputs and allow posts only to an owned loopback fixture server.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Read notification input only from private files.",
+    "Require an owned local server for fixture posts and reject redirects.",
+    "Exercise dry-run, external target and redirect denial."
+  ],
+  "scope": {
+    "include": [
+      "Local notification preview and fixture transport."
+    ],
+    "exclude": [
+      "Main, paid services, publication, live customer execution and independent checkpoint certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "scripts/notify.mjs",
+      "purpose": "Legacy notification preview."
+    }
+  ],
+  "outputs": [
+    "scripts/notify.mjs",
+    "lib/notify.cjs",
+    "tests/notification-boundary.test.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Notification previews require private input.",
+      "check": {
+        "kind": "file_contains",
+        "path": "scripts/notify.mjs",
+        "text": "NOTIFICATION_PRIVATE_INPUT_REQUIRED"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Notification transport requires a fixture server.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/notify.cjs",
+        "text": "NOTIFICATION_FIXTURE_SERVER_REQUIRED"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798361499,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798361500,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798361500,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

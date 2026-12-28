@@ -1,0 +1,422 @@
+{
+  "version": 1,
+  "scope": "Local scoped tests only. Original acceptance remains open.",
+  "rows": [
+    {
+      "id": "QBE-009",
+      "deliverable": "Canonical domain deduplication and redirect normalization",
+      "artifact": "lib/qbe-domain-intelligence.cjs",
+      "symbol": "deduplicateDomains",
+      "caller": {
+        "path": "lib/qbe-http-archive.cjs",
+        "line": 6
+      },
+      "test": {
+        "path": "tests/qbe-product-evidence-bindings.test.cjs",
+        "line": 20,
+        "name": "QBE-009 archive and directory imports deduplicate normalized domains"
+      },
+      "scope": "Canonical local archive and directory deduplication"
+    },
+    {
+      "id": "QBE-011",
+      "deliverable": "Country and language inference with unknown state",
+      "artifact": "lib/qbe-discovery-quality.cjs",
+      "symbol": "archiveCandidate",
+      "caller": {
+        "path": "lib/qbe-store.cjs",
+        "line": 205
+      },
+      "test": {
+        "path": "tests/qbe-product-evidence-bindings.test.cjs",
+        "line": 27,
+        "name": "QBE-011 archive locale hints preserve unknown and unverified states"
+      },
+      "scope": "Offline country and language hints, with unknown states retained"
+    },
+    {
+      "id": "QBE-012",
+      "deliverable": "Domain freshness, closed-store and duplicate rejection",
+      "artifact": "lib/qbe-discovery-quality.cjs",
+      "symbol": "archiveCandidate",
+      "caller": {
+        "path": "lib/qbe-store.cjs",
+        "line": 205
+      },
+      "test": {
+        "path": "tests/qbe-product-evidence-bindings.test.cjs",
+        "line": 33,
+        "name": "QBE-012 archive freshness keeps store status unknown and rejects invalid dates"
+      },
+      "scope": "Archive freshness only, with no live store verification"
+    },
+    {
+      "id": "QBE-013",
+      "deliverable": "Offline benchmark of 1000 domains with 100 manually labelled examples",
+      "artifact": "lib/qbe-discovery-quality.cjs",
+      "symbol": "archiveCandidate",
+      "caller": {
+        "path": "lib/qbe-store.cjs",
+        "line": 205
+      },
+      "test": {
+        "path": "tests/qbe-product-evidence-bindings.test.cjs",
+        "line": 40,
+        "name": "QBE-013 offline benchmark labels one hundred of one thousand domains"
+      },
+      "scope": "Synthetic local benchmark with 100 labelled country hints"
+    },
+    {
+      "id": "QBE-020",
+      "deliverable": "False-positive verification and duplicate finding clustering",
+      "artifact": "lib/qbe-finding-clusters.cjs",
+      "symbol": "clusterFindings",
+      "caller": {
+        "path": "lib/qbe-fixture-evidence.cjs",
+        "line": 13
+      },
+      "test": {
+        "path": "tests/qbe-product-evidence-bindings.test.cjs",
+        "line": 46,
+        "name": "QBE-020 finding clusters preserve evidence and isolate scopes"
+      },
+      "scope": "Local finding grouping and evidence preservation"
+    },
+    {
+      "id": "QBE-024",
+      "deliverable": "Suppression list and withdrawal propagation",
+      "artifact": "lib/qbe-lead-policy.cjs",
+      "symbol": "contactEligibility",
+      "caller": {
+        "path": "lib/qbe-store.cjs",
+        "line": 205
+      },
+      "test": {
+        "path": "tests/qbe-product-evidence-bindings.test.cjs",
+        "line": 54,
+        "name": "QBE-024 withdrawal denies contact across restart and preserves tenant isolation"
+      },
+      "scope": "Persistent local suppression and default-deny eligibility"
+    },
+    {
+      "id": "QBE-030",
+      "deliverable": "Lead lifecycle and source provenance",
+      "artifact": "lib/qbe-lead-lifecycle.cjs",
+      "symbol": "transitionLead",
+      "caller": {
+        "path": "lib/qbe-store.cjs",
+        "line": 205
+      },
+      "test": {
+        "path": "tests/qbe-product-evidence-bindings.test.cjs",
+        "line": 63,
+        "name": "QBE-030 lead lifecycle rejects skipped and outreach transitions"
+      },
+      "scope": "Local lead state transition validation"
+    },
+    {
+      "id": "QBE-031",
+      "deliverable": "Offer templates localized to Greek, English and Italian",
+      "artifact": "lib/qbe-offer-draft.cjs",
+      "symbol": "prepareOffer",
+      "caller": {
+        "path": "lib/qbe-store.cjs",
+        "line": 205
+      },
+      "test": {
+        "path": "tests/qbe-product-evidence-bindings.test.cjs",
+        "line": 70,
+        "name": "QBE-031 offer drafts localize Greek English and Italian"
+      },
+      "scope": "Local nonbinding offer drafts in three languages"
+    },
+    {
+      "id": "QBE-032",
+      "deliverable": "Evidence-linked draft only; no automatic sending until eligibility and approval",
+      "artifact": "lib/qbe-offer-draft.cjs",
+      "symbol": "prepareOffer",
+      "caller": {
+        "path": "lib/qbe-store.cjs",
+        "line": 205
+      },
+      "test": {
+        "path": "tests/qbe-product-evidence-bindings.test.cjs",
+        "line": 77,
+        "name": "QBE-032 offer drafts reject excess scope and cannot authorize sending"
+      },
+      "scope": "Local offer scope validation and disabled sending"
+    },
+    {
+      "id": "QBE-036",
+      "deliverable": "Order state machine and cancellation/refund policy",
+      "artifact": "lib/qbe-order-fixture.cjs",
+      "symbol": "advanceOrder",
+      "caller": {
+        "path": "lib/qbe-store.cjs",
+        "line": 205
+      },
+      "test": {
+        "path": "tests/qbe-order-lifecycle-evidence.test.cjs",
+        "line": 12,
+        "name": "QBE-036 fixture order transitions reject skipped and terminal states"
+      },
+      "scope": "Local fixture state transitions and terminal-state rejection"
+    },
+    {
+      "id": "QBE-037",
+      "deliverable": "Hosted payment link adapter with manual bank-transfer fallback",
+      "artifact": "lib/qbe-order-fixture.cjs",
+      "symbol": "fixturePayment",
+      "caller": {
+        "path": "lib/qbe-execution-plan.mjs",
+        "line": 9
+      },
+      "test": {
+        "path": "tests/qbe-order-lifecycle-evidence.test.cjs",
+        "line": 21,
+        "name": "QBE-037 fixture payment cannot issue a real hosted link"
+      },
+      "scope": "Local payment fixture refuses real payment links"
+    },
+    {
+      "id": "QBE-038",
+      "deliverable": "Signed webhook verification, replay protection and idempotency",
+      "artifact": "lib/qbe-order-fixture.cjs",
+      "symbol": "verifyFixtureEvent",
+      "caller": {
+        "path": "lib/qbe-store.cjs",
+        "line": 205
+      },
+      "test": {
+        "path": "tests/qbe-order-lifecycle-evidence.test.cjs",
+        "line": 36,
+        "name": "QBE-038 signed payment events reject tampering and replay after reopening"
+      },
+      "scope": "Local signed event validation, durable replay and foreign-order rejection"
+    },
+    {
+      "id": "UEA-012",
+      "deliverable": "Locator verifier",
+      "artifact": "lib/competitive-selectors.mjs",
+      "symbol": "inspectSelector",
+      "caller": {
+        "path": "lib/phase-eh-discovery.mjs",
+        "line": 47
+      },
+      "test": {
+        "path": "tests/selector-healing.test.mjs",
+        "line": 32,
+        "name": "UEA-012 checks uniqueness visibility enablement hit testing and context"
+      },
+      "scope": "Read-only DOM uniqueness, visibility, enabled state, hit testing and context"
+    },
+    {
+      "id": "UEA-026",
+      "deliverable": "Healing detector",
+      "artifact": "lib/competitive-selectors.mjs",
+      "symbol": "diagnoseSelectorFailure",
+      "caller": {
+        "path": "lib/qbe-selector-verification.mjs",
+        "line": 38
+      },
+      "test": {
+        "path": "tests/selector-healing.test.mjs",
+        "line": 44,
+        "name": "UEA-026 distinguishes locator drift from functional and uncertain failures"
+      },
+      "scope": "Separates locator drift, functional failure and uncertain writes"
+    },
+    {
+      "id": "UEA-027",
+      "deliverable": "Healing candidate ranking",
+      "artifact": "lib/competitive-selectors.mjs",
+      "symbol": "createHealingProposal",
+      "caller": {
+        "path": "lib/qbe-selector-verification.mjs",
+        "line": 39
+      },
+      "test": {
+        "path": "tests/selector-healing.test.mjs",
+        "line": 53,
+        "name": "UEA-027 ranks only exact contextual action matches and rejects destructive decoys"
+      },
+      "scope": "Exact contextual action matching and abstention for decoys"
+    },
+    {
+      "id": "UEA-028",
+      "deliverable": "Healing validation",
+      "artifact": "lib/competitive-selectors.mjs",
+      "symbol": "recordHealingValidation",
+      "caller": {
+        "path": "lib/qbe-selector-verification.mjs",
+        "line": 63
+      },
+      "test": {
+        "path": "tests/selector-healing.test.mjs",
+        "line": 64,
+        "name": "UEA-028 validation requires a fresh read-only context and rejects uncertain writes"
+      },
+      "scope": "Fresh guarded read-only validation and signed recorder evidence"
+    },
+    {
+      "id": "UEA-029",
+      "deliverable": "Healing promotion",
+      "artifact": "lib/competitive-selectors.mjs",
+      "symbol": "promoteHealingProposal",
+      "caller": {
+        "path": "lib/phase-eh-discovery.mjs",
+        "line": 46
+      },
+      "test": {
+        "path": "tests/selector-healing.test.mjs",
+        "line": 74,
+        "name": "UEA-029 promotion requires scoped signed approval and preserves the original failure"
+      },
+      "scope": "Signed review and recorder evidence for a new read-only revision"
+    },
+    {
+      "id": "QBE-067",
+      "deliverable": "Self-improvement backlog based on recurring manual exceptions",
+      "artifact": "lib/qbe-improvement.cjs",
+      "symbol": "proposeRecurringImprovements",
+      "caller": {
+        "path": "lib/competitive-improvement.mjs",
+        "line": 11
+      },
+      "test": {
+        "path": "tests/qbe-recurring-improvements.test.mjs",
+        "line": 37,
+        "name": "QBE-067 repeated manual exceptions produce a review-only backlog"
+      },
+      "scope": "Review-only proposals from repeated recorded exceptions in one private order"
+    },
+    {
+      "id": "QBE-060",
+      "deliverable": "Subscription consent, renewal terms and cancellation",
+      "artifact": "lib/qbe-recurring.cjs",
+      "symbol": "loadRecurringConsent",
+      "caller": {
+        "path": "scripts/qbe-scheduler-tick.mjs",
+        "line": 19
+      },
+      "test": {
+        "path": "tests/qbe-recurring-consent.test.mjs",
+        "line": 30,
+        "name": "QBE-060 subscription terms and scope require a trusted signed decision"
+      },
+      "scope": "Signed zero-cost fixture subscription terms and order scope"
+    },
+    {
+      "id": "QBE-061",
+      "deliverable": "Scheduled regression with approved scope and expiry",
+      "artifact": "lib/qbe-recurring.cjs",
+      "symbol": "loadRecurringConsent",
+      "caller": {
+        "path": "scripts/qbe-scheduler-tick.mjs",
+        "line": 19
+      },
+      "test": {
+        "path": "tests/qbe-recurring-consent.test.mjs",
+        "line": 53,
+        "name": "QBE-061 private consent loading rejects unsafe files"
+      },
+      "scope": "Private signed fixture consent, expiry and scope checked before dispatch"
+    },
+    {
+      "id": "QBE-003",
+      "deliverable": "Build local-first architecture and threat model",
+      "artifact": "lib/qbe-execution-gateway.mjs",
+      "symbol": "installFixtureBrowserGuard",
+      "caller": {
+        "path": "lib/qbe-reserved-runner.mjs",
+        "line": 100
+      },
+      "test": {
+        "path": "tests/ecja-api-sandbox-boundaries.test.mjs",
+        "line": 52,
+        "name": "local gateway refuses a redirect before any request reaches the other origin"
+      },
+      "scope": "Local loopback gateway denies a redirect before the foreign origin is contacted"
+    },
+    {
+      "id": "ECJA-006",
+      "deliverable": "Order and payment",
+      "artifact": "lib/qbe-order-fixture.cjs",
+      "symbol": "verifyFixtureEvent",
+      "caller": {
+        "path": "lib/qbe-store.cjs",
+        "line": 205
+      },
+      "test": {
+        "path": "tests/qbe-order-lifecycle-evidence.test.cjs",
+        "line": 36,
+        "name": "QBE-038 signed payment events reject tampering and replay after reopening"
+      },
+      "scope": "Signed fixture payment event validation and replay denial after reopening; no real payment"
+    },
+    {
+      "id": "QBE-043",
+      "deliverable": "Platform adapter selector discovery and confidence gate",
+      "artifact": "lib/competitive-selectors.mjs",
+      "symbol": "inspectSelector",
+      "caller": {
+        "path": "lib/qbe-selector-verification.mjs",
+        "line": 37
+      },
+      "test": {
+        "path": "tests/selector-healing-browser.test.mjs",
+        "line": 23,
+        "name": "real DOM inspection rejects overlays, decoys and ambiguous selectors"
+      },
+      "scope": "Real fixture DOM distinguishes unique, ambiguous, disabled and destructive selectors"
+    },
+    {
+      "id": "QBE-053",
+      "deliverable": "Sandbox-only payment and CRM tests unless separately authorized",
+      "artifact": "lib/qbe-order-fixture.cjs",
+      "symbol": "fixturePayment",
+      "caller": {
+        "path": "lib/qbe-execution-plan.mjs",
+        "line": 9
+      },
+      "test": {
+        "path": "tests/qbe-order-lifecycle-evidence.test.cjs",
+        "line": 21,
+        "name": "QBE-037 fixture payment cannot issue a real hosted link"
+      },
+      "scope": "Fixture payment plan cannot issue a real hosted payment link; CRM not established"
+    },
+    {
+      "id": "QBE-023",
+      "deliverable": "Consent ledger with purpose, channel, recipient and proof",
+      "artifact": "lib/qbe-lead-policy.cjs",
+      "symbol": "contactEligibility",
+      "caller": {
+        "path": "lib/qbe-store.cjs",
+        "line": 205
+      },
+      "test": {
+        "path": "tests/qbe-product-evidence-bindings.test.cjs",
+        "line": 54,
+        "name": "QBE-024 withdrawal denies contact across restart and preserves tenant isolation"
+      },
+      "scope": "Local withdrawal denies contact across restart with tenant isolation; ledger scope incomplete"
+    },
+    {
+      "id": "QBE-065",
+      "deliverable": "Client retention and referral requests only when permitted",
+      "artifact": "lib/qbe-lead-policy.cjs",
+      "symbol": "contactEligibility",
+      "caller": {
+        "path": "lib/qbe-store.cjs",
+        "line": 205
+      },
+      "test": {
+        "path": "tests/qbe-product-evidence-bindings.test.cjs",
+        "line": 54,
+        "name": "QBE-024 withdrawal denies contact across restart and preserves tenant isolation"
+      },
+      "scope": "Local contact eligibility rejects withdrawn consent; real retention and referrals not exercised"
+    }
+  ]
+}

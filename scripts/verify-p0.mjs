@@ -20,6 +20,11 @@ async function listen(s) {
 }
 try {
   const baseUrl=await listen(shop);
+  const policyFile=path.join(root,'fixture-policy.json');
+  fs.writeFileSync(policyFile,JSON.stringify({scope:{tenantId:'alpha',orderId:'order_a',runId:'run_a'},
+    targetOrigin:baseUrl,storePath:path.join(root,'fixture-state.sqlite'),request:{requests:150,bytes:20000000,costCents:0,
+    freeVerified:true,pages:1,durationMs:30000},limits:{requests:10000,bytes:1000000000,active:1}}),{mode:0o600});
+  process.env.QBE_LOCAL_POLICY=policyFile;
   const api=await listen(server);
   const report=slug=>fetch(api+'/report?slug='+slug);
   const clients=async()=> (await (await fetch(api+'/api/clients')).json()).clients;
@@ -27,11 +32,16 @@ try {
   assert.equal((await fetch(api+'/report')).status,404);
   const cfg={slug:'alpha',name:'Alpha',baseUrl,hasApprovedPlan:true,plannedTotal:1,
     requiredIds:['CATALOG'],apiChecks:[{name:'CATALOG',path:'/catalog',expectedStatus:200}]};
-  const intake=data=>fetch(api+'/api/run/intake',{method:'POST',body:JSON.stringify(data)});
-  assert.equal((await intake(cfg)).status,200);
-  assert.equal((await intake({...cfg,slug:'beta',name:'Beta'})).status,200);
+  const intake=data=>fetch(api+'/api/run/intake',{method:'POST',
+    headers:{'content-type':'application/json',origin:api},body:JSON.stringify(data)});
+  const draft={slug:cfg.slug,name:cfg.name,baseUrl:cfg.baseUrl};
+  assert.equal((await intake(draft)).status,200);
+  assert.equal((await intake(draft)).status,409);
+  assert.equal((await intake({...draft,slug:'beta',name:'Beta'})).status,200);
   assert.equal((await report('alpha')).status,404);
   const dir=path.join(root,'alpha');
+  // Synthetic operator-approved fixture for the isolated CLI test.
+  fs.writeFileSync(path.join(dir,'client-config.json'),JSON.stringify(cfg));
   const summary=path.join(dir,'reports','client-summary.json');
   const save=data=>fs.writeFileSync(summary,JSON.stringify(data));
   async function audit() {
@@ -62,10 +72,10 @@ try {
     assert.equal((await report('alpha')).status,404);
   }
   const visual=path.join(dir,'visual-baseline');
-  fs.mkdirSync(visual);
+  fs.mkdirSync(visual,{mode:0o700});
   const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=','base64');
   const file=path.join(visual,'desktop-home.png');
-  fs.writeFileSync(file,png);
+  fs.writeFileSync(file,png,{mode:0o600});
   save({...data,referenceHash:digest(png)});
   assert.match(await (await report('alpha')).text(),/data:image/);
   assert.equal((await fetch(api+'/api/clients/beta/baseline')).status,404);
@@ -93,9 +103,10 @@ const {reconcile,evidenceContext}=await import('../dashboard/report-evidence.mjs
 const order={expectedCents:5000,apiCents:5100,uiCents:5100,currency:'EUR'};
 assert.equal(reconcile({money:order,status:'PASS'}).status,'FAIL');
 assert.equal(reconcile({money:{...order,uiCents:null},status:'PASS'}).status,'ERROR');
-const profile={slug:'a',name:'A',baseUrl:'https://shop.invalid'};
-const previous={...profile,client:'A',runId:'past',rows:[{id:'SHOP',status:'FAIL',path:'/product'}]};
+const profile={slug:'a',name:'A',baseUrl:'https://shop.invalid',environment:'local',scopeRevision:1,build:'fixed'};
+const proof={id:'SHOP',path:'/product',method:'GET',scopeHash:'a'.repeat(64)};
+const previous={...profile,client:'A',runId:'past',context:{...profile,build:'broken'},rows:[{...proof,status:'FAIL'}]};
 assert.equal(evidenceContext(profile,[],previous).retests[0].state,'Not retested');
-assert.equal(evidenceContext(profile,[{id:'SHOP',status:'PASS',path:'/product'}],previous).retests[0].state,'Passed on retest');
-assert.equal(evidenceContext(profile,[{id:'SHOP',status:'PASS',path:'/other'}],previous).retests[0].state,'Not retested');
+assert.equal(evidenceContext(profile,[{...proof,status:'PASS'}],previous).retests[0].state,'Passed on retest');
+assert.equal(evidenceContext(profile,[{...proof,status:'PASS',path:'/other'}],previous).retests[0].state,'Not retested');
 assert.equal(evidenceContext({...profile,slug:'b'},[],previous).retests,undefined);

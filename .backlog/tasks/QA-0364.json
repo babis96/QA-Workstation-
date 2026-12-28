@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0364",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Show failed fixture steps and current state",
+  "outcome": "Show scoped fixture progress, failure categories and stop state without stale polling responses.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Show scoped fixture progress, failure categories and stop state without stale polling responses.",
+    "Run the named local tests and require independent CI verification."
+  ],
+  "scope": {
+    "include": [
+      "Local fixture or private client report verification only."
+    ],
+    "exclude": [
+      "Main, paid services, publication and live customer actions."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/reviews/FIX-007.json",
+      "purpose": "Reviewed checkpoint scope."
+    }
+  ],
+  "outputs": [
+    "ui/fixture-live.html",
+    "ui/fixture-live.js",
+    "tests/qbe-live-screen.test.cjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Show scoped fixture progress, failure categories and stop state without stale polling responses.",
+      "check": {
+        "kind": "file_contains",
+        "path": "ui/fixture-live.js",
+        "text": "late polling cannot overwrite a newer stop result"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798389178,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798389178,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798389437,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

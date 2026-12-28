@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0327",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Verify trace fixtures and dashboard report privacy",
+  "outcome": "Keep trace unit fixtures complete and reject unsafe private dashboard reports before display or export.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Include the required result-model targets in the isolated trace fixture.",
+    "Review private report values and rendered HTML at the dashboard boundary.",
+    "Exercise safe and unsafe reports through the local HTTP routes and rerun verification."
+  ],
+  "scope": {
+    "include": [
+      "Trace fixture and dashboard private report rendering."
+    ],
+    "exclude": [
+      "Main, paid services, publication, live customer execution and independent checkpoint certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/README.md",
+      "purpose": "Trace fixture and private dashboard boundary."
+    },
+    {
+      "path": "tests/implementation-trace.test.mjs",
+      "purpose": "Trace fixture and private dashboard boundary."
+    },
+    {
+      "path": "dashboard/report-view.mjs",
+      "purpose": "Trace fixture and private dashboard boundary."
+    },
+    {
+      "path": "dashboard/server.mjs",
+      "purpose": "Trace fixture and private dashboard boundary."
+    },
+    {
+      "path": "tests/dashboard-private-reports.test.mjs",
+      "purpose": "Trace fixture and private dashboard boundary."
+    }
+  ],
+  "outputs": [
+    "tests/implementation-trace.test.mjs",
+    "dashboard/report-view.mjs",
+    "dashboard/server.mjs",
+    "tests/dashboard-private-reports.test.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "The trace fixture supplies the mandatory result-model targets.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/implementation-trace.test.mjs",
+        "text": "lib/qa-result-model.cjs"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Private dashboard reports are checked before rendering.",
+      "check": {
+        "kind": "file_contains",
+        "path": "dashboard/report-view.mjs",
+        "text": "renderPrivateReport"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798357033,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798357033,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798357033,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

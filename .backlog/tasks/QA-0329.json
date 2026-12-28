@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0329",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Run QA Business Engine regressions in both CI stages",
+  "outcome": "Exercise the existing QA Business Engine test files in the primary and independent CI jobs.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Run the existing QA Business Engine unit and browser regression files.",
+    "Repeat the same suite in the independent job.",
+    "Keep failures and unavailable browsers visible."
+  ],
+  "scope": {
+    "include": [
+      "QA Business Engine regression execution in the product workflow."
+    ],
+    "exclude": [
+      "Main, paid services, publication, live customer execution and independent checkpoint certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/README.md",
+      "purpose": "Regression workflow and test inputs."
+    },
+    {
+      "path": ".github/workflows/product-free-verification.yml",
+      "purpose": "Regression workflow and test inputs."
+    },
+    {
+      "path": "tests/qbe-discovery-wiring.test.mjs",
+      "purpose": "Regression workflow and test inputs."
+    }
+  ],
+  "outputs": [
+    ".github/workflows/product-free-verification.yml"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "The workflow invokes all QA Business Engine regression files.",
+      "check": {
+        "kind": "file_contains",
+        "path": ".github/workflows/product-free-verification.yml",
+        "text": "tests/qbe-*.test.cjs tests/qbe-*.test.mjs"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "The independent job remains dependent on the primary verification job.",
+      "check": {
+        "kind": "file_contains",
+        "path": ".github/workflows/product-free-verification.yml",
+        "text": "needs: verify"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798357659,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798357660,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798357660,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}
