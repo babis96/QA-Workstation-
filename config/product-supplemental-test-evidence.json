@@ -321,6 +321,102 @@
         "name": "QBE-061 private consent loading rejects unsafe files"
       },
       "scope": "Private signed fixture consent, expiry and scope checked before dispatch"
+    },
+    {
+      "id": "QBE-003",
+      "deliverable": "Build local-first architecture and threat model",
+      "artifact": "lib/qbe-execution-gateway.mjs",
+      "symbol": "installFixtureBrowserGuard",
+      "caller": {
+        "path": "lib/qbe-reserved-runner.mjs",
+        "line": 100
+      },
+      "test": {
+        "path": "tests/ecja-api-sandbox-boundaries.test.mjs",
+        "line": 52,
+        "name": "local gateway refuses a redirect before any request reaches the other origin"
+      },
+      "scope": "Local loopback gateway denies a redirect before the foreign origin is contacted"
+    },
+    {
+      "id": "ECJA-006",
+      "deliverable": "Order and payment",
+      "artifact": "lib/qbe-order-fixture.cjs",
+      "symbol": "verifyFixtureEvent",
+      "caller": {
+        "path": "lib/qbe-store.cjs",
+        "line": 205
+      },
+      "test": {
+        "path": "tests/qbe-order-lifecycle-evidence.test.cjs",
+        "line": 36,
+        "name": "QBE-038 signed payment events reject tampering and replay after reopening"
+      },
+      "scope": "Signed fixture payment event validation and replay denial after reopening; no real payment"
+    },
+    {
+      "id": "QBE-043",
+      "deliverable": "Platform adapter selector discovery and confidence gate",
+      "artifact": "lib/competitive-selectors.mjs",
+      "symbol": "inspectSelector",
+      "caller": {
+        "path": "lib/qbe-selector-verification.mjs",
+        "line": 37
+      },
+      "test": {
+        "path": "tests/selector-healing-browser.test.mjs",
+        "line": 23,
+        "name": "real DOM inspection rejects overlays, decoys and ambiguous selectors"
+      },
+      "scope": "Real fixture DOM distinguishes unique, ambiguous, disabled and destructive selectors"
+    },
+    {
+      "id": "QBE-053",
+      "deliverable": "Sandbox-only payment and CRM tests unless separately authorized",
+      "artifact": "lib/qbe-order-fixture.cjs",
+      "symbol": "fixturePayment",
+      "caller": {
+        "path": "lib/qbe-execution-plan.mjs",
+        "line": 9
+      },
+      "test": {
+        "path": "tests/qbe-order-lifecycle-evidence.test.cjs",
+        "line": 21,
+        "name": "QBE-037 fixture payment cannot issue a real hosted link"
+      },
+      "scope": "Fixture payment plan cannot issue a real hosted payment link; CRM not established"
+    },
+    {
+      "id": "QBE-023",
+      "deliverable": "Consent ledger with purpose, channel, recipient and proof",
+      "artifact": "lib/qbe-lead-policy.cjs",
+      "symbol": "contactEligibility",
+      "caller": {
+        "path": "lib/qbe-store.cjs",
+        "line": 205
+      },
+      "test": {
+        "path": "tests/qbe-product-evidence-bindings.test.cjs",
+        "line": 54,
+        "name": "QBE-024 withdrawal denies contact across restart and preserves tenant isolation"
+      },
+      "scope": "Local withdrawal denies contact across restart with tenant isolation; ledger scope incomplete"
+    },
+    {
+      "id": "QBE-065",
+      "deliverable": "Client retention and referral requests only when permitted",
+      "artifact": "lib/qbe-lead-policy.cjs",
+      "symbol": "contactEligibility",
+      "caller": {
+        "path": "lib/qbe-store.cjs",
+        "line": 205
+      },
+      "test": {
+        "path": "tests/qbe-product-evidence-bindings.test.cjs",
+        "line": 54,
+        "name": "QBE-024 withdrawal denies contact across restart and preserves tenant isolation"
+      },
+      "scope": "Local contact eligibility rejects withdrawn consent; real retention and referrals not exercised"
     }
   ]
 }

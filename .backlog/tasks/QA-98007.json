@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-98007",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Audit every FIX checkpoint and consolidate evidence gaps",
+  "outcome": "Produce a reproducible 92-row audit, separate fixture status from operational verification, and add narrowly justified local evidence bindings without changing original acceptance.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Read all FIX register rows, task contracts, reviews, dependency states, and existing evidence.",
+    "Group unresolved checkpoints by shared cause and distinguish external requirements from missing local implementation.",
+    "Extend only explicit, reviewed source/test links; preserve all existing gates and acceptance criteria."
+  ],
+  "scope": {
+    "include": [
+      "Audit report and tool, narrowly scoped evidence bindings and regression tests."
+    ],
+    "exclude": [
+      "Main, paid services, changing existing acceptance, weakening failing gates, live operations or fabricated verification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "config/product-checkpoints.json",
+      "purpose": "Current audit source"
+    },
+    {
+      "path": "config/product-implementation-trace.json",
+      "purpose": "Current audit source"
+    },
+    {
+      "path": "config/product-supplemental-test-evidence.json",
+      "purpose": "Current audit source"
+    },
+    {
+      "path": "certifications/INDEPENDENT-VERIFICATION-HANDOFF.md",
+      "purpose": "Current audit source"
+    }
+  ],
+  "outputs": [
+    "scripts/audit_fix_completion.py",
+    "tests/python/test_fix_completion_audit.py",
+    "certifications/PRODUCT-FIX-COMPLETION-AUDIT.json",
+    "certifications/PRODUCT-INCREMENT-137.md",
+    "config/product-supplemental-test-evidence.json",
+    "lib/executed_test_evidence.py",
+    "tests/python/test_supplemental_evidence.py",
+    "config/product-implementation-trace.json"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Audit covers every original FIX ID and reports both engineering and operational states.",
+      "check": {
+        "kind": "file_contains",
+        "path": "scripts/audit_fix_completion.py",
+        "text": "FIX_ID_COVERAGE"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Reject invalid or missing group mappings and mismatched dependencies.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/python/test_fix_completion_audit.py",
+        "text": "test_missing_classification"
+      }
+    },
+    {
+      "id": "AC3",
+      "statement": "Record actual CI results and remaining blockers without changing acceptance.",
+      "check": {
+        "kind": "file_contains",
+        "path": "certifications/PRODUCT-INCREMENT-137.md",
+        "text": "52235454642"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798465250,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798465251,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798465454,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}
