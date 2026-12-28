@@ -41,7 +41,10 @@ and [RFC 7636](https://www.rfc-editor.org/rfc/rfc7636.html).
 ## Review
 
 Set `QBE_LOCAL_POLICY` to an owner-protected JSON file with the exact
-`scope` and the existing private `storePath`. Set
+`scope`, existing private `storePath`, `evidenceTrustPath` and
+`evidenceMaxAgeMs`. The evidence trust file uses the separate
+`version: 1`, `tenantId` and `signers` schema, with Ed25519 public keys.
+The command requires an independently signed version 2 package. Set
 `QA_DELIVERY_REVIEW_TRUST_PATH` to the independently provisioned trust
 file. The reviewer inspects the preview and runs
 
@@ -53,6 +56,18 @@ Use `reject` or `el` when appropriate. The command displays the preview
 location and hashes, asks for the decision, and prints a sign-in URL. Open the
 URL and complete the identity provider's sign-in. The command records the
 scoped decision in the private store. It does not publish the package.
+
+For a separate private publication, add `pending`, `destination` and
+`scopeDigest` to the protected local policy. The two directories must share
+an owner-only parent. After review, explicitly supply the package digest
+
+```sh
+node scripts/qbe-attested-delivery.mjs publish PACKAGE_SHA256
+```
+
+Use `recover PACKAGE_SHA256` to resume or inspect a recorded publication
+intent. Both commands recheck the signed package and current reviewer trust.
+They only operate on private local fixture directories.
 
 Local tests use an isolated mock identity provider and generated keys. Real
 enrollment and an independent human decision remain necessary for a real

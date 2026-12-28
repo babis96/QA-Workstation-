@@ -7,7 +7,7 @@
   "title": "Authenticate delivery reviewers through an independent identity provider",
   "outcome": "Require a tenant-bound human identity and reviewer role for the exact package decision.",
   "status": "awaiting_verification",
-  "revision": 3,
+  "revision": 7,
   "priority": 2,
   "required": false,
   "required_capability": 2,
@@ -43,7 +43,10 @@
     "scripts/qbe-review-auth.mjs",
     "tests/qbe-review-identity.test.cjs",
     "tests/qbe-review-oidc.test.cjs",
-    "tests/qbe-review-auth-cli.test.mjs"
+    "tests/qbe-review-auth-cli.test.mjs",
+    "lib/qbe-review-evidence-trust.mjs",
+    "scripts/qbe-attested-delivery.mjs",
+    "tests/helpers/delivery-review.mjs"
   ],
   "permissions": [
     "read",
@@ -74,6 +77,15 @@
         "path": "tests/qbe-review-auth-cli.test.mjs",
         "text": "interactive review authenticates with a local OIDC provider and records only the scoped decision"
       }
+    },
+    {
+      "id": "AC3",
+      "statement": "Require independent package evidence trust and a matching digest for private publication.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/qbe-review-auth-cli.test.mjs",
+        "text": "review evidence trust rejects other tenants, weak keys, and unsafe policy files"
+      }
     }
   ],
   "worker": "codex",
@@ -94,6 +106,30 @@
     },
     {
       "at": 1798425064,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798425409,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Extend verification to signed package trust and private publication."
+    },
+    {
+      "at": 1798425409,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Include signed package verification and private publication. | before=7497e34b5b4123a16c89dc7b68551250e2be8eb2f15061607ba2e88ce48fe1a2 after=2d85b07ab6a8f51347055e2cd07aeff8a789a781641b1a067a975fa11b7398bc"
+    },
+    {
+      "at": 1798425409,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798425410,
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"

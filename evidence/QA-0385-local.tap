@@ -2,111 +2,117 @@ TAP version 13
 # Subtest: publication recovers SIGKILL before rename
 ok 1 - publication recovers SIGKILL before rename
   ---
-  duration_ms: 1855.041687
+  duration_ms: 2327.434433
   type: 'test'
   ...
 # Subtest: publication recovers SIGKILL after rename
 ok 2 - publication recovers SIGKILL after rename
   ---
-  duration_ms: 1396.715579
+  duration_ms: 1835.131631
   type: 'test'
   ...
 # Subtest: parallel publication has one winner and recovery rejects tampered or ambiguous folders
 ok 3 - parallel publication has one winner and recovery rejects tampered or ambiguous folders
   ---
-  duration_ms: 1254.296717
+  duration_ms: 1370.547388
   type: 'test'
   ...
 # Subtest: interactive review authenticates with a local OIDC provider and records only the scoped decision
 ok 4 - interactive review authenticates with a local OIDC provider and records only the scoped decision
   ---
-  duration_ms: 757.557982
+  duration_ms: 3150.042137
+  type: 'test'
+  ...
+# Subtest: review evidence trust rejects other tenants, weak keys, and unsafe policy files
+ok 5 - review evidence trust rejects other tenants, weak keys, and unsafe policy files
+  ---
+  duration_ms: 1.774879
   type: 'test'
   ...
 # Subtest: delivery review requires a separately signed identity bound to the exact decision
-ok 5 - delivery review requires a separately signed identity bound to the exact decision
+ok 6 - delivery review requires a separately signed identity bound to the exact decision
   ---
-  duration_ms: 15.177991
+  duration_ms: 15.32707
   type: 'test'
   ...
 # Subtest: identity rejects foreign issuer, audience, tenant, subject, role and machine authentication
-ok 6 - identity rejects foreign issuer, audience, tenant, subject, role and machine authentication
+ok 7 - identity rejects foreign issuer, audience, tenant, subject, role and machine authentication
   ---
-  duration_ms: 14.187751
+  duration_ms: 22.417614
   type: 'test'
   ...
 # Subtest: identity rejects invalid keys, algorithms, duplicate trust and token tampering
-ok 7 - identity rejects invalid keys, algorithms, duplicate trust and token tampering
+ok 8 - identity rejects invalid keys, algorithms, duplicate trust and token tampering
   ---
-  duration_ms: 6.536202
+  duration_ms: 6.891113
   type: 'test'
   ...
 # Subtest: identity validates authentication freshness and expiry at the review time
-ok 8 - identity validates authentication freshness and expiry at the review time
+ok 9 - identity validates authentication freshness and expiry at the review time
   ---
-  duration_ms: 6.064992
+  duration_ms: 6.275779
   type: 'test'
   ...
 # Subtest: revoking the trusted human identity invalidates a previously signed decision
-ok 9 - revoking the trusted human identity invalidates a previously signed decision
+ok 10 - revoking the trusted human identity invalidates a previously signed decision
   ---
-  duration_ms: 3.733386
+  duration_ms: 3.363208
   type: 'test'
   ...
 # Subtest: the durable review store refuses old submissions and rechecks revocation before publication
-ok 10 - the durable review store refuses old submissions and rechecks revocation before publication
+ok 11 - the durable review store refuses old submissions and rechecks revocation before publication
   ---
-  duration_ms: 21.916327
+  duration_ms: 21.544951
   type: 'test'
   ...
 # Subtest: OIDC authorization code with PKCE authenticates the exact review
-ok 11 - OIDC authorization code with PKCE authenticates the exact review
+ok 12 - OIDC authorization code with PKCE authenticates the exact review
   ---
-  duration_ms: 59.337352
+  duration_ms: 112.738001
   type: 'test'
   ...
 # Subtest: OIDC rejects insecure endpoints by default and failed exchanges
-ok 12 - OIDC rejects insecure endpoints by default and failed exchanges
+ok 13 - OIDC rejects insecure endpoints by default and failed exchanges
   ---
-  duration_ms: 11.330664
+  duration_ms: 14.633988
   type: 'test'
   ...
 # Subtest: OIDC times out and releases its loopback listener without a response
-ok 13 - OIDC times out and releases its loopback listener without a response
+ok 14 - OIDC times out and releases its loopback listener without a response
   ---
-  duration_ms: 102.173868
+  duration_ms: 102.499548
   type: 'test'
   ...
 # Subtest: signed package verification checks actual files and independently trusted scope
-ok 14 - signed package verification checks actual files and independently trusted scope
+ok 15 - signed package verification checks actual files and independently trusted scope
   ---
-  duration_ms: 33.364148
+  duration_ms: 24.846936
   type: 'test'
   ...
 # Subtest: recomputed file hashes cannot replace a signed package output
-ok 15 - recomputed file hashes cannot replace a signed package output
+ok 16 - recomputed file hashes cannot replace a signed package output
   ---
-  duration_ms: 8.616315
+  duration_ms: 5.487192
   type: 'test'
   ...
 # Subtest: signed package rejects inconsistent rule revisions and oracle digests
-ok 16 - signed package rejects inconsistent rule revisions and oracle digests
+ok 17 - signed package rejects inconsistent rule revisions and oracle digests
   ---
-  duration_ms: 5.134233
+  duration_ms: 5.667743
   type: 'test'
   ...
 # Subtest: attested review publication recovery and retest reject a downgraded package
-ok 17 - attested review publication recovery and retest reject a downgraded package
+ok 18 - attested review publication recovery and retest reject a downgraded package
   ---
-  duration_ms: 499.515376
+  duration_ms: 472.20605
   type: 'test'
   ...
-1..17
-# tests 17
+1..18
+# tests 18
 # suites 0
-# pass 17
+# pass 18
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 5059.018315
+# duration_ms 6278.249601

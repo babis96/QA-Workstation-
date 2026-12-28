@@ -215,14 +215,16 @@ jobs:
         env:
           PYTHONDONTWRITEBYTECODE: '1'
           EXPECTED_COMMIT: ${{ github.sha }}
-          EXPECTED_PARENT: ${{ github.event.before }}
+          PUSH_BEFORE: ${{ github.event.before }}
           EXPECTED_SOURCE: ${{ needs.verify.outputs.source }}
           EXPECTED_MANIFEST: ${{ needs.verify.outputs.manifest }}
           EXPECTED_TREE: ${{ needs.verify.outputs.tree }}
           PRIMARY_RECEIPT: ${{ needs.verify.outputs.receipt }}
         run: |
+          set -euo pipefail
+          expected_parent=$(bash scripts/qa-push-identity.sh "$EXPECTED_COMMIT" "$PUSH_BEFORE")
           python3 scripts/verify_independent_ci.py \
-            --commit "$EXPECTED_COMMIT" --parent "$EXPECTED_PARENT" --tree "$EXPECTED_TREE" \
+            --commit "$EXPECTED_COMMIT" --parent "$expected_parent" --tree "$EXPECTED_TREE" \
             --source "$EXPECTED_SOURCE" --manifest "$EXPECTED_MANIFEST" --receipt "$PRIMARY_RECEIPT"
 
   woocommerce:

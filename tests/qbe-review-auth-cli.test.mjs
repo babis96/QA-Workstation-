@@ -5,12 +5,15 @@ import os from 'node:os';
 import path from 'node:path';
 import https from 'node:https';
 import net from 'node:net';
-import {spawn,execFileSync} from 'node:child_process';
+import {spawn,spawnSync,execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {generateKeyPairSync,createHash,sign} from 'node:crypto';
 import storeModule from '../lib/qbe-store.cjs';
 import delivery from '../lib/qbe-delivery.cjs';
 import {publishDelivery,reviewDelivery} from '../lib/phase-eh-service.mjs';
+import attestation from '../lib/signed-package-attestation.cjs';
+import fixtureModel from '../lib/fixture-result-model.cjs';
+import {loadReviewEvidenceTrust} from '../lib/qbe-review-evidence-trust.mjs';
 import {fixturePdf} from './helpers/fixture-pdf.mjs';
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const b64=v=>Buffer.from(JSON.stringify(v)).toString('base64url');
@@ -65,13 +68,30 @@ test('interactive review authenticates with a local OIDC provider and records on
   const bytes=name.endsWith('.pdf')?fixturePdf('Synthetic report'):Buffer.from('Synthetic '+name);
   fs.writeFileSync(path.join(pending,name),bytes,{mode:0o600});files[name]=sha(bytes);
  }
- const scopeDigest='b'.repeat(64);
- fs.writeFileSync(path.join(pending,'receipt.json'),JSON.stringify({version:1,scope,scopeDigest,
-  premiumLanguages:['el','en'],files}),{mode:0o600});
+ const caseDigest='a'.repeat(64),targetDigest='b'.repeat(64),site='Fixture shop';
+ const scopeRevision=delivery.canonicalScopeDigest({scope,caseDigest,targetDigest});
+ const scopeDigest=delivery.canonicalScopeDigest({scope,site,caseDigest,targetDigest});
+ const recorder=generateKeyPairSync('ed25519'),oracleBindings=[],viewport={width:1280,height:720};
+ const outcomes=['chromium','firefox','webkit'].map(engine=>({id:'home',engine,viewport,
+  identity:engine+':home',status:'expected',findingId:null,fingerprints:[],visibleCount:1,
+  modelFindings:[],causes:[],outcomeKind:'passed',reason:'EXPECTED_OBSERVATIONS'}));
+ const plannedCases=['home'],businessCases=[],plannerCases=[],viewports=[viewport];
+ const manifest={version:1,synthetic:true,scope,scopeRevision,scopeDigest,caseDigest,targetDigest,site,
+  premiumLanguages:['el','en'],files,evidenceProvenanceVersion:2,evidenceFiles:[],captureProvenance:[],
+  signedEvidencePolicy:'ed25519-v2',signedCaptureReceipts:[],outcomes,plannedCases,businessCases,plannerCases,viewports,
+  results:outcomes.map(({id,engine,viewport,identity,status})=>({id,engine,viewport,identity,status})),
+  reportSummary:{total:3,completed:3,counts:{expected:3,unexpected:0,skipped:0}},
+  resultModel:fixtureModel.fixtureResultModel({scopeRevision,plannedCases,businessCases,plannerCases,viewports,results:outcomes}),
+  oracleBindings,oracleDigest:delivery.canonicalScopeDigest({bindings:oracleBindings})};
+ manifest.signedPackageReceipt=attestation.sealPackageAttestation(manifest,{signerId:'recorder_a',privateKey:recorder.privateKey});
+ fs.writeFileSync(path.join(pending,'receipt.json'),JSON.stringify(manifest,null,2));
  const digest=delivery.inspectPackage(pending),database=path.join(root,'state.sqlite');
  storeModule.openStore(database).close();
  const policy=path.join(root,'policy.json'),trust=path.join(root,'trust.json'),key=path.join(root,'reviewer.pem');
- fs.writeFileSync(policy,JSON.stringify({scope,storePath:database}),{mode:0o600});
+ const evidenceFile=path.join(root,'evidence-trust.json');
+ fs.writeFileSync(evidenceFile,JSON.stringify({version:1,tenantId:scope.tenantId,
+  signers:{recorder_a:publicPem(recorder.publicKey)}}),{mode:0o600});
+ fs.writeFileSync(policy,JSON.stringify({scope,scopeDigest,pending,destination:path.join(root,'delivered'),storePath:database,evidenceTrustPath:evidenceFile,evidenceMaxAgeMs:3600000}),{mode:0o600});
  fs.writeFileSync(key,reviewer.privateKey.export({format:'pem',type:'pkcs8'}),{mode:0o600});
  fs.writeFileSync(trust,JSON.stringify({
   reviewers:[{id:'reviewer_a',tenantId:scope.tenantId,role:'delivery-reviewer',publicKey:publicPem(reviewer.publicKey)}],
@@ -119,8 +139,39 @@ test('interactive review authenticates with a local OIDC provider and records on
   fs.writeFileSync(path.join(pending,'receipt.json'),JSON.stringify(manifest));
   assert.notEqual(delivery.inspectPackage(pending),digest);
   const options={store,scope,pending,scopeDigest,destination:path.join(root,'delivered')};
-  assert.throws(()=>reviewDelivery({...options,proof}),/SCOPE_INVALID/);
+  const evidenceTrust=loadReviewEvidenceTrust(evidenceFile,scope.tenantId,3600000);
+  assert.throws(()=>reviewDelivery({...options,proof,evidenceTrust}),/SIGNED_PACKAGE|SCOPE_INVALID/);
   assert.throws(()=>publishDelivery(options),/REVIEW_REQUIRED/);
   assert.equal(fs.existsSync(options.destination),false);
  }finally{store.close();}
+ // A modified package cannot use the old approval, even with a recomputed hash.
+ fs.writeFileSync(path.join(pending,'premium-en.html'),'Synthetic premium-en.html');
+ const restored=JSON.parse(fs.readFileSync(path.join(pending,'receipt.json'),'utf8'));
+ restored.files['premium-en.html']=files['premium-en.html'];
+ fs.writeFileSync(path.join(pending,'receipt.json'),JSON.stringify(restored,null,2));
+ assert.equal(delivery.inspectPackage(pending),digest);
+ const publishScript=fileURLToPath(new URL('../scripts/qbe-attested-delivery.mjs',import.meta.url));
+ const env={...process.env,QA_DELIVERY_REVIEW_TRUST_PATH:trust,QBE_LOCAL_POLICY:policy};
+ const wrong=spawnSync(process.execPath,[publishScript,'publish','0'.repeat(64)],{env,encoding:'utf8'});
+ assert.notEqual(wrong.status,0);assert.equal(fs.existsSync(path.join(root,'delivered')),false);
+ const published=spawnSync(process.execPath,[publishScript,'publish',digest],{env,encoding:'utf8'});
+ assert.equal(published.status,0,published.stderr);
+ assert.equal(JSON.parse(published.stdout).digest,digest);
+ assert.equal(fs.existsSync(pending),false);assert.equal(delivery.inspectPackage(path.join(root,'delivered')),digest);
+ const recovered=spawnSync(process.execPath,[publishScript,'recover',digest],{env,encoding:'utf8'});
+ assert.equal(recovered.status,0,recovered.stderr);assert.equal(JSON.parse(recovered.stdout).recovered,false);
+});
+test('review evidence trust rejects other tenants, weak keys, and unsafe policy files',t=>{
+ const root=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'qa-review-trust-'));
+ t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+ const file=path.join(root,'trust.json'),key=generateKeyPairSync('ed25519');
+ const config={version:1,tenantId:'tenant_a',signers:{recorder_a:key.publicKey.export({format:'pem',type:'spki'})}};
+ fs.writeFileSync(file,JSON.stringify(config),{mode:0o600});
+ assert.equal(loadReviewEvidenceTrust(file,'tenant_a',60000).trustedKeys.size,1);
+ assert.throws(()=>loadReviewEvidenceTrust(file,'tenant_b',60000),/SIGNED_TRUST_FILE_INVALID/);
+ assert.throws(()=>loadReviewEvidenceTrust(file,'tenant_a',86400001),/SIGNED_TRUST_FILE_INVALID/);
+ fs.writeFileSync(file,JSON.stringify({...config,signers:{recorder_a:key.privateKey.export({format:'pem',type:'pkcs8'})}}));
+ assert.throws(()=>loadReviewEvidenceTrust(file,'tenant_a',60000),/SIGNED_TRUST_FILE_INVALID/);
+ fs.chmodSync(file,0o644);
+ assert.throws(()=>loadReviewEvidenceTrust(file,'tenant_a',60000),/PRIVATE_TRUST_INVALID/);
 });

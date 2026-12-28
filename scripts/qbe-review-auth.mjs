@@ -10,6 +10,8 @@ import oidc from '../lib/qbe-review-oidc.cjs';
 import {readPrivateJson} from '../lib/private-record-store.mjs';
 import {reviewDelivery} from '../lib/phase-eh-service.mjs';
 import storeModule from '../lib/qbe-store.cjs';
+import {loadReviewEvidenceTrust} from '../lib/qbe-review-evidence-trust.mjs';
+import {verifySignedFixturePackage} from '../lib/signed-fixture-package.mjs';
 
 const [pending,decision,language,reviewerId,keyPath]=process.argv.slice(2);
 if(!stdin.isTTY||!stdout.isTTY||!pending||!['approve','reject'].includes(decision)||
@@ -20,14 +22,18 @@ const dir=privatePath.assertPrivatePath(pending),dirStat=fs.lstatSync(dir);
 if(!dirStat.isDirectory()||(dirStat.mode&0o077)||(typeof process.getuid==='function'&&dirStat.uid!==process.getuid()))
  throw Error('PRIVATE_REVIEW_PACKAGE_REQUIRED');
 const digest=delivery.inspectPackage(dir);
-const manifest=readPrivateJson(path.join(dir,'receipt.json'),2000000);
+const manifest=readPrivateJson(path.join(dir,'receipt.json'),16000000);
 const policy=privatePath.readPrivateTrustJson(process.env.QBE_LOCAL_POLICY);
 if(!['tenantId','orderId','runId'].every(k=>policy.scope?.[k]===manifest.scope?.[k]))throw Error('DELIVERY_REVIEW_POLICY_SCOPE_MISMATCH');
 const database=privatePath.assertPrivatePath(policy.storePath),dbParent=fs.lstatSync(path.dirname(database)),dbStat=fs.lstatSync(database);
 if(!dbParent.isDirectory()||(dbParent.mode&0o077)||!dbStat.isFile()||dbStat.nlink!==1||(dbStat.mode&0o077)||
  (typeof process.getuid==='function'&&(dbParent.uid!==process.getuid()||dbStat.uid!==process.getuid())))
  throw Error('PRIVATE_REVIEW_STORE_REQUIRED');
-const scope=manifest.scope,preview='premium-'+language+'.html',previewSha256=manifest.files?.[preview];
+const scope=manifest.scope;
+if(manifest.signedEvidencePolicy!=='ed25519-v2')throw Error('SIGNED_PACKAGE_ATTESTATION_REQUIRED');
+const evidenceTrust=loadReviewEvidenceTrust(policy.evidenceTrustPath,scope?.tenantId,policy.evidenceMaxAgeMs);
+verifySignedFixturePackage(dir,{expectedScope:scope,expectedPackageDigest:digest,evidenceTrust,requirePackageAttestation:true});
+const preview='premium-'+language+'.html',previewSha256=manifest.files?.[preview];
 const reviewers=trust.reviewers?.filter(r=>r.id===reviewerId&&r.tenantId===scope?.tenantId&&r.role==='delivery-reviewer')??[];
 const identities=trust.reviewerIdentities?.filter(r=>r.reviewerId===reviewerId&&r.tenantId===scope?.tenantId&&
  r.role==='delivery-reviewer'&&r.enabled===true)??[];
@@ -64,6 +70,7 @@ const proof={payload,identityToken,signature:sign(null,reviews.deliveryReviewSig
 reviews.verifyDeliveryReview(proof,{scope,digest,scopeDigest:manifest.scopeDigest,previewSha256});
 const store=storeModule.openStore(database);
 try{
- const recorded=reviewDelivery({store,scope,pending:dir,scopeDigest:manifest.scopeDigest,proof});
+ const recorded=reviewDelivery({store,scope,pending:dir,scopeDigest:manifest.scopeDigest,proof,
+  requireSignedEvidence:true,requirePackageAttestation:true,evidenceTrust});
  console.log(JSON.stringify({recorded,decision,digest}));
 }finally{store.close();}
