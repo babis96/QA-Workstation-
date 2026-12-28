@@ -4,12 +4,13 @@ import os from 'node:os';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
+import windowsPrivate from '../lib/windows-private-path.cjs';
 import {decision,required,digest,handoff} from '../lib/pipeline-proof.mjs';
 import {summarizeGates} from '../lib/gate-report.cjs';
 import {evidenceContext} from '../dashboard/report-evidence.mjs';
 import {evaluateDecision} from '../dashboard/decision-policy.mjs';
 
-const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'qa-history-'));
+const tmp=windowsPrivate.makePrivateTempDirectory(path.join(os.tmpdir(),'qa-history-'));
 const state=path.join(tmp,'state.json');
 const file=path.join(tmp,'result.json');
 function run(status,code,event,patch={}){

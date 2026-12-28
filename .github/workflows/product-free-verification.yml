@@ -243,3 +243,23 @@ jobs:
         run: |
           bash -n scripts/ci-woocommerce-installations.sh
           bash scripts/ci-woocommerce-installations.sh
+  windows-private:
+    # Standard hosted runners are free for public repositories.
+    if: github.event.repository.private == false && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/implementation/product-completion-20261226'
+    runs-on: windows-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify native private ACLs and crash recovery
+        run: node --test tests/windows-private-comparison.test.cjs
+      - name: Verify native retest lifecycle
+        run: node scripts/check-retests.mjs
+      - name: Verify native hub remains fail closed
+        run: node scripts/check-hub.mjs --powershell

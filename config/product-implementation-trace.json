@@ -55,7 +55,7 @@
       "links": {}
     },
     "config/product-scoped-ci-proofs.json": {
-      "sha256": "8bf16c2c147b82a7205b5d58402dd06945e5cccc3740f05cf6840e55a1f64038",
+      "sha256": "28a07f59dadfba832b67c7d2d53c43c066c7a9645292d425f4a71a608c3812eb",
       "exports": [],
       "links": {}
     },
@@ -1885,7 +1885,7 @@
       "links": {}
     },
     "lib/legacy-private-output.mjs": {
-      "sha256": "a08ea577619f9e4da9a7b73101dc79d38e7a136a7685f2f0215efae29795d730",
+      "sha256": "b184190c33b8bb15bb3cd0b8ea7eb7c0f07a215646e079ad15bb75de2b391059",
       "exports": [
         "requirePrivateOutputDirectory",
         "writePrivateBundle",
@@ -2627,7 +2627,7 @@
       "links": {}
     },
     "lib/private-artifact-files.mjs": {
-      "sha256": "660e4ade75d7ba69c05b96cebf1632f04845a64f2ab24466c8f56d0a081720ea",
+      "sha256": "0c098e759d289de88fd0764aba541c4a072a8b275f648570cd46de23900092d9",
       "exports": [
         "acquirePrivateArtifactLock",
         "privateArtifactDirectory",
@@ -2644,7 +2644,7 @@
       "links": {}
     },
     "lib/private-comparison-state.mjs": {
-      "sha256": "2d81f10162ff2ef6e2d548c6a9dcd016278edb0cb9d294ddb1de1b52c72acd1c",
+      "sha256": "b8f0541b3919479b7d3dfab1bf421516c970084f09623d6db7565b078cdca401",
       "exports": [
         "withPrivateComparisonState"
       ],
@@ -2669,7 +2669,7 @@
       "links": {}
     },
     "lib/private-record-store.mjs": {
-      "sha256": "b4ab07df09dceaab6f25cbb688203a170e7180f0168a1363026d0fbf65db313c",
+      "sha256": "207fee9002c4f9bd2f0653a8792310fb1a73e0fa685692555d71c78500ad9511",
       "exports": [
         "readPrivateBytes",
         "readPrivateJson",
@@ -3965,19 +3965,19 @@
             },
             {
               "path": "lib/legacy-private-output.mjs",
-              "line": 12
-            },
-            {
-              "path": "lib/legacy-private-output.mjs",
               "line": 13
             },
             {
               "path": "lib/legacy-private-output.mjs",
-              "line": 79
+              "line": 14
             },
             {
               "path": "lib/legacy-private-output.mjs",
-              "line": 111
+              "line": 81
+            },
+            {
+              "path": "lib/legacy-private-output.mjs",
+              "line": 113
             },
             {
               "path": "lib/phase-eh-service.mjs",
@@ -4001,15 +4001,15 @@
             },
             {
               "path": "lib/private-artifact-files.mjs",
-              "line": 11
+              "line": 12
             },
             {
               "path": "lib/private-artifact-files.mjs",
-              "line": 16
+              "line": 17
             },
             {
               "path": "lib/private-artifact-files.mjs",
-              "line": 44
+              "line": 53
             },
             {
               "path": "lib/private-client-reports.mjs",
@@ -4029,11 +4029,11 @@
             },
             {
               "path": "lib/private-record-store.mjs",
-              "line": 12
+              "line": 13
             },
             {
               "path": "lib/private-record-store.mjs",
-              "line": 61
+              "line": 65
             },
             {
               "path": "lib/private-render-stage.mjs",
@@ -5260,7 +5260,7 @@
       "links": {}
     },
     "scripts/check-retests.mjs": {
-      "sha256": "b97bd898776708dcabc87aada696a1b298aac9adaa1729377975b9f734ee3011",
+      "sha256": "47325eda0cb262806aa8ea2ec9f268e1f62c4f6d1e06c35e0494f7568e36c2c3",
       "exports": [],
       "links": {}
     },

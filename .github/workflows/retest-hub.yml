@@ -18,6 +18,9 @@ jobs:
       - name: Diagnose Windows private storage prerequisites
         if: runner.os == 'Windows'
         run: node scripts/windows-private-storage-probe.cjs
+      - name: Verify native Windows private comparison and crash recovery
+        if: runner.os == 'Windows'
+        run: node --test tests/windows-private-comparison.test.cjs
       - run: node scripts/check-retests.mjs
       - run: node scripts/check-hub.mjs --powershell
       - name: Verify isolation and technical pipeline

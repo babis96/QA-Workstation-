@@ -743,11 +743,15 @@
     }
   },
   "pendingRetest": {
-    "evidence": "certifications/PRODUCT-INCREMENT-138.md",
+    "evidence": "certifications/PRODUCT-INCREMENT-139.md",
     "sourceChanges": {
-      "config/legacy-output-review.json": "0ec0b7d918dca62c63e4b973a34061f4f5bfb9375c25da4f8b2cbc72ff54397c",
-      "lib/private-record-store.mjs": "b4ab07df09dceaab6f25cbb688203a170e7180f0168a1363026d0fbf65db313c",
-      "scripts/audit_scoped_ci_proofs.py": "d1b345ed003fb68af48be740af329918678ffc5d402a8769d715f10ebfafa464"
+      "config/legacy-output-review.json": "c00cf1b3757258f0db2025b0c9c2c3f8d4e95b3c1421bb5a221f0b127562b774",
+      "lib/legacy-private-output.mjs": "b184190c33b8bb15bb3cd0b8ea7eb7c0f07a215646e079ad15bb75de2b391059",
+      "lib/private-artifact-files.mjs": "0c098e759d289de88fd0764aba541c4a072a8b275f648570cd46de23900092d9",
+      "lib/private-comparison-state.mjs": "b8f0541b3919479b7d3dfab1bf421516c970084f09623d6db7565b078cdca401",
+      "lib/private-record-store.mjs": "207fee9002c4f9bd2f0653a8792310fb1a73e0fa685692555d71c78500ad9511",
+      "scripts/audit_scoped_ci_proofs.py": "d1b345ed003fb68af48be740af329918678ffc5d402a8769d715f10ebfafa464",
+      "scripts/check-retests.mjs": "47325eda0cb262806aa8ea2ec9f268e1f62c4f6d1e06c35e0494f7568e36c2c3"
     }
   }
 }
