@@ -17,8 +17,8 @@
       "id": "FIX-001-02",
       "description": "Σύγκρινε branches και παλιές πιστοποιήσεις με την παρούσα έκδοση. Για κάθε αρχικό ID συμπλήρωσε σύμβολο, ενεργό σημείο κλήσης και test.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-116.md",
-      "remaining": "86 scoped local test bindings cover 83 of 200 original IDs. The other 117 IDs lack a verified binding. Full semantic acceptance and human review remain open. Independent CI for this revision is pending."
+      "evidence": "certifications/PRODUCT-INCREMENT-119.md",
+      "remaining": "Independent CI verified 86 scoped local test bindings for 83 of 200 original IDs. The other 117 IDs still lack verified bindings. Full semantic acceptance and human review remain open."
     },
     {
       "id": "FIX-001-03",
@@ -73,22 +73,22 @@
       "id": "FIX-002-05",
       "description": "T119 — Έλεγξε χωριστά traces, screenshots, logs, clipboard, προσωρινά αρχεία και τελικό PDF. Μπλόκαρε μη ελεγμένες εξόδους.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-111.md",
-      "remaining": "Private multi-file exports recover from interruption and signed PNGs reject malformed data and embedded metadata. Other active export paths, production trust and unmarked visual content remain unverified. Independent CI is pending."
+      "evidence": "certifications/PRODUCT-INCREMENT-119.md",
+      "remaining": "Independent CI verified private multi-file recovery, signed PNG structure, and scoped text, PDF, trace and clipboard checks. Other active export paths, production trust and unmarked visual content remain unverified."
     },
     {
       "id": "FIX-002-06",
       "description": "T120 — Σύνδεσε κάθε τεκμήριο με tenant, order, run, scope, revision κανόνα, case, browser, χρόνο και digest πραγματικών bytes.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-106.md",
-      "remaining": "Local signed screenshot, trace, PDF, log and clipboard receipts bind exact bytes and scope. Production signer enrollment and all remaining evidence sources still require verification. Independent CI for this revision is pending."
+      "evidence": "certifications/PRODUCT-INCREMENT-119.md",
+      "remaining": "Independent CI verified local signed screenshot, trace, PDF, log and clipboard receipts bound to bytes and scope. Production signer enrollment and remaining evidence sources still require verification."
     },
     {
       "id": "FIX-002-07",
       "description": "T120 — Απόρριψε μικτή προέλευση, παλιό run ή παραποιημένο αρχείο πριν από staging, έγκριση και παράδοση.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-111.md",
-      "remaining": "Private multi-file exports recover from interruption and signed PNGs reject malformed data and embedded metadata. Other active export paths, production trust and unmarked visual content remain unverified. Independent CI is pending."
+      "evidence": "certifications/PRODUCT-INCREMENT-119.md",
+      "remaining": "Independent CI verified rejection of changed signed bytes and scope and recovery of private multi-file exports. Other active export paths, production trust and unmarked visual content remain unverified."
     },
     {
       "id": "FIX-002-08",
@@ -129,8 +129,8 @@
       "id": "FIX-003-03",
       "description": "Αντικατάστησε το authorityVerified=true της προσομοίωσης με αποδεικτικό ελέγχου domain και έλεγχο εξουσίας εκπροσώπου στη διαδρομή πελάτη.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-111.md",
-      "remaining": "The intake now verifies signed, scoped DNS TXT challenges and retains the signed observation. Loopback DNS and adversarial tests cover local verification. Real domain control, independently enrolled representative identity and externally anchored history remain unverified."
+      "evidence": "certifications/PRODUCT-INCREMENT-119.md",
+      "remaining": "Independent CI verified signed, scoped DNS TXT challenges and rejection of altered source bytes using loopback fixtures. Real domain control, independently enrolled representative identity and externally anchored history remain unverified."
     },
     {
       "id": "FIX-003-04",
@@ -276,8 +276,8 @@
       "id": "FIX-005-05",
       "description": "Πιστοποίησε θετικό και αρνητικό δείγμα ανά γραμμή Β και ξεχωριστή απόρριψη χωρίς άδεια.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-116.md",
-      "remaining": "Twenty local financial variants have HTTP mutation checks and signed browser UI/API observations across Chromium, Firefox and WebKit. Local API, redirect and payment boundaries are tested. Other source rows, host-wide cancellation, merchant authorization and independent acceptance remain open. Independent CI for this revision is pending."
+      "evidence": "certifications/PRODUCT-INCREMENT-119.md",
+      "remaining": "Independent CI verified 20 local financial variants, 200 HTTP amount mutations and signed UI/API browser observations in three engines. Local API, redirect and payment boundaries are tested. Other source rows, host-wide cancellation, merchant authorization and independent acceptance remain open."
     },
     {
       "id": "FIX-005-06",
@@ -346,8 +346,8 @@
       "id": "FIX-006-06",
       "description": "Έλεγξε όλες τις 60 διαδρομές του Γ και απέκλεισε όσες δεν έχουν εγκεκριμένη έξοδο.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-108.md",
-      "remaining": "The 60 historical routes have specific execution witnesses and local output restrictions. Remaining unapproved outputs, arbitrary image content and external use require review. Independent CI for this revision is pending."
+      "evidence": "certifications/PRODUCT-INCREMENT-119.md",
+      "remaining": "Independent CI matched execution witnesses for all 60 historical routes and 22 additional paths. Unapproved outputs, arbitrary image content and external use require further review and enforcement."
     },
     {
       "id": "FIX-006-07",
@@ -395,15 +395,15 @@
       "id": "FIX-007-02",
       "description": "**E-02** — Επιλεγμένα μυστικά και μικρό σχήμα metadata. **Κλείσιμο** — Τρέξε το T119 σε κάθε ενεργό exporter με ελεγχόμενα δεδομένα και έλεγξε το παραγόμενο αρχείο.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-111.md",
-      "remaining": "Private multi-file exports recover from interruption and signed PNGs reject malformed data and embedded metadata. Other active export paths, production trust and unmarked visual content remain unverified. Independent CI is pending."
+      "evidence": "certifications/PRODUCT-INCREMENT-119.md",
+      "remaining": "Independent CI verified scoped privacy checks, private multi-file recovery and signed PNG rejection of malformed data and embedded metadata. Other active exporters and production trust remain unverified."
     },
     {
       "id": "FIX-007-03",
       "description": "**E-03** — Έλεγχος βασικών πεδίων scope. **Κλείσιμο** — Επανυπολόγισε digest, ταυτότητα και προέλευση για κάθε πραγματικό τεκμήριο. Αλλαγή bytes μπλοκάρει export.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-106.md",
-      "remaining": "Signed local screenshots, trace summaries, PDFs, logs and clipboard values check exact bytes, scope, signer and time. Other sources and production trust enrollment remain unverified. Independent CI for this revision is pending."
+      "evidence": "certifications/PRODUCT-INCREMENT-119.md",
+      "remaining": "Independent CI verified local signed screenshots, trace summaries, PDFs, logs and clipboard values against exact bytes, scope, signer and time. Other sources and production trust enrollment remain open."
     },
     {
       "id": "FIX-007-04",
@@ -633,8 +633,8 @@
       "id": "FIX-008-03",
       "description": "Επανέλεγξε ανεξάρτητα κάθε αρχικό ID, κάθε γραμμή καταλόγου και κάθε ενεργή έξοδο. Κανένα υποχρεωτικό skip ως επιτυχία.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-116.md",
-      "remaining": "The audit checks 200 original records, 121 catalog rows and 92 checkpoints. Mandatory and supplemental gates cover 86 scoped local bindings for 83 original IDs. Full per-ID semantic acceptance, remaining catalog execution and external review remain open. Independent CI for this revision is pending."
+      "evidence": "certifications/PRODUCT-INCREMENT-119.md",
+      "remaining": "Independent CI checked 200 original records, 121 catalog rows and 92 checkpoints. Mandatory and supplemental gates verified 86 scoped local bindings for 83 original IDs. Full per-ID semantic acceptance, remaining catalog execution and external review remain open."
     },
     {
       "id": "FIX-008-04",

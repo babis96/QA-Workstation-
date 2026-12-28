@@ -68,8 +68,8 @@
   },
   "partial": {
     "FIX-001-02": {
-      "evidence": "certifications/PRODUCT-INCREMENT-116.md",
-      "remaining": "86 scoped local test bindings cover 83 of 200 original IDs. The other 117 IDs lack a verified binding. Full semantic acceptance and human review remain open. Independent CI for this revision is pending."
+      "evidence": "certifications/PRODUCT-INCREMENT-119.md",
+      "remaining": "Independent CI verified 86 scoped local test bindings for 83 of 200 original IDs. The other 117 IDs still lack verified bindings. Full semantic acceptance and human review remain open."
     },
     "FIX-002-01": {
       "evidence": "docs/wsl-runtime-observations.md",
@@ -80,36 +80,36 @@
       "remaining": "The supplied WSL observation reports the lockfile-matched Playwright version, PDF tools, Noto Sans and successful Chromium, Firefox and WebKit launches. Machine authenticity and independent checkpoint review remain unverified."
     },
     "FIX-002-05": {
-      "evidence": "certifications/PRODUCT-INCREMENT-111.md",
-      "remaining": "Private multi-file exports recover from interruption and signed PNGs reject malformed data and embedded metadata. Other active export paths, production trust and unmarked visual content remain unverified. Independent CI is pending."
+      "evidence": "certifications/PRODUCT-INCREMENT-119.md",
+      "remaining": "Independent CI verified private multi-file recovery, signed PNG structure, and scoped text, PDF, trace and clipboard checks. Other active export paths, production trust and unmarked visual content remain unverified."
     },
     "FIX-002-06": {
-      "evidence": "certifications/PRODUCT-INCREMENT-106.md",
-      "remaining": "Local signed screenshot, trace, PDF, log and clipboard receipts bind exact bytes and scope. Production signer enrollment and all remaining evidence sources still require verification. Independent CI for this revision is pending."
+      "evidence": "certifications/PRODUCT-INCREMENT-119.md",
+      "remaining": "Independent CI verified local signed screenshot, trace, PDF, log and clipboard receipts bound to bytes and scope. Production signer enrollment and remaining evidence sources still require verification."
     },
     "FIX-002-07": {
-      "evidence": "certifications/PRODUCT-INCREMENT-111.md",
-      "remaining": "Private multi-file exports recover from interruption and signed PNGs reject malformed data and embedded metadata. Other active export paths, production trust and unmarked visual content remain unverified. Independent CI is pending."
+      "evidence": "certifications/PRODUCT-INCREMENT-119.md",
+      "remaining": "Independent CI verified rejection of changed signed bytes and scope and recovery of private multi-file exports. Other active export paths, production trust and unmarked visual content remain unverified."
     },
     "FIX-003-03": {
-      "evidence": "certifications/PRODUCT-INCREMENT-111.md",
-      "remaining": "The intake now verifies signed, scoped DNS TXT challenges and retains the signed observation. Loopback DNS and adversarial tests cover local verification. Real domain control, independently enrolled representative identity and externally anchored history remain unverified."
+      "evidence": "certifications/PRODUCT-INCREMENT-119.md",
+      "remaining": "Independent CI verified signed, scoped DNS TXT challenges and rejection of altered source bytes using loopback fixtures. Real domain control, independently enrolled representative identity and externally anchored history remain unverified."
     },
     "FIX-006-11": {
       "evidence": "certifications/PRODUCT-INCREMENT-079.md",
       "remaining": "Local multi-finding comparison across three browsers, durable claim recovery, signed build verification and offline signing of independently pinned deployment bytes passed independent CI. Real merchant deployment provenance and an authorized staging retest remain unverified."
     },
     "FIX-007-03": {
-      "evidence": "certifications/PRODUCT-INCREMENT-106.md",
-      "remaining": "Signed local screenshots, trace summaries, PDFs, logs and clipboard values check exact bytes, scope, signer and time. Other sources and production trust enrollment remain unverified. Independent CI for this revision is pending."
+      "evidence": "certifications/PRODUCT-INCREMENT-119.md",
+      "remaining": "Independent CI verified local signed screenshots, trace summaries, PDFs, logs and clipboard values against exact bytes, scope, signer and time. Other sources and production trust enrollment remain open."
     },
     "FIX-007-33": {
       "evidence": "tests/fixture-retest-matrix-browser.test.mjs",
       "remaining": "The local signed delivery and three-browser retest exercise simultaneous resolved, open and new findings, with duplicate refusal. SIGKILL recovery is separately tested. Actual designated-recipient receipt remains unverified."
     },
     "FIX-007-02": {
-      "evidence": "certifications/PRODUCT-INCREMENT-111.md",
-      "remaining": "Private multi-file exports recover from interruption and signed PNGs reject malformed data and embedded metadata. Other active export paths, production trust and unmarked visual content remain unverified. Independent CI is pending."
+      "evidence": "certifications/PRODUCT-INCREMENT-119.md",
+      "remaining": "Independent CI verified scoped privacy checks, private multi-file recovery and signed PNG rejection of malformed data and embedded metadata. Other active exporters and production trust remain unverified."
     },
     "FIX-007-10": {
       "evidence": "tests/phase-eh-browser.test.mjs",
@@ -132,16 +132,16 @@
       "remaining": "Signed test-key approval, rejection, preview binding and recovery are exercised. An actual independent human review remains required."
     },
     "FIX-006-06": {
-      "evidence": "certifications/PRODUCT-INCREMENT-108.md",
-      "remaining": "The 60 historical routes have specific execution witnesses and local output restrictions. Remaining unapproved outputs, arbitrary image content and external use require review. Independent CI for this revision is pending."
+      "evidence": "certifications/PRODUCT-INCREMENT-119.md",
+      "remaining": "Independent CI matched execution witnesses for all 60 historical routes and 22 additional paths. Unapproved outputs, arbitrary image content and external use require further review and enforcement."
     },
     "FIX-005-05": {
-      "evidence": "certifications/PRODUCT-INCREMENT-116.md",
-      "remaining": "Twenty local financial variants have HTTP mutation checks and signed browser UI/API observations across Chromium, Firefox and WebKit. Local API, redirect and payment boundaries are tested. Other source rows, host-wide cancellation, merchant authorization and independent acceptance remain open. Independent CI for this revision is pending."
+      "evidence": "certifications/PRODUCT-INCREMENT-119.md",
+      "remaining": "Independent CI verified 20 local financial variants, 200 HTTP amount mutations and signed UI/API browser observations in three engines. Local API, redirect and payment boundaries are tested. Other source rows, host-wide cancellation, merchant authorization and independent acceptance remain open."
     },
     "FIX-008-03": {
-      "evidence": "certifications/PRODUCT-INCREMENT-116.md",
-      "remaining": "The audit checks 200 original records, 121 catalog rows and 92 checkpoints. Mandatory and supplemental gates cover 86 scoped local bindings for 83 original IDs. Full per-ID semantic acceptance, remaining catalog execution and external review remain open. Independent CI for this revision is pending."
+      "evidence": "certifications/PRODUCT-INCREMENT-119.md",
+      "remaining": "Independent CI checked 200 original records, 121 catalog rows and 92 checkpoints. Mandatory and supplemental gates verified 86 scoped local bindings for 83 original IDs. Full per-ID semantic acceptance, remaining catalog execution and external review remain open."
     },
     "FIX-002-03": {
       "evidence": "docs/wsl-runtime-observations.md",
