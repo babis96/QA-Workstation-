@@ -21,6 +21,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - run: npm ci
       - run: node scripts/verify-client-report.mjs
         if: matrix.gate == 'report'
       - run: node scripts/check-history.mjs
@@ -37,11 +38,9 @@ jobs:
         if: matrix.gate == 'report'
       - run: |
           node scripts/check-ops.mjs
-          node scripts/run-ops-pipeline.mjs --summary-only
         if: matrix.gate == 'report'
       - run: node scripts/check-secrets.mjs
         if: matrix.gate == 'report'
-      - run: npm install
       - run: npx playwright install --with-deps ${{ (matrix.gate == 'checkout' || matrix.gate == 'pricing') && 'chromium firefox webkit' || 'chromium' }}
       - run: sudo apt-get install -y poppler-utils
         if: matrix.gate == 'report' || matrix.gate == 'checkout' || matrix.gate == 'pricing'

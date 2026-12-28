@@ -7,7 +7,7 @@
   "title": "Repair CI runtime and private synthetic artifact configuration",
   "outcome": "Use the pinned Node runtime and explicit private directories for existing synthetic report workflows.",
   "status": "awaiting_verification",
-  "revision": 6,
+  "revision": 9,
   "priority": 2,
   "required": false,
   "required_capability": 2,
@@ -116,6 +116,24 @@
     },
     {
       "at": 1798427113,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798427181,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "CI reached verify-p0 but Playwright dependency was not installed before the check."
+    },
+    {
+      "at": 1798427182,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798427219,
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"

@@ -18,6 +18,9 @@ jobs:
         with:
           node-version: '24'
 
+      - name: Install locked dependencies
+        run: npm ci
+
       - name: Run secret guard
         run: node scripts/check-secrets.mjs
       - name: Syntax check & hardening gate
