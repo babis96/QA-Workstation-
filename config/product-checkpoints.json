@@ -361,7 +361,7 @@
       "description": "Πρόσθεσε έλεγχο ταυτότητας και ρόλου εγκρίνοντος. Αλλαγή οποιουδήποτε αρχείου απαιτεί νέα έγκριση.",
       "status": "BLOCKED",
       "evidence": "",
-      "remaining": "Authenticated human approver and role integration are required."
+      "remaining": "Local OIDC and reviewer-role integration is implemented pending independent CI. Real identity-provider enrollment and an independent human decision remain required."
     },
     {
       "id": "FIX-006-09",

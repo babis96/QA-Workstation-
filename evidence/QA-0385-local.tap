@@ -1,0 +1,112 @@
+TAP version 13
+# Subtest: publication recovers SIGKILL before rename
+ok 1 - publication recovers SIGKILL before rename
+  ---
+  duration_ms: 1855.041687
+  type: 'test'
+  ...
+# Subtest: publication recovers SIGKILL after rename
+ok 2 - publication recovers SIGKILL after rename
+  ---
+  duration_ms: 1396.715579
+  type: 'test'
+  ...
+# Subtest: parallel publication has one winner and recovery rejects tampered or ambiguous folders
+ok 3 - parallel publication has one winner and recovery rejects tampered or ambiguous folders
+  ---
+  duration_ms: 1254.296717
+  type: 'test'
+  ...
+# Subtest: interactive review authenticates with a local OIDC provider and records only the scoped decision
+ok 4 - interactive review authenticates with a local OIDC provider and records only the scoped decision
+  ---
+  duration_ms: 757.557982
+  type: 'test'
+  ...
+# Subtest: delivery review requires a separately signed identity bound to the exact decision
+ok 5 - delivery review requires a separately signed identity bound to the exact decision
+  ---
+  duration_ms: 15.177991
+  type: 'test'
+  ...
+# Subtest: identity rejects foreign issuer, audience, tenant, subject, role and machine authentication
+ok 6 - identity rejects foreign issuer, audience, tenant, subject, role and machine authentication
+  ---
+  duration_ms: 14.187751
+  type: 'test'
+  ...
+# Subtest: identity rejects invalid keys, algorithms, duplicate trust and token tampering
+ok 7 - identity rejects invalid keys, algorithms, duplicate trust and token tampering
+  ---
+  duration_ms: 6.536202
+  type: 'test'
+  ...
+# Subtest: identity validates authentication freshness and expiry at the review time
+ok 8 - identity validates authentication freshness and expiry at the review time
+  ---
+  duration_ms: 6.064992
+  type: 'test'
+  ...
+# Subtest: revoking the trusted human identity invalidates a previously signed decision
+ok 9 - revoking the trusted human identity invalidates a previously signed decision
+  ---
+  duration_ms: 3.733386
+  type: 'test'
+  ...
+# Subtest: the durable review store refuses old submissions and rechecks revocation before publication
+ok 10 - the durable review store refuses old submissions and rechecks revocation before publication
+  ---
+  duration_ms: 21.916327
+  type: 'test'
+  ...
+# Subtest: OIDC authorization code with PKCE authenticates the exact review
+ok 11 - OIDC authorization code with PKCE authenticates the exact review
+  ---
+  duration_ms: 59.337352
+  type: 'test'
+  ...
+# Subtest: OIDC rejects insecure endpoints by default and failed exchanges
+ok 12 - OIDC rejects insecure endpoints by default and failed exchanges
+  ---
+  duration_ms: 11.330664
+  type: 'test'
+  ...
+# Subtest: OIDC times out and releases its loopback listener without a response
+ok 13 - OIDC times out and releases its loopback listener without a response
+  ---
+  duration_ms: 102.173868
+  type: 'test'
+  ...
+# Subtest: signed package verification checks actual files and independently trusted scope
+ok 14 - signed package verification checks actual files and independently trusted scope
+  ---
+  duration_ms: 33.364148
+  type: 'test'
+  ...
+# Subtest: recomputed file hashes cannot replace a signed package output
+ok 15 - recomputed file hashes cannot replace a signed package output
+  ---
+  duration_ms: 8.616315
+  type: 'test'
+  ...
+# Subtest: signed package rejects inconsistent rule revisions and oracle digests
+ok 16 - signed package rejects inconsistent rule revisions and oracle digests
+  ---
+  duration_ms: 5.134233
+  type: 'test'
+  ...
+# Subtest: attested review publication recovery and retest reject a downgraded package
+ok 17 - attested review publication recovery and retest reject a downgraded package
+  ---
+  duration_ms: 499.515376
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5059.018315

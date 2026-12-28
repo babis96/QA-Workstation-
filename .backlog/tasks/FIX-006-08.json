@@ -7,7 +7,7 @@
   "title": "Πρόσθεσε έλεγχο ταυτότητας και ρόλου εγκρίνοντος. Αλλαγή οποιουδήποτε αρχείου απαιτεί νέα έγκριση.",
   "outcome": "Verify or complete this checkpoint: Πρόσθεσε έλεγχο ταυτότητας και ρόλου εγκρίνοντος. Αλλαγή οποιουδήποτε αρχείου απαιτεί νέα έγκριση.",
   "status": "blocked",
-  "revision": 1,
+  "revision": 2,
   "priority": 2,
   "required": true,
   "required_capability": 3,
@@ -74,6 +74,12 @@
       "actor": "migration",
       "action": "add",
       "detail": "Imported blocked checkpoint: Authenticated human approver and role integration are required."
+    },
+    {
+      "at": 1798425064,
+      "actor": "codex",
+      "action": "block",
+      "detail": "Local OIDC integration awaits independent CI, real identity-provider enrollment and a human decision."
     }
   ],
   "provenance": {
