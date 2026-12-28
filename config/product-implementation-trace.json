@@ -4,7 +4,7 @@
   "summary": {
     "requirements": 200,
     "blocked": 31,
-    "withStaticCallerAndTest": 158,
+    "withStaticCallerAndTest": 159,
     "independentlyVerified": 0
   },
   "phaseParents": [
@@ -60,7 +60,7 @@
       "links": {}
     },
     "config/product-scoped-gates.json": {
-      "sha256": "7bdf72c13b60f9fd8bf05faa4985f6f8990ba777554c57ffda5004f263865d43",
+      "sha256": "a9c337482435080631df325f9f924d1c9a43a19437a9f46c673a334661c53566",
       "exports": [],
       "links": {}
     },
@@ -948,6 +948,13 @@
         }
       }
     },
+    "lib/competitive-improvement.mjs": {
+      "sha256": "0db6d8d9053e0e4e2410a149bb1447d05afbc7a62882c1dd53909c3485f5d0f5",
+      "exports": [
+        "loadRecurringImprovements"
+      ],
+      "links": {}
+    },
     "lib/competitive-journeys.mjs": {
       "sha256": "84860098a6c7fd3cda2ae268309f5801e94c61a170a202e5a5c6ddf844de0bcb",
       "exports": [
@@ -1432,7 +1439,7 @@
       "links": {}
     },
     "lib/executed_test_evidence.py": {
-      "sha256": "1a24dccaa15e08dee99437cadd9805e970d071d1c51a7556d520eab121fcb2fd",
+      "sha256": "dc44e4d03f0c307882dcd10e946cae9ea3968b34604a01863eb690c4aa99e8ec",
       "exports": [],
       "links": {}
     },
@@ -2727,7 +2734,7 @@
       "links": {}
     },
     "lib/product-implementation-trace.mjs": {
-      "sha256": "41584dc730627f33b63d3e3c0885cd09ceb5d6f5deb1bdd83c78945cfaae0367",
+      "sha256": "05a33fa6df9f4351fb0b92143bab1aac890d9fa1e3d504a5377662a532ae5f95",
       "exports": [
         "buildImplementationTrace",
         "traceSourcePaths"
@@ -3472,11 +3479,33 @@
       "links": {}
     },
     "lib/qbe-improvement.cjs": {
-      "sha256": "a54639d3b22042f7bc7733e7ebe7401049b1b80a357d1a54a6ed02c7f38b63d0",
+      "sha256": "906c9e60f8fb72076b8421af7f96f74627ad2a565b69334985e4382c5a2ebc5f",
       "exports": [
-        "evaluateImprovement"
+        "evaluateImprovement",
+        "proposeRecurringImprovements"
       ],
-      "links": {}
+      "links": {
+        "proposeRecurringImprovements": {
+          "callerCandidates": [
+            {
+              "path": "lib/competitive-improvement.mjs",
+              "line": 11
+            }
+          ],
+          "testCandidates": [
+            {
+              "path": "tests/qbe-recurring-improvements.test.mjs",
+              "line": 37,
+              "name": "QBE-067 repeated manual exceptions produce a review-only backlog"
+            },
+            {
+              "path": "tests/qbe-recurring-improvements.test.mjs",
+              "line": 57,
+              "name": "QBE-067 foreign or malformed decisions cannot create proposals"
+            }
+          ]
+        }
+      }
     },
     "lib/qbe-intake-consent.cjs": {
       "sha256": "713e76563d8739ba8c3371d91c7503959865f9389c407992b9f391e0d63c4a03",
@@ -5251,6 +5280,11 @@
       "exports": [],
       "links": {}
     },
+    "scripts/qbe-propose-improvements.mjs": {
+      "sha256": "60c3a819a659feaa1148f699b0802313c98c58e83c698e67d25782dfd7f6e97c",
+      "exports": [],
+      "links": {}
+    },
     "scripts/qbe-recovery-drill.mjs": {
       "sha256": "e824b5340899885b9c545350728741bf2a0a26d523ece2897c88046e8918e26c",
       "exports": [],
@@ -6020,6 +6054,11 @@
     },
     "tests/qbe-recovery-drill.test.mjs": {
       "sha256": "6a0f33672f00cd27c7bfab41fd3e0b4d63cc1aac03241276de1da81eff09b462",
+      "exports": [],
+      "links": {}
+    },
+    "tests/qbe-recurring-improvements.test.mjs": {
+      "sha256": "86eb021258b8f84c4c9c09cc6776d466738cdbefe6a861b15f89ebcb55515d42",
       "exports": [],
       "links": {}
     },
@@ -12759,7 +12798,7 @@
         ]
       },
       "reviewReason": "Recurring exceptions may generate a reviewed backlog, with no autonomous promotion.",
-      "remaining": "No direct named test call was found in the inspected sources. AC2: Satisfy the original design acceptance: Schema validation, replay and failure-path test; no external side effects"
+      "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Schema validation, replay and failure-path test; no external side effects"
     },
     {
       "id": "UEA-026",

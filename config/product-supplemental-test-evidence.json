@@ -273,6 +273,22 @@
         "name": "UEA-029 promotion requires scoped signed approval and preserves the original failure"
       },
       "scope": "Signed review and recorder evidence for a new read-only revision"
+    },
+    {
+      "id": "QBE-067",
+      "deliverable": "Self-improvement backlog based on recurring manual exceptions",
+      "artifact": "lib/qbe-improvement.cjs",
+      "symbol": "proposeRecurringImprovements",
+      "caller": {
+        "path": "lib/competitive-improvement.mjs",
+        "line": 11
+      },
+      "test": {
+        "path": "tests/qbe-recurring-improvements.test.mjs",
+        "line": 37,
+        "name": "QBE-067 repeated manual exceptions produce a review-only backlog"
+      },
+      "scope": "Review-only proposals from repeated recorded exceptions in one private order"
     }
   ]
 }

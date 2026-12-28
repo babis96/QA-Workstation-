@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: QBE-067 repeated manual exceptions produce a review-only backlog
+ok 1 - QBE-067 repeated manual exceptions produce a review-only backlog
+  ---
+  duration_ms: 54.823174
+  type: 'test'
+  ...
+# Subtest: QBE-067 repeated decisions in one draft do not count as recurrence
+ok 2 - QBE-067 repeated decisions in one draft do not count as recurrence
+  ---
+  duration_ms: 6.576623
+  type: 'test'
+  ...
+# Subtest: QBE-067 proposals exclude notes and isolate tenant and order
+ok 3 - QBE-067 proposals exclude notes and isolate tenant and order
+  ---
+  duration_ms: 6.683725
+  type: 'test'
+  ...
+# Subtest: QBE-067 foreign or malformed decisions cannot create proposals
+ok 4 - QBE-067 foreign or malformed decisions cannot create proposals
+  ---
+  duration_ms: 2.795095
+  type: 'test'
+  ...
+# Subtest: QBE-067 command reads the private records without deploying changes
+ok 5 - QBE-067 command reads the private records without deploying changes
+  ---
+  duration_ms: 184.795942
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 438.032759

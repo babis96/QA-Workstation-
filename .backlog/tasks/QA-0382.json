@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0382",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Propose improvements from recurring exceptions",
+  "outcome": "Generate review-only proposals from repeated recorded exceptions without exposing private notes.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Read QBE-067 and the original phase contract.",
+    "Run the scoped private record and command tests."
+  ],
+  "scope": {
+    "include": [
+      "Local scoped implementation of QBE-067."
+    ],
+    "exclude": [
+      "Main, paid services, publication and live customer actions."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/reviews/A.json",
+      "purpose": "Reviewed original scope."
+    }
+  ],
+  "outputs": [
+    "lib/qbe-improvement.cjs",
+    "lib/competitive-improvement.mjs",
+    "scripts/qbe-propose-improvements.mjs",
+    "tests/qbe-recurring-improvements.test.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Generate review-only proposals from repeated recorded exceptions without exposing private notes.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/qbe-recurring-improvements.test.mjs",
+        "text": "QBE-067 repeated manual exceptions produce a review-only backlog"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798423265,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798423265,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798423277,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

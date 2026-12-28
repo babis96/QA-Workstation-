@@ -309,6 +309,16 @@
         "real DOM inspection rejects overlays, decoys and ambiguous selectors",
         "guarded fresh browser validates a reviewed read without executing actions"
       ]
+    },
+    {
+      "file": "tests/qbe-recurring-improvements.test.mjs",
+      "requiredNames": [
+        "QBE-067 repeated manual exceptions produce a review-only backlog",
+        "QBE-067 repeated decisions in one draft do not count as recurrence",
+        "QBE-067 proposals exclude notes and isolate tenant and order",
+        "QBE-067 foreign or malformed decisions cannot create proposals",
+        "QBE-067 command reads the private records without deploying changes"
+      ]
     }
   ]
 }
