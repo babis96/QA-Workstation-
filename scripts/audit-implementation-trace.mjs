@@ -28,7 +28,7 @@ for(const phase of 'ABCDEF'){
  }
 }
 const trace=json('config/product-traceability.json'),gate=json('config/product-mandatory-gates.json'),
- inventory=json('config/phase-eh-export-register.json'),pkg=json('package.json');
+ inventory=json('config/phase-eh-export-register.json'),pkg=json('package.json'),scoped=json('config/product-scoped-gates.json');
 const tasks={},phaseTasks={};
 for(const r of trace.requirements){
  const task=json('.backlog/tasks/'+r.id+'.json');
@@ -40,7 +40,7 @@ for(let i=1;i<=6;i++){
  phaseTasks[id]=json('.backlog/tasks/'+id+'.json');
 }
 const sources={};
-for(const p of traceSourcePaths(reviews,gate,inventory,pkg)){
+for(const p of traceSourcePaths(reviews,gate,inventory,pkg,scoped)){
  const bytes=read(p);
  sources[p]={text:bytes.toString('utf8'),sha256:createHash('sha256').update(bytes).digest('hex')};
 }

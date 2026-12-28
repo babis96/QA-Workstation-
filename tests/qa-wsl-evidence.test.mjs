@@ -71,6 +71,11 @@ test('browser failure categories omit raw paths and distinguish missing dependen
  assert.equal(r.status,'INCOMPLETE');
  assert.deepEqual(r.checks.browserDiagnostics,{webkit:'BROWSER_LAUNCH_FAILED'});
  assert.doesNotMatch(JSON.stringify(r),/private\/path/);
+ const known=await collectWslEvidence({...fixture,launch:async()=>({
+  states:{chromium:'PASS',firefox:'PASS',webkit:'FAIL'},diagnostics:{webkit:'BROWSER_SYSTEM_LIBRARIES_MISSING'}})});
+ assert.equal(known.status,'INCOMPLETE');
+ assert.deepEqual(known.checks.browsers,{chromium:'PASS',firefox:'PASS',webkit:'FAIL'});
+ assert.deepEqual(known.checks.browserDiagnostics,{webkit:'BROWSER_SYSTEM_LIBRARIES_MISSING'});
 });
 
 test('registered WSL signatures verify independently and reject altered or stale synthetic evidence',async t=>{
@@ -92,6 +97,15 @@ test('registered WSL signatures verify independently and reject altered or stale
   {cwd:root,encoding:'utf8',timeout:30000});
  const invalid=structuredClone(report);invalid.checks.recovery.restoredSha256='b'.repeat(64);
  assert.throws(()=>signWslObservation(invalid,'test-machine',privatePem),/WSL_SIGNING_REJECTED/);
+ for(const mutate of [
+  r=>{r.checks.browsers.webkit='FAIL';},r=>{r.checks.cleanShell.repeated=false;},
+  r=>{r.checks.runtime.node='24.0.0';},r=>{r.checks.runtime.pdfTools.pdfinfo.present=false;},
+  r=>{r.checks.recovery.checks.writerKilled=false;},r=>{r.issues=['BROWSER_LAUNCH_FAILED'];},
+  r=>{r.source.lockSha256='bad';}
+ ]){
+  const forged=structuredClone(report);mutate(forged);
+  assert.throws(()=>signWslObservation(forged,'test-machine',privatePem),/WSL_SIGNING_REJECTED/);
+ }
  const signed=signWslObservation(report,'test-machine',privatePem);
  writeTrust(publicKey);writeLog(signed);
  let result=verify(commit);assert.equal(result.status,0,result.stderr+result.stdout);

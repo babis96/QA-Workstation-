@@ -30,7 +30,7 @@ def source_lines(root, trace, name):
     return raw.decode("utf-8").splitlines()
 
 
-def validate_bindings(root, mapping, trace, requirements, manifest, receipt):
+def validate_bindings(root, mapping, trace, requirements, manifest, receipt, *, expected_ids=EXPECTED_IDS, expected_count=74):
     require(mapping.get("version") == 1 and isinstance(mapping.get("rows"), list), "EVIDENCE_MAP")
     originals = {row["id"]: row for row in requirements}
     require(len(originals) == len(requirements), "EVIDENCE_ORIGINAL_IDS")
@@ -74,7 +74,7 @@ def validate_bindings(root, mapping, trace, requirements, manifest, receipt):
         heads = list(TEST_HEAD.finditer(test_source))
         require(heads and heads[-1].group(2) == test["name"], "EVIDENCE_TEST_NAME " + key)
 
-    require(ids == EXPECTED_IDS and len(seen) == 74, "EVIDENCE_BINDING_COVERAGE")
+    require(ids == expected_ids and len(seen) == expected_count, "EVIDENCE_BINDING_COVERAGE")
     return {"requirements": len(ids), "bindings": len(seen), "scope": "local test evidence only"}
 
 
@@ -83,3 +83,17 @@ def audit_bindings(root, manifest, receipt):
     trace = read_json(root / "config/product-implementation-trace.json")
     requirements = read_json(root / "config/product-traceability.json")["requirements"]
     return validate_bindings(root, mapping, trace, requirements, manifest, receipt)
+
+SUPPLEMENTAL_IDS = frozenset("QBE-009 QBE-011 QBE-012 QBE-013 QBE-020 QBE-024 QBE-030 QBE-031 QBE-032".split())
+
+
+def audit_supplemental_bindings(root, manifest, reports):
+    """Check selected bindings against the actual supplemental gate results."""
+    mapping = read_json(root / "config/product-supplemental-test-evidence.json")
+    trace = read_json(root / "config/product-implementation-trace.json")
+    requirements = read_json(root / "config/product-traceability.json")["requirements"]
+    reviewed = {row["id"]: set(row["artifacts"]) for row in trace["rows"]}
+    require(all(row["artifact"] in reviewed.get(row["id"], set()) for row in mapping["rows"]),
+            "EVIDENCE_REVIEW_ARTIFACT")
+    return validate_bindings(root, mapping, trace, requirements, manifest, {"reports": reports},
+                             expected_ids=SUPPLEMENTAL_IDS, expected_count=len(SUPPLEMENTAL_IDS))

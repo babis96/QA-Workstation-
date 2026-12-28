@@ -4,7 +4,7 @@
   "summary": {
     "requirements": 200,
     "blocked": 31,
-    "withStaticCallerAndTest": 131,
+    "withStaticCallerAndTest": 142,
     "independentlyVerified": 0
   },
   "phaseParents": [
@@ -60,7 +60,7 @@
       "links": {}
     },
     "config/product-scoped-gates.json": {
-      "sha256": "1d381fcb772ab7e40899efb2216802562351dcbedb7a0f6bd53595df89b47284",
+      "sha256": "c253d8b5c56d6dcac27bea04f6506ace71175d31aeed092992aa279a3a751cb4",
       "exports": [],
       "links": {}
     },
@@ -1271,7 +1271,7 @@
       "links": {}
     },
     "lib/executed_test_evidence.py": {
-      "sha256": "68910fec8a2630febdc3e12c3ff562a2707ae4d39f7aa493cb0bf9019c4be62f",
+      "sha256": "b944bf3f5bdb73ecc0195dbacb0af49e65bc6fb2c90f5f0fd37c6209a408e3b6",
       "exports": [],
       "links": {}
     },
@@ -2099,6 +2099,11 @@
               "path": "tests/premium-financial-report.test.mjs",
               "line": 49,
               "name": "fixture observations retain separate expected and observed monetary contexts"
+            },
+            {
+              "path": "tests/signed-fixture-staging-browser.test.mjs",
+              "line": 43,
+              "name": "attested local delivery binds oracle and output bytes through independent review"
             }
           ]
         },
@@ -2149,6 +2154,11 @@
               "path": "tests/premium-financial-report.test.mjs",
               "line": 47,
               "name": "fixture observations retain separate expected and observed monetary contexts"
+            },
+            {
+              "path": "tests/signed-fixture-staging-browser.test.mjs",
+              "line": 40,
+              "name": "attested local delivery binds oracle and output bytes through independent review"
             }
           ]
         },
@@ -2546,7 +2556,7 @@
       "links": {}
     },
     "lib/product-implementation-trace.mjs": {
-      "sha256": "2a51424daf8534a5dc0da8f5e220bb7ffac48ce99814ae787acf637999f423b3",
+      "sha256": "5c62ea74c1da34a0268c62e8caa5834d71ba0f4972fba95604e4f0f9ecd6ba41",
       "exports": [
         "buildImplementationTrace",
         "traceSourcePaths"
@@ -2762,6 +2772,10 @@
               "line": 6
             },
             {
+              "path": "lib/qbe-store.cjs",
+              "line": 164
+            },
+            {
               "path": "lib/signed-fixture-package.mjs",
               "line": 41
             },
@@ -2870,6 +2884,26 @@
               "path": "tests/qbe-evidence-provenance.test.cjs",
               "line": 83,
               "name": "replacing image and its file checksum cannot bypass capture provenance"
+            },
+            {
+              "path": "tests/signed-fixture-package-integration.test.cjs",
+              "line": 84,
+              "name": "recomputed file hashes cannot replace a signed package output"
+            },
+            {
+              "path": "tests/signed-fixture-package-integration.test.cjs",
+              "line": 91,
+              "name": "signed package rejects inconsistent rule revisions and oracle digests"
+            },
+            {
+              "path": "tests/signed-fixture-package-integration.test.cjs",
+              "line": 104,
+              "name": "attested review publication recovery and retest reject a downgraded package"
+            },
+            {
+              "path": "tests/signed-fixture-staging-browser.test.mjs",
+              "line": 64,
+              "name": "attested local delivery binds oracle and output bytes through independent review"
             }
           ]
         },
@@ -2896,6 +2930,13 @@
         }
       }
     },
+    "lib/qbe-directory-import.cjs": {
+      "sha256": "d8e7b71bd3fd1b6ba89f66b88c75dba9fc8084485d90e764c67525149d92c475",
+      "exports": [
+        "importDirectory"
+      ],
+      "links": {}
+    },
     "lib/qbe-discovery-admission.cjs": {
       "sha256": "e98ef22b04df71ecfa2493fc9ae4c20914cc5a3af0ad96296fd670303b6b29a5",
       "exports": [
@@ -2918,7 +2959,23 @@
               "line": 205
             }
           ],
-          "testCandidates": []
+          "testCandidates": [
+            {
+              "path": "tests/qbe-product-evidence-bindings.test.cjs",
+              "line": 27,
+              "name": "QBE-011 archive locale hints preserve unknown and unverified states"
+            },
+            {
+              "path": "tests/qbe-product-evidence-bindings.test.cjs",
+              "line": 33,
+              "name": "QBE-012 archive freshness keeps store status unknown and rejects invalid dates"
+            },
+            {
+              "path": "tests/qbe-product-evidence-bindings.test.cjs",
+              "line": 40,
+              "name": "QBE-013 offline benchmark labels one hundred of one thousand domains"
+            }
+          ]
         }
       }
     },
@@ -2939,6 +2996,25 @@
         "normalizeDomain"
       ],
       "links": {
+        "deduplicateDomains": {
+          "callerCandidates": [
+            {
+              "path": "lib/qbe-directory-import.cjs",
+              "line": 6
+            },
+            {
+              "path": "lib/qbe-http-archive.cjs",
+              "line": 6
+            }
+          ],
+          "testCandidates": [
+            {
+              "path": "tests/qbe-product-evidence-bindings.test.cjs",
+              "line": 20,
+              "name": "QBE-009 archive and directory imports deduplicate normalized domains"
+            }
+          ]
+        },
         "normalizeDomain": {
           "callerCandidates": [
             {
@@ -3179,6 +3255,36 @@
       "exports": [
         "clusterFindings"
       ],
+      "links": {
+        "clusterFindings": {
+          "callerCandidates": [
+            {
+              "path": "lib/qbe-fixture-evidence.cjs",
+              "line": 13
+            }
+          ],
+          "testCandidates": [
+            {
+              "path": "tests/qbe-product-evidence-bindings.test.cjs",
+              "line": 46,
+              "name": "QBE-020 finding clusters preserve evidence and isolate scopes"
+            }
+          ]
+        }
+      }
+    },
+    "lib/qbe-fixture-evidence.cjs": {
+      "sha256": "ce6896beaa08372d746c2d7d148397718e1cbdc694d60903f4c40707994eb13d",
+      "exports": [
+        "prepareFixtureEvidence"
+      ],
+      "links": {}
+    },
+    "lib/qbe-http-archive.cjs": {
+      "sha256": "51a0db0cbb226fee77acfdaaa39df5d10263829300c525b2336362c40ff5bf3c",
+      "exports": [
+        "importHttpArchive"
+      ],
       "links": {}
     },
     "lib/qbe-improvement.cjs": {
@@ -3198,6 +3304,10 @@
       "links": {
         "signingBytes": {
           "callerCandidates": [
+            {
+              "path": "lib/qbe-store.cjs",
+              "line": 57
+            },
             {
               "path": "tests/helpers/domain-control-fixture.cjs",
               "line": 9
@@ -3220,6 +3330,24 @@
               "name": "intake HTTP accepts only scoped signed evidence and records revocation"
             }
           ]
+        },
+        "verifyAcceptance": {
+          "callerCandidates": [
+            {
+              "path": "lib/qbe-store.cjs",
+              "line": 67
+            }
+          ],
+          "testCandidates": []
+        },
+        "verifyRevocation": {
+          "callerCandidates": [
+            {
+              "path": "lib/qbe-store.cjs",
+              "line": 78
+            }
+          ],
+          "testCandidates": []
         }
       }
     },
@@ -3274,6 +3402,10 @@
             {
               "path": "lib/qbe-intake-history.cjs",
               "line": 83
+            },
+            {
+              "path": "lib/qbe-store.cjs",
+              "line": 101
             }
           ],
           "testCandidates": [
@@ -3293,7 +3425,23 @@
         "reviewPolicy",
         "transitionLead"
       ],
-      "links": {}
+      "links": {
+        "transitionLead": {
+          "callerCandidates": [
+            {
+              "path": "lib/qbe-store.cjs",
+              "line": 205
+            }
+          ],
+          "testCandidates": [
+            {
+              "path": "tests/qbe-product-evidence-bindings.test.cjs",
+              "line": 63,
+              "name": "QBE-030 lead lifecycle rejects skipped and outreach transitions"
+            }
+          ]
+        }
+      }
     },
     "lib/qbe-lead-policy.cjs": {
       "sha256": "dc47348b28f9010392f9b7c58d43e1e34afd2defe1ae0d0942a11b1abe72903e",
@@ -3302,7 +3450,23 @@
         "countryPolicy",
         "scoreCandidate"
       ],
-      "links": {}
+      "links": {
+        "contactEligibility": {
+          "callerCandidates": [
+            {
+              "path": "lib/qbe-store.cjs",
+              "line": 205
+            }
+          ],
+          "testCandidates": [
+            {
+              "path": "tests/qbe-product-evidence-bindings.test.cjs",
+              "line": 54,
+              "name": "QBE-024 withdrawal denies contact across restart and preserves tenant isolation"
+            }
+          ]
+        }
+      }
     },
     "lib/qbe-live-progress.cjs": {
       "sha256": "1ef46d35a3c78ca23f1fdc66538ebf0486d4ed49f454287da226bd90ef2b54ad",
@@ -3316,7 +3480,28 @@
       "exports": [
         "prepareOffer"
       ],
-      "links": {}
+      "links": {
+        "prepareOffer": {
+          "callerCandidates": [
+            {
+              "path": "lib/qbe-store.cjs",
+              "line": 205
+            }
+          ],
+          "testCandidates": [
+            {
+              "path": "tests/qbe-product-evidence-bindings.test.cjs",
+              "line": 70,
+              "name": "QBE-031 offer drafts localize Greek English and Italian"
+            },
+            {
+              "path": "tests/qbe-product-evidence-bindings.test.cjs",
+              "line": 77,
+              "name": "QBE-032 offer drafts reject excess scope and cannot authorize sending"
+            }
+          ]
+        }
+      }
     },
     "lib/qbe-onboarding.cjs": {
       "sha256": "b6a518f759529c2d7164fb322694c41608d9d5b9996ef9e9c01f459865bdad9b",
@@ -3356,11 +3541,29 @@
         "verifyFixtureEvent"
       ],
       "links": {
+        "advanceOrder": {
+          "callerCandidates": [
+            {
+              "path": "lib/qbe-store.cjs",
+              "line": 205
+            }
+          ],
+          "testCandidates": []
+        },
         "fixturePayment": {
           "callerCandidates": [
             {
               "path": "lib/qbe-execution-plan.mjs",
               "line": 9
+            }
+          ],
+          "testCandidates": []
+        },
+        "verifyFixtureEvent": {
+          "callerCandidates": [
+            {
+              "path": "lib/qbe-store.cjs",
+              "line": 205
             }
           ],
           "testCandidates": []
@@ -4226,6 +4429,11 @@
               "name": "failed v19 upgrade rolls back DDL, version and evidence cleanup before retry"
             },
             {
+              "path": "tests/qbe-product-evidence-bindings.test.cjs",
+              "line": 52,
+              "name": "QBE-024 withdrawal denies contact across restart and preserves tenant isolation"
+            },
+            {
               "path": "tests/qbe-work-time.test.cjs",
               "line": 79,
               "name": "SQLite persists transitions and prevents event updates or deletes"
@@ -4246,6 +4454,11 @@
               "name": "a killed process leaves an active session that can only be abandoned or closed with a comparable clock"
             },
             {
+              "path": "tests/signed-fixture-staging-browser.test.mjs",
+              "line": 31,
+              "name": "attested local delivery binds oracle and output bytes through independent review"
+            },
+            {
               "path": "tests/sqlite-recovery.test.mjs",
               "line": 14,
               "name": "instance backup and migrated restore verify hash and exact tenant set without overwriting"
@@ -4263,6 +4476,24 @@
         "withMachineTime"
       ],
       "links": {
+        "createWorkTime": {
+          "callerCandidates": [
+            {
+              "path": "lib/qbe-store.cjs",
+              "line": 63
+            }
+          ],
+          "testCandidates": []
+        },
+        "installWorkTimeSchema": {
+          "callerCandidates": [
+            {
+              "path": "lib/qbe-store.cjs",
+              "line": 47
+            }
+          ],
+          "testCandidates": []
+        },
         "withMachineTime": {
           "callerCandidates": [
             {
@@ -4758,7 +4989,7 @@
       "links": {}
     },
     "scripts/qa-wsl-evidence.mjs": {
-      "sha256": "398c80778920992b356f8cdf94e5b4195b1dfea51559f0450ab2860d80f3704c",
+      "sha256": "f4848bdc875f2830419a85214abba100a0d1c0af3fc0091bfa38530cff199be2",
       "exports": [
         "classifyBrowserFailure",
         "collectWslEvidence",
@@ -4911,7 +5142,12 @@
       "links": {}
     },
     "scripts/verify_scoped_gates.py": {
-      "sha256": "cc556d73bddbceb4e8a0e9c13b00623a824ef341b5c5a0927031ab9d2e163990",
+      "sha256": "5f6a4c90d0e3d18f25d0afedd59824ad5fc7e787c35ec8f1e466e233f04b8dbe",
+      "exports": [],
+      "links": {}
+    },
+    "tests/client-artifact-private-values.test.mjs": {
+      "sha256": "f47e93720fc6d9912856932d072ed7cae63d09b1916ccd5df3645eeacbe378d0",
       "exports": [],
       "links": {}
     },
@@ -4942,6 +5178,11 @@
     },
     "tests/competitive-private-boundary.test.mjs": {
       "sha256": "6b19c6e31f8b8372128d2bf3430718b2939cf2ccd6d84baf1e9d1ebcdeff6bfa",
+      "exports": [],
+      "links": {}
+    },
+    "tests/control-panel-privacy.test.mjs": {
+      "sha256": "672b60e52a14425953404a1936e36ff750963337a48d3b346287b1af76513e2a",
       "exports": [],
       "links": {}
     },
@@ -5198,6 +5439,13 @@
       ],
       "links": {}
     },
+    "tests/implementation-trace.test.mjs": {
+      "sha256": "3bf9649c711f6b7658b27d9887a14c4ae1e14dfb733bec9b43254ed7509b78e3",
+      "exports": [
+        "run"
+      ],
+      "links": {}
+    },
     "tests/intake-client-scope.test.mjs": {
       "sha256": "7703867e3eba636782cf6bbfcca446485771725d3eb581ebc046b5c2329d2e36",
       "exports": [],
@@ -5432,7 +5680,7 @@
       "links": {}
     },
     "tests/qa-wsl-evidence.test.mjs": {
-      "sha256": "4afaa3652b14555fa7ba06298137cdb379c8fca232227486f05fc2235d418602",
+      "sha256": "e1e736a4cd6dba8264ec6d3c192422975404a19532edac2950de3a013e403d48",
       "exports": [],
       "links": {}
     },
@@ -5511,6 +5759,11 @@
       "exports": [],
       "links": {}
     },
+    "tests/qbe-product-evidence-bindings.test.cjs": {
+      "sha256": "3fa359929d707b122a1478a3e86b2e138cfbe43d45c224fec12adc5dd541dd01",
+      "exports": [],
+      "links": {}
+    },
     "tests/qbe-recovery-drill.test.mjs": {
       "sha256": "6a0f33672f00cd27c7bfab41fd3e0b4d63cc1aac03241276de1da81eff09b462",
       "exports": [],
@@ -5543,6 +5796,21 @@
     },
     "tests/signed-fixture-capture.test.mjs": {
       "sha256": "8234783d35b845bb02e69303583ff2ebb80d8124f697ac6808e9f00e94b3c100",
+      "exports": [],
+      "links": {}
+    },
+    "tests/signed-fixture-package-integration.test.cjs": {
+      "sha256": "01cd7709886ad8f2fd65257ca14a5953597701939bbada5201f64b6a6c4b242e",
+      "exports": [],
+      "links": {}
+    },
+    "tests/signed-fixture-staging-browser.test.mjs": {
+      "sha256": "56963191f0a2944551ed3753f47439f9dffe35bf94b599d32e3a371e236a7530",
+      "exports": [],
+      "links": {}
+    },
+    "tests/signed-package-attestation.test.cjs": {
+      "sha256": "e079cb1448380fff62a4d59169fc4bc4a234bca88c46e7872dc88b61f2e6a78a",
       "exports": [],
       "links": {}
     },
@@ -11069,7 +11337,7 @@
         ]
       },
       "reviewReason": "Reuse canonicalization, platform inference and freshness checks. Unknown and duplicate observations must stay explicit.",
-      "remaining": "No direct named test call was found in the inspected sources. AC2: Satisfy the original design acceptance: Schema validation, replay and failure-path test; no external side effects"
+      "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Schema validation, replay and failure-path test; no external side effects"
     },
     {
       "id": "QBE-011",
@@ -11104,7 +11372,7 @@
         ]
       },
       "reviewReason": "Reuse canonicalization, platform inference and freshness checks. Unknown and duplicate observations must stay explicit.",
-      "remaining": "No direct named test call was found in the inspected sources. AC2: Satisfy the original design acceptance: Operator review of measured output and documented blocked cases"
+      "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Operator review of measured output and documented blocked cases"
     },
     {
       "id": "QBE-014",
@@ -11202,7 +11470,7 @@
         ]
       },
       "reviewReason": "Reuse canonicalization, platform inference and freshness checks. Unknown and duplicate observations must stay explicit.",
-      "remaining": "No direct named test call was found in the inspected sources. AC2: Satisfy the original design acceptance: Positive fixture plus deliberately failing negative fixture; evidence recorded"
+      "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Positive fixture plus deliberately failing negative fixture; evidence recorded"
     },
     {
       "id": "QBE-012",
@@ -11237,7 +11505,7 @@
         ]
       },
       "reviewReason": "Reuse canonicalization, platform inference and freshness checks. Unknown and duplicate observations must stay explicit.",
-      "remaining": "No direct named test call was found in the inspected sources. AC2: Satisfy the original design acceptance: Positive fixture plus deliberately failing negative fixture; evidence recorded"
+      "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Positive fixture plus deliberately failing negative fixture; evidence recorded"
     },
     {
       "id": "QBE-013",
@@ -11271,7 +11539,7 @@
         ]
       },
       "reviewReason": "An offline benchmark needs 100 independently labelled examples among 1000 domains. Labels remain unverified.",
-      "remaining": "No direct named test call was found in the inspected sources. AC2: Satisfy the original design acceptance: Schema validation, replay and failure-path test; no external side effects"
+      "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Schema validation, replay and failure-path test; no external side effects"
     },
     {
       "id": "QBE-015",
@@ -11446,7 +11714,7 @@
         ]
       },
       "reviewReason": "Evidence sanitization, duplicate verification and lead scoring need positive and negative fixtures with provenance.",
-      "remaining": "A direct test candidate exists. A matching product caller remains unverified. AC2: Satisfy the original design acceptance: Operator review of measured output and documented blocked cases"
+      "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Operator review of measured output and documented blocked cases"
     },
     {
       "id": "QBE-020",
@@ -11481,7 +11749,7 @@
         ]
       },
       "reviewReason": "Evidence sanitization, duplicate verification and lead scoring need positive and negative fixtures with provenance.",
-      "remaining": "A direct test candidate exists. A matching product caller remains unverified. AC2: Satisfy the original design acceptance: Positive fixture plus deliberately failing negative fixture; evidence recorded"
+      "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Positive fixture plus deliberately failing negative fixture; evidence recorded"
     },
     {
       "id": "QBE-021",
@@ -11516,7 +11784,7 @@
         ]
       },
       "reviewReason": "Evidence sanitization, duplicate verification and lead scoring need positive and negative fixtures with provenance.",
-      "remaining": "A direct test candidate exists. A matching product caller remains unverified. AC2: Satisfy the original design acceptance: Schema validation, replay and failure-path test; no external side effects"
+      "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Schema validation, replay and failure-path test; no external side effects"
     },
     {
       "id": "QBE-025",
@@ -11886,7 +12154,7 @@
         ]
       },
       "reviewReason": "Localized drafts remain unsent. Eligibility and approval must be checked before any future external action.",
-      "remaining": "No direct named test call was found in the inspected sources. AC2: Satisfy the original design acceptance: Schema validation, replay and failure-path test; no external side effects"
+      "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Schema validation, replay and failure-path test; no external side effects"
     },
     {
       "id": "QBE-032",
@@ -11920,7 +12188,7 @@
         ]
       },
       "reviewReason": "Localized drafts remain unsent. Eligibility and approval must be checked before any future external action.",
-      "remaining": "No direct named test call was found in the inspected sources. AC2: Satisfy the original design acceptance: Operator review of measured output and documented blocked cases"
+      "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Operator review of measured output and documented blocked cases"
     },
     {
       "id": "QBE-033",
@@ -12193,7 +12461,7 @@
         ]
       },
       "reviewReason": "Retention and referral requests require permission and suppression checks. External sending remains disabled.",
-      "remaining": "No direct named test call was found in the inspected sources. AC2: Satisfy the original design acceptance: Operator review of measured output and documented blocked cases"
+      "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Operator review of measured output and documented blocked cases"
     },
     {
       "id": "QBE-067",

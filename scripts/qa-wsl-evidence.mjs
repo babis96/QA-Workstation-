@@ -126,6 +126,22 @@ export function signWslObservation(observation,signerId,keyBytes,issuedAt=Date.n
  if(observation?.schema!=='qa-runtime-observation-v1'||observation.scope!=='actual-wsl'||
   observation.status!=='WSL_OBSERVED'||observation.wslKernelDetected!==true||
   observation.source?.clean!==true||observation.checkpointCertification!=='NOT_PERFORMED'||
+  !/^[a-f0-9]{40}$/.test(observation.source?.commit)||!/^[a-f0-9]{40}$/.test(observation.source?.tree)||
+  !/^[a-f0-9]{64}$/.test(observation.source?.lockSha256)||
+  !Array.isArray(observation.issues)||observation.issues.length!==0||
+  observation.checks?.cleanShell?.status!=='PASS'||observation.checks.cleanShell.repeated!==true||
+  !/^24\.\d+\.\d+$/.test(observation.checks.cleanShell.version)||
+  observation.checks?.runtime?.status!=='PASS'||observation.checks.runtime.node!==observation.checks.cleanShell.version||
+  observation.checks.runtime.notoSans!==true||!Array.isArray(observation.checks.runtime.issues)||
+  observation.checks.runtime.issues.length!==0||!Number.isInteger(observation.checks.runtime.lock?.version)||
+  !observation.checks.runtime.lock?.playwright||observation.checks.runtime.playwrightVersion!==observation.checks.runtime.lock.playwright||
+  !['pdfinfo','pdftotext','pdftoppm','pdffonts','pdfimages'].every(n=>
+   observation.checks.runtime.pdfTools?.[n]?.present===true&&typeof observation.checks.runtime.pdfTools[n].version==='string'&&
+   observation.checks.runtime.pdfTools[n].version.length>0)||
+  !['chromium','firefox','webkit'].every(n=>observation.checks?.browsers?.[n]==='PASS')||
+  !['cleanShellRepeated','onlineBackupDuringWrite','writerKilled','restartRolledBackUncommitted',
+   'trustedHashRequired','tenantSetRequired','restoreWithoutOverwrite','restoredTenantIsolation']
+   .every(n=>observation.checks?.recovery?.checks?.[n]===true)||
   observation.checks?.recovery?.status!=='PASS'||
   !/^[a-f0-9]{64}$/.test(observation.checks.recovery.backupSha256)||
   observation.checks.recovery.backupSha256!==observation.checks.recovery.restoredSha256||

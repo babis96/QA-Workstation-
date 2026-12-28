@@ -252,6 +252,28 @@
         "trusted signatures cannot turn opaque or modified source bytes into DNS proof",
         "verifier CLI creates private challenges without exposing keys or overwriting files"
       ]
+    },
+    {
+      "file": "tests/qbe-product-evidence-bindings.test.cjs",
+      "requiredNames": [
+        "QBE-009 archive and directory imports deduplicate normalized domains",
+        "QBE-011 archive locale hints preserve unknown and unverified states",
+        "QBE-012 archive freshness keeps store status unknown and rejects invalid dates",
+        "QBE-013 offline benchmark labels one hundred of one thousand domains",
+        "QBE-020 finding clusters preserve evidence and isolate scopes",
+        "QBE-024 withdrawal denies contact across restart and preserves tenant isolation",
+        "QBE-030 lead lifecycle rejects skipped and outreach transitions",
+        "QBE-031 offer drafts localize Greek English and Italian",
+        "QBE-032 offer drafts reject excess scope and cannot authorize sending"
+      ]
+    },
+    {
+      "file": "tests/qa-wsl-evidence.test.mjs",
+      "requiredNames": [
+        "browser failure categories omit raw paths and distinguish missing dependencies",
+        "real local CLI exercises clean shells and interrupted SQLite recovery",
+        "registered WSL signatures verify independently and reject altered or stale synthetic evidence"
+      ]
     }
   ]
 }

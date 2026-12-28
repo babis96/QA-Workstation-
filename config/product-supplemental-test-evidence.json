@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "scope": "Local scoped tests only. Original acceptance remains open.",
+  "rows": [
+    {
+      "id": "QBE-009",
+      "deliverable": "Canonical domain deduplication and redirect normalization",
+      "artifact": "lib/qbe-domain-intelligence.cjs",
+      "symbol": "deduplicateDomains",
+      "caller": {
+        "path": "lib/qbe-http-archive.cjs",
+        "line": 6
+      },
+      "test": {
+        "path": "tests/qbe-product-evidence-bindings.test.cjs",
+        "line": 20,
+        "name": "QBE-009 archive and directory imports deduplicate normalized domains"
+      },
+      "scope": "Canonical local archive and directory deduplication"
+    },
+    {
+      "id": "QBE-011",
+      "deliverable": "Country and language inference with unknown state",
+      "artifact": "lib/qbe-discovery-quality.cjs",
+      "symbol": "archiveCandidate",
+      "caller": {
+        "path": "lib/qbe-store.cjs",
+        "line": 205
+      },
+      "test": {
+        "path": "tests/qbe-product-evidence-bindings.test.cjs",
+        "line": 27,
+        "name": "QBE-011 archive locale hints preserve unknown and unverified states"
+      },
+      "scope": "Offline country and language hints, with unknown states retained"
+    },
+    {
+      "id": "QBE-012",
+      "deliverable": "Domain freshness, closed-store and duplicate rejection",
+      "artifact": "lib/qbe-discovery-quality.cjs",
+      "symbol": "archiveCandidate",
+      "caller": {
+        "path": "lib/qbe-store.cjs",
+        "line": 205
+      },
+      "test": {
+        "path": "tests/qbe-product-evidence-bindings.test.cjs",
+        "line": 33,
+        "name": "QBE-012 archive freshness keeps store status unknown and rejects invalid dates"
+      },
+      "scope": "Archive freshness only, with no live store verification"
+    },
+    {
+      "id": "QBE-013",
+      "deliverable": "Offline benchmark of 1000 domains with 100 manually labelled examples",
+      "artifact": "lib/qbe-discovery-quality.cjs",
+      "symbol": "archiveCandidate",
+      "caller": {
+        "path": "lib/qbe-store.cjs",
+        "line": 205
+      },
+      "test": {
+        "path": "tests/qbe-product-evidence-bindings.test.cjs",
+        "line": 40,
+        "name": "QBE-013 offline benchmark labels one hundred of one thousand domains"
+      },
+      "scope": "Synthetic local benchmark with 100 labelled country hints"
+    },
+    {
+      "id": "QBE-020",
+      "deliverable": "False-positive verification and duplicate finding clustering",
+      "artifact": "lib/qbe-finding-clusters.cjs",
+      "symbol": "clusterFindings",
+      "caller": {
+        "path": "lib/qbe-fixture-evidence.cjs",
+        "line": 13
+      },
+      "test": {
+        "path": "tests/qbe-product-evidence-bindings.test.cjs",
+        "line": 46,
+        "name": "QBE-020 finding clusters preserve evidence and isolate scopes"
+      },
+      "scope": "Local finding grouping and evidence preservation"
+    },
+    {
+      "id": "QBE-024",
+      "deliverable": "Suppression list and withdrawal propagation",
+      "artifact": "lib/qbe-lead-policy.cjs",
+      "symbol": "contactEligibility",
+      "caller": {
+        "path": "lib/qbe-store.cjs",
+        "line": 205
+      },
+      "test": {
+        "path": "tests/qbe-product-evidence-bindings.test.cjs",
+        "line": 54,
+        "name": "QBE-024 withdrawal denies contact across restart and preserves tenant isolation"
+      },
+      "scope": "Persistent local suppression and default-deny eligibility"
+    },
+    {
+      "id": "QBE-030",
+      "deliverable": "Lead lifecycle and source provenance",
+      "artifact": "lib/qbe-lead-lifecycle.cjs",
+      "symbol": "transitionLead",
+      "caller": {
+        "path": "lib/qbe-store.cjs",
+        "line": 205
+      },
+      "test": {
+        "path": "tests/qbe-product-evidence-bindings.test.cjs",
+        "line": 63,
+        "name": "QBE-030 lead lifecycle rejects skipped and outreach transitions"
+      },
+      "scope": "Local lead state transition validation"
+    },
+    {
+      "id": "QBE-031",
+      "deliverable": "Offer templates localized to Greek, English and Italian",
+      "artifact": "lib/qbe-offer-draft.cjs",
+      "symbol": "prepareOffer",
+      "caller": {
+        "path": "lib/qbe-store.cjs",
+        "line": 205
+      },
+      "test": {
+        "path": "tests/qbe-product-evidence-bindings.test.cjs",
+        "line": 70,
+        "name": "QBE-031 offer drafts localize Greek English and Italian"
+      },
+      "scope": "Local nonbinding offer drafts in three languages"
+    },
+    {
+      "id": "QBE-032",
+      "deliverable": "Evidence-linked draft only; no automatic sending until eligibility and approval",
+      "artifact": "lib/qbe-offer-draft.cjs",
+      "symbol": "prepareOffer",
+      "caller": {
+        "path": "lib/qbe-store.cjs",
+        "line": 205
+      },
+      "test": {
+        "path": "tests/qbe-product-evidence-bindings.test.cjs",
+        "line": 77,
+        "name": "QBE-032 offer drafts reject excess scope and cannot authorize sending"
+      },
+      "scope": "Local offer scope validation and disabled sending"
+    }
+  ]
+}

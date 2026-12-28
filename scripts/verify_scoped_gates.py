@@ -11,6 +11,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts.independent_product_audit import SUITE, verify_tap
+from lib.executed_test_evidence import audit_supplemental_bindings
 
 
 def sha(data):
@@ -51,8 +52,10 @@ def main():
         reports.append({"file": name, "names": names, "sourceSha256": sha((ROOT / name).read_bytes()),
                         "tapSha256": sha(result.stdout), "stderrSha256": sha(result.stderr)})
         print("SCOPED_SUITE", name, len(names), flush=True)
+    bindings = audit_supplemental_bindings(ROOT, manifest, reports)
+    bindings["mappingSha256"] = sha((ROOT / "config/product-supplemental-test-evidence.json").read_bytes())
     receipt = {"version": 1, "commit": commit, "worktreeClean": clean,
-               "manifestSha256": sha(raw), "reports": reports}
+               "manifestSha256": sha(raw), "reports": reports, "supplementalBindings": bindings}
     print("SCOPED_REPORT", json.dumps(receipt, sort_keys=True), flush=True)
     print("SCOPED_RECEIPT", sha(json.dumps(receipt, sort_keys=True).encode()),
           "suites", len(reports), "tests", sum(len(r["names"]) for r in reports), flush=True)
