@@ -51,3 +51,10 @@ Provision the public keys and tenant roles independently of the signed
 requests. A private registry protects against accidental exposure and writes
 by other accounts. It does not establish a reviewer's identity without
 independent enrollment. No review key is supplied by the request itself.
+
+Adapter promotion also requires a private benchmark file. The bounded private
+reader rejects public permissions, hard links and changes during the read.
+The registry database must reside in an owned private directory and be a
+private regular file. Review requires one matching reviewer and a canonical
+Ed25519 signature. These checks do not establish that the benchmark was
+independently performed.

@@ -67,6 +67,7 @@ run_check trace node scripts/audit-implementation-trace.mjs --check
 run_check python-regression python3 -m unittest discover -s tests/python -p 'test_*.py'
 run_check scoped-regression python3 scripts/verify_scoped_gates.py
 run_check retest-lifecycle node scripts/check-retests.mjs
+run_check adapter-private-files node --test tests/qbe-adapter-private-files.test.cjs
 
 # These hashes are calculated locally for diagnostics only. They are not
 # independently approved integration pins or a release authorization.
