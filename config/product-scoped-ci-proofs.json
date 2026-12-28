@@ -1,15 +1,15 @@
 {
   "version": 1,
   "ci": {
-    "runId": 52187065485,
-    "sourceCommit": "05cbf82526ee56cfe3d2358f2b38c0d1b406e0b8",
-    "sourceTree": "c705babe545ae50a64b3e1e98acf2511f1ea35c9",
-    "primaryReceipt": "1e0061b4cb81319bb4882e12519a6d067c91c2f17abd00053f9f234ddc007783",
-    "independentReceipt": "0c4e0aea559685f3d4ccc50d655da49c8c5cb434c305a923b251ca450be4eb6f",
+    "runId": 52215072294,
+    "sourceCommit": "8f765ff2e72b45a8a11ac2e32115c8b938d7c692",
+    "sourceTree": "73e58fdf96c2a0a9656e9fed817fb95c6616605f",
+    "primaryReceipt": "4833b346769543fbe4147cf03b0ea5913885080010e3a4ace9a818c6884d6ff8",
+    "independentReceipt": "5463bf8dd5a09eaea7fc5dafc228f36f5938e64d8496eb10533c0ef4bbbff4b3",
     "manifestSha256": "5a447511f3de0fb1a427eda8fc7d940769c6bd6e2c66ffd40674e50404538584",
-    "scopedPrimaryReceipt": "b81e05900a310738b6462c3500dcadb84d7cdc2f34338c2411ea137a626e6e33",
-    "scopedIndependentReceipt": "c868b83e21c3b4597e54d7800761e82a5bc490ba8e504268891f658cb14c41dc",
-    "scopedManifestSha256": "1d381fcb772ab7e40899efb2216802562351dcbedb7a0f6bd53595df89b47284"
+    "scopedPrimaryReceipt": "d278ba77c247caf7f9146d8fa2fc159cd9e7f41758c7f4dfedb4b9ff5ad52a08",
+    "scopedIndependentReceipt": "3af210a6e8c249593e2b5d2573f16eabc941b04e7a72e9956fdd3a9f2229315b",
+    "scopedManifestSha256": "aa7637bab7eb775d980d854dd168395cc0b57469e87ea3d7c94caac13b9d403b"
   },
   "sourceFiles": {
     "config/legacy-output-review.json": "e9d6b4cce2ca1e19755090b752438387aadb91a4b9094c4720cc75c3c183f663",
@@ -75,7 +75,7 @@
     "lib/qbe-local-policy.cjs": "2af127bfe7deb6d5fbd6670e167346c8b640173a9f031454cffb29239847b4f8",
     "lib/qbe-private-evidence.cjs": "b4c9a9714c8a1d084345835bf3774cedddb7fe337771fe5816981dc2865bfbca",
     "lib/qbe-product-contract.cjs": "582526ee9c984ce21485951c82b455c51d56cf7db36400abce6137e87892b249",
-    "lib/qbe-reserved-runner.mjs": "d34ea9183ffc0d9898e3c7bfae56f6eaea1b8df02b3cb69869028991e02459d8",
+    "lib/qbe-reserved-runner.mjs": "003845fe4d40a9a008f990b444b82720fb66c7bc206016c432ca06088311b7c7",
     "lib/qbe-sqlite-recovery.cjs": "c77f293e0e2c34f28102490982fa4c82ff79f333fd6217f0150cb07ad53de220",
     "lib/qbe-store.cjs": "4a6fa7be5051f64fa371fed1af1b9ef3e0a2dbc87087439e4bde4472bcd9f32f",
     "lib/qbe-work-time.cjs": "073f692425c25afbb750c56a4f3fd9b117a466579ace0ba75ce5ce3344980e6a",
@@ -212,11 +212,17 @@
     "tests/woocommerce-store-readonly.test.mjs": "783f96f0d2829f368141c1397aed5632cf338161cae15270af926f6e0cc8f34d",
     "triage.mjs": "14794e32e17cb3376a71e2fe8f5e0eb2ef49985ac9f2ea92729e4e0a68f9dedb",
     "ui/fixture-live.html": "bd0acf12e470ba96042b264bf66d48ad6e9a3e6d2ae52f416b8022faf7d67b91",
-    "ui/fixture-live.js": "97c4095fc9b205a91a0d6901aba95465d7f57c5c3fa8791dc45b2a5c93d679cf"
+    "ui/fixture-live.js": "97c4095fc9b205a91a0d6901aba95465d7f57c5c3fa8791dc45b2a5c93d679cf",
+    "lib/qbe-host-stop.cjs": "d25676645eddbf2f465499a8fa2f6ac905f813f53a2a3d58cb04fb7e7d969ead",
+    "scripts/qbe-host-stop.mjs": "bcc05c98e3726c336928a744949304b30ed6c5743e22eea210c9778e83f7e93e",
+    "tests/qbe-host-stop-browser.test.mjs": "305d7bdd30d8ff545f0db66024ee9336670896c9e1ef5b10e6bb05d21ea9e3b7",
+    "tests/qbe-host-stop.test.mjs": "ab7b1f24e597c554846cf705b390998abb5bd51e5fc2b24bab3e0e4d321cbb01",
+    "tests/qbe-http-stop.test.mjs": "ac87ed7b9ee417c608763342b4ca1e88ec65e4f8aa3379a8f138b0f0f30f3d4f",
+    "tests/qbe-multiprocess-stop.test.mjs": "5b7868277bda8ee9641a971a346e2b914d5810dad3d1cd13c2097456747e1298"
   },
   "proofs": {
     "FIX-003-05": {
-      "evidence": "certifications/PRODUCT-INCREMENT-112.md",
+      "evidence": "certifications/PRODUCT-INCREMENT-133.md",
       "tests": [
         {
           "path": "tests/fixture-selector-preflight.test.mjs",
@@ -226,7 +232,7 @@
       "scope": "Actual Chromium selector preflight accepts a unique selector and rejects ambiguous activation."
     },
     "FIX-003-06": {
-      "evidence": "certifications/PRODUCT-INCREMENT-112.md",
+      "evidence": "certifications/PRODUCT-INCREMENT-133.md",
       "tests": [
         {
           "path": "tests/fixture-rule-confirmation.test.mjs",
@@ -236,7 +242,7 @@
       "scope": "Versioned fixture business rules require individual matching confirmations."
     },
     "FIX-003-07": {
-      "evidence": "certifications/PRODUCT-INCREMENT-112.md",
+      "evidence": "certifications/PRODUCT-INCREMENT-133.md",
       "tests": [
         {
           "path": "tests/fixture-policy-binding.test.mjs",
@@ -246,7 +252,7 @@
       "scope": "Fixture order binds database path, target, scope and exact reservation policy."
     },
     "FIX-003-09": {
-      "evidence": "certifications/PRODUCT-INCREMENT-112.md",
+      "evidence": "certifications/PRODUCT-INCREMENT-133.md",
       "tests": [
         {
           "path": "tests/fixture-selector-preflight.test.mjs",
@@ -264,7 +270,7 @@
       "scope": "Fixture activation requires preflight and resolved exceptions and has one concurrent winner."
     },
     "FIX-003-01": {
-      "evidence": "certifications/PRODUCT-INCREMENT-112.md",
+      "evidence": "certifications/PRODUCT-INCREMENT-133.md",
       "tests": [
         {
           "path": "tests/qbe-order-scope.test.mjs",
@@ -282,7 +288,7 @@
       "scope": "The local fixture intake form binds the accepted quantities and quote to the order. The browser flow rejects mismatched assignments. External adapters are outside this scope."
     },
     "FIX-003-08": {
-      "evidence": "certifications/PRODUCT-INCREMENT-112.md",
+      "evidence": "certifications/PRODUCT-INCREMENT-133.md",
       "tests": [
         {
           "path": "tests/qbe-cli-preflight-stop.test.mjs",
@@ -292,7 +298,7 @@
       "scope": "The local direct fixture CLI refuses open review and missing execution grants before any network request."
     },
     "FIX-002-04": {
-      "evidence": "certifications/PRODUCT-INCREMENT-112.md",
+      "evidence": "certifications/PRODUCT-INCREMENT-133.md",
       "tests": [
         {
           "path": "tests/client-artifact-private-values.test.mjs",
@@ -330,7 +336,7 @@
       "scope": "Local client artifact text and structured values reject distinct private header, cookie, storage, personal-data and encoded URL canaries. Unknown client summary fields are rejected before private export. Arbitrary image pixels are outside this scope."
     },
     "FIX-005-02": {
-      "evidence": "certifications/PRODUCT-INCREMENT-112.md",
+      "evidence": "certifications/PRODUCT-INCREMENT-133.md",
       "tests": [
         {
           "path": "tests/fixture-resource-grants.test.mjs",
@@ -356,7 +362,7 @@
       "scope": "The local fixture, staging and production policy namespaces are explicitly separated. Only numeric loopback fixture targets receive admission. External runners remain disabled pending separately authorized adapters."
     },
     "FIX-007-29": {
-      "evidence": "certifications/PRODUCT-INCREMENT-112.md",
+      "evidence": "certifications/PRODUCT-INCREMENT-133.md",
       "tests": [
         {
           "path": "tests/fixture-live-progress.test.mjs",
@@ -386,10 +392,350 @@
       "scope": "The local live screen records progress, blockers and confirmed failures, rejects stale polling after stop or recovery, and supports a separately approved restart. The CLI and screen share the persisted snapshot. Uncertain actions are never resumed in place."
     }
   },
-  "pendingRetest": {
-    "evidence": "certifications/PRODUCT-INCREMENT-126.md",
-    "sourceChanges": {
-      "lib/qbe-reserved-runner.mjs": "003845fe4d40a9a008f990b444b82720fb66c7bc206016c432ca06088311b7c7"
+  "outputProof": {
+    "checkpoint": "FIX-007-04",
+    "evidence": "certifications/PRODUCT-INCREMENT-133.md",
+    "primaryReceipt": "44125cd3e8a06bf568be7c47656a878dad5cfa61fafe74d1bef5c0c84780b995",
+    "independentReceipt": "44125cd3e8a06bf568be7c47656a878dad5cfa61fafe74d1bef5c0c84780b995",
+    "report": {
+      "version": 3,
+      "scope": "named-test entrypoint and function execution only; no external output approval",
+      "namedTests": 74,
+      "counts": {
+        "entry-executed": 47,
+        "function-called": 35,
+        "unobserved": 0
+      },
+      "rows": [
+        {
+          "id": "OUT-001",
+          "status": "entry-executed"
+        },
+        {
+          "id": "OUT-002",
+          "status": "function-called"
+        },
+        {
+          "id": "OUT-003",
+          "status": "function-called"
+        },
+        {
+          "id": "OUT-004",
+          "status": "function-called"
+        },
+        {
+          "id": "OUT-005",
+          "status": "function-called"
+        },
+        {
+          "id": "OUT-006",
+          "status": "function-called"
+        },
+        {
+          "id": "OUT-007",
+          "status": "function-called"
+        },
+        {
+          "id": "OUT-008",
+          "status": "function-called"
+        },
+        {
+          "id": "OUT-009",
+          "status": "function-called"
+        },
+        {
+          "id": "OUT-010",
+          "status": "function-called"
+        },
+        {
+          "id": "OUT-011",
+          "status": "function-called"
+        },
+        {
+          "id": "OUT-012",
+          "status": "function-called"
+        },
+        {
+          "id": "OUT-013",
+          "status": "entry-executed"
+        },
+        {
+          "id": "OUT-014",
+          "status": "entry-executed"
+        },
+        {
+          "id": "OUT-015",
+          "status": "entry-executed"
+        },
+        {
+          "id": "OUT-016",
+          "status": "entry-executed"
+        },
+        {
+          "id": "OUT-017",
+          "status": "entry-executed"
+        },
+        {
+          "id": "OUT-018",
+          "status": "entry-executed"
+        },
+        {
+          "id": "OUT-019",
+          "status": "entry-executed"
+        },
+        {
+          "id": "OUT-020",
+          "status": "entry-executed"
+        },
+        {
+          "id": "OUT-021",
+          "status": "entry-executed"
+        },
+        {
+          "id": "OUT-022",
+          "status": "entry-executed"
+        },
+        {
+          "id": "OUT-023",
+          "status": "entry-executed"
+        },
+        {
+          "id": "OUT-024",
+          "status": "entry-executed"
+        },
+        {
+          "id": "OUT-025",
+          "status": "entry-executed"
+        },
+        {
+          "id": "OUT-026",
+          "status": "entry-executed"
+        },
+        {
+          "id": "OUT-027",
+          "status": "entry-executed"
+        },
+        {
+          "id": "OUT-028",
+          "status": "function-called"
+        },
+        {
+          "id": "OUT-029",
+          "status": "entry-executed"
+        },
+        {
+          "id": "OUT-030",
+          "status": "entry-executed"
+        },
+        {
+          "id": "OUT-031",
+          "status": "entry-executed"
+        },
+        {
+          "id": "OUT-032",
+          "status": "entry-executed"
+        },
+        {
+          "id": "OUT-033",
+          "status": "entry-executed"
+        },
+        {
+          "id": "OUT-034",
+          "status": "entry-executed"
+        },
+        {
+          "id": "OUT-035",
+          "status": "entry-executed"
+        },
+        {
+          "id": "OUT-036",
+          "status": "entry-executed"
+        },
+        {
+          "id": "OUT-037",
+          "status": "entry-executed"
+        },
+        {
+          "id": "OUT-038",
+          "status": "entry-executed"
+        },
+        {
+          "id": "OUT-039",
+          "status": "entry-executed"
+        },
+        {
+          "id": "OUT-040",
+          "status": "function-called"
+        },
+        {
+          "id": "OUT-041",
+          "status": "entry-executed"
+        },
+        {
+          "id": "OUT-042",
+          "status": "function-called"
+        },
+        {
+          "id": "OUT-043",
+          "status": "entry-executed"
+        },
+        {
+          "id": "OUT-044",
+          "status": "entry-executed"
+        },
+        {
+          "id": "OUT-045",
+          "status": "entry-executed"
+        },
+        {
+          "id": "OUT-046",
+          "status": "function-called"
+        },
+        {
+          "id": "OUT-047",
+          "status": "entry-executed"
+        },
+        {
+          "id": "OUT-048",
+          "status": "entry-executed"
+        },
+        {
+          "id": "OUT-049",
+          "status": "entry-executed"
+        },
+        {
+          "id": "OUT-050",
+          "status": "function-called"
+        },
+        {
+          "id": "OUT-051",
+          "status": "entry-executed"
+        },
+        {
+          "id": "OUT-052",
+          "status": "entry-executed"
+        },
+        {
+          "id": "OUT-053",
+          "status": "function-called"
+        },
+        {
+          "id": "OUT-054",
+          "status": "entry-executed"
+        },
+        {
+          "id": "OUT-055",
+          "status": "function-called"
+        },
+        {
+          "id": "OUT-056",
+          "status": "entry-executed"
+        },
+        {
+          "id": "OUT-057",
+          "status": "entry-executed"
+        },
+        {
+          "id": "OUT-058",
+          "status": "entry-executed"
+        },
+        {
+          "id": "OUT-059",
+          "status": "entry-executed"
+        },
+        {
+          "id": "OUT-060",
+          "status": "entry-executed"
+        },
+        {
+          "id": "EXP-001",
+          "status": "function-called"
+        },
+        {
+          "id": "EXP-002",
+          "status": "function-called"
+        },
+        {
+          "id": "EXP-003",
+          "status": "function-called"
+        },
+        {
+          "id": "EXP-004",
+          "status": "function-called"
+        },
+        {
+          "id": "EXP-005",
+          "status": "function-called"
+        },
+        {
+          "id": "EXP-006",
+          "status": "function-called"
+        },
+        {
+          "id": "EXP-007",
+          "status": "function-called"
+        },
+        {
+          "id": "EXP-008",
+          "status": "function-called"
+        },
+        {
+          "id": "EXP-009",
+          "status": "function-called"
+        },
+        {
+          "id": "EXP-010",
+          "status": "function-called"
+        },
+        {
+          "id": "EXP-011",
+          "status": "function-called"
+        },
+        {
+          "id": "EXP-012",
+          "status": "function-called"
+        },
+        {
+          "id": "EXP-013",
+          "status": "entry-executed"
+        },
+        {
+          "id": "EXP-014",
+          "status": "entry-executed"
+        },
+        {
+          "id": "EXP-015",
+          "status": "entry-executed"
+        },
+        {
+          "id": "EXP-016",
+          "status": "function-called"
+        },
+        {
+          "id": "EXP-017",
+          "status": "function-called"
+        },
+        {
+          "id": "EXP-018",
+          "status": "function-called"
+        },
+        {
+          "id": "EXP-019",
+          "status": "function-called"
+        },
+        {
+          "id": "EXP-020",
+          "status": "entry-executed"
+        },
+        {
+          "id": "EXP-021",
+          "status": "function-called"
+        },
+        {
+          "id": "EXP-022",
+          "status": "entry-executed"
+        }
+      ]
     }
   }
 }

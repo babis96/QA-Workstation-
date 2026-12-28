@@ -1,10 +1,19 @@
 # Product completion status
 
-Current engineering register: **55/92 locally verified (59.8%)**, 30 partial and 7 blocked. The counts come from [the checkpoint register](config/product-checkpoints.json). Imported FIX tasks still require separate independent or human verification.
+Current engineering register: **65/92 locally verified (70.7%)**, 20 partial and 7 blocked. The counts come from [the checkpoint register](config/product-checkpoints.json). Imported FIX tasks still require separate independent or human verification.
 
 See [the complete checkpoint register](PRODUCT_CHECKPOINTS.md) for all 92 decisions and 53 phase packages. The pinned roadmap is in [docs](docs/QA-Product-Roadmap.md).
 
 The roadmap contains 92 non-overlapping FIX checkpoints across eight groups. The 53 I–U packages, 200 requirements and 121 cases are separate views of the work, not additional completed checkpoints.
+
+Primary and independent CI restored ten scoped fixture decisions at the tested
+commit; see [increment 133](certifications/PRODUCT-INCREMENT-133.md). This
+does not authorize live customer execution or replace operational sign-off.
+
+## Historical snapshots
+
+The tables and sections below retain the status at earlier increments. Use the
+current checkpoint register above for the latest status of each decision.
 
 | Checkpoint | Status | Evidence |
 |---|---|---|
@@ -21,7 +30,7 @@ The roadmap contains 92 non-overlapping FIX checkpoints across eight groups. The
 | FIX-004-05 | VERIFIED | Registered execution feeds the planner through process-local authenticated receipts bound to scope, revision and browser. Missing cases remain blocked; tampered, duplicate and cross-scope receipts are rejected. See tests/ecja-t013.test.mjs. |
 | FIX-004-04 | VERIFIED | T013 local fixture tests verify T42 at EUR24 and missing price across three browsers, reject revoked permission before traffic, and inspect screenshot-bearing HTML and PDF reports. See tests/ecja-t013.test.mjs. |
 
-Additional partial work remains open
+Additional work recorded in an earlier snapshot
 
 | Checkpoint | Implemented scope | Remaining |
 |---|---|---|
