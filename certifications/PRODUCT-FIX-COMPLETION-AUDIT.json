@@ -27,8 +27,8 @@
       },
       "description": "Σύγκρινε branches και παλιές πιστοποιήσεις με την παρούσα έκδοση. Για κάθε αρχικό ID συμπλήρωσε σύμβολο, ενεργό σημείο κλήσης και test.",
       "engineeringStatus": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-134.md",
-      "evidenceSha256": "08814aad65067b28d8274751e12591d3d5cfebe5c00b18fe685cac0fe886fdd0",
+      "evidence": "certifications/PRODUCT-INCREMENT-137.md",
+      "evidenceSha256": "826baf0873913ae585eaa588932e04167d8b9dbb1e3a64a12662220ad72fb6fc",
       "id": "FIX-001-02",
       "operationalStatus": "open",
       "primaryCause": "traceability",
@@ -39,7 +39,7 @@
         "UEA-001",
         "ECJA-021"
       ],
-      "remaining": "At independently tested commit 8f765ff, 94 local bindings covered 91 original IDs; 109 original IDs had no verified binding. Full semantic acceptance, human review and independent confirmation of later source changes remain open.",
+      "remaining": "At independently tested commit bac498b, 100 local bindings cover 97 distinct original IDs; 103 original IDs remain unmapped. Full per-ID semantic acceptance, remaining catalog and active output coverage, and independently authorized review remain open.",
       "reviewDisposition": "ready",
       "verification": "independent"
     },
@@ -71,7 +71,7 @@
       "description": "Δώσε στα 200 IDs του Α τεκμήριο ή ακριβή λόγο εκκρεμότητας. Έλεγξε διπλότυπα και εξαρτήσεις.",
       "engineeringStatus": "VERIFIED",
       "evidence": "config/product-implementation-trace.json",
-      "evidenceSha256": "31a5c029d3f3756a3d49a26e70ccd54c8b87f3f5ef3689212a7a07f37f238bc5",
+      "evidenceSha256": "afd26f2e11eacea81ff5b7fb08edf4001c7f0de0f163b779777d4b4fd5677bcb",
       "id": "FIX-001-04",
       "operationalStatus": "open",
       "primaryCause": null,
@@ -2051,8 +2051,8 @@
       },
       "description": "Επανέλεγξε ανεξάρτητα κάθε αρχικό ID, κάθε γραμμή καταλόγου και κάθε ενεργή έξοδο. Κανένα υποχρεωτικό skip ως επιτυχία.",
       "engineeringStatus": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-134.md",
-      "evidenceSha256": "08814aad65067b28d8274751e12591d3d5cfebe5c00b18fe685cac0fe886fdd0",
+      "evidence": "certifications/PRODUCT-INCREMENT-137.md",
+      "evidenceSha256": "826baf0873913ae585eaa588932e04167d8b9dbb1e3a64a12662220ad72fb6fc",
       "id": "FIX-008-03",
       "operationalStatus": "open",
       "primaryCause": "traceability",
@@ -2062,7 +2062,7 @@
         "RIE-028",
         "ECJA-009"
       ],
-      "remaining": "At independently tested commit 8f765ff, 94 local bindings covered 91 original IDs; 109 original IDs had no verified binding. Full per-ID semantic acceptance, remaining catalog execution, external review and independent confirmation of later source changes remain open.",
+      "remaining": "At independently tested commit bac498b, 100 local bindings cover 97 distinct original IDs; 103 original IDs remain unmapped. Full per-ID semantic acceptance, remaining catalog and active output coverage, and independently authorized review remain open.",
       "reviewDisposition": "ready",
       "verification": "independent"
     },

@@ -17,8 +17,8 @@
       "id": "FIX-001-02",
       "description": "Σύγκρινε branches και παλιές πιστοποιήσεις με την παρούσα έκδοση. Για κάθε αρχικό ID συμπλήρωσε σύμβολο, ενεργό σημείο κλήσης και test.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-134.md",
-      "remaining": "At independently tested commit 8f765ff, 94 local bindings covered 91 original IDs; 109 original IDs had no verified binding. Full semantic acceptance, human review and independent confirmation of later source changes remain open."
+      "evidence": "certifications/PRODUCT-INCREMENT-137.md",
+      "remaining": "At independently tested commit bac498b, 100 local bindings cover 97 distinct original IDs; 103 original IDs remain unmapped. Full per-ID semantic acceptance, remaining catalog and active output coverage, and independently authorized review remain open."
     },
     {
       "id": "FIX-001-03",
@@ -633,8 +633,8 @@
       "id": "FIX-008-03",
       "description": "Επανέλεγξε ανεξάρτητα κάθε αρχικό ID, κάθε γραμμή καταλόγου και κάθε ενεργή έξοδο. Κανένα υποχρεωτικό skip ως επιτυχία.",
       "status": "PARTIAL",
-      "evidence": "certifications/PRODUCT-INCREMENT-134.md",
-      "remaining": "At independently tested commit 8f765ff, 94 local bindings covered 91 original IDs; 109 original IDs had no verified binding. Full per-ID semantic acceptance, remaining catalog execution, external review and independent confirmation of later source changes remain open."
+      "evidence": "certifications/PRODUCT-INCREMENT-137.md",
+      "remaining": "At independently tested commit bac498b, 100 local bindings cover 97 distinct original IDs; 103 original IDs remain unmapped. Full per-ID semantic acceptance, remaining catalog and active output coverage, and independently authorized review remain open."
     },
     {
       "id": "FIX-008-04",

@@ -78,3 +78,43 @@ staging, human approval, actual delivery and commercial/operator evidence.
 See the exact descriptions per ID in the inventory and the independent
 verification handoff. Internal gaps — especially exporter enforcement and
 missing per-ID tests — are not classified as external-only or closed.
+
+## Completed independent rerun on the audit commit
+
+The [actual run 52307750084](https://github.com/babis96/QA-Workstation-/actions/runs/52307750084)
+for `bac498ba4461c00a6f8de527d0661fe9cafe6bfd`, tree
+`f81d695938088df1fe0b4de8321d034f70729cbb`, is now completed. Jobs
+161770325802 (primary), 161779777709 (independent) and 161770325231
+(WooCommerce) all concluded success. Both primary and independent logs
+reported clean worktrees, 37 scoped suites / 144 named tests and
+26 supplemental bindings for 26 original IDs, on the same mapping SHA
+`32d71c985fcfb0afd474561c0188bde7125b5262e2c805bb5766a82482955a8e`.
+The mandatory independent receipt confirms 42 suites / 126 named tests,
+20 synthetic orders and 74 bindings for 71 requirements. This upgrades
+the new six links from retrospective validation to current independently
+executed scoped verification, not full checkpoint acceptance.
+
+| Receipt | SHA-256 |
+| --- | --- |
+| Mandatory primary | `4430ee4eae1f5c3d95a4eff762e6ac16b39862abdfa8944cbbd38cdd87c7cd22` |
+| Mandatory independent | `9c3fcc0f79fe7ec9e41773dfc361039a64fc1b4a6464f96c2bf9e08379a2f79c` |
+| Scoped primary | `48e086170e2d34a13ad8093ce4d5b389ec959f70818cd255b69bcdcea0d98d96` |
+| Scoped independent | `53a3cc7e60caf3a852e943a74f3efe7367105b8196f073c71b481d6d0d7ab9e0` |
+| Output execution, both jobs | `44125cd3e8a06bf568be7c47656a878dad5cfa61fafe74d1bef5c0c84780b995` |
+
+All 211 existing source-file hashes match the tested tree. The scoped
+checkpoint proof is refreshed to that exact CI source. FIX-001-02 and
+FIX-008-03 remain partial with the current 100 bindings / 97 original IDs /
+103 unmapped IDs. The other checkpoint statuses and all acceptance criteria
+are unchanged.
+
+The [latest unit regressions](https://github.com/babis96/QA-Workstation-/actions/runs/52307761721)
+reported 574 tests, 574 passed, no failed, cancelled, skipped or todo, plus
+successful separate WooCommerce integration. The client report, shop evidence
+and backlog workflows also passed. [Retests](https://github.com/babis96/QA-Workstation-/actions/runs/52307761738)
+still fail native Windows; [QA gates](https://github.com/babis96/QA-Workstation-/actions/runs/52307761687)
+still fail complete operations and independently pinned integration. No
+acceptance relaxation or protected-value substitution was applied.
+
+The evidence-only successor commit stores these observations and regenerated
+audit metadata; the cited executable CI ran on bac498b, not on the successor.

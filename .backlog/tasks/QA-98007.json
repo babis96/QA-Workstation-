@@ -7,7 +7,7 @@
   "title": "Audit every FIX checkpoint and consolidate evidence gaps",
   "outcome": "Produce a reproducible 92-row audit, separate fixture status from operational verification, and add narrowly justified local evidence bindings without changing original acceptance.",
   "status": "awaiting_verification",
-  "revision": 3,
+  "revision": 7,
   "priority": 2,
   "required": false,
   "required_capability": 2,
@@ -53,7 +53,10 @@
     "config/product-supplemental-test-evidence.json",
     "lib/executed_test_evidence.py",
     "tests/python/test_supplemental_evidence.py",
-    "config/product-implementation-trace.json"
+    "config/product-implementation-trace.json",
+    "config/product-checkpoint-evidence.json",
+    "config/product-checkpoints.json",
+    "config/product-scoped-ci-proofs.json"
   ],
   "permissions": [
     "read",
@@ -113,6 +116,30 @@
     },
     {
       "at": 1798465454,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798467148,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Persist completed independent CI receipts and refresh partial traceability evidence without changing acceptance"
+    },
+    {
+      "at": 1798467149,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Include exact source-bound CI receipt and generated register metadata | before=83ac4b3d3aa40c63d1f4d1acb09cd16fd2f60af1728303f0ff938efbb30c3ff4 after=8be21e738bf02a181dc9c01832761502c90f20edd1da9440ad2f9a1544a7391c"
+    },
+    {
+      "at": 1798467150,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798467193,
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"
