@@ -7,7 +7,7 @@
   "title": "Exercise scoped fixture API contracts and redirects",
   "outcome": "Observe local fixture API status and schema while refusing cross-origin redirects.",
   "status": "awaiting_verification",
-  "revision": 3,
+  "revision": 7,
   "priority": 2,
   "required": false,
   "required_capability": 2,
@@ -20,7 +20,7 @@
   ],
   "scope": {
     "include": [
-      "Local fixture API tests for ECJA-T102, ECJA-T103 and ECJA-T105."
+      "Local fixture API tests for ECJA-T102 through ECJA-T105."
     ],
     "exclude": [
       "Main, paid services, publication and live customer actions."
@@ -69,6 +69,15 @@
         "path": "tests/qbe-ecja-api-fixture.test.mjs",
         "text": "ECJA-T105 does not follow a redirect to another origin"
       }
+    },
+    {
+      "id": "AC3",
+      "statement": "Classify actual slow fixture responses and authentication refusal.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/qbe-ecja-api-fixture.test.mjs",
+        "text": "ECJA-T104 reports an observed response slower than the approved fixture limit"
+      }
     }
   ],
   "worker": "codex",
@@ -89,6 +98,30 @@
     },
     {
       "at": 1798426446,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798426652,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Add real local latency and authentication refusal coverage."
+    },
+    {
+      "at": 1798426653,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Include latency and authorization refusal observations. | before=604cef519409cddf50cb4141e7de4111bcd90aaf597fe1907a553dda3bc401e6 after=bb471fa8b3ee34cfd57b1b1da7fb40cb763d235296f21ad135e19cb487afdd74"
+    },
+    {
+      "at": 1798426653,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798426654,
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"

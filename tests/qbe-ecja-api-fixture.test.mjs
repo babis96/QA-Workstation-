@@ -15,6 +15,7 @@ async function fixture(t){
   hits.push(req.url);
   if(req.url==='/redirect'){res.writeHead(302,{location:'http://127.0.0.1:'+foreign.address().port+'/foreign'});res.end();return;}
   if(req.url==='/denied'){res.writeHead(401);res.end();return;}
+  if(req.url==='/slow'){setTimeout(()=>{res.writeHead(200,{'content-type':'application/json'});res.end(JSON.stringify({sku:'fixture',price:2400}));},80);return;}
   res.writeHead(req.url==='/badstatus'?500:200,{'content-type':'application/json'});
   res.end(JSON.stringify(req.url==='/badschema'?{sku:'fixture',price:'incorrect'}:{sku:'fixture',price:2400}));
  });
@@ -43,4 +44,17 @@ test('API fixture refuses invalid permission and path before a request',async t=
  await assert.rejects(inspectFixtureApi(f.origin,'/x?token=secret',check),/ECJA_API_CONTRACT_INVALID/);
  fs.rmSync(process.env.QBE_LOCAL_POLICY);
  await assert.rejects(inspectFixtureApi(f.origin,'/good',check));assert.deepEqual(f.hits,[]);
+});
+
+test('ECJA-T104 reports an observed response slower than the approved fixture limit',async t=>{
+ const f=await fixture(t);
+ const result=await inspectFixtureApi(f.origin,'/slow',{...check,maxLatencyMs:10});
+ assert.equal(result.status,'failed');assert.equal(result.checks.latency,false);
+ assert.equal(result.checks.status,true);assert.equal(result.checks.schema,true);
+});
+test('API fixture classifies an authentication refusal as blocked',async t=>{
+ const f=await fixture(t);
+ const result=await inspectFixtureApi(f.origin,'/denied',check);
+ assert.equal(result.status,'blocked');assert.equal(result.reason,'STOP_STATUS');
+ assert.deepEqual(f.hits,['/denied']);
 });
