@@ -9,8 +9,6 @@ on:
 jobs:
   qa-gates:
     runs-on: ubuntu-latest
-    env:
-      QA_PRIVATE_LEGACY_OUTPUT_ROOT: ${{ runner.temp }}/qa-ops-evidence
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -31,6 +29,8 @@ jobs:
       - name: Run unified ops pipeline
         id: ops
         continue-on-error: true
+        env:
+          QA_PRIVATE_LEGACY_OUTPUT_ROOT: ${{ runner.temp }}/qa-ops-evidence
         run: |
           mkdir -m 700 "$QA_PRIVATE_LEGACY_OUTPUT_ROOT"
           node scripts/run-ops-pipeline.mjs --out-dir "$QA_PRIVATE_LEGACY_OUTPUT_ROOT"
@@ -39,6 +39,8 @@ jobs:
         id: evidence
         if: steps.ops.outcome != 'skipped'
         continue-on-error: true
+        env:
+          QA_PRIVATE_LEGACY_OUTPUT_ROOT: ${{ runner.temp }}/qa-ops-evidence
         run: |
           node scripts/build-evidence-report.mjs --summary "$QA_PRIVATE_LEGACY_OUTPUT_ROOT/summary.json" --out "$QA_PRIVATE_LEGACY_OUTPUT_ROOT/client-evidence.md"
 
