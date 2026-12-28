@@ -17,6 +17,16 @@ class ArchivedReceipts(unittest.TestCase):
         self.assertEqual(result["mandatorySuites"], 42)
         self.assertEqual(result["mandatoryNames"], 126)
 
+    def test_all_archives_match_their_pinned_git_objects(self):
+        paths = sorted(DEFAULT.parent.glob("PRODUCT-CI-*.json"))
+        self.assertIn(DEFAULT.parent / "PRODUCT-CI-7588c57.json", paths)
+        runs = set()
+        for path in paths:
+            with self.subTest(path=path.name):
+                result = validate_archive(json.loads(path.read_text()))
+                self.assertNotIn(result["runId"], runs)
+                runs.add(result["runId"])
+
     def test_rejects_modified_mandatory_receipt(self):
         changed = copy.deepcopy(self.archive)
         changed["primaryMandatory"]["reports"][0]["names"].pop()

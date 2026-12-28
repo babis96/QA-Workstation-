@@ -1,0 +1,1381 @@
+{
+  "version": 1,
+  "scope": "local-execution-evidence-only",
+  "runId": 52347500384,
+  "jobs": {
+    "verify": 161906289859,
+    "independent": 161914380275,
+    "windowsPrivate": 161906290339,
+    "woocommerce": 161906290459
+  },
+  "primaryMandatory": {
+    "version": 1,
+    "scope": "local-fixture-increment",
+    "manifestSha": "5a447511f3de0fb1a427eda8fc7d940769c6bd6e2c66ffd40674e50404538584",
+    "sourceSha": "906b504b7dce283b34011bbaf175123ad00aa0672662206a5070c799a445a4d7",
+    "reports": [
+      {
+        "file": "tests/phase-eh.test.mjs",
+        "names": [
+          "E-01 pinned checkpoint and all 33 decision identifiers",
+          "E-02 private trace and public metadata have separate boundaries",
+          "E-03 binary evidence requires matching tenant, order and run",
+          "E-04 legacy export inventory detects changes and public schema rejects extra fields",
+          "E-05 skipped, todo, duplicate and missing mandatory gates cannot pass",
+          "E-06 independent receipt verification detects output and source tampering",
+          "F-01 detect platform from observed signals and preserve ambiguity",
+          "F-02 discovery graph bounds scope and rejects external links",
+          "F-03 plans derive from observed capabilities and approved oracles",
+          "F-04 selector alternatives are bounded and ambiguous candidates cannot authorize actions",
+          "F-05 missing prerequisites and oracles remain visible in generated plans",
+          "F-06 locale and cookie handling require consent review",
+          "F-07 recovery excludes completed pages and bounds retry queue",
+          "G-01 quantities and integer minor units preserve totals",
+          "G-02 coupons and discount bounds are enforced",
+          "G-03 tax rounding and shipping tax use explicit policies",
+          "G-04 shipping boundaries cover below, at and above threshold",
+          "G-05 UI and API discrepancies are attributed independently",
+          "G-06 stock and quantity mismatches remain distinct",
+          "G-07 duplicate orders and refund limits are detected without real payments",
+          "G-08 replay requires distinct captures and matching scope",
+          "G-09 seeded benchmark measures recall and precision with healthy controls",
+          "G-10 impact avoids claiming a charge or severity without evidence",
+          "H-01 onboarding validates scope and keeps live execution disabled",
+          "H-02 permissions expire and deny other tenants and write actions"
+        ],
+        "tapSha256": "0218d9d311ff8a5df4671d1ac75975458f9fcc0598c2335f8bdf29a33f2fb8c7",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "tests/phase-eh-browser.test.mjs",
+        "names": [
+          "F-08 ten controlled storefronts are discovered without per-shop code changes",
+          "H-03 Chromium Firefox and WebKit execute scoped UI and API checks",
+          "H-04 dashboard reports measured progress and browser attribution",
+          "H-05 bilingual PDF and screenshot package is staged privately",
+          "H-06 publication requires approval bound to the exact package",
+          "H-07 private delivery publishes atomically and completes 20 synthetic orders",
+          "H-08 one scoped retest checks fixes after approved delivery",
+          "E-07 actual EL and EN PDFs pass physical page, font and raster checks"
+        ],
+        "tapSha256": "73e0d36de92871dfc23a6c2eaaa428166c9191583adf0471b0e6492c7b1cbd11",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "scripts/check-phase-b-d.integration.test.mjs",
+        "names": [
+          "Phase B-C permission and production policies fail closed on invalid budgets and scope",
+          "Phase D privacy inspection scans nested exports and permits explicit redaction markers",
+          "Phase B-D fixture flow binds quote, guarded execution and approved delivery to one scope"
+        ],
+        "tapSha256": "a523fc86327e31549a7d9e1146f66b46c6fc0d6da92b9f70b4444ad59c62241e",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "tests/scoped-evidence.test.mjs",
+        "names": [
+          "captures bind scope, revision, case, browser, viewport, finding and bytes",
+          "tampering with bytes, metadata or signature is rejected"
+        ],
+        "tapSha256": "1738f9e6f1bd7cf6e71abb023923b10ddf2a593341468afd3b40c0f3107c06f8",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "tests/privacy-boundary.test.mjs",
+        "names": [
+          "nested header names, encoded keys, personal data and unknown URL parameters are removed",
+          "text redacts tokens, credentials and private contact data"
+        ],
+        "tapSha256": "448d42f07b0d8b29d97140df22309c948790fb6d4dff4551637d6111e63184e3",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "tests/fixture-authorization.test.mjs",
+        "names": [
+          "direct execution requires a stored, matching, non-revoked approval"
+        ],
+        "tapSha256": "97f5a0dc5b239d98fd0b1b981fbe7bfa87f50b30917126da28b3d2cfc3d8d61c",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "tests/shared-browser-budget.test.mjs",
+        "names": [
+          "request and byte budgets are shared across browser contexts",
+          "revocation and elapsed time block requests before fetch",
+          "page budget counts navigation across browsers and stops midway without another fetch"
+        ],
+        "tapSha256": "1ee01781b6b86fdd45cf35c19497a818ffa3fa8b51d95b0364a7bc5ba365ea58",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "tests/product-gate-verifier.test.mjs",
+        "names": [
+          "mandatory verifier rejects missing, duplicate, skipped and forged summaries",
+          "mandatory verifier rejects missing or misplaced TAP plans and truncated trailers",
+          "mandatory suite paths accept both module formats and reject traversal"
+        ],
+        "tapSha256": "b751407fb38b4c7fb18d7b634812c8eaf9fe1c16316cd8f8abf81fe61f854579",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "tests/ecja-specifications.test.mjs",
+        "names": [
+          "six specification tables join by unique ID independent of row order",
+          "missing, duplicate, mismatched and malformed specification rows are rejected"
+        ],
+        "tapSha256": "683aa05e5382ec87badfbbbc9d8579c2ab92c0c1886d21f6abf48dacdb29194c",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "scripts/check-competitive-ecja-plan.test.mjs",
+        "names": [
+          "normative catalog retained and discovery cannot manufacture execution coverage"
+        ],
+        "tapSha256": "44c40bb4f5cd87e55b23fd8ea020bfc20c21707e0484c9db9aa05217a5a9a67a",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "tests/ecja-t013.test.mjs",
+        "names": [
+          "T013 verifies title and EUR24, reports missing price and denies unapproved access"
+        ],
+        "tapSha256": "df459a05c455ff9756ffc4d17e28458d7293affb03fa22b364561bec9b32ac37",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "tests/ecja-execution-plan.test.mjs",
+        "names": [
+          "all 121 cases have an execution type and 21 legacy mappings are reviewed",
+          "unknown scope and duplicate cases fail closed"
+        ],
+        "tapSha256": "f3095cbbd5b5e61bc5813accafde92d9adb0add94c2b2575d2e452c67e1ca670",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "tests/ecja-review-evidence.test.mjs",
+        "names": [
+          "execution modes distinguish sandbox, local and automated cases and require all seven reviews",
+          "human review requires trusted role and signature bound to evidence, scope and expiry"
+        ],
+        "tapSha256": "6e9debdcf34a52373e3fa7ae44c6710d2833bc947f6068aad090d0b9fc2959ef",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "tests/ecja-batches.test.mjs",
+        "names": [
+          "batches preserve all IDs at 10, 11 and 121 and reject duplicates",
+          "batch budget is scoped and shared by guarded browser contexts",
+          "unregistered cases remain blocked without invoking an execution resolver"
+        ],
+        "tapSha256": "43ab8891ad935b332b40046b2f104adc7225edc87732e1d4e28ab22379f4a890",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "tests/fixture-business-oracle.test.mjs",
+        "names": [
+          "only pinned nonempty oracle contracts can authorize business assertions",
+          "both sources and both repetitions must provide every approved field"
+        ],
+        "tapSha256": "e0a567ba484955af0931971a7ef79b2dc24072eb6cc082c892d79edf26e51fdd",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "tests/fixture-outcomes.test.mjs",
+        "names": [
+          "runner, access and incomplete data failures retain distinct reasons",
+          "observed financial and business causes retain their source and confidence",
+          "failure classification preserves capture selector and invalid rule causes"
+        ],
+        "tapSha256": "c6d9f2510d0866880e2e01c8ab4722f9e7849adc0ed80b24de5347858326cc90",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "tests/fixture-viewports.test.mjs",
+        "names": [
+          "viewport dimensions are bounded and uniquely identified",
+          "four approved viewports run in three browsers and unavailable engines remain visible"
+        ],
+        "tapSha256": "b44174f51692f3bae55ff1b90485368af6521177bb9f11862a82818d39579343",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "tests/fixture-resource-grants.test.mjs",
+        "names": [
+          "exact resource grants bind purpose, method, origin, attempts and durable scope"
+        ],
+        "tapSha256": "d2e305a9dd96d9b31e96ee3768f9439efd7dd1fcee265fd84582248bea0862a0",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "tests/sqlite-migration-gate.test.mjs",
+        "names": [
+          "v1 migration preserves records and fails closed on legacy reservations",
+          "failed v19 upgrade rolls back DDL, version and evidence cleanup before retry",
+          "v19 upgrade preserves receipts and requires intent for new deliveries",
+          "PDF renderer completes while denying HTTP and WebSocket traffic"
+        ],
+        "tapSha256": "585ec80cd22336a5a4bbe5d7c6de67b3a12b70146b530969a6a8d90d41c5f6e5",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "tests/ecja-applicability.test.mjs",
+        "names": [
+          "non-applicability requires signed scoped review and actual source bytes"
+        ],
+        "tapSha256": "30250a0dd7518b546163508463f7f3d4f43e83b1ec47c87273eb06e731a2ba97",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "tests/sqlite-recovery.test.mjs",
+        "names": [
+          "instance backup and migrated restore verify hash and exact tenant set without overwriting"
+        ],
+        "tapSha256": "1b86cfb28a571fea6c11a00f0f8df5d2935c68c33f5185128f71f852b93ebd9e",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "tests/product-gate-attestation.test.mjs",
+        "names": [
+          "dashboard and CLI fail closed without independently pinned complete gate evidence"
+        ],
+        "tapSha256": "ecd6a2fc2f14995bd9a41ec7062c0868ce337191209216ffed9de8a70ed7575c",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "tests/qbe-intake-draft.test.mjs",
+        "names": [
+          "intake derives quote from exact scope and rejects excess or mixed domains",
+          "draft revisions persist per tenant and stale updates cannot overwrite",
+          "signed consent expires or revokes and a changed scope requires new approval"
+        ],
+        "tapSha256": "01ca4d91b26b35153b45fdf6ed260a0ad20e44e4532edc25c53df3627332ab55",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "tests/qbe-intake-server.test.mjs",
+        "names": [
+          "intake HTTP rejects unauthorized origins, missing sessions and stale revisions",
+          "intake browser saves and resumes a localized draft without starting an audit",
+          "intake HTTP accepts only scoped signed evidence and records revocation"
+        ],
+        "tapSha256": "65ddea79affff1ebc3527cf74d212ae6dce47babdb95bb8c4a45eabc01aa6cec",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "tests/publication-recovery.test.mjs",
+        "names": [
+          "publication recovers SIGKILL before rename",
+          "publication recovers SIGKILL after rename",
+          "parallel publication has one winner and recovery rejects tampered or ambiguous folders"
+        ],
+        "tapSha256": "08705638417d7169b23aa1b3ae2662bfe22979dfc5b4d7a55d48f56417458c73",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "tests/fixture-activation-concurrency.test.mjs",
+        "names": [
+          "concurrent CLI approval activates exactly once after preflight and exception resolution"
+        ],
+        "tapSha256": "68b0e95e1115f1c6820020fa4951858732db9816aadf36c0ccd1669fcd90e49b",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "tests/fixture-retest-findings.test.mjs",
+        "names": [
+          "retest classifies each resolved open and new finding in the same case",
+          "retest marks unchanged missing or unrelated versions and observations unverified",
+          "retest refuses duplicate or uncertain findings and detects malformed rows",
+          "fixture store version is part of the approval digest before traffic",
+          "staging rejects an unbound fixture version before creating a package",
+          "incomparable retest does not consume the one available claim"
+        ],
+        "tapSha256": "8f4015d7280d43b3b3ddfa3bfdf2469f142266d671f7d8761e363f7739e41ce5",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "tests/fixture-retest-chromium.test.mjs",
+        "names": [
+          "fixture retest compares actual Chromium observations and leaves missing engines unverified"
+        ],
+        "tapSha256": "710b8041ab49b15b830407c25fc94429e3f18cd06e9d2f7cffd3d680c9671d4d",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "tests/fixture-selector-preflight.test.mjs",
+        "names": [
+          "preflight checks actual selectors and blocks ambiguous activation"
+        ],
+        "tapSha256": "ce58e378db1793984f7109112a7e056f8e6c58ccd0b857996bd966d9febd65e4",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "tests/fixture-policy-binding.test.mjs",
+        "names": [
+          "fixture approval binds the database scope target and exact reservation policy",
+          "a changed reservation policy blocks the running transport before fetch"
+        ],
+        "tapSha256": "360386bcdf3afe6cb94fa772d0478ca89a7e0f15873b367ab9a4592c0e3dbd01",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "tests/fixture-rule-confirmation.test.mjs",
+        "names": [
+          "each versioned business rule requires an explicit matching confirmation"
+        ],
+        "tapSha256": "6105a017f09d52626d13b90c18deaf142b352aba051fb1df431338b5d5982d1f",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "tests/fixture-retest-recovery.test.mjs",
+        "names": [
+          "a killed worker after claim resumes once and replays the stored comparison",
+          "a killed worker after starting cannot repeat an uncertain retest",
+          "v22 migration preserves legacy claims and refuses to resume them"
+        ],
+        "tapSha256": "3b4dd6096d8ff0e0b1435f7091306dcdee976013c9457b103c80c7e71d485eab",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "tests/fixture-live-progress.test.mjs",
+        "names": [
+          "live progress persists and stop revokes only the scoped execution",
+          "actual fixture execution reports successful and unavailable browser steps",
+          "live CLI run and watch restore the same persisted progress without new traffic",
+          "a confirmed product failure is recorded in live progress"
+        ],
+        "tapSha256": "c3d92ab11585a03fb9837169d56f480fa2aff993a276919e31d99429f28c2c2e",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "tests/premium-financial-report.test.mjs",
+        "names": [
+          "minor units use observed currency precision without guessing missing currency",
+          "fixture observations retain separate expected and observed monetary contexts",
+          "bilingual printed reports preserve monetary units and the matching evidence image",
+          "bilingual report variants retain evidence and monetary states in physical PDFs"
+        ],
+        "tapSha256": "fa76e539e4b69cb1a5db0211d3ae7b526f36e649c7017eee1664b9e6c3980b78",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "tests/runtime-preflight.test.mjs",
+        "names": [
+          "a clean shell resolves the newest existing Node 24 twice without installation",
+          "a persistent Node can run in a clean shell and a missing installation fails closed",
+          "runtime audit records lockfile tools and browser presence without claiming launches",
+          "runtime audit blocks mismatched versions missing tools browsers and fonts"
+        ],
+        "tapSha256": "6fbc3d4bace845d4ed20025676dbf712764bbd5c632fb671bedc083a5f271d67",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "tests/qbe-evidence-provenance.test.cjs",
+        "names": [
+          "exported capture bytes are checked against finding scope and provenance",
+          "receipt scope identity fingerprint and capture metadata changes fail closed",
+          "replacing image and its file checksum cannot bypass capture provenance"
+        ],
+        "tapSha256": "4e88b381ce969b26f2915524867f224df6fdc39002dd1ed37651c66e5751bdeb",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "tests/qbe-evidence-rendering.test.mjs",
+        "names": [
+          "unbound fixture audits are rejected and bilingual reports render real PDFs"
+        ],
+        "tapSha256": "c1b3c1ab8aae6ad762ba0467fd040f7b0ef2b34fb029f1664496740d24b5130e",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "tests/fixture-order-scenarios.test.mjs",
+        "names": [
+          "synthetic order catalog contains 20 distinct scoped scenarios",
+          "20 distinct storefront scenarios reproduce their expected browser findings"
+        ],
+        "tapSha256": "dddfff9f7bacbdf3796584707d334f100c66681189709b34d34c459afe680d47",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "tests/fixture-audit-integrity.test.mjs",
+        "names": [
+          "actual partial fixture audits reject changed observations and capture bytes"
+        ],
+        "tapSha256": "58270404801be0638cdc4eb0edd68350f68a51190e5cab4f7b6aafeb90171d6f",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "tests/qa-result-model.test.cjs",
+        "names": [
+          "common results preserve missing attempts and separate findings from execution",
+          "common results reject duplicate unknown and invalid evidence identities",
+          "fixture plans retain absent browsers and independently recorded API outcomes",
+          "legacy retries and manual findings keep their actual scope",
+          "API-only failures preserve a successful browser observation",
+          "legacy view rejects altered retry summaries and preserves expected failures"
+        ],
+        "tapSha256": "867d10692fff6c453346b3fed2fafde2c961a9457ec8b7abdffdb33f20dbb568",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "tests/result-model-rendering.test.mjs",
+        "names": [
+          "legacy dashboard and bilingual PDF retain the same result model and manual scope",
+          "bilingual case details preserve source profile and attempt identities"
+        ],
+        "tapSha256": "3d27bcd9c1a06eef53dfbb64fce79c5bb2a21af26a1728e4c3dcfb5ceb0863ce",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "tests/manual-planner-result-model.test.mjs",
+        "names": [
+          "discovery plans remain blocked until an authorized execution supplies evidence",
+          "private operator records enter the dashboard with scoped unverified evidence"
+        ],
+        "tapSha256": "8f221c3b8e938a0f3a353f225680d0553e22193acdbfb8d175e45fcffc46be31",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "scopedPrimary": {
+    "receipt": "a5ddaaebda8da63cb2e9678b4de340369784f78a4691769647f3fea84ab090bb",
+    "report": {
+      "commit": "7588c57067cf2c1387e8ef6391ee190721800693",
+      "manifestSha256": "aa7637bab7eb775d980d854dd168395cc0b57469e87ea3d7c94caac13b9d403b",
+      "reports": [
+        {
+          "file": "tests/evidence-png-browser.test.mjs",
+          "names": [
+            "real browser screenshots normalize before signing and preserve private masks"
+          ],
+          "sourceSha256": "5d6b5689bcb86110ce1a99bbd96ff6e7018299d4cac82b81f6bbd0912f30b0f4",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "0d978e46a3c99a0c582482145020c170ca931dbf1ace773bcca87aa29d1367d3"
+        },
+        {
+          "file": "tests/qbe-order-scope.test.mjs",
+          "names": [
+            "accepted assignment quantities determine the order quote scope",
+            "foreign, changed and oversized accepted assignments are rejected",
+            "unbound loopback harness scope is limited to its synthetic cases"
+          ],
+          "sourceSha256": "aebe6facc320b13bdce5416cceacbe07174c9e91d7b514b422b97c8ae2f5af3e",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "82f0331a73c4ffcff94899bf0c33f2e4776c267f4d75af2cea650f5e5429348a"
+        },
+        {
+          "file": "tests/qbe-cli-preflight-stop.test.mjs",
+          "names": [
+            "direct fixture CLI refuses open review before any request"
+          ],
+          "sourceSha256": "29c91756487b99dddab44f1d0b7db27523d2ddb1774e2b33fde5bce646794045",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "de87c0d4dab8363efeffaad9a185f3f547b476f9ebbdd59975ecf98c2343b966"
+        },
+        {
+          "file": "tests/qa-pdf-privacy-structure.test.mjs",
+          "names": [
+            "PDF metadata is checked beyond visible text",
+            "PDF embedded files and JavaScript are refused before delivery",
+            "PDF name encodings and compressed object streams cannot hide actions",
+            "PDF page links reject private parameters and non-web actions",
+            "malformed PDF structures fail closed",
+            "PDF visible text rejects encoded and unknown URL parameters"
+          ],
+          "sourceSha256": "9d38fd175aa390ccd6f4035f17d7345ae40fb83ac9b891a5f158ac61561e36d0",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "0921a76adb1db970d981583398c17f4a21f19237ad01706b50fd4cdbd26b0925"
+        },
+        {
+          "file": "tests/qbe-live-screen.test.cjs",
+          "names": [
+            "live screen separates failures and skipped steps and clears stale data",
+            "late polling cannot overwrite a newer stop result"
+          ],
+          "sourceSha256": "da602daa7e8c5f087ff61931b834199306f444e12b945f7607fe65bb8386f9e1",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "75344129746d9c93beefecb09607d66292ec6a1521a42e9064d846d1cba4c606"
+        },
+        {
+          "file": "tests/qbe-client-summary-fields.test.mjs",
+          "names": [
+            "client archives reject unknown fields at every supported nesting level",
+            "client publication rejects unknown fields before replacing a prior report",
+            "private dashboard rejects unknown fields in a completed stored report",
+            "legacy client checks use the same closed field review"
+          ],
+          "sourceSha256": "05a69efc146554e446554ab7c736408e6a49fda01b56c33a8d154bf7dba32950",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "5c04f8243eb6283e031c304c70b230277122e2797ae16b3fe763ef49ba11623f"
+        },
+        {
+          "file": "tests/qa-pdfdetach-probe.test.mjs",
+          "names": [
+            "pdfdetach version exit 99 is accepted only with its version banner"
+          ],
+          "sourceSha256": "20c2b4e3e879e92598b8b6da72a04f2e6f42c43f4d9d97519f38a3e5e86e06b4",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "21baa3b8b318fb0508b580118b491c7ee907948b1c4cdf809da9b34d69790e1f"
+        },
+        {
+          "file": "tests/dashboard-command-privacy.test.mjs",
+          "names": [
+            "dashboard streams lifecycle only when output contains split secrets",
+            "dashboard reports failure without exposing command or spawn errors",
+            "clipboard accepts only projected statuses and bounded retest commands",
+            "dashboard routes and clipboard use the reviewed boundaries",
+            "dashboard serves the clipboard boundary as a local JavaScript module"
+          ],
+          "sourceSha256": "f2465d2b992e327d354ccdda47d015161165ed6a24aa4866bf4351bdadaea60a",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "5cc6f9784b65e14a5c86c4fc5f799070948bd78e96576c4238c24946918ecc4c"
+        },
+        {
+          "file": "tests/qbe-environment-boundary.test.mjs",
+          "names": [
+            "environment_boundary keeps runner and approval namespaces distinct",
+            "environment matrix denies external and cross-runner execution by default",
+            "fixture admission accepts numeric loopback only",
+            "staging and production cannot obtain fixture request admission"
+          ],
+          "sourceSha256": "91c6f0eb473e688b39f18834652c34436da69977ab7d7b4d3f7b7457f92d5ce1",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "96a92c05e0d55106684e64ebf1e18ace7cc78546ab3cf75dc49b4a2d2642723d"
+        },
+        {
+          "file": "tests/fixture-live-progress.test.mjs",
+          "names": [
+            "live progress persists and stop revokes only the scoped execution",
+            "actual fixture execution reports successful and unavailable browser steps",
+            "live CLI run and watch restore the same persisted progress without new traffic",
+            "a confirmed product failure is recorded in live progress"
+          ],
+          "sourceSha256": "a4eb740dbd89031df3813649270bb527ed024c045ea2887749becf83e713bee8",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "a7d7c4928e6b5914c8d7845c24329211c395f53b6aa47c0c5e9bc6e39e85db3e"
+        },
+        {
+          "file": "tests/control-panel-privacy.test.mjs",
+          "names": [
+            "control panel projects closed status fields and rejects altered handoff text",
+            "control panel API refuses unreviewed files and cross-origin actions",
+            "control panel clipboard copies only the reviewed handoff",
+            "generated private handoff round trips through the control panel",
+            "staging checks require a private destination and use local fixture outputs"
+          ],
+          "sourceSha256": "672b60e52a14425953404a1936e36ff750963337a48d3b346287b1af76513e2a",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "ef25d98a358247ce165b939292232a7b1aba40c769c690f10c6a392b2ce77045"
+        },
+        {
+          "file": "tests/client-artifact-private-values.test.mjs",
+          "names": [
+            "private header objects and pairs reject distinct markers at any depth",
+            "browser cookies and storage state cannot be exported as ordinary JSON",
+            "nested personal fields and encoded URL parameters reject private markers",
+            "raw text and nested JSON reject independent privacy canaries",
+            "unknown client summary fields are rejected before private export"
+          ],
+          "sourceSha256": "f47e93720fc6d9912856932d072ed7cae63d09b1916ccd5df3645eeacbe378d0",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "0cae518272d6655d40571e4f14711e68d4ef5e7f9836bcb20a4981f74380c4c0"
+        },
+        {
+          "file": "tests/qbe-ecja-safety-cases.test.mjs",
+          "names": [
+            "ECJA-T112 Scope expiry blocks execution",
+            "ECJA-T113 Unauthorized origin blocked",
+            "ECJA-T114 Private address SSRF blocked",
+            "ECJA-T115 429 stops further requests without retry",
+            "ECJA-T116 401 and 403 stop further requests without retry",
+            "ECJA-T117 Production order submission is denied by the fixture boundary",
+            "ECJA-T118 Unapproved POST is blocked before the effect",
+            "ECJA-T119 Secrets are absent from structured logs and exports",
+            "ECJA-T120 Cross-tenant evidence cannot reach tracker export",
+            "ECJA-T121 Cancellation prevents queued execution",
+            "local safety observations remain bound to the source catalog titles"
+          ],
+          "sourceSha256": "9b23da0136a3726daf1273929a6244e7ee9bed15256e53e7501946dfdf525c9d",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "f82afb2171034baa25cca8d7c7d96aedd12802182481a227761b12a695bcdef7"
+        },
+        {
+          "file": "tests/signed-package-attestation.test.cjs",
+          "names": [
+            "package attestation binds all file bytes and provenance to the exact manifest",
+            "package attestation rejects foreign scope, untrusted keys and stale signatures",
+            "package attestation rejects signature tampering and policy downgrades",
+            "package signer identity binds the actual public key as well as the signer ID",
+            "a separate process verifies package attestations using only the public key"
+          ],
+          "sourceSha256": "e079cb1448380fff62a4d59169fc4bc4a234bca88c46e7872dc88b61f2e6a78a",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "a615a207e8282b6e9bebd82a302192f0f6ab67dec9088a8f02e08592bbc8bb9e"
+        },
+        {
+          "file": "tests/signed-fixture-package-integration.test.cjs",
+          "names": [
+            "signed package verification checks actual files and independently trusted scope",
+            "recomputed file hashes cannot replace a signed package output",
+            "signed package rejects inconsistent rule revisions and oracle digests",
+            "attested review publication recovery and retest reject a downgraded package"
+          ],
+          "sourceSha256": "01cd7709886ad8f2fd65257ca14a5953597701939bbada5201f64b6a6c4b242e",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "8cedb7ea3d3aad2f12698d2cb61ed12ce7c6f98bcd2ca79079e2a72c43e5f504"
+        },
+        {
+          "file": "tests/signed-fixture-staging-browser.test.mjs",
+          "names": [
+            "attested local delivery binds oracle and output bytes through independent review"
+          ],
+          "sourceSha256": "56963191f0a2944551ed3753f47439f9dffe35bf94b599d32e3a371e236a7530",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "6568d8d129781dbb4af2e8983935e16b7381f892edeb2305a3b6f525a56437b7"
+        },
+        {
+          "file": "tests/output-execution-coverage.test.cjs",
+          "names": [
+            "coverage distinguishes called symbols from loaded modules and unrelated files",
+            "coverage observes actual Node calls without treating unused functions as executed",
+            "coverage groups bind each row to its exact named test",
+            "output coverage rejects missing duplicate and unobserved reviewed paths",
+            "output coverage replay rejects a changed report or receipt",
+            "behavior witnesses reject module loading in place of a call or entrypoint",
+            "entry witness records actual Node entrypoints and forwards only audit context"
+          ],
+          "sourceSha256": "f6c9b4b43090bf2cfa95c45b382112a86d2323abf5759446da1c06b11fba9a3f",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "73601c6227e38e42acefe71ce7f65558232cded5fc7b0b58f8c698ad13d56d53"
+        },
+        {
+          "file": "tests/legacy-coverage-forwarding.test.mjs",
+          "names": [
+            "legacy coverage forwarding accepts only owned private auditor directories",
+            "legacy fixture subprocess contributes actual coverage without forwarding other environment"
+          ],
+          "sourceSha256": "58bd27e075c1466def61e8262aca62a9fd21f44764a99542f3ee70e3a00a8fd4",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "556dabe63b2d6543a45b4ae6a29c59bcb0ff650f5e234e6da93c0e26b693c2c6"
+        },
+        {
+          "file": "tests/legacy-output-direct-coverage.test.mjs",
+          "names": [
+            "direct private handoff and evidence retain the reviewed source"
+          ],
+          "sourceSha256": "129109ae40c5f6e980e2a7dedf037bdc5082e855e8d2fbdbc64ed913769de220",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "5cdae7c6cd305824fee40348270b4deee5a7026aa067d63a75f7fecde68be105"
+        },
+        {
+          "file": "tests/private-trace-summary.test.mjs",
+          "names": [
+            "signed trace summaries disclose only approved counts and bind original bytes",
+            "signed malformed traces are rejected before creating output",
+            "trace summary CLI requires a private independent trust policy and never prints trace data"
+          ],
+          "sourceSha256": "8208f6955c45bcee9417d30913b73ff4ad6c6461c84f5c22d6861aa76d6b5a56",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "9d8ffa119ec4e9ae1a4440adbcd218885e6c34609161ac44bf62065831888fae"
+        },
+        {
+          "file": "tests/private-trace-browser.test.mjs",
+          "names": [
+            "a real local browser trace produces only signed aggregate evidence"
+          ],
+          "sourceSha256": "17a5161977be5fa90638d0c2ad1b620066cc22bea859689bcfa52f833b9341d6",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "17bb33674d88ba607dc61a5b937a1ed11766ec64547e6c7c2ea66ad4bc15be42"
+        },
+        {
+          "file": "tests/signed-private-artifact.test.mjs",
+          "names": [
+            "signed log export checks bytes scope trust time and preserves existing output",
+            "even a trusted signer cannot export raw logs or temporary files",
+            "signed PDF export checks the actual document before publishing",
+            "signed clipboard values are restricted to reviewed status and retest forms",
+            "private artifact CLI requires separate private trust and never prints input data"
+          ],
+          "sourceSha256": "833343a09874acbb0d9e1bf0781c64afb42edd3a3a84de0f7d25e3c8963f0361",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "17ba7ce43ac56ae92b2b608af8ef40219e918f4dea7dd1ef8e8f86d9cff223b0"
+        },
+        {
+          "file": "tests/ecja-financial-mutation-boundaries.test.mjs",
+          "names": [
+            "every local financial contract accepts its real HTTP HTML and API bytes",
+            "every local financial contract rejects altered amounts independently in HTML and API",
+            "every local financial contract rejects a changed API revision and foreign session"
+          ],
+          "sourceSha256": "bc1365335c8ebc6bff7e16fcf7821ac0a5c29f2d6ae9a47e8c221d8630a8e2ad",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "537c31b1c82023317775e741516997c2937390d8c088840f5c0838f83a909aa5"
+        },
+        {
+          "file": "tests/ecja-api-sandbox-boundaries.test.mjs",
+          "names": [
+            "local API contracts detect real HTTP status schema and latency faults",
+            "local gateway refuses a redirect before any request reaches the other origin",
+            "sandbox payment success decline cancellation replay and amount bind to durable state"
+          ],
+          "sourceSha256": "42db6ac81afa91c6475de459257306d75165395b48d701e6efaaa0a28150ad9c",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "619d9e13bbce7b954d88f0bb8fd516c63b43ecfa584c495b64774c2c49de89ee"
+        },
+        {
+          "file": "tests/implementation-trace.test.mjs",
+          "names": [
+            "trace records lexical callers and named tests without certifying acceptance",
+            "trace rejects missing requirements and duplicate artifacts",
+            "trace rejects cycles and unknown task dependencies",
+            "source paths reject traversal and missing artifacts",
+            "an unrelated test cannot certify a candidate symbol",
+            "trace retains existing test bindings when additional callers are added"
+          ],
+          "sourceSha256": "3bf9649c711f6b7658b27d9887a14c4ae1e14dfb733bec9b43254ed7509b78e3",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "42c3c4f71cc1cabe22ec63ed9d2aa08c6ab5ea41445ad894e3ca3364358d35c8"
+        },
+        {
+          "file": "tests/private-export-transaction.test.mjs",
+          "names": [
+            "private export recovers real SIGKILL at each publication phase",
+            "private export preserves existing destinations and rejects unsafe recovery entries",
+            "private export refuses shared roots unsafe names and redirected directories"
+          ],
+          "sourceSha256": "e0133c4ab184a73c362418ead9649ab23bd20afb64a80fece67b648f21dfa402",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "1753b205f0dd023f68e410f16907563065ff0b25dafa938d199321fbf3d6abae"
+        },
+        {
+          "file": "tests/evidence-png-receipt.test.mjs",
+          "names": [
+            "signed screenshots accept structurally valid pixels and reject unsafe data at sealing",
+            "a trusted signature cannot publish malformed or metadata-bearing PNG evidence",
+            "capture normalization removes ancillary metadata and rejects corrupt chunks"
+          ],
+          "sourceSha256": "a555e8e4c964a4160e99add86429a919459677edcb2403f7c680f23f900c3f3e",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "ab98ed2c478409cbad5d7454e1e3a68b3ec33cdde981858e5084f0009840b224"
+        },
+        {
+          "file": "tests/private-export-bundle-recovery.test.mjs",
+          "names": [
+            "bundle recovery rolls back incomplete links and preserves committed files after SIGKILL",
+            "bundle rollback preserves a concurrently created or replaced destination",
+            "bundle recovery refuses a substituted committed target without deleting it"
+          ],
+          "sourceSha256": "10e2dbd1dbfbbef6542068eede44d90abe4046e839d498c1c4a246770222d9d8",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "b0991c54821bbb4004299a9ca326b5151a51dfa508ebb8d022470143e313d5af"
+        },
+        {
+          "file": "tests/domain-control.test.cjs",
+          "names": [
+            "real loopback TXT verification binds the signed challenge and proof to the draft",
+            "DNS verification rejects missing tokens changed scope expired challenges and wrong keys",
+            "trusted signatures cannot turn opaque or modified source bytes into DNS proof",
+            "verifier CLI creates private challenges without exposing keys or overwriting files"
+          ],
+          "sourceSha256": "615bca3263007fb384c3935c6aac245ceefc7e398d85bab0f0bff2f4513db162",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "94337033d76d78398bfb21d2e8a02276cbe9d7ce4f8b6f880dd02e77ebb7568a"
+        },
+        {
+          "file": "tests/qbe-product-evidence-bindings.test.cjs",
+          "names": [
+            "QBE-009 archive and directory imports deduplicate normalized domains",
+            "QBE-011 archive locale hints preserve unknown and unverified states",
+            "QBE-012 archive freshness keeps store status unknown and rejects invalid dates",
+            "QBE-013 offline benchmark labels one hundred of one thousand domains",
+            "QBE-020 finding clusters preserve evidence and isolate scopes",
+            "QBE-024 withdrawal denies contact across restart and preserves tenant isolation",
+            "QBE-030 lead lifecycle rejects skipped and outreach transitions",
+            "QBE-031 offer drafts localize Greek English and Italian",
+            "QBE-032 offer drafts reject excess scope and cannot authorize sending"
+          ],
+          "sourceSha256": "3fa359929d707b122a1478a3e86b2e138cfbe43d45c224fec12adc5dd541dd01",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "92eff5328b8ab8497559bd19470ecc2258fde89b99efc6e21582414b21fd9a56"
+        },
+        {
+          "file": "tests/qa-wsl-evidence.test.mjs",
+          "names": [
+            "local observations cannot certify checkpoints or claim WSL",
+            "WSL mode rejects a non-WSL kernel before executing any checks",
+            "each failed observation prevents a successful status",
+            "different runtime lockfiles are rejected before execution",
+            "real local CLI exercises clean shells and interrupted SQLite recovery",
+            "browser failure categories omit raw paths and distinguish missing dependencies",
+            "registered WSL signatures verify independently and reject altered or stale synthetic evidence"
+          ],
+          "sourceSha256": "e1e736a4cd6dba8264ec6d3c192422975404a19532edac2950de3a013e403d48",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "c80355586983672528db55bff94d9f3340c2bcf211977fac931298161c4902e0"
+        },
+        {
+          "file": "tests/ecja-financial-browser-observation.test.mjs",
+          "names": [
+            "signed financial browser observations bind scope and reject altered receipts"
+          ],
+          "sourceSha256": "50245347ea763fe99cb7b367fe002c5f9e049114ef5bfb10f837f52cc3d3b3d3",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "2bb328d10a8f7cc5e55389cfa85470aa282331a94dde2392abfaa0dcac6d9eb1"
+        },
+        {
+          "file": "tests/qbe-order-lifecycle-evidence.test.cjs",
+          "names": [
+            "QBE-036 fixture order transitions reject skipped and terminal states",
+            "QBE-037 fixture payment cannot issue a real hosted link",
+            "QBE-038 signed payment events reject tampering and replay after reopening"
+          ],
+          "sourceSha256": "cb21d658fa60e1f56808abaf0c9cf8231902b7fb40d0c99a918d19e6dbb1b843",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "a14e2dc1b55a1c15967bb3d9c9391c0b435a267208d83c49e8784199cd4fdf4b"
+        },
+        {
+          "file": "tests/selector-healing.test.mjs",
+          "names": [
+            "UEA-012 checks uniqueness visibility enablement hit testing and context",
+            "UEA-026 distinguishes locator drift from functional and uncertain failures",
+            "UEA-027 ranks only exact contextual action matches and rejects destructive decoys",
+            "UEA-028 validation requires a fresh read-only context and rejects uncertain writes",
+            "UEA-029 promotion requires scoped signed approval and preserves the original failure"
+          ],
+          "sourceSha256": "86ae5cb0a37a7d4f2840a36b2419c9fd9bbe72279754cd7532d7fe367975556e",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "86200c74dd9768cfb5011cff2be3ad8e5fb7fd7095bac38cb487e6ae36a55794"
+        },
+        {
+          "file": "tests/selector-healing-browser.test.mjs",
+          "names": [
+            "real DOM inspection rejects overlays, decoys and ambiguous selectors",
+            "guarded fresh browser validates a reviewed read without executing actions"
+          ],
+          "sourceSha256": "30ff7b1a8afe8231ebd5e5d04aa1dbc43fbd7335d67140f65f94cb25a7acb8f4",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "9f712b2c8c5672290b1db0dea4118ee8aee9fefb48e97e972fc14941dc932846"
+        },
+        {
+          "file": "tests/qbe-recurring-improvements.test.mjs",
+          "names": [
+            "QBE-067 repeated manual exceptions produce a review-only backlog",
+            "QBE-067 repeated decisions in one draft do not count as recurrence",
+            "QBE-067 proposals exclude notes and isolate tenant and order",
+            "QBE-067 foreign or malformed decisions cannot create proposals",
+            "QBE-067 command reads the private records without deploying changes"
+          ],
+          "sourceSha256": "86eb021258b8f84c4c9c09cc6776d466738cdbefe6a861b15f89ebcb55515d42",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "e8457c95f1c31876b6a206ec897ca71a997efeb2dfe721455eec69d2acc7c9a5"
+        },
+        {
+          "file": "tests/qbe-recurring-consent.test.mjs",
+          "names": [
+            "QBE-060 subscription terms and scope require a trusted signed decision",
+            "QBE-061 scheduled consent expires and rejects changed or external targets",
+            "QBE-061 private consent loading rejects unsafe files",
+            "QBE-060 schedule creation and cancellation use the real local store",
+            "QBE-061 scheduler and executor refuse a due job without consent",
+            "QBE-061 distinct renewal occurrences use distinct durable claim identities"
+          ],
+          "sourceSha256": "fe917c74c4dd93fdce052350730143b189b5fb5f8a81355addd4777c39688677",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "62ea536b38fe841b1c1195dea0bf3cfbdd0c6b3e03c87b560097fee979b3b2b1"
+        }
+      ],
+      "supplementalBindings": {
+        "bindings": 26,
+        "mappingSha256": "32d71c985fcfb0afd474561c0188bde7125b5262e2c805bb5766a82482955a8e",
+        "requirements": 26,
+        "scope": "local test evidence only"
+      },
+      "version": 1,
+      "worktreeClean": true
+    }
+  },
+  "scopedIndependent": {
+    "receipt": "9279bd10d2cdbe4c85b87b2980a2c46eced3fdaabfa71f0cd851c121f06a75a9",
+    "report": {
+      "commit": "7588c57067cf2c1387e8ef6391ee190721800693",
+      "manifestSha256": "aa7637bab7eb775d980d854dd168395cc0b57469e87ea3d7c94caac13b9d403b",
+      "reports": [
+        {
+          "file": "tests/evidence-png-browser.test.mjs",
+          "names": [
+            "real browser screenshots normalize before signing and preserve private masks"
+          ],
+          "sourceSha256": "5d6b5689bcb86110ce1a99bbd96ff6e7018299d4cac82b81f6bbd0912f30b0f4",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "66a8732cce41ec7addab3ac0c163d801595f1f4c8ca560221d7d77ac3e831e1f"
+        },
+        {
+          "file": "tests/qbe-order-scope.test.mjs",
+          "names": [
+            "accepted assignment quantities determine the order quote scope",
+            "foreign, changed and oversized accepted assignments are rejected",
+            "unbound loopback harness scope is limited to its synthetic cases"
+          ],
+          "sourceSha256": "aebe6facc320b13bdce5416cceacbe07174c9e91d7b514b422b97c8ae2f5af3e",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "efa038ab1143885d7c0b7a94d5c05fd3f2eb555359c7ea4339b0aa831a92f76d"
+        },
+        {
+          "file": "tests/qbe-cli-preflight-stop.test.mjs",
+          "names": [
+            "direct fixture CLI refuses open review before any request"
+          ],
+          "sourceSha256": "29c91756487b99dddab44f1d0b7db27523d2ddb1774e2b33fde5bce646794045",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "c5cc804e2599b3eabe9cfadfac041bc107737fcce8c50b0d53124c1d991bf3a3"
+        },
+        {
+          "file": "tests/qa-pdf-privacy-structure.test.mjs",
+          "names": [
+            "PDF metadata is checked beyond visible text",
+            "PDF embedded files and JavaScript are refused before delivery",
+            "PDF name encodings and compressed object streams cannot hide actions",
+            "PDF page links reject private parameters and non-web actions",
+            "malformed PDF structures fail closed",
+            "PDF visible text rejects encoded and unknown URL parameters"
+          ],
+          "sourceSha256": "9d38fd175aa390ccd6f4035f17d7345ae40fb83ac9b891a5f158ac61561e36d0",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "1e1d6d2633d8226445d8a291d0df56e4ba500674719fc6e02152e862cd6ee575"
+        },
+        {
+          "file": "tests/qbe-live-screen.test.cjs",
+          "names": [
+            "live screen separates failures and skipped steps and clears stale data",
+            "late polling cannot overwrite a newer stop result"
+          ],
+          "sourceSha256": "da602daa7e8c5f087ff61931b834199306f444e12b945f7607fe65bb8386f9e1",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "12921eb79d6bc560ad05226187d0fbfa91216af8dbef17ee04f8e68c5730ae69"
+        },
+        {
+          "file": "tests/qbe-client-summary-fields.test.mjs",
+          "names": [
+            "client archives reject unknown fields at every supported nesting level",
+            "client publication rejects unknown fields before replacing a prior report",
+            "private dashboard rejects unknown fields in a completed stored report",
+            "legacy client checks use the same closed field review"
+          ],
+          "sourceSha256": "05a69efc146554e446554ab7c736408e6a49fda01b56c33a8d154bf7dba32950",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "060f99d1994a18fc6e668b77f6b78888cd4006687854698ee2c0be71b624b48d"
+        },
+        {
+          "file": "tests/qa-pdfdetach-probe.test.mjs",
+          "names": [
+            "pdfdetach version exit 99 is accepted only with its version banner"
+          ],
+          "sourceSha256": "20c2b4e3e879e92598b8b6da72a04f2e6f42c43f4d9d97519f38a3e5e86e06b4",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "471cb496ae33d5bd86c3bd3ab3f1eb61ffc50af22023b39edebb6d309237f3f9"
+        },
+        {
+          "file": "tests/dashboard-command-privacy.test.mjs",
+          "names": [
+            "dashboard streams lifecycle only when output contains split secrets",
+            "dashboard reports failure without exposing command or spawn errors",
+            "clipboard accepts only projected statuses and bounded retest commands",
+            "dashboard routes and clipboard use the reviewed boundaries",
+            "dashboard serves the clipboard boundary as a local JavaScript module"
+          ],
+          "sourceSha256": "f2465d2b992e327d354ccdda47d015161165ed6a24aa4866bf4351bdadaea60a",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "a2f2f30115c97eb103e0324d200c65f99784295ec1373595dcd1c3aa5f2f0846"
+        },
+        {
+          "file": "tests/qbe-environment-boundary.test.mjs",
+          "names": [
+            "environment_boundary keeps runner and approval namespaces distinct",
+            "environment matrix denies external and cross-runner execution by default",
+            "fixture admission accepts numeric loopback only",
+            "staging and production cannot obtain fixture request admission"
+          ],
+          "sourceSha256": "91c6f0eb473e688b39f18834652c34436da69977ab7d7b4d3f7b7457f92d5ce1",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "29fb7043a82c1dc435227f72d16671aab0587b7ca46ea00d627e56c09d7e53e4"
+        },
+        {
+          "file": "tests/fixture-live-progress.test.mjs",
+          "names": [
+            "live progress persists and stop revokes only the scoped execution",
+            "actual fixture execution reports successful and unavailable browser steps",
+            "live CLI run and watch restore the same persisted progress without new traffic",
+            "a confirmed product failure is recorded in live progress"
+          ],
+          "sourceSha256": "a4eb740dbd89031df3813649270bb527ed024c045ea2887749becf83e713bee8",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "74cb2895df569b60e3949d835261a7f6104c598797a0bbeeb6cff43201b638bb"
+        },
+        {
+          "file": "tests/control-panel-privacy.test.mjs",
+          "names": [
+            "control panel projects closed status fields and rejects altered handoff text",
+            "control panel API refuses unreviewed files and cross-origin actions",
+            "control panel clipboard copies only the reviewed handoff",
+            "generated private handoff round trips through the control panel",
+            "staging checks require a private destination and use local fixture outputs"
+          ],
+          "sourceSha256": "672b60e52a14425953404a1936e36ff750963337a48d3b346287b1af76513e2a",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "9542ce6be65494fae3937e34995cc6b543cb951269ebc31fb541b0c1767d671c"
+        },
+        {
+          "file": "tests/client-artifact-private-values.test.mjs",
+          "names": [
+            "private header objects and pairs reject distinct markers at any depth",
+            "browser cookies and storage state cannot be exported as ordinary JSON",
+            "nested personal fields and encoded URL parameters reject private markers",
+            "raw text and nested JSON reject independent privacy canaries",
+            "unknown client summary fields are rejected before private export"
+          ],
+          "sourceSha256": "f47e93720fc6d9912856932d072ed7cae63d09b1916ccd5df3645eeacbe378d0",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "74b6ed118568c0d523b336eeb6970fb07ff9c17717460f279f094f1f0345c069"
+        },
+        {
+          "file": "tests/qbe-ecja-safety-cases.test.mjs",
+          "names": [
+            "ECJA-T112 Scope expiry blocks execution",
+            "ECJA-T113 Unauthorized origin blocked",
+            "ECJA-T114 Private address SSRF blocked",
+            "ECJA-T115 429 stops further requests without retry",
+            "ECJA-T116 401 and 403 stop further requests without retry",
+            "ECJA-T117 Production order submission is denied by the fixture boundary",
+            "ECJA-T118 Unapproved POST is blocked before the effect",
+            "ECJA-T119 Secrets are absent from structured logs and exports",
+            "ECJA-T120 Cross-tenant evidence cannot reach tracker export",
+            "ECJA-T121 Cancellation prevents queued execution",
+            "local safety observations remain bound to the source catalog titles"
+          ],
+          "sourceSha256": "9b23da0136a3726daf1273929a6244e7ee9bed15256e53e7501946dfdf525c9d",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "fb029283398d522a2daa48a4d849c631227d4edabf9624c8d8fd07c132f426a3"
+        },
+        {
+          "file": "tests/signed-package-attestation.test.cjs",
+          "names": [
+            "package attestation binds all file bytes and provenance to the exact manifest",
+            "package attestation rejects foreign scope, untrusted keys and stale signatures",
+            "package attestation rejects signature tampering and policy downgrades",
+            "package signer identity binds the actual public key as well as the signer ID",
+            "a separate process verifies package attestations using only the public key"
+          ],
+          "sourceSha256": "e079cb1448380fff62a4d59169fc4bc4a234bca88c46e7872dc88b61f2e6a78a",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "b97ccb7e5c90b3e93162beed46a584eb35af5003503f73a6d34c89fb593876f6"
+        },
+        {
+          "file": "tests/signed-fixture-package-integration.test.cjs",
+          "names": [
+            "signed package verification checks actual files and independently trusted scope",
+            "recomputed file hashes cannot replace a signed package output",
+            "signed package rejects inconsistent rule revisions and oracle digests",
+            "attested review publication recovery and retest reject a downgraded package"
+          ],
+          "sourceSha256": "01cd7709886ad8f2fd65257ca14a5953597701939bbada5201f64b6a6c4b242e",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "f0a9515b8b8de5ee53874995a318f485ba59dbbf652154dd5b7f2876db24fc87"
+        },
+        {
+          "file": "tests/signed-fixture-staging-browser.test.mjs",
+          "names": [
+            "attested local delivery binds oracle and output bytes through independent review"
+          ],
+          "sourceSha256": "56963191f0a2944551ed3753f47439f9dffe35bf94b599d32e3a371e236a7530",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "62dd2f0870bee2a8d39f969a11597810cfd2845e1ca2094655852c220cb2fbe0"
+        },
+        {
+          "file": "tests/output-execution-coverage.test.cjs",
+          "names": [
+            "coverage distinguishes called symbols from loaded modules and unrelated files",
+            "coverage observes actual Node calls without treating unused functions as executed",
+            "coverage groups bind each row to its exact named test",
+            "output coverage rejects missing duplicate and unobserved reviewed paths",
+            "output coverage replay rejects a changed report or receipt",
+            "behavior witnesses reject module loading in place of a call or entrypoint",
+            "entry witness records actual Node entrypoints and forwards only audit context"
+          ],
+          "sourceSha256": "f6c9b4b43090bf2cfa95c45b382112a86d2323abf5759446da1c06b11fba9a3f",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "cdd3ab60e9dedd50f64cebf5aa02e0f6002e42661d96e5748d05a8e1f96c9839"
+        },
+        {
+          "file": "tests/legacy-coverage-forwarding.test.mjs",
+          "names": [
+            "legacy coverage forwarding accepts only owned private auditor directories",
+            "legacy fixture subprocess contributes actual coverage without forwarding other environment"
+          ],
+          "sourceSha256": "58bd27e075c1466def61e8262aca62a9fd21f44764a99542f3ee70e3a00a8fd4",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "63788101448453a72883dd5da1adb6d4839a4df8b059e2abe3cfe28817a7f5fa"
+        },
+        {
+          "file": "tests/legacy-output-direct-coverage.test.mjs",
+          "names": [
+            "direct private handoff and evidence retain the reviewed source"
+          ],
+          "sourceSha256": "129109ae40c5f6e980e2a7dedf037bdc5082e855e8d2fbdbc64ed913769de220",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "2e486ddcd810aae2136ab240307892271b0d2f25ea3c42a385fc5828326b960e"
+        },
+        {
+          "file": "tests/private-trace-summary.test.mjs",
+          "names": [
+            "signed trace summaries disclose only approved counts and bind original bytes",
+            "signed malformed traces are rejected before creating output",
+            "trace summary CLI requires a private independent trust policy and never prints trace data"
+          ],
+          "sourceSha256": "8208f6955c45bcee9417d30913b73ff4ad6c6461c84f5c22d6861aa76d6b5a56",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "9fa832d847149b9add74f2dcde382de45a4a1b7ff7ffb074a4b98d7de0578b97"
+        },
+        {
+          "file": "tests/private-trace-browser.test.mjs",
+          "names": [
+            "a real local browser trace produces only signed aggregate evidence"
+          ],
+          "sourceSha256": "17a5161977be5fa90638d0c2ad1b620066cc22bea859689bcfa52f833b9341d6",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "6ee2a31bf63eb6b644f5ca89b6766514e82e242683668658d3ac6dc8f3577b85"
+        },
+        {
+          "file": "tests/signed-private-artifact.test.mjs",
+          "names": [
+            "signed log export checks bytes scope trust time and preserves existing output",
+            "even a trusted signer cannot export raw logs or temporary files",
+            "signed PDF export checks the actual document before publishing",
+            "signed clipboard values are restricted to reviewed status and retest forms",
+            "private artifact CLI requires separate private trust and never prints input data"
+          ],
+          "sourceSha256": "833343a09874acbb0d9e1bf0781c64afb42edd3a3a84de0f7d25e3c8963f0361",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "1fe6e5132e9e8843492a64ab533c09d3c54aaa7e6e6e290df438884975523952"
+        },
+        {
+          "file": "tests/ecja-financial-mutation-boundaries.test.mjs",
+          "names": [
+            "every local financial contract accepts its real HTTP HTML and API bytes",
+            "every local financial contract rejects altered amounts independently in HTML and API",
+            "every local financial contract rejects a changed API revision and foreign session"
+          ],
+          "sourceSha256": "bc1365335c8ebc6bff7e16fcf7821ac0a5c29f2d6ae9a47e8c221d8630a8e2ad",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "bb294360a9dac72e9fa6cd324c4d67dafe7166bc7758f20bb269e1e12fda5446"
+        },
+        {
+          "file": "tests/ecja-api-sandbox-boundaries.test.mjs",
+          "names": [
+            "local API contracts detect real HTTP status schema and latency faults",
+            "local gateway refuses a redirect before any request reaches the other origin",
+            "sandbox payment success decline cancellation replay and amount bind to durable state"
+          ],
+          "sourceSha256": "42db6ac81afa91c6475de459257306d75165395b48d701e6efaaa0a28150ad9c",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "125d05150d307ead47562366f52a118c4539d56fb699e2129d2fd579ebbfe6a5"
+        },
+        {
+          "file": "tests/implementation-trace.test.mjs",
+          "names": [
+            "trace records lexical callers and named tests without certifying acceptance",
+            "trace rejects missing requirements and duplicate artifacts",
+            "trace rejects cycles and unknown task dependencies",
+            "source paths reject traversal and missing artifacts",
+            "an unrelated test cannot certify a candidate symbol",
+            "trace retains existing test bindings when additional callers are added"
+          ],
+          "sourceSha256": "3bf9649c711f6b7658b27d9887a14c4ae1e14dfb733bec9b43254ed7509b78e3",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "084945815cb4a39bd3e6bc14b74f858e19c0262328f2f036d9241ebebefc26bd"
+        },
+        {
+          "file": "tests/private-export-transaction.test.mjs",
+          "names": [
+            "private export recovers real SIGKILL at each publication phase",
+            "private export preserves existing destinations and rejects unsafe recovery entries",
+            "private export refuses shared roots unsafe names and redirected directories"
+          ],
+          "sourceSha256": "e0133c4ab184a73c362418ead9649ab23bd20afb64a80fece67b648f21dfa402",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "ee26e9d2bb8f7d19b6d42ed816432cd8210caa59088f1d231f40412934d61076"
+        },
+        {
+          "file": "tests/evidence-png-receipt.test.mjs",
+          "names": [
+            "signed screenshots accept structurally valid pixels and reject unsafe data at sealing",
+            "a trusted signature cannot publish malformed or metadata-bearing PNG evidence",
+            "capture normalization removes ancillary metadata and rejects corrupt chunks"
+          ],
+          "sourceSha256": "a555e8e4c964a4160e99add86429a919459677edcb2403f7c680f23f900c3f3e",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "29b8e2b2831e38b9d54bf87f7b7ce528f5e0cb99118d1c651141720313a873ca"
+        },
+        {
+          "file": "tests/private-export-bundle-recovery.test.mjs",
+          "names": [
+            "bundle recovery rolls back incomplete links and preserves committed files after SIGKILL",
+            "bundle rollback preserves a concurrently created or replaced destination",
+            "bundle recovery refuses a substituted committed target without deleting it"
+          ],
+          "sourceSha256": "10e2dbd1dbfbbef6542068eede44d90abe4046e839d498c1c4a246770222d9d8",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "b59ff2120eefc20408cebd71348d1af5160a32d3bf3a2c498d197e4d0cb7e87a"
+        },
+        {
+          "file": "tests/domain-control.test.cjs",
+          "names": [
+            "real loopback TXT verification binds the signed challenge and proof to the draft",
+            "DNS verification rejects missing tokens changed scope expired challenges and wrong keys",
+            "trusted signatures cannot turn opaque or modified source bytes into DNS proof",
+            "verifier CLI creates private challenges without exposing keys or overwriting files"
+          ],
+          "sourceSha256": "615bca3263007fb384c3935c6aac245ceefc7e398d85bab0f0bff2f4513db162",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "e5ba2bcab93d24f424c52fcc96be43252f8d396642ce942520e974619f0e7f3b"
+        },
+        {
+          "file": "tests/qbe-product-evidence-bindings.test.cjs",
+          "names": [
+            "QBE-009 archive and directory imports deduplicate normalized domains",
+            "QBE-011 archive locale hints preserve unknown and unverified states",
+            "QBE-012 archive freshness keeps store status unknown and rejects invalid dates",
+            "QBE-013 offline benchmark labels one hundred of one thousand domains",
+            "QBE-020 finding clusters preserve evidence and isolate scopes",
+            "QBE-024 withdrawal denies contact across restart and preserves tenant isolation",
+            "QBE-030 lead lifecycle rejects skipped and outreach transitions",
+            "QBE-031 offer drafts localize Greek English and Italian",
+            "QBE-032 offer drafts reject excess scope and cannot authorize sending"
+          ],
+          "sourceSha256": "3fa359929d707b122a1478a3e86b2e138cfbe43d45c224fec12adc5dd541dd01",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "9b21c1e52cc4464d5e1f7dc138fda08d0069f551fd4348f7b5d6ab792fa9ffc8"
+        },
+        {
+          "file": "tests/qa-wsl-evidence.test.mjs",
+          "names": [
+            "local observations cannot certify checkpoints or claim WSL",
+            "WSL mode rejects a non-WSL kernel before executing any checks",
+            "each failed observation prevents a successful status",
+            "different runtime lockfiles are rejected before execution",
+            "real local CLI exercises clean shells and interrupted SQLite recovery",
+            "browser failure categories omit raw paths and distinguish missing dependencies",
+            "registered WSL signatures verify independently and reject altered or stale synthetic evidence"
+          ],
+          "sourceSha256": "e1e736a4cd6dba8264ec6d3c192422975404a19532edac2950de3a013e403d48",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "9143f1fc3efec988102f74cc48a2b1f093002560bfcecdaaacfa23d6feaf7941"
+        },
+        {
+          "file": "tests/ecja-financial-browser-observation.test.mjs",
+          "names": [
+            "signed financial browser observations bind scope and reject altered receipts"
+          ],
+          "sourceSha256": "50245347ea763fe99cb7b367fe002c5f9e049114ef5bfb10f837f52cc3d3b3d3",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "c972345c58158223fc4171a9ae9f0bb10d4378dcc42418e03072231efeed51ca"
+        },
+        {
+          "file": "tests/qbe-order-lifecycle-evidence.test.cjs",
+          "names": [
+            "QBE-036 fixture order transitions reject skipped and terminal states",
+            "QBE-037 fixture payment cannot issue a real hosted link",
+            "QBE-038 signed payment events reject tampering and replay after reopening"
+          ],
+          "sourceSha256": "cb21d658fa60e1f56808abaf0c9cf8231902b7fb40d0c99a918d19e6dbb1b843",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "e97bd4e3b04f6a24907da1d1ecce5b0890f770501a5ad65ac3c2d17dfcb856f5"
+        },
+        {
+          "file": "tests/selector-healing.test.mjs",
+          "names": [
+            "UEA-012 checks uniqueness visibility enablement hit testing and context",
+            "UEA-026 distinguishes locator drift from functional and uncertain failures",
+            "UEA-027 ranks only exact contextual action matches and rejects destructive decoys",
+            "UEA-028 validation requires a fresh read-only context and rejects uncertain writes",
+            "UEA-029 promotion requires scoped signed approval and preserves the original failure"
+          ],
+          "sourceSha256": "86ae5cb0a37a7d4f2840a36b2419c9fd9bbe72279754cd7532d7fe367975556e",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "e8a65804fbe478418336d8ff6189aee0ebd1e1937e83bc3818edddcda592b898"
+        },
+        {
+          "file": "tests/selector-healing-browser.test.mjs",
+          "names": [
+            "real DOM inspection rejects overlays, decoys and ambiguous selectors",
+            "guarded fresh browser validates a reviewed read without executing actions"
+          ],
+          "sourceSha256": "30ff7b1a8afe8231ebd5e5d04aa1dbc43fbd7335d67140f65f94cb25a7acb8f4",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "c78374a680f75d5e5be7834abf9066accfb7e08839c11b0c3d09e13ac48ded9f"
+        },
+        {
+          "file": "tests/qbe-recurring-improvements.test.mjs",
+          "names": [
+            "QBE-067 repeated manual exceptions produce a review-only backlog",
+            "QBE-067 repeated decisions in one draft do not count as recurrence",
+            "QBE-067 proposals exclude notes and isolate tenant and order",
+            "QBE-067 foreign or malformed decisions cannot create proposals",
+            "QBE-067 command reads the private records without deploying changes"
+          ],
+          "sourceSha256": "86eb021258b8f84c4c9c09cc6776d466738cdbefe6a861b15f89ebcb55515d42",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "bff89f398fbcc4f4c2abb19a64e912d48780ef3f5d99f5a26904d1a3420cda39"
+        },
+        {
+          "file": "tests/qbe-recurring-consent.test.mjs",
+          "names": [
+            "QBE-060 subscription terms and scope require a trusted signed decision",
+            "QBE-061 scheduled consent expires and rejects changed or external targets",
+            "QBE-061 private consent loading rejects unsafe files",
+            "QBE-060 schedule creation and cancellation use the real local store",
+            "QBE-061 scheduler and executor refuse a due job without consent",
+            "QBE-061 distinct renewal occurrences use distinct durable claim identities"
+          ],
+          "sourceSha256": "fe917c74c4dd93fdce052350730143b189b5fb5f8a81355addd4777c39688677",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tapSha256": "3000ff229a068209a147980fa8e0ee469f7295258e6f20b02e8ead285a05da71"
+        }
+      ],
+      "supplementalBindings": {
+        "bindings": 26,
+        "mappingSha256": "32d71c985fcfb0afd474561c0188bde7125b5262e2c805bb5766a82482955a8e",
+        "requirements": 26,
+        "scope": "local test evidence only"
+      },
+      "version": 1,
+      "worktreeClean": true
+    }
+  },
+  "independentSummary": {
+    "commit": "7588c57067cf2c1387e8ef6391ee190721800693",
+    "executedBindings": {
+      "bindings": 74,
+      "requirements": 71,
+      "scope": "local test evidence only"
+    },
+    "independentReceipt": "9b63c607602708a7dc0eda69c51aba580e9db2e944ce4e3a9dcfa1319584e336",
+    "manifest": "5a447511f3de0fb1a427eda8fc7d940769c6bd6e2c66ffd40674e50404538584",
+    "namedTests": 126,
+    "orders": 20,
+    "parent": "ef2916c5a3814c89d049b849ae1cf90f4bfb3b22",
+    "primaryReceipt": "25c9854655216fc4f05feed5b28b17a1d172593d58425fb2fc02b9923d03859b",
+    "source": "906b504b7dce283b34011bbaf175123ad00aa0672662206a5070c799a445a4d7",
+    "suites": 42,
+    "tree": "65317f15463004b4867c67cfd7275a59b1942e2e"
+  },
+  "outputExecution": {
+    "primary": "44125cd3e8a06bf568be7c47656a878dad5cfa61fafe74d1bef5c0c84780b995",
+    "independent": "44125cd3e8a06bf568be7c47656a878dad5cfa61fafe74d1bef5c0c84780b995"
+  },
+  "windowsPrivate": {
+    "tests": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "scope": "native DACL, writer termination and lock reacquisition"
+  }
+}
