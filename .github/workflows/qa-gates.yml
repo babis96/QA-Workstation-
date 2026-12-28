@@ -9,6 +9,8 @@ on:
 jobs:
   qa-gates:
     runs-on: ubuntu-latest
+    env:
+      QA_PRIVATE_LEGACY_OUTPUT_ROOT: ${{ runner.temp }}/qa-ops-evidence
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -16,7 +18,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
 
       - name: Run secret guard
         run: node scripts/check-secrets.mjs
@@ -27,33 +29,31 @@ jobs:
           node scripts/verify-p0.mjs
 
       - name: Run unified ops pipeline
+        id: ops
+        continue-on-error: true
         run: |
-          set +e
-          node scripts/run-ops-pipeline.mjs --out-dir artifacts/ci-latest
-          rc=$?
-          if [ "$rc" -eq 0 ] || [ "$rc" -eq 2 ]; then
-            echo "Pipeline exited with $rc (GO)"
-            exit 0
-          fi
-          exit "$rc"
+          mkdir -m 700 "$QA_PRIVATE_LEGACY_OUTPUT_ROOT"
+          node scripts/run-ops-pipeline.mjs --out-dir "$QA_PRIVATE_LEGACY_OUTPUT_ROOT"
 
       - name: Build evidence report
+        id: evidence
+        if: steps.ops.outcome != 'skipped'
+        continue-on-error: true
         run: |
-          set +e
-          node scripts/build-evidence-report.mjs --summary artifacts/ci-latest/summary.json --out artifacts/ci-latest/client-evidence.md
-          rc=$?
-          if [ "$rc" -eq 0 ] || [ "$rc" -eq 2 ]; then
-            echo "Evidence report exited with $rc (GO or INCOMPLETE due to env-gated skips)"
-            exit 0
-          fi
-          exit "$rc"
+          node scripts/build-evidence-report.mjs --summary "$QA_PRIVATE_LEGACY_OUTPUT_ROOT/summary.json" --out "$QA_PRIVATE_LEGACY_OUTPUT_ROOT/client-evidence.md"
+
+      - name: Require complete ops and evidence results
+        if: always() && steps.ops.outcome != 'skipped'
+        run: |
+          test '${{ steps.ops.outcome }}' = success
+          test '${{ steps.evidence.outcome }}' = success
 
       - name: Upload pipeline artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: qa-pipeline-artifacts
-          path: artifacts/ci-latest/
+          path: ${{ runner.temp }}/qa-ops-evidence/
           if-no-files-found: ignore
 
   product-local-gates:

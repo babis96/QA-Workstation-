@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-98001",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Repair CI runtime and private synthetic artifact configuration",
+  "outcome": "Use the pinned Node runtime and explicit private directories for existing synthetic report workflows.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Inspect the failing CI jobs and the private fixture export contract.",
+    "Align the workflow runtime with Node 24 and configure private synthetic artifact directories without bypassing checks."
+  ],
+  "scope": {
+    "include": [
+      "CI runtime and private fixture artifact wiring."
+    ],
+    "exclude": [
+      "Main, paid services, publication, trusted verifier decisions and live customer actions."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".github/workflows/qa-gates.yml",
+      "purpose": "Observed failing runtime."
+    },
+    {
+      "path": ".github/workflows/report-regression.yml",
+      "purpose": "Synthetic report workflow."
+    },
+    {
+      "path": ".github/workflows/shop-proof.yml",
+      "purpose": "Synthetic shop proof workflow."
+    },
+    {
+      "path": "lib/private-fixture-export.mjs",
+      "purpose": "Private export requirements."
+    }
+  ],
+  "outputs": [
+    ".github/workflows/qa-gates.yml",
+    ".github/workflows/report-regression.yml",
+    ".github/workflows/shop-proof.yml"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Affected CI jobs use Node 24.",
+      "check": {
+        "kind": "file_contains",
+        "path": ".github/workflows/report-regression.yml",
+        "text": "node-version: 24"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Shop proof uses an explicitly private synthetic output directory.",
+      "check": {
+        "kind": "file_contains",
+        "path": ".github/workflows/shop-proof.yml",
+        "text": "QA_PRIVATE_LEGACY_OUTPUT_ROOT"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798427024,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798427025,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798427032,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}
