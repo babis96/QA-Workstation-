@@ -14,7 +14,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
+      - name: Diagnose Windows private storage prerequisites
+        if: runner.os == 'Windows'
+        run: node scripts/windows-private-storage-probe.cjs
       - run: node scripts/check-retests.mjs
       - run: node scripts/check-hub.mjs --powershell
       - name: Verify isolation and technical pipeline

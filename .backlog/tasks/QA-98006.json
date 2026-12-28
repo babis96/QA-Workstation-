@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-98006",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Measure native Windows private-storage prerequisites",
+  "outcome": "Measure Windows ACL, file-mode and cross-process SQLite lock behavior using only temporary synthetic data.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Inspect the Windows retest failure and the current private-path and locking guards.",
+    "Run a non-sensitive Windows ACL and SQLite lock probe before the existing retest.",
+    "Keep the existing retest and its failure visible."
+  ],
+  "scope": {
+    "include": [
+      "Windows runner diagnostic using temporary synthetic files."
+    ],
+    "exclude": [
+      "Main, paid services, publication, customer actions, weakening private-storage checks, and pretending Windows retests passed."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".github/workflows/retest-hub.yml",
+      "purpose": "Observed Windows retest failure."
+    },
+    {
+      "path": "lib/private-artifact-files.mjs",
+      "purpose": "Current file checks and POSIX lock."
+    },
+    {
+      "path": "lib/legacy-private-output.mjs",
+      "purpose": "Current private output requirements."
+    }
+  ],
+  "outputs": [
+    ".github/workflows/retest-hub.yml",
+    "scripts/windows-private-storage-probe.cjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "The Windows job runs the private-storage diagnostic before the existing retest.",
+      "check": {
+        "kind": "file_contains",
+        "path": ".github/workflows/retest-hub.yml",
+        "text": "node scripts/windows-private-storage-probe.cjs"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "The SQLite probe distinguishes a held lock from an available one.",
+      "check": {
+        "kind": "file_contains",
+        "path": "scripts/windows-private-storage-probe.cjs",
+        "text": "sqliteLockBlocked"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798436878,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798436878,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798436965,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}
