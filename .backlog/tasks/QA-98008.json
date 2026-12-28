@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-98008",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Harden private record reads and writes",
+  "outcome": "Reject unsafe private record permissions, redirected paths and concurrent modification while reading.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Reproduce unsafe permissions and mutable record reads in private temporary fixtures.",
+    "Enforce private parent and file ownership, stable file identity and bounded reads.",
+    "Run private record regressions and report actual CI outcomes."
+  ],
+  "scope": {
+    "include": [
+      "Private record storage and isolated regression tests."
+    ],
+    "exclude": [
+      "Main, paid services, live actions, changes to original acceptance or independent review."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "lib/private-record-store.mjs",
+      "purpose": "Current private record storage contract"
+    },
+    {
+      "path": "lib/qbe-private-path.cjs",
+      "purpose": "Current private record storage contract"
+    },
+    {
+      "path": "tests/private-client-reports.test.mjs",
+      "purpose": "Current private record storage contract"
+    }
+  ],
+  "outputs": [
+    "lib/private-record-store.mjs",
+    "tests/private-record-permissions.test.mjs",
+    "certifications/PRODUCT-INCREMENT-138.md"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Private record reads validate file and parent permissions and identity.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/private-record-store.mjs",
+        "text": "PRIVATE_RECORD_CHANGED"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Regression tests exercise unsafe modes and changed bytes.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/private-record-permissions.test.mjs",
+        "text": "changed while reading"
+      }
+    },
+    {
+      "id": "AC3",
+      "statement": "Record scope and actual test results.",
+      "check": {
+        "kind": "file_contains",
+        "path": "certifications/PRODUCT-INCREMENT-138.md",
+        "text": "private record"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798472110,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798472111,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798472525,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

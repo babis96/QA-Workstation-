@@ -88,7 +88,7 @@ test('interactive review authenticates with a local OIDC provider and records on
   resultModel:fixtureModel.fixtureResultModel({scopeRevision,plannedCases,businessCases,plannerCases,viewports,results:outcomes}),
   oracleBindings,oracleDigest:delivery.canonicalScopeDigest({bindings:oracleBindings})};
  manifest.signedPackageReceipt=attestation.sealPackageAttestation(manifest,{signerId:'recorder_a',privateKey:recorder.privateKey});
- fs.writeFileSync(path.join(pending,'receipt.json'),JSON.stringify(manifest,null,2));
+ fs.writeFileSync(path.join(pending,'receipt.json'),JSON.stringify(manifest,null,2),{mode:0o600});
  const digest=delivery.inspectPackage(pending),database=path.join(root,'state.sqlite');
  storeModule.openStore(database).close();
  const policy=path.join(root,'policy.json'),trust=path.join(root,'trust.json'),key=path.join(root,'reviewer.pem');

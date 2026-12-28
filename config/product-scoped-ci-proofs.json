@@ -741,5 +741,13 @@
         }
       ]
     }
+  },
+  "pendingRetest": {
+    "evidence": "certifications/PRODUCT-INCREMENT-138.md",
+    "sourceChanges": {
+      "config/legacy-output-review.json": "0ec0b7d918dca62c63e4b973a34061f4f5bfb9375c25da4f8b2cbc72ff54397c",
+      "lib/private-record-store.mjs": "b4ab07df09dceaab6f25cbb688203a170e7180f0168a1363026d0fbf65db313c",
+      "scripts/audit_scoped_ci_proofs.py": "d1b345ed003fb68af48be740af329918678ffc5d402a8769d715f10ebfafa464"
+    }
   }
 }

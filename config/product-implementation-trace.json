@@ -55,7 +55,7 @@
       "links": {}
     },
     "config/product-scoped-ci-proofs.json": {
-      "sha256": "c1cb69b3fc68e3c5f112575f4d8a06d89711442ff51a81b5aed67830fea15b8c",
+      "sha256": "8bf16c2c147b82a7205b5d58402dd06945e5cccc3740f05cf6840e55a1f64038",
       "exports": [],
       "links": {}
     },
@@ -2669,10 +2669,11 @@
       "links": {}
     },
     "lib/private-record-store.mjs": {
-      "sha256": "9ee1e9ae9c86088f54369dec20c487990e8e9ca7eb69e113b6123b7f80ce915e",
+      "sha256": "b4ab07df09dceaab6f25cbb688203a170e7180f0168a1363026d0fbf65db313c",
       "exports": [
         "readPrivateBytes",
         "readPrivateJson",
+        "readProtectedPrivateBytes",
         "uuid",
         "writePrivateBytes",
         "writePrivateJson"
@@ -4028,15 +4029,11 @@
             },
             {
               "path": "lib/private-record-store.mjs",
-              "line": 8
+              "line": 12
             },
             {
               "path": "lib/private-record-store.mjs",
-              "line": 27
-            },
-            {
-              "path": "lib/private-record-store.mjs",
-              "line": 28
+              "line": 61
             },
             {
               "path": "lib/private-render-stage.mjs",
@@ -5135,7 +5132,7 @@
       "links": {}
     },
     "scripts/audit_scoped_ci_proofs.py": {
-      "sha256": "7375171ba3347c8fa5e4881cbeada7a48e304d42985466a65554d65f7f70af43",
+      "sha256": "d1b345ed003fb68af48be740af329918678ffc5d402a8769d715f10ebfafa464",
       "exports": [],
       "links": {}
     },

@@ -71,7 +71,7 @@
       "description": "Δώσε στα 200 IDs του Α τεκμήριο ή ακριβή λόγο εκκρεμότητας. Έλεγξε διπλότυπα και εξαρτήσεις.",
       "engineeringStatus": "VERIFIED",
       "evidence": "config/product-implementation-trace.json",
-      "evidenceSha256": "afd26f2e11eacea81ff5b7fb08edf4001c7f0de0f163b779777d4b4fd5677bcb",
+      "evidenceSha256": "f0eee78dca8449b3faac3409fe9454a876a508180b4a94c02141435ed0a49301",
       "id": "FIX-001-04",
       "operationalStatus": "open",
       "primaryCause": null,
@@ -178,12 +178,12 @@
         "QA-0202": "awaiting_verification"
       },
       "description": "T119 — Έλεγξε headers, cookies, nested JSON, κωδικοποιημένες URL, προσωπικά δεδομένα και άγνωστα πεδία με μοναδικούς συνθετικούς δείκτες.",
-      "engineeringStatus": "VERIFIED",
-      "evidence": "certifications/PRODUCT-INCREMENT-133.md",
-      "evidenceSha256": "d8389c1c7f852fce356321c2f22706f8c96a8ae8a749bae42dcdf14b1005413b",
+      "engineeringStatus": "PARTIAL",
+      "evidence": "certifications/PRODUCT-INCREMENT-138.md",
+      "evidenceSha256": "9c77fc53589f5961a8dc343a9c776689438e1786fbd398abcdeac4a1c3ce9c06",
       "id": "FIX-002-04",
       "operationalStatus": "open",
-      "primaryCause": null,
+      "primaryCause": "revalidation",
       "relatedIdsWithMappedLocalTests": [
         "APQA-015",
         "RIE-006"
@@ -192,7 +192,7 @@
         "RIE-006",
         "APQA-015"
       ],
-      "remaining": "",
+      "remaining": "Changed private record reader requires a fresh primary and independent CI replay before scoped recertification.",
       "reviewDisposition": "ready",
       "verification": "independent"
     },
@@ -339,12 +339,12 @@
         "QA-0203": "awaiting_verification"
       },
       "description": "Σύνδεσε φόρμα πελάτη και παραγγελία με πραγματικά όρια ανάθεσης αντί της σταθερής contract.limits.",
-      "engineeringStatus": "VERIFIED",
-      "evidence": "certifications/PRODUCT-INCREMENT-133.md",
-      "evidenceSha256": "d8389c1c7f852fce356321c2f22706f8c96a8ae8a749bae42dcdf14b1005413b",
+      "engineeringStatus": "PARTIAL",
+      "evidence": "certifications/PRODUCT-INCREMENT-138.md",
+      "evidenceSha256": "9c77fc53589f5961a8dc343a9c776689438e1786fbd398abcdeac4a1c3ce9c06",
       "id": "FIX-003-01",
       "operationalStatus": "open",
-      "primaryCause": null,
+      "primaryCause": "revalidation",
       "relatedIdsWithMappedLocalTests": [
         "ECJA-001",
         "QBE-002",
@@ -357,7 +357,7 @@
         "QBE-035",
         "QBE-041"
       ],
-      "remaining": "",
+      "remaining": "Changed private record reader requires a fresh primary and independent CI replay before scoped recertification.",
       "reviewDisposition": "ready",
       "verification": "independent"
     },
@@ -436,12 +436,12 @@
         "QA-0203": "awaiting_verification"
       },
       "description": "Έλεγξε πραγματικά selectors πριν από ενεργοποίηση. Ασαφής αντιστοίχιση δημιουργεί εξαίρεση.",
-      "engineeringStatus": "VERIFIED",
-      "evidence": "certifications/PRODUCT-INCREMENT-133.md",
-      "evidenceSha256": "d8389c1c7f852fce356321c2f22706f8c96a8ae8a749bae42dcdf14b1005413b",
+      "engineeringStatus": "PARTIAL",
+      "evidence": "certifications/PRODUCT-INCREMENT-138.md",
+      "evidenceSha256": "9c77fc53589f5961a8dc343a9c776689438e1786fbd398abcdeac4a1c3ce9c06",
       "id": "FIX-003-05",
       "operationalStatus": "open",
-      "primaryCause": null,
+      "primaryCause": "revalidation",
       "relatedIdsWithMappedLocalTests": [
         "ECJA-005",
         "QBE-043",
@@ -452,7 +452,7 @@
         "QBE-043",
         "ECJA-005"
       ],
-      "remaining": "",
+      "remaining": "Changed private record reader requires a fresh primary and independent CI replay before scoped recertification.",
       "reviewDisposition": "ready",
       "verification": "independent"
     },
@@ -461,12 +461,12 @@
         "QA-0203": "awaiting_verification"
       },
       "description": "Αντικατάστησε την ύπαρξη selector ως ένδειξη έγκρισης επιχειρηματικών κανόνων με έκδοση και ρητή επιβεβαίωση κάθε κανόνα.",
-      "engineeringStatus": "VERIFIED",
-      "evidence": "certifications/PRODUCT-INCREMENT-133.md",
-      "evidenceSha256": "d8389c1c7f852fce356321c2f22706f8c96a8ae8a749bae42dcdf14b1005413b",
+      "engineeringStatus": "PARTIAL",
+      "evidence": "certifications/PRODUCT-INCREMENT-138.md",
+      "evidenceSha256": "9c77fc53589f5961a8dc343a9c776689438e1786fbd398abcdeac4a1c3ce9c06",
       "id": "FIX-003-06",
       "operationalStatus": "open",
-      "primaryCause": null,
+      "primaryCause": "revalidation",
       "relatedIdsWithMappedLocalTests": [
         "UEA-018"
       ],
@@ -477,7 +477,7 @@
         "QBE-044",
         "QBE-046"
       ],
-      "remaining": "",
+      "remaining": "Changed private record reader requires a fresh primary and independent CI replay before scoped recertification.",
       "reviewDisposition": "ready",
       "verification": "independent"
     },
@@ -486,12 +486,12 @@
         "QA-0203": "awaiting_verification"
       },
       "description": "Δέσμευσε αποθήκη, URL, πολιτική και scope στην ίδια παραγγελία και απόρριψε διαφορετικό storePath.",
-      "engineeringStatus": "VERIFIED",
-      "evidence": "certifications/PRODUCT-INCREMENT-133.md",
-      "evidenceSha256": "d8389c1c7f852fce356321c2f22706f8c96a8ae8a749bae42dcdf14b1005413b",
+      "engineeringStatus": "PARTIAL",
+      "evidence": "certifications/PRODUCT-INCREMENT-138.md",
+      "evidenceSha256": "9c77fc53589f5961a8dc343a9c776689438e1786fbd398abcdeac4a1c3ce9c06",
       "id": "FIX-003-07",
       "operationalStatus": "open",
-      "primaryCause": null,
+      "primaryCause": "revalidation",
       "relatedIdsWithMappedLocalTests": [
         "APQA-003",
         "QBE-041"
@@ -502,7 +502,7 @@
         "QBE-045",
         "QBE-046"
       ],
-      "remaining": "",
+      "remaining": "Changed private record reader requires a fresh primary and independent CI replay before scoped recertification.",
       "reviewDisposition": "ready",
       "verification": "independent"
     },
@@ -511,12 +511,12 @@
         "QA-0203": "awaiting_verification"
       },
       "description": "Σταμάτησε την εκτέλεση όταν υπάρχει operator_review_required ή ανοικτή υποχρεωτική εξαίρεση. Έλεγξε και την απευθείας είσοδο CLI.",
-      "engineeringStatus": "VERIFIED",
-      "evidence": "certifications/PRODUCT-INCREMENT-133.md",
-      "evidenceSha256": "d8389c1c7f852fce356321c2f22706f8c96a8ae8a749bae42dcdf14b1005413b",
+      "engineeringStatus": "PARTIAL",
+      "evidence": "certifications/PRODUCT-INCREMENT-138.md",
+      "evidenceSha256": "9c77fc53589f5961a8dc343a9c776689438e1786fbd398abcdeac4a1c3ce9c06",
       "id": "FIX-003-08",
       "operationalStatus": "open",
-      "primaryCause": null,
+      "primaryCause": "revalidation",
       "relatedIdsWithMappedLocalTests": [
         "ECJA-005"
       ],
@@ -526,7 +526,7 @@
         "UEA-030",
         "QBE-047"
       ],
-      "remaining": "",
+      "remaining": "Changed private record reader requires a fresh primary and independent CI replay before scoped recertification.",
       "reviewDisposition": "ready",
       "verification": "independent"
     },
@@ -535,12 +535,12 @@
         "QA-0203": "awaiting_verification"
       },
       "description": "Ενεργοποίησε μία φορά την εγκεκριμένη ανάθεση μετά το preflight και την επίλυση εξαιρέσεων. Δοκίμασε ταυτόχρονη ενεργοποίηση.",
-      "engineeringStatus": "VERIFIED",
-      "evidence": "certifications/PRODUCT-INCREMENT-133.md",
-      "evidenceSha256": "d8389c1c7f852fce356321c2f22706f8c96a8ae8a749bae42dcdf14b1005413b",
+      "engineeringStatus": "PARTIAL",
+      "evidence": "certifications/PRODUCT-INCREMENT-138.md",
+      "evidenceSha256": "9c77fc53589f5961a8dc343a9c776689438e1786fbd398abcdeac4a1c3ce9c06",
       "id": "FIX-003-09",
       "operationalStatus": "open",
-      "primaryCause": null,
+      "primaryCause": "revalidation",
       "relatedIdsWithMappedLocalTests": [
         "ECJA-007"
       ],
@@ -549,7 +549,7 @@
         "ECJA-007",
         "QBE-047"
       ],
-      "remaining": "",
+      "remaining": "Changed private record reader requires a fresh primary and independent CI replay before scoped recertification.",
       "reviewDisposition": "ready",
       "verification": "independent"
     },
@@ -802,12 +802,12 @@
         "QA-0205": "awaiting_verification"
       },
       "description": "Διαχώρισε ρητά τοπικό περιβάλλον, staging και λειτουργία παραγωγής. Διατήρησε τον περιορισμό loopback στα fixtures.",
-      "engineeringStatus": "VERIFIED",
-      "evidence": "certifications/PRODUCT-INCREMENT-133.md",
-      "evidenceSha256": "d8389c1c7f852fce356321c2f22706f8c96a8ae8a749bae42dcdf14b1005413b",
+      "engineeringStatus": "PARTIAL",
+      "evidence": "certifications/PRODUCT-INCREMENT-138.md",
+      "evidenceSha256": "9c77fc53589f5961a8dc343a9c776689438e1786fbd398abcdeac4a1c3ce9c06",
       "id": "FIX-005-02",
       "operationalStatus": "open",
-      "primaryCause": null,
+      "primaryCause": "revalidation",
       "relatedIdsWithMappedLocalTests": [
         "APQA-001",
         "UEA-002"
@@ -816,7 +816,7 @@
         "APQA-001",
         "UEA-002"
       ],
-      "remaining": "",
+      "remaining": "Changed private record reader requires a fresh primary and independent CI replay before scoped recertification.",
       "reviewDisposition": "ready",
       "verification": "independent"
     },
@@ -1339,12 +1339,12 @@
         "QA-0207": "awaiting_verification"
       },
       "description": "**E-04** — Στατική απογραφή και hashes. **Κλείσιμο** — Κλείσε με δοκιμή ή τεκμηριωμένη εξαίρεση κάθε διαδρομή Γ. Η ενημέρωση hash μόνη της δεν αρκεί.",
-      "engineeringStatus": "VERIFIED",
-      "evidence": "certifications/PRODUCT-INCREMENT-133.md",
-      "evidenceSha256": "d8389c1c7f852fce356321c2f22706f8c96a8ae8a749bae42dcdf14b1005413b",
+      "engineeringStatus": "PARTIAL",
+      "evidence": "certifications/PRODUCT-INCREMENT-138.md",
+      "evidenceSha256": "9c77fc53589f5961a8dc343a9c776689438e1786fbd398abcdeac4a1c3ce9c06",
       "id": "FIX-007-04",
       "operationalStatus": "open",
-      "primaryCause": null,
+      "primaryCause": "revalidation",
       "relatedIdsWithMappedLocalTests": [
         "RIE-006",
         "RIE-027"
@@ -1354,7 +1354,7 @@
         "RIE-027",
         "RIE-028"
       ],
-      "remaining": "",
+      "remaining": "Changed private record reader requires a fresh primary and independent CI replay before scoped recertification.",
       "reviewDisposition": "ready",
       "verification": "independent"
     },
@@ -1892,12 +1892,12 @@
         "QA-0207": "awaiting_verification"
       },
       "description": "**H-04** — Τελικό snapshot και callback CLI. **Κλείσιμο** — Ζωντανή οθόνη με πρόοδο, εμπόδια, επανεκκίνηση και stop. Τα αποτυχημένα βήματα πρέπει επίσης να ενημερώνουν την οθόνη.",
-      "engineeringStatus": "VERIFIED",
-      "evidence": "certifications/PRODUCT-INCREMENT-133.md",
-      "evidenceSha256": "d8389c1c7f852fce356321c2f22706f8c96a8ae8a749bae42dcdf14b1005413b",
+      "engineeringStatus": "PARTIAL",
+      "evidence": "certifications/PRODUCT-INCREMENT-138.md",
+      "evidenceSha256": "9c77fc53589f5961a8dc343a9c776689438e1786fbd398abcdeac4a1c3ce9c06",
       "id": "FIX-007-29",
       "operationalStatus": "open",
-      "primaryCause": null,
+      "primaryCause": "revalidation",
       "relatedIdsWithMappedLocalTests": [
         "RIE-004"
       ],
@@ -1905,7 +1905,7 @@
         "RIE-004",
         "ECJA-014"
       ],
-      "remaining": "",
+      "remaining": "Changed private record reader requires a fresh primary and independent CI replay before scoped recertification.",
       "reviewDisposition": "ready",
       "verification": "independent"
     },
@@ -2169,6 +2169,25 @@
         "PARTIAL": 6
       }
     },
+    "revalidation": {
+      "external": "Independent checkpoint and release approvals remain separate.",
+      "ids": [
+        "FIX-002-04",
+        "FIX-003-01",
+        "FIX-003-05",
+        "FIX-003-06",
+        "FIX-003-07",
+        "FIX-003-08",
+        "FIX-003-09",
+        "FIX-005-02",
+        "FIX-007-04",
+        "FIX-007-29"
+      ],
+      "internal": "Revalidate the changed source with the mandatory primary and independent CI runs.",
+      "statusCounts": {
+        "PARTIAL": 10
+      }
+    },
     "staging": {
       "external": "Authorized merchant staging, real state changes and cleanup, approved production operations and deployed-build provenance.",
       "ids": [
@@ -2212,8 +2231,8 @@
   },
   "engineeringCounts": {
     "BLOCKED": 7,
-    "PARTIAL": 20,
-    "VERIFIED": 65
+    "PARTIAL": 30,
+    "VERIFIED": 55
   },
   "groupReviews": {
     "QA-0201": "awaiting_verification",

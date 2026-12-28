@@ -158,14 +158,22 @@ def validate(root, document, manifest_bytes, evidence, require_commit=False):
             require_extended_coverage(key, proof, files)
     output_proof = document.get("outputProof")
     if output_proof is not None:
-        require(not pending, "OUTPUT_PROOF_RETEST_PENDING")
+        if pending:
+            require(OUTPUT_CHECKPOINT not in evidence["verified"] and
+                    evidence["partial"].get(OUTPUT_CHECKPOINT, {}).get("evidence") == pending["evidence"],
+                    "OUTPUT_PROOF_RETEST_REGISTER")
+            # Validate the historical receipt against its original tree. It cannot
+            # certify the changed tree while the checkpoint is marked partial.
+            historical_evidence = {"verified": {OUTPUT_CHECKPOINT: output_proof.get("evidence")}}
+        else:
+            historical_evidence = evidence
         review_bytes = git(root, "show", ci["sourceTree"] + ":config/legacy-output-review.json")
         witness_bytes = git(root, "show", ci["sourceTree"] + ":" + WITNESSES)
-        validate_output_proof(output_proof, ci, files, review_bytes, evidence, witness_bytes)
+        validate_output_proof(output_proof, ci, files, review_bytes, historical_evidence, witness_bytes)
         require((root / output_proof["evidence"]).is_file(), "OUTPUT_PROOF_EVIDENCE_MISSING")
     else:
         require(OUTPUT_CHECKPOINT not in evidence["verified"], "OUTPUT_PROOF_MISSING")
-    return {"checkpoints": 0 if pending else len(proofs) + int(output_proof is not None), "pendingRetest": len(proofs) if pending else 0,
+    return {"checkpoints": 0 if pending else len(proofs) + int(output_proof is not None), "pendingRetest": len(proofs) + int(output_proof is not None) if pending else 0,
             "sourceFiles": len(files), "commitVerified": commit_tree is not None}
 
 

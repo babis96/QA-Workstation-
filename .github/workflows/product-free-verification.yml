@@ -60,7 +60,7 @@ jobs:
           node scripts/audit-implementation-trace.mjs --check
           node --test tests/legacy-crosswalk.test.mjs
           node --test tests/fixture-retest-matrix-browser.test.mjs
-          node --test tests/private-render-stage.test.mjs tests/private-report-pdf.test.mjs tests/private-dashboard-boundary.test.mjs
+          node --test tests/private-render-stage.test.mjs tests/private-report-pdf.test.mjs tests/private-dashboard-boundary.test.mjs tests/private-record-permissions.test.mjs
           node --test tests/evidence-pruning.test.cjs
           node --test tests/legacy-test-plans.test.mjs tests/dashboard-fixture-identities.test.mjs
           node --test tests/legacy-scheduler-boundary.test.mjs tests/legacy-release-readiness.test.mjs tests/legacy-handoff-inputs.test.mjs
@@ -195,7 +195,7 @@ jobs:
           node scripts/check-webkit-lifecycle.mjs
           node --test scripts/check-competitive-dashboard-browser.test.mjs
           node --test tests/private-report-pdf.test.mjs tests/private-dashboard-boundary.test.mjs
-          node --test tests/private-client-reports.test.mjs tests/qa-ci-setup.test.mjs
+          node --test tests/private-client-reports.test.mjs tests/qa-ci-setup.test.mjs tests/private-record-permissions.test.mjs
           node --test tests/evidence-pruning.test.cjs
           node --test tests/legacy-test-plans.test.mjs tests/dashboard-fixture-identities.test.mjs
           node --test tests/legacy-scheduler-boundary.test.mjs tests/legacy-release-readiness.test.mjs tests/legacy-handoff-inputs.test.mjs

@@ -101,6 +101,14 @@ def build(root=ROOT, clusters=CLUSTERS):
     counts = dict(Counter(r["status"] for r in checkpoints.values()))
     require(counts == register["checkpointCounts"] and set(counts) == {"VERIFIED", "PARTIAL", "BLOCKED"},
             "FIX_STATUS_COUNTS")
+    if clusters is CLUSTERS:
+        pending = load(root, "config/product-scoped-ci-proofs.json").get("pendingRetest")
+        if pending:
+            clusters = dict(clusters, revalidation={
+                "ids": " ".join(sorted(set(load(root, "config/product-scoped-ci-proofs.json")["proofs"]) | {"FIX-007-04"})),
+                "internal": "Revalidate the changed source with the mandatory primary and independent CI runs.",
+                "external": "Independent checkpoint and release approvals remain separate.",
+            })
     causes = classify(checkpoints, clusters)
     original = unique(load(root, "config/product-traceability.json")["requirements"], "id", "FIX_DUPLICATE_ORIGINAL")
     trace = unique(load(root, "config/product-implementation-trace.json")["rows"], "id", "FIX_DUPLICATE_TRACE")
