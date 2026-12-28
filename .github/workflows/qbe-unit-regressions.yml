@@ -9,14 +9,14 @@ permissions:
 jobs:
   unit-regressions:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
       - name: Privacy gate
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
@@ -25,6 +25,46 @@ jobs:
             BASE=$(git hash-object -t tree /dev/null)
           fi
           node scripts/qbe-pre-commit.cjs --ci "$BASE" HEAD
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium firefox webkit
-      - run: node --test tests/*.test.mjs tests/qbe-*.test.cjs
+      - run: bash scripts/qa-ci-setup.sh npm
+      - run: bash scripts/qa-ci-setup.sh system
+      - run: bash scripts/qa-ci-setup.sh browsers
+      - name: Run local unit and fixture regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          suites=()
+          test -f tests/woocommerce-real-installations.test.mjs
+          for file in tests/*.test.mjs tests/qbe-*.test.cjs; do
+            # The required real two-installation test runs in the separate job below.
+            [[ "$file" == tests/woocommerce-real-installations.test.mjs ]] || suites+=("$file")
+          done
+          test "${#suites[@]}" -gt 0
+          node --test --test-reporter=tap --test-concurrency=2 "${suites[@]}" | tee "$RUNNER_TEMP/qa-unit-regressions.tap"
+          node - "$RUNNER_TEMP/qa-unit-regressions.tap" <<'NODE'
+          const text = require('node:fs').readFileSync(process.argv[2], 'utf8');
+          const counts = {};
+          for (const match of text.matchAll(/^# (tests|pass|fail|cancelled|skipped|todo) (\d+)$/gm)) counts[match[1]] = Number(match[2]);
+          if (!Number.isSafeInteger(counts.tests) || counts.tests < 1 || counts.pass !== counts.tests ||
+              ['fail', 'cancelled', 'skipped', 'todo'].some(key => counts[key] !== 0)) {
+            throw Error('INCOMPLETE_UNIT_REGRESSION_RESULTS');
+          }
+          NODE
+
+  woocommerce-integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Run real isolated WooCommerce installations
+        shell: bash
+        env:
+          REPOSITORY_VISIBILITY: ${{ github.event.repository.visibility }}
+        run: |
+          test "$REPOSITORY_VISIBILITY" = public
+          bash scripts/ci-woocommerce-installations.sh

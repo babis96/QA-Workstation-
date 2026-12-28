@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-98004",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Provision the actual regression and WooCommerce CI prerequisites",
+  "outcome": "Run local regression checks on the supported Node and PDF stack and run the real two-store WooCommerce check as a separate required job.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Inspect failed regression job logs and the dedicated two-store test.",
+    "Use the existing pinned CI setup for Node, browsers and PDF tools.",
+    "Run the real WooCommerce check separately and leave any failures visible."
+  ],
+  "scope": {
+    "include": [
+      "Public runner regression workflow prerequisites and explicit two-store integration job."
+    ],
+    "exclude": [
+      "Main, paid services, publication, customer actions, and trusted verifier identity."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".github/workflows/qbe-unit-regressions.yml",
+      "purpose": "Observed failing workflow."
+    },
+    {
+      "path": "scripts/qa-ci-setup.sh",
+      "purpose": "Existing locked setup."
+    },
+    {
+      "path": "scripts/ci-woocommerce-installations.sh",
+      "purpose": "Existing isolated two-store test."
+    }
+  ],
+  "outputs": [
+    ".github/workflows/qbe-unit-regressions.yml"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "The regression runner uses Node 24.",
+      "check": {
+        "kind": "file_contains",
+        "path": ".github/workflows/qbe-unit-regressions.yml",
+        "text": "node-version: '24'"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "The two-store test runs as a separate CI job.",
+      "check": {
+        "kind": "file_contains",
+        "path": ".github/workflows/qbe-unit-regressions.yml",
+        "text": "bash scripts/ci-woocommerce-installations.sh"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798435366,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798435367,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798435490,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

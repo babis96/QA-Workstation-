@@ -71,7 +71,7 @@ test('guarded fresh browser validates a reviewed read without executing actions'
    trust:{scope,currentRevision:1,trustedRecorderKeys,trustedKeys:new Map([['reviewer_a',keys.publicKey]])}}});
   assert.equal(result.status,'approved-read');assert.equal(result.executionAuthorized,false);
   variant='disabled';await assert.rejects(validateFixtureSelectorHealing(url,proposal,options),/VALIDATION_FAILED/);
-  variant='resource';await assert.rejects(validateFixtureSelectorHealing(url,proposal,options),/VALIDATION_DOCUMENT/);
+  variant='resource';for(let i=0;i<3;i++)await assert.rejects(validateFixtureSelectorHealing(url,proposal,options),/VALIDATION_DOCUMENT/);
   assert.ok(hits.every(([method,route])=>method==='GET'&&route==='/cart'));
  }finally{await browser.close();}
 });
