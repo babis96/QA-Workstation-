@@ -7,7 +7,7 @@
   "title": "Measure native Windows private-storage prerequisites",
   "outcome": "Measure Windows ACL, file-mode and cross-process SQLite lock behavior using only temporary synthetic data.",
   "status": "awaiting_verification",
-  "revision": 6,
+  "revision": 10,
   "priority": 2,
   "required": false,
   "required_capability": 2,
@@ -43,7 +43,8 @@
   ],
   "outputs": [
     ".github/workflows/retest-hub.yml",
-    "scripts/windows-private-storage-probe.cjs"
+    "scripts/windows-private-storage-probe.cjs",
+    "certifications/PRODUCT-INCREMENT-136.md"
   ],
   "permissions": [
     "read",
@@ -73,6 +74,15 @@
         "kind": "file_contains",
         "path": "scripts/windows-private-storage-probe.cjs",
         "text": "sqliteLockBlocked"
+      }
+    },
+    {
+      "id": "AC3",
+      "statement": "Record the observed Windows runner result and limits.",
+      "check": {
+        "kind": "file_contains",
+        "path": "certifications/PRODUCT-INCREMENT-136.md",
+        "text": "52234884485"
       }
     }
   ],
@@ -112,6 +122,30 @@
     },
     {
       "at": 1798437103,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798437273,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Record the actual Windows ACL and locking probe for independent review."
+    },
+    {
+      "at": 1798437274,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Attach the actual Windows diagnostic evidence. | before=6d003b85384812b9badc76b64f3cfb8a90617f906d419fd7ada732884609e97c after=dadc9110fc986150fe469c0c00c5077acaee43f02e9b98d9d3ad83d25707f5b2"
+    },
+    {
+      "at": 1798437274,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798437361,
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"

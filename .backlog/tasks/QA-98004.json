@@ -7,7 +7,7 @@
   "title": "Provision the actual regression and WooCommerce CI prerequisites",
   "outcome": "Run local regression checks on the supported Node and PDF stack and run the real two-store WooCommerce check as a separate required job.",
   "status": "awaiting_verification",
-  "revision": 7,
+  "revision": 10,
   "priority": 2,
   "required": false,
   "required_capability": 2,
@@ -127,6 +127,24 @@
     },
     {
       "at": 1798436260,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798437292,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Record the completed independent product run for the same CI code."
+    },
+    {
+      "at": 1798437293,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798437360,
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"

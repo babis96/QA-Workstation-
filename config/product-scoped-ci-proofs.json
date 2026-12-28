@@ -1,14 +1,14 @@
 {
   "version": 1,
   "ci": {
-    "runId": 52215072294,
-    "sourceCommit": "8f765ff2e72b45a8a11ac2e32115c8b938d7c692",
-    "sourceTree": "73e58fdf96c2a0a9656e9fed817fb95c6616605f",
-    "primaryReceipt": "4833b346769543fbe4147cf03b0ea5913885080010e3a4ace9a818c6884d6ff8",
-    "independentReceipt": "5463bf8dd5a09eaea7fc5dafc228f36f5938e64d8496eb10533c0ef4bbbff4b3",
+    "runId": 52231433947,
+    "sourceCommit": "f06e8ce5006c3a6b74be5b5b57e32607325f8686",
+    "sourceTree": "db736a80285e396d5108965e10505212f72127bb",
+    "primaryReceipt": "09bf3cf1c09386fd8b09caea126a87cb5d2c6c2924c0983057126057835397b6",
+    "independentReceipt": "bd5e6d7119e329e6c15b98b438988710e7340421cc5782c722a6760f2817d7c0",
     "manifestSha256": "5a447511f3de0fb1a427eda8fc7d940769c6bd6e2c66ffd40674e50404538584",
-    "scopedPrimaryReceipt": "d278ba77c247caf7f9146d8fa2fc159cd9e7f41758c7f4dfedb4b9ff5ad52a08",
-    "scopedIndependentReceipt": "3af210a6e8c249593e2b5d2573f16eabc941b04e7a72e9956fdd3a9f2229315b",
+    "scopedPrimaryReceipt": "79781c05aee702c202215e2d9745d752d08477db8f878f614711d0e6007d7904",
+    "scopedIndependentReceipt": "d76a9fd6fa87a23db47f92a51a634f4b8b7f0fb23e645862fae877d34248db28",
     "scopedManifestSha256": "aa7637bab7eb775d980d854dd168395cc0b57469e87ea3d7c94caac13b9d403b"
   },
   "sourceFiles": {
@@ -218,7 +218,11 @@
     "tests/qbe-host-stop-browser.test.mjs": "305d7bdd30d8ff545f0db66024ee9336670896c9e1ef5b10e6bb05d21ea9e3b7",
     "tests/qbe-host-stop.test.mjs": "ab7b1f24e597c554846cf705b390998abb5bd51e5fc2b24bab3e0e4d321cbb01",
     "tests/qbe-http-stop.test.mjs": "ac87ed7b9ee417c608763342b4ca1e88ec65e4f8aa3379a8f138b0f0f30f3d4f",
-    "tests/qbe-multiprocess-stop.test.mjs": "5b7868277bda8ee9641a971a346e2b914d5810dad3d1cd13c2097456747e1298"
+    "tests/qbe-multiprocess-stop.test.mjs": "5b7868277bda8ee9641a971a346e2b914d5810dad3d1cd13c2097456747e1298",
+    "lib/qbe-selector-verification.mjs": "026206c1bfad48a8ad799f28ce0de0a7572be18e2081d9966812d169b900ec89",
+    "lib/competitive-selectors.mjs": "75d677e9ef2b9407c77a66931e44202e3f7bda208c403d1685013828c4ee4ece",
+    "tests/selector-healing.test.mjs": "86ae5cb0a37a7d4f2840a36b2419c9fd9bbe72279754cd7532d7fe367975556e",
+    "tests/selector-healing-browser.test.mjs": "30ff7b1a8afe8231ebd5e5d04aa1dbc43fbd7335d67140f65f94cb25a7acb8f4"
   },
   "proofs": {
     "FIX-003-05": {

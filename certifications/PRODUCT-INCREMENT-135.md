@@ -10,8 +10,8 @@ passed all six jobs.
 
 In the [product verification run](https://github.com/babis96/QA-Workstation-/actions/runs/52231433947),
 the primary scoped gate passed with the selector-healing browser regression
-included. The full primary and independent product verification was still
-running when this evidence was recorded. An earlier product run, for commit
+included. The full primary, independent and WooCommerce jobs subsequently
+passed for the same commit. An earlier product run, for commit
 `8f765ff2e72b45a8a11ac2e32115c8b938d7c692`, passed its separate primary,
 independent and WooCommerce jobs; that result applies to that tree.
 

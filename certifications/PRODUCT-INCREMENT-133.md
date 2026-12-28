@@ -1,10 +1,12 @@
 # Product increment 133
 
-The [primary and independent CI run](https://github.com/babis96/QA-Workstation-/actions/runs/52215072294)
+The [later primary and independent CI run](https://github.com/babis96/QA-Workstation-/actions/runs/52231433947)
 passed both product jobs and the separate local WooCommerce job for commit
-`8f765ff2e72b45a8a11ac2e32115c8b938d7c692`, tree
-`73e58fdf96c2a0a9656e9fed817fb95c6616605f`. The two independent
-scoped runs each executed 37 suites and 144 named tests. Each mandatory run
+`f06e8ce5006c3a6b74be5b5b57e32607325f8686`, tree
+`db736a80285e396d5108965e10505212f72127bb`. The earlier
+[run 52215072294](https://github.com/babis96/QA-Workstation-/actions/runs/52215072294)
+also passed for commit `8f765ff2e72b45a8a11ac2e32115c8b938d7c692`. The two scoped
+runs each executed 37 suites and 144 named tests. Each mandatory run
 executed 42 suites and 126 named tests. Both historical output reviews covered
 60 routes and 22 additional paths; their matching execution report is bound
 in the scoped proof.

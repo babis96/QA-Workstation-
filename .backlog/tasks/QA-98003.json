@@ -7,7 +7,7 @@
   "title": "Restore scoped fixture evidence after independent CI",
   "outcome": "Bind eligible local fixture checkpoints to primary and independent CI results from the same tested commit.",
   "status": "awaiting_verification",
-  "revision": 6,
+  "revision": 10,
   "priority": 2,
   "required": false,
   "required_capability": 2,
@@ -68,7 +68,7 @@
       "check": {
         "kind": "file_contains",
         "path": "config/product-scoped-ci-proofs.json",
-        "text": "8f765ff2e72b45a8a11ac2e32115c8b938d7c692"
+        "text": "f06e8ce5006c3a6b74be5b5b57e32607325f8686"
       }
     },
     {
@@ -117,6 +117,30 @@
     },
     {
       "at": 1798435247,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798437273,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Bind the fixture decisions to the newer completed independent CI run."
+    },
+    {
+      "at": 1798437273,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Pin the later tested commit without changing checkpoint scope. | before=59c162745b77441e6ace40805659abd5e8494dc0425fcf055d775a5a90e54f47 after=ad10d02bfebbf485248c194f00f80a4221f3f67d0c7073bab3d33543a0453cff"
+    },
+    {
+      "at": 1798437274,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798437360,
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"
