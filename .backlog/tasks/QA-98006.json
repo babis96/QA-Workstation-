@@ -7,7 +7,7 @@
   "title": "Measure native Windows private-storage prerequisites",
   "outcome": "Measure Windows ACL, file-mode and cross-process SQLite lock behavior using only temporary synthetic data.",
   "status": "awaiting_verification",
-  "revision": 3,
+  "revision": 6,
   "priority": 2,
   "required": false,
   "required_capability": 2,
@@ -94,6 +94,24 @@
     },
     {
       "at": 1798436965,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798437072,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Check whether the Windows runner can make the current user the owner of the private fixture directory."
+    },
+    {
+      "at": 1798437072,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798437103,
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"

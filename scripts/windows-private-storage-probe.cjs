@@ -50,8 +50,17 @@ try {
   Set-Acl -LiteralPath $env:QA_WINDOWS_PROBE_DIR -AclObject $after
   $changed = $true
 } catch { $changed = $false }
+$ownerChanged = $false
+if ($changed) {
+  try {
+    $ownerAcl = Get-Acl -LiteralPath $env:QA_WINDOWS_PROBE_DIR
+    $ownerAcl.SetOwner($sid)
+    Set-Acl -LiteralPath $env:QA_WINDOWS_PROBE_DIR -AclObject $ownerAcl
+    $ownerChanged = $true
+  } catch { $ownerChanged = $false }
+}
 $afterSummary = Summary (Get-Acl -LiteralPath $env:QA_WINDOWS_PROBE_DIR)
-[ordered]@{ before = $beforeSummary; after = $afterSummary; aclChanged = $changed } |
+[ordered]@{ before = $beforeSummary; after = $afterSummary; aclChanged = $changed; ownerChanged = $ownerChanged } |
   ConvertTo-Json -Compress -Depth 4
 `;
     const result = spawnSync('pwsh', ['-NoProfile', '-NonInteractive', '-Command', script], {
