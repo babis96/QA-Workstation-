@@ -5,7 +5,8 @@ import os from 'node:os';
 import path from 'node:path';
 import https from 'node:https';
 import net from 'node:net';
-import {spawn,spawnSync,execFileSync} from 'node:child_process';
+import {spawn,spawnSync,execFile,execFileSync} from 'node:child_process';
+import {promisify} from 'node:util';
 import {fileURLToPath} from 'node:url';
 import {generateKeyPairSync,createHash,sign} from 'node:crypto';
 import storeModule from '../lib/qbe-store.cjs';
@@ -14,6 +15,7 @@ import {publishDelivery,reviewDelivery} from '../lib/phase-eh-service.mjs';
 import attestation from '../lib/signed-package-attestation.cjs';
 import fixtureModel from '../lib/fixture-result-model.cjs';
 import {loadReviewEvidenceTrust} from '../lib/qbe-review-evidence-trust.mjs';
+import {verifyFindingAssessment} from '../lib/finding-assessment.mjs';
 import {fixturePdf} from './helpers/fixture-pdf.mjs';
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const b64=v=>Buffer.from(JSON.stringify(v)).toString('base64url');
@@ -37,23 +39,25 @@ test('interactive review authenticates with a local OIDC provider and records on
   {stdio:'ignore',timeout:15000});
  const issuerKey=generateKeyPairSync('ed25519'),reviewer=generateKeyPairSync('ed25519');
  const publicPem=k=>k.export({format:'pem',type:'spki'});
- let request,issuer,exchanges=0;
+ let request,issuer,exchanges=0,authCount=0;const codes=new Map();
  const provider=https.createServer({key:fs.readFileSync(tlsKey),cert:fs.readFileSync(cert)},async(req,res)=>{
   const url=new URL(req.url,issuer);
   if(url.pathname==='/authorize'){
    request=Object.fromEntries(url.searchParams);
    const target=new URL(request.redirect_uri);
-   target.searchParams.set('state',request.state);target.searchParams.set('code','single-code');
+   const code='code-'+(++authCount);codes.set(code,request);
+   target.searchParams.set('state',request.state);target.searchParams.set('code',code);
    target.searchParams.set('iss',issuer);res.writeHead(302,{location:target.href}).end();return;
   }
   if(url.pathname!=='/token'||req.method!=='POST'){res.writeHead(404).end();return;}
   let raw='';for await(const chunk of req)raw+=chunk;
   const form=new URLSearchParams(raw);exchanges++;
   const challenge=createHash('sha256').update(form.get('code_verifier')||'').digest('base64url');
-  if(exchanges!==1||!request||form.get('code')!=='single-code'||form.get('redirect_uri')!==request.redirect_uri||
-   challenge!==request.code_challenge){res.writeHead(400).end();return;}
+  const current=codes.get(form.get('code'));codes.delete(form.get('code'));
+  if(!current||form.get('redirect_uri')!==current.redirect_uri||
+   challenge!==current.code_challenge){res.writeHead(400).end();return;}
   const now=Math.floor(Date.now()/1000),claims={iss:issuer,sub:'subject-a',aud:'qa-client',acr:'urn:human',
-   nonce:request.nonce,iat:now,auth_time:now,exp:now+300};
+   nonce:current.nonce,iat:now,auth_time:now,exp:now+300};
   const data=b64({alg:'EdDSA',kid:'issuer-key',typ:'JWT'})+'.'+b64(claims);
   const token=data+'.'+sign(null,Buffer.from(data),issuerKey.privateKey).toString('base64url');
   res.writeHead(200,{'content-type':'application/json'}).end(JSON.stringify({id_token:token}));
@@ -160,6 +164,33 @@ test('interactive review authenticates with a local OIDC provider and records on
  assert.equal(fs.existsSync(pending),false);assert.equal(delivery.inspectPackage(path.join(root,'delivered')),digest);
  const recovered=spawnSync(process.execPath,[publishScript,'recover',digest],{env,encoding:'utf8'});
  assert.equal(recovered.status,0,recovered.stderr);assert.equal(JSON.parse(recovered.stdout).recovered,false);
+ // The same identity provider can authenticate a separate finding-review role.
+ const findingTrust=path.join(root,'finding-trust.json');
+ fs.writeFileSync(findingTrust,JSON.stringify({
+  reviewers:[{id:'reviewer_f',tenantId:scope.tenantId,role:'qa-reviewer',publicKey:publicPem(reviewer.publicKey)}],
+  identityProviders:[{issuer,audience:'qa-client',authorizationEndpoint:issuer+'/authorize',tokenEndpoint:issuer+'/token',
+   redirectPort:await freePort(),humanAcr:['urn:human'],keys:[{kid:'issuer-key',publicKey:publicPem(issuerKey.publicKey)}]}],
+  reviewerIdentities:[{issuer,subject:'subject-a',tenantId:scope.tenantId,reviewerId:'reviewer_f',
+   role:'qa-reviewer',enabled:true}]
+ }),{mode:0o600});
+ const review={scope,scopeRevision:'d'.repeat(64),findingId:'e'.repeat(64),evidenceSha256:'f'.repeat(64),
+  reviewerId:'reviewer_f',decision:'approved',severity:'high',confidence:'high',
+  impact:{el:'Το σύνολο διαφέρει από το αναμενόμενο.',en:'The total differs from the expected amount.'},expiresAt:Date.now()+60000};
+ const authCode=`import fs from 'node:fs';
+  import {createAuthenticatedFindingAssessment} from './lib/finding-review-auth.mjs';
+  const review=JSON.parse(process.env.QA_TEST_REVIEW);
+  const proof=await createAuthenticatedFindingAssessment({review,privateKey:fs.readFileSync(process.env.QA_TEST_KEY),
+   onAuthorizationUrl:async url=>{const response=await fetch(url,{redirect:'manual'});
+    const callback=await fetch(response.headers.get('location'));if(callback.status!==200)throw Error('callback');}});
+  process.stdout.write(JSON.stringify(proof));`;
+ const result=await promisify(execFile)(process.execPath,['--input-type=module','-e',authCode],
+  {cwd:fileURLToPath(new URL('..',import.meta.url)),env:{...process.env,NODE_EXTRA_CA_CERTS:cert,
+   QA_FINDING_REVIEW_TRUST_PATH:findingTrust,QA_TEST_KEY:key,QA_TEST_REVIEW:JSON.stringify(review)},maxBuffer:65536});
+ const findingProof=JSON.parse(result.stdout);
+ const previous=process.env.QA_FINDING_REVIEW_TRUST_PATH;process.env.QA_FINDING_REVIEW_TRUST_PATH=findingTrust;
+ try{assert.equal(verifyFindingAssessment(findingProof,review).severity,'high');}
+ finally{if(previous===undefined)delete process.env.QA_FINDING_REVIEW_TRUST_PATH;else process.env.QA_FINDING_REVIEW_TRUST_PATH=previous;}
+ assert.equal(exchanges,2);
 });
 test('review evidence trust rejects other tenants, weak keys, and unsafe policy files',t=>{
  const root=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'qa-review-trust-'));

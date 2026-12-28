@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: finding assessments require a current tenant-scoped human reviewer identity
+ok 1 - finding assessments require a current tenant-scoped human reviewer identity
+  ---
+  duration_ms: 24.318096
+  type: 'test'
+  ...
+# Subtest: interactive review authenticates with a local OIDC provider and records only the scoped decision
+ok 2 - interactive review authenticates with a local OIDC provider and records only the scoped decision
+  ---
+  duration_ms: 3260.569578
+  type: 'test'
+  ...
+# Subtest: review evidence trust rejects other tenants, weak keys, and unsafe policy files
+ok 3 - review evidence trust rejects other tenants, weak keys, and unsafe policy files
+  ---
+  duration_ms: 1.525595
+  type: 'test'
+  ...
+# Subtest: delivery review requires a separately signed identity bound to the exact decision
+ok 4 - delivery review requires a separately signed identity bound to the exact decision
+  ---
+  duration_ms: 15.920606
+  type: 'test'
+  ...
+# Subtest: identity rejects foreign issuer, audience, tenant, subject, role and machine authentication
+ok 5 - identity rejects foreign issuer, audience, tenant, subject, role and machine authentication
+  ---
+  duration_ms: 19.011494
+  type: 'test'
+  ...
+# Subtest: identity rejects invalid keys, algorithms, duplicate trust and token tampering
+ok 6 - identity rejects invalid keys, algorithms, duplicate trust and token tampering
+  ---
+  duration_ms: 5.994737
+  type: 'test'
+  ...
+# Subtest: identity validates authentication freshness and expiry at the review time
+ok 7 - identity validates authentication freshness and expiry at the review time
+  ---
+  duration_ms: 6.091892
+  type: 'test'
+  ...
+# Subtest: revoking the trusted human identity invalidates a previously signed decision
+ok 8 - revoking the trusted human identity invalidates a previously signed decision
+  ---
+  duration_ms: 3.733635
+  type: 'test'
+  ...
+# Subtest: the durable review store refuses old submissions and rechecks revocation before publication
+ok 9 - the durable review store refuses old submissions and rechecks revocation before publication
+  ---
+  duration_ms: 17.724269
+  type: 'test'
+  ...
+# Subtest: OIDC authorization code with PKCE authenticates the exact review
+ok 10 - OIDC authorization code with PKCE authenticates the exact review
+  ---
+  duration_ms: 71.112898
+  type: 'test'
+  ...
+# Subtest: OIDC rejects insecure endpoints by default and failed exchanges
+ok 11 - OIDC rejects insecure endpoints by default and failed exchanges
+  ---
+  duration_ms: 15.742157
+  type: 'test'
+  ...
+# Subtest: OIDC times out and releases its loopback listener without a response
+ok 12 - OIDC times out and releases its loopback listener without a response
+  ---
+  duration_ms: 102.901429
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3907.251752
