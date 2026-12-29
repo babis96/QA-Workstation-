@@ -19,8 +19,8 @@ class SupplementalEvidenceTests(unittest.TestCase):
 
     def test_scoped_bindings_match_reviewed_sources(self):
         result = evidence.audit_supplemental_bindings(ROOT, self.manifest, self.reports)
-        self.assertEqual(result["requirements"], 26)
-        self.assertEqual(result["bindings"], 26)
+        self.assertEqual(result["requirements"], 27)
+        self.assertEqual(result["bindings"], 27)
 
     def test_missing_executed_name_fails_closed(self):
         reports = copy.deepcopy(self.reports)
