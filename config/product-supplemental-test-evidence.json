@@ -417,6 +417,22 @@
         "name": "QBE-024 withdrawal denies contact across restart and preserves tenant isolation"
       },
       "scope": "Local contact eligibility rejects withdrawn consent; real retention and referrals not exercised"
+    },
+    {
+      "id": "QBE-028",
+      "deliverable": "No tracking pixels, guessed addresses, scraped personal emails or unsolicited bulk messaging",
+      "artifact": "lib/qbe-lead-policy.cjs",
+      "symbol": "contactEligibility",
+      "caller": {
+        "path": "lib/qbe-store.cjs",
+        "line": 205
+      },
+      "test": {
+        "path": "tests/qbe-product-evidence-bindings.test.cjs",
+        "line": 54,
+        "name": "QBE-024 withdrawal denies contact across restart and preserves tenant isolation"
+      },
+      "scope": "Local contact denial after consent withdrawal and restart; tracking and bulk messaging remain unverified."
     }
   ]
 }
