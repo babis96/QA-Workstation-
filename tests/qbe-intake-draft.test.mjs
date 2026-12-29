@@ -57,7 +57,7 @@ test('signed consent expires or revokes and a changed scope requires new approva
  }
  const draft=store.saveIntakeDraft(scope,{...details,environment:'local-fixture'});
  assert.throws(()=>store.requireIntakeConsent(scope,draft.digest),/CONSENT_REQUIRED/);
- const p=proofs(draft);
+ const p=proofs(draft);assert.equal(consent.verifyAcceptance(scope,draft,p).kind,'accepted');
  const opaque=Buffer.from('opaque signed source');
  const opaqueDomain=signed({...p.domainProof.payload,sourceSha256:sha(opaque)},dns);
  const opaqueRepresentative=signed({...p.representative.payload,sourceSha256:sha(consent.signingBytes(opaqueDomain.payload))},rep);
@@ -78,11 +78,11 @@ test('signed consent expires or revokes and a changed scope requires new approva
  assert.throws(()=>store.requireIntakeConsent(scope,draft.digest),/CONSENT_REQUIRED/);clock.mock.restore();
  const reopen=storeModule.openStore(path.join(dir,'state.sqlite'));
  assert.equal(reopen.requireIntakeConsent(scope,draft.digest).revision,1);reopen.close();
- const revoke=signed({...p.representative.payload,decision:'revoke'},rep);
+ const revoke=signed({...p.representative.payload,decision:'revoke'},rep);assert.equal(consent.verifyRevocation(scope,draft,revoke).kind,'revoked');
  store.revokeIntake(scope,revoke);
  assert.throws(()=>store.requireIntakeConsent(scope,draft.digest),/CONSENT_REQUIRED/);
  const next=store.saveIntakeDraft(scope,{...details,retests:0},1);
  assert.throws(()=>store.acceptIntake(scope,p),/SCOPE_INVALID/);
  store.acceptIntake(scope,proofs(next));
- assert.equal(store.requireIntakeConsent(scope,next.digest).revision,2);
+ assert.equal(store.requireIntakeConsent(scope,next.digest).revision,2);const revised=store.saveIntakeDraft(scope,{...details,environment:'local-fixture'},2);assert.throws(()=>store.requireIntakeConsent(scope,next.digest),/CONSENT_REQUIRED/);assert.notEqual(revised.digest,next.digest);
 });
