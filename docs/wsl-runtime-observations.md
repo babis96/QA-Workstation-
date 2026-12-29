@@ -98,3 +98,24 @@ reported source and checks. It does not independently prove the hardware or
 that the collector ran unmodified. The reviewer must establish key enrollment
 and the machine's identity through an authorized process. Synthetic keys and
 test fixtures cannot certify a user's machine.
+
+
+## Supplied observation for c277d75
+
+The [supplied observation](../config/wsl-observations/c277d75.json) was
+transcribed from the operator's pasted JSON. Its UTF-8 bytes, with two-space
+indentation and a final newline, reproduce the supplied SHA-256
+`27a92bcbd391bb3e2c052d73c20c2cf05a9ecc4cea660fd7abea7cfb6a6d0b15`.
+The lockfile fetched at the reported commit independently hashes to
+`4ad86fd96d669d7aa198932e40add44b4192388500465a6d5c409b0a84bb655e`
+and pins Playwright 1.66.1. The supplied backup and restore digests match.
+The accompanying closeout output reported CONSISTENT_WSL_OBSERVATION,
+three browser passes and local gate GO. The [product CI](https://github.com/babis96/QA-Workstation-/actions/runs/52415197693)
+passed for the observed commit.
+
+The reported checks cover clean-shell Node resolution, runtime and browser
+preflight, and the synthetic recovery drill for FIX-002-01/02/03. The
+observation is unsigned. The pasted bytes and matching hash do not establish
+machine identity or independent operational acceptance. The checkpoints
+remain PARTIAL pending registered signer verification and independent review.
+No release authorization is implied.
