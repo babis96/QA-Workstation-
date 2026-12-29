@@ -1,0 +1,23 @@
+{
+  "schema": "qa-prompt-profiles-v1",
+  "registry_version": "local-v1",
+  "profiles": [
+    {
+      "version": "local-reviewed-v1",
+      "provider": "local",
+      "model": "offline-fixture",
+      "model_revision": "v1",
+      "adapter_version": "neutral-v1",
+      "capability": 3,
+      "tool_modes": ["none", "local"],
+      "actions": ["read", "edit", "test"],
+      "task_classes": ["lookup", "transform", "code", "analysis"],
+      "languages": ["en", "el"],
+      "context_tokens": 32768,
+      "input_tokens": 24576,
+      "output_tokens": 8192,
+      "structured_output": true,
+      "observations": null
+    }
+  ]
+}

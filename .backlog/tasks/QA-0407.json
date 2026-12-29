@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0407",
+  "project": "QA",
+  "parent_id": "QA-0008",
+  "level": 2,
+  "title": "Stage local Prompter components for review",
+  "outcome": "Prepare local implementations and tests for QA-0402 through QA-0406 while preserving their verification prerequisites.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 4,
+  "required": false,
+  "required_capability": 3,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Implement the local components described in QA-0402 through QA-0406 as reviewable drafts.",
+    "Do not change those tasks or their prerequisites, grant permissions, or certify their outcomes.",
+    "Run offline tests and submit the draft for independent review."
+  ],
+  "scope": {
+    "include": [
+      "Local draft implementations and offline tests for QA-0402 through QA-0406."
+    ],
+    "exclude": [
+      "Paid calls, external execution, publication and changes to existing product certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "design/BACKLOG_PROMPTER_DESIGN.md",
+      "purpose": "Design specification and acceptance boundaries."
+    },
+    {
+      "path": ".backlog/README.md",
+      "purpose": "Existing task lifecycle and verification rules."
+    }
+  ],
+  "outputs": [
+    ".backlog/prompter/profiles.json",
+    ".backlog/prompter/profiles.py",
+    ".backlog/prompter/budget.py",
+    ".backlog/prompter/context.py",
+    ".backlog/prompter/feedback.py",
+    ".backlog/prompter/selection.py",
+    ".backlog/prompter/README.md",
+    "tests/python/test_backlog_prompter_integration.py"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "The draft includes the local integration contract and tests for dispatch binding and verification.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/python/test_backlog_prompter_integration.py",
+        "text": "test_verification_required"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798559534,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798559534,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798560091,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

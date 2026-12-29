@@ -6,8 +6,8 @@
   "level": 2,
   "title": "Compile task contracts deterministically",
   "outcome": "Implement the local provider-neutral task adapter and deterministic prompt compiler.",
-  "status": "blocked",
-  "revision": 2,
+  "status": "awaiting_verification",
+  "revision": 5,
   "priority": 4,
   "required": true,
   "required_capability": 2,
@@ -73,7 +73,7 @@
       }
     }
   ],
-  "worker": null,
+  "worker": "codex",
   "lease": null,
   "result": null,
   "events": [
@@ -88,6 +88,24 @@
       "actor": "design",
       "action": "block",
       "detail": "Implementation is outside the current design-only request. Unblock when implementation is requested."
+    },
+    {
+      "at": 1798559488,
+      "actor": "codex",
+      "action": "unblock",
+      "detail": "User authorized local implementation of remaining work; independent verification remains required."
+    },
+    {
+      "at": 1798559489,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798560091,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
     }
   ],
   "provenance": null
