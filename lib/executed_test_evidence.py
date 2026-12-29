@@ -4,7 +4,7 @@ import json
 import re
 from pathlib import Path
 
-EXPECTED_IDS = set("""APQA-003 APQA-004 APQA-005 APQA-007 APQA-014 APQA-015 ECJA-005 ECJA-013 ECJA-015 ECJA-017 QBE-005 QBE-010 QBE-015 QBE-016 QBE-019 QBE-050 QBE-051 QBE-052 QBE-054 QBE-055 QBE-058 QBE-068 QBE-069 QBE-070 RIE-005 RIE-006 RIE-014 RIE-021 RIE-023 RIE-026 RIE-027 RIE-032 RIE-033 RIE-036 UEA-005 UEA-008 UEA-011 UEA-014 UEA-019 UEA-021 UEA-037 QBE-004 UEA-018 ECJA-011 RIE-016 UEA-034 RIE-029 RIE-037 APQA-001 APQA-013 QBE-035 APQA-006 ECJA-012 ECJA-008 UEA-031 UEA-032 RIE-019 RIE-022 RIE-002 RIE-003 RIE-004 RIE-007 UEA-002 UEA-003 RIE-035 RIE-038 UEA-017 QBE-002 ECJA-001 QBE-041 ECJA-007 QBE-042 QBE-047""".split())
+EXPECTED_IDS = set("""APQA-003 APQA-004 APQA-005 APQA-007 APQA-014 APQA-015 ECJA-005 ECJA-013 ECJA-015 ECJA-017 QBE-005 QBE-010 QBE-015 QBE-016 QBE-019 QBE-050 QBE-051 QBE-052 QBE-054 QBE-055 QBE-058 QBE-068 QBE-069 QBE-070 RIE-005 RIE-006 RIE-014 RIE-021 RIE-023 RIE-026 RIE-027 RIE-032 RIE-033 RIE-036 UEA-005 UEA-008 UEA-011 UEA-014 UEA-019 UEA-021 UEA-037 QBE-004 UEA-018 ECJA-011 RIE-016 UEA-034 RIE-029 RIE-037 APQA-001 APQA-013 QBE-035 APQA-006 ECJA-012 ECJA-008 UEA-031 UEA-032 RIE-019 RIE-022 RIE-002 RIE-003 RIE-004 RIE-007 UEA-002 UEA-003 RIE-035 RIE-038 UEA-017 QBE-002 ECJA-001 QBE-041 ECJA-007 QBE-042 QBE-047 APQA-022""".split())
 TEST_HEAD = re.compile(r"^[ \t]*test\((['\"])([^\r\n]*?)\1", re.M)
 
 
@@ -30,7 +30,7 @@ def source_lines(root, trace, name):
     return raw.decode("utf-8").splitlines()
 
 
-def validate_bindings(root, mapping, trace, requirements, manifest, receipt, *, expected_ids=EXPECTED_IDS, expected_count=76):
+def validate_bindings(root, mapping, trace, requirements, manifest, receipt, *, expected_ids=EXPECTED_IDS, expected_count=77):
     require(mapping.get("version") == 1 and isinstance(mapping.get("rows"), list), "EVIDENCE_MAP")
     originals = {row["id"]: row for row in requirements}
     require(len(originals) == len(requirements), "EVIDENCE_ORIGINAL_IDS")
@@ -84,7 +84,7 @@ def audit_bindings(root, manifest, receipt):
     requirements = read_json(root / "config/product-traceability.json")["requirements"]
     return validate_bindings(root, mapping, trace, requirements, manifest, receipt)
 
-SUPPLEMENTAL_IDS = frozenset("QBE-009 QBE-011 QBE-012 QBE-013 QBE-020 QBE-024 QBE-030 QBE-031 QBE-032 QBE-036 QBE-037 QBE-038 UEA-012 UEA-026 UEA-027 UEA-028 UEA-029 QBE-067 QBE-060 QBE-061 QBE-003 ECJA-006 QBE-043 QBE-053 QBE-023 QBE-065 QBE-028 APQA-002 APQA-018 ECJA-004 QBE-040 QBE-066".split())
+SUPPLEMENTAL_IDS = frozenset("QBE-009 QBE-011 QBE-012 QBE-013 QBE-020 QBE-024 QBE-030 QBE-031 QBE-032 QBE-036 QBE-037 QBE-038 UEA-012 UEA-026 UEA-027 UEA-028 UEA-029 QBE-067 QBE-060 QBE-061 QBE-003 ECJA-006 QBE-043 QBE-053 QBE-023 QBE-065 QBE-028 APQA-002 APQA-018 ECJA-004 QBE-040 QBE-066 QBE-048".split())
 
 
 def audit_supplemental_bindings(root, manifest, reports):
