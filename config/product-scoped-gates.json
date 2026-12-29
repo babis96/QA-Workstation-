@@ -334,13 +334,32 @@
     {
       "file": "tests/qbe-intake-draft.test.mjs",
       "requiredNames": [
+        "intake derives quote from exact scope and rejects excess or mixed domains",
+        "draft revisions persist per tenant and stale updates cannot overwrite",
         "signed consent expires or revokes and a changed scope requires new approval"
       ]
     },
     {
       "file": "tests/qbe-work-time.test.cjs",
       "requiredNames": [
-        "operator pauses exclude idle time and machine time is reported separately"
+        "operator pauses exclude idle time and machine time is reported separately",
+        "overlap, stale revisions, wrong actors and wrong scopes fail closed",
+        "interrupted intervals remain incomplete after a clock change",
+        "machine failure is recorded and original error survives",
+        "SQLite persists transitions and prevents event updates or deletes",
+        "schema 28 migrates to 29 without losing existing records",
+        "concurrent processes cannot start overlapping operator sessions",
+        "a killed process leaves an active session that can only be abandoned or closed with a comparable clock",
+        "private CLI records operator transitions and rejects unsafe input",
+        "authorized fixture failures record machine time and rejected requests record nothing"
+      ]
+    },
+    {
+      "file": "tests/qbe-tenant-reservations.test.cjs",
+      "requiredNames": [
+        "tenant concurrency limits coexist with global capacity and scoped release",
+        "stopped and abandoned reservations remain blocked after reopening",
+        "parallel processes admit only one active reservation per tenant"
       ]
     }
   ]
