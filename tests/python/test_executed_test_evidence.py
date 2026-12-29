@@ -24,8 +24,8 @@ class ExecutedTestEvidenceTests(unittest.TestCase):
 
     def test_explicit_bindings_match_sources(self):
         result = self.validate()
-        self.assertEqual(result["requirements"], 71)
-        self.assertEqual(result["bindings"], 74)
+        self.assertEqual(result["requirements"], 73)
+        self.assertEqual(result["bindings"], 76)
 
     def test_missing_execution_and_changed_source_links_fail_closed(self):
         saved = copy.deepcopy(self.receipt)
