@@ -66,5 +66,37 @@ class IndependentAuditTests(unittest.TestCase):
             order_evidence("\n".join("# " + json.dumps(row) for row in rows))
 
 
+class ScopedExportReviewTests(unittest.TestCase):
+    def setUp(self):
+        self.digest = "a" * 64
+        self.actual = {"lib/a.mjs": {"sha256": self.digest},
+                       "lib/b.mjs": {"sha256": self.digest}}
+        self.review = {"version": 1, "routes": [
+            {"id": "OUT-001", "path": "lib/a.mjs", "sha256": self.digest,
+             "status": "bounded", "test": {"path": "tests/a.test.mjs", "name": "checks a"}}],
+            "additional": [], "support": [{"path": "lib/b.mjs", "sha256": self.digest}]}
+
+    def test_scoped_bindings_and_support_are_counted_separately(self):
+        from scripts.independent_product_audit import summarize_scoped_export_reviews
+        self.assertEqual(summarize_scoped_export_reviews(self.actual, self.review),
+                         {"scopedReviewPaths": 1, "supportPaths": 1})
+
+    def test_missing_duplicate_and_changed_bindings_are_rejected(self):
+        from scripts.independent_product_audit import summarize_scoped_export_reviews
+        import copy
+        missing = copy.deepcopy(self.review)
+        missing["support"] = []
+        duplicate = copy.deepcopy(self.review)
+        duplicate["support"].append({"path": "lib/a.mjs", "sha256": self.digest})
+        changed = copy.deepcopy(self.review)
+        changed["routes"][0]["sha256"] = "b" * 64
+        unnamed = copy.deepcopy(self.review)
+        unnamed["routes"][0]["test"]["name"] = ""
+        for bad, reason in ((missing, "UNMAPPED"), (duplicate, "DUPLICATE"),
+                            (changed, "HASH"), (unnamed, "TEST")):
+            with self.subTest(reason=reason), self.assertRaisesRegex(ValueError, reason):
+                summarize_scoped_export_reviews(self.actual, bad)
+
+
 if __name__ == "__main__":
     unittest.main()
