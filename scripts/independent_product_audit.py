@@ -54,6 +54,38 @@ def audit_manifest_pin():
     pinned = original(PINNED_MANIFEST_COMMIT, path).encode("utf-8")
     verify_manifest_pin((ROOT / path).read_bytes(), pinned)
 
+def summarize_scoped_export_reviews(actual, review):
+    """Count scoped review bindings without treating them as output approval."""
+    require(isinstance(review, dict) and review.get("version") == 1, "OUTPUT_REVIEW_VERSION")
+    bindings, ids = {}, set()
+    for group in ("routes", "additional", "support"):
+        require(isinstance(review.get(group), list), "OUTPUT_REVIEW_GROUP " + group)
+        for row in review[group]:
+            require(isinstance(row, dict) and isinstance(row.get("path"), str) and
+                    re.fullmatch(r"[a-f0-9]{64}", str(row.get("sha256", ""))),
+                    "OUTPUT_REVIEW_BINDING")
+            path = row["path"]
+            require(path not in bindings, "OUTPUT_REVIEW_DUPLICATE " + path)
+            if group != "support":
+                require(isinstance(row.get("id"), str) and row["id"] not in ids and
+                        row.get("status") in ("bounded", "denied") and
+                        isinstance(row.get("test"), dict) and row["test"].get("name") and
+                        row["test"].get("path"), "OUTPUT_REVIEW_TEST " + path)
+                ids.add(row["id"])
+            bindings[path] = (group, row["sha256"])
+    counts = {"scopedReviewPaths": 0, "supportPaths": 0}
+    missing = []
+    for path, row in sorted(actual.items()):
+        if path not in bindings:
+            missing.append(path)
+            continue
+        group, digest = bindings[path]
+        require(row["sha256"] == digest, "OUTPUT_REVIEW_HASH " + path)
+        counts["supportPaths" if group == "support" else "scopedReviewPaths"] += 1
+    require(not missing, "OUTPUT_REVIEW_UNMAPPED " + ",".join(missing))
+    return counts
+
+
 def audit_export_inventory(root=ROOT):
     """Independently verify the static writer inventory without certifying output."""
     register = read_json(root / "config/phase-eh-export-register.json")
@@ -111,8 +143,10 @@ def audit_export_inventory(root=ROOT):
     for path, row in actual.items():
         require(indexed[path] == row, "EXPORT_INVENTORY_ROW_" + path)
     guarded = sum(r["disposition"] == "guarded-path-review" for r in actual.values())
+    scoped = summarize_scoped_export_reviews(actual, read_json(root / "config/legacy-output-review.json"))
     return {"candidates": len(actual), "guardedPathReviews": guarded,
-            "remainingPathReviews": len(actual) - guarded}
+            "remainingPathReviews": len(actual) - guarded, **scoped,
+            "scope": "Scoped bindings do not establish production approval."}
 
 
 def audit_sources():
