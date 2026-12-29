@@ -1,0 +1,2546 @@
+{
+  "artifactSha256": {
+    ".github/workflows/product-free-verification.yml": "795966408e227872e57a8ea4e4442474b022b2f9515e3b933c22a4b635383409",
+    "config/integrated-git-manifest.json": "12c43963139f0e8567cc93185e3002ef9dd6c2ccfd6ede018a00436566aec41d",
+    "config/phase-eh-baseline.json": "3f0be58cc9b6206076e38b5d916af2693b4cfcdbfb4a07c35d0de78ab2a8ebbc",
+    "config/phase-eh-export-register.json": "ceb5448dbb82e898e5bc1f728d4c564bc8ca7bf16e51b054dbe040efdb8de8d3",
+    "config/product-baseline.json": "823f9fd29b38bb4dd6bb092e733e9bd359c0ac78cd8f46bd5a4d6d9072280ce6",
+    "config/product-checkpoints.json": "a5824b1c5f81c96d728967e32a2f98495c08f903cef4d11d931df663924fd375",
+    "config/product-implementation-trace.json": "7a5d53c7934dc603b91ce37b1e8d83da2841cc27e22cb94d6e8a804c4871546f",
+    "config/product-mandatory-gates.json": "5a447511f3de0fb1a427eda8fc7d940769c6bd6e2c66ffd40674e50404538584",
+    "config/product-traceability.json": "bce56dc660775cdf70906c15674e77151730c3f65f3ea3c7742e910a209da7ee",
+    "dashboard.mjs": "9d6b739e5c74b5dedd8435a989b81a42a827e9771fbc6fd5e73554edf77e421f",
+    "dashboard.template.html": "9bf92b88e787f4161757ae97cf2f5ce51e4aa2c9ff7bf0b0d793e1c298eabda2",
+    "dashboard/monetary-value.mjs": "d7e856c213ec4065df4091c68f341708fc0badc4e1f4165e9ba79baff2717c35",
+    "dashboard/premium-report.css": "6150ec4d64a4f1ae0cbc95fa54ae019fe9e7e6dd5d93a080f493555aa407562c",
+    "dashboard/premium-report.mjs": "7fdcee55511716c3c20105c5cf39d44c47a87117ca473bdaf785b7c6224a466e",
+    "dashboard/privacy-guard.mjs": "f4dc010d2c3d577c66333e588861610a439b094925d4027b7a2fd6397e14699d",
+    "dashboard/report-contract.mjs": "3ce2ac7fb407a3c6443061f9bf6264d4662dece927771034b51aac4eac3e2012",
+    "dashboard/report-intelligence.mjs": "050dd2725f0f1cfe104003c8f9431ec5600b4f3a4aeac8098b788ad913630a06",
+    "dashboard/report-view.mjs": "ac2d01321beb3643522aef3db0e80ee0a58320b47b3272b811b1e814e88c0310",
+    "fixtures/business-oracles.json": "dcc1bc2c09b715185668fc8960c9232e2ec1cba2c0cd607e00bc9b06c6190ee7",
+    "fixtures/commerce-sandbox.mjs": "1c8f6fea3b9aa40870f2a7ab363c93ef925a75287d5c2755d2f606b0a2e88fe0",
+    "fixtures/discovery-catalog.mjs": "51c631f133b31c640a13c087689cfa331539379fce291f650a94be10be2f3908",
+    "fixtures/onboarding-benchmark.mjs": "1c5fb663ddb2b935c1322ae4d04be98527a30836bd77b7a29480356b2d5b5089",
+    "fixtures/phase-eh-shops.mjs": "aece86b8a7a9afd63eeddf1a0225b7031e200bab80c69c1e3afc0f9d7b42c66d",
+    "fixtures/platform-benchmark.mjs": "aaa8fc8ace568241b780fd281cb404ee532f4db7424989b02e17fa03c4a07688",
+    "fixtures/product-order-scenarios.mjs": "a75f786fc7c0fb77666a69d0407b0f0b83bd07e6670a5d51bb2526441f66a09d",
+    "lib/competitive-accessibility.mjs": "d5816db188efab983caabe48751746cb8853c8d93d8f32259e97a52e103ba905",
+    "lib/competitive-adapters.mjs": "6f1ef5cad3abe8060156d22821c6d64d8c6ef4743c87b9b0cd2fbe1c442fa641",
+    "lib/competitive-discovery.mjs": "543a9aa2bc878bd3c2d9e1441641ef7091c3f6d22a428a00051e56639043a80d",
+    "lib/competitive-exception-desk.mjs": "ed0c01a51cd50ef061b33cbee822f34df9fa7bd1d1640804895e1b4255f4b005",
+    "lib/competitive-finance.mjs": "f8699d1f2270002ed5cd35ee51fa8dc7ee2661ff4e4b40048e1f7402fe1ab106",
+    "lib/competitive-handoff.mjs": "186e9169dd5693c27eb85f43e855ca17d6f6a44b88c5f295cc9666d6ec0a9cc5",
+    "lib/competitive-journeys.mjs": "84860098a6c7fd3cda2ae268309f5801e94c61a170a202e5a5c6ddf844de0bcb",
+    "lib/competitive-localization.mjs": "3082bfb59a0c930fd8d40e477c7b3a300399fc2e24491bd0bc7d04f30894827c",
+    "lib/competitive-performance.mjs": "fae8b53d97e9fe854ac4bb1c6ffb64a15f70df6b809e500beef378e2089a493b",
+    "lib/competitive-retest.mjs": "8a1e485f7d13160596c1e6dd6c19c5c703827839e58182befb1fb197715dffc9",
+    "lib/competitive-selectors.mjs": "75d677e9ef2b9407c77a66931e44202e3f7bda208c403d1685013828c4ee4ece",
+    "lib/competitive-triage.mjs": "1ebed498dd392bed85c82c5e753b10abaf615fd41f22a8fb19b6fc284b2d3d07",
+    "lib/ecja-applicability.mjs": "e23b99a823ea29f29349be0fc736e348db03a94da58d99dae35ee376deb06c9c",
+    "lib/ecja-batches.mjs": "f49984bcd01927835fec26e95be29b36b40a018c07d35e731b2e40ba3070ef43",
+    "lib/ecja-catalog.json": "44d1d53457b45a8c09b98b268e3b19f0c3016760993dbcf27b3392d1c92f5957",
+    "lib/ecja-execution-plan.mjs": "42ecd71ae9a643364fc319a745c94645e06a733d1375cdebbb0175e050a4a1e3",
+    "lib/ecja-plan.mjs": "b82590e92c3f77e755169e3d656acc0f7243dabcba69c7f1c263cf68b93fbfc0",
+    "lib/ecja-review-evidence.mjs": "44fc922f862a887e8dba5ae55ba5f222700492a001f111012c7c143788db6007",
+    "lib/ecja-runner-registry.mjs": "6353b8c190446d3c29539f565fddc30072b51307eccc0d6f3d59f677476f60e2",
+    "lib/ecja-specifications.json": "043d001a51a260e6ca2b5bdc619f432b04bc78931b7f93238b73354a1e9c68f9",
+    "lib/ecja-specifications.mjs": "52cdc624897f2ad607a2fc7ee9e97b3124d9206717960be9a2396b764d2ad024",
+    "lib/ecja-t013-runner.mjs": "b356114b53a5322e9d0b43e95465ecbab4a7b16247d3349bd2e77996b76f5e6a",
+    "lib/finding-assessment.mjs": "e3ccbb9906f153c65445a6da8d2e2a5f95c899934e5d5077b9fdd2e996443e35",
+    "lib/fixture-batch-budget.mjs": "bf7aa4768e23c8e6f7c3796377153bb8f3bb58e3c6bbabc851519da42220e184",
+    "lib/fixture-business-oracle.mjs": "7baa4f1ab18bae9aad1568d0275f226b09a34c6defe5ffb5f4db71ab148d0a0e",
+    "lib/fixture-commerce-sandbox.cjs": "73e71663aa5dbb3eee63c398c7a75d80517ad13ad13a3c80707722fcec198bf3",
+    "lib/fixture-discovery-facts.mjs": "30da5db01788dabdaeba97119fb931c5f9faaa86b1258cca9b8b26ed6567e91d",
+    "lib/fixture-intake-binding.cjs": "7ec7f77939c321e5c2c84f9d4e641a46049bfab614c711fa97c6b171f7f4c70f",
+    "lib/fixture-live-restart.mjs": "c77ef1a4b927841cecc1279d29150e3e7a22e55dd6c4db4ee29623e52479072c",
+    "lib/fixture-live-server.mjs": "3a7afe98066f15775f573d718eb84542677f60f9f7de6c49b11e8e812b33afa3",
+    "lib/fixture-outcomes.mjs": "3c4c8db3b5ab75407598284bd1c056f43ed4146b3147f4210fe20cf3c5b7c23a",
+    "lib/fixture-resource-grants.mjs": "34255b34277ba5e949a46696ac75cae9362c9eb205906346063d18e93f8ebe42",
+    "lib/fixture-result-model.cjs": "d1d21f5bcc2d65f8539868578ea3d2c73d43b82da45789fa4ec01fc48a737079",
+    "lib/fixture-screenshot.mjs": "57d803f708fd59b6ccdfa21a05cf74b038af6d29d658782639bd1af113cb4ced",
+    "lib/fixture-viewports.mjs": "ad7e8e4f5341946ca1de697fa877ea70fbf36ea373d5a8c0026db32b70ebf540",
+    "lib/integrated_git_verifier.py": "f9158279e67071cfcb4233d59524d827cd05e111ed5da70ab841e7d3014f183e",
+    "lib/legacy-failure-cause.cjs": "f71d88ac1f7978ee63eacc029ce7f33c8bfd686c76dbee41636a469777c1428d",
+    "lib/legacy-result-model.cjs": "0abf903a2d27d89e3f4805ab4287c26618ef85a5d0fb1ef1ba33e977953adb8b",
+    "lib/manual-result-model.cjs": "f700d90abefb3d6f9ea4896f9d77b46ca3de3354ba8060a6acc024eec720a464",
+    "lib/phase-eh-business.mjs": "e7a3713e5af8682ab515e83b59f8a4b6471a9deb99eaabe77e89f7ccdddc18d5",
+    "lib/phase-eh-discovery.mjs": "b02fb1ade4830003aabf7d41654f5dbc69ff0fd54467e6c93e628897a6e9668f",
+    "lib/phase-eh-export-audit.mjs": "e8110fd9bf3191ccd2d78e68de1fb53d9bc2c295ca2b4d372e9cbbc89b3a8188",
+    "lib/phase-eh-service.mjs": "6476f1a3e3d2d683bf2c401b779168b8f259828ca0681f11f6c356e44ce8538e",
+    "lib/phase-eh-visual.mjs": "81cb81c78a3993c9f4d8ee43c04b36f710c7a7c1ffeb0b43fd008bf76f724a75",
+    "lib/phase-privacy.mjs": "60efd6f774f3f25f701f8ee1434f1338ce7fc7a31f45ec9548082248e60757ce",
+    "lib/planner-result-model.cjs": "7a3aa61acbb68a19030c972b39683c42528f7d03ae4b6b9e9b5e32d9209ca80a",
+    "lib/product-gate-attestation.mjs": "4c27212eed14df6fe16f44f2140962494591f05f1f9562a0b5022c0ccfc1f4e8",
+    "lib/product-gate-verifier.mjs": "73e9f96a1523b5ff134ce53cbe9556c7521e37fa3e336d43a216bf699ba3c962",
+    "lib/product-implementation-trace.mjs": "f4bdeb3d00b07b4cdc35bc60795dd1f292a1c05284badd7cce32d6d1bbbf983d",
+    "lib/product_traceability.py": "44172692cf6a3e751e99452e03003e48a04cc44dce7183bca51e345d34506908",
+    "lib/public-report-text.mjs": "56d41772ba7411bfaf5a325793dc174d5683a481e809766ac2a83e3e48b7be4e",
+    "lib/qa-result-model.cjs": "4f1a843b6ef2b6391cd61699714750d83cd30a37059aca2e5b31444225f57e40",
+    "lib/qbe-adapter-registry.cjs": "faa4c1a8f46276751b94d7ff617e522df746259be182d44418cb2c9be57457a8",
+    "lib/qbe-delivery-reviews.cjs": "8e64e6666f09d1d8e5021b7d965b5f488f6156169aba7bbd1c7aa9c45d3e7b0b",
+    "lib/qbe-delivery.cjs": "7878b082cead66e4ee8e273ae4b50c34fd5fc13e69bc886d9377ed981bf9a465",
+    "lib/qbe-discovery-admission.cjs": "e98ef22b04df71ecfa2493fc9ae4c20914cc5a3af0ad96296fd670303b6b29a5",
+    "lib/qbe-discovery-journal.cjs": "0de532e44b61506ac5a5338e124bb02f6eed351870db47b74cb0bd87a4485a61",
+    "lib/qbe-discovery-quality.cjs": "a1e232ce441c37ad38f56d32deb742f99b2f94f9d6ed3b76de7c85c753d1d12e",
+    "lib/qbe-domain-intelligence.cjs": "bc9aa9b947ff2526786ab3a6c30148f515acb2907f79ad2d2f4378a32766dbd7",
+    "lib/qbe-evidence-provenance.cjs": "c2c980e292b459f194a94a8d33cd4e8f4a082c7c87c6d4681658b64ea46632e2",
+    "lib/qbe-execution-gateway.mjs": "765b3714d438b2afe3a19896f1433e5e852091801b0b02fa446b3ec34dabe306",
+    "lib/qbe-execution-plan.mjs": "bf31a5682355711d70eb243c154d902ee4c26882db1ce8c3aa52813f491bc258",
+    "lib/qbe-finding-clusters.cjs": "7883cb97f54f0be55bfdc7fcd66b0fd61ed0e58b27f053dd9fb8bfbd4bdc4484",
+    "lib/qbe-fixture-billing.cjs": "2d28ddadc668fd9b48ab37ea4829c809884707467b8bdff93d68a5867ad4ea07",
+    "lib/qbe-improvement.cjs": "906c9e60f8fb72076b8421af7f96f74627ad2a565b69334985e4382c5a2ebc5f",
+    "lib/qbe-intake-consent.cjs": "713e76563d8739ba8c3371d91c7503959865f9389c407992b9f391e0d63c4a03",
+    "lib/qbe-intake-history.cjs": "c2632f8ebface499245280e9227881e94cf19267b81e30b076412d62a7c5cec2",
+    "lib/qbe-intake-server.cjs": "3b37208b3696ba1ad5c7ef25a6be8f9bd59f98f80c307097e9c6f672ce47434d",
+    "lib/qbe-intake.cjs": "f5f40443b633544621036d6629a56c75060927e48daae0c5025c03f76ce9b6f4",
+    "lib/qbe-lead-lifecycle.cjs": "8a2ecf7b2505614ec1c197106e0ee69fbc72a2d4ad305933bcc81e521b63f7e7",
+    "lib/qbe-lead-policy.cjs": "dc47348b28f9010392f9b7c58d43e1e34afd2defe1ae0d0942a11b1abe72903e",
+    "lib/qbe-live-progress.cjs": "1ef46d35a3c78ca23f1fdc66538ebf0486d4ed49f454287da226bd90ef2b54ad",
+    "lib/qbe-local-policy.cjs": "2af127bfe7deb6d5fbd6670e167346c8b640173a9f031454cffb29239847b4f8",
+    "lib/qbe-offer-draft.cjs": "5a394e00d17e2e745970da2186ad39ee11e6896425f59de1b10c5681b08edb4d",
+    "lib/qbe-onboarding.cjs": "b6a518f759529c2d7164fb322694c41608d9d5b9996ef9e9c01f459865bdad9b",
+    "lib/qbe-order-fixture.cjs": "0c32664734ffa3062d0744f16b6df2891ad57925c658ad6e7099ffe25f579116",
+    "lib/qbe-private-evidence.cjs": "b4c9a9714c8a1d084345835bf3774cedddb7fe337771fe5816981dc2865bfbca",
+    "lib/qbe-private-path.cjs": "4ab5e661d6f59223ed329a6912ba2d3e552f193fc567e531604c0a8036a54693",
+    "lib/qbe-product-contract.cjs": "582526ee9c984ce21485951c82b455c51d56cf7db36400abce6137e87892b249",
+    "lib/qbe-recurring.cjs": "5d585ef28c6cdeffd4929917b7709900d6e70691b557aefa50ac5e9374c36950",
+    "lib/qbe-reserved-runner.mjs": "003845fe4d40a9a008f990b444b82720fb66c7bc206016c432ca06088311b7c7",
+    "lib/qbe-retest-jobs.cjs": "dc747421d5b2a315a6363bbd2997abfbad66bd48a0e8fb94885752088a9d4a56",
+    "lib/qbe-selector-verification.mjs": "026206c1bfad48a8ad799f28ce0de0a7572be18e2081d9966812d169b900ec89",
+    "lib/qbe-sqlite-recovery.cjs": "c77f293e0e2c34f28102490982fa4c82ff79f333fd6217f0150cb07ad53de220",
+    "lib/qbe-store.cjs": "4a6fa7be5051f64fa371fed1af1b9ef3e0a2dbc87087439e4bde4472bcd9f32f",
+    "lib/runtime-preflight.mjs": "9619b77354c6bee9df827dc16f524e7014ed35bc2bee2cf2524d7140562b86ed",
+    "lib/scoped-evidence.mjs": "dd9fb5369d519485b3910ce4c9dfd6ce1eec633fa063230a9887db87868d52ba",
+    "scripts/audit-implementation-trace.mjs": "08be56da79075255f28fb45d2e0991a1676184099cc5f26c33e84406611e91b6",
+    "scripts/audit-intake-history.mjs": "d6a74cbbaf6b2736c73bd006e1fe4e1604deffa9a00f4cfea1f96a6f89367398",
+    "scripts/audit-product-trace.py": "f8e6043ef4d849adabba41e0091cff65f97e1f6fe67c324006237fed285de337",
+    "scripts/build-client-handoff.mjs": "3ff7bd33196d27b0372d49b51cef2b3b4efa8519305089fd489f36c6dc0209ff",
+    "scripts/build-evidence-report.mjs": "2dd3ec14bfb1fac0314841600dd6d3d17b58c04fffdb1bf2b262dffce64fb064",
+    "scripts/independent_product_audit.py": "b494cec2157e3afce299dafac0f5b70deb24afabfd3be150f7be4be32e32436d",
+    "scripts/phase-eh-fixture.mjs": "78e262f06b527b88fca032b8126061890696857f4b1fc66eed11495ba9d38ec8",
+    "scripts/phase-eh-live.mjs": "ad2bfb156bd1a536e73ba44183ab674a8efe965541a8736fcfa08a14759a5920",
+    "scripts/qa-runtime-audit.mjs": "b50e46d284381953a5a27524124bfcc202b0f768645e6e010031116626d32ae8",
+    "scripts/qbe-execute-fixture.mjs": "d056398f8fe288ff84c15ba15325433485c61417f796bc4d0dbe702d5f482d8b",
+    "scripts/qbe-fixture-billing.mjs": "44fc31783a4cda5b73c639c2ac00baadece05be1a17fc957a2ccea33570e6c28",
+    "scripts/verify-integrated-candidate.py": "1a410fe29835399ba2e84d06a8109fa0630d85de50a15baa53d3f9a2bdd9e887",
+    "scripts/verify-product-gates.mjs": "5c1fbe96eebd399ba0a3969efc039bf449db327fa03fa6c2b6eeb5c19a91b0dc",
+    "tests/ecja-applicability.test.mjs": "230a78134d9dbaedb2c0671b88c86df337a78d1f66432254075b0469e029c7bf",
+    "tests/ecja-batches.test.mjs": "af3f86cf14555d327c0933086839465719a6f78e979e2435df80a35f2a69be26",
+    "tests/ecja-execution-plan.test.mjs": "d17689feec37d3d5b142ddabfc44d0788c7131c3eb57785541a851ff43e9ac95",
+    "tests/ecja-review-evidence.test.mjs": "e52ea90307bfd16d4a635c1d4a3f9cdf841a0a04d81da27742b1ca9166984c44",
+    "tests/ecja-specifications.test.mjs": "a7f776c347ba3270f48a045d00139d3c37b44861a632b1b32c145505ef464cdb",
+    "tests/ecja-t013.test.mjs": "2b23604be16b9761fbd923ecde9e83d571e47b01ce115d3e06e8224020fa7818",
+    "tests/fixture-activation-concurrency.test.mjs": "8a58efa0efff55170487b1cf5634b3bf752d46a47e953709c7ec277828cfc143",
+    "tests/fixture-audit-integrity.test.mjs": "33e93cba050ebc61e580e711a438eb088da7d2ef678fda0d5b55ff919ad71112",
+    "tests/fixture-authorization.test.mjs": "a110dcfe6b2b6d17390119f70aad8c52910c9f7095ce2cdde108fd0031caf313",
+    "tests/fixture-business-oracle.test.mjs": "11734d30b27aa9f449771b4fcac881d46944e1ea2b86f143f74372738873efbd",
+    "tests/fixture-live-progress.test.mjs": "a4eb740dbd89031df3813649270bb527ed024c045ea2887749becf83e713bee8",
+    "tests/fixture-order-scenarios.test.mjs": "c7969fdfeeb9b389e1ec9cd692c9a7f403ca9f4d083de5114d7dc00b4597328d",
+    "tests/fixture-outcomes.test.mjs": "1b356be28ffff65dd6b535dc4d8bb2963fdf26e43e8a572c7831a3b2f45241de",
+    "tests/fixture-policy-binding.test.mjs": "903bf1a7c6ffffe45204792d485551877478f6f6ca14196ab7dc29ddb33368c8",
+    "tests/fixture-resource-grants.test.mjs": "4622161d19810f0509187f57a5cca77c47446d045ea565b5653e40c96b95b2ff",
+    "tests/fixture-retest-chromium.test.mjs": "3259b6915c2ab13c4ccc3d1747c0e7f4ed1ec19ab75fd1bb631db6e06e727071",
+    "tests/fixture-retest-findings.test.mjs": "4d8d64eb2e5fe31feaeeec548101acc7adf0c50f2cd01e5c3793afaf37780681",
+    "tests/fixture-retest-recovery.test.mjs": "2f89f7e1098694c74969f49f20d8119c1ef4988074bab35469af2fe4b7a7acc9",
+    "tests/fixture-rule-confirmation.test.mjs": "1c86b20daa6d467a4f175622f1f05bb8e7a482693715d77286382dc04a8d2e66",
+    "tests/fixture-selector-preflight.test.mjs": "dac84543c7360a290a4f448ade971dd623c111be4809a4e2c0aaaa002db6ed62",
+    "tests/fixture-viewports.test.mjs": "0ebd04755c46fe87b922dbca835830805cfa3f7b71afab6f8eb970feb13a4502",
+    "tests/helpers/adapter-review-check.mjs": "0e6ad2a93d2b8b671e6c298cf1f509d5650fce43a30e0cdbad081b6f7b256dab",
+    "tests/helpers/capture-privacy.mjs": "fda2f0358b3e0331fa3a0bbc2d515bd591139fc04c0453418e1560674b3bc360",
+    "tests/helpers/commerce-sandbox-check.mjs": "87ea9b189b88148ebac2269b2a90929263c3741fdd138a4a499251fc6721e84a",
+    "tests/helpers/delivery-review.mjs": "509caca84e4822b4e8137ad5028813b473426e9ef025cdd64f5b1b9a7f231b79",
+    "tests/helpers/export-privacy-check.mjs": "0f29afe9e5f210e7e83a77b45dcc2fa31bbaea666423a5423d8b3d17a4b77601",
+    "tests/helpers/finding-review.mjs": "c6983041c92bb6f083ca16832a6f7cb2d2e85f7491fdb8dfba88de24fe664c99",
+    "tests/helpers/fixture-billing-check.mjs": "b03b51065d08297d15a95e558545bba53dcf8e9fd4c50448d9a2671c164bef06",
+    "tests/helpers/fixture-live-restart-check.mjs": "e1c4812e60ca0b5ddc3dafa87a3ba36261b5dccb2d0ae087468521bfff0c20ff",
+    "tests/helpers/intake-bound-flow.mjs": "e82c1088e3fdb4dc3441d4539fed721247cbcc1c51d4bf00eb2966eea0fb5717",
+    "tests/helpers/journey-matrix.mjs": "9e63793531a24410062b29463d00b7326bc3e6ccf40eac590a9ea727cdf6dd15",
+    "tests/helpers/order-receipt-check.mjs": "04f8a2e05c894c063a2c37783435bbee3466c144541adc27ad9e34615b24f207",
+    "tests/helpers/pdf-capture-check.mjs": "c011c531ff1cbdb0fb9d0c8246d5901e0ce1d8d7de06eee479ebe7edf8c3b60d",
+    "tests/helpers/printed-finding-check.mjs": "c7560398256cea2dc0fae65c2f78d6db40141acd2f8bdf4b57a67bdfb6ebd04b",
+    "tests/helpers/printed-result-check.mjs": "4388f5594717b603de5ef2d660e498009227a31b3cb20ce381b725f39e7d5209",
+    "tests/helpers/selector-benchmark.mjs": "79ad429c809001a633f04343d1ce98b84e52022acd0768130ea1b1268cb6eda2",
+    "tests/implementation-trace.test.mjs": "3bf9649c711f6b7658b27d9887a14c4ae1e14dfb733bec9b43254ed7509b78e3",
+    "tests/manual-planner-result-model.test.mjs": "91c58c562035c6f42434e98b869de5549ee4fbf9fe641e1fc160983de78ec500",
+    "tests/phase-eh-browser.test.mjs": "072bfcdba90bcfd0ba1d97ca70603c9ba3eeb4e4b01a51c71adf5a4089be7e1c",
+    "tests/phase-eh.test.mjs": "accb798dc33775eb6f1aa21cf2c87f5dfd24e46792899de322507fad8a99ad6b",
+    "tests/premium-financial-report.test.mjs": "35442d9ccfbc71f458f1f3190e350e0ff55792d06b72d5374f74d80e5a701ec4",
+    "tests/privacy-boundary.test.mjs": "fc143331eeb88420d5ed0b0f21b7dfd6758f66ca3ba0d99bdeae20a8e2a54296",
+    "tests/product-gate-attestation.test.mjs": "641af251eec85b95673a85c6d924960a98f9adcc4b81309e12e0bdfa51e1a28b",
+    "tests/product-gate-verifier.test.mjs": "5b98ddebf178d7d894bab69ad02bc4e5f931068dac2558faca05158dd740e606",
+    "tests/publication-recovery.test.mjs": "839cc5aa10f8be5a84421236de8c435675950c0194309ad1ba2ce47cd0bc171e",
+    "tests/python/test_independent_product_audit.py": "6649fa021199c4b1d27283314480aee5da11520e6387b1df7fc73aebb3df6f58",
+    "tests/python/test_integrated_git_verifier.py": "bc25b19297dec2d5e0ea80cd66c0b28da5a6a6ba12e941491d6189ebb3b5d83f",
+    "tests/python/test_product_traceability.py": "05d9a7621fc5c063ee97385e9f39a1badb3cffa4bc8d7975fcaab01d11adeb94",
+    "tests/qa-result-model.test.cjs": "d18a84a7ea0bd0bd2f02c932f5101a854a6c22516336f31b97fca434725f08ad",
+    "tests/qbe-evidence-provenance.test.cjs": "9afbd9bc5857fbde0cccc27b8530e687243461509d302a4d2ddf979306595d94",
+    "tests/qbe-evidence-rendering.test.mjs": "782ec64857d2862b6545a4f8234508adcb95cdbf871c7ef17f10e9899553b3bd",
+    "tests/qbe-intake-draft.test.mjs": "a74c8e6c2bf57c120d576c9a98fcfac14a8dd16a6b857d2c40c5ac46df7a25ec",
+    "tests/qbe-intake-history.test.cjs": "8a00d4b0adf120ec9fdb09d0c5281ead2a2b32e86b999804ea46287966255938",
+    "tests/qbe-intake-server.test.mjs": "c8afbae10bd581854695703becd1b8f117b514b1ab6f6ea7ea07a85629d54ae8",
+    "tests/qbe-payment-plan.test.mjs": "5eecf0a3e38704c6ec806a4a0e920f9d603705fe77f65a4180fcfa26bc70a3ec",
+    "tests/result-model-rendering.test.mjs": "3d5a5377276cdee50ac0c250d9f46fa9a5a9071cb0e3200f47e3a01c31753d30",
+    "tests/runtime-preflight.test.mjs": "81ad01fd1326dab30dc557fccf68d5244ecd13e7bc69da9f4c0fc47e3435d0fb",
+    "tests/scoped-evidence.test.mjs": "471bf4286f7219f1211c61301fa7611a869ff05e502efb51e3843b1cb3c3ce0f",
+    "tests/shared-browser-budget.test.mjs": "f7220705e37ea3bee8c823456ba05d6567c43dff27f379e709ef0e763df9b2cf",
+    "tests/sqlite-recovery.test.mjs": "3d598ebf7f377e4c1a00a7e8d2bdcde4acffae83179a518cc7d1c63ad686a4e6",
+    "triage.mjs": "14794e32e17cb3376a71e2fe8f5e0eb2ef49985ac9f2ea92729e4e0a68f9dedb",
+    "ui/fixture-live.html": "bd0acf12e470ba96042b264bf66d48ad6e9a3e6d2ae52f416b8022faf7d67b91",
+    "ui/fixture-live.js": "97c4095fc9b205a91a0d6901aba95465d7f57c5c3fa8791dc45b2a5c93d679cf",
+    "ui/qbe-intake.html": "8742c603f58212c5a7455f7285d7f5b157b31ba9ca7da46bd337632268b330b2",
+    "ui/qbe-intake.js": "bb713e09804185e4efc1a529dd1a68710b8b676ad7f4f84ceeff940aacafd8bd"
+  },
+  "gates": [
+    {
+      "entries": {
+        "APQA-001": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "deny_unknown_environment": [],
+            "policy_separation": []
+          }
+        },
+        "APQA-005": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "readonly_egress": [],
+            "redirect_frame_worker_denial": []
+          }
+        },
+        "APQA-006": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "action_classification": [],
+            "reject_buy_now_and_submit_decoys": []
+          }
+        },
+        "APQA-007": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "browser_context_isolation": [],
+            "fresh_context_no_stored_credentials": []
+          }
+        },
+        "APQA-014": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "stop_on_401_403_429": [],
+            "traffic_governor": []
+          }
+        },
+        "APQA-015": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "privacy_telemetry": [],
+            "redaction_consent_retention_boundaries": []
+          }
+        },
+        "APQA-021": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "incident_response": [],
+            "kill_quarantine_and_reviewed_notification": []
+          }
+        },
+        "APQA-022": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "synthetic_benchmark": [],
+            "twenty_orders_and_forbidden_effects": []
+          }
+        },
+        "ECJA-021": {
+          "disposition": "blocked",
+          "literalTestReferences": {}
+        },
+        "QBE-001": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "inventory_duplicate_rejection": [],
+            "inventory_source_interfaces": []
+          }
+        },
+        "QBE-003": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "local_first_threat_model": [],
+            "operator_review_of_threats": []
+          }
+        },
+        "QBE-004": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "migration_and_tenant_isolation": [],
+            "tenant_data_model": []
+          }
+        },
+        "QBE-005": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "budget_replay_and_failure": [],
+            "zero_spend_capacity": []
+          }
+        },
+        "QBE-069": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "adversarial_boundaries": [],
+            "privacy_tenant_ssrf_denial": []
+          }
+        },
+        "QBE-070": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "crash_recovery_drill": [],
+            "operator_restore_review": []
+          }
+        },
+        "RIE-001": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "four_blobs_and_golden_inventory": [],
+            "report_source_baseline": []
+          }
+        },
+        "RIE-029": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "escape_and_external_link_denial": [],
+            "report_security": []
+          }
+        },
+        "RIE-039": {
+          "disposition": "blocked",
+          "literalTestReferences": {}
+        },
+        "UEA-001": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "discovery_baseline": [],
+            "snapshot_todo_and_regression": []
+          }
+        },
+        "UEA-002": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "deny_unknown_policy_actions": [],
+            "versioned_policy_model": []
+          }
+        },
+        "UEA-003": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "dns_redirect_private_subresource_denial": [],
+            "network_boundary": []
+          }
+        },
+        "UEA-037": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "cancel_and_zero_paid_usage": [],
+            "resource_budget": []
+          }
+        }
+      },
+      "id": "QA-0101",
+      "review": ".backlog/reviews/A.json",
+      "reviewSha256": "7d97ad12d3d644518ea60acddb92ca021a8bc7283825aaf3b472f58b72b7437f",
+      "status": "awaiting_verification",
+      "structurallyValid": true
+    },
+    {
+      "entries": {
+        "APQA-002": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "APQA-002 scoped Authority verification": [],
+            "Domain proof plus authority declaration; mismatch and expired proof rejected": []
+          }
+        },
+        "APQA-003": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "APQA-003 scoped Scope manifest": [],
+            "Exact origin/path/action/budget/expiry; signed version and revocation tests": []
+          }
+        },
+        "APQA-004": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "APQA-004 scoped Prepayment eligibility": [],
+            "Unsupported shop blocked before charge; coverage preview reconciles 121 IDs": []
+          }
+        },
+        "APQA-016": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "APQA-016 scoped Rule extraction": [],
+            "Candidate public rules with source and date; never auto-approve": []
+          }
+        },
+        "APQA-017": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "APQA-017 scoped Adaptive questionnaire": [],
+            "Group missing facts, one review screen, no selector questions": []
+          }
+        },
+        "APQA-018": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "APQA-018 scoped Consent revision": [],
+            "Changed scope invalidates queued jobs; payment not authorization": []
+          }
+        },
+        "ECJA-001": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "ECJA-001 scoped SKU contract": [],
+            "Reject unsupported scope before payment; version price and deliverables; test 30/31 pages and 5/6 products": []
+          }
+        },
+        "ECJA-002": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "ECJA-002 scoped Platform qualification": [],
+            "Label 100 fixture snapshots per supported adapter; precision >=95%; unknown never silently mapped": []
+          }
+        },
+        "ECJA-003": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "ECJA-003 scoped Landing page": [],
+            "Test mobile/desktop purchase flow, explicit exclusions, price/tax display and accessible form": []
+          }
+        },
+        "ECJA-004": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "ECJA-004 scoped Authority and consent": [],
+            "Reject unverified domain authority, expired consent and out-of-scope origin": []
+          }
+        },
+        "ECJA-005": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "ECJA-005 scoped Preflight": [],
+            "Simulate blocked site, CAPTCHA, login wall and unsupported platform; no payment invitation": []
+          }
+        },
+        "ECJA-006": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Duplicate signed webhook creates one order; wrong amount/currency rejected; manual transfer reconciliation": [],
+            "ECJA-006 scoped Order and payment": []
+          }
+        },
+        "ECJA-007": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "ECJA-007 scoped Onboarding": [],
+            "Generate existing sites.json/checkoutScope/pricing schema; invalid rule blocks dependent cases": []
+          }
+        },
+        "ECJA-008": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Contract tests for Shopify and WooCommerce; no hardcoded selectors shared across unrelated sites": [],
+            "ECJA-008 scoped Adapter architecture": []
+          }
+        },
+        "QBE-002": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "QBE-002 scoped Define SKU scope, exclusions, delivery promise and refund terms": [],
+            "Schema validation, replay and failure-path test; no external side effects": []
+          }
+        },
+        "QBE-035": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Operator review of measured output and documented blocked cases": [],
+            "QBE-035 scoped Quote generation with scope and price version": []
+          }
+        },
+        "QBE-036": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Positive fixture plus deliberately failing negative fixture; evidence recorded": [],
+            "QBE-036 scoped Order state machine and cancellation/refund policy": []
+          }
+        },
+        "QBE-037": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "QBE-037 scoped Hosted payment link adapter with manual bank-transfer fallback": [],
+            "Schema validation, replay and failure-path test; no external side effects": []
+          }
+        },
+        "QBE-038": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Operator review of measured output and documented blocked cases": [],
+            "QBE-038 scoped Signed webhook verification, replay protection and idempotency": []
+          }
+        },
+        "QBE-039": {
+          "disposition": "blocked",
+          "literalTestReferences": {}
+        },
+        "QBE-040": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Positive fixture plus deliberately failing negative fixture; evidence recorded": [],
+            "QBE-040 scoped Customer identity and domain authority verification": []
+          }
+        },
+        "QBE-041": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "QBE-041 scoped Scope questionnaire and staging/production permissions": [],
+            "Schema validation, replay and failure-path test; no external side effects": []
+          }
+        },
+        "QBE-042": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Operator review of measured output and documented blocked cases": [],
+            "QBE-042 scoped Reuse existing new-engagement and preflight scripts": []
+          }
+        },
+        "QBE-043": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Positive fixture plus deliberately failing negative fixture; evidence recorded": [],
+            "QBE-043 scoped Platform adapter selector discovery and confidence gate": []
+          }
+        },
+        "QBE-044": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "QBE-044 scoped Business rule questionnaire for tax, shipping, coupons and rounding": [],
+            "Schema validation, replay and failure-path test; no external side effects": []
+          }
+        },
+        "QBE-045": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Operator review of measured output and documented blocked cases": [],
+            "QBE-045 scoped Secret references, least privilege and expiry": []
+          }
+        },
+        "QBE-046": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Positive fixture plus deliberately failing negative fixture; evidence recorded": [],
+            "QBE-046 scoped Generate versioned checkoutScope and pricing profiles": []
+          }
+        },
+        "QBE-047": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "QBE-047 scoped Exception desk for unresolved selectors or missing permissions": [],
+            "Schema validation, replay and failure-path test; no external side effects": []
+          }
+        },
+        "UEA-004": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Capture sanitized DOM, accessibility tree and layout; no secrets or unapproved mutations": [],
+            "UEA-004 scoped Snapshot collector": []
+          }
+        },
+        "UEA-005": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Mixed and spoofed platform fixtures; unknown instead of forced classification": [],
+            "UEA-005 scoped Fingerprint classifier": []
+          }
+        },
+        "UEA-006": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Greek Italian English French German labels, decimal separators, RTL fallback": [],
+            "UEA-006 scoped Locale engine": []
+          }
+        },
+        "UEA-007": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Role candidates from labels, structured data and context; distinguish buy-now from add-to-cart": [],
+            "UEA-007 scoped Semantic vocabulary": []
+          }
+        },
+        "UEA-008": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Home/category/product/cart/checkout/error/login states; unknown for ambiguous pages": [],
+            "UEA-008 scoped Page classifier": []
+          }
+        },
+        "UEA-009": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Link SKU/variant/offer observations with provenance; no guessed SKU": [],
+            "UEA-009 scoped Product identity": []
+          }
+        },
+        "UEA-010": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Deduplicate state nodes; preserve edges, scope and evidence": [],
+            "UEA-010 scoped Knowledge graph": []
+          }
+        },
+        "UEA-011": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Role/name, label, stable attributes, scoped CSS; no broad submit fallback": [],
+            "UEA-011 scoped Locator generator": []
+          }
+        },
+        "UEA-012": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "UEA-012 scoped Locator verifier": [],
+            "Uniqueness, visibility, enabled, hit-test and expected context; reject decoys": []
+          }
+        },
+        "UEA-013": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Held-out store families; report precision and abstention separately": [],
+            "UEA-013 scoped Confidence calibration": []
+          }
+        },
+        "UEA-018": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Approved rule provenance and version; contradictory or missing rules blocked": [],
+            "UEA-018 scoped Rule registry": []
+          }
+        },
+        "UEA-023": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Generate sites.json/checkoutScope/pricing draft; schema and revision validation": [],
+            "UEA-023 scoped Config projection": []
+          }
+        },
+        "UEA-024": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Offline checks before any network; production remains blocked": [],
+            "UEA-024 scoped Preflight integration": []
+          }
+        },
+        "UEA-025": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Private candidate config, diff, approval, lock, rollback; never overwrite approved revision": [],
+            "UEA-025 scoped Atomic activation": []
+          }
+        },
+        "UEA-030": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Group missing facts, ask minimal merchant question; no selector editing for routine cases": [],
+            "UEA-030 scoped Exception desk": []
+          }
+        },
+        "UEA-031": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Theme and cart drawer variations; hosted checkout blocked unless authorized": [],
+            "UEA-031 scoped Adapter Shopify": []
+          }
+        },
+        "UEA-032": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Classic and block checkout variations; plugin conflicts and AJAX": [],
+            "UEA-032 scoped Adapter WooCommerce": []
+          }
+        }
+      },
+      "id": "QA-0102",
+      "review": ".backlog/reviews/B.json",
+      "reviewSha256": "8fcdc44916ac6b63275ffe46fe6be9e880d8a2e4d0d19fb7b04df21776d2a0ca",
+      "status": "awaiting_verification",
+      "structurallyValid": true
+    },
+    {
+      "entries": {
+        "APQA-008": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "APQA-008 scoped Cart eligibility": [],
+            "Merchant confirms no reservation, messages or recovery automation; missing fact blocks": []
+          }
+        },
+        "APQA-009": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "APQA-009 scoped Cart execution": [],
+            "One approved SKU, quantity <=2 unless stricter grant; verify deltas; no uncertain retries": []
+          }
+        },
+        "APQA-010": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "APQA-010 scoped Cart cleanup": [],
+            "Only approved removal of test cart; failed cleanup incident and stop": []
+          }
+        },
+        "APQA-011": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "APQA-011 scoped Checkout eligibility": [],
+            "Merchant confirms no holds or intents; hosted checkout denied unless approved": []
+          }
+        },
+        "APQA-012": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "APQA-012 scoped Checkout boundary": [],
+            "No identity/address/card entry, submit, payment intent or actual order; negative fixtures": []
+          }
+        },
+        "APQA-013": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "APQA-013 scoped API read policy": [],
+            "Approved GET/HEAD contract and schema; reject customer data and unknown endpoints": []
+          }
+        },
+        "APQA-019": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "121 rows, production/staging/local distinction; blocked denominator preserved": [],
+            "APQA-019 scoped Coverage compiler": []
+          }
+        },
+        "ECJA-009": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Deterministic selection within caps; report every excluded or blocked case": [],
+            "ECJA-009 scoped Journey planner": []
+          }
+        },
+        "ECJA-010": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "ECJA-010 scoped Execution": [],
+            "Existing Playwright suites, isolated contexts, bounded concurrency and kill switch; no live order": []
+          }
+        },
+        "ECJA-011": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "ECJA-011 scoped Financial oracle": [],
+            "Use existing pricing regression; inject one-cent errors at 49.99/50/50.01 and detect all": []
+          }
+        },
+        "ECJA-012": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "ECJA-012 scoped Cross-browser": [],
+            "Run same approved journey Chromium Firefox WebKit; preserve engine and emulation attribution": []
+          }
+        },
+        "ECJA-013": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "ECJA-013 scoped Evidence": [],
+            "Repeat suspected bug twice in fresh contexts; redact PII; stable fingerprint and SHA receipt": []
+          }
+        },
+        "QBE-048": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Positive fixture plus deliberately failing negative fixture; evidence recorded": [],
+            "QBE-048 scoped Queue with per-tenant limits, retries and kill switch": []
+          }
+        },
+        "QBE-049": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "QBE-049 scoped Reuse existing Playwright suites and API GET/HEAD contracts": [],
+            "Schema validation, replay and failure-path test; no external side effects": []
+          }
+        },
+        "QBE-050": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Operator review of measured output and documented blocked cases": [],
+            "QBE-050 scoped Risk-based test selection and coverage manifest": []
+          }
+        },
+        "QBE-051": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Positive fixture plus deliberately failing negative fixture; evidence recorded": [],
+            "QBE-051 scoped Financial oracle using integer cents and approved rules": []
+          }
+        },
+        "QBE-052": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "QBE-052 scoped Cross-browser matrix and reproducibility checks": [],
+            "Schema validation, replay and failure-path test; no external side effects": []
+          }
+        },
+        "QBE-053": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Operator review of measured output and documented blocked cases": [],
+            "QBE-053 scoped Sandbox-only payment and CRM tests unless separately authorized": []
+          }
+        },
+        "QBE-054": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Positive fixture plus deliberately failing negative fixture; evidence recorded": [],
+            "QBE-054 scoped Evidence sanitization and finding confidence": []
+          }
+        },
+        "UEA-014": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Bounded observed links only; no guessed endpoints; stop on challenge": [],
+            "UEA-014 scoped Read-only discovery": []
+          }
+        },
+        "UEA-015": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Rank eligible paths and cap 3 journeys/30 pages/5 products": [],
+            "UEA-015 scoped Journey planner": []
+          }
+        },
+        "UEA-016": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Pre/postconditions and side-effect classes; local negative fixture for forbidden action": [],
+            "UEA-016 scoped Action executor": []
+          }
+        },
+        "UEA-017": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "UEA-017 scoped State oracle": [],
+            "Verify cart deltas and identity independently of toast": []
+          }
+        },
+        "UEA-019": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Integer minor units; test tax, discounts, rounding and thresholds": [],
+            "UEA-019 scoped Money oracle": []
+          }
+        },
+        "UEA-020": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Only explicitly approved endpoint/schema; no endpoint guessing": [],
+            "UEA-020 scoped API contract mapper": []
+          }
+        },
+        "UEA-021": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "121 IDs mapped to requirements; no silent omission": [],
+            "UEA-021 scoped Test compiler": []
+          }
+        },
+        "UEA-022": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Risk-based browser/viewport matrix and explicit blocked denominator": [],
+            "UEA-022 scoped Coverage planner": []
+          }
+        },
+        "UEA-034": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Existing client-report; preserve selector provenance and blocked cases": [],
+            "UEA-034 scoped Evidence integration": []
+          }
+        },
+        "UEA-035": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "30 independent fixture/theme families; split by family, no leakage": [],
+            "UEA-035 scoped Benchmark corpus": []
+          }
+        },
+        "UEA-036": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Hidden duplicate, stale locator, false toast, wrong price, destructive decoy": [],
+            "UEA-036 scoped Fault injection": []
+          }
+        }
+      },
+      "id": "QA-0103",
+      "review": ".backlog/reviews/C.json",
+      "reviewSha256": "eb20b173278b44458fad0c479dc41cea4fab49808e53e48c704419563bc251b4",
+      "status": "awaiting_verification",
+      "structurallyValid": true
+    },
+    {
+      "entries": {
+        "APQA-020": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "APQA-020 scoped Report integration": [],
+            "No fixture result labelled merchant result; explicit scope and limitations": []
+          }
+        },
+        "ECJA-014": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "ECJA-014 scoped Review desk": [],
+            "Only unresolved exceptions and confirmed findings shown; bulk approve low-risk evidence; high severity requires explicit review": []
+          }
+        },
+        "ECJA-015": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "ECJA-015 scoped Report": [],
+            "Golden PDF checks for pagination, Greek/English/Italian text, screenshot clipping, exact counts and scope": []
+          }
+        },
+        "ECJA-016": {
+          "disposition": "blocked",
+          "literalTestReferences": {}
+        },
+        "ECJA-017": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "ECJA-017 scoped Retest": [],
+            "One request within 30 days; only original findings and same scope; classify fixed/persistent/blocked": []
+          }
+        },
+        "QBE-055": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "QBE-055 scoped Reuse atomic client-report exporter and SHA-256 receipt": [],
+            "Schema validation, replay and failure-path test; no external side effects": []
+          }
+        },
+        "QBE-056": {
+          "disposition": "blocked",
+          "literalTestReferences": {}
+        },
+        "QBE-057": {
+          "disposition": "blocked",
+          "literalTestReferences": {}
+        },
+        "QBE-058": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "QBE-058 scoped Retest workflow with baseline comparison": [],
+            "Schema validation, replay and failure-path test; no external side effects": []
+          }
+        },
+        "RIE-002": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "RIE-002 scoped Canonical report model": [],
+            "Validate tenant/order/run/scope/rule revisions; reject missing or mixed identity": []
+          }
+        },
+        "RIE-003": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Map Playwright annotations and manual notes; malformed JSON quarantined; no silent drop": [],
+            "RIE-003 scoped Legacy ingestion": []
+          }
+        },
+        "RIE-004": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "121 unique IDs plus execution instances; reconcile planned, executed, blocked and NA": [],
+            "RIE-004 scoped Case ledger": []
+          }
+        },
+        "RIE-005": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Hash every artifact; reject missing, mismatched or cross-tenant references": [],
+            "RIE-005 scoped Evidence registry": []
+          }
+        },
+        "RIE-006": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Inject secrets in text, URLs, screenshots and traces; no plaintext in delivery": [],
+            "RIE-006 scoped Redaction": []
+          }
+        },
+        "RIE-007": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Map failures to invariant and semantic target; distinguish tool failure from merchant defect": [],
+            "RIE-007 scoped Finding normalization": []
+          }
+        },
+        "RIE-008": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "RIE-008 scoped Reproduction": [],
+            "Two independent approved observations or deterministic proof; flaky remains inconclusive": []
+          }
+        },
+        "RIE-009": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Merge same invariant across browsers; preserve distinct SKU/rule failures": [],
+            "RIE-009 scoped Deduplication": []
+          }
+        },
+        "RIE-010": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Golden adjudication cases critical/high/medium/low; no automatic critical from timeout": [],
+            "RIE-010 scoped Severity rubric": []
+          }
+        },
+        "RIE-011": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "RIE-011 scoped Confidence rubric": [],
+            "Separate evidence strength from severity; missing oracle blocks finding": []
+          }
+        },
+        "RIE-012": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Evidence-linked conditional language; no invented conversion or revenue": [],
+            "RIE-012 scoped Business impact": []
+          }
+        },
+        "RIE-013": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "RIE-013 scoped Developer advice": [],
+            "Rule-based remedy library; observed versus suspected cause labelled": []
+          }
+        },
+        "RIE-014": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Minor-unit exact arithmetic; expected/actual/delta and rule revision reconcile": [],
+            "RIE-014 scoped Financial details": []
+          }
+        },
+        "RIE-015": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "All affected stages and blocked checkout boundary correctly shown": [],
+            "RIE-015 scoped Journey visualization": []
+          }
+        },
+        "RIE-016": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Actual engine/version/viewport; emulation labelled; no untested device claim": [],
+            "RIE-016 scoped Browser matrix": []
+          }
+        },
+        "RIE-017": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Comparable sample conditions and medians; lab not field INP": [],
+            "RIE-017 scoped Performance": []
+          }
+        },
+        "RIE-018": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "RIE-018 scoped Accessibility": [],
+            "Rule IDs and affected elements; no compliance certification": []
+          }
+        },
+        "RIE-019": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "RIE-019 scoped Executive summary": [],
+            "Top 3 priorities trace to confirmed findings; zero findings wording honest": []
+          }
+        },
+        "RIE-020": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Priority order, owner role and acceptance criteria; effort estimates labelled": [],
+            "RIE-020 scoped Action plan": []
+          }
+        },
+        "RIE-021": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "A4 print layout, headers/footers, page numbering, repeated table headings": [],
+            "RIE-021 scoped Report template": []
+          }
+        },
+        "RIE-022": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Crop with context, annotation separate, no clipped evidence or PII": [],
+            "RIE-022 scoped Screenshot layout": []
+          }
+        },
+        "RIE-023": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "EN/EL/IT dictionaries, locale formatting and glossary; FR/DE gated": [],
+            "RIE-023 scoped Localization": []
+          }
+        },
+        "RIE-024": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Deterministic templates; optional local suggestions cannot invent evidence": [],
+            "RIE-024 scoped Text generation": []
+          }
+        },
+        "RIE-025": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Offline static client view, no editor/telemetry/external resources": [],
+            "RIE-025 scoped HTML delivery": []
+          }
+        },
+        "RIE-026": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "RIE-026 scoped PDF rendering": [],
+            "Reuse Chromium; wait fonts/images; close browser on failure; no external egress": []
+          }
+        },
+        "RIE-027": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "RIE-027 scoped Visual QA": [],
+            "Render golden pages at 150dpi; overflow, blank page, contrast and clipping checks": []
+          }
+        },
+        "RIE-028": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Extract PDF text and compare IDs, totals, language, exclusions and evidence captions": [],
+            "RIE-028 scoped Semantic QA": []
+          }
+        },
+        "RIE-030": {
+          "disposition": "blocked",
+          "literalTestReferences": {}
+        },
+        "RIE-031": {
+          "disposition": "blocked",
+          "literalTestReferences": {}
+        },
+        "RIE-032": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "RIE-032 scoped Atomic export": [],
+            "Reuse lock/stage/rename; validate private destination and symlink boundaries": []
+          }
+        },
+        "RIE-033": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Hash PDF/HTML/model/notes/manifest; no secret metadata; verify tamper rejection": [],
+            "RIE-033 scoped Receipt v2": []
+          }
+        },
+        "RIE-034": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "RIE-034 scoped Persistent history": [],
+            "Tenant-scoped immutable run ledger across fresh export directories": []
+          }
+        },
+        "RIE-035": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "One request within 30 days; renewed authority, original finding IDs and scope": [],
+            "RIE-035 scoped Retest request": []
+          }
+        },
+        "RIE-036": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "RIE-036 scoped Retest comparison": [],
+            "Same invariant and conditions; fixed only on comparable pass; blocked not fixed": []
+          }
+        },
+        "RIE-037": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Before/after evidence and status; original PDF preserved": [],
+            "RIE-037 scoped Retest report": []
+          }
+        },
+        "RIE-038": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "One package per revision; retry no duplicate notification; no automatic send in design": [],
+            "RIE-038 scoped Delivery idempotency": []
+          }
+        },
+        "RIE-040": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Golden corpus 0/1/10/50 findings, long URLs, missing evidence, mixed languages": [],
+            "RIE-040 scoped Benchmark": []
+          }
+        }
+      },
+      "id": "QA-0104",
+      "review": ".backlog/reviews/D.json",
+      "reviewSha256": "381931b50a7ff236ddcb1a595efe4d8d0f892e4fa7a785b247e77893616f97a4",
+      "status": "awaiting_verification",
+      "structurallyValid": true
+    },
+    {
+      "entries": {
+        "APQA-023": {
+          "disposition": "blocked",
+          "literalTestReferences": {}
+        },
+        "APQA-024": {
+          "disposition": "blocked",
+          "literalTestReferences": {}
+        },
+        "APQA-025": {
+          "disposition": "blocked",
+          "literalTestReferences": {}
+        },
+        "ECJA-018": {
+          "disposition": "blocked",
+          "literalTestReferences": {}
+        },
+        "ECJA-019": {
+          "disposition": "blocked",
+          "literalTestReferences": {}
+        },
+        "ECJA-020": {
+          "disposition": "blocked",
+          "literalTestReferences": {}
+        },
+        "QBE-059": {
+          "disposition": "blocked",
+          "literalTestReferences": {}
+        },
+        "QBE-066": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Positive fixture plus deliberately failing negative fixture; evidence recorded": [],
+            "QBE-066 scoped Capacity planning, time tracking and unit economics": []
+          }
+        },
+        "QBE-068": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Positive fixture plus deliberately failing negative fixture; evidence recorded": [],
+            "QBE-068 scoped End-to-end local fake merchant, fake payment and fake inbox scenario": []
+          }
+        },
+        "QBE-071": {
+          "disposition": "blocked",
+          "literalTestReferences": {}
+        },
+        "QBE-072": {
+          "disposition": "blocked",
+          "literalTestReferences": {}
+        },
+        "RIE-041": {
+          "disposition": "blocked",
+          "literalTestReferences": {}
+        },
+        "RIE-042": {
+          "disposition": "blocked",
+          "literalTestReferences": {}
+        },
+        "RIE-043": {
+          "disposition": "blocked",
+          "literalTestReferences": {}
+        },
+        "UEA-038": {
+          "disposition": "blocked",
+          "literalTestReferences": {}
+        },
+        "UEA-039": {
+          "disposition": "blocked",
+          "literalTestReferences": {}
+        }
+      },
+      "id": "QA-0105",
+      "review": ".backlog/reviews/E.json",
+      "reviewSha256": "34df372c2bf48f80661049b7db0b67cea7a48cf58179819741cd607776e88408",
+      "status": "awaiting_verification",
+      "structurallyValid": true
+    },
+    {
+      "entries": {
+        "QBE-006": {
+          "disposition": "blocked",
+          "literalTestReferences": {}
+        },
+        "QBE-007": {
+          "disposition": "blocked",
+          "literalTestReferences": {}
+        },
+        "QBE-008": {
+          "disposition": "blocked",
+          "literalTestReferences": {}
+        },
+        "QBE-009": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Positive fixture plus deliberately failing negative fixture; evidence recorded": [],
+            "QBE-009 scoped Canonical domain deduplication and redirect normalization": []
+          }
+        },
+        "QBE-010": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "QBE-010 scoped Shopify/WooCommerce/PrestaShop detection with confidence": [],
+            "Schema validation, replay and failure-path test; no external side effects": []
+          }
+        },
+        "QBE-011": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Operator review of measured output and documented blocked cases": [],
+            "QBE-011 scoped Country and language inference with unknown state": []
+          }
+        },
+        "QBE-012": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Positive fixture plus deliberately failing negative fixture; evidence recorded": [],
+            "QBE-012 scoped Domain freshness, closed-store and duplicate rejection": []
+          }
+        },
+        "QBE-013": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "QBE-013 scoped Offline benchmark of 1000 domains with 100 manually labelled examples": [],
+            "Schema validation, replay and failure-path test; no external side effects": []
+          }
+        },
+        "QBE-014": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Positive fixture plus deliberately failing negative fixture; evidence recorded": [],
+            "QBE-014 scoped Separate archive-only analysis from authorized live QA": []
+          }
+        },
+        "QBE-015": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "QBE-015 scoped Permission and robots policy gate for any live automated access": [],
+            "Schema validation, replay and failure-path test; no external side effects": []
+          }
+        },
+        "QBE-016": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Operator review of measured output and documented blocked cases": [],
+            "QBE-016 scoped Bounded public-page GET/HEAD adapter with stop on 401/403/429": []
+          }
+        },
+        "QBE-017": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Positive fixture plus deliberately failing negative fixture; evidence recorded": [],
+            "QBE-017 scoped Detect broken same-origin links and image failures from permitted pages": []
+          }
+        },
+        "QBE-018": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "QBE-018 scoped Detect layout overflow and public-page accessibility signals": [],
+            "Schema validation, replay and failure-path test; no external side effects": []
+          }
+        },
+        "QBE-019": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Operator review of measured output and documented blocked cases": [],
+            "QBE-019 scoped Capture reproducible evidence, redact identifiers and expire stale evidence": []
+          }
+        },
+        "QBE-020": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Positive fixture plus deliberately failing negative fixture; evidence recorded": [],
+            "QBE-020 scoped False-positive verification and duplicate finding clustering": []
+          }
+        },
+        "QBE-021": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "QBE-021 scoped Lead score based on verified issue, fit, freshness and delivery effort": [],
+            "Schema validation, replay and failure-path test; no external side effects": []
+          }
+        },
+        "QBE-022": {
+          "disposition": "blocked",
+          "literalTestReferences": {}
+        },
+        "QBE-023": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "QBE-023 scoped Consent ledger with purpose, channel, recipient and proof": [],
+            "Schema validation, replay and failure-path test; no external side effects": []
+          }
+        },
+        "QBE-024": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Operator review of measured output and documented blocked cases": [],
+            "QBE-024 scoped Suppression list and withdrawal propagation": []
+          }
+        },
+        "QBE-025": {
+          "disposition": "blocked",
+          "literalTestReferences": {}
+        },
+        "QBE-026": {
+          "disposition": "blocked",
+          "literalTestReferences": {}
+        },
+        "QBE-027": {
+          "disposition": "blocked",
+          "literalTestReferences": {}
+        },
+        "QBE-028": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Positive fixture plus deliberately failing negative fixture; evidence recorded": [],
+            "QBE-028 scoped No tracking pixels, guessed addresses, scraped personal emails or unsolicited bulk messaging": []
+          }
+        },
+        "QBE-029": {
+          "disposition": "blocked",
+          "literalTestReferences": {}
+        },
+        "QBE-030": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Positive fixture plus deliberately failing negative fixture; evidence recorded": [],
+            "QBE-030 scoped Lead lifecycle and source provenance": []
+          }
+        },
+        "QBE-031": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "QBE-031 scoped Offer templates localized to Greek, English and Italian": [],
+            "Schema validation, replay and failure-path test; no external side effects": []
+          }
+        },
+        "QBE-032": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Operator review of measured output and documented blocked cases": [],
+            "QBE-032 scoped Evidence-linked draft only; no automatic sending until eligibility and approval": []
+          }
+        },
+        "QBE-033": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Positive fixture plus deliberately failing negative fixture; evidence recorded": [],
+            "QBE-033 scoped Inbound free audit request form and consent capture": []
+          }
+        },
+        "QBE-034": {
+          "disposition": "blocked",
+          "literalTestReferences": {}
+        },
+        "QBE-060": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Positive fixture plus deliberately failing negative fixture; evidence recorded": [],
+            "QBE-060 scoped Subscription consent, renewal terms and cancellation": []
+          }
+        },
+        "QBE-061": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "QBE-061 scoped Scheduled regression with approved scope and expiry": [],
+            "Schema validation, replay and failure-path test; no external side effects": []
+          }
+        },
+        "QBE-062": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Operator review of measured output and documented blocked cases": [],
+            "QBE-062 scoped Change detection and baseline versioning": []
+          }
+        },
+        "QBE-063": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Positive fixture plus deliberately failing negative fixture; evidence recorded": [],
+            "QBE-063 scoped Alert deduplication and monthly summary": []
+          }
+        },
+        "QBE-064": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "QBE-064 scoped Payment failure and pause workflow": [],
+            "Schema validation, replay and failure-path test; no external side effects": []
+          }
+        },
+        "QBE-065": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Operator review of measured output and documented blocked cases": [],
+            "QBE-065 scoped Client retention and referral requests only when permitted": []
+          }
+        },
+        "QBE-067": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "QBE-067 scoped Self-improvement backlog based on recurring manual exceptions": [],
+            "Schema validation, replay and failure-path test; no external side effects": []
+          }
+        },
+        "UEA-026": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Separate locator drift from actual functional failure": [],
+            "UEA-026 scoped Healing detector": []
+          }
+        },
+        "UEA-027": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Re-identify same semantic target; reject similar destructive button": [],
+            "UEA-027 scoped Healing candidate ranking": []
+          }
+        },
+        "UEA-028": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Fresh read-only context; no replay of uncertain writes; bounded attempts": [],
+            "UEA-028 scoped Healing validation": []
+          }
+        },
+        "UEA-029": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "UEA-029 scoped Healing promotion": [],
+            "Versioned evidence and approval for material changes; preserve original failure": []
+          }
+        },
+        "UEA-033": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Contract tests for future platforms; unknown fallback read-only": [],
+            "UEA-033 scoped Adapter extension SDK": []
+          }
+        }
+      },
+      "id": "QA-0106",
+      "review": ".backlog/reviews/F.json",
+      "reviewSha256": "46c08232ebec2b1a1399646c4a44dc95836e69a217daa14dc58aa1967b06699d",
+      "status": "awaiting_verification",
+      "structurallyValid": true
+    },
+    {
+      "entries": {
+        "FIX-001-01": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "ProductTraceabilityTests.test_pinned_candidate_and_generated_file": [],
+            "ProductTraceabilityTests.test_wrong_parent_and_tree_are_rejected": []
+          }
+        },
+        "FIX-001-02": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "an unrelated test cannot certify a candidate symbol": [
+              "tests/implementation-trace.test.mjs"
+            ],
+            "trace records lexical callers and named tests without certifying acceptance": [
+              "tests/implementation-trace.test.mjs"
+            ]
+          }
+        },
+        "FIX-001-03": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "legacy_namespaces_do_not_alias": []
+          }
+        },
+        "FIX-001-04": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "source paths reject traversal and missing artifacts": [
+              "tests/implementation-trace.test.mjs"
+            ],
+            "trace records lexical callers and named tests without certifying acceptance": [
+              "tests/implementation-trace.test.mjs"
+            ],
+            "trace rejects cycles and unknown task dependencies": [
+              "tests/implementation-trace.test.mjs"
+            ],
+            "trace rejects missing requirements and duplicate artifacts": [
+              "tests/implementation-trace.test.mjs"
+            ]
+          }
+        },
+        "FIX-001-05": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "reusable_implementations_per_source_id": []
+          }
+        }
+      },
+      "id": "QA-0201",
+      "review": ".backlog/reviews/FIX-001.json",
+      "reviewSha256": "c5a8fe1825da7327ef3d728561fcfc7c80e0134b08d4973960495846b3734de9",
+      "status": "awaiting_verification",
+      "structurallyValid": true
+    },
+    {
+      "entries": {
+        "FIX-002-01": {
+          "disposition": "blocked",
+          "literalTestReferences": {}
+        },
+        "FIX-002-02": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "runtime audit blocks mismatched versions missing tools browsers and fonts": [
+              "tests/runtime-preflight.test.mjs"
+            ],
+            "runtime audit records lockfile tools and browser presence without claiming launches": [
+              "tests/runtime-preflight.test.mjs"
+            ]
+          }
+        },
+        "FIX-002-03": {
+          "disposition": "blocked",
+          "literalTestReferences": {}
+        },
+        "FIX-002-04": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "t119_nested_headers_and_urls": []
+          }
+        },
+        "FIX-002-05": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "t119_every_output_marker_denied": []
+          }
+        },
+        "FIX-002-06": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "t120_bytes_scope_and_time_bound": []
+          }
+        },
+        "FIX-002-07": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "t120_reject_mixed_and_old_runs": []
+          }
+        },
+        "FIX-002-08": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "t121_stop_before_during_and_after_restart": []
+          }
+        },
+        "FIX-002-09": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "shared_gate_rejects_missing_evidence": []
+          }
+        },
+        "FIX-002-10": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "instance backup and migrated restore verify hash and exact tenant set without overwriting": [
+              "tests/sqlite-recovery.test.mjs"
+            ]
+          }
+        }
+      },
+      "id": "QA-0202",
+      "review": ".backlog/reviews/FIX-002.json",
+      "reviewSha256": "098c0163b37326d482d248319c95edf4f4b95668efbcef29dc70f315740fdcb1",
+      "status": "awaiting_verification",
+      "structurallyValid": true
+    },
+    {
+      "entries": {
+        "FIX-003-01": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "H-03 Chromium Firefox and WebKit execute scoped UI and API checks": [
+              "tests/phase-eh-browser.test.mjs"
+            ],
+            "accepted_order_plan_binds_actual_scope": []
+          }
+        },
+        "FIX-003-02": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "intake HTTP accepts only scoped signed evidence and records revocation": [
+              "tests/qbe-intake-server.test.mjs"
+            ],
+            "intake HTTP rejects unauthorized origins, missing sessions and stale revisions": [
+              "tests/qbe-intake-server.test.mjs"
+            ],
+            "intake browser saves and resumes a localized draft without starting an audit": [
+              "tests/qbe-intake-server.test.mjs"
+            ],
+            "intake derives quote from exact scope and rejects excess or mixed domains": [
+              "tests/qbe-intake-draft.test.mjs"
+            ]
+          }
+        },
+        "FIX-003-03": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "historical proofs reject tampering, foreign scope and missing evidence": [
+              "tests/qbe-intake-history.test.cjs"
+            ],
+            "intake HTTP accepts only scoped signed evidence and records revocation": [
+              "tests/qbe-intake-server.test.mjs"
+            ],
+            "read-only audit command requires private inputs and preserves the database": [
+              "tests/qbe-intake-history.test.cjs"
+            ]
+          }
+        },
+        "FIX-003-04": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "draft revisions persist per tenant and stale updates cannot overwrite": [
+              "tests/qbe-intake-draft.test.mjs"
+            ],
+            "signed consent expires or revokes and a changed scope requires new approval": [
+              "tests/qbe-intake-draft.test.mjs"
+            ]
+          }
+        },
+        "FIX-003-05": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "preflight checks actual selectors and blocks ambiguous activation": [
+              "tests/fixture-selector-preflight.test.mjs"
+            ]
+          }
+        },
+        "FIX-003-06": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "each versioned business rule requires an explicit matching confirmation": [
+              "tests/fixture-rule-confirmation.test.mjs"
+            ]
+          }
+        },
+        "FIX-003-07": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "H-03 Chromium Firefox and WebKit execute scoped UI and API checks": [
+              "tests/phase-eh-browser.test.mjs"
+            ],
+            "a changed reservation policy blocks the running transport before fetch": [
+              "tests/fixture-policy-binding.test.mjs"
+            ],
+            "fixture approval binds the database scope target and exact reservation policy": [
+              "tests/fixture-policy-binding.test.mjs"
+            ]
+          }
+        },
+        "FIX-003-08": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "H-03 Chromium Firefox and WebKit execute scoped UI and API checks": [
+              "tests/phase-eh-browser.test.mjs"
+            ],
+            "fixture_review_blocks_open_exceptions_and_direct_execution": []
+          }
+        },
+        "FIX-003-09": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "H-03 Chromium Firefox and WebKit execute scoped UI and API checks": [
+              "tests/phase-eh-browser.test.mjs"
+            ],
+            "concurrent CLI approval activates exactly once after preflight and exception resolution": [
+              "tests/fixture-activation-concurrency.test.mjs"
+            ],
+            "direct execution requires a stored, matching, non-revoked approval": [
+              "tests/fixture-authorization.test.mjs"
+            ]
+          }
+        },
+        "FIX-003-10": {
+          "disposition": "blocked",
+          "literalTestReferences": {}
+        },
+        "FIX-003-11": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "signed consent expires or revokes and a changed scope requires new approval": [
+              "tests/qbe-intake-draft.test.mjs"
+            ]
+          }
+        },
+        "FIX-003-12": {
+          "disposition": "blocked",
+          "literalTestReferences": {}
+        }
+      },
+      "id": "QA-0203",
+      "review": ".backlog/reviews/FIX-003.json",
+      "reviewSha256": "2568a27efa8c77fac20898091c801103c1721ca04e39490860264f3e7a6f1a9a",
+      "status": "awaiting_verification",
+      "structurallyValid": true
+    },
+    {
+      "entries": {
+        "FIX-004-01": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "missing, duplicate, mismatched and malformed specification rows are rejected": [
+              "tests/ecja-specifications.test.mjs"
+            ],
+            "six specification tables join by unique ID independent of row order": [
+              "tests/ecja-specifications.test.mjs"
+            ]
+          }
+        },
+        "FIX-004-02": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "T013 verifies title and EUR24, reports missing price and denies unapproved access": [
+              "tests/ecja-t013.test.mjs"
+            ],
+            "unregistered cases remain blocked without invoking an execution resolver": [
+              "tests/ecja-batches.test.mjs"
+            ]
+          }
+        },
+        "FIX-004-03": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "all 121 cases have an execution type and 21 legacy mappings are reviewed": [
+              "tests/ecja-execution-plan.test.mjs"
+            ],
+            "unknown scope and duplicate cases fail closed": [
+              "tests/ecja-execution-plan.test.mjs"
+            ]
+          }
+        },
+        "FIX-004-04": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "T013 verifies title and EUR24, reports missing price and denies unapproved access": [
+              "tests/ecja-t013.test.mjs"
+            ]
+          }
+        },
+        "FIX-004-05": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "T013 verifies title and EUR24, reports missing price and denies unapproved access": [
+              "tests/ecja-t013.test.mjs"
+            ],
+            "unregistered cases remain blocked without invoking an execution resolver": [
+              "tests/ecja-batches.test.mjs"
+            ]
+          }
+        },
+        "FIX-004-06": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "execution modes distinguish sandbox, local and automated cases and require all seven reviews": [
+              "tests/ecja-review-evidence.test.mjs"
+            ],
+            "human review requires trusted role and signature bound to evidence, scope and expiry": [
+              "tests/ecja-review-evidence.test.mjs"
+            ],
+            "non-applicability requires signed scoped review and actual source bytes": [
+              "tests/ecja-applicability.test.mjs"
+            ]
+          }
+        },
+        "FIX-004-07": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "T013 verifies title and EUR24, reports missing price and denies unapproved access": [
+              "tests/ecja-t013.test.mjs"
+            ],
+            "batch budget is scoped and shared by guarded browser contexts": [
+              "tests/ecja-batches.test.mjs"
+            ],
+            "batches preserve all IDs at 10, 11 and 121 and reject duplicates": [
+              "tests/ecja-batches.test.mjs"
+            ],
+            "request and byte budgets are shared across browser contexts": [
+              "tests/shared-browser-budget.test.mjs"
+            ]
+          }
+        }
+      },
+      "id": "QA-0204",
+      "review": ".backlog/reviews/FIX-004.json",
+      "reviewSha256": "d1280fde0ccd2a1f530ca8e3a324058990b582ac33388bc2ee728ee5a9df3a4f",
+      "status": "awaiting_verification",
+      "structurallyValid": true
+    },
+    {
+      "entries": {
+        "FIX-005-01": {
+          "disposition": "blocked",
+          "literalTestReferences": {}
+        },
+        "FIX-005-02": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "environment_boundary": []
+          }
+        },
+        "FIX-005-03": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "exact resource grants bind purpose, method, origin, attempts and durable scope": [
+              "tests/fixture-resource-grants.test.mjs"
+            ]
+          }
+        },
+        "FIX-005-04": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "page budget counts navigation across browsers and stops midway without another fetch": [
+              "tests/shared-browser-budget.test.mjs"
+            ],
+            "request and byte budgets are shared across browser contexts": [
+              "tests/shared-browser-budget.test.mjs"
+            ],
+            "revocation and elapsed time block requests before fetch": [
+              "tests/shared-browser-budget.test.mjs"
+            ]
+          }
+        },
+        "FIX-005-05": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "positive_negative_and_denied_per_row": []
+          }
+        },
+        "FIX-005-06": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "both sources and both repetitions must provide every approved field": [
+              "tests/fixture-business-oracle.test.mjs"
+            ],
+            "only pinned nonempty oracle contracts can authorize business assertions": [
+              "tests/fixture-business-oracle.test.mjs"
+            ]
+          }
+        },
+        "FIX-005-07": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "four approved viewports run in three browsers and unavailable engines remain visible": [
+              "tests/fixture-viewports.test.mjs"
+            ],
+            "viewport dimensions are bounded and uniquely identified": [
+              "tests/fixture-viewports.test.mjs"
+            ]
+          }
+        },
+        "FIX-005-08": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "non-applicability requires signed scoped review and actual source bytes": [
+              "tests/ecja-applicability.test.mjs"
+            ],
+            "runner, access and incomplete data failures retain distinct reasons": [
+              "tests/fixture-outcomes.test.mjs"
+            ]
+          }
+        },
+        "FIX-005-09": {
+          "disposition": "blocked",
+          "literalTestReferences": {}
+        }
+      },
+      "id": "QA-0205",
+      "review": ".backlog/reviews/FIX-005.json",
+      "reviewSha256": "c6bbc7e47051f268b89689ba53dedb223f64e920ccf43e1e75680943d6644425",
+      "status": "awaiting_verification",
+      "structurallyValid": true
+    },
+    {
+      "entries": {
+        "FIX-006-01": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "API-only failures preserve a successful browser observation": [
+              "tests/qa-result-model.test.cjs"
+            ],
+            "common results preserve missing attempts and separate findings from execution": [
+              "tests/qa-result-model.test.cjs"
+            ],
+            "common results reject duplicate unknown and invalid evidence identities": [
+              "tests/qa-result-model.test.cjs"
+            ],
+            "discovery plans remain blocked until an authorized execution supplies evidence": [
+              "tests/manual-planner-result-model.test.mjs"
+            ],
+            "fixture plans retain absent browsers and independently recorded API outcomes": [
+              "tests/qa-result-model.test.cjs"
+            ],
+            "legacy dashboard and bilingual PDF retain the same result model and manual scope": [
+              "tests/result-model-rendering.test.mjs"
+            ],
+            "legacy retries and manual findings keep their actual scope": [
+              "tests/qa-result-model.test.cjs"
+            ],
+            "private operator records enter the dashboard with scoped unverified evidence": [
+              "tests/manual-planner-result-model.test.mjs"
+            ]
+          }
+        },
+        "FIX-006-02": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "actual partial fixture audits reject changed observations and capture bytes": [
+              "tests/fixture-audit-integrity.test.mjs"
+            ],
+            "legacy dashboard and bilingual PDF retain the same result model and manual scope": [
+              "tests/result-model-rendering.test.mjs"
+            ],
+            "legacy view rejects altered retry summaries and preserves expected failures": [],
+            "receipt scope identity fingerprint and capture metadata changes fail closed": [
+              "tests/qbe-evidence-provenance.test.cjs"
+            ],
+            "report_counts_reject_missing_duplicate_rows": []
+          }
+        },
+        "FIX-006-03": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "failure classification preserves capture selector and invalid rule causes": [
+              "tests/fixture-outcomes.test.mjs"
+            ],
+            "fixture retest compares actual Chromium observations and leaves missing engines unverified": [
+              "tests/fixture-retest-chromium.test.mjs"
+            ],
+            "legacy dashboard and bilingual PDF retain the same result model and manual scope": [
+              "tests/result-model-rendering.test.mjs"
+            ],
+            "legacy retries and manual findings keep their actual scope": [
+              "tests/qa-result-model.test.cjs"
+            ],
+            "observed financial and business causes retain their source and confidence": [
+              "tests/fixture-outcomes.test.mjs"
+            ]
+          }
+        },
+        "FIX-006-04": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "T013 verifies title and EUR24, reports missing price and denies unapproved access": [
+              "tests/ecja-t013.test.mjs"
+            ]
+          }
+        },
+        "FIX-006-05": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "H-05 bilingual PDF and screenshot package is staged privately": [
+              "tests/phase-eh-browser.test.mjs"
+            ],
+            "T013 verifies title and EUR24, reports missing price and denies unapproved access": [
+              "tests/ecja-t013.test.mjs"
+            ],
+            "captures bind scope, revision, case, browser, viewport, finding and bytes": [
+              "tests/scoped-evidence.test.mjs"
+            ],
+            "tampering with bytes, metadata or signature is rejected": [
+              "tests/scoped-evidence.test.mjs"
+            ]
+          }
+        },
+        "FIX-006-06": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "all_60_legacy_export_routes_tested_or_denied": []
+          }
+        },
+        "FIX-006-07": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "E-07 actual EL and EN PDFs pass physical page, font and raster checks": [
+              "tests/phase-eh-browser.test.mjs"
+            ],
+            "report_empty_large_mixed_incomplete_and_money_reconciliation": []
+          }
+        },
+        "FIX-006-08": {
+          "disposition": "blocked",
+          "literalTestReferences": {}
+        },
+        "FIX-006-09": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "parallel publication has one winner and recovery rejects tampered or ambiguous folders": [
+              "tests/publication-recovery.test.mjs"
+            ],
+            "publication recovers SIGKILL after rename": [],
+            "publication recovers SIGKILL before rename": []
+          }
+        },
+        "FIX-006-10": {
+          "disposition": "blocked",
+          "literalTestReferences": {}
+        },
+        "FIX-006-11": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "H-08 one scoped retest checks fixes after approved delivery": [
+              "tests/phase-eh-browser.test.mjs"
+            ],
+            "a killed worker after claim resumes once and replays the stored comparison": [
+              "tests/fixture-retest-recovery.test.mjs"
+            ],
+            "a killed worker after starting cannot repeat an uncertain retest": [
+              "tests/fixture-retest-recovery.test.mjs"
+            ],
+            "fixture retest compares actual Chromium observations and leaves missing engines unverified": [
+              "tests/fixture-retest-chromium.test.mjs"
+            ],
+            "fixture store version is part of the approval digest before traffic": [
+              "tests/fixture-retest-findings.test.mjs"
+            ],
+            "incomparable retest does not consume the one available claim": [
+              "tests/fixture-retest-findings.test.mjs"
+            ],
+            "retest classifies each resolved open and new finding in the same case": [
+              "tests/fixture-retest-findings.test.mjs"
+            ],
+            "retest marks unchanged missing or unrelated versions and observations unverified": [
+              "tests/fixture-retest-findings.test.mjs"
+            ],
+            "retest refuses duplicate or uncertain findings and detects malformed rows": [
+              "tests/fixture-retest-findings.test.mjs"
+            ],
+            "staging rejects an unbound fixture version before creating a package": [
+              "tests/fixture-retest-findings.test.mjs"
+            ],
+            "v22 migration preserves legacy claims and refuses to resume them": [
+              "tests/fixture-retest-recovery.test.mjs"
+            ]
+          }
+        }
+      },
+      "id": "QA-0206",
+      "review": ".backlog/reviews/FIX-006.json",
+      "reviewSha256": "313fd940145d93dcc426b097c965c957f676f3e020d34f2ed4df0b5a98f5fbe0",
+      "status": "awaiting_verification",
+      "structurallyValid": true
+    },
+    {
+      "entries": {
+        "FIX-007-01": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "test_forged_manifest_with_matching_digest_still_fails_object_comparison": [
+              "tests/python/test_integrated_git_verifier.py"
+            ],
+            "test_pinned_git_objects_match_manifest": [
+              "tests/python/test_integrated_git_verifier.py"
+            ],
+            "test_valid_but_different_commit_is_rejected": [
+              "tests/python/test_integrated_git_verifier.py"
+            ]
+          }
+        },
+        "FIX-007-02": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "E-02 private trace and public metadata have separate boundaries": []
+          }
+        },
+        "FIX-007-03": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "e03_actual_bytes_provenance": [],
+            "exported capture bytes are checked against finding scope and provenance": [
+              "tests/qbe-evidence-provenance.test.cjs"
+            ],
+            "rendered fixture packages bind actual screenshot bytes to finding provenance": [],
+            "replacing image and its file checksum cannot bypass capture provenance": [
+              "tests/qbe-evidence-provenance.test.cjs"
+            ]
+          }
+        },
+        "FIX-007-04": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "E-02 private trace and public metadata have separate boundaries": [],
+            "E-04 legacy export inventory detects changes and public schema rejects extra fields": []
+          }
+        },
+        "FIX-007-05": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "INDEPENDENT_LOCAL_AUDIT": [],
+            "PINNED_MANDATORY_MANIFEST_VERIFIED": [],
+            "mandatory verifier rejects missing or misplaced TAP plans and truncated trailers": [
+              "tests/product-gate-verifier.test.mjs"
+            ],
+            "mandatory verifier rejects missing, duplicate, skipped and forged summaries": [
+              "tests/product-gate-verifier.test.mjs"
+            ]
+          }
+        },
+        "FIX-007-06": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "INDEPENDENT_LOCAL_AUDIT": [],
+            "test_simultaneous_report_and_receipt_change_is_rejected": [
+              "tests/python/test_independent_product_audit.py"
+            ]
+          }
+        },
+        "FIX-007-07": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "E-07 actual EL and EN PDFs pass physical page, font and raster checks": [
+              "tests/phase-eh-browser.test.mjs"
+            ],
+            "INDEPENDENT_LOCAL_AUDIT": [],
+            "PINNED_MANDATORY_MANIFEST_VERIFIED": []
+          }
+        },
+        "FIX-007-08": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "F-08 ten controlled storefronts are discovered without per-shop code changes": [
+              "tests/phase-eh-browser.test.mjs"
+            ]
+          }
+        },
+        "FIX-007-09": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "F-02 discovery graph bounds scope and rejects external links": [],
+            "F-08 ten controlled storefronts are discovered without per-shop code changes": [
+              "tests/phase-eh-browser.test.mjs"
+            ]
+          }
+        },
+        "FIX-007-10": {
+          "disposition": "blocked",
+          "literalTestReferences": {}
+        },
+        "FIX-007-11": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "F-04 selector alternatives are bounded and ambiguous candidates cannot authorize actions": [
+              "tests/phase-eh.test.mjs"
+            ],
+            "F-08 ten controlled storefronts are discovered without per-shop code changes": [
+              "tests/phase-eh-browser.test.mjs"
+            ]
+          }
+        },
+        "FIX-007-12": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "T013 verifies title and EUR24, reports missing price and denies unapproved access": [
+              "tests/ecja-t013.test.mjs"
+            ],
+            "batches preserve all IDs at 10, 11 and 121 and reject duplicates": [
+              "tests/ecja-batches.test.mjs"
+            ],
+            "unregistered cases remain blocked without invoking an execution resolver": [
+              "tests/ecja-batches.test.mjs"
+            ]
+          }
+        },
+        "FIX-007-13": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "F-06 locale and cookie handling require consent review": [
+              "tests/phase-eh.test.mjs"
+            ],
+            "F-08 ten controlled storefronts are discovered without per-shop code changes": [
+              "tests/phase-eh-browser.test.mjs"
+            ]
+          }
+        },
+        "FIX-007-14": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "F-07 recovery excludes completed pages and bounds retry queue": [
+              "tests/phase-eh.test.mjs"
+            ],
+            "F-08 ten controlled storefronts are discovered without per-shop code changes": [
+              "tests/phase-eh-browser.test.mjs"
+            ]
+          }
+        },
+        "FIX-007-15": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "F-08 ten controlled storefronts are discovered without per-shop code changes": [
+              "tests/phase-eh-browser.test.mjs"
+            ]
+          }
+        },
+        "FIX-007-16": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "G-01 quantities and integer minor units preserve totals": [
+              "tests/phase-eh.test.mjs"
+            ],
+            "g01_quantity_sku_boundaries": []
+          }
+        },
+        "FIX-007-17": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "G-02 coupons and discount bounds are enforced": [
+              "tests/phase-eh.test.mjs"
+            ]
+          }
+        },
+        "FIX-007-18": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "G-03 tax rounding and shipping tax use explicit policies": [
+              "tests/phase-eh.test.mjs"
+            ]
+          }
+        },
+        "FIX-007-19": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "G-04 shipping boundaries cover below, at and above threshold": [
+              "tests/phase-eh.test.mjs"
+            ],
+            "g04_shipping_discount_thresholds": []
+          }
+        },
+        "FIX-007-20": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "G-05 UI and API discrepancies are attributed independently": []
+          }
+        },
+        "FIX-007-21": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "G-06 stock and quantity mismatches remain distinct": [
+              "tests/phase-eh.test.mjs"
+            ]
+          }
+        },
+        "FIX-007-22": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "Chromium loopback payment recovery uses persistent signed ledger": [
+              "tests/qbe-payment-plan.test.mjs"
+            ],
+            "G-07 duplicate orders and refund limits are detected without real payments": []
+          }
+        },
+        "FIX-007-23": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "G-08 replay requires distinct captures and matching scope": []
+          }
+        },
+        "FIX-007-24": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "G-09 seeded benchmark measures recall and precision with healthy controls": [
+              "tests/phase-eh.test.mjs"
+            ]
+          }
+        },
+        "FIX-007-25": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "G-10 impact avoids claiming a charge or severity without evidence": [
+              "tests/phase-eh.test.mjs"
+            ],
+            "g10_evidence_based_impact_review": []
+          }
+        },
+        "FIX-007-26": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "intake HTTP accepts only scoped signed evidence and records revocation": [
+              "tests/qbe-intake-server.test.mjs"
+            ],
+            "intake browser saves and resumes a localized draft without starting an audit": [
+              "tests/qbe-intake-server.test.mjs"
+            ]
+          }
+        },
+        "FIX-007-27": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "H-03 Chromium Firefox and WebKit execute scoped UI and API checks": [],
+            "direct execution requires a stored, matching, non-revoked approval": [
+              "tests/fixture-authorization.test.mjs"
+            ]
+          }
+        },
+        "FIX-007-28": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "H-03 Chromium Firefox and WebKit execute scoped UI and API checks": [
+              "tests/phase-eh-browser.test.mjs"
+            ]
+          }
+        },
+        "FIX-007-29": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "a confirmed product failure is recorded in live progress": [
+              "tests/fixture-live-progress.test.mjs"
+            ],
+            "actual fixture execution reports successful and unavailable browser steps": [
+              "tests/fixture-live-progress.test.mjs"
+            ],
+            "live CLI run and watch restore the same persisted progress without new traffic": [
+              "tests/fixture-live-progress.test.mjs"
+            ],
+            "live progress persists and stop revokes only the scoped execution": [
+              "tests/fixture-live-progress.test.mjs"
+            ]
+          }
+        },
+        "FIX-007-30": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "H-05 bilingual PDF and screenshot package is staged privately": [
+              "tests/phase-eh-browser.test.mjs"
+            ],
+            "bilingual printed reports preserve monetary units and the matching evidence image": [
+              "tests/premium-financial-report.test.mjs"
+            ],
+            "fixture observations retain separate expected and observed monetary contexts": [
+              "tests/premium-financial-report.test.mjs"
+            ],
+            "minor units use observed currency precision without guessing missing currency": [
+              "tests/premium-financial-report.test.mjs"
+            ]
+          }
+        },
+        "FIX-007-31": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "H-05 bilingual PDF and screenshot package is staged privately": [],
+            "H-06 publication requires approval bound to the exact package": [],
+            "replacing image and its file checksum cannot bypass capture provenance": []
+          }
+        },
+        "FIX-007-32": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "H-06 publication requires approval bound to the exact package": [],
+            "parallel publication has one winner and recovery rejects tampered or ambiguous folders": [
+              "tests/publication-recovery.test.mjs"
+            ],
+            "publication recovers SIGKILL before rename": []
+          }
+        },
+        "FIX-007-33": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "H-08 one scoped retest checks fixes after approved delivery": [],
+            "a killed worker after claim resumes once and replays the stored comparison": [
+              "tests/fixture-retest-recovery.test.mjs"
+            ],
+            "a killed worker after starting cannot repeat an uncertain retest": [
+              "tests/fixture-retest-recovery.test.mjs"
+            ],
+            "publication recovers SIGKILL after rename": [],
+            "publication recovers SIGKILL before rename": [],
+            "v22 migration preserves legacy claims and refuses to resume them": [
+              "tests/fixture-retest-recovery.test.mjs"
+            ]
+          }
+        }
+      },
+      "id": "QA-0207",
+      "review": ".backlog/reviews/FIX-007.json",
+      "reviewSha256": "6d1cf92c60b64470ceccd4ccb9436e308e6ac1cb0881b33d24bf519778a108da",
+      "status": "awaiting_verification",
+      "structurallyValid": true
+    },
+    {
+      "entries": {
+        "FIX-008-01": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "clean_pinned_mandatory_regression": []
+          }
+        },
+        "FIX-008-02": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "20 distinct storefront scenarios reproduce their expected browser findings": [
+              "tests/fixture-order-scenarios.test.mjs"
+            ],
+            "H-07 private delivery publishes atomically and completes 20 synthetic orders": [
+              "tests/phase-eh-browser.test.mjs"
+            ],
+            "INDEPENDENT_LOCAL_AUDIT": [],
+            "ORDER_EVIDENCE": [],
+            "synthetic order catalog contains 20 distinct scoped scenarios": [
+              "tests/fixture-order-scenarios.test.mjs"
+            ],
+            "twenty_distinct_orders_with_receipts": []
+          }
+        },
+        "FIX-008-03": {
+          "disposition": "ready",
+          "literalTestReferences": {
+            "independent_all_ids_and_outputs": []
+          }
+        },
+        "FIX-008-04": {
+          "disposition": "blocked",
+          "literalTestReferences": {}
+        },
+        "FIX-008-05": {
+          "disposition": "blocked",
+          "literalTestReferences": {}
+        }
+      },
+      "id": "QA-0208",
+      "review": ".backlog/reviews/FIX-008.json",
+      "reviewSha256": "8c8f3dcedf615de4ea0f74cc8a82c04d454e4d585393177b70fd09b2486498e7",
+      "status": "awaiting_verification",
+      "structurallyValid": true
+    }
+  ],
+  "schema": "qa-verification-handoff-v1",
+  "scope": "Mechanical observations only. Literal references do not establish coverage. Independent verification is required.",
+  "summary": {
+    "gates": 14,
+    "structurallyValid": 14
+  }
+}

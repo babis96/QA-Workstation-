@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0209",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Prepare reproducible verification inputs for pending reviews",
+  "outcome": "Collect structural observations and content hashes for the 14 pending reviews without certifying their outcomes.",
+  "status": "done",
+  "revision": 4,
+  "priority": 1,
+  "required": false,
+  "required_capability": 2,
+  "risk": "low",
+  "verification": "self",
+  "depends_on": [],
+  "instructions": [
+    "Check current review structure and referenced files using the backlog validator.",
+    "Record source hashes and literal test-name references for independent review.",
+    "Run the handoff tests and retain the generated observation report."
+  ],
+  "scope": {
+    "include": [
+      "Mechanical verification handoff for QA-0101–0106 and QA-0201–0208."
+    ],
+    "exclude": [
+      "Signing or completing independent reviews, modifying product acceptance, and external actions."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/README.md",
+      "purpose": "Review protocol."
+    },
+    {
+      "path": ".backlog/reviews",
+      "purpose": "Pending review documents."
+    }
+  ],
+  "outputs": [
+    ".backlog/verification-handoff.json"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "The handoff records 14 structurally valid reviews for independent inspection.",
+      "check": {
+        "kind": "json_equals",
+        "path": ".backlog/verification-handoff.json",
+        "pointer": "/summary/structurallyValid",
+        "value": 14
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": {
+    "at": 1798525258,
+    "verifier": "codex",
+    "mode": "self",
+    "task_hash": "ce69f18f9ddd182da309818ccbb1225e5bc8f06650d7e207c0ac83951626811f",
+    "checks": [
+      {
+        "id": "AC1",
+        "pass": true,
+        "detail": "ok",
+        "sha256": "d54db840ed084b631b698f62776ea1ab42335e26b81f9251ecfd0f29cb39d9ea"
+      }
+    ],
+    "prerequisites": [],
+    "receipt": null
+  },
+  "events": [
+    {
+      "at": 1798525209,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798525210,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798525257,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798525258,
+      "actor": "codex",
+      "action": "finish",
+      "detail": "Verification passed"
+    }
+  ],
+  "provenance": null
+}
