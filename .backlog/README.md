@@ -149,3 +149,11 @@ Update the task record and relevant review in the same change as the work.
 The FIX register and planning requirements may overlap. Review their crosswalk
 before implementing either, and use the same verified artifacts where appropriate.
 The root `AGENTS.md` and the existing pre-commit guard describe the checks to run.
+
+## Prompt compilation design
+
+The proposed [Backlog Prompter design](../design/BACKLOG_PROMPTER_DESIGN.md) describes
+provider-neutral compilation, model profiles, token budgets and verified feedback.
+The optional implementation plan is tracked under QA-0008. The first implementation
+task is blocked until implementation is requested. The current scheduler and
+verification rules remain in force.

@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0401",
+  "project": "QA",
+  "parent_id": "QA-0008",
+  "level": 2,
+  "title": "Compile task contracts deterministically",
+  "outcome": "Implement the local provider-neutral task adapter and deterministic prompt compiler.",
+  "status": "blocked",
+  "revision": 2,
+  "priority": 4,
+  "required": true,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Preserve task identity, revision, specification hash, scope, acceptance and limits.",
+    "Emit a structured package and trusted manifest with separate hashes. Never include lease tokens.",
+    "Test deterministic output, stale input and rejection of ineligible execution.",
+    "Run the named tests and provide actual results for independent verification."
+  ],
+  "scope": {
+    "include": [
+      "Implement the local provider-neutral task adapter and deterministic prompt compiler."
+    ],
+    "exclude": [
+      "Paid calls, external execution, publication and changes to existing product certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "design/BACKLOG_PROMPTER_DESIGN.md",
+      "purpose": "Design specification and acceptance boundaries."
+    },
+    {
+      "path": ".backlog/README.md",
+      "purpose": "Existing task lifecycle and verification rules."
+    }
+  ],
+  "outputs": [
+    ".backlog/prompter/compiler.py",
+    "tests/python/test_backlog_prompter_compiler.py"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Preserve every acceptance ID and restriction in the compiled contract.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/python/test_backlog_prompter_compiler.py",
+        "text": "test_contract_preserved"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Identical inputs produce identical package hashes and stale inputs are rejected.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/python/test_backlog_prompter_compiler.py",
+        "text": "test_deterministic_compile_and_hash"
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798527710,
+      "actor": "design",
+      "action": "add",
+      "detail": "Planned from the Backlog Prompter design."
+    },
+    {
+      "at": 1798527710,
+      "actor": "design",
+      "action": "block",
+      "detail": "Implementation is outside the current design-only request. Unblock when implementation is requested."
+    }
+  ],
+  "provenance": null
+}

@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0406",
+  "project": "QA",
+  "parent_id": "QA-0008",
+  "level": 2,
+  "title": "Verify local prompter integration",
+  "outcome": "Verify the local backlog lifecycle and define the Hybrid AI Worker adapter contract.",
+  "status": "open",
+  "revision": 1,
+  "priority": 4,
+  "required": true,
+  "required_capability": 3,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [
+    "QA-0403",
+    "QA-0404",
+    "QA-0405"
+  ],
+  "instructions": [
+    "Add a read-only dry-run command and validate package binding before dispatch.",
+    "Exercise claim, stale revision, budget rejection, result normalization and independent verification.",
+    "Document the Hybrid task router and shared budget integration without external calls.",
+    "Record actual test results and limitations for independent review.",
+    "Run the named tests and provide actual results for independent verification."
+  ],
+  "scope": {
+    "include": [
+      "Verify the local backlog lifecycle and define the Hybrid AI Worker adapter contract."
+    ],
+    "exclude": [
+      "Paid calls, external execution, publication and changes to existing product certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "design/BACKLOG_PROMPTER_DESIGN.md",
+      "purpose": "Design specification and acceptance boundaries."
+    },
+    {
+      "path": ".backlog/README.md",
+      "purpose": "Existing task lifecycle and verification rules."
+    }
+  ],
+  "outputs": [
+    ".backlog/prompter/README.md",
+    "tests/python/test_backlog_prompter_integration.py"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Reject stale claims and prevent duplicate dispatch.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/python/test_backlog_prompter_integration.py",
+        "text": "test_dispatch_binding"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "A model success assertion cannot complete a task.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/python/test_backlog_prompter_integration.py",
+        "text": "test_verification_required"
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798527710,
+      "actor": "design",
+      "action": "add",
+      "detail": "Planned from the Backlog Prompter design."
+    }
+  ],
+  "provenance": null
+}

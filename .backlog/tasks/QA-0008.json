@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0008",
+  "project": "QA",
+  "parent_id": "QA-0000",
+  "level": 1,
+  "title": "Backlog Prompter development",
+  "outcome": "Deliver the optional local prompt compiler and its reviewed integration contract.",
+  "status": "open",
+  "revision": 1,
+  "priority": 4,
+  "required": false,
+  "required_capability": 3,
+  "risk": "low",
+  "verification": "self",
+  "depends_on": [],
+  "instructions": [
+    "Follow design/BACKLOG_PROMPTER_DESIGN.md.",
+    "Close this optional group only after its required children have current verification."
+  ],
+  "scope": {
+    "include": [
+      "Deliver the optional local prompt compiler and its reviewed integration contract."
+    ],
+    "exclude": [
+      "Paid calls, external execution, publication and changes to existing product certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "design/BACKLOG_PROMPTER_DESIGN.md",
+      "purpose": "Design specification and acceptance boundaries."
+    },
+    {
+      "path": ".backlog/README.md",
+      "purpose": "Existing task lifecycle and verification rules."
+    }
+  ],
+  "outputs": [],
+  "permissions": [
+    "read"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "All required prompter tasks are verified.",
+      "check": {
+        "kind": "children_done"
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798527710,
+      "actor": "design",
+      "action": "add",
+      "detail": "Planned from the Backlog Prompter design."
+    }
+  ],
+  "provenance": null
+}
