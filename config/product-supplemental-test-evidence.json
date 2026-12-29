@@ -501,18 +501,18 @@
     {
       "id": "QBE-066",
       "deliverable": "Capacity planning, time tracking and unit economics",
-      "artifact": "lib/qbe-work-time.cjs",
-      "symbol": "createWorkTime",
+      "artifact": "lib/qbe-store.cjs",
+      "symbol": "openStore",
       "caller": {
-        "path": "lib/qbe-store.cjs",
-        "line": 63
+        "path": "lib/qbe-recovery-drill.cjs",
+        "line": 78
       },
       "test": {
         "path": "tests/qbe-work-time.test.cjs",
-        "line": 31,
-        "name": "operator pauses exclude idle time and machine time is reported separately"
+        "line": 79,
+        "name": "SQLite persists transitions and prevents event updates or deletes"
       },
-      "scope": "Simulated operator and machine time separation only; real capacity and economics remain unverified"
+      "scope": "Local persisted operator time events and immutable history; real capacity and economics remain unverified"
     }
   ]
 }
