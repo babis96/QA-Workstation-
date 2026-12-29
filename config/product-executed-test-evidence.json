@@ -1185,6 +1185,38 @@
         "name": "H-01 onboarding validates scope and keeps live execution disabled"
       },
       "scope": "Local onboarding validates scope and cannot authorize live execution"
+    },
+    {
+      "id": "QBE-042",
+      "deliverable": "Reuse existing new-engagement and preflight scripts",
+      "artifact": "lib/qbe-onboarding.cjs",
+      "symbol": "prepareOnboarding",
+      "caller": {
+        "path": "lib/phase-eh-service.mjs",
+        "line": 161
+      },
+      "test": {
+        "path": "tests/phase-eh.test.mjs",
+        "line": 271,
+        "name": "H-01 onboarding validates scope and keeps live execution disabled"
+      },
+      "scope": "Local onboarding preflight gating; live execution remains disabled."
+    },
+    {
+      "id": "QBE-047",
+      "deliverable": "Exception desk for unresolved selectors or missing permissions",
+      "artifact": "lib/qbe-onboarding.cjs",
+      "symbol": "prepareOnboarding",
+      "caller": {
+        "path": "lib/phase-eh-service.mjs",
+        "line": 161
+      },
+      "test": {
+        "path": "tests/phase-eh.test.mjs",
+        "line": 271,
+        "name": "H-01 onboarding validates scope and keeps live execution disabled"
+      },
+      "scope": "Missing onboarding inputs produce local exceptions; desk acceptance remains open."
     }
   ]
 }
