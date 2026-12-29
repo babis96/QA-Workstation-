@@ -433,6 +433,86 @@
         "name": "QBE-024 withdrawal denies contact across restart and preserves tenant isolation"
       },
       "scope": "Local contact denial after consent withdrawal and restart; tracking and bulk messaging remain unverified."
+    },
+    {
+      "id": "APQA-002",
+      "deliverable": "Authority verification",
+      "artifact": "lib/qbe-intake-consent.cjs",
+      "symbol": "verifyAcceptance",
+      "caller": {
+        "path": "lib/qbe-store.cjs",
+        "line": 67
+      },
+      "test": {
+        "path": "tests/qbe-intake-draft.test.mjs",
+        "line": 60,
+        "name": "signed consent expires or revokes and a changed scope requires new approval"
+      },
+      "scope": "Local signed domain proof and representative consent reject mismatches and expiry; real identity remains unverified"
+    },
+    {
+      "id": "APQA-018",
+      "deliverable": "Consent revision",
+      "artifact": "lib/qbe-intake-consent.cjs",
+      "symbol": "verifyRevocation",
+      "caller": {
+        "path": "lib/qbe-store.cjs",
+        "line": 78
+      },
+      "test": {
+        "path": "tests/qbe-intake-draft.test.mjs",
+        "line": 81,
+        "name": "signed consent expires or revokes and a changed scope requires new approval"
+      },
+      "scope": "Local signed revocation and changed draft invalidate prior consent; external queue remains unverified"
+    },
+    {
+      "id": "ECJA-004",
+      "deliverable": "Authority and consent",
+      "artifact": "lib/qbe-intake-consent.cjs",
+      "symbol": "verifyAcceptance",
+      "caller": {
+        "path": "lib/qbe-store.cjs",
+        "line": 67
+      },
+      "test": {
+        "path": "tests/qbe-intake-draft.test.mjs",
+        "line": 60,
+        "name": "signed consent expires or revokes and a changed scope requires new approval"
+      },
+      "scope": "Local signed domain proof and representative consent reject mismatches and expiry; real identity remains unverified"
+    },
+    {
+      "id": "QBE-040",
+      "deliverable": "Customer identity and domain authority verification",
+      "artifact": "lib/qbe-intake-consent.cjs",
+      "symbol": "verifyAcceptance",
+      "caller": {
+        "path": "lib/qbe-store.cjs",
+        "line": 67
+      },
+      "test": {
+        "path": "tests/qbe-intake-draft.test.mjs",
+        "line": 60,
+        "name": "signed consent expires or revokes and a changed scope requires new approval"
+      },
+      "scope": "Local signed domain proof and representative consent reject mismatches and expiry; real identity remains unverified"
+    },
+    {
+      "id": "QBE-066",
+      "deliverable": "Capacity planning, time tracking and unit economics",
+      "artifact": "lib/qbe-work-time.cjs",
+      "symbol": "createWorkTime",
+      "caller": {
+        "path": "lib/qbe-store.cjs",
+        "line": 63
+      },
+      "test": {
+        "path": "tests/qbe-work-time.test.cjs",
+        "line": 31,
+        "name": "operator pauses exclude idle time and machine time is reported separately"
+      },
+      "scope": "Simulated operator and machine time separation only; real capacity and economics remain unverified"
     }
   ]
 }
