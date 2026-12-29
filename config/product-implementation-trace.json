@@ -4639,7 +4639,7 @@
       }
     },
     "lib/qbe-store.cjs": {
-      "sha256": "4a6fa7be5051f64fa371fed1af1b9ef3e0a2dbc87087439e4bde4472bcd9f32f",
+      "sha256": "54f9c89277a88b8ad5b3e15437f33bd5b33868111f78e6b0514d64e3b3f59fae",
       "exports": [
         "SCHEMA_VERSION",
         "assertStorePath",
@@ -4910,6 +4910,11 @@
               "path": "tests/sqlite-recovery.test.mjs",
               "line": 14,
               "name": "instance backup and migrated restore verify hash and exact tenant set without overwriting"
+            },
+            {
+              "path": "tests/qbe-tenant-reservations.test.cjs",
+              "line": 20,
+              "name": "tenant concurrency limits coexist with global capacity and scoped release"
             }
           ]
         }
@@ -6377,6 +6382,11 @@
     },
     "ui/qbe-intake.html": {
       "sha256": "8742c603f58212c5a7455f7285d7f5b157b31ba9ca7da46bd337632268b330b2",
+      "exports": [],
+      "links": {}
+    },
+    "tests/qbe-tenant-reservations.test.cjs": {
+      "sha256": "7f9e2fe852d61d695f171f87852d0ca673712e5ab002aba55f2e718337e5814c",
       "exports": [],
       "links": {}
     }
