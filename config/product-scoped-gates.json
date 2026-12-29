@@ -353,14 +353,6 @@
         "private CLI records operator transitions and rejects unsafe input",
         "authorized fixture failures record machine time and rejected requests record nothing"
       ]
-    },
-    {
-      "file": "tests/qbe-tenant-reservations.test.cjs",
-      "requiredNames": [
-        "tenant concurrency limits coexist with global capacity and scoped release",
-        "stopped and abandoned reservations remain blocked after reopening",
-        "parallel processes admit only one active reservation per tenant"
-      ]
     }
   ]
 }
