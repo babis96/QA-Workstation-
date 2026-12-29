@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0392",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Stage local product workflow improvements",
+  "outcome": "Implement offline business-rule, discovery, reporting and tenant-queue improvements for review.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 4,
+  "required": false,
+  "required_capability": 3,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Reuse existing fixture and onboarding contracts for local-only improvements.",
+    "Add bounded business questionnaires, discovery provenance, report analysis and tenant queue controls.",
+    "Exercise positive and negative cases without live customer actions.",
+    "Submit draft evidence without changing imported task verification or release status."
+  ],
+  "scope": {
+    "include": [
+      "Supporting local implementations for QBE-044/046/048, APQA-016/017, UEA discovery, and RIE finding analysis."
+    ],
+    "exclude": [
+      "Paid calls, external execution, publication and changes to existing product certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "design/BACKLOG_PROMPTER_DESIGN.md",
+      "purpose": "Design specification and acceptance boundaries."
+    },
+    {
+      "path": ".backlog/README.md",
+      "purpose": "Existing task lifecycle and verification rules."
+    }
+  ],
+  "outputs": [
+    "lib/product-business-rules.mjs",
+    "lib/product-discovery-intelligence.mjs",
+    "lib/product-report-analysis.mjs",
+    "lib/qbe-tenant-queue.cjs",
+    "tests/product-local-workflows.test.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Local workflows have positive and rejection tests.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/product-local-workflows.test.mjs",
+        "text": "tenant limits"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798560342,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798560342,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798560800,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

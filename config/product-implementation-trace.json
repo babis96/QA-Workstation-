@@ -60,7 +60,7 @@
       "links": {}
     },
     "config/product-scoped-gates.json": {
-      "sha256": "810f88f66c9b8fc9833bd230358d01be8d4725155e5c96e25021f5cc71948ae3",
+      "sha256": "40cc7e77f7ab4167ccf599b802bc80dc01b8b9d906de6a9f7b210413801f0105",
       "exports": [],
       "links": {}
     },
@@ -567,6 +567,11 @@
       "exports": [],
       "links": {}
     },
+    "docs/local-product-workflows.md": {
+      "sha256": "fdf7caef5323f32d94ba0a0e525a0553c51d4ba916cd2214a082c187611047b0",
+      "exports": [],
+      "links": {}
+    },
     "docs/operator-time.md": {
       "sha256": "f13d45329d16e2423bec00921b1c5cb01e3aa55a692bd405c8f17497eb88154e",
       "exports": [],
@@ -738,6 +743,10 @@
               "line": 41
             },
             {
+              "path": "lib/competitive-onboarding.mjs",
+              "line": 33
+            },
+            {
               "path": "lib/phase-eh-discovery.mjs",
               "line": 18
             },
@@ -769,6 +778,10 @@
         "discoveryGraph": {
           "callerCandidates": [
             {
+              "path": "lib/competitive-onboarding.mjs",
+              "line": 30
+            },
+            {
               "path": "lib/phase-eh-discovery.mjs",
               "line": 17
             },
@@ -781,6 +794,10 @@
         },
         "planTests": {
           "callerCandidates": [
+            {
+              "path": "lib/competitive-onboarding.mjs",
+              "line": 31
+            },
             {
               "path": "lib/phase-eh-discovery.mjs",
               "line": 19
@@ -998,6 +1015,13 @@
         "saveExceptionDecision",
         "saveOnboarding",
         "saveOnboardingReview"
+      ],
+      "links": {}
+    },
+    "lib/competitive-onboarding.mjs": {
+      "sha256": "7914aaa4ccaebe1d6059b74ecdcd5b9b96af9beb44f5caf00637155783973480",
+      "exports": [
+        "draftOnboarding"
       ],
       "links": {}
     },
@@ -2707,6 +2731,24 @@
       ],
       "links": {}
     },
+    "lib/product-business-rules.mjs": {
+      "sha256": "5c02e7ee094742c38a2e54d978cbbb6a5cbeaab1ef756af43a7849e7fb92e68f",
+      "exports": [
+        "buildRuleQuestionnaire",
+        "extractRuleCandidates",
+        "projectRuleProfile"
+      ],
+      "links": {}
+    },
+    "lib/product-discovery-intelligence.mjs": {
+      "sha256": "34a21c62449af9a821301818d0ee3d6109779e6a0d23b7b304aa9415f592876d",
+      "exports": [
+        "calibrateDiscovery",
+        "classifyControl",
+        "observeDiscovery"
+      ],
+      "links": {}
+    },
     "lib/product-gate-attestation.mjs": {
       "sha256": "4c27212eed14df6fe16f44f2140962494591f05f1f9562a0b5022c0ccfc1f4e8",
       "exports": [
@@ -2735,10 +2777,24 @@
       "links": {}
     },
     "lib/product-implementation-trace.mjs": {
-      "sha256": "f4bdeb3d00b07b4cdc35bc60795dd1f292a1c05284badd7cce32d6d1bbbf983d",
+      "sha256": "0f6a54ac47d020bad37350b6c35eacaa14fff7487355469625c998777a9b7f7d",
       "exports": [
         "buildImplementationTrace",
         "traceSourcePaths"
+      ],
+      "links": {}
+    },
+    "lib/product-local-workflows.mjs": {
+      "sha256": "ef9ebdfb86abfcecf603a086abc61de2fcd35c81e7b41615eaa4681bf94f7c88",
+      "exports": [
+        "reviewLocalProduct"
+      ],
+      "links": {}
+    },
+    "lib/product-report-analysis.mjs": {
+      "sha256": "5062f4c474f811c4bfc6fd4c5f213e619e56557da1e918e30d1eaa9907517833",
+      "exports": [
+        "analyzeLocalFindings"
       ],
       "links": {}
     },
@@ -3315,6 +3371,10 @@
               "line": 20
             },
             {
+              "path": "lib/qbe-queued-fixture-plan.mjs",
+              "line": 5
+            },
+            {
               "path": "lib/qbe-reserved-runner.mjs",
               "line": 10
             },
@@ -3462,6 +3522,10 @@
       "links": {
         "planFixtureExecution": {
           "callerCandidates": [
+            {
+              "path": "lib/qbe-queued-fixture-plan.mjs",
+              "line": 7
+            },
             {
               "path": "scripts/qbe-execute-fixture.mjs",
               "line": 13
@@ -4356,6 +4420,14 @@
         }
       }
     },
+    "lib/qbe-queued-fixture-plan.mjs": {
+      "sha256": "12aad2ec879b66dc3f0eb79270f155082d6f92188f76d1dea6427c7ae9c0d4ea",
+      "exports": [
+        "collectQueuedFixturePlan",
+        "enqueueFixturePlan"
+      ],
+      "links": {}
+    },
     "lib/qbe-recovery-drill.cjs": {
       "sha256": "1e567b05ba25b573d8abc3f99d5cc6721d3feee521245a6bbe81d7c2d3d9e560",
       "exports": [
@@ -4646,6 +4718,15 @@
         "openStore"
       ],
       "links": {
+        "assertStorePath": {
+          "callerCandidates": [
+            {
+              "path": "lib/qbe-tenant-queue.cjs",
+              "line": 11
+            }
+          ],
+          "testCandidates": []
+        },
         "openStore": {
           "callerCandidates": [
             {
@@ -4807,6 +4888,21 @@
               "name": "fixture observations retain separate expected and observed monetary contexts"
             },
             {
+              "path": "tests/product-local-workflows.test.mjs",
+              "line": 186,
+              "name": "queue claims are atomic across processes"
+            },
+            {
+              "path": "tests/product-local-workflows.test.mjs",
+              "line": 202,
+              "name": "queued fixture planning binds scope without running a browser"
+            },
+            {
+              "path": "tests/product-local-workflows.test.mjs",
+              "line": 214,
+              "name": "queued fixture planning rejects changed bindings"
+            },
+            {
               "path": "tests/publication-recovery.test.mjs",
               "line": 65,
               "name": "parallel publication has one winner and recovery rejects tampered or ambiguous folders"
@@ -4914,6 +5010,13 @@
           ]
         }
       }
+    },
+    "lib/qbe-tenant-queue.cjs": {
+      "sha256": "41a24e8eb132aff503a53b52e3bbffd95ac7717dffe91082125472a7f3128233",
+      "exports": [
+        "openTenantQueue"
+      ],
+      "links": {}
     },
     "lib/qbe-work-time.cjs": {
       "sha256": "073f692425c25afbb750c56a4f3fd9b117a466579ace0ba75ce5ce3344980e6a",
@@ -5419,6 +5522,11 @@
     },
     "scripts/qa-hub.mjs": {
       "sha256": "5c56a19a01dfeb674f9aac55ae2819118c086e2af9e183942e8a9f1165d4b57d",
+      "exports": [],
+      "links": {}
+    },
+    "scripts/qa-local-product-review.mjs": {
+      "sha256": "b049c17b2c0055d63d34bfc5ef0748950ed91ff154d3a6d242e7c1b7bf4813ec",
       "exports": [],
       "links": {}
     },
@@ -6102,6 +6210,11 @@
     },
     "tests/product-gate-verifier.test.mjs": {
       "sha256": "5b98ddebf178d7d894bab69ad02bc4e5f931068dac2558faca05158dd740e606",
+      "exports": [],
+      "links": {}
+    },
+    "tests/product-local-workflows.test.mjs": {
+      "sha256": "4cefe0fc44eeb93141d9e3a66e3a2c4719f213856bb52c22a13c4a14ae875249",
       "exports": [],
       "links": {}
     },

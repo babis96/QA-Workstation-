@@ -353,6 +353,44 @@
         "private CLI records operator transitions and rejects unsafe input",
         "authorized fixture failures record machine time and rejected requests record nothing"
       ]
+    },
+    {
+      "file": "tests/product-local-workflows.test.mjs",
+      "requiredNames": [
+        "rule questionnaire projects a complete reviewed draft",
+        "rule observations preserve conflicting provenance",
+        "explicit answers resolve conflicting rule observations",
+        "rule sources reject credentials query and invalid timestamps",
+        "rule inputs reject unknown fields and cross tenant scope errors",
+        "disabled rule branches discard irrelevant amounts",
+        "contradictory tax rules remain unresolved",
+        "altered rule drafts cannot be projected",
+        "multilingual controls distinguish buy now from cart",
+        "unknown controls abstain and searchbox semantics remain usable",
+        "discovery discards raw labels values and markup",
+        "discovery rejects foreign links and orphan variants",
+        "discovery rejects dangling edges and duplicate nodes",
+        "discovery deduplicates edges without inventing products",
+        "calibration separates precision and abstention",
+        "calibration rejects training leakage and duplicate cases",
+        "onboarding integrates local drafts without authorization",
+        "onboarding rejects external discovery and malformed drafts",
+        "report groups repeated evidence without inventing revenue",
+        "report does not count reused evidence as independent",
+        "report retains contradictions and separates severity",
+        "report rejects foreign scope and conflicting evidence identities",
+        "local review keeps blocked coverage separate from passes",
+        "tenant limits share the existing reservation ledger",
+        "queue rejects paid or unverified requests and collisions",
+        "queue retries only explicit safe failures within attempts",
+        "queue refuses stale tokens and never retries uncertain work",
+        "stop generation blocks claims and completion after stop",
+        "orphan reconciliation requires confirmed stopped operator",
+        "queue enforces aggregate byte and request budgets across attempts",
+        "queue claims are atomic across processes",
+        "queued fixture planning binds scope without running a browser",
+        "queued fixture planning rejects changed bindings"
+      ]
     }
   ]
 }

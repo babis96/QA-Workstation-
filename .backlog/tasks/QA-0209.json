@@ -7,7 +7,7 @@
   "title": "Prepare reproducible verification inputs for pending reviews",
   "outcome": "Collect structural observations and content hashes for the 14 pending reviews without certifying their outcomes.",
   "status": "done",
-  "revision": 4,
+  "revision": 8,
   "priority": 1,
   "required": false,
   "required_capability": 2,
@@ -66,16 +66,16 @@
   "worker": "codex",
   "lease": null,
   "result": {
-    "at": 1798525258,
+    "at": 1798560842,
     "verifier": "codex",
     "mode": "self",
-    "task_hash": "ce69f18f9ddd182da309818ccbb1225e5bc8f06650d7e207c0ac83951626811f",
+    "task_hash": "5e2029a90148252b1acbdce5a21821e45f45eb2b40f07c49561269c3fa05d4c2",
     "checks": [
       {
         "id": "AC1",
         "pass": true,
         "detail": "ok",
-        "sha256": "d54db840ed084b631b698f62776ea1ab42335e26b81f9251ecfd0f29cb39d9ea"
+        "sha256": "bf318589b0607e9808d1197aa7287b0a929b5e06f841e9fc19429f8cce081ab9"
       }
     ],
     "prerequisites": [],
@@ -102,6 +102,30 @@
     },
     {
       "at": 1798525258,
+      "actor": "codex",
+      "action": "finish",
+      "detail": "Verification passed"
+    },
+    {
+      "at": 1798560771,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Refresh mechanical handoff after adding local workflow sources and tests"
+    },
+    {
+      "at": 1798560800,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798560841,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798560842,
       "actor": "codex",
       "action": "finish",
       "detail": "Verification passed"
