@@ -25,10 +25,25 @@ class ExportInventoryAuditTests(unittest.TestCase):
 
     def write_register(self, rows):
         self.register.write_text(json.dumps(rows), encoding="utf-8")
+        review = {"version": 1, "routes": [
+            {"id": f"OUT-{i:03d}", "path": row["path"], "sha256": row["sha256"],
+             "status": "bounded", "test": {"path": "tests/fixture.test.mjs", "name": "fixture"}}
+            for i, row in enumerate(rows, 1)], "additional": [], "support": []}
+        (self.root / "config/legacy-output-review.json").write_text(json.dumps(review), encoding="utf-8")
 
     def test_inventory_is_static_and_not_a_runtime_certificate(self):
         self.assertEqual(audit_export_inventory(self.root),
-                         {"candidates": 1, "guardedPathReviews": 0, "remainingPathReviews": 1})
+                         {"candidates": 1, "guardedPathReviews": 0, "remainingPathReviews": 1,
+                          "scopedReviewPaths": 1, "supportPaths": 0,
+                          "scope": "Scoped bindings do not establish production approval."})
+
+    def test_changed_review_binding_is_rejected(self):
+        path = self.root / "config/legacy-output-review.json"
+        review = json.loads(path.read_text(encoding="utf-8"))
+        review["routes"][0]["sha256"] = "0" * 64
+        path.write_text(json.dumps(review), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "OUTPUT_REVIEW_HASH"):
+            audit_export_inventory(self.root)
 
     def test_changed_source_and_false_signals_are_rejected(self):
         self.writer.write_text("fs.writeFileSync('out', scope);\n", encoding="utf-8")
