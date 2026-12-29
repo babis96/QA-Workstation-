@@ -3595,7 +3595,13 @@
               "line": 67
             }
           ],
-          "testCandidates": []
+          "testCandidates": [
+            {
+              "path": "tests/qbe-intake-draft.test.mjs",
+              "line": 60,
+              "name": "signed consent expires or revokes and a changed scope requires new approval"
+            }
+          ]
         },
         "verifyRevocation": {
           "callerCandidates": [
@@ -3604,7 +3610,13 @@
               "line": 78
             }
           ],
-          "testCandidates": []
+          "testCandidates": [
+            {
+              "path": "tests/qbe-intake-draft.test.mjs",
+              "line": 81,
+              "name": "signed consent expires or revokes and a changed scope requires new approval"
+            }
+          ]
         }
       }
     },
@@ -4919,7 +4931,13 @@
               "line": 63
             }
           ],
-          "testCandidates": []
+          "testCandidates": [
+            {
+              "path": "tests/qbe-work-time.test.cjs",
+              "line": 31,
+              "name": "operator pauses exclude idle time and machine time is reported separately"
+            }
+          ]
         },
         "installWorkTimeSchema": {
           "callerCandidates": [
@@ -6183,7 +6201,7 @@
       "links": {}
     },
     "tests/qbe-intake-draft.test.mjs": {
-      "sha256": "225d023fc40878556d09565ce19215bdf98e012cebbbef2e08cae474cb412374",
+      "sha256": "a74c8e6c2bf57c120d576c9a98fcfac14a8dd16a6b857d2c40c5ac46df7a25ec",
       "exports": [],
       "links": {}
     },
@@ -6253,7 +6271,7 @@
       "links": {}
     },
     "tests/qbe-work-time.test.cjs": {
-      "sha256": "cbfcab0cec7c62967e00c11b524d8babf7f90e2a0457803b768d7350b7e0587b",
+      "sha256": "7acc911486b5339fb3bbd294f5e92c00c8c913ea6771c4741e4697dc307ecbf9",
       "exports": [],
       "links": {}
     },
@@ -11497,7 +11515,8 @@
         }
       ],
       "artifacts": [
-        "lib/qbe-store.cjs"
+        "lib/qbe-store.cjs",
+        "lib/qbe-work-time.cjs"
       ],
       "plannedChecks": {
         "AC1": [
