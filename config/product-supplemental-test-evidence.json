@@ -513,6 +513,22 @@
         "name": "operator pauses exclude idle time and machine time is reported separately"
       },
       "scope": "Simulated operator and machine time separation only; real capacity and economics remain unverified"
+    },
+    {
+      "id": "QBE-048",
+      "deliverable": "Queue with per-tenant limits, retries and kill switch",
+      "artifact": "lib/qbe-store.cjs",
+      "symbol": "openStore",
+      "caller": {
+        "path": "lib/qbe-reserved-runner.mjs",
+        "line": 20
+      },
+      "test": {
+        "path": "tests/qbe-tenant-reservations.test.cjs",
+        "line": 20,
+        "name": "tenant concurrency limits coexist with global capacity and scoped release"
+      },
+      "scope": "Atomic local tenant concurrency caps and global stop; durable queue retries remain unverified"
     }
   ]
 }
