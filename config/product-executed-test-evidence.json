@@ -1217,6 +1217,22 @@
         "name": "H-01 onboarding validates scope and keeps live execution disabled"
       },
       "scope": "Missing onboarding inputs produce local exceptions; desk acceptance remains open."
+    },
+    {
+      "id": "APQA-022",
+      "deliverable": "Synthetic benchmark",
+      "artifact": "lib/phase-eh-service.mjs",
+      "symbol": "executeFixtureOrder",
+      "caller": {
+        "path": "scripts/phase-eh-live.mjs",
+        "line": 44
+      },
+      "test": {
+        "path": "tests/phase-eh-browser.test.mjs",
+        "line": 343,
+        "name": "H-07 private delivery publishes atomically and completes 20 synthetic orders"
+      },
+      "scope": "Twenty synthetic local orders; full adversarial coverage and real pilots remain unverified"
     }
   ]
 }
