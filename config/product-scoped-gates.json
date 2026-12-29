@@ -330,6 +330,18 @@
         "QBE-061 scheduler and executor refuse a due job without consent",
         "QBE-061 distinct renewal occurrences use distinct durable claim identities"
       ]
+    },
+    {
+      "file": "tests/qbe-intake-draft.test.mjs",
+      "requiredNames": [
+        "signed consent expires or revokes and a changed scope requires new approval"
+      ]
+    },
+    {
+      "file": "tests/qbe-work-time.test.cjs",
+      "requiredNames": [
+        "operator pauses exclude idle time and machine time is reported separately"
+      ]
     }
   ]
 }
