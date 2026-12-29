@@ -16,19 +16,19 @@ function fixture(t){
  t.after(()=>{store.close();fs.rmSync(dir,{recursive:true,force:true});});
  return {dir,file,store};
 }
-function simulated(t){
+function simulated(t,build=true){
  const db=new DatabaseSync(':memory:');installWorkTimeSchema(db);let now={boot:'boot-a',mono:100,wall:1000};
  const tx=fn=>{db.exec('BEGIN IMMEDIATE');try{const r=fn();db.exec('COMMIT');return r;}catch(e){db.exec('ROLLBACK');throw e;}};
- const api=createWorkTime(db,tx,c=>[c.tenantId,c.orderId,c.runId],()=>({...now}));
+ const clock=()=>({...now});const api=build?createWorkTime(db,tx,c=>[c.tenantId,c.orderId,c.runId],clock):null;
  t.after(()=>db.close());
- return {api,db,set:v=>{now={...now,...v};}};
+ return {api,db,tx,clock,set:v=>{now={...now,...v};}};
 }
 const begin=(api,ctx,id,kind='operator',actor='alice',stage='review')=>
  api.startWorkTime(ctx,{sessionId:id,kind,stage,actor});
 const change=(api,ctx,id,revision,action,actor='alice',outcome)=>
  api.transitionWorkTime(ctx,{sessionId:id,revision,action,actor,...(outcome?{outcome}:{})});
 test('operator pauses exclude idle time and machine time is reported separately',t=>{
- const {api,set}=simulated(t);
+ const {db,tx,clock,set}=simulated(t,false);const api=createWorkTime(db,tx,c=>[c.tenantId,c.orderId,c.runId],clock);
  begin(api,scope,'op');set({mono:140});change(api,scope,'op',1,'pause');
  set({mono:900});change(api,scope,'op',2,'resume');
  begin(api,scope,'machine','machine','runner','audit');set({mono:950});
