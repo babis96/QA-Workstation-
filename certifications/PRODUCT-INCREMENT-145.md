@@ -1,0 +1,9 @@
+# WSL umask regression
+
+The supplied WSL output at commit `2c5f75f9cfa4b91b52ba3e3cab1020acdec8588e` shows that all 37 scoped suites and 42 mandatory suites completed, including the earlier screenshot and Firefox browser suites. The subsequent historical output execution failed two named privacy tests. The 111-test Python run also had one platform-specific skip. This is unsigned user-supplied output, not machine-authenticated certification.
+
+The caller's restrictive `umask 077` made the tests' intended shared directory and readable file private at creation. Both negative tests then failed because their unsafe fixtures did not have the requested permissions. The tests now explicitly set those fixture permissions after creation, then exercise the original refusal checks. The production privacy guards and acceptance criteria are unchanged. The same creation pattern was found in five more negative-test fixtures. All seven affected test files now explicitly set the intended permissions. The targeted suite passed locally under `umask 077`, and the two initially reported files also passed under `umask 022` and with the coverage preload.
+
+The source-pinned historical output review and six pinned test hashes changed. The affected scoped checkpoints are temporarily partial while the primary and independent CI rerun against the changed tree. Real WSL rerun and independent operational approval remain separate. This testing repair does not close an operational backlog task.
+
+The main-branch legacy demo workflow was found running Node test files through the Playwright runner. Its Playwright invocation now selects all `.spec.ts` and `.spec.mjs` files, while the independent Node suites remain separate. The workflow uses Node 24, locked npm installation and a private directory for triage. The legacy dashboard and PDF step still requires a properly authorized private render context and remains open for verification.

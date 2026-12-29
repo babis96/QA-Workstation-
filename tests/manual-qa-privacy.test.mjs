@@ -46,7 +46,7 @@ test('symlink and hardlink paths cannot redirect manual history',t=>{
 });
 test('manual records refuse Git worktrees and shared directories',t=>{
  const root=temporary(t),shared=path.join(root,'shared');
- fs.mkdirSync(shared,{mode:0o755});
+ fs.mkdirSync(shared,{mode:0o755});fs.chmodSync(shared,0o755);
  const worktree=fileURLToPath(new URL('../',import.meta.url));
  assert.throws(()=>recordManualQa(worktree,'tenant-a',item));
  assert.throws(()=>recordManualQa(shared,'tenant-a',item));

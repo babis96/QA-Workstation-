@@ -15,7 +15,7 @@ function fixture(t,source){
 }
 test('certification logs and receipts require private exclusive storage',t=>{
  const {root,output,args}=fixture(t,"import test from 'node:test';test('E-01 safe',()=>{});");
- const shared=path.join(root,'shared');fs.mkdirSync(shared,{mode:0o755});
+ const shared=path.join(root,'shared');fs.mkdirSync(shared,{mode:0o755});fs.chmodSync(shared,0o755);
  assert.throws(()=>runCertification({...args,directory:path.join(shared,'out')}));
  const alias=path.join(root,'alias');fs.symlinkSync(shared,alias,'dir');
  assert.throws(()=>runCertification({...args,directory:path.join(alias,'out')}));fs.unlinkSync(alias);

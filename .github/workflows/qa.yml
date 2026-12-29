@@ -37,16 +37,21 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
       - name: Require public demo configuration
         run: node scripts/guard-public-demo.mjs
-      - run: npm install
+      - run: npm ci
       - run: npx playwright install --with-deps chromium firefox webkit
       - id: t
-        run: npx playwright test ${{ inputs.update_baselines && '--update-snapshots' || '' }}
+        run: npx playwright test '.*\.spec\.(ts|mjs)$' ${{ inputs.update_baselines && '--update-snapshots' || '' }}
         continue-on-error: true
-      - run: node triage.mjs
+      - name: Generate private demo triage
         if: always() && steps.t.outcome != 'skipped' && steps.t.outcome != ''
+        env:
+          QA_PRIVATE_LEGACY_OUTPUT_ROOT: ${{ runner.temp }}/qa-demo-triage
+        run: |
+          mkdir -m 700 "$QA_PRIVATE_LEGACY_OUTPUT_ROOT"
+          node triage.mjs
       - name: Φρεσκάρισμα ιστορικού από το main
         if: always() && steps.t.outcome != 'skipped' && steps.t.outcome != ''
         run: |
@@ -87,9 +92,9 @@ jobs:
           gh label create qa-autopilot --force --color B60205 --description "Αυτόματη αναφορά QA"
           N=$(gh issue list --label qa-autopilot --state open --json number -q '.[0].number')
           if [ -n "$N" ]; then
-            gh issue comment "$N" --body-file report.md
+            gh issue comment "$N" --body-file "${{ runner.temp }}/qa-demo-triage/report.md"
           else
-            gh issue create --label qa-autopilot --title "QA - αποτυχίες $(date +%F)" --body-file report.md
+            gh issue create --label qa-autopilot --title "QA - αποτυχίες $(date +%F)" --body-file "${{ runner.temp }}/qa-demo-triage/report.md"
           fi
       - name: Κλείσιμο του issue όταν όλα περάσουν
         if: github.event_name == 'workflow_dispatch' && inputs.manage_issues && steps.t.outcome == 'success' && steps.dash.outputs.open_findings == '0' && steps.dash.outcome == 'success'

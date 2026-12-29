@@ -30,7 +30,7 @@ test('financial output requires private inputs, exact scope and typed observatio
  save(valid);fs.chmodSync(observation,0o644);
  p=run();assert.equal(p.status,2);assert.equal(fs.existsSync(out),false);
  fs.chmodSync(observation,0o600);
- const publicDir=path.join(root,'public');fs.mkdirSync(publicDir,{mode:0o755});
+ const publicDir=path.join(root,'public');fs.mkdirSync(publicDir,{mode:0o755});fs.chmodSync(publicDir,0o755);
  p=run(path.join(publicDir,'financial.json'));assert.equal(p.status,2);
  p=run();assert.equal(p.status,0,p.stderr);
  const bytes=fs.readFileSync(out),evidence=JSON.parse(bytes);

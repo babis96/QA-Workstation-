@@ -1,19 +1,19 @@
 {
   "version": 1,
   "ci": {
-    "runId": 52334975825,
-    "sourceCommit": "f3ff59b41def5b13e6446331802dbb51a00badca",
-    "sourceTree": "8c76cecbf49621543f62adc3251045a3884bf54b",
-    "primaryReceipt": "441afe01a87436cefa1341c6eae2f9650a9d13f828ad157fe7d5717f4ebfd33a",
-    "independentReceipt": "9819dca0fda0a1760aba91b9198c143c5db4c49a1f32f54055cf11d849273ce9",
+    "runId": 52410495209,
+    "sourceCommit": "fdf149cffe7b604c5c8d3530f8fd7a9c77f802cc",
+    "sourceTree": "abc71b2fbee1bd00fe87be1d46d74e5fac52f50a",
+    "primaryReceipt": "d2fac1d18be5d493e02554665c1e9609853476519ff792df010dd48682a78392",
+    "independentReceipt": "b0a99f9077db372710d957869684701f7893e5784762301f28a63d17dc45d2a2",
     "manifestSha256": "5a447511f3de0fb1a427eda8fc7d940769c6bd6e2c66ffd40674e50404538584",
-    "scopedPrimaryReceipt": "6fc84e83a2b5ba1575e6d617d7de916330eaae14ac694296d94caf120ecde3a8",
-    "scopedIndependentReceipt": "63881af7df67b81367859c3ddee2d18594b324aae48e1451ba74ef19979c330b",
+    "scopedPrimaryReceipt": "45f0ef6d35f3d1847abc2fe254a39ecc2372a61f04223ba3bc0a7e5cfdc73df2",
+    "scopedIndependentReceipt": "e986200a5c19407514075b77d5084a17a3e168786352688e0b015a0ae220ad82",
     "scopedManifestSha256": "aa7637bab7eb775d980d854dd168395cc0b57469e87ea3d7c94caac13b9d403b"
   },
   "sourceFiles": {
     ".github/workflows/product-free-verification.yml": "795966408e227872e57a8ea4e4442474b022b2f9515e3b933c22a4b635383409",
-    "config/legacy-output-review.json": "c00cf1b3757258f0db2025b0c9c2c3f8d4e95b3c1421bb5a221f0b127562b774",
+    "config/legacy-output-review.json": "db8be38cfea73414e7d5a9a04ee3a53be1f18f4ed3523314bf66f5350581e244",
     "config/legacy-output-witnesses.json": "a122e0939c46d736f04996322ef270e3cd77dd48f2255ccfcdab80b5e197b2a0",
     "dashboard.mjs": "9d6b739e5c74b5dedd8435a989b81a42a827e9771fbc6fd5e73554edf77e421f",
     "dashboard/privacy-guard.mjs": "f4dc010d2c3d577c66333e588861610a439b094925d4027b7a2fd6397e14699d",
@@ -157,7 +157,7 @@
     "tests/competitive-private-boundary.test.mjs": "6b19c6e31f8b8372128d2bf3430718b2939cf2ccd6d84baf1e9d1ebcdeff6bfa",
     "tests/dashboard-fixture-identities.test.mjs": "b9a05ab2de70f76458198197b85657933fc07815dde8cb53b7f7036d7b4203f2",
     "tests/dashboard-private-routes.test.mjs": "a052fe0af3083e5a1222cb5122fcabc3699685102d3b2821d2dd64236719b5f5",
-    "tests/dashboard-report-archive.test.mjs": "8f755f3938c16ffd055f606350f10cf83521fee27a98a0bf1fc14ba4dc1a3836",
+    "tests/dashboard-report-archive.test.mjs": "80acf612c24ae0f32e254c9950b984c306148a5f7d8915d7b8eff60a49b64090",
     "tests/domain-control.test.cjs": "615bca3263007fb384c3935c6aac245ceefc7e398d85bab0f0bff2f4513db162",
     "tests/evidence-pruning.test.cjs": "c1b0ca15cb86b3e70d36a27b4d9ad59b774718763f6b47166185f4a1480fc875",
     "tests/fixture-activation-concurrency.test.mjs": "8a58efa0efff55170487b1cf5634b3bf752d46a47e953709c7ec277828cfc143",
@@ -184,17 +184,17 @@
     "tests/legacy-output-direct-coverage.test.mjs": "129109ae40c5f6e980e2a7dedf037bdc5082e855e8d2fbdbc64ed913769de220",
     "tests/legacy-scheduler-boundary.test.mjs": "8c12fcb023b016b42a03916e81dbcc0b4d71d47fb2bfd04e18b66a9716f6999d",
     "tests/legacy-test-plans.test.mjs": "565a7b3e1d7e74518eaf5cafbb3ff23fc4720c6c5ac09e3eef07e253a0a13ce2",
-    "tests/manual-qa-privacy.test.mjs": "5b1cf7e9f3128f16b087d68c5a866a0a4a04d19197b2970e9cde0ba04bf4da49",
-    "tests/notification-boundary.test.mjs": "43cafe083df616ed0ba6aebbad50b9a5fc10df79f847c909446cff43c8f9f7ab",
+    "tests/manual-qa-privacy.test.mjs": "4032d4a5831f621c69e3f4047c2c63a8923a4c8eb3d365e65ec00c18e1ad39c4",
+    "tests/notification-boundary.test.mjs": "4b95f21d97edad8256d18f894b3e682a97e51201f76738d25ef14c45ba2d81e6",
     "tests/output-execution-coverage.test.cjs": "f6c9b4b43090bf2cfa95c45b382112a86d2323abf5759446da1c06b11fba9a3f",
-    "tests/pdf-visual-boundary.test.mjs": "5d9bf041ce6ba822732b7f1a8d3cda6a402c9de09438d961c015cec03c6c5761",
+    "tests/pdf-visual-boundary.test.mjs": "9cb5ec3b454ce46bd3761fe7b8d00bbe9e3a7c5f0c8b29ad1846630ca0218b2c",
     "tests/phase-eh-browser.test.mjs": "072bfcdba90bcfd0ba1d97ca70603c9ba3eeb4e4b01a51c71adf5a4089be7e1c",
     "tests/phase-eh.test.mjs": "accb798dc33775eb6f1aa21cf2c87f5dfd24e46792899de322507fad8a99ad6b",
-    "tests/phase-gate-output-boundary.test.mjs": "b474cfbcbb062cf3a0b6ede587cbbe6596c706d10199c7d667e08f02a33f6b4a",
+    "tests/phase-gate-output-boundary.test.mjs": "51ee7ef1837ce289cf1c8575e726082fde4150a9cb89a6b96384b3a2de2d7c1e",
     "tests/private-artifact-lock.test.mjs": "18787184e295c376d6e5de83397d5b0057be58c5452b4b4e138775e693d52c51",
     "tests/private-client-reports.test.mjs": "b29e6f027abb6d123fe65b405f731478b8b09a2fd657990b50b687d824040c0e",
     "tests/private-comparison-state.test.mjs": "90af38ddad7f6cc7f285acfe0046aa40b81be4f2ddbeb0c7bdb49d026342ddcd",
-    "tests/private-financial-output.test.mjs": "72500d16085e9b5a177f84cd6d8897c3e9ea89267a17ee011190c1b4665a5224",
+    "tests/private-financial-output.test.mjs": "f03aa85ca39f9889c88a91e55d852b30bdba490fa47744b1b3311271c9a7fe85",
     "tests/private-fixture-export.test.mjs": "28ba8ce9675293a8c96e4b4fd77265ab9c0377a1c338164c6bba60fb32ab53aa",
     "tests/private-render-stage.test.mjs": "d1ec4cc50f71dc21a8f457e1f5057ba06e806ab9da6d05913377bfa0dc6413e5",
     "tests/private-report-pdf.test.mjs": "f746ac118b8475bd37766a93d77293dc95be1df7c88777c7911c32895315efb8",
@@ -230,7 +230,7 @@
   },
   "proofs": {
     "FIX-003-05": {
-      "evidence": "certifications/PRODUCT-INCREMENT-140.md",
+      "evidence": "certifications/PRODUCT-INCREMENT-146.md",
       "tests": [
         {
           "path": "tests/fixture-selector-preflight.test.mjs",
@@ -240,7 +240,7 @@
       "scope": "Actual Chromium selector preflight accepts a unique selector and rejects ambiguous activation."
     },
     "FIX-003-06": {
-      "evidence": "certifications/PRODUCT-INCREMENT-140.md",
+      "evidence": "certifications/PRODUCT-INCREMENT-146.md",
       "tests": [
         {
           "path": "tests/fixture-rule-confirmation.test.mjs",
@@ -250,7 +250,7 @@
       "scope": "Versioned fixture business rules require individual matching confirmations."
     },
     "FIX-003-07": {
-      "evidence": "certifications/PRODUCT-INCREMENT-140.md",
+      "evidence": "certifications/PRODUCT-INCREMENT-146.md",
       "tests": [
         {
           "path": "tests/fixture-policy-binding.test.mjs",
@@ -260,7 +260,7 @@
       "scope": "Fixture order binds database path, target, scope and exact reservation policy."
     },
     "FIX-003-09": {
-      "evidence": "certifications/PRODUCT-INCREMENT-140.md",
+      "evidence": "certifications/PRODUCT-INCREMENT-146.md",
       "tests": [
         {
           "path": "tests/fixture-selector-preflight.test.mjs",
@@ -278,7 +278,7 @@
       "scope": "Fixture activation requires preflight and resolved exceptions and has one concurrent winner."
     },
     "FIX-003-01": {
-      "evidence": "certifications/PRODUCT-INCREMENT-140.md",
+      "evidence": "certifications/PRODUCT-INCREMENT-146.md",
       "tests": [
         {
           "path": "tests/qbe-order-scope.test.mjs",
@@ -296,7 +296,7 @@
       "scope": "The local fixture intake form binds the accepted quantities and quote to the order. The browser flow rejects mismatched assignments. External adapters are outside this scope."
     },
     "FIX-003-08": {
-      "evidence": "certifications/PRODUCT-INCREMENT-140.md",
+      "evidence": "certifications/PRODUCT-INCREMENT-146.md",
       "tests": [
         {
           "path": "tests/qbe-cli-preflight-stop.test.mjs",
@@ -306,7 +306,7 @@
       "scope": "The local direct fixture CLI refuses open review and missing execution grants before any network request."
     },
     "FIX-002-04": {
-      "evidence": "certifications/PRODUCT-INCREMENT-140.md",
+      "evidence": "certifications/PRODUCT-INCREMENT-146.md",
       "tests": [
         {
           "path": "tests/client-artifact-private-values.test.mjs",
@@ -344,7 +344,7 @@
       "scope": "Local client artifact text and structured values reject distinct private header, cookie, storage, personal-data and encoded URL canaries. Unknown client summary fields are rejected before private export. Arbitrary image pixels are outside this scope."
     },
     "FIX-005-02": {
-      "evidence": "certifications/PRODUCT-INCREMENT-140.md",
+      "evidence": "certifications/PRODUCT-INCREMENT-146.md",
       "tests": [
         {
           "path": "tests/fixture-resource-grants.test.mjs",
@@ -370,7 +370,7 @@
       "scope": "The local fixture, staging and production policy namespaces are explicitly separated. Only numeric loopback fixture targets receive admission. External runners remain disabled pending separately authorized adapters."
     },
     "FIX-007-29": {
-      "evidence": "certifications/PRODUCT-INCREMENT-140.md",
+      "evidence": "certifications/PRODUCT-INCREMENT-146.md",
       "tests": [
         {
           "path": "tests/fixture-live-progress.test.mjs",
@@ -402,7 +402,7 @@
   },
   "outputProof": {
     "checkpoint": "FIX-007-04",
-    "evidence": "certifications/PRODUCT-INCREMENT-140.md",
+    "evidence": "certifications/PRODUCT-INCREMENT-146.md",
     "primaryReceipt": "44125cd3e8a06bf568be7c47656a878dad5cfa61fafe74d1bef5c0c84780b995",
     "independentReceipt": "44125cd3e8a06bf568be7c47656a878dad5cfa61fafe74d1bef5c0c84780b995",
     "report": {

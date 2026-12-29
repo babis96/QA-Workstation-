@@ -25,6 +25,8 @@ test('report archives are private, exclusive and retain the original bytes',t=>{
 test('archive refuses shared directories, symlink destinations, invalid IDs and private values',t=>{
  const {base,root,summary}=fixture(t);
  const shared=path.join(base,'shared');fs.mkdirSync(shared,{mode:0o755});
+ // A restrictive caller umask must not turn this negative fixture private.
+ fs.chmodSync(shared,0o755);
  assert.throws(()=>archiveRun(shared,summary));
  assert.throws(()=>archiveRun(root,{...summary,runId:'-'.repeat(36)}));
  assert.throws(()=>archiveRun(root,{...summary,extra:{password:'CANARY_PRIVATE'}}));

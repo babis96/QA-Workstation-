@@ -29,6 +29,8 @@ test('dry-run notification input must be private',t=>{
  t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
  const file=path.join(root,'events.json');
  fs.writeFileSync(file,JSON.stringify({events:[{id:'x',type:'new',severity:'critical',title:'Fixture'}]}),{mode:0o644});
+ // The negative fixture must stay publicly readable even under umask 077.
+ fs.chmodSync(file,0o644);
  const cli=fileURLToPath(new URL('../scripts/notify.mjs',import.meta.url));
  const run=()=>spawnSync(process.execPath,[cli,'--events',file],{encoding:'utf8'});
  const denied=run();assert.notEqual(denied.status,0);assert.doesNotMatch(denied.stdout,/Fixture/);

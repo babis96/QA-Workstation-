@@ -35,7 +35,9 @@ class QaWorkflowSideEffects(unittest.TestCase):
     def test_demo_test_is_still_automatic(self):
         self.assertRegex(self.source, r'(?m)^  push:\n\s+branches: \[main\]')
         self.assertIn("- cron: '0 3 * * *'", self.source)
-        self.assertIn('npx playwright test ', self.source)
+        self.assertIn("npx playwright test '.*\\.spec\\.(ts|mjs)$'", self.source)
+        self.assertIn('node-version: 24', self.source)
+        self.assertIn('QA_PRIVATE_LEGACY_OUTPUT_ROOT: ${{ runner.temp }}/qa-demo-triage', self.source)
         self.assertIn("if: steps.t.outcome == 'failure'\n        run: exit 1", self.source)
 
 
