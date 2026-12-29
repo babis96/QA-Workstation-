@@ -84,7 +84,7 @@ def audit_bindings(root, manifest, receipt):
     requirements = read_json(root / "config/product-traceability.json")["requirements"]
     return validate_bindings(root, mapping, trace, requirements, manifest, receipt)
 
-SUPPLEMENTAL_IDS = frozenset("QBE-009 QBE-011 QBE-012 QBE-013 QBE-020 QBE-024 QBE-030 QBE-031 QBE-032 QBE-036 QBE-037 QBE-038 UEA-012 UEA-026 UEA-027 UEA-028 UEA-029 QBE-067 QBE-060 QBE-061 QBE-003 ECJA-006 QBE-043 QBE-053 QBE-023 QBE-065 QBE-028".split())
+SUPPLEMENTAL_IDS = frozenset("QBE-009 QBE-011 QBE-012 QBE-013 QBE-020 QBE-024 QBE-030 QBE-031 QBE-032 QBE-036 QBE-037 QBE-038 UEA-012 UEA-026 UEA-027 UEA-028 UEA-029 QBE-067 QBE-060 QBE-061 QBE-003 ECJA-006 QBE-043 QBE-053 QBE-023 QBE-065 QBE-028 APQA-002 APQA-018 ECJA-004 QBE-040 QBE-066".split())
 
 
 def audit_supplemental_bindings(root, manifest, reports):
