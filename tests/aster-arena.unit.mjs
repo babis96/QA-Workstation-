@@ -25,3 +25,13 @@ test('missing and blocked groups never become passes',()=>{
   events[1]={...events[1],status:'fail',findings:[{code:'soft_404',evidence:'HTTP 200 observed'}]};
   const result=normalize(plan,events)[0];assert.equal(result.status,'fail');assert.equal(result.findings.length,1);
 });
+
+test('direct checkout only replaces a blocked search path with observed discovery evidence',()=>{
+  const events=CHECKS.map(group=>({caseId:id,group,status:'pass',findings:[]}));
+  events[0]={caseId:id,group:'catalog',status:'fail',findings:[{code:'catalog_500',evidence:'HTTP 503'}]};
+  const native={[id]:'timedOut'},direct={[id]:'passed'};
+  assert.equal(normalize(plan,events,native)[0].checks.find(c=>c.id==='checkout').status,'blocked');
+  assert.equal(normalize(plan,events,native,direct)[0].checks.find(c=>c.id==='checkout').status,'pass');
+  events[0]={caseId:id,group:'catalog',status:'pass',findings:[]};
+  assert.equal(normalize(plan,events,native,direct)[0].checks.find(c=>c.id==='checkout').status,'blocked');
+});

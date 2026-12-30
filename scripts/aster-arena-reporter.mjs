@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import {readPlan,normalize,validateOrigin} from '../lib/aster-arena.mjs';
 export default class AsterReporter {
-  events=[];nativeByCase={};nativeErrors={};blocked=[];native={passed:0,failed:0,skipped:0,other:0};errors=0;
+  events=[];nativeByCase={};directByCase={};nativeErrors={};blocked=[];native={passed:0,failed:0,skipped:0,other:0};errors=0;
   onError() {this.errors++;console.error('Aster runner encountered a global Playwright error.');}
   onTestEnd(test,result) {
     const a=result.annotations?.find(x=>x.type==='aster-check');
@@ -12,6 +12,9 @@ export default class AsterReporter {
         this.events.push(e);
         if(e.status==='blocked')this.blocked.push({caseId:e.caseId,group:e.group,reason:e.reason||'Test interrupted'});
       } catch {this.errors++;}
+    } else if(result.annotations?.some(x=>x.type==='aster-direct-checkout')) {
+      const id=result.annotations.find(x=>x.type==='aster-direct-checkout').description;
+      this.directByCase[id]=result.status;
     } else if(result.annotations?.some(x=>x.type==='checkout-scope')) {
       const k=result.status==='passed'?'passed':result.status==='failed'?'failed':result.status==='skipped'?'skipped':'other';
       this.native[k]++;
@@ -29,10 +32,10 @@ export default class AsterReporter {
   }
   onEnd() {
     const origin=validateOrigin(process.env.ASTER_ARENA_ORIGIN),plan=readPlan(process.env.ASTER_ARENA_PLAN,origin);
-    const results=normalize(plan,this.events,this.nativeByCase);
+    const results=normalize(plan,this.events,this.nativeByCase,this.directByCase);
     fs.writeFileSync(process.env.ASTER_ARENA_OUTPUT,JSON.stringify(results,null,2),{flag:'wx',mode:0o600});
     fs.writeFileSync(process.env.ASTER_ARENA_OUTPUT+'.native.json',JSON.stringify({nativeCheckout:this.native,
-      byCase:this.nativeByCase,nativeErrors:this.nativeErrors,blocked:this.blocked,globalErrors:this.errors,
+      byCase:this.nativeByCase,directCheckoutByCase:this.directByCase,nativeErrors:this.nativeErrors,blocked:this.blocked,globalErrors:this.errors,
       note:'Native checkout tests stop at the form. Intentional fault failures are expected. This summary does not certify a release.'},null,2),{flag:'wx',mode:0o600});
   }
 }

@@ -22,7 +22,9 @@ customers, and repeated runs can consume it.
 5. Import aster-results.json into the arena and finalize. The separate
    aster-results.json.native.json summarizes the original Workstation checkout
    contract and records each case. A failed or missing native checkout makes
-   the normalized checkout check blocked when its API check passed. The
+   the normalized checkout check blocked when its API check passed, unless a
+   separately recorded direct-product checkout passed and the catalog check
+   observed a discovery failure. The original search journey remains visible. The
    normalized findings also use Aster-specific checks and the existing
    Workstation HTTP rules. No result is a release certification.
 

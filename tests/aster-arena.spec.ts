@@ -71,9 +71,9 @@ async function guard(page:Page,request:APIRequestContext) {
     try {
       const response=await route.fetch({maxRedirects:0,timeout:20000});
       const location=response.headers()['location'];
-      if(location&&new URL(location,url).origin!==origin){await route.abort();return;}
+      if(location&&new URL(location,url).origin!==origin){await route.abort().catch(()=>{});return;}
       await route.fulfill({response});
-    }catch{await route.abort();}
+    }catch{await route.abort().catch(()=>{});}
   });
   const session=await get(request,origin+'/api/session');
   if(!session.ok()||!(await session.json()).csrf)throw Error('Authenticated workspace unavailable');
@@ -208,6 +208,31 @@ if(process.env.ASTER_ARENA_PLAN) {
      const qr=await get(req,t.api+'/quote?sku=E50');if(!qr.ok())throw Error('Quote unavailable');
      const q=await qr.json();if(cartPay.amount!==q.total)add('pg_cart_amount','Payment amount differs from the server quote');
    }));
+   test('direct checkout when discovery is unavailable',async({page,context},info)=>{
+     // The native search journey remains recorded separately. A direct product
+     // route can independently establish checkout behavior when discovery fails.
+     const r=await get(context.request,t.api+'/catalog');
+     let dependency=false;
+     if(r.status()===503)dependency=(await r.json().catch(()=>null))?.error?.code==='CATALOG_UNAVAILABLE';
+     else if(r.ok()){
+       const p=(await r.json()).products.find((x:any)=>x.sku==='L10');
+       dependency=!!p&&new URL(p.href,t.url).searchParams.get('sku')!=='L10';
+     }
+     test.skip(!dependency,'Discovery is available');
+     info.annotations.push({type:'aster-direct-checkout',description:t.caseId});
+     await page.goto(t.url+'?view=product&sku=L10');
+     await expect(page.getByRole('heading',{name:'Studio Lamp'})).toBeVisible();
+     await page.locator('#variant').selectOption('Standard');
+     await page.locator('#quantity').fill('1');
+     await page.locator('#add').click();
+     await expect(page.locator('#sku')).toHaveText('L10');
+     await expect(page.locator('#cartVariant')).toHaveText('Standard');
+     await expect(page.locator('#cartQuantity')).toHaveText('1');
+     await expect(page.locator('#subtotal')).toHaveText('64.00');
+     await expect(page.locator('#currency')).toHaveText('EUR');
+     await page.locator('#checkout').click();
+     await expect(page.locator('#form')).toBeVisible();
+   });
    test.describe('Native checkout contract',()=>{
      const path='/arena/t/'+t.caseId+'?view=shop';
      registerCheckout({name:'Aster '+t.caseId,baseURL:t.url},{clientId:'aster-lab',environment:'staging',revision:t.caseId,
