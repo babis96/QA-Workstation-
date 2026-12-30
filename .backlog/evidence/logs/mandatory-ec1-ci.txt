@@ -1,0 +1,68 @@
+{
+  "note": "Excerpt from public primary and independent CI job logs. Only the listed named mandatory suites are shown. Chromium line is from the separate payment-plan test. Synthetic fixture execution only.",
+  "sourceCommit": "ec1f9437d0e120e541e41b34ba759cec5be38780",
+  "run": "https://github.com/babis96/QA-Workstation-/actions/runs/52824210856",
+  "gate": "Local gate decision GO. Release authorization remains separate.",
+  "receipt": "RECEIPT_SHA256 4b886d9ce42eb588c3c150063966e2c3963a8bb92e1f6470bb1051ac8e7a618d",
+  "independent": "INDEPENDENT_CI_PASS {\"commit\": \"ec1f9437d0e120e541e41b34ba759cec5be38780\", \"executedBindings\": {\"bindings\": 77, \"requirements\": 74, \"scope\": \"local test evidence only\"}, \"independentReceipt\": \"44eea9769e1b9638312b0fd16ba6aba6a5d85bc7049640bfaf7189c79e786ee0\", \"manifest\": \"5a447511f3de0fb1a427eda8fc7d940769c6bd6e2c66ffd40674e50404538584\", \"namedTests\": 126, \"orders\": 20, \"parent\": \"a0542ded54e92b92418984f1f50e5196d683bc90\", \"primaryReceipt\": \"4b886d9ce42eb588c3c150063966e2c3963a8bb92e1f6470bb1051ac8e7a618d\", \"source\": \"0eb045f4e929f411b440fe530357618c223d34e6decfe6fca427f1c23f0fa098\", \"suites\": 42, \"tree\": \"389ca7035f4899db65d7b32b34f7267332e7cfd5\"}",
+  "chromium": "✔ Chromium loopback payment recovery uses persistent signed ledger (1016.574099ms)",
+  "manifestSha": "5a447511f3de0fb1a427eda8fc7d940769c6bd6e2c66ffd40674e50404538584",
+  "sourceSha": "0eb045f4e929f411b440fe530357618c223d34e6decfe6fca427f1c23f0fa098",
+  "reports": [
+    {
+      "file": "tests/phase-eh.test.mjs",
+      "names": [
+        "E-01 pinned checkpoint and all 33 decision identifiers",
+        "E-02 private trace and public metadata have separate boundaries",
+        "E-03 binary evidence requires matching tenant, order and run",
+        "E-04 legacy export inventory detects changes and public schema rejects extra fields",
+        "E-05 skipped, todo, duplicate and missing mandatory gates cannot pass",
+        "E-06 independent receipt verification detects output and source tampering",
+        "F-01 detect platform from observed signals and preserve ambiguity",
+        "F-02 discovery graph bounds scope and rejects external links",
+        "F-03 plans derive from observed capabilities and approved oracles",
+        "F-04 selector alternatives are bounded and ambiguous candidates cannot authorize actions",
+        "F-05 missing prerequisites and oracles remain visible in generated plans",
+        "F-06 locale and cookie handling require consent review",
+        "F-07 recovery excludes completed pages and bounds retry queue",
+        "G-01 quantities and integer minor units preserve totals",
+        "G-02 coupons and discount bounds are enforced",
+        "G-03 tax rounding and shipping tax use explicit policies",
+        "G-04 shipping boundaries cover below, at and above threshold",
+        "G-05 UI and API discrepancies are attributed independently",
+        "G-06 stock and quantity mismatches remain distinct",
+        "G-07 duplicate orders and refund limits are detected without real payments",
+        "G-08 replay requires distinct captures and matching scope",
+        "G-09 seeded benchmark measures recall and precision with healthy controls",
+        "G-10 impact avoids claiming a charge or severity without evidence",
+        "H-01 onboarding validates scope and keeps live execution disabled",
+        "H-02 permissions expire and deny other tenants and write actions"
+      ],
+      "tapSha256": "8499b339f7ac9ecd0dcd914abd4e84af9b8478a59795c824e5533e68e22560af",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "tests/phase-eh-browser.test.mjs",
+      "names": [
+        "F-08 ten controlled storefronts are discovered without per-shop code changes",
+        "H-03 Chromium Firefox and WebKit execute scoped UI and API checks",
+        "H-04 dashboard reports measured progress and browser attribution",
+        "H-05 bilingual PDF and screenshot package is staged privately",
+        "H-06 publication requires approval bound to the exact package",
+        "H-07 private delivery publishes atomically and completes 20 synthetic orders",
+        "H-08 one scoped retest checks fixes after approved delivery",
+        "E-07 actual EL and EN PDFs pass physical page, font and raster checks"
+      ],
+      "tapSha256": "a2c4bff78f83f41f5e78247f7d3f7814e083e85b3ef78129cd293a96406d871b",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "tests/fixture-authorization.test.mjs",
+      "names": [
+        "direct execution requires a stored, matching, non-revoked approval"
+      ],
+      "tapSha256": "a2710302a04e90be664eabcb4fd6b66c9d36c1a60b7cfc3ea2425cb4b7f2bb23",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

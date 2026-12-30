@@ -1,0 +1,52 @@
+{
+  "task_id": "FIX-007-01",
+  "source_commit": "ec1f9437d0e120e541e41b34ba759cec5be38780",
+  "artifacts": [
+    {
+      "path": "config/product-baseline.json",
+      "sha256": "823f9fd29b38bb4dd6bb092e733e9bd359c0ac78cd8f46bd5a4d6d9072280ce6"
+    },
+    {
+      "path": "config/integrated-git-manifest.json",
+      "sha256": "12c43963139f0e8567cc93185e3002ef9dd6c2ccfd6ede018a00436566aec41d"
+    },
+    {
+      "path": "lib/integrated_git_verifier.py",
+      "sha256": "f9158279e67071cfcb4233d59524d827cd05e111ed5da70ab841e7d3014f183e"
+    },
+    {
+      "path": "scripts/verify-integrated-candidate.py",
+      "sha256": "1a410fe29835399ba2e84d06a8109fa0630d85de50a15baa53d3f9a2bdd9e887"
+    },
+    {
+      "path": "tests/python/test_integrated_git_verifier.py",
+      "sha256": "bc25b19297dec2d5e0ea80cd66c0b28da5a6a6ba12e941491d6189ebb3b5d83f"
+    }
+  ],
+  "runs": [
+    {
+      "name": "test_pinned_git_objects_match_manifest",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-007-01-git.txt",
+      "log_sha256": "7fe7fdbc9abce2ee5fc0f000f1470d1fe7b1960978464d70ac3f6a25e199fd87"
+    },
+    {
+      "name": "test_valid_but_different_commit_is_rejected",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-007-01-git.txt",
+      "log_sha256": "7fe7fdbc9abce2ee5fc0f000f1470d1fe7b1960978464d70ac3f6a25e199fd87"
+    },
+    {
+      "name": "test_forged_manifest_with_matching_digest_still_fails_object_comparison",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-007-01-git.txt",
+      "log_sha256": "7fe7fdbc9abce2ee5fc0f000f1470d1fe7b1960978464d70ac3f6a25e199fd87"
+    }
+  ]
+}

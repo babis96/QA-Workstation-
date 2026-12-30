@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-98012",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Prepare Git integrity and sandbox gate evidence",
+  "outcome": "Prepare source-bound evidence for the Git integrity, sandbox order and consent checks without closing checkpoints.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 1,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Run the reviewed Git object verifier tests on the pinned checkout.",
+    "Extract named results from the completed primary and independent CI.",
+    "Validate the three reports against the original review contracts."
+  ],
+  "scope": {
+    "include": [
+      "Evidence preparation for FIX-007-01, FIX-007-22 and FIX-007-27."
+    ],
+    "exclude": [
+      "Checkpoint status changes, signing, main, paid services and live operations."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/reviews/FIX-007.json",
+      "purpose": "Original reviewed gate contracts"
+    },
+    {
+      "path": "config/integrated-git-manifest.json",
+      "purpose": "Pinned Git object manifest"
+    },
+    {
+      "path": "config/product-mandatory-gates.json",
+      "purpose": "Mandatory test definitions"
+    }
+  ],
+  "outputs": [
+    ".backlog/evidence/FIX-007-01.json",
+    ".backlog/evidence/FIX-007-22.json",
+    ".backlog/evidence/FIX-007-27.json",
+    "certifications/PRODUCT-INCREMENT-151.md"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Prepare source-bound evidence for FIX-007-01",
+      "check": {
+        "kind": "json_equals",
+        "path": ".backlog/evidence/FIX-007-01.json",
+        "pointer": "/task_id",
+        "value": "FIX-007-01"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Prepare source-bound evidence for FIX-007-22",
+      "check": {
+        "kind": "json_equals",
+        "path": ".backlog/evidence/FIX-007-22.json",
+        "pointer": "/task_id",
+        "value": "FIX-007-22"
+      }
+    },
+    {
+      "id": "AC3",
+      "statement": "Prepare source-bound evidence for FIX-007-27",
+      "check": {
+        "kind": "json_equals",
+        "path": ".backlog/evidence/FIX-007-27.json",
+        "pointer": "/task_id",
+        "value": "FIX-007-27"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798660873,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798660875,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798660923,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

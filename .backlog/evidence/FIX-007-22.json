@@ -1,0 +1,44 @@
+{
+  "task_id": "FIX-007-22",
+  "source_commit": "ec1f9437d0e120e541e41b34ba759cec5be38780",
+  "artifacts": [
+    {
+      "path": "lib/qbe-order-fixture.cjs",
+      "sha256": "0c32664734ffa3062d0744f16b6df2891ad57925c658ad6e7099ffe25f579116"
+    },
+    {
+      "path": "tests/qbe-payment-plan.test.mjs",
+      "sha256": "5eecf0a3e38704c6ec806a4a0e920f9d603705fe77f65a4180fcfa26bc70a3ec"
+    },
+    {
+      "path": "lib/fixture-commerce-sandbox.cjs",
+      "sha256": "73e71663aa5dbb3eee63c398c7a75d80517ad13ad13a3c80707722fcec198bf3"
+    },
+    {
+      "path": "fixtures/commerce-sandbox.mjs",
+      "sha256": "1c8f6fea3b9aa40870f2a7ab363c93ef925a75287d5c2755d2f606b0a2e88fe0"
+    },
+    {
+      "path": "tests/helpers/commerce-sandbox-check.mjs",
+      "sha256": "87ea9b189b88148ebac2269b2a90929263c3741fdd138a4a499251fc6721e84a"
+    }
+  ],
+  "runs": [
+    {
+      "name": "G-07 duplicate orders and refund limits are detected without real payments",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/mandatory-ec1-ci.txt",
+      "log_sha256": "cdc286f8ee367ea8e39b4533ff84b2d235cb0ea3493366e67dfa63cae41be2c4"
+    },
+    {
+      "name": "Chromium loopback payment recovery uses persistent signed ledger",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/mandatory-ec1-ci.txt",
+      "log_sha256": "cdc286f8ee367ea8e39b4533ff84b2d235cb0ea3493366e67dfa63cae41be2c4"
+    }
+  ]
+}

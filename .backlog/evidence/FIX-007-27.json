@@ -1,0 +1,40 @@
+{
+  "task_id": "FIX-007-27",
+  "source_commit": "ec1f9437d0e120e541e41b34ba759cec5be38780",
+  "artifacts": [
+    {
+      "path": "lib/phase-eh-service.mjs",
+      "sha256": "6476f1a3e3d2d683bf2c401b779168b8f259828ca0681f11f6c356e44ce8538e"
+    },
+    {
+      "path": "tests/fixture-authorization.test.mjs",
+      "sha256": "a110dcfe6b2b6d17390119f70aad8c52910c9f7095ce2cdde108fd0031caf313"
+    },
+    {
+      "path": "lib/fixture-intake-binding.cjs",
+      "sha256": "7ec7f77939c321e5c2c84f9d4e641a46049bfab614c711fa97c6b171f7f4c70f"
+    },
+    {
+      "path": "tests/helpers/intake-bound-flow.mjs",
+      "sha256": "e82c1088e3fdb4dc3441d4539fed721247cbcc1c51d4bf00eb2966eea0fb5717"
+    }
+  ],
+  "runs": [
+    {
+      "name": "direct execution requires a stored, matching, non-revoked approval",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/mandatory-ec1-ci.txt",
+      "log_sha256": "cdc286f8ee367ea8e39b4533ff84b2d235cb0ea3493366e67dfa63cae41be2c4"
+    },
+    {
+      "name": "H-03 Chromium Firefox and WebKit execute scoped UI and API checks",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/mandatory-ec1-ci.txt",
+      "log_sha256": "cdc286f8ee367ea8e39b4533ff84b2d235cb0ea3493366e67dfa63cae41be2c4"
+    }
+  ]
+}

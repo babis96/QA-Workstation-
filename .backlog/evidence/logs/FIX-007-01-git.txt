@@ -1,0 +1,14 @@
+Command: PYTHONPATH=tests/python:. python3 -m unittest -v test_integrated_git_verifier.IntegratedGitVerifierTests
+Source: ec1f9437d0e120e541e41b34ba759cec5be38780
+test_changed_manifest_is_rejected_before_parsing (test_integrated_git_verifier.IntegratedGitVerifierTests.test_changed_manifest_is_rejected_before_parsing) ... ok
+test_cli_requires_explicit_trust_anchor (test_integrated_git_verifier.IntegratedGitVerifierTests.test_cli_requires_explicit_trust_anchor) ... ok
+test_duplicate_json_keys_and_corrupt_git_objects_fail_closed (test_integrated_git_verifier.IntegratedGitVerifierTests.test_duplicate_json_keys_and_corrupt_git_objects_fail_closed) ... ok
+test_forged_manifest_with_matching_digest_still_fails_object_comparison (test_integrated_git_verifier.IntegratedGitVerifierTests.test_forged_manifest_with_matching_digest_still_fails_object_comparison) ... ok
+test_nested_binary_add_delete_and_mode_changes (test_integrated_git_verifier.IntegratedGitVerifierTests.test_nested_binary_add_delete_and_mode_changes) ... ok
+test_pinned_git_objects_match_manifest (test_integrated_git_verifier.IntegratedGitVerifierTests.test_pinned_git_objects_match_manifest) ... ok
+test_valid_but_different_commit_is_rejected (test_integrated_git_verifier.IntegratedGitVerifierTests.test_valid_but_different_commit_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.832s
+
+OK
