@@ -6,8 +6,8 @@
   "level": 2,
   "title": "Δώσε στα 200 IDs του Α τεκμήριο ή ακριβή λόγο εκκρεμότητας. Έλεγξε διπλότυπα και εξαρτήσεις.",
   "outcome": "Verify or complete this checkpoint: Δώσε στα 200 IDs του Α τεκμήριο ή ακριβή λόγο εκκρεμότητας. Έλεγξε διπλότυπα και εξαρτήσεις.",
-  "status": "awaiting_verification",
-  "revision": 3,
+  "status": "open",
+  "revision": 4,
   "priority": 1,
   "required": true,
   "required_capability": 2,
@@ -69,7 +69,7 @@
       }
     }
   ],
-  "worker": "codex",
+  "worker": null,
   "lease": null,
   "result": null,
   "events": [
@@ -90,6 +90,12 @@
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798604467,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Refresh evidence after correcting the stale implementation trace"
     }
   ],
   "provenance": {

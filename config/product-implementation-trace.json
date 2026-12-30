@@ -6527,7 +6527,7 @@
           "inventory_duplicate_rejection"
         ]
       },
-      "reviewReason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "reviewReason": "The baseline, traceability index and audit script support source inventory. Check interface overlaps and a deliberately failing duplicate fixture.",
       "remaining": "No direct named test call was found in the inspected sources. AC2: Satisfy the original design acceptance: Positive fixture plus deliberately failing negative fixture; evidence recorded"
     },
     {
@@ -6562,7 +6562,7 @@
           "operator_review_of_threats"
         ]
       },
-      "reviewReason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "reviewReason": "The gateway and store identify candidate execution and persistence boundaries. Document local failure modes and obtain operator review of the threat model.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Operator review of measured output and documented blocked cases"
     },
     {
@@ -6597,7 +6597,7 @@
           "deny_unknown_environment"
         ]
       },
-      "reviewReason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "reviewReason": "The gateway and fixture grants provide a starting point for default-deny policy checks. Preserve the legacy staging gate and verify production separation independently.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Legacy staging gate remains unchanged; production runner separate; deny by default"
     },
     {
@@ -6633,7 +6633,7 @@
           "migration_and_tenant_isolation"
         ]
       },
-      "reviewReason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "reviewReason": "The store, SQLite recovery module and recovery test support tenant-data and migration review. Verify both tenant isolation and rejection cases.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Positive fixture plus deliberately failing negative fixture; evidence recorded"
     },
     {
@@ -6668,7 +6668,7 @@
           "budget_replay_and_failure"
         ]
       },
-      "reviewReason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "reviewReason": "The batch budget and reserved runner provide shared-limit candidates. Verify zero-spend reservations under replay and failure.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Schema validation, replay and failure-path test; no external side effects"
     },
     {
@@ -6704,7 +6704,7 @@
           "operator_restore_review"
         ]
       },
-      "reviewReason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "reviewReason": "SQLite and publication recovery tests provide crash-recovery candidates. The operator restore drill and review remain to be recorded.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Operator review of measured output and documented blocked cases"
     },
     {
@@ -6739,7 +6739,7 @@
           "four_blobs_and_golden_inventory"
         ]
       },
-      "reviewReason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "reviewReason": "The phase baseline and product baseline can pin report sources. Confirm all four inspected blobs and inventory the existing golden tests.",
       "remaining": "No direct named test call was found in the inspected sources. AC2: Satisfy the original design acceptance: Freeze four inspected blobs; inventory report branches and existing golden tests before implementation"
     },
     {
@@ -6774,7 +6774,7 @@
           "snapshot_todo_and_regression"
         ]
       },
-      "reviewReason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "reviewReason": "The discovery module and product baseline provide a snapshot starting point. Record preflight and scaffold behavior and check unchanged regression outputs.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Freeze current discover/preflight/scaffold behavior; snapshot TODO fields; regression unchanged"
     },
     {
@@ -6809,7 +6809,7 @@
           "deny_unknown_policy_actions"
         ]
       },
-      "reviewReason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "reviewReason": "The gateway and fixture grants provide policy-admission candidates. Verify versioned origins, actions, environments, expiry and budgets, including unknown actions.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Version allowed origins, actions, environments, expiry and budget; deny unknown actions"
     },
     {
@@ -6844,7 +6844,7 @@
           "dns_redirect_private_subresource_denial"
         ]
       },
-      "reviewReason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "reviewReason": "The gateway and reserved runner cover fixture admission only. Plan separate DNS rebinding, redirect, private-address and unapproved-subresource tests.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Test DNS rebinding, redirects, private addresses and unapproved subresources; zero forbidden connections"
     },
     {
@@ -6879,7 +6879,7 @@
           "redirect_frame_worker_denial"
         ]
       },
-      "reviewReason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "reviewReason": "The gateway and fixture grants provide read-only fixture controls. DNS, redirect, frame and worker denial require separate network-boundary checks.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: DNS/redirect/frame/service-worker controls; zero forbidden connections"
     },
     {
@@ -6914,7 +6914,7 @@
           "fresh_context_no_stored_credentials"
         ]
       },
-      "reviewReason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "reviewReason": "The reserved runner and phase service are candidates for fresh browser-context isolation. Verify tenant separation and absence of retained credentials.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Fresh context per tenant; no real customer accounts or stored credentials"
     },
     {
@@ -6949,7 +6949,7 @@
           "stop_on_401_403_429"
         ]
       },
-      "reviewReason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "reviewReason": "The batch budget and reserved runner are candidates for shared limits and cancellation. Verify per-host limits and stopping on 401, 403 and 429.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Per-host caps, cancellation, 401/403/429 stop; no bypass"
     },
     {
@@ -6985,7 +6985,7 @@
           "redaction_consent_retention_boundaries"
         ]
       },
-      "reviewReason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "reviewReason": "Privacy scrubbing and scoped capture provide redaction candidates, with selected tests in privacy-boundary. Consent and retention need separate coverage.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Redaction, no tracking consent, private evidence and retention tests"
     },
     {
@@ -7020,7 +7020,7 @@
           "kill_quarantine_and_reviewed_notification"
         ]
       },
-      "reviewReason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "reviewReason": "The store and delivery modules provide local stop and quarantine candidates. Owner notification requires an agreed channel and human review.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Kill switch, quarantine evidence, notify owner via agreed channel after human review"
     },
     {
@@ -7055,7 +7055,7 @@
           "twenty_orders_and_forbidden_effects"
         ]
       },
-      "reviewReason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "reviewReason": "The phase browser tests include synthetic orders. Review their assertions and add adversarial coverage for forbidden effects before accepting the benchmark.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: 20 orders and adversarial fixtures; zero forbidden effects"
     },
     {
@@ -7091,7 +7091,7 @@
           "privacy_tenant_ssrf_denial"
         ]
       },
-      "reviewReason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "reviewReason": "Privacy and scoped-evidence tests cover selected boundaries. Add adversarial network fixtures to establish SSRF denial alongside tenant isolation.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Schema validation, replay and failure-path test; no external side effects"
     },
     {
@@ -7126,7 +7126,7 @@
           "cancel_and_zero_paid_usage"
         ]
       },
-      "reviewReason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "reviewReason": "The batch budget and reserved runner cover request and byte limits. CPU, memory and elapsed-time caps still need explicit checks with cancellation and zero paid use.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Local CPU/memory/time caps, cancellation and no paid AI"
     },
     {
@@ -7162,7 +7162,7 @@
           "Domain proof plus authority declaration; mismatch and expired proof rejected"
         ]
       },
-      "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
+      "reviewReason": "Signed intake and consent provide candidate authority records. Check domain proof against the declaration, including mismatches and expiry.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Domain proof plus authority declaration; mismatch and expired proof rejected"
     },
     {
@@ -7198,7 +7198,7 @@
           "Exact origin/path/action/budget/expiry; signed version and revocation tests"
         ]
       },
-      "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
+      "reviewReason": "The intake modules and HTTP tests provide scoped revision candidates. Verify exact origin, path, actions, budget, expiry and signed revocation.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Exact origin/path/action/budget/expiry; signed version and revocation tests"
     },
     {
@@ -7233,7 +7233,7 @@
           "reject_buy_now_and_submit_decoys"
         ]
       },
-      "reviewReason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "reviewReason": "Fixture grants and the phase service provide action admission points. Check ambiguous controls and buy-now or submit decoys after scope is defined.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Unknown or ambiguous control blocked; buy-now and submit decoys rejected"
     },
     {
@@ -7269,7 +7269,7 @@
           "Unsupported shop blocked before charge; coverage preview reconciles 121 IDs"
         ]
       },
-      "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
+      "reviewReason": "Onboarding and fixture authorization provide preflight candidates. Verify unsupported shops are rejected before charge and reconcile all 121 coverage IDs.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Unsupported shop blocked before charge; coverage preview reconciles 121 IDs"
     },
     {
@@ -7305,7 +7305,7 @@
           "Changed scope invalidates queued jobs; payment not authorization"
         ]
       },
-      "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
+      "reviewReason": "Signed consent and intake revisions provide a starting point for invalidation. Verify changed scope rejects queued jobs and payment cannot authorize execution.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Changed scope invalidates queued jobs; payment not authorization"
     },
     {
@@ -7341,7 +7341,7 @@
           "Reject unsupported scope before payment; version price and deliverables; test 30/31 pages and 5/6 products"
         ]
       },
-      "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
+      "reviewReason": "The product contract and draft tests provide scope and quote validation candidates. Check versioned deliverables and the 30/31-page and 5/6-product boundaries.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Reject unsupported scope before payment; version price and deliverables; test 30/31 pages and 5/6 products"
     },
     {
@@ -7376,7 +7376,7 @@
           "Test mobile/desktop purchase flow, explicit exclusions, price/tax display and accessible form"
         ]
       },
-      "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
+      "reviewReason": "The intake page and HTTP tests provide a local form starting point. Verify mobile and desktop accessibility, exclusions and price/tax presentation before commercial approval.",
       "remaining": "No direct named test call was found in the inspected sources. AC2: Satisfy the original design acceptance: Test mobile/desktop purchase flow, explicit exclusions, price/tax display and accessible form"
     },
     {
@@ -7412,7 +7412,7 @@
           "Reject unverified domain authority, expired consent and out-of-scope origin"
         ]
       },
-      "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
+      "reviewReason": "The signed consent and intake tests provide authority rejection candidates. Check unverified domains, expired consent and out-of-scope origins.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Reject unverified domain authority, expired consent and out-of-scope origin"
     },
     {
@@ -7448,7 +7448,7 @@
           "Simulate blocked site, CAPTCHA, login wall and unsupported platform; no payment invitation"
         ]
       },
-      "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
+      "reviewReason": "Onboarding and fixture authorization cover candidate preflight gates. Simulate blocked sites, CAPTCHA, login walls and unsupported platforms without payment invitations.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Simulate blocked site, CAPTCHA, login wall and unsupported platform; no payment invitation"
     },
     {
@@ -7484,7 +7484,7 @@
           "Schema validation, replay and failure-path test; no external side effects"
         ]
       },
-      "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
+      "reviewReason": "The product contract and intake draft tests cover scope and quote candidates. Define exclusion, delivery and refund terms with commercial approval before use.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Schema validation, replay and failure-path test; no external side effects"
     },
     {
@@ -7520,7 +7520,7 @@
           "Operator review of measured output and documented blocked cases"
         ]
       },
-      "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
+      "reviewReason": "Draft quote logic and revision tests provide scope and price candidates. Record operator review and keep unapproved commercial terms disabled.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Operator review of measured output and documented blocked cases"
     },
     {
@@ -7555,7 +7555,7 @@
           "Positive fixture plus deliberately failing negative fixture; evidence recorded"
         ]
       },
-      "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
+      "reviewReason": "The order fixture and payment-plan tests provide state-transition candidates. Exercise cancellation and refund policy with positive and rejected fixtures.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Positive fixture plus deliberately failing negative fixture; evidence recorded"
     },
     {
@@ -7590,7 +7590,7 @@
           "Duplicate signed webhook creates one order; wrong amount/currency rejected; manual transfer reconciliation"
         ]
       },
-      "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
+      "reviewReason": "The order fixture and payment tests cover signed event replay locally. Verify amount and currency rejection; real payment and manual reconciliation remain unverified.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Duplicate signed webhook creates one order; wrong amount/currency rejected; manual transfer reconciliation"
     },
     {
@@ -7625,7 +7625,7 @@
           "Schema validation, replay and failure-path test; no external side effects"
         ]
       },
-      "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
+      "reviewReason": "The local payment fixture and recovery tests provide retry candidates. Verify the hosted-link and bank-transfer fallback contract without live payment.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Schema validation, replay and failure-path test; no external side effects"
     },
     {
@@ -7660,7 +7660,7 @@
           "Operator review of measured output and documented blocked cases"
         ]
       },
-      "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
+      "reviewReason": "The signed order fixture and replay tests provide idempotency candidates. Review measured duplicate, tampered and expired events with the operator.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Operator review of measured output and documented blocked cases"
     },
     {
@@ -7724,7 +7724,7 @@
           "Positive fixture plus deliberately failing negative fixture; evidence recorded"
         ]
       },
-      "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
+      "reviewReason": "Consent verification and intake HTTP tests provide identity-check candidates. Verify domain proof against authority declarations with a failing mismatch fixture.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Positive fixture plus deliberately failing negative fixture; evidence recorded"
     },
     {
@@ -7760,7 +7760,7 @@
           "Schema validation, replay and failure-path test; no external side effects"
         ]
       },
-      "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
+      "reviewReason": "Intake and consent modules provide scoped questionnaire candidates. Check staging and production permissions, revision replay and rejection without external effects.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Schema validation, replay and failure-path test; no external side effects"
     },
     {
@@ -7796,7 +7796,7 @@
           "Operator review of measured output and documented blocked cases"
         ]
       },
-      "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
+      "reviewReason": "Onboarding and fixture authorization provide local preflight candidates. Review measured output and blocked cases before any external onboarding.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Operator review of measured output and documented blocked cases"
     },
     {
@@ -7831,7 +7831,7 @@
           "Operator review of measured output and documented blocked cases"
         ]
       },
-      "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
+      "reviewReason": "Private-path and store modules provide candidate secret-reference boundaries. Review least privilege and expiry without exposing secret values.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Operator review of measured output and documented blocked cases"
     },
     {
@@ -7866,7 +7866,7 @@
           "Capture sanitized DOM, accessibility tree and layout; no secrets or unapproved mutations"
         ]
       },
-      "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
+      "reviewReason": "Phase discovery and the discovery graph provide snapshot candidates. Verify sanitized DOM, accessibility and layout with no secrets or unapproved mutations.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Capture sanitized DOM, accessibility tree and layout; no secrets or unapproved mutations"
     },
     {
@@ -7901,7 +7901,7 @@
           "Mixed and spoofed platform fixtures; unknown instead of forced classification"
         ]
       },
-      "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
+      "reviewReason": "Platform detection and phase discovery provide classification candidates. Test mixed and spoofed fixtures and preserve unknown classifications.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Mixed and spoofed platform fixtures; unknown instead of forced classification"
     },
     {
@@ -7936,7 +7936,7 @@
           "Greek Italian English French German labels, decimal separators, RTL fallback"
         ]
       },
-      "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
+      "reviewReason": "Localization and selector modules provide label candidates. Check Greek, Italian, English, French and German, decimal separators and RTL fallback.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Greek Italian English French German labels, decimal separators, RTL fallback"
     },
     {
@@ -7971,7 +7971,7 @@
           "Role candidates from labels, structured data and context; distinguish buy-now from add-to-cart"
         ]
       },
-      "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
+      "reviewReason": "Localization and selector inspection provide semantic-role candidates. Verify buy-now and add-to-cart stay distinct across labels and context.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Role candidates from labels, structured data and context; distinguish buy-now from add-to-cart"
     },
     {
@@ -8006,7 +8006,7 @@
           "Home/category/product/cart/checkout/error/login states; unknown for ambiguous pages"
         ]
       },
-      "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
+      "reviewReason": "Discovery planning and graph construction provide page-state candidates. Test each requested page type and abstain on ambiguous pages.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Home/category/product/cart/checkout/error/login states; unknown for ambiguous pages"
     },
     {
@@ -8041,7 +8041,7 @@
           "Link SKU/variant/offer observations with provenance; no guessed SKU"
         ]
       },
-      "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
+      "reviewReason": "Discovery graph nodes provide product-identity candidates. Bind SKU, variant and offer observations to provenance without guessing missing identifiers.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Link SKU/variant/offer observations with provenance; no guessed SKU"
     },
     {
@@ -8076,7 +8076,7 @@
           "Deduplicate state nodes; preserve edges, scope and evidence"
         ]
       },
-      "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
+      "reviewReason": "Discovery graph construction provides node and edge candidates. Verify deduplication retains scope, evidence and valid edges.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Deduplicate state nodes; preserve edges, scope and evidence"
     },
     {
@@ -8111,7 +8111,7 @@
           "Role/name, label, stable attributes, scoped CSS; no broad submit fallback"
         ]
       },
-      "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
+      "reviewReason": "Selector inspection provides locator candidates. Check roles, labels, stable attributes and scoped CSS while rejecting broad submit fallbacks.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Role/name, label, stable attributes, scoped CSS; no broad submit fallback"
     },
     {
@@ -8146,7 +8146,7 @@
           "Positive fixture plus deliberately failing negative fixture; evidence recorded"
         ]
       },
-      "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
+      "reviewReason": "Selector inspection and verification provide candidate locators. Test ambiguous targets and held-out confidence with an intentionally rejected fixture.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Positive fixture plus deliberately failing negative fixture; evidence recorded"
     },
     {
@@ -8181,7 +8181,7 @@
           "Uniqueness, visibility, enabled, hit-test and expected context; reject decoys"
         ]
       },
-      "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
+      "reviewReason": "Locator inspection and verification provide hit-test candidates. Check uniqueness, visibility, enabled state and expected context against decoys.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Uniqueness, visibility, enabled, hit-test and expected context; reject decoys"
     },
     {
@@ -8216,7 +8216,7 @@
           "Held-out store families; report precision and abstention separately"
         ]
       },
-      "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
+      "reviewReason": "Selector verification provides a calibration starting point. Hold out store families and report precision separately from abstention.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Held-out store families; report precision and abstention separately"
     },
     {
@@ -8251,7 +8251,7 @@
           "Approved rule provenance and version; contradictory or missing rules blocked"
         ]
       },
-      "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
+      "reviewReason": "The business oracle provides rule-validation candidates. Require approved provenance and version, and block missing or contradictory rules.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Approved rule provenance and version; contradictory or missing rules blocked"
     },
     {
@@ -8286,7 +8286,7 @@
           "Candidate public rules with source and date; never auto-approve"
         ]
       },
-      "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
+      "reviewReason": "The fixture business oracle provides candidate rule observations. Preserve source and date and require explicit merchant approval.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Candidate public rules with source and date; never auto-approve"
     },
     {
@@ -8321,7 +8321,7 @@
           "Group missing facts, one review screen, no selector questions"
         ]
       },
-      "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
+      "reviewReason": "The business oracle provides rule inputs for a questionnaire. Verify grouped missing facts and one review screen without selector questions.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Group missing facts, one review screen, no selector questions"
     },
     {
@@ -8356,7 +8356,7 @@
           "Schema validation, replay and failure-path test; no external side effects"
         ]
       },
-      "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
+      "reviewReason": "The business oracle provides candidate rule observations. Verify tax, shipping, coupons and rounding with replay and conflicting-input rejection.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Schema validation, replay and failure-path test; no external side effects"
     },
     {
@@ -8391,7 +8391,7 @@
           "Theme and cart drawer variations; hosted checkout blocked unless authorized"
         ]
       },
-      "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
+      "reviewReason": "Adapter capability bindings and discovery provide Shopify candidates. Test theme and cart-drawer variants and block unauthorized hosted checkout.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Theme and cart drawer variations; hosted checkout blocked unless authorized"
     },
     {
@@ -8426,7 +8426,7 @@
           "Contract tests for Shopify and WooCommerce; no hardcoded selectors shared across unrelated sites"
         ]
       },
-      "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
+      "reviewReason": "Adapter capability bindings and discovery provide contract candidates. Check Shopify and WooCommerce variations without sharing hardcoded selectors across unrelated sites.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Contract tests for Shopify and WooCommerce; no hardcoded selectors shared across unrelated sites"
     },
     {
@@ -8461,7 +8461,7 @@
           "Classic and block checkout variations; plugin conflicts and AJAX"
         ]
       },
-      "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
+      "reviewReason": "Adapter capability bindings and discovery provide WooCommerce candidates. Test classic and block checkout, plugin conflicts and AJAX variants.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Classic and block checkout variations; plugin conflicts and AJAX"
     },
     {
@@ -9200,7 +9200,7 @@
           "Generate sites.json/checkoutScope/pricing draft; schema and revision validation"
         ]
       },
-      "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
+      "reviewReason": "Developer handoff and exception review provide configuration candidates. Validate draft sites, checkout scope and pricing against the revision schema.",
       "remaining": "No direct named test call was found in the inspected sources. AC2: Satisfy the original design acceptance: Generate sites.json/checkoutScope/pricing draft; schema and revision validation"
     },
     {
@@ -9235,7 +9235,7 @@
           "Positive fixture plus deliberately failing negative fixture; evidence recorded"
         ]
       },
-      "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
+      "reviewReason": "The business oracle provides candidate versioned rule inputs. Check checkout and pricing projection against approved and deliberately invalid rules.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Positive fixture plus deliberately failing negative fixture; evidence recorded"
     },
     {
@@ -9270,7 +9270,7 @@
           "Offline checks before any network; production remains blocked"
         ]
       },
-      "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
+      "reviewReason": "Handoff and exception review provide preflight candidates. Verify offline checks precede network activity and production remains blocked.",
       "remaining": "No direct named test call was found in the inspected sources. AC2: Satisfy the original design acceptance: Offline checks before any network; production remains blocked"
     },
     {
@@ -9305,7 +9305,7 @@
           "Private candidate config, diff, approval, lock, rollback; never overwrite approved revision"
         ]
       },
-      "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
+      "reviewReason": "Handoff and exception review provide approval candidates. Verify private diffs, locking and rollback without overwriting an approved revision.",
       "remaining": "No direct named test call was found in the inspected sources. AC2: Satisfy the original design acceptance: Private candidate config, diff, approval, lock, rollback; never overwrite approved revision"
     },
     {
@@ -9341,7 +9341,7 @@
           "Generate existing sites.json/checkoutScope/pricing schema; invalid rule blocks dependent cases"
         ]
       },
-      "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
+      "reviewReason": "Onboarding and fixture authorization provide schema validation candidates. Verify the generated sites, checkout scope and pricing draft rejects invalid rules.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Generate existing sites.json/checkoutScope/pricing schema; invalid rule blocks dependent cases"
     },
     {
@@ -9376,7 +9376,7 @@
           "Group missing facts, ask minimal merchant question; no selector editing for routine cases"
         ]
       },
-      "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
+      "reviewReason": "The exception desk provides grouped missing-fact candidates. Verify minimal merchant questions without requiring routine selector edits.",
       "remaining": "No direct named test call was found in the inspected sources. AC2: Satisfy the original design acceptance: Group missing facts, ask minimal merchant question; no selector editing for routine cases"
     },
     {
@@ -9412,7 +9412,7 @@
           "Schema validation, replay and failure-path test; no external side effects"
         ]
       },
-      "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
+      "reviewReason": "Onboarding and fixture authorization provide exception-gate candidates. Verify unresolved selectors or missing permissions block dependent work without external effects.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Schema validation, replay and failure-path test; no external side effects"
     },
     {
@@ -9657,7 +9657,7 @@
           "Label 100 fixture snapshots per supported adapter; precision >=95%; unknown never silently mapped"
         ]
       },
-      "reviewReason": "Planned acceptance checks and reuse candidates require independent review.",
+      "reviewReason": "Adapter capability and discovery modules provide controlled qualification candidates. Label 100 snapshots per adapter and measure precision with unknown cases retained.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Label 100 fixture snapshots per supported adapter; precision >=95%; unknown never silently mapped"
     },
     {
@@ -10043,7 +10043,7 @@
           "escape_and_external_link_denial"
         ]
       },
-      "reviewReason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "reviewReason": "The privacy guard, report renderer and privacy tests provide security-review candidates. Verify escaping and rejection of secret-bearing external links in output.",
       "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Escape untrusted text; no active PDF content or external links with secrets"
     },
     {
