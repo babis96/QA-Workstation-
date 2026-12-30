@@ -1,0 +1,40 @@
+{
+  "task_id": "FIX-001-01",
+  "source_commit": "38c3ed260feaa16e148da48d42c512fb4db32c4f",
+  "artifacts": [
+    {
+      "path": "config/product-baseline.json",
+      "sha256": "823f9fd29b38bb4dd6bb092e733e9bd359c0ac78cd8f46bd5a4d6d9072280ce6"
+    },
+    {
+      "path": "lib/product_traceability.py",
+      "sha256": "44172692cf6a3e751e99452e03003e48a04cc44dce7183bca51e345d34506908"
+    },
+    {
+      "path": "scripts/audit-product-trace.py",
+      "sha256": "f8e6043ef4d849adabba41e0091cff65f97e1f6fe67c324006237fed285de337"
+    },
+    {
+      "path": "tests/python/test_product_traceability.py",
+      "sha256": "05d9a7621fc5c063ee97385e9f39a1badb3cffa4bc8d7975fcaab01d11adeb94"
+    }
+  ],
+  "runs": [
+    {
+      "name": "ProductTraceabilityTests.test_pinned_candidate_and_generated_file",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-001-01-1.txt",
+      "log_sha256": "df53a0c199aeb24a4c41d2cbb065b39a16d216f73f6b3664700c0d4457128b1e"
+    },
+    {
+      "name": "ProductTraceabilityTests.test_wrong_parent_and_tree_are_rejected",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-001-01-2.txt",
+      "log_sha256": "291c82f00d54d1499bdbbd36a258f077d87becba2fcdeb76bc09b426aa795464"
+    }
+  ]
+}

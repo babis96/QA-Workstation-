@@ -1,0 +1,36 @@
+$ python3 -m unittest -v tests.python.test_product_traceability.ProductTraceabilityTests.test_pinned_candidate_and_generated_file
+test_pinned_candidate_and_generated_file (tests.python.test_product_traceability.ProductTraceabilityTests.test_pinned_candidate_and_generated_file) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.114s
+
+OK
+
+Supplemental Git tree verification (source below):
+import json,subprocess
+from pathlib import Path
+def git(*a):return subprocess.check_output(['git',*a])
+m=json.loads(Path('config/integrated-git-manifest.json').read_text())
+c=m['candidate']
+assert git('show','-s','--format=%T %P',c['commit']).decode().split()==[c['tree'],c['parent']]
+assert git('log','-1','--format=%T',c['parent']).decode().strip()==c['parentTree']
+def tree(oid):
+ out={}
+ for row in git('ls-tree','-r','-z',oid).split(b'\0'):
+  if not row:continue
+  header,path=row.split(b'\t',1);mode,kind,sha=header.decode().split()
+  out[path.decode()]={'mode':mode,'oid':sha}
+ return out
+old,new=tree(c['parentTree']),tree(c['tree'])
+actual={p:(old.get(p),new.get(p)) for p in old.keys()|new.keys() if old.get(p)!=new.get(p)}
+expected={}
+for row in m['files']:
+ p=row['path'];assert p not in expected
+ def strip(v):return {k:v[k] for k in ('mode','oid')} if v else None
+ expected[p]=(strip(row['before']),strip(row['after']))
+assert actual==expected, 'Manifest Git object changes differ'
+print('PASS: candidate tree and parent match; all',len(actual),'changed paths and Git object IDs match manifest')
+print('Note: checks Git object IDs, not independent trust in manifest or its SHA-256 fields')
+
+PASS: candidate tree and parent match; all 32 changed paths and Git object IDs match manifest
+Note: checks Git object IDs, not independent trust in manifest or its SHA-256 fields
