@@ -1,0 +1,88 @@
+{
+  "task_id": "FIX-008-02",
+  "source_commit": "be97a747e21d8a02a612aa296b2428a4bc669d34",
+  "artifacts": [
+    {
+      "path": "tests/phase-eh-browser.test.mjs",
+      "sha256": "072bfcdba90bcfd0ba1d97ca70603c9ba3eeb4e4b01a51c71adf5a4089be7e1c"
+    },
+    {
+      "path": "lib/phase-eh-service.mjs",
+      "sha256": "6476f1a3e3d2d683bf2c401b779168b8f259828ca0681f11f6c356e44ce8538e"
+    },
+    {
+      "path": "fixtures/product-order-scenarios.mjs",
+      "sha256": "a75f786fc7c0fb77666a69d0407b0f0b83bd07e6670a5d51bb2526441f66a09d"
+    },
+    {
+      "path": "fixtures/phase-eh-shops.mjs",
+      "sha256": "aece86b8a7a9afd63eeddf1a0225b7031e200bab80c69c1e3afc0f9d7b42c66d"
+    },
+    {
+      "path": "tests/fixture-order-scenarios.test.mjs",
+      "sha256": "c7969fdfeeb9b389e1ec9cd692c9a7f403ca9f4d083de5114d7dc00b4597328d"
+    },
+    {
+      "path": "tests/helpers/order-receipt-check.mjs",
+      "sha256": "04f8a2e05c894c063a2c37783435bbee3466c144541adc27ad9e34615b24f207"
+    },
+    {
+      "path": "tests/helpers/printed-result-check.mjs",
+      "sha256": "4388f5594717b603de5ef2d660e498009227a31b3cb20ce381b725f39e7d5209"
+    },
+    {
+      "path": "scripts/independent_product_audit.py",
+      "sha256": "b494cec2157e3afce299dafac0f5b70deb24afabfd3be150f7be4be32e32436d"
+    }
+  ],
+  "runs": [
+    {
+      "name": "twenty_distinct_orders_with_receipts",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-008-02-1.txt",
+      "log_sha256": "99d0cde3d481cd88f156160ab2b6eb9238bfbd2c8a244f46dcaf82a8de52e305"
+    },
+    {
+      "name": "synthetic order catalog contains 20 distinct scoped scenarios",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-008-02-2.txt",
+      "log_sha256": "099a8f67d1478e0a39ed7459774c4812ce2c338c05d8eff25a6f48d627e3ff14"
+    },
+    {
+      "name": "20 distinct storefront scenarios reproduce their expected browser findings",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-008-02-3.txt",
+      "log_sha256": "eff27cbbbe15b7317e01d68f6108a87b7f6ac7ca9cda1d0819f548ba7fd89ed4"
+    },
+    {
+      "name": "H-07 private delivery publishes atomically and completes 20 synthetic orders",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-008-02-4.txt",
+      "log_sha256": "e8422232484f29cd057887828db9ce737f7221455cf17b86b1d2c22b11d65419"
+    },
+    {
+      "name": "INDEPENDENT_LOCAL_AUDIT",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-008-02-5.txt",
+      "log_sha256": "9c1275d048bf29919a7d0f2046ff856d8e90abce87ca38ed14363d97f1953a82"
+    },
+    {
+      "name": "ORDER_EVIDENCE",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-008-02-6.txt",
+      "log_sha256": "dcb480b05ad615986b2841ed848aa61249eeb9da8e7204b1f332f1e21524bfa1"
+    }
+  ]
+}

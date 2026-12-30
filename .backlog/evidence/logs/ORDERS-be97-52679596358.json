@@ -1,0 +1,1058 @@
+[
+  {
+    "actual": [
+      {
+        "engine": "chromium",
+        "findings": [],
+        "status": "expected"
+      },
+      {
+        "engine": "firefox",
+        "findings": [],
+        "status": "expected"
+      },
+      {
+        "engine": "webkit",
+        "findings": [],
+        "status": "expected"
+      }
+    ],
+    "expected": {
+      "findings": [],
+      "status": "expected"
+    },
+    "printed": {
+      "el": "8c1218d9c080e341d4c13818f4077a6c79ee6426f23e989a2cf157bc84df51f6",
+      "en": "9310d8ff036b773d638f02a6697ca401ba83a70149e3f1eb004f1e346abbe6e0"
+    },
+    "receipt": "6b51f03a47bf09b5ba4377da98cf24acbe0f96a0a6e7493a8a59285e91a6bff3",
+    "scenario": "product_healthy",
+    "scope": {
+      "orderId": "pilot_01",
+      "runId": "pilot_run_01",
+      "tenantId": "tenant_a"
+    },
+    "visual": {
+      "el": {
+        "embeddedCaptures": 0,
+        "pages": 9
+      },
+      "en": {
+        "embeddedCaptures": 0,
+        "pages": 9
+      }
+    }
+  },
+  {
+    "actual": [
+      {
+        "engine": "chromium",
+        "findings": [
+          "ui:totalMinor"
+        ],
+        "status": "unexpected"
+      },
+      {
+        "engine": "firefox",
+        "findings": [
+          "ui:totalMinor"
+        ],
+        "status": "unexpected"
+      },
+      {
+        "engine": "webkit",
+        "findings": [
+          "ui:totalMinor"
+        ],
+        "status": "unexpected"
+      }
+    ],
+    "expected": {
+      "findings": [
+        "ui:totalMinor"
+      ],
+      "status": "unexpected"
+    },
+    "printed": {
+      "el": "4c47e0591a55363c233bf6005fdc60a97c4dde41009435365551d038efc16892",
+      "en": "b5ac7ca87791dd6ba58fd696776e143f3623b52eb903bd6768c0f26997d8c1b5"
+    },
+    "receipt": "d1c3f3fffa6f9967b8aa24e82fdbd7b291038920604a9e544ef1b388bd689865",
+    "scenario": "cart_ui_total",
+    "scope": {
+      "orderId": "pilot_02",
+      "runId": "pilot_run_02",
+      "tenantId": "tenant_a"
+    },
+    "visual": {
+      "el": {
+        "embeddedCaptures": 3,
+        "pages": 12
+      },
+      "en": {
+        "embeddedCaptures": 3,
+        "pages": 12
+      }
+    }
+  },
+  {
+    "actual": [
+      {
+        "engine": "chromium",
+        "findings": [
+          "api:totalMinor"
+        ],
+        "status": "unexpected"
+      },
+      {
+        "engine": "firefox",
+        "findings": [
+          "api:totalMinor"
+        ],
+        "status": "unexpected"
+      },
+      {
+        "engine": "webkit",
+        "findings": [
+          "api:totalMinor"
+        ],
+        "status": "unexpected"
+      }
+    ],
+    "expected": {
+      "findings": [
+        "api:totalMinor"
+      ],
+      "status": "unexpected"
+    },
+    "printed": {
+      "el": "6b1c712d01d954a3247842cdc41664ec3af0cf1101db783a74a406a1740ea2cb",
+      "en": "dc715183fc5a364e375310b22d1943d5b571fb32b3dea1fefd152f886d87dffc"
+    },
+    "receipt": "6571547bd6c65e90a62faadf3068b2246121263d5f093f56352229badb75007b",
+    "scenario": "checkout_api_total",
+    "scope": {
+      "orderId": "pilot_03",
+      "runId": "pilot_run_03",
+      "tenantId": "tenant_a"
+    },
+    "visual": {
+      "el": {
+        "embeddedCaptures": 3,
+        "pages": 13
+      },
+      "en": {
+        "embeddedCaptures": 3,
+        "pages": 12
+      }
+    }
+  },
+  {
+    "actual": [
+      {
+        "engine": "chromium",
+        "findings": [
+          "ui:stock"
+        ],
+        "status": "unexpected"
+      },
+      {
+        "engine": "firefox",
+        "findings": [
+          "ui:stock"
+        ],
+        "status": "unexpected"
+      },
+      {
+        "engine": "webkit",
+        "findings": [
+          "ui:stock"
+        ],
+        "status": "unexpected"
+      }
+    ],
+    "expected": {
+      "findings": [
+        "ui:stock"
+      ],
+      "status": "unexpected"
+    },
+    "printed": {
+      "el": "723afaaf0745e994d0af4c608bcdfdd961f13cfb5b78f362161deb2b746f77f5",
+      "en": "db0751cad6c1a356f9d029124d2496ffc25f220777b8f4778682fc10d6c0e298"
+    },
+    "receipt": "09bcad6c3473be0e039b35923be0765a382e06f4d0010d9696cafbda53ffcc0a",
+    "scenario": "product_ui_stock",
+    "scope": {
+      "orderId": "pilot_04",
+      "runId": "pilot_run_04",
+      "tenantId": "tenant_a"
+    },
+    "visual": {
+      "el": {
+        "embeddedCaptures": 3,
+        "pages": 13
+      },
+      "en": {
+        "embeddedCaptures": 3,
+        "pages": 12
+      }
+    }
+  },
+  {
+    "actual": [
+      {
+        "engine": "chromium",
+        "findings": [
+          "api:stock"
+        ],
+        "status": "unexpected"
+      },
+      {
+        "engine": "firefox",
+        "findings": [
+          "api:stock"
+        ],
+        "status": "unexpected"
+      },
+      {
+        "engine": "webkit",
+        "findings": [
+          "api:stock"
+        ],
+        "status": "unexpected"
+      }
+    ],
+    "expected": {
+      "findings": [
+        "api:stock"
+      ],
+      "status": "unexpected"
+    },
+    "printed": {
+      "el": "761729f528d336770abd977646d2d24e472bf4c7a17172a4fc47d168064f755d",
+      "en": "11bfabc41507a2d49a213440884f852ee1ccd0992f68255328010e56e7b04e4a"
+    },
+    "receipt": "5b87dc7815bbe06ef4b817bb8ff2c7efee0a055c34cffa8689265b8ebc708c97",
+    "scenario": "category_api_stock",
+    "scope": {
+      "orderId": "pilot_05",
+      "runId": "pilot_run_05",
+      "tenantId": "tenant_a"
+    },
+    "visual": {
+      "el": {
+        "embeddedCaptures": 3,
+        "pages": 13
+      },
+      "en": {
+        "embeddedCaptures": 3,
+        "pages": 12
+      }
+    }
+  },
+  {
+    "actual": [
+      {
+        "engine": "chromium",
+        "findings": [
+          "ui:totalMinor",
+          "api:totalMinor"
+        ],
+        "status": "unexpected"
+      },
+      {
+        "engine": "firefox",
+        "findings": [
+          "ui:totalMinor",
+          "api:totalMinor"
+        ],
+        "status": "unexpected"
+      },
+      {
+        "engine": "webkit",
+        "findings": [
+          "ui:totalMinor",
+          "api:totalMinor"
+        ],
+        "status": "unexpected"
+      }
+    ],
+    "expected": {
+      "findings": [
+        "ui:totalMinor",
+        "api:totalMinor"
+      ],
+      "status": "unexpected"
+    },
+    "printed": {
+      "el": "d54617f94d6b76499329d7720bc0b9aa8f4beca81090432469de71aa8502fa76",
+      "en": "a27e66648d2067b8aa0560ca087765c5e9c76c76563e39a7b6a33776c0f70cc8"
+    },
+    "receipt": "a1c835208cb9ce5a7ce36284ef4f43c8273edc0ccfee76ad7f3b0c47700cfec8",
+    "scenario": "cart_both_totals",
+    "scope": {
+      "orderId": "pilot_06",
+      "runId": "pilot_run_06",
+      "tenantId": "tenant_a"
+    },
+    "visual": {
+      "el": {
+        "embeddedCaptures": 3,
+        "pages": 17
+      },
+      "en": {
+        "embeddedCaptures": 3,
+        "pages": 16
+      }
+    }
+  },
+  {
+    "actual": [
+      {
+        "engine": "chromium",
+        "findings": [
+          "ui:stock",
+          "api:stock"
+        ],
+        "status": "unexpected"
+      },
+      {
+        "engine": "firefox",
+        "findings": [
+          "ui:stock",
+          "api:stock"
+        ],
+        "status": "unexpected"
+      },
+      {
+        "engine": "webkit",
+        "findings": [
+          "ui:stock",
+          "api:stock"
+        ],
+        "status": "unexpected"
+      }
+    ],
+    "expected": {
+      "findings": [
+        "ui:stock",
+        "api:stock"
+      ],
+      "status": "unexpected"
+    },
+    "printed": {
+      "el": "d7ddd3f68b877bec8b48c87d2b33d5343039d57e3fd491a8f6106f028f8f1bc1",
+      "en": "d42b85cda713f7d84ebe59ee0841e141c9047ee21b3983c84f9cdb2290ac1bbf"
+    },
+    "receipt": "2f78ef81dcfedbbb4c29e7d7ce6fe679cf7f1c94de9b12ad1a9a559c5e4b14f8",
+    "scenario": "product_both_stock",
+    "scope": {
+      "orderId": "pilot_07",
+      "runId": "pilot_run_07",
+      "tenantId": "tenant_a"
+    },
+    "visual": {
+      "el": {
+        "embeddedCaptures": 3,
+        "pages": 17
+      },
+      "en": {
+        "embeddedCaptures": 3,
+        "pages": 16
+      }
+    }
+  },
+  {
+    "actual": [
+      {
+        "engine": "chromium",
+        "findings": [],
+        "status": "expected"
+      },
+      {
+        "engine": "firefox",
+        "findings": [],
+        "status": "expected"
+      },
+      {
+        "engine": "webkit",
+        "findings": [],
+        "status": "expected"
+      }
+    ],
+    "expected": {
+      "findings": [],
+      "status": "expected"
+    },
+    "printed": {
+      "el": "794ddf8bce753e0283742f7bfdac47b44f66176d4a113421279f168a26244cd5",
+      "en": "b4c25714650935156d31f6defb832d6f82c80bfaa93feddef686419470eee389"
+    },
+    "receipt": "d6ae3c7110cc79b4405d3f77b858b34376209dfb8966aa862d2a0fd7c0ecda34",
+    "scenario": "category_healthy",
+    "scope": {
+      "orderId": "pilot_08",
+      "runId": "pilot_run_08",
+      "tenantId": "tenant_a"
+    },
+    "visual": {
+      "el": {
+        "embeddedCaptures": 0,
+        "pages": 9
+      },
+      "en": {
+        "embeddedCaptures": 0,
+        "pages": 9
+      }
+    }
+  },
+  {
+    "actual": [
+      {
+        "engine": "chromium",
+        "findings": [
+          "ui:totalMinor",
+          "ui:stock"
+        ],
+        "status": "unexpected"
+      },
+      {
+        "engine": "firefox",
+        "findings": [
+          "ui:totalMinor",
+          "ui:stock"
+        ],
+        "status": "unexpected"
+      },
+      {
+        "engine": "webkit",
+        "findings": [
+          "ui:totalMinor",
+          "ui:stock"
+        ],
+        "status": "unexpected"
+      }
+    ],
+    "expected": {
+      "findings": [
+        "ui:totalMinor",
+        "ui:stock"
+      ],
+      "status": "unexpected"
+    },
+    "printed": {
+      "el": "424e74043772a827839b0778c015677265e870e101a1d7e74486bcd1e7e190b1",
+      "en": "cc034f4adabe0cb2fdf11fdf68718cbaa98b954108c7fc2d7cfa74cdfd91d88b"
+    },
+    "receipt": "321ff5336d859a1f306498a9a798a86dc28ceb369baf7b54ea684188f18a87f3",
+    "scenario": "checkout_ui_values",
+    "scope": {
+      "orderId": "pilot_09",
+      "runId": "pilot_run_09",
+      "tenantId": "tenant_a"
+    },
+    "visual": {
+      "el": {
+        "embeddedCaptures": 3,
+        "pages": 17
+      },
+      "en": {
+        "embeddedCaptures": 3,
+        "pages": 15
+      }
+    }
+  },
+  {
+    "actual": [
+      {
+        "engine": "chromium",
+        "findings": [
+          "api:totalMinor",
+          "api:stock"
+        ],
+        "status": "unexpected"
+      },
+      {
+        "engine": "firefox",
+        "findings": [
+          "api:totalMinor",
+          "api:stock"
+        ],
+        "status": "unexpected"
+      },
+      {
+        "engine": "webkit",
+        "findings": [
+          "api:totalMinor",
+          "api:stock"
+        ],
+        "status": "unexpected"
+      }
+    ],
+    "expected": {
+      "findings": [
+        "api:totalMinor",
+        "api:stock"
+      ],
+      "status": "unexpected"
+    },
+    "printed": {
+      "el": "4f819560eaa1b0d6f1494afd3a16b398d61c5696a9337e077e0d09f7119aa5ca",
+      "en": "44e11cdb199fbf45bf146d734d10741b249a28d29b2fea70bdc9b3481bf4797f"
+    },
+    "receipt": "a747a147987f1caf7a4d64e969af222d47264ef39c9fbf7733ed6719d48d7748",
+    "scenario": "cart_api_values",
+    "scope": {
+      "orderId": "pilot_10",
+      "runId": "pilot_run_10",
+      "tenantId": "tenant_a"
+    },
+    "visual": {
+      "el": {
+        "embeddedCaptures": 3,
+        "pages": 16
+      },
+      "en": {
+        "embeddedCaptures": 3,
+        "pages": 15
+      }
+    }
+  },
+  {
+    "actual": [
+      {
+        "engine": "chromium",
+        "findings": [
+          "ui:totalMinor",
+          "api:stock"
+        ],
+        "status": "unexpected"
+      },
+      {
+        "engine": "firefox",
+        "findings": [
+          "ui:totalMinor",
+          "api:stock"
+        ],
+        "status": "unexpected"
+      },
+      {
+        "engine": "webkit",
+        "findings": [
+          "ui:totalMinor",
+          "api:stock"
+        ],
+        "status": "unexpected"
+      }
+    ],
+    "expected": {
+      "findings": [
+        "ui:totalMinor",
+        "api:stock"
+      ],
+      "status": "unexpected"
+    },
+    "printed": {
+      "el": "d51dea19f47b484dab13c6a638009c85eefaf3cd6082ad2e798dc755a3c3bc3c",
+      "en": "cd9c55bec52478994b58e0e1b590275c7a22157b20cacf7aab658a5cf0a10c40"
+    },
+    "receipt": "50d6f44e1a38b9cbda926dff17dd972c2d61681c52dd45335c9385a06661d9c8",
+    "scenario": "product_split_values",
+    "scope": {
+      "orderId": "pilot_11",
+      "runId": "pilot_run_11",
+      "tenantId": "tenant_a"
+    },
+    "visual": {
+      "el": {
+        "embeddedCaptures": 3,
+        "pages": 17
+      },
+      "en": {
+        "embeddedCaptures": 3,
+        "pages": 16
+      }
+    }
+  },
+  {
+    "actual": [
+      {
+        "engine": "chromium",
+        "findings": [
+          "ui:stock",
+          "api:totalMinor"
+        ],
+        "status": "unexpected"
+      },
+      {
+        "engine": "firefox",
+        "findings": [
+          "ui:stock",
+          "api:totalMinor"
+        ],
+        "status": "unexpected"
+      },
+      {
+        "engine": "webkit",
+        "findings": [
+          "ui:stock",
+          "api:totalMinor"
+        ],
+        "status": "unexpected"
+      }
+    ],
+    "expected": {
+      "findings": [
+        "api:totalMinor",
+        "ui:stock"
+      ],
+      "status": "unexpected"
+    },
+    "printed": {
+      "el": "bf8afded5f6de2bc911c3ddde3b3f281fde339e1a3bfe05b29987ccb49782ac1",
+      "en": "9966381a072d948dbfac6cd78c7531598dea6bc617f814849ea489ef9b6056a6"
+    },
+    "receipt": "7452816472eda71dbb4b98bdab76456b4c6dbff0ea9e18bfdb3399d10ffda356",
+    "scenario": "category_split_values",
+    "scope": {
+      "orderId": "pilot_12",
+      "runId": "pilot_run_12",
+      "tenantId": "tenant_a"
+    },
+    "visual": {
+      "el": {
+        "embeddedCaptures": 3,
+        "pages": 17
+      },
+      "en": {
+        "embeddedCaptures": 3,
+        "pages": 16
+      }
+    }
+  },
+  {
+    "actual": [
+      {
+        "engine": "chromium",
+        "findings": [],
+        "status": "expected"
+      },
+      {
+        "engine": "firefox",
+        "findings": [],
+        "status": "expected"
+      },
+      {
+        "engine": "webkit",
+        "findings": [],
+        "status": "expected"
+      }
+    ],
+    "expected": {
+      "findings": [],
+      "status": "expected"
+    },
+    "printed": {
+      "el": "d6a0aa5f33364c07d08adf45e94547fa5cac3841edbe4cc87ca43439191b5a41",
+      "en": "cfd94151ce9b2e9f4174f7958c1d8445af2b39ba6292eddc8471c816e30120c6"
+    },
+    "receipt": "7d6a61571f21eda18b8cafc8156e2038280cc6947d4bb26ebecda72216c17d02",
+    "scenario": "checkout_healthy",
+    "scope": {
+      "orderId": "pilot_13",
+      "runId": "pilot_run_13",
+      "tenantId": "tenant_a"
+    },
+    "visual": {
+      "el": {
+        "embeddedCaptures": 0,
+        "pages": 9
+      },
+      "en": {
+        "embeddedCaptures": 0,
+        "pages": 9
+      }
+    }
+  },
+  {
+    "actual": [
+      {
+        "engine": "chromium",
+        "findings": [
+          "ui:totalMinor"
+        ],
+        "status": "unexpected"
+      },
+      {
+        "engine": "firefox",
+        "findings": [
+          "ui:totalMinor"
+        ],
+        "status": "unexpected"
+      },
+      {
+        "engine": "webkit",
+        "findings": [
+          "ui:totalMinor"
+        ],
+        "status": "unexpected"
+      }
+    ],
+    "expected": {
+      "findings": [
+        "ui:totalMinor"
+      ],
+      "status": "unexpected"
+    },
+    "printed": {
+      "el": "0c2510a46741150f94d80d4be39d2c4fca46d2328f6e2f17afefe066328c54c1",
+      "en": "ebdcbc279a9de9cb0c7bc8ae3a40c9aa25d892b1f5dcfea2ddbcf9272fa5e43a"
+    },
+    "receipt": "10a9d4b97563847214b446ca5f5eb4951a0a5fc44fed5c8dc63571b7b8705590",
+    "scenario": "product_theme_total",
+    "scope": {
+      "orderId": "pilot_14",
+      "runId": "pilot_run_14",
+      "tenantId": "tenant_a"
+    },
+    "visual": {
+      "el": {
+        "embeddedCaptures": 3,
+        "pages": 13
+      },
+      "en": {
+        "embeddedCaptures": 3,
+        "pages": 12
+      }
+    }
+  },
+  {
+    "actual": [
+      {
+        "engine": "chromium",
+        "findings": [
+          "api:stock"
+        ],
+        "status": "unexpected"
+      },
+      {
+        "engine": "firefox",
+        "findings": [
+          "api:stock"
+        ],
+        "status": "unexpected"
+      },
+      {
+        "engine": "webkit",
+        "findings": [
+          "api:stock"
+        ],
+        "status": "unexpected"
+      }
+    ],
+    "expected": {
+      "findings": [
+        "api:stock"
+      ],
+      "status": "unexpected"
+    },
+    "printed": {
+      "el": "ca244f7146cc302629d43e36f6721e52e6b8a47405ed88a9d791a5a9a024d8c7",
+      "en": "c22eed60e6539a2fa271a995f61a31f2e964d6a46af40bf1001028be142df937"
+    },
+    "receipt": "a9543ef1d6043b3696ba02e3d1062a82e287cb64b240d6d528efec7c02ca2913",
+    "scenario": "cart_theme_stock",
+    "scope": {
+      "orderId": "pilot_15",
+      "runId": "pilot_run_15",
+      "tenantId": "tenant_a"
+    },
+    "visual": {
+      "el": {
+        "embeddedCaptures": 3,
+        "pages": 13
+      },
+      "en": {
+        "embeddedCaptures": 3,
+        "pages": 12
+      }
+    }
+  },
+  {
+    "actual": [
+      {
+        "engine": "chromium",
+        "findings": [
+          "ui:totalMinor",
+          "ui:stock",
+          "api:totalMinor"
+        ],
+        "status": "unexpected"
+      },
+      {
+        "engine": "firefox",
+        "findings": [
+          "ui:totalMinor",
+          "ui:stock",
+          "api:totalMinor"
+        ],
+        "status": "unexpected"
+      },
+      {
+        "engine": "webkit",
+        "findings": [
+          "ui:totalMinor",
+          "ui:stock",
+          "api:totalMinor"
+        ],
+        "status": "unexpected"
+      }
+    ],
+    "expected": {
+      "findings": [
+        "ui:totalMinor",
+        "api:totalMinor",
+        "ui:stock"
+      ],
+      "status": "unexpected"
+    },
+    "printed": {
+      "el": "bb8acd2184817f0dcd5d9505254812efb20a3aa8b04227d8b2007fe52589a99c",
+      "en": "eea895f4db7443670fcb0f9a34b69ec5d3014455ecd1ef41e2649ba58b445746"
+    },
+    "receipt": "427b37ea36be90dee9dd313885cae45ff08fad408fe0565b9307a1ce6cd72032",
+    "scenario": "checkout_mixed_total",
+    "scope": {
+      "orderId": "pilot_16",
+      "runId": "pilot_run_16",
+      "tenantId": "tenant_a"
+    },
+    "visual": {
+      "el": {
+        "embeddedCaptures": 3,
+        "pages": 20
+      },
+      "en": {
+        "embeddedCaptures": 3,
+        "pages": 20
+      }
+    }
+  },
+  {
+    "actual": [
+      {
+        "engine": "chromium",
+        "findings": [
+          "ui:stock",
+          "api:totalMinor",
+          "api:stock"
+        ],
+        "status": "unexpected"
+      },
+      {
+        "engine": "firefox",
+        "findings": [
+          "ui:stock",
+          "api:totalMinor",
+          "api:stock"
+        ],
+        "status": "unexpected"
+      },
+      {
+        "engine": "webkit",
+        "findings": [
+          "ui:stock",
+          "api:totalMinor",
+          "api:stock"
+        ],
+        "status": "unexpected"
+      }
+    ],
+    "expected": {
+      "findings": [
+        "ui:stock",
+        "api:stock",
+        "api:totalMinor"
+      ],
+      "status": "unexpected"
+    },
+    "printed": {
+      "el": "8bef17f79b230df3ea59c0bf8d73de35d2275d67471b8a8d6195cfb58b219f74",
+      "en": "d4e92f571980bb1e883b332f7e157d4199b80246fece6993b976c97e74a52762"
+    },
+    "receipt": "9bc16b507c507f033e5889dc2d301ec846e891681b227c113fcc178bf23dfe67",
+    "scenario": "category_mixed_stock",
+    "scope": {
+      "orderId": "pilot_17",
+      "runId": "pilot_run_17",
+      "tenantId": "tenant_a"
+    },
+    "visual": {
+      "el": {
+        "embeddedCaptures": 3,
+        "pages": 20
+      },
+      "en": {
+        "embeddedCaptures": 3,
+        "pages": 20
+      }
+    }
+  },
+  {
+    "actual": [
+      {
+        "engine": "chromium",
+        "findings": [],
+        "status": "expected"
+      },
+      {
+        "engine": "firefox",
+        "findings": [],
+        "status": "expected"
+      },
+      {
+        "engine": "webkit",
+        "findings": [],
+        "status": "expected"
+      }
+    ],
+    "expected": {
+      "findings": [],
+      "status": "expected"
+    },
+    "printed": {
+      "el": "d2181c84dd195a157fce6749e2dfdfd9ea2eeb163b8f65e9f76838f5c82e0deb",
+      "en": "2c70f548b00157b9fe20e3cc045079535cfcde2724b1a5a02629ec3c2fd2d5ae"
+    },
+    "receipt": "5b7d5bdf1c4c0d6c1bcd4a7312d3cfc3d73eb2fda821101cfc1bbc92806e2025",
+    "scenario": "cart_healthy",
+    "scope": {
+      "orderId": "pilot_18",
+      "runId": "pilot_run_18",
+      "tenantId": "tenant_a"
+    },
+    "visual": {
+      "el": {
+        "embeddedCaptures": 0,
+        "pages": 9
+      },
+      "en": {
+        "embeddedCaptures": 0,
+        "pages": 9
+      }
+    }
+  },
+  {
+    "actual": [
+      {
+        "engine": "chromium",
+        "findings": [
+          "ui:totalMinor",
+          "api:totalMinor"
+        ],
+        "status": "unexpected"
+      },
+      {
+        "engine": "firefox",
+        "findings": [
+          "ui:totalMinor",
+          "api:totalMinor"
+        ],
+        "status": "unexpected"
+      },
+      {
+        "engine": "webkit",
+        "findings": [
+          "ui:totalMinor",
+          "api:totalMinor"
+        ],
+        "status": "unexpected"
+      }
+    ],
+    "expected": {
+      "findings": [
+        "ui:totalMinor",
+        "api:totalMinor"
+      ],
+      "status": "unexpected"
+    },
+    "printed": {
+      "el": "5a8a8504e2f097e59d73c8ea95171085a54571c291eada43733a6f61b1bc957e",
+      "en": "6a35098c6a79e7d62a4612cbbf527f579b4a02939cc1f12982e4866a790e5a99"
+    },
+    "receipt": "f0c17ed101a211be665eda6eb724af2ab46263645e972949f29b49d7ce33abed",
+    "scenario": "checkout_distinct_totals",
+    "scope": {
+      "orderId": "pilot_19",
+      "runId": "pilot_run_19",
+      "tenantId": "tenant_a"
+    },
+    "visual": {
+      "el": {
+        "embeddedCaptures": 3,
+        "pages": 17
+      },
+      "en": {
+        "embeddedCaptures": 3,
+        "pages": 16
+      }
+    }
+  },
+  {
+    "actual": [
+      {
+        "engine": "chromium",
+        "findings": [
+          "ui:stock",
+          "api:stock"
+        ],
+        "status": "unexpected"
+      },
+      {
+        "engine": "firefox",
+        "findings": [
+          "ui:stock",
+          "api:stock"
+        ],
+        "status": "unexpected"
+      },
+      {
+        "engine": "webkit",
+        "findings": [
+          "ui:stock",
+          "api:stock"
+        ],
+        "status": "unexpected"
+      }
+    ],
+    "expected": {
+      "findings": [
+        "ui:stock",
+        "api:stock"
+      ],
+      "status": "unexpected"
+    },
+    "printed": {
+      "el": "2b1d320fbee446ad259d31addc2da06d1fd1566aea9963eeff1295e536383c18",
+      "en": "c16825fbf85af6f417fb832fb7a5e47b17d4e618fa1873417dbd20c8596813c9"
+    },
+    "receipt": "c6285f485ad812941fd0a2bdcfbcee73c3ea64d1a20bb3e8ce7d23262c04ae7e",
+    "scenario": "product_distinct_stock",
+    "scope": {
+      "orderId": "pilot_20",
+      "runId": "pilot_run_20",
+      "tenantId": "tenant_a"
+    },
+    "visual": {
+      "el": {
+        "embeddedCaptures": 3,
+        "pages": 17
+      },
+      "en": {
+        "embeddedCaptures": 3,
+        "pages": 16
+      }
+    }
+  }
+]
