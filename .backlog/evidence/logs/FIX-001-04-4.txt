@@ -1,11 +1,6 @@
-Check: source paths reject traversal and missing artifacts
-Command: ['node', '--test', '--test-name-pattern=^source\\ paths\\ reject\\ traversal\\ and\\ missing\\ artifacts$', 'tests/implementation-trace.test.mjs']
-✔ source paths reject traversal and missing artifacts (15.030271ms)
-ℹ tests 1
-ℹ suites 0
-ℹ pass 1
-ℹ fail 0
-ℹ cancelled 0
-ℹ skipped 0
-ℹ todo 0
-ℹ duration_ms 302.780819
+Successful CI: https://github.com/babis96/QA-Workstation-/actions/runs/52694432085
+Source commit: 1bc291f02517297a1004b5dc02383ce7320a0790
+Executed node --test tests/implementation-trace.test.mjs
+PASS source paths reject traversal and missing artifacts
+IMPLEMENTATION_TRACE_CHECK {"requirements":200,"blocked":31,"withStaticCallerAndTest":159,"independentlyVerified":0}
+The inventory records static candidates and unresolved reasons. It does not certify the 200 requirements.

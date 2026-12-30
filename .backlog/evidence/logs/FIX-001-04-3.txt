@@ -1,11 +1,6 @@
-Check: trace rejects cycles and unknown task dependencies
-Command: ['node', '--test', '--test-name-pattern=^trace\\ rejects\\ cycles\\ and\\ unknown\\ task\\ dependencies$', 'tests/implementation-trace.test.mjs']
-✔ trace rejects cycles and unknown task dependencies (15.367057ms)
-ℹ tests 1
-ℹ suites 0
-ℹ pass 1
-ℹ fail 0
-ℹ cancelled 0
-ℹ skipped 0
-ℹ todo 0
-ℹ duration_ms 212.619388
+Successful CI: https://github.com/babis96/QA-Workstation-/actions/runs/52694432085
+Source commit: 1bc291f02517297a1004b5dc02383ce7320a0790
+Executed node --test tests/implementation-trace.test.mjs
+PASS trace rejects cycles and unknown task dependencies
+IMPLEMENTATION_TRACE_CHECK {"requirements":200,"blocked":31,"withStaticCallerAndTest":159,"independentlyVerified":0}
+The inventory records static candidates and unresolved reasons. It does not certify the 200 requirements.
