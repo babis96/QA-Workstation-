@@ -1,0 +1,60 @@
+{
+  "task_id": "FIX-004-07",
+  "source_commit": "be97a747e21d8a02a612aa296b2428a4bc669d34",
+  "artifacts": [
+    {
+      "path": "lib/ecja-batches.mjs",
+      "sha256": "f49984bcd01927835fec26e95be29b36b40a018c07d35e731b2e40ba3070ef43"
+    },
+    {
+      "path": "lib/fixture-batch-budget.mjs",
+      "sha256": "bf7aa4768e23c8e6f7c3796377153bb8f3bb58e3c6bbabc851519da42220e184"
+    },
+    {
+      "path": "tests/ecja-batches.test.mjs",
+      "sha256": "af3f86cf14555d327c0933086839465719a6f78e979e2435df80a35f2a69be26"
+    },
+    {
+      "path": "tests/shared-browser-budget.test.mjs",
+      "sha256": "f7220705e37ea3bee8c823456ba05d6567c43dff27f379e709ef0e763df9b2cf"
+    },
+    {
+      "path": "tests/ecja-t013.test.mjs",
+      "sha256": "2b23604be16b9761fbd923ecde9e83d571e47b01ce115d3e06e8224020fa7818"
+    }
+  ],
+  "runs": [
+    {
+      "name": "batches preserve all IDs at 10, 11 and 121 and reject duplicates",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-004-07-1.txt",
+      "log_sha256": "0afc907abde5d73b479275b53a051e6354ac4930e1da71455f8efc26b3d1ef2d"
+    },
+    {
+      "name": "batch budget is scoped and shared by guarded browser contexts",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-004-07-2.txt",
+      "log_sha256": "67ad7711d26a057f3302c6c65fb8faa5346dfe2c0d90c8f56741ee3179eaaae0"
+    },
+    {
+      "name": "request and byte budgets are shared across browser contexts",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-004-07-3.txt",
+      "log_sha256": "ea0d422e77ebdc3b491c755b03bcafa334e30cabe2bf87c216993288672d9dbb"
+    },
+    {
+      "name": "T013 verifies title and EUR24, reports missing price and denies unapproved access",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-004-07-4.txt",
+      "log_sha256": "87c765884da548360b089a6da7ad390ef9e058aa4e93989fac267d962e2179a9"
+    }
+  ]
+}

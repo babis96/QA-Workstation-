@@ -1,0 +1,104 @@
+{
+  "task_id": "FIX-006-03",
+  "source_commit": "be97a747e21d8a02a612aa296b2428a4bc669d34",
+  "artifacts": [
+    {
+      "path": "lib/fixture-outcomes.mjs",
+      "sha256": "3c4c8db3b5ab75407598284bd1c056f43ed4146b3147f4210fe20cf3c5b7c23a"
+    },
+    {
+      "path": "lib/phase-eh-service.mjs",
+      "sha256": "6476f1a3e3d2d683bf2c401b779168b8f259828ca0681f11f6c356e44ce8538e"
+    },
+    {
+      "path": "tests/fixture-outcomes.test.mjs",
+      "sha256": "1b356be28ffff65dd6b535dc4d8bb2963fdf26e43e8a572c7831a3b2f45241de"
+    },
+    {
+      "path": "tests/fixture-retest-chromium.test.mjs",
+      "sha256": "3259b6915c2ab13c4ccc3d1747c0e7f4ed1ec19ab75fd1bb631db6e06e727071"
+    },
+    {
+      "path": "lib/qbe-evidence-provenance.cjs",
+      "sha256": "c2c980e292b459f194a94a8d33cd4e8f4a082c7c87c6d4681658b64ea46632e2"
+    },
+    {
+      "path": "tests/qbe-evidence-provenance.test.cjs",
+      "sha256": "9afbd9bc5857fbde0cccc27b8530e687243461509d302a4d2ddf979306595d94"
+    },
+    {
+      "path": "lib/legacy-failure-cause.cjs",
+      "sha256": "f71d88ac1f7978ee63eacc029ce7f33c8bfd686c76dbee41636a469777c1428d"
+    },
+    {
+      "path": "lib/legacy-result-model.cjs",
+      "sha256": "0abf903a2d27d89e3f4805ab4287c26618ef85a5d0fb1ef1ba33e977953adb8b"
+    },
+    {
+      "path": "dashboard.mjs",
+      "sha256": "9d6b739e5c74b5dedd8435a989b81a42a827e9771fbc6fd5e73554edf77e421f"
+    },
+    {
+      "path": "dashboard/report-intelligence.mjs",
+      "sha256": "050dd2725f0f1cfe104003c8f9431ec5600b4f3a4aeac8098b788ad913630a06"
+    },
+    {
+      "path": "dashboard/premium-report.mjs",
+      "sha256": "7fdcee55511716c3c20105c5cf39d44c47a87117ca473bdaf785b7c6224a466e"
+    },
+    {
+      "path": "dashboard.template.html",
+      "sha256": "9bf92b88e787f4161757ae97cf2f5ce51e4aa2c9ff7bf0b0d793e1c298eabda2"
+    },
+    {
+      "path": "tests/qa-result-model.test.cjs",
+      "sha256": "d18a84a7ea0bd0bd2f02c932f5101a854a6c22516336f31b97fca434725f08ad"
+    },
+    {
+      "path": "tests/result-model-rendering.test.mjs",
+      "sha256": "3d5a5377276cdee50ac0c250d9f46fa9a5a9071cb0e3200f47e3a01c31753d30"
+    }
+  ],
+  "runs": [
+    {
+      "name": "observed financial and business causes retain their source and confidence",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-006-03-1.txt",
+      "log_sha256": "e70a8efad09e5193174370a25d583151dd0a5ea5addfea63d20334e64412c9e6"
+    },
+    {
+      "name": "failure classification preserves capture selector and invalid rule causes",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-006-03-2.txt",
+      "log_sha256": "e0d258baaeb3e6da50fb1419343c29ec14bf9d2d7bde6d0546a6b9659ddee081"
+    },
+    {
+      "name": "fixture retest compares actual Chromium observations and leaves missing engines unverified",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-006-03-3.txt",
+      "log_sha256": "05733d50cbad68cda25fdcded37144f005f710c9530b9c672d317b0f0ab274aa"
+    },
+    {
+      "name": "legacy retries and manual findings keep their actual scope",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-006-03-4.txt",
+      "log_sha256": "4f79dc19cf79c6c9f3b15bafd60367b3f4970642e2e98a1579afd19cba74bab7"
+    },
+    {
+      "name": "legacy dashboard and bilingual PDF retain the same result model and manual scope",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-006-03-5.txt",
+      "log_sha256": "2e0288cdf9970f8027856661e25f771649004a64424e81942033007206a5d7f1"
+    }
+  ]
+}

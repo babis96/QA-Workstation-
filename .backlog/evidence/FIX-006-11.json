@@ -1,0 +1,128 @@
+{
+  "task_id": "FIX-006-11",
+  "source_commit": "be97a747e21d8a02a612aa296b2428a4bc669d34",
+  "artifacts": [
+    {
+      "path": "lib/phase-eh-service.mjs",
+      "sha256": "6476f1a3e3d2d683bf2c401b779168b8f259828ca0681f11f6c356e44ce8538e"
+    },
+    {
+      "path": "lib/competitive-retest.mjs",
+      "sha256": "8a1e485f7d13160596c1e6dd6c19c5c703827839e58182befb1fb197715dffc9"
+    },
+    {
+      "path": "tests/fixture-retest-findings.test.mjs",
+      "sha256": "4d8d64eb2e5fe31feaeeec548101acc7adf0c50f2cd01e5c3793afaf37780681"
+    },
+    {
+      "path": "tests/phase-eh-browser.test.mjs",
+      "sha256": "072bfcdba90bcfd0ba1d97ca70603c9ba3eeb4e4b01a51c71adf5a4089be7e1c"
+    },
+    {
+      "path": "tests/fixture-retest-chromium.test.mjs",
+      "sha256": "3259b6915c2ab13c4ccc3d1747c0e7f4ed1ec19ab75fd1bb631db6e06e727071"
+    },
+    {
+      "path": "lib/qbe-retest-jobs.cjs",
+      "sha256": "dc747421d5b2a315a6363bbd2997abfbad66bd48a0e8fb94885752088a9d4a56"
+    },
+    {
+      "path": "lib/qbe-store.cjs",
+      "sha256": "4a6fa7be5051f64fa371fed1af1b9ef3e0a2dbc87087439e4bde4472bcd9f32f"
+    },
+    {
+      "path": "tests/fixture-retest-recovery.test.mjs",
+      "sha256": "2f89f7e1098694c74969f49f20d8119c1ef4988074bab35469af2fe4b7a7acc9"
+    }
+  ],
+  "runs": [
+    {
+      "name": "retest classifies each resolved open and new finding in the same case",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-006-11-1.txt",
+      "log_sha256": "42b1ae9236143528b58d799842cd8cba9b4c2652adf394ec61b89ac9146de67c"
+    },
+    {
+      "name": "retest marks unchanged missing or unrelated versions and observations unverified",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-006-11-2.txt",
+      "log_sha256": "8de798b7001a6f3959102282d134c602e9f815746c87c4085fae649f417678ed"
+    },
+    {
+      "name": "retest refuses duplicate or uncertain findings and detects malformed rows",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-006-11-3.txt",
+      "log_sha256": "53c18f52898f57d3d8a0ea7fe094c81cc97f7a1264f461820ccaa28e52c80442"
+    },
+    {
+      "name": "fixture store version is part of the approval digest before traffic",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-006-11-4.txt",
+      "log_sha256": "694875d8046f755a0960b20586d9cbfa5e2d8269a3c4d9c3a3bce3ebdac38712"
+    },
+    {
+      "name": "staging rejects an unbound fixture version before creating a package",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-006-11-5.txt",
+      "log_sha256": "6cbd71267ba4d1e22506483afe3f8eb38d18988dae5976bc9617a4b518073bc0"
+    },
+    {
+      "name": "incomparable retest does not consume the one available claim",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-006-11-6.txt",
+      "log_sha256": "a4f51c6df3f0e2119507b359717f1404e5d860f1a61df693af0cb42a3f135a15"
+    },
+    {
+      "name": "fixture retest compares actual Chromium observations and leaves missing engines unverified",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-006-11-7.txt",
+      "log_sha256": "05733d50cbad68cda25fdcded37144f005f710c9530b9c672d317b0f0ab274aa"
+    },
+    {
+      "name": "H-08 one scoped retest checks fixes after approved delivery",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-006-11-8.txt",
+      "log_sha256": "f9d13a7ed839a31cc3baae961344f8e8073551579f5e187f75de4e011ab7a882"
+    },
+    {
+      "name": "a killed worker after claim resumes once and replays the stored comparison",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-006-11-9.txt",
+      "log_sha256": "4735757c763be52f67a842df4652b2aad38f4f3a744ffbdaaa0f332bb4115a90"
+    },
+    {
+      "name": "a killed worker after starting cannot repeat an uncertain retest",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-006-11-10.txt",
+      "log_sha256": "7b7fef5057a5f2884603b5cd88dc5e2f192a17ecf1b050c58f75cd40341d3acb"
+    },
+    {
+      "name": "v22 migration preserves legacy claims and refuses to resume them",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-006-11-11.txt",
+      "log_sha256": "da1da4fbcb9636675a2705539a306ad05570f5251cee9d65ff0d03ac1c91edab"
+    }
+  ]
+}

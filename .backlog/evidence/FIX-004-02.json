@@ -1,0 +1,40 @@
+{
+  "task_id": "FIX-004-02",
+  "source_commit": "be97a747e21d8a02a612aa296b2428a4bc669d34",
+  "artifacts": [
+    {
+      "path": "lib/ecja-runner-registry.mjs",
+      "sha256": "6353b8c190446d3c29539f565fddc30072b51307eccc0d6f3d59f677476f60e2"
+    },
+    {
+      "path": "lib/ecja-plan.mjs",
+      "sha256": "b82590e92c3f77e755169e3d656acc0f7243dabcba69c7f1c263cf68b93fbfc0"
+    },
+    {
+      "path": "tests/ecja-t013.test.mjs",
+      "sha256": "2b23604be16b9761fbd923ecde9e83d571e47b01ce115d3e06e8224020fa7818"
+    },
+    {
+      "path": "tests/ecja-batches.test.mjs",
+      "sha256": "af3f86cf14555d327c0933086839465719a6f78e979e2435df80a35f2a69be26"
+    }
+  ],
+  "runs": [
+    {
+      "name": "T013 verifies title and EUR24, reports missing price and denies unapproved access",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-004-02-1.txt",
+      "log_sha256": "87c765884da548360b089a6da7ad390ef9e058aa4e93989fac267d962e2179a9"
+    },
+    {
+      "name": "unregistered cases remain blocked without invoking an execution resolver",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-004-02-2.txt",
+      "log_sha256": "2611c6343a50e769d1faeeaa820545d494f33c9b7f9bb31f8a3971aea5e5e15d"
+    }
+  ]
+}

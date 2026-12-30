@@ -1,0 +1,56 @@
+{
+  "task_id": "FIX-003-02",
+  "source_commit": "be97a747e21d8a02a612aa296b2428a4bc669d34",
+  "artifacts": [
+    {
+      "path": "ui/qbe-intake.html",
+      "sha256": "8742c603f58212c5a7455f7285d7f5b157b31ba9ca7da46bd337632268b330b2"
+    },
+    {
+      "path": "lib/qbe-intake.cjs",
+      "sha256": "f5f40443b633544621036d6629a56c75060927e48daae0c5025c03f76ce9b6f4"
+    },
+    {
+      "path": "tests/qbe-intake-draft.test.mjs",
+      "sha256": "a74c8e6c2bf57c120d576c9a98fcfac14a8dd16a6b857d2c40c5ac46df7a25ec"
+    },
+    {
+      "path": "tests/qbe-intake-server.test.mjs",
+      "sha256": "c8afbae10bd581854695703becd1b8f117b514b1ab6f6ea7ea07a85629d54ae8"
+    }
+  ],
+  "runs": [
+    {
+      "name": "intake derives quote from exact scope and rejects excess or mixed domains",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-003-02-1.txt",
+      "log_sha256": "51d41459a8df3b440513e1acb7ed0eca55a4e0c16a329b87cf54a8e92efc14a3"
+    },
+    {
+      "name": "intake HTTP rejects unauthorized origins, missing sessions and stale revisions",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-003-02-2.txt",
+      "log_sha256": "2976c420f72e89239c7d9253d843d0b4ab64064337880b59b69eff39af56e8e7"
+    },
+    {
+      "name": "intake browser saves and resumes a localized draft without starting an audit",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-003-02-3.txt",
+      "log_sha256": "329466009696d86cf591f84b23f22a49372afca29a47c4c70caa6324c7dc9942"
+    },
+    {
+      "name": "intake HTTP accepts only scoped signed evidence and records revocation",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-003-02-4.txt",
+      "log_sha256": "96d4b543f842ae360289fb6aad09714744906ad325548120d2f002bf45f8d8c1"
+    }
+  ]
+}

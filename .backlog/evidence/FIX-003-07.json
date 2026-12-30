@@ -1,0 +1,60 @@
+{
+  "task_id": "FIX-003-07",
+  "source_commit": "be97a747e21d8a02a612aa296b2428a4bc669d34",
+  "artifacts": [
+    {
+      "path": "lib/qbe-local-policy.cjs",
+      "sha256": "2af127bfe7deb6d5fbd6670e167346c8b640173a9f031454cffb29239847b4f8"
+    },
+    {
+      "path": "lib/qbe-store.cjs",
+      "sha256": "4a6fa7be5051f64fa371fed1af1b9ef3e0a2dbc87087439e4bde4472bcd9f32f"
+    },
+    {
+      "path": "lib/qbe-reserved-runner.mjs",
+      "sha256": "003845fe4d40a9a008f990b444b82720fb66c7bc206016c432ca06088311b7c7"
+    },
+    {
+      "path": "lib/phase-eh-service.mjs",
+      "sha256": "6476f1a3e3d2d683bf2c401b779168b8f259828ca0681f11f6c356e44ce8538e"
+    },
+    {
+      "path": "tests/fixture-policy-binding.test.mjs",
+      "sha256": "903bf1a7c6ffffe45204792d485551877478f6f6ca14196ab7dc29ddb33368c8"
+    },
+    {
+      "path": "lib/fixture-intake-binding.cjs",
+      "sha256": "7ec7f77939c321e5c2c84f9d4e641a46049bfab614c711fa97c6b171f7f4c70f"
+    },
+    {
+      "path": "tests/phase-eh-browser.test.mjs",
+      "sha256": "072bfcdba90bcfd0ba1d97ca70603c9ba3eeb4e4b01a51c71adf5a4089be7e1c"
+    }
+  ],
+  "runs": [
+    {
+      "name": "fixture approval binds the database scope target and exact reservation policy",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-003-07-1.txt",
+      "log_sha256": "c9ce951d70abb4c1148655fcbc0dbec853c0e5c2bf959c58c184998169d3fc9b"
+    },
+    {
+      "name": "a changed reservation policy blocks the running transport before fetch",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-003-07-2.txt",
+      "log_sha256": "bb52ce56ccb69d397f64cdc99bde23910d880440acbbbfe9f84e9f51ae220210"
+    },
+    {
+      "name": "H-03 Chromium Firefox and WebKit execute scoped UI and API checks",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-003-07-3.txt",
+      "log_sha256": "93f7cc336376f31d087f14de579e4913dc93e9746193bef72d63576024282651"
+    }
+  ]
+}

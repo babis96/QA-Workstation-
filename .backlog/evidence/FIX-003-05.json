@@ -1,0 +1,28 @@
+{
+  "task_id": "FIX-003-05",
+  "source_commit": "be97a747e21d8a02a612aa296b2428a4bc669d34",
+  "artifacts": [
+    {
+      "path": "lib/phase-eh-service.mjs",
+      "sha256": "6476f1a3e3d2d683bf2c401b779168b8f259828ca0681f11f6c356e44ce8538e"
+    },
+    {
+      "path": "lib/phase-eh-discovery.mjs",
+      "sha256": "b02fb1ade4830003aabf7d41654f5dbc69ff0fd54467e6c93e628897a6e9668f"
+    },
+    {
+      "path": "tests/fixture-selector-preflight.test.mjs",
+      "sha256": "dac84543c7360a290a4f448ade971dd623c111be4809a4e2c0aaaa002db6ed62"
+    }
+  ],
+  "runs": [
+    {
+      "name": "preflight checks actual selectors and blocks ambiguous activation",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-003-05-1.txt",
+      "log_sha256": "bfd5776231a767682a37cd78862bfc991749dec5d970fba257b6f4531d3e236a"
+    }
+  ]
+}

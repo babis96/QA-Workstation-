@@ -1,0 +1,56 @@
+{
+  "task_id": "FIX-003-09",
+  "source_commit": "be97a747e21d8a02a612aa296b2428a4bc669d34",
+  "artifacts": [
+    {
+      "path": "lib/qbe-store.cjs",
+      "sha256": "4a6fa7be5051f64fa371fed1af1b9ef3e0a2dbc87087439e4bde4472bcd9f32f"
+    },
+    {
+      "path": "scripts/phase-eh-fixture.mjs",
+      "sha256": "78e262f06b527b88fca032b8126061890696857f4b1fc66eed11495ba9d38ec8"
+    },
+    {
+      "path": "tests/fixture-authorization.test.mjs",
+      "sha256": "a110dcfe6b2b6d17390119f70aad8c52910c9f7095ce2cdde108fd0031caf313"
+    },
+    {
+      "path": "tests/fixture-activation-concurrency.test.mjs",
+      "sha256": "8a58efa0efff55170487b1cf5634b3bf752d46a47e953709c7ec277828cfc143"
+    },
+    {
+      "path": "tests/helpers/intake-bound-flow.mjs",
+      "sha256": "e82c1088e3fdb4dc3441d4539fed721247cbcc1c51d4bf00eb2966eea0fb5717"
+    },
+    {
+      "path": "tests/phase-eh-browser.test.mjs",
+      "sha256": "072bfcdba90bcfd0ba1d97ca70603c9ba3eeb4e4b01a51c71adf5a4089be7e1c"
+    }
+  ],
+  "runs": [
+    {
+      "name": "direct execution requires a stored, matching, non-revoked approval",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-003-09-1.txt",
+      "log_sha256": "cc95a346805e1ab7eee927ce63856485625c3103f2d36ef653749c4e15195d94"
+    },
+    {
+      "name": "concurrent CLI approval activates exactly once after preflight and exception resolution",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-003-09-2.txt",
+      "log_sha256": "0b9317cf065ab133095a6015a5363ea6981272023f9558fe98383d2017aaf6f3"
+    },
+    {
+      "name": "H-03 Chromium Firefox and WebKit execute scoped UI and API checks",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-003-09-3.txt",
+      "log_sha256": "93f7cc336376f31d087f14de579e4913dc93e9746193bef72d63576024282651"
+    }
+  ]
+}

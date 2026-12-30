@@ -1,0 +1,32 @@
+{
+  "task_id": "FIX-005-07",
+  "source_commit": "be97a747e21d8a02a612aa296b2428a4bc669d34",
+  "artifacts": [
+    {
+      "path": "lib/fixture-viewports.mjs",
+      "sha256": "ad7e8e4f5341946ca1de697fa877ea70fbf36ea373d5a8c0026db32b70ebf540"
+    },
+    {
+      "path": "tests/fixture-viewports.test.mjs",
+      "sha256": "0ebd04755c46fe87b922dbca835830805cfa3f7b71afab6f8eb970feb13a4502"
+    }
+  ],
+  "runs": [
+    {
+      "name": "viewport dimensions are bounded and uniquely identified",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-005-07-1.txt",
+      "log_sha256": "3e59e50cf806b5ce1df92a6a0dd74784e3390a11895ea44370370074d649cad4"
+    },
+    {
+      "name": "four approved viewports run in three browsers and unavailable engines remain visible",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-005-07-2.txt",
+      "log_sha256": "bab7ccd46c9fd2841a9af0d86ddea43d37475be63fff600b2a1e4512e0b2faee"
+    }
+  ]
+}

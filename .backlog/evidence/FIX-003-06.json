@@ -1,0 +1,36 @@
+{
+  "task_id": "FIX-003-06",
+  "source_commit": "be97a747e21d8a02a612aa296b2428a4bc669d34",
+  "artifacts": [
+    {
+      "path": "lib/fixture-business-oracle.mjs",
+      "sha256": "7baa4f1ab18bae9aad1568d0275f226b09a34c6defe5ffb5f4db71ab148d0a0e"
+    },
+    {
+      "path": "lib/phase-eh-service.mjs",
+      "sha256": "6476f1a3e3d2d683bf2c401b779168b8f259828ca0681f11f6c356e44ce8538e"
+    },
+    {
+      "path": "lib/qbe-store.cjs",
+      "sha256": "4a6fa7be5051f64fa371fed1af1b9ef3e0a2dbc87087439e4bde4472bcd9f32f"
+    },
+    {
+      "path": "scripts/phase-eh-fixture.mjs",
+      "sha256": "78e262f06b527b88fca032b8126061890696857f4b1fc66eed11495ba9d38ec8"
+    },
+    {
+      "path": "tests/fixture-rule-confirmation.test.mjs",
+      "sha256": "1c86b20daa6d467a4f175622f1f05bb8e7a482693715d77286382dc04a8d2e66"
+    }
+  ],
+  "runs": [
+    {
+      "name": "each versioned business rule requires an explicit matching confirmation",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-003-06-1.txt",
+      "log_sha256": "a7afc994881a0d84b961c261481d9b5db51d8d19b5e6705e769b1cdb29f33c98"
+    }
+  ]
+}

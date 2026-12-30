@@ -1,0 +1,120 @@
+{
+  "task_id": "FIX-006-01",
+  "source_commit": "be97a747e21d8a02a612aa296b2428a4bc669d34",
+  "artifacts": [
+    {
+      "path": "dashboard/report-contract.mjs",
+      "sha256": "3ce2ac7fb407a3c6443061f9bf6264d4662dece927771034b51aac4eac3e2012"
+    },
+    {
+      "path": "lib/phase-eh-service.mjs",
+      "sha256": "6476f1a3e3d2d683bf2c401b779168b8f259828ca0681f11f6c356e44ce8538e"
+    },
+    {
+      "path": "lib/qa-result-model.cjs",
+      "sha256": "4f1a843b6ef2b6391cd61699714750d83cd30a37059aca2e5b31444225f57e40"
+    },
+    {
+      "path": "lib/fixture-result-model.cjs",
+      "sha256": "d1d21f5bcc2d65f8539868578ea3d2c73d43b82da45789fa4ec01fc48a737079"
+    },
+    {
+      "path": "lib/legacy-result-model.cjs",
+      "sha256": "0abf903a2d27d89e3f4805ab4287c26618ef85a5d0fb1ef1ba33e977953adb8b"
+    },
+    {
+      "path": "dashboard.mjs",
+      "sha256": "9d6b739e5c74b5dedd8435a989b81a42a827e9771fbc6fd5e73554edf77e421f"
+    },
+    {
+      "path": "dashboard/premium-report.mjs",
+      "sha256": "7fdcee55511716c3c20105c5cf39d44c47a87117ca473bdaf785b7c6224a466e"
+    },
+    {
+      "path": "tests/qa-result-model.test.cjs",
+      "sha256": "d18a84a7ea0bd0bd2f02c932f5101a854a6c22516336f31b97fca434725f08ad"
+    },
+    {
+      "path": "tests/result-model-rendering.test.mjs",
+      "sha256": "3d5a5377276cdee50ac0c250d9f46fa9a5a9071cb0e3200f47e3a01c31753d30"
+    },
+    {
+      "path": "lib/planner-result-model.cjs",
+      "sha256": "7a3aa61acbb68a19030c972b39683c42528f7d03ae4b6b9e9b5e32d9209ca80a"
+    },
+    {
+      "path": "lib/manual-result-model.cjs",
+      "sha256": "f700d90abefb3d6f9ea4896f9d77b46ca3de3354ba8060a6acc024eec720a464"
+    },
+    {
+      "path": "tests/manual-planner-result-model.test.mjs",
+      "sha256": "91c58c562035c6f42434e98b869de5549ee4fbf9fe641e1fc160983de78ec500"
+    }
+  ],
+  "runs": [
+    {
+      "name": "common results preserve missing attempts and separate findings from execution",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-006-01-1.txt",
+      "log_sha256": "3a7ca4f1c3d8ff5693c80f4d782c21ffdc582277f1d76c57f7be4820a5872e23"
+    },
+    {
+      "name": "common results reject duplicate unknown and invalid evidence identities",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-006-01-2.txt",
+      "log_sha256": "fe56d568bc5385cd17de4e3d7ab203d89a69fd1f1b7c17ee3f01bad5c5039970"
+    },
+    {
+      "name": "fixture plans retain absent browsers and independently recorded API outcomes",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-006-01-3.txt",
+      "log_sha256": "31a69538a6592ee55dc27cb9d9c875207b5d32eff533df7668088284cdba4c89"
+    },
+    {
+      "name": "legacy retries and manual findings keep their actual scope",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-006-01-4.txt",
+      "log_sha256": "4f79dc19cf79c6c9f3b15bafd60367b3f4970642e2e98a1579afd19cba74bab7"
+    },
+    {
+      "name": "legacy dashboard and bilingual PDF retain the same result model and manual scope",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-006-01-5.txt",
+      "log_sha256": "2e0288cdf9970f8027856661e25f771649004a64424e81942033007206a5d7f1"
+    },
+    {
+      "name": "discovery plans remain blocked until an authorized execution supplies evidence",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-006-01-6.txt",
+      "log_sha256": "bcfed082482ad507852162184d2b5512a163298053eefd4c98d1352b4ed00eee"
+    },
+    {
+      "name": "private operator records enter the dashboard with scoped unverified evidence",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-006-01-7.txt",
+      "log_sha256": "9a498c4cf9c1976e507b0cb3cb3e5c6a933927dc396b41272687c07a0de83e42"
+    },
+    {
+      "name": "API-only failures preserve a successful browser observation",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-006-01-8.txt",
+      "log_sha256": "e5e3f26227a4954ef5ece75b4e7d7e5fcdb60190fd69a285bb732d2c8d2fc9d6"
+    }
+  ]
+}
