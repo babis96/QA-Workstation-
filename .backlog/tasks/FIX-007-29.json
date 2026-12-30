@@ -6,8 +6,8 @@
   "level": 2,
   "title": "**H-04** — Τελικό snapshot και callback CLI. **Κλείσιμο** — Ζωντανή οθόνη με πρόοδο, εμπόδια, επανεκκίνηση και stop. Τα αποτυχημένα βήματα πρέπει επίσης να ε…",
   "outcome": "Verify or complete this checkpoint: **H-04** — Τελικό snapshot και callback CLI. **Κλείσιμο** — Ζωντανή οθόνη με πρόοδο, εμπόδια, επανεκκίνηση και stop. Τα αποτυχημένα βήματα πρέπει επίσης να ενημερώνουν την οθόνη.",
-  "status": "open",
-  "revision": 4,
+  "status": "awaiting_verification",
+  "revision": 6,
   "priority": 2,
   "required": true,
   "required_capability": 2,
@@ -65,7 +65,7 @@
       }
     }
   ],
-  "worker": null,
+  "worker": "codex",
   "lease": null,
   "result": null,
   "events": [
@@ -92,6 +92,18 @@
       "actor": "codex",
       "action": "reopen",
       "detail": "A fresh read-only run is tested; full live operator screen progress, restart, stop and uncertain-action handling remain unverified."
+    },
+    {
+      "at": 1798608155,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798608155,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
     }
   ],
   "provenance": {
