@@ -6,8 +6,8 @@
   "level": 2,
   "title": "Δώσε στα 200 IDs του Α τεκμήριο ή ακριβή λόγο εκκρεμότητας. Έλεγξε διπλότυπα και εξαρτήσεις.",
   "outcome": "Verify or complete this checkpoint: Δώσε στα 200 IDs του Α τεκμήριο ή ακριβή λόγο εκκρεμότητας. Έλεγξε διπλότυπα και εξαρτήσεις.",
-  "status": "awaiting_verification",
-  "revision": 6,
+  "status": "open",
+  "revision": 7,
   "priority": 1,
   "required": true,
   "required_capability": 2,
@@ -69,7 +69,7 @@
       }
     }
   ],
-  "worker": "codex",
+  "worker": null,
   "lease": null,
   "result": null,
   "events": [
@@ -108,6 +108,12 @@
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798611856,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Source inventory changed to add real WooCommerce unsupported-product qualification; recheck against the new source commit."
     }
   ],
   "provenance": {

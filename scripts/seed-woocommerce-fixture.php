@@ -20,4 +20,16 @@ $product_id = $product->save();
 if (!$product_id) {
     throw new RuntimeException('Synthetic product could not be saved');
 }
+// A real unsupported product type verifies the adapter's rejection boundary.
+$grouped = new WC_Product_Grouped();
+$grouped->set_name('QA synthetic grouped product');
+$grouped->set_sku('QA-UNSUPPORTED');
+$grouped->set_status('publish');
+$grouped->set_catalog_visibility('visible');
+$grouped->set_children(array($product_id));
+$grouped_id = $grouped->save();
+if (!$grouped_id) {
+    throw new RuntimeException('Synthetic grouped product could not be saved');
+}
 echo 'QA_PRODUCT_ID=' . $product_id . PHP_EOL;
+echo 'QA_GROUPED_ID=' . $grouped_id . PHP_EOL;

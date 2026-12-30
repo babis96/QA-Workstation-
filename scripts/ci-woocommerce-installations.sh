@@ -45,7 +45,7 @@ docker pull "$mariadb" >/dev/null
 
 make_store() {
   local label=$1 price=$2 db="$prefix-db-$1" web="$prefix-web-$1" network="$prefix-net-$1"
-  local ready=0 port origin output product address proxy
+  local ready=0 port origin output product grouped address proxy
   docker network create --internal "$network" >/dev/null
   networks+=("$network")
   network_count=$((network_count+1))
@@ -114,18 +114,20 @@ make_store() {
   output=$(docker exec --user www-data -e QA_SEED_PRICE="$price" "$web" \
     php /tmp/wp-cli.phar --path=/var/www/html eval-file /tmp/seed.php)
   product=$(printf '%s\n' "$output" | grep -Eo 'QA_PRODUCT_ID=[0-9]+' | tail -n 1 | cut -d= -f2)
+  grouped=$(printf '%s\n' "$output" | grep -Eo 'QA_GROUPED_ID=[0-9]+' | tail -n 1 | cut -d= -f2)
+  [[ "$grouped" =~ ^[1-9][0-9]*$ && "$grouped" != "$product" ]] || { echo "Synthetic grouped product was not created" >&2; return 1; }
   [[ "$product" =~ ^[1-9][0-9]*$ ]] || { echo "Synthetic product was not created" >&2; return 1; }
-  if [[ "$label" == a ]]; then origin_a=$origin; product_a=$product;
-  else origin_b=$origin; product_b=$product; fi
+  if [[ "$label" == a ]]; then origin_a=$origin; product_a=$product; grouped_a=$grouped;
+  else origin_b=$origin; product_b=$product; grouped_b=$grouped; fi
 }
 make_store a 12.34
 make_store b 56.78
-node - "$tmp/installations.json" "$origin_a" "$product_a" "$origin_b" "$product_b" <<'NODE'
+node - "$tmp/installations.json" "$origin_a" "$product_a" "$origin_b" "$product_b" "$grouped_a" "$grouped_b" <<'NODE'
 const fs=require('node:fs');
-const [file,a,aid,b,bid]=process.argv.slice(2);
+const [file,a,aid,b,bid,ag,bg]=process.argv.slice(2);
 fs.writeFileSync(file,JSON.stringify([
- {tenantId:'tenant_a',origin:a,productId:Number(aid),priceMinor:1234},
- {tenantId:'tenant_b',origin:b,productId:Number(bid),priceMinor:5678}
+ {tenantId:'tenant_a',origin:a,productId:Number(aid),groupedId:Number(ag),priceMinor:1234},
+ {tenantId:'tenant_b',origin:b,productId:Number(bid),groupedId:Number(bg),priceMinor:5678}
 ]),{mode:0o600,flag:'wx'});
 NODE
 QA_WC_INSTALLATIONS_FILE="$tmp/installations.json" node --test "$root/tests/woocommerce-real-installations.test.mjs"

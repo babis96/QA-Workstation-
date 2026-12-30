@@ -10,7 +10,7 @@ test('two independent WooCommerce installations return their own scoped product 
  assert.notEqual(installations[0].origin,installations[1].origin);
  const adapters=installations.map(s=>createWooReadonlyAdapter({
   tenantId:s.tenantId,orderId:'order_a',runId:'run_a',origin:s.origin,
-  products:[{id:s.productId,sku:'QA-SHARED'},{id:999999,sku:'QA-MISSING'}],
+  products:[{id:s.productId,sku:'QA-SHARED'},{id:s.groupedId,sku:'QA-UNSUPPORTED'},{id:999999,sku:'QA-MISSING'}],
   expiresAt:Date.now()+120000,limits:{requests:4,bytes:1000000,durationMs:90000}
  }));
  try{
@@ -21,6 +21,7 @@ test('two independent WooCommerce installations return their own scoped product 
    assert.equal(r.product.currency,'EUR');assert.equal(r.product.minorUnit,2);
    assert.equal(r.product.priceMinor,s.priceMinor);assert.equal(r.product.inStock,true);
    assert.match(r.bodySha256,/^[a-f0-9]{64}$/);
+   await assert.rejects(adapters[i].readProduct(s.groupedId),/PRODUCT_UNSUPPORTED/);
    await assert.rejects(adapters[i].readProduct(999999),/PRODUCT_UNAVAILABLE/);
    await assert.rejects(adapters[i].readProduct(0),/PRODUCT_NOT_IN_SCOPE/);
   }
