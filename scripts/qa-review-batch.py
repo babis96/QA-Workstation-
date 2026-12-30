@@ -35,9 +35,12 @@ def private_file(path, root):
 
 def call(root, trust, *args):
     command = [sys.executable, str(root / ".backlog/backlog.py"),
-               "--root", str(root), "--trust", str(trust), *args]
+               "--root", str(root)]
+    if trust is not None:
+        command.extend(["--trust", str(trust)])
+    command.extend(args)
     p = subprocess.run(command, cwd=root, capture_output=True, text=True)
-    if p.returncode:
+    if p.returncode and not (args and args[0] == "check" and p.returncode == 1):
         raise ValueError(p.stderr.strip() or p.stdout.strip() or "Backlog command failed")
     return json.loads(p.stdout)
 
@@ -94,8 +97,8 @@ def write_bundle(output, bundle):
             os.unlink(temp)
 
 
-def final_checkpoint_ids(root, trust):
-    """Require the complete checkpoint set before offering final review."""
+def checkpoint_ids(root):
+    """Validate the complete checkpoint inventory before evaluating it."""
     manifest = json.loads(inside(root, "config/product-checkpoints.json").read_text())
     ids = [row["id"] for row in manifest["checkpoints"]]
     if (len(ids) != 92 or len(set(ids)) != 92 or
@@ -104,6 +107,57 @@ def final_checkpoint_ids(root, trust):
     present = {p.stem for p in (root / ".backlog/tasks").glob("FIX-*.json")}
     if present != set(ids):
         raise ValueError("Checkpoint files differ from the product manifest")
+    return ids
+
+
+def checkpoint_readiness(root, trust=None):
+    """Inspect current evidence without a key, a terminal or any backlog writes."""
+    ids = checkpoint_ids(root)
+    status = {row["id"]: row for row in call(root, trust, "status")}
+    rows = []
+    for ident in ids:
+        task = read_task(root, ident)
+        row = status.get(ident, {})
+        state = row.get("status", "missing")
+        dependencies = [dep for dep in task["depends_on"]
+                        if status.get(dep, {}).get("effective") != "done"]
+        check = "not_run"
+        checks = []
+        if state == "awaiting_verification":
+            try:
+                checks = call(root, trust, "check", ident)["checks"]
+                check = "pass" if checks and all(c["pass"] for c in checks) else "fail"
+            except (ValueError, KeyError):
+                check = "fail"
+        if not task.get("required") or task["verification"] == "self":
+            decision = "invalid_verification"
+        elif state == "done":
+            decision = "verified" if row.get("effective") == "done" else "stale"
+        elif state != "awaiting_verification":
+            decision = "implementation_required" if state == "open" else state
+        elif dependencies:
+            decision = "prerequisite_required"
+        else:
+            decision = "review_required" if check == "pass" else "evidence_required"
+        rows.append({"id": ident, "status": state, "effective": row.get("effective"),
+                     "verification": task["verification"], "decision": decision,
+                     "dependencies": [{"id": dep, "status": status.get(dep, {}).get("status"),
+                                       "effective": status.get(dep, {}).get("effective")}
+                                      for dep in dependencies],
+                     "mechanicalCheck": check, "checks": checks,
+                     "recordedRemaining": task.get("provenance", {}).get("source_remaining", "")})
+    counts = {}
+    for row in rows:
+        counts[row["decision"]] = counts.get(row["decision"], 0) + 1
+    return {"schema": "qa-checkpoint-readiness-v1", "total": len(rows),
+            "counts": counts, "trustConfigured": trust is not None,
+            "readyForReview": all(r["decision"] in ("verified", "review_required") for r in rows),
+            "attestationPerformed": False, "checkpoints": rows}
+
+
+def final_checkpoint_ids(root, trust):
+    """Require the complete checkpoint set before offering final review."""
+    ids = checkpoint_ids(root)
     status = {row["id"]: row for row in call(root, trust, "status")}
     pending = []
     for ident in ids:
@@ -141,8 +195,8 @@ def finish_reviewed(root, trust, actor, ids, states, receipts):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
-    parser.add_argument("--trust", type=Path, required=True)
-    parser.add_argument("--private-key", type=Path, required=True)
+    parser.add_argument("--trust", type=Path)
+    parser.add_argument("--private-key", type=Path)
     parser.add_argument("--actor", default="anastasis-reviewer")
     parser.add_argument("--output", type=Path, default=Path.home() / "qa-review-bundle.json")
     select = parser.add_mutually_exclusive_group(required=True)
@@ -150,10 +204,19 @@ def main(argv=None):
     select.add_argument("--all-pending", action="store_true", help="Select all pending product checkpoints and requirements")
     select.add_argument("--finalize-checkpoints", action="store_true",
                         help="Review and finish the 92 checkpoints in one confirmation when all are ready")
+    select.add_argument("--check-readiness", action="store_true",
+                        help="Print read-only checkpoint readiness without a signing key")
     args = parser.parse_args(argv)
+    root = args.root.resolve(strict=True)
+    if args.check_readiness:
+        trust = args.trust.resolve(strict=True) if args.trust else None
+        report = checkpoint_readiness(root, trust)
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        return 0 if report["readyForReview"] else 1
+    if not args.trust or not args.private_key:
+        raise ValueError("Review requires a protected trust policy and reviewer private key")
     if not sys.stdin.isatty():
         raise ValueError("An interactive reviewer terminal is required")
-    root = args.root.resolve(strict=True)
     trust = args.trust.resolve(strict=True)
     key = private_file(args.private_key, root)
     output = args.output.expanduser().absolute()

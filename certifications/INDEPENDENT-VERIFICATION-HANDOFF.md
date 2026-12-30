@@ -33,3 +33,28 @@ FIX-005-01/09 (authorized staging and production policy), FIX-006-08/10
 (operator time and commercial pilot). No real payments or customer actions
 were performed here. Further imported tasks must still be implemented and
 verified individually after their prerequisites pass.
+
+## Read-only final review preflight
+
+Run the following command from the repository root to inspect all 92 checkpoint
+records without a private key or interactive terminal.
+
+```bash
+python3 scripts/qa-review-batch.py --check-readiness
+```
+
+The JSON includes each checkpoint's recorded status, effective prerequisites,
+mechanical checks and historical remaining-work note. The process exits with
+status 1 while any checkpoint needs implementation, evidence, a prerequisite or
+review preparation. An optional `--trust /protected/trust.json` lets the backlog
+check existing signed results against that policy. Without the policy, a signed
+prerequisite may appear stale.
+
+This command never signs, finishes or authorizes a checkpoint. Mechanical
+success still requires the designated independent or human review. Customer,
+staging, payment and delivery evidence remains subject to its original
+requirements. The final confirmation command remains unavailable until those
+requirements and all prerequisites are satisfied.
+
+This preflight improves the review handoff only. It changes no product
+acceptance criteria, checkpoint status or release authorization.

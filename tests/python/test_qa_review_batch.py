@@ -86,6 +86,82 @@ class BatchReviewTests(unittest.TestCase):
                 batch.main(self.args)
         sign.assert_not_called()
 
+    def test_readiness_requires_no_key_or_terminal_and_never_signs(self):
+        report = {"readyForReview": False, "attestationPerformed": False}
+        with patch.object(batch.sys.stdin, "isatty", return_value=False), \
+             patch.object(batch, "checkpoint_readiness", return_value=report) as inspect, \
+             patch.object(batch, "call") as sign:
+            result = batch.main(["--root", str(self.root), "--check-readiness"])
+        self.assertEqual(result, 1)
+        inspect.assert_called_once_with(self.root.resolve(), None)
+        sign.assert_not_called()
+
+    def test_readiness_separates_blocked_stale_and_reviewable(self):
+        ids = ["FIX-%03d-01" % i for i in range(1, 93)]
+        config = self.root / "config"
+        tasks = self.root / ".backlog/tasks"
+        config.mkdir()
+        tasks.mkdir(parents=True)
+        (config / "product-checkpoints.json").write_text(json.dumps({
+            "checkpoints": [{"id": ident} for ident in ids]}))
+        statuses = [{"id": "QA-0201", "status": "done", "effective": "done"}]
+        for ident in ids:
+            (tasks / (ident + ".json")).write_text(json.dumps({
+                "id": ident, "required": True, "verification": "independent",
+                "depends_on": ["QA-0201"]}))
+            statuses.append({"id": ident, "status": "awaiting_verification",
+                             "effective": "awaiting_verification"})
+        statuses[1].update(status="done", effective="done")
+        statuses[2].update(status="done", effective="stale")
+        statuses[3].update(status="blocked", effective="blocked")
+        statuses[4].update(status="open", effective="waiting")
+        statuses[5].update(status="awaiting_verification", effective="awaiting_verification")
+        task = tasks / (ids[4] + ".json")
+        data = json.loads(task.read_text())
+        data["depends_on"] = ["QA-UNKNOWN"]
+        task.write_text(json.dumps(data))
+
+        def observe(root, trust, *args):
+            if args == ("status",):
+                return statuses
+            if args == ("check", ids[5]):
+                raise ValueError("invalid evidence")
+            return {"checks": [{"pass": True}]}
+
+        with patch.object(batch, "call", side_effect=observe):
+            report = batch.checkpoint_readiness(self.root)
+        self.assertEqual(report["total"], 92)
+        self.assertFalse(report["readyForReview"])
+        self.assertFalse(report["attestationPerformed"])
+        self.assertEqual([r["decision"] for r in report["checkpoints"][:6]],
+                         ["verified", "stale", "blocked", "implementation_required",
+                          "prerequisite_required", "evidence_required"])
+        self.assertEqual(report["counts"]["review_required"], 86)
+
+    def test_readiness_rejects_inventory_mismatch(self):
+        config = self.root / "config"
+        config.mkdir()
+        (config / "product-checkpoints.json").write_text(json.dumps({
+            "checkpoints": [{"id": "FIX-001-01"}]}))
+        with self.assertRaisesRegex(ValueError, "complete set"):
+            batch.checkpoint_readiness(self.root)
+
+    def test_failed_check_is_observable_but_cannot_be_reviewed(self):
+        protocol = self.root / ".backlog/backlog.py"
+        protocol.parent.mkdir()
+        protocol.write_text(
+            'import json, sys\n'
+            'print(json.dumps({"checks": [{"id": "AC1", "pass": False}]}))\n'
+            'sys.exit(1)\n')
+        result = batch.call(self.root, None, "check", "FIX-001-01")
+        self.assertFalse(result["checks"][0]["pass"])
+        task = self.root / ".backlog/tasks/FIX-001-01.json"
+        task.parent.mkdir()
+        task.write_text(json.dumps({"status": "awaiting_verification",
+                                    "verification": "independent", "worker": "worker"}))
+        with self.assertRaisesRegex(ValueError, "acceptance check failed"):
+            batch.snapshot(self.root, None, "FIX-001-01", "reviewer")
+
     def test_final_checkpoint_gate_requires_every_verified_prerequisite(self):
         ids = ["FIX-%03d-01" % i for i in range(1, 93)]
         config = self.root / "config"
