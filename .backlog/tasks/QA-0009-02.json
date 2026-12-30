@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0009-02",
+  "project": "QA",
+  "parent_id": "QA-0009",
+  "level": 2,
+  "title": "Provide isolated dashboard preview",
+  "outcome": "Allow local exploration with synthetic records and execution disabled.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 4,
+  "required": true,
+  "required_capability": 3,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Seed only isolated synthetic records.",
+    "Verify preview mode blocks execution and does not use existing client storage."
+  ],
+  "scope": {
+    "include": [
+      "Local dashboard preview"
+    ],
+    "exclude": [
+      "Live customer execution, paid services and publication."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/README.md",
+      "purpose": "Backlog lifecycle"
+    },
+    {
+      "path": "docs/dashboard-local-boundary.md",
+      "purpose": "Existing local security boundary"
+    }
+  ],
+  "outputs": [
+    "scripts/preview-dashboard.mjs",
+    "tests/dashboard-preview.test.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Preview launcher is present.",
+      "check": {
+        "kind": "file_exists",
+        "path": "scripts/preview-dashboard.mjs"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Preview integration test is present.",
+      "check": {
+        "kind": "file_exists",
+        "path": "tests/dashboard-preview.test.mjs"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798601141,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798601141,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798601162,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

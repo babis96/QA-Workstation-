@@ -29,6 +29,7 @@ const root = path.resolve(__dirname, '..');
 const engDir = process.env.QA_ENG_DIR || path.join(root, 'engagements');
 const PORT = Number(process.env.QA_DASH_PORT || 4173);
 const operatorJobs=createOperatorJobs({engDir:process.env.QA_ENG_DIR,repoRoot});
+const previewMode=process.env.QA_DASH_PREVIEW==='1';
 
 function json(res, code, data) {
   res.writeHead(code, { 'content-type': 'application/json; charset=utf-8' });
@@ -70,6 +71,9 @@ const server = http.createServer((req, res) => {
       (url.pathname.startsWith('/api/operator/jobs')&&req.method!=='GET');
     if(!dashboardAccess(req,{action}))return json(res,403,{error:'LOCAL_SAME_ORIGIN_REQUIRED'});
   }
+  if(previewMode&&(url.pathname.startsWith('/api/hygiene/')||
+    (url.pathname.endsWith('/onboarding-drafts')&&url.searchParams.get('discover')==='1')))
+    return json(res,403,{error:'PREVIEW_EXECUTION_DISABLED'});
   // Client routes never fall back to a repository directory or shared storage.
   const clientRoute=url.pathname==='/report' || url.pathname.startsWith('/api/operator/jobs') ||
     /^\/api\/(?:clients(?:\/|$)|history\/|hygiene\/|portal\/|scheduler\/|run\/(?:audit\/|baseline\/|intake))/.test(url.pathname);
@@ -96,10 +100,11 @@ const server = http.createServer((req, res) => {
   }
   if(url.pathname==='/api/operator/jobs'){
     if(req.method==='GET'){
-      try{return json(res,200,{jobs:operatorJobs.list()});}
+      try{return json(res,200,{jobs:operatorJobs.list(),preview:previewMode});}
       catch{return json(res,503,{error:'JOB_STORAGE_REVIEW_REQUIRED'});}
     }
     if(req.method!=='POST')return json(res,405,{error:'METHOD_NOT_ALLOWED'});
+    if(previewMode)return json(res,403,{error:'PREVIEW_EXECUTION_DISABLED'});
     readDashboardJson(req,4096).then(input=>{
       try{return json(res,202,{job:operatorJobs.start(input)});}
       catch(error){

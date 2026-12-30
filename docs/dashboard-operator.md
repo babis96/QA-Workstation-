@@ -6,6 +6,17 @@ and English. The advanced workspace at `/advanced` retains onboarding drafts,
 exploratory observations, retest comparisons, portal manifests and other
 existing tools.
 
+## Try the dashboard
+
+On Linux or WSL with Node.js 24, run `npm run dashboard:preview -- --open`.
+The preview uses a new private directory in the system temporary directory.
+It contains two synthetic clients and a sample report. The directory is printed
+at startup and remains available after shutdown. The preview blocks execution
+and never uses `QA_ENG_DIR` from the calling environment. Use Ctrl+C to stop.
+Set `QA_DASH_PORT=0` to choose an available port automatically. On WSL,
+`--open` opens the address in the Windows browser. On other platforms, open
+the printed address manually.
+
 ## Start
 
 Use the repository's supported Node.js version with SQLite support and install

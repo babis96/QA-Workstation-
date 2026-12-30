@@ -1,6 +1,7 @@
 const $=id=>document.getElementById(id);
 const greek={
  'Visual':'Οπτικός έλεγχος','Visual baseline':'Οπτική βάση','No visual baseline available.':'Δεν υπάρχει διαθέσιμη οπτική βάση.','Schedule preview':'Προεπισκόπηση προγραμματισμού','Priority':'Προτεραιότητα','Offset':'Χρονική μετατόπιση','Budget':'Προϋπολογισμός','Planning only. Execution requires a reserved job.':'Μόνο σχεδιασμός. Η εκτέλεση απαιτεί δέσμευση εργασίας.',
+ 'Preview mode · Synthetic data · Execution disabled':'Προεπισκόπηση · Δοκιμαστικά δεδομένα · Εκτέλεση απενεργοποιημένη',
  'Title':'Τίτλος','Remove':'Αφαίρεση','Add check':'Προσθήκη ελέγχου','Note':'Σημείωση','Run history':'Ιστορικό εκτελέσεων','Local process lifecycle and recorded outcomes.':'Κατάσταση τοπικών διεργασιών και καταγεγραμμένα αποτελέσματα.',
  'Overview':'Επισκόπηση','Clients':'Πελάτες','Runs':'Εκτελέσεις','Findings':'Ευρήματα','Reports':'Αναφορές',
  'Operator console':'Κονσόλα διαχείρισης','Workspace':'Χώρος εργασίας','Advanced workspace':'Προχωρημένες λειτουργίες',
@@ -37,7 +38,7 @@ const greek={
 let locale=localStorage.getItem('qa-operator-locale')||'el';
 const t=s=>locale==='el'?(greek[s]??s):s;
 const pages={overview:'Overview',clients:'Clients',runs:'Runs',findings:'Findings',reports:'Reports'};
-const state={page:'overview',selected:null,tab:'Summary',clients:null,jobs:null,gates:null,updated:null};
+const state={page:'overview',selected:null,tab:'Summary',clients:null,jobs:null,gates:null,updated:null,preview:false};
 let generation=0,dialogAction=null;
 function el(tag,props={},...children){
  const n=document.createElement(tag);
@@ -78,6 +79,7 @@ async function refresh(){
  if(token!==generation)return;
  state.clients=results[0].status==='fulfilled'?results[0].value.clients:null;
  state.jobs=results[1].status==='fulfilled'?results[1].value.jobs:null;
+ state.preview=results[1].status==='fulfilled'&&results[1].value.preview===true;
  state.gates=results[2].status==='fulfilled'?results[2].value:null;
  state.updated=new Date();
  if(state.selected&&!state.clients?.some(c=>c.slug===state.selected)){state.selected=null;state.tab='Summary';}
@@ -102,7 +104,7 @@ function overview(){
  const clients=state.clients,jobs=state.jobs,g=state.gates;
  const sum=k=>clients?clients.reduce((n,c)=>n+(c[k]||0),0):null;
  const recent=jobs?.slice(0,5);
- return [head('Operations overview','Monitor client evidence and manage local QA operations.',[button('Run verification',()=>confirmJob('verify'),'',!jobs)]),
+ return [head('Operations overview','Monitor client evidence and manage local QA operations.',[button('Run verification',()=>confirmJob('verify'),'',!jobs||state.preview)]),
   el('div',{class:'grid metrics'},metric('Clients configured',clients?.length,'From available reports'),metric('Open blockers',sum('blockers'),'From available reports','tone-bad'),metric('Open conditions',sum('conditions'),'From available reports','tone-warn'),metric('Active runs',jobs?.filter(j=>j.status==='RUNNING').length,'Run history')),
   el('div',{class:'grid split'},el('div',{class:'stack'},
    card(sectionHead('Client directory',button('View all runs',()=>navigate('runs'))),clients===null?empty('Data unavailable'):clientTable(clients.slice(0,6))),
@@ -173,7 +175,7 @@ function runsPage(){
   schedule.replaceChildren(el('p',{class:'muted'},fmt(data.evaluatedAt)),
    queued.length||deferred.length?table(['Client','Priority','Offset','Budget','Status'],[...queued,...deferred]):empty('No clients available.'));
  });
- return [head('Run history','Local process lifecycle and recorded outcomes.',[button('Run verification',()=>confirmJob('verify'),'',!state.jobs)]),
+ return [head('Run history','Local process lifecycle and recorded outcomes.',[button('Run verification',()=>confirmJob('verify'),'',!state.jobs||state.preview)]),
   el('div',{class:'stack'},card(state.jobs===null?empty('Data unavailable'):jobTable(state.jobs),el('p',{class:'info'},t('Only lifecycle status is stored. Raw process output is not exposed.'))),
    card(sectionHead('Schedule preview'),el('p',{class:'muted'},t('Planning only. Execution requires a reserved job.')),schedule))];
 }
@@ -206,7 +208,7 @@ function render(){
   n.textContent=t(pages[n.dataset.page]);n.setAttribute('aria-current',n.dataset.page===state.page?'page':'false');
  }
  const view={overview,clients:clientsPage,runs:runsPage,findings:findingsPage,reports:reportsPage}[state.page]();
- $('view').replaceChildren(...view);
+ $('view').replaceChildren(...(state.preview?[el('p',{class:'info'},t('Preview mode · Synthetic data · Execution disabled'))]:[]),...view);
 }
 function field(label,input){return el('label',{class:'field'},t(label),input);}
 function showDialog(title,content,submit,buttonText='Save'){

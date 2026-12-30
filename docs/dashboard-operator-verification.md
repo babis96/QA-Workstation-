@@ -22,3 +22,11 @@ The DOM harness does not certify browser rendering or native form behavior.
 
 These observations are local test evidence. Independent verification of
 QA-0009-01 and real customer authorization remain pending.
+
+## Isolated preview
+
+The preview launcher was exercised over HTTP with a temporary private directory.
+The dashboard suite now executes 37 tests, all passing with none skipped.
+The preview test checks the synthetic report, storage isolation and execution
+denial. The backlog protocol suite still passes all 10 tests. The Chromium
+rendering test remains pending for the environment limitation noted above.
