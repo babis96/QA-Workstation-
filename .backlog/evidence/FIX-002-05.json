@@ -1,0 +1,24 @@
+{
+  "task_id": "FIX-002-05",
+  "source_commit": "be97a747e21d8a02a612aa296b2428a4bc669d34",
+  "artifacts": [
+    {
+      "path": "tests/privacy-boundary.test.mjs",
+      "sha256": "fc143331eeb88420d5ed0b0f21b7dfd6758f66ca3ba0d99bdeae20a8e2a54296"
+    },
+    {
+      "path": "lib/phase-eh-export-audit.mjs",
+      "sha256": "e8110fd9bf3191ccd2d78e68de1fb53d9bc2c295ca2b4d372e9cbbc89b3a8188"
+    }
+  ],
+  "runs": [
+    {
+      "name": "t119_every_output_marker_denied",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-002-05-1.txt",
+      "log_sha256": "0c9f65d256d3c25633bbb2cf93dc131e306854d6a2a945443575e6a072ea07b4"
+    }
+  ]
+}

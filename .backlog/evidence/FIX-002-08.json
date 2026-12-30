@@ -1,0 +1,24 @@
+{
+  "task_id": "FIX-002-08",
+  "source_commit": "be97a747e21d8a02a612aa296b2428a4bc669d34",
+  "artifacts": [
+    {
+      "path": "lib/qbe-reserved-runner.mjs",
+      "sha256": "003845fe4d40a9a008f990b444b82720fb66c7bc206016c432ca06088311b7c7"
+    },
+    {
+      "path": "lib/fixture-batch-budget.mjs",
+      "sha256": "bf7aa4768e23c8e6f7c3796377153bb8f3bb58e3c6bbabc851519da42220e184"
+    }
+  ],
+  "runs": [
+    {
+      "name": "t121_stop_before_during_and_after_restart",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-002-08-1.txt",
+      "log_sha256": "ad00db8f6af96a83a7f69803c2ee30707c2c1b56364dc5fa8855c6fa6cdbb78e"
+    }
+  ]
+}

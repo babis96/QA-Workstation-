@@ -1,0 +1,10 @@
+Evidence source: successful CI primary tests and scoped receipt, local fixture scope.
+https://github.com/babis96/QA-Workstation-/actions/runs/52679596358
+Source commit: be97a747e21d8a02a612aa296b2428a4bc669d34
+Scoped receipt SHA256: e498ded2832cfff078bee2b9a073e6a80793b0ef09454c3e4bdf1c0cff4e29fe
+Receipt: .backlog/evidence/logs/SCOPED-be97-52679596358.json
+Review check: t120_bytes_scope_and_time_bound
+Verified scoped reports:
+[]
+Primary passing test lines:
+2026-12-30T04:34:15.8972923Z ✔ signed capture verifies independently and rejects changed bytes, scope, signer and time (47.139512ms)

@@ -1,0 +1,24 @@
+{
+  "task_id": "FIX-002-07",
+  "source_commit": "be97a747e21d8a02a612aa296b2428a4bc669d34",
+  "artifacts": [
+    {
+      "path": "lib/scoped-evidence.mjs",
+      "sha256": "dd9fb5369d519485b3910ce4c9dfd6ce1eec633fa063230a9887db87868d52ba"
+    },
+    {
+      "path": "lib/phase-eh-service.mjs",
+      "sha256": "6476f1a3e3d2d683bf2c401b779168b8f259828ca0681f11f6c356e44ce8538e"
+    }
+  ],
+  "runs": [
+    {
+      "name": "t120_reject_mixed_and_old_runs",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-002-07-1.txt",
+      "log_sha256": "cf31d35b22df483b1fc376f27f811d4b93d163d7f9582032b6ab67cbf0114d62"
+    }
+  ]
+}

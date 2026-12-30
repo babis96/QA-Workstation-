@@ -1,0 +1,25 @@
+Evidence source: successful CI primary tests and scoped receipt, local fixture scope.
+https://github.com/babis96/QA-Workstation-/actions/runs/52679596358
+Source commit: be97a747e21d8a02a612aa296b2428a4bc669d34
+Scoped receipt SHA256: e498ded2832cfff078bee2b9a073e6a80793b0ef09454c3e4bdf1c0cff4e29fe
+Receipt: .backlog/evidence/logs/SCOPED-be97-52679596358.json
+Review check: t120_reject_mixed_and_old_runs
+Verified scoped reports:
+[
+  {
+    "file": "tests/signed-fixture-package-integration.test.cjs",
+    "names": [
+      "signed package verification checks actual files and independently trusted scope",
+      "recomputed file hashes cannot replace a signed package output",
+      "signed package rejects inconsistent rule revisions and oracle digests",
+      "attested review publication recovery and retest reject a downgraded package"
+    ],
+    "sourceSha256": "01cd7709886ad8f2fd65257ca14a5953597701939bbada5201f64b6a6c4b242e",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tapSha256": "20de66aafcb5f7ba273f3cd91fb6776b81a4517ec7840bb701f6d10f1a419e5a"
+  }
+]
+Primary passing test lines:
+2026-12-30T04:34:15.8972923Z ✔ signed capture verifies independently and rejects changed bytes, scope, signer and time (47.139512ms)
+2026-12-30T04:39:10.4927909Z ✔ receipt scope identity fingerprint and capture metadata changes fail closed (17.314366ms)
+2026-12-30T04:39:10.4929005Z ✔ replacing image and its file checksum cannot bypass capture provenance (1.248654ms)
