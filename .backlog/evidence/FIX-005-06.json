@@ -1,0 +1,36 @@
+{
+  "task_id": "FIX-005-06",
+  "source_commit": "38c3ed260feaa16e148da48d42c512fb4db32c4f",
+  "artifacts": [
+    {
+      "path": "lib/fixture-business-oracle.mjs",
+      "sha256": "7baa4f1ab18bae9aad1568d0275f226b09a34c6defe5ffb5f4db71ab148d0a0e"
+    },
+    {
+      "path": "fixtures/business-oracles.json",
+      "sha256": "dcc1bc2c09b715185668fc8960c9232e2ec1cba2c0cd607e00bc9b06c6190ee7"
+    },
+    {
+      "path": "tests/fixture-business-oracle.test.mjs",
+      "sha256": "11734d30b27aa9f449771b4fcac881d46944e1ea2b86f143f74372738873efbd"
+    }
+  ],
+  "runs": [
+    {
+      "name": "only pinned nonempty oracle contracts can authorize business assertions",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-005-06-1.txt",
+      "log_sha256": "e7cf45c34b51eaef55da677cc29e29081252f48c6b123a8275fe07875d12a3f5"
+    },
+    {
+      "name": "both sources and both repetitions must provide every approved field",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-005-06-2.txt",
+      "log_sha256": "2979e6c2163e8b023508e6bea31b50c236fa72ae72c092380462c03125a95160"
+    }
+  ]
+}

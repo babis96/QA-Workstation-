@@ -1,0 +1,36 @@
+{
+  "task_id": "FIX-003-04",
+  "source_commit": "38c3ed260feaa16e148da48d42c512fb4db32c4f",
+  "artifacts": [
+    {
+      "path": "lib/qbe-intake-consent.cjs",
+      "sha256": "713e76563d8739ba8c3371d91c7503959865f9389c407992b9f391e0d63c4a03"
+    },
+    {
+      "path": "lib/qbe-store.cjs",
+      "sha256": "4a6fa7be5051f64fa371fed1af1b9ef3e0a2dbc87087439e4bde4472bcd9f32f"
+    },
+    {
+      "path": "tests/qbe-intake-draft.test.mjs",
+      "sha256": "a74c8e6c2bf57c120d576c9a98fcfac14a8dd16a6b857d2c40c5ac46df7a25ec"
+    }
+  ],
+  "runs": [
+    {
+      "name": "draft revisions persist per tenant and stale updates cannot overwrite",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-003-04-1.txt",
+      "log_sha256": "314feebe411682c1a76a6f2235d7790d72199b6f707a953eda1bf6e14675676f"
+    },
+    {
+      "name": "signed consent expires or revokes and a changed scope requires new approval",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-003-04-2.txt",
+      "log_sha256": "d572a70f9d2f357066c490fe6abfac88319afec5946b7f82c0d959d55908a5bf"
+    }
+  ]
+}

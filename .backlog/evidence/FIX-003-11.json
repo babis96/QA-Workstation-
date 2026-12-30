@@ -1,0 +1,36 @@
+{
+  "task_id": "FIX-003-11",
+  "source_commit": "38c3ed260feaa16e148da48d42c512fb4db32c4f",
+  "artifacts": [
+    {
+      "path": "lib/qbe-fixture-billing.cjs",
+      "sha256": "2d28ddadc668fd9b48ab37ea4829c809884707467b8bdff93d68a5867ad4ea07"
+    },
+    {
+      "path": "lib/qbe-store.cjs",
+      "sha256": "4a6fa7be5051f64fa371fed1af1b9ef3e0a2dbc87087439e4bde4472bcd9f32f"
+    },
+    {
+      "path": "scripts/qbe-fixture-billing.mjs",
+      "sha256": "44fc31783a4cda5b73c639c2ac00baadece05be1a17fc957a2ccea33570e6c28"
+    },
+    {
+      "path": "tests/helpers/fixture-billing-check.mjs",
+      "sha256": "b03b51065d08297d15a95e558545bba53dcf8e9fd4c50448d9a2671c164bef06"
+    },
+    {
+      "path": "tests/qbe-intake-draft.test.mjs",
+      "sha256": "a74c8e6c2bf57c120d576c9a98fcfac14a8dd16a6b857d2c40c5ac46df7a25ec"
+    }
+  ],
+  "runs": [
+    {
+      "name": "signed consent expires or revokes and a changed scope requires new approval",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-003-11-1.txt",
+      "log_sha256": "73fed698711028c418924d2b7d69d52b9a70eed0d15832fe2d0ac3bfba648a63"
+    }
+  ]
+}

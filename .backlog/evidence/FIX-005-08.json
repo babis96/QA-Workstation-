@@ -1,0 +1,40 @@
+{
+  "task_id": "FIX-005-08",
+  "source_commit": "38c3ed260feaa16e148da48d42c512fb4db32c4f",
+  "artifacts": [
+    {
+      "path": "lib/fixture-outcomes.mjs",
+      "sha256": "3c4c8db3b5ab75407598284bd1c056f43ed4146b3147f4210fe20cf3c5b7c23a"
+    },
+    {
+      "path": "lib/ecja-applicability.mjs",
+      "sha256": "e23b99a823ea29f29349be0fc736e348db03a94da58d99dae35ee376deb06c9c"
+    },
+    {
+      "path": "tests/fixture-outcomes.test.mjs",
+      "sha256": "1b356be28ffff65dd6b535dc4d8bb2963fdf26e43e8a572c7831a3b2f45241de"
+    },
+    {
+      "path": "tests/ecja-applicability.test.mjs",
+      "sha256": "230a78134d9dbaedb2c0671b88c86df337a78d1f66432254075b0469e029c7bf"
+    }
+  ],
+  "runs": [
+    {
+      "name": "runner, access and incomplete data failures retain distinct reasons",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-005-08-1.txt",
+      "log_sha256": "4168700258fd0b7dec9bffe41b20ec0b2a0fa7167f407f0b4397890371903e68"
+    },
+    {
+      "name": "non-applicability requires signed scoped review and actual source bytes",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-005-08-2.txt",
+      "log_sha256": "3dedcf04e7cbc666d61df1e6988d4d894b639e3985589d1720e904cdb2c980ef"
+    }
+  ]
+}

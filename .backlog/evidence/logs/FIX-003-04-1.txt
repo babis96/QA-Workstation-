@@ -1,0 +1,12 @@
+Check: draft revisions persist per tenant and stale updates cannot overwrite
+Command: ['node', '--test', '--test-name-pattern=^draft\\ revisions\\ persist\\ per\\ tenant\\ and\\ stale\\ updates\\ cannot\\ overwrite$', 'tests/qbe-intake-draft.test.mjs']
+Local fixture keys and evidence only.
+✔ draft revisions persist per tenant and stale updates cannot overwrite (29.92703ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 321.962346
