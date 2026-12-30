@@ -94,6 +94,50 @@ def write_bundle(output, bundle):
             os.unlink(temp)
 
 
+def final_checkpoint_ids(root, trust):
+    """Require the complete checkpoint set before offering final review."""
+    manifest = json.loads(inside(root, "config/product-checkpoints.json").read_text())
+    ids = [row["id"] for row in manifest["checkpoints"]]
+    if (len(ids) != 92 or len(set(ids)) != 92 or
+            any(not re.fullmatch(r"FIX-\d{3}-\d{2}", ident) for ident in ids)):
+        raise ValueError("The complete set of 92 checkpoints is required")
+    present = {p.stem for p in (root / ".backlog/tasks").glob("FIX-*.json")}
+    if present != set(ids):
+        raise ValueError("Checkpoint files differ from the product manifest")
+    status = {row["id"]: row for row in call(root, trust, "status")}
+    pending = []
+    for ident in ids:
+        task = read_task(root, ident)
+        row = status.get(ident, {})
+        if not task.get("required") or task["verification"] == "self":
+            raise ValueError(ident + ": external verification required")
+        if row.get("status") == "done" and row.get("effective") == "done":
+            continue
+        if row.get("status") != "awaiting_verification":
+            raise ValueError(ident + ": checkpoint is not ready for final review")
+        if any(status.get(dep, {}).get("effective") != "done" for dep in task["depends_on"]):
+            raise ValueError(ident + ": prerequisite is not verified")
+        pending.append(ident)
+    return pending
+
+
+def finish_reviewed(root, trust, actor, ids, states, receipts):
+    """Apply the saved attestations only while the reviewed evidence is unchanged."""
+    if len(ids) != len(receipts) or set(ids) != set(states) or len(set(ids)) != len(ids):
+        raise ValueError("Incomplete review batch")
+    with tempfile.TemporaryDirectory(prefix="qa-reviewed-") as directory:
+        for ident, receipt in zip(ids, receipts):
+            current = snapshot(root, trust, ident, actor)
+            if fingerprint(current) != states[ident]:
+                raise ValueError(ident + ": changed after review; remaining tasks not finished")
+            receipt_file = Path(directory) / "receipt.json"
+            write_bundle(receipt_file, receipt)
+            result = call(root, trust, "finish", ident, "--rev", str(current[0]["revision"]),
+                          "--actor", actor, "--receipt", str(receipt_file))
+            if result.get("status") != "done":
+                raise ValueError(ident + ": finish did not complete")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
@@ -104,6 +148,8 @@ def main(argv=None):
     select = parser.add_mutually_exclusive_group(required=True)
     select.add_argument("--task", action="append", help="Task ID; repeat to select more")
     select.add_argument("--all-pending", action="store_true", help="Select all pending product checkpoints and requirements")
+    select.add_argument("--finalize-checkpoints", action="store_true",
+                        help="Review and finish the 92 checkpoints in one confirmation when all are ready")
     args = parser.parse_args(argv)
     if not sys.stdin.isatty():
         raise ValueError("An interactive reviewer terminal is required")
@@ -118,7 +164,12 @@ def main(argv=None):
     if entry["role"] != "human":
         raise ValueError("A configured human reviewer is required")
     pub = (trust.parent / entry["public_key"]).resolve(strict=True).read_text(encoding="utf-8")
-    if args.all_pending:
+    if args.finalize_checkpoints:
+        ids = final_checkpoint_ids(root, trust)
+        if not ids:
+            print("ALL_92_CHECKPOINTS_VERIFIED")
+            return 0
+    elif args.all_pending:
         ids = []
         for path in sorted((root / ".backlog/tasks").glob("*.json")):
             t = json.loads(path.read_text(encoding="utf-8"))
@@ -144,6 +195,9 @@ def main(argv=None):
             if path not in files:
                 files.append(path)
             print("  [" + str(files.index(path) + 1) + "] " + path + "  " + digest)
+    if args.finalize_checkpoints:
+        print("\nFinal checkpoint review. Enter attests the reviewed batch and marks these checkpoints done.")
+        print("This does not authorize sales, production activity or release.")
     print("\nInspect the evidence and source before confirming.")
     while True:
         answer = input("Number to view a file, q to cancel, Enter to attest this reviewed batch: ").strip()
@@ -171,6 +225,11 @@ def main(argv=None):
         receipts.append(receipt)
     write_bundle(output, {"receipts": receipts, "public_key": pub})
     print("SAVED", output, "| signatures", len(receipts))
+    if args.finalize_checkpoints:
+        finish_reviewed(root, trust, args.actor, ids, states, receipts)
+        if final_checkpoint_ids(root, trust):
+            raise ValueError("Some checkpoints remain unverified")
+        print("ALL_92_CHECKPOINTS_VERIFIED")
     return 0
 
 

@@ -86,6 +86,53 @@ class BatchReviewTests(unittest.TestCase):
                 batch.main(self.args)
         sign.assert_not_called()
 
+    def test_final_checkpoint_gate_requires_every_verified_prerequisite(self):
+        ids = ["FIX-%03d-01" % i for i in range(1, 93)]
+        config = self.root / "config"
+        tasks = self.root / ".backlog/tasks"
+        config.mkdir()
+        tasks.mkdir(parents=True)
+        (config / "product-checkpoints.json").write_text(json.dumps({
+            "checkpoints": [{"id": ident} for ident in ids]}))
+        statuses = [{"id": "QA-0201", "status": "done", "effective": "done"}]
+        for ident in ids:
+            (tasks / (ident + ".json")).write_text(json.dumps({
+                "id": ident, "required": True, "verification": "independent",
+                "depends_on": ["QA-0201"]}))
+            statuses.append({"id": ident, "status": "awaiting_verification",
+                             "effective": "awaiting_verification"})
+        with patch.object(batch, "call", return_value=statuses):
+            self.assertEqual(batch.final_checkpoint_ids(self.root, self.trust), ids)
+            statuses[1]["status"] = "open"
+            with self.assertRaisesRegex(ValueError, "not ready"):
+                batch.final_checkpoint_ids(self.root, self.trust)
+            statuses[1]["status"] = "awaiting_verification"
+            statuses[0]["effective"] = "stale"
+            with self.assertRaisesRegex(ValueError, "prerequisite"):
+                batch.final_checkpoint_ids(self.root, self.trust)
+            statuses[0]["effective"] = "done"
+            statuses[1].update(status="done", effective="stale")
+            with self.assertRaisesRegex(ValueError, "not ready"):
+                batch.final_checkpoint_ids(self.root, self.trust)
+
+    def test_final_finish_rechecks_evidence_and_rejects_incomplete_batch(self):
+        state = ({"revision": 4}, [{"id": "AC1", "pass": True}], {"file": "hash"})
+        states = {"FIX-001-01": batch.fingerprint(state)}
+        with self.assertRaisesRegex(ValueError, "Incomplete"):
+            batch.finish_reviewed(self.root, self.trust, "reviewer", list(states), states, [])
+        changed = (state[0], state[1], {"file": "changed"})
+        with patch.object(batch, "snapshot", return_value=changed), \
+             patch.object(batch, "call") as finish:
+            with self.assertRaisesRegex(ValueError, "changed after review"):
+                batch.finish_reviewed(self.root, self.trust, "reviewer",
+                                      list(states), states, [{"signature": "test"}])
+        finish.assert_not_called()
+        with patch.object(batch, "snapshot", return_value=state), \
+             patch.object(batch, "call", return_value={"status": "done"}) as finish:
+            batch.finish_reviewed(self.root, self.trust, "reviewer",
+                                  list(states), states, [{"signature": "test"}])
+        self.assertEqual(finish.call_args.args[2:4], ("finish", "FIX-001-01"))
+
 
 if __name__ == "__main__":
     unittest.main()
