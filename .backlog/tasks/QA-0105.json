@@ -6,8 +6,8 @@
   "level": 2,
   "title": "Review phase E task contracts",
   "outcome": "Produce and independently review the task contracts for all imported phase E requirements.",
-  "status": "awaiting_verification",
-  "revision": 3,
+  "status": "done",
+  "revision": 4,
   "priority": 5,
   "required": true,
   "required_capability": 3,
@@ -69,7 +69,42 @@
   ],
   "worker": "codex",
   "lease": null,
-  "result": null,
+  "result": {
+    "at": 1798601055,
+    "verifier": "anastasis-reviewer",
+    "mode": "independent",
+    "task_hash": "80d5952e08f8630b223c185893fcf5ecfe030c152b72b9aee7d663248cc2ad3f",
+    "checks": [
+      {
+        "id": "AC1",
+        "pass": true,
+        "detail": "ok",
+        "sha256": "34df372c2bf48f80661049b7db0b67cea7a48cf58179819741cd607776e88408"
+      }
+    ],
+    "prerequisites": [],
+    "receipt": {
+      "payload": {
+        "project": "QA",
+        "task_id": "QA-0105",
+        "revision": 3,
+        "task_hash": "80d5952e08f8630b223c185893fcf5ecfe030c152b72b9aee7d663248cc2ad3f",
+        "prerequisites": [],
+        "checks": [
+          {
+            "id": "AC1",
+            "pass": true,
+            "detail": "ok",
+            "sha256": "34df372c2bf48f80661049b7db0b67cea7a48cf58179819741cd607776e88408"
+          }
+        ],
+        "verifier": "anastasis-reviewer",
+        "role": "human",
+        "at": 1798601004
+      },
+      "signature": "93acec9682601ab9ec928623b1761f66769895a88fa25984cdec6665e931238d8e0dcaa5035a6afd66944310a00383c5c235efe5388be27bb31e0c2bb036a308"
+    }
+  },
   "events": [
     {
       "at": 1798271697,
@@ -88,6 +123,12 @@
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798601055,
+      "actor": "anastasis-reviewer",
+      "action": "finish",
+      "detail": "Verification passed"
     }
   ],
   "provenance": null
