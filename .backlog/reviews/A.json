@@ -6,7 +6,7 @@
       "spec_hash": "24e9d8b1eaa2929d7cc063635690d66ac77d7225c993bd078e9dd72fb43267cd",
       "dependency_notes": "Separate fixture and live policy; reuse QBE-003 architecture before enabling any runner.",
       "disposition": "ready",
-      "reason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "reason": "The gateway and fixture grants provide a starting point for default-deny policy checks. Preserve the legacy staging gate and verify production separation independently.",
       "artifacts": [
         "lib/qbe-execution-gateway.mjs",
         "lib/fixture-resource-grants.mjs"
@@ -24,7 +24,7 @@
       "spec_hash": "699db9fae9f065ed6e2843b58f2926542840511392a4a1d0f846bcac40115bae",
       "dependency_notes": "Depends on UEA-003 network boundary. Fixture guards do not establish production DNS controls.",
       "disposition": "ready",
-      "reason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "reason": "The gateway and fixture grants provide read-only fixture controls. DNS, redirect, frame and worker denial require separate network-boundary checks.",
       "artifacts": [
         "lib/qbe-execution-gateway.mjs",
         "lib/fixture-resource-grants.mjs"
@@ -42,7 +42,7 @@
       "spec_hash": "cbf56bbab214ae35ad1ce4a17144027a48317b222d3e10e864bfcbd2146ee1bb",
       "dependency_notes": "Depends on APQA-003 scope. Explicit action classification must reject ambiguous controls.",
       "disposition": "ready",
-      "reason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "reason": "Fixture grants and the phase service provide action admission points. Check ambiguous controls and buy-now or submit decoys after scope is defined.",
       "artifacts": [
         "lib/fixture-resource-grants.mjs",
         "lib/phase-eh-service.mjs"
@@ -60,7 +60,7 @@
       "spec_hash": "5f342dfb06a446b98249d8993054f4a67dce5017bfef5ac3d7d8a3aef27a557a",
       "dependency_notes": "Depends on APQA-005; browser contexts require tenant isolation and no retained credentials.",
       "disposition": "ready",
-      "reason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "reason": "The reserved runner and phase service are candidates for fresh browser-context isolation. Verify tenant separation and absence of retained credentials.",
       "artifacts": [
         "lib/qbe-reserved-runner.mjs",
         "lib/phase-eh-service.mjs"
@@ -78,7 +78,7 @@
       "spec_hash": "e504eaf2439e81f72291d338af1bcf65bec5f2f8c29a442a7f4acc63c439b887",
       "dependency_notes": "Depends on APQA-005; reuse the shared browser budget and cancellation guards.",
       "disposition": "ready",
-      "reason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "reason": "The batch budget and reserved runner are candidates for shared limits and cancellation. Verify per-host limits and stopping on 401, 403 and 429.",
       "artifacts": [
         "lib/fixture-batch-budget.mjs",
         "lib/qbe-reserved-runner.mjs"
@@ -96,7 +96,7 @@
       "spec_hash": "0a84d0e41b0798259b97eb07fbaecd9f8febc844d54f94eefa9efe69cfd1adcc",
       "dependency_notes": "Depends on APQA-007. Existing redaction tests cover selected fields; retention requires separate checks.",
       "disposition": "ready",
-      "reason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "reason": "Privacy scrubbing and scoped capture provide redaction candidates, with selected tests in privacy-boundary. Consent and retention need separate coverage.",
       "artifacts": [
         "lib/phase-privacy.mjs",
         "lib/scoped-evidence.mjs",
@@ -115,7 +115,7 @@
       "spec_hash": "5b4ed38adf45e8bf8404d8b6a6703d0bbb6921bcca8ee4b744261c1d0985b573",
       "dependency_notes": "Depends on APQA-014. Stop and quarantine can be tested locally; an agreed notification channel and human review remain external.",
       "disposition": "ready",
-      "reason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "reason": "The store and delivery modules provide local stop and quarantine candidates. Owner notification requires an agreed channel and human review.",
       "artifacts": [
         "lib/qbe-store.cjs",
         "lib/qbe-delivery.cjs"
@@ -133,7 +133,7 @@
       "spec_hash": "766f9677283c9b1bb59aae7be513e35d1bedfa5b97d282b8d97171bdbc55476c",
       "dependency_notes": "Depends on APQA-021. Existing synthetic orders are relevant; adversarial forbidden-effect assertions require review.",
       "disposition": "ready",
-      "reason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "reason": "The phase browser tests include synthetic orders. Review their assertions and add adversarial coverage for forbidden effects before accepting the benchmark.",
       "artifacts": [
         "tests/phase-eh-browser.test.mjs",
         "lib/phase-eh-service.mjs"
@@ -162,7 +162,7 @@
       "spec_hash": "07a87b1fa9c81e1eaf6d576c00895de1264ed1ac52203deb3157f9558873d825",
       "dependency_notes": "Baseline and traceability already inventory source commits. Verify overlaps against the original interfaces.",
       "disposition": "ready",
-      "reason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "reason": "The baseline, traceability index and audit script support source inventory. Check interface overlaps and a deliberately failing duplicate fixture.",
       "artifacts": [
         "config/product-baseline.json",
         "config/product-traceability.json",
@@ -181,7 +181,7 @@
       "spec_hash": "ee5cd4ac15f6e83d39f4c63c4a38e98b2c64f2d59e8583f24dc30b1d4b8d59af",
       "dependency_notes": "Depends on QBE-001 inventory. Architecture must identify trust boundaries and local-first failure modes.",
       "disposition": "ready",
-      "reason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "reason": "The gateway and store identify candidate execution and persistence boundaries. Document local failure modes and obtain operator review of the threat model.",
       "artifacts": [
         "lib/qbe-execution-gateway.mjs",
         "lib/qbe-store.cjs"
@@ -199,7 +199,7 @@
       "spec_hash": "c9aac80b1380ef1538c9a17b0b3ece2ee6380e05a59e92b1d84f1bd2dad1af07",
       "dependency_notes": "Depends on QBE-003. Reuse scoped SQLite migration and restore tests.",
       "disposition": "ready",
-      "reason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "reason": "The store, SQLite recovery module and recovery test support tenant-data and migration review. Verify both tenant isolation and rejection cases.",
       "artifacts": [
         "lib/qbe-store.cjs",
         "lib/qbe-sqlite-recovery.cjs",
@@ -218,7 +218,7 @@
       "spec_hash": "36844b185fee50c3404fb52b9f0b30f594f1fa6ad2403acabdc273ba0d250c0c",
       "dependency_notes": "Depends on QBE-003. Shared limits and zero-spend reservations must cover failure and replay.",
       "disposition": "ready",
-      "reason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "reason": "The batch budget and reserved runner provide shared-limit candidates. Verify zero-spend reservations under replay and failure.",
       "artifacts": [
         "lib/fixture-batch-budget.mjs",
         "lib/qbe-reserved-runner.mjs"
@@ -236,7 +236,7 @@
       "spec_hash": "7617680bdbafb56c3f1c535a2736a0db0701982e84e5a7b1abe6424b30c58ac6",
       "dependency_notes": "Depends on UEA-003. Privacy and scope checks exist; network boundary attacks require separate adversarial fixtures.",
       "disposition": "ready",
-      "reason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "reason": "Privacy and scoped-evidence tests cover selected boundaries. Add adversarial network fixtures to establish SSRF denial alongside tenant isolation.",
       "artifacts": [
         "tests/privacy-boundary.test.mjs",
         "tests/scoped-evidence.test.mjs",
@@ -255,7 +255,7 @@
       "spec_hash": "4ff70737053b4f2eb2b44554705b9025f914ec5b6392d886e59a65faca196c6d",
       "dependency_notes": "Depends on QBE-004. SQLite restore and publication crash tests overlap; operator drill evidence remains.",
       "disposition": "ready",
-      "reason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "reason": "SQLite and publication recovery tests provide crash-recovery candidates. The operator restore drill and review remain to be recorded.",
       "artifacts": [
         "lib/qbe-sqlite-recovery.cjs",
         "tests/sqlite-recovery.test.mjs",
@@ -274,7 +274,7 @@
       "spec_hash": "98c7c9784b068cc412cfeff2c4ab35ddec2a438b994b526cdef8be8a2ff2e7f1",
       "dependency_notes": "Depends on QBE-001. Pin report source blobs and record existing golden tests.",
       "disposition": "ready",
-      "reason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "reason": "The phase baseline and product baseline can pin report sources. Confirm all four inspected blobs and inventory the existing golden tests.",
       "artifacts": [
         "config/phase-eh-baseline.json",
         "config/product-baseline.json"
@@ -292,7 +292,7 @@
       "spec_hash": "ee3c07582609a680cd5842f1f94c47f08bf6581608a794f750b2f57408adb235",
       "dependency_notes": "Depends on RIE-006. Review HTML escaping, PDF content and secret-bearing links.",
       "disposition": "ready",
-      "reason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "reason": "The privacy guard, report renderer and privacy tests provide security-review candidates. Verify escaping and rejection of secret-bearing external links in output.",
       "artifacts": [
         "dashboard/privacy-guard.mjs",
         "dashboard/premium-report.mjs",
@@ -322,7 +322,7 @@
       "spec_hash": "2592fed112f81e770ebe8865555024308488fe364c897c537bde89184ffe09fe",
       "dependency_notes": "Depends on QBE-001. Snapshot discovery, preflight and scaffold behavior without changing outputs.",
       "disposition": "ready",
-      "reason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "reason": "The discovery module and product baseline provide a snapshot starting point. Record preflight and scaffold behavior and check unchanged regression outputs.",
       "artifacts": [
         "lib/phase-eh-discovery.mjs",
         "config/product-baseline.json"
@@ -340,7 +340,7 @@
       "spec_hash": "a922266d44ba1d0c1c51cb3c2865b85403ad8a8e41addf7320792ff6cf28a32c",
       "dependency_notes": "Depends on APQA-001. Reuse policy scope, environment and budget validation.",
       "disposition": "ready",
-      "reason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "reason": "The gateway and fixture grants provide policy-admission candidates. Verify versioned origins, actions, environments, expiry and budgets, including unknown actions.",
       "artifacts": [
         "lib/qbe-execution-gateway.mjs",
         "lib/fixture-resource-grants.mjs"
@@ -358,7 +358,7 @@
       "spec_hash": "304ba1c9a990020de0a37d3ba8944860ae994d78ba07fa2218389e1437a077b9",
       "dependency_notes": "Depends on UEA-002. Loopback fixture guards cover a subset; production DNS and redirect controls need tests.",
       "disposition": "ready",
-      "reason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "reason": "The gateway and reserved runner cover fixture admission only. Plan separate DNS rebinding, redirect, private-address and unapproved-subresource tests.",
       "artifacts": [
         "lib/qbe-execution-gateway.mjs",
         "lib/qbe-reserved-runner.mjs"
@@ -376,7 +376,7 @@
       "spec_hash": "be679e3f162643ee752e02adddcb39bf6cb2cede572bb5b284e4d1d9b761c57d",
       "dependency_notes": "Depends on UEA-003. Shared request and byte budgets exist; CPU, memory and elapsed-time caps remain.",
       "disposition": "ready",
-      "reason": "Planned checks require independent review; existing artifacts are reuse candidates.",
+      "reason": "The batch budget and reserved runner cover request and byte limits. CPU, memory and elapsed-time caps still need explicit checks with cancellation and zero paid use.",
       "artifacts": [
         "lib/fixture-batch-budget.mjs",
         "lib/qbe-reserved-runner.mjs"
