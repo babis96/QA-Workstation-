@@ -17,6 +17,9 @@ test('plans cannot redirect to a foreign origin or duplicate cases',()=>{
 test('missing and blocked groups never become passes',()=>{
   const events=CHECKS.map(group=>({caseId:id,group,status:'pass',findings:[]}));
   assert.equal(normalize(plan,events)[0].status,'pass');
+  assert.equal(normalize(plan,events,{[id]:'passed'})[0].status,'pass');
+  assert.equal(normalize(plan,events,{[id]:'failed'})[0].checks.find(c=>c.id==='checkout').status,'blocked');
+  assert.equal(normalize(plan,events,{})[0].status,'inconclusive');
   assert.equal(normalize(plan,events.slice(1))[0].status,'inconclusive');
   events[0].status='blocked';assert.equal(normalize(plan,events)[0].checks[0].status,'blocked');
   events[1]={...events[1],status:'fail',findings:[{code:'soft_404',evidence:'HTTP 200 observed'}]};

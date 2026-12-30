@@ -21,8 +21,10 @@ customers, and repeated runs can consume it.
 
 5. Import aster-results.json into the arena and finalize. The separate
    aster-results.json.native.json summarizes the original Workstation checkout
-   contract. The normalized findings use additional Aster-specific checks and
-   the existing Workstation HTTP rules. No result is a release certification.
+   contract and records each case. A failed or missing native checkout makes
+   the normalized checkout check blocked when its API check passed. The
+   normalized findings also use Aster-specific checks and the existing
+   Workstation HTTP rules. No result is a release certification.
 
 ASTER_ARENA_BROWSER can be chromium, firefox or webkit. The default is chromium.
 For a local numeric loopback server, pass its exact origin. The runner permits

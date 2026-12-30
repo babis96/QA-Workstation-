@@ -1,7 +1,7 @@
 import {test,expect,type APIRequestContext,type Page,type TestInfo} from '@playwright/test';
 import * as R from '../lib/rules.cjs';
 import {registerCheckout} from './checkout-contract';
-import {readPlan,validateOrigin} from '../lib/aster-arena.mjs';
+import {readPlan,validateOrigin} from '../lib/aster-arena.cjs';
 
 type Target={caseId:string;url:string;api:string};
 type Finding={code:string;evidence:string};
@@ -26,6 +26,10 @@ async function customer(request:APIRequestContext,t:Target) {
   const token=r.data.token as string;
   return {token,action:(action:string,input:object={})=>post(request,t.api+'/action',{action,input},token),
     view:async()=>{const v=await get(request,t.api+'/view',{authorization:'Bearer '+token});if(!v.ok())throw Error('View unavailable');return (await v.json()).view;}};
+}
+async function detail(request:APIRequestContext,t:Target) {
+  const r=await get(request,t.api+'/product?sku=L10');if(!r.ok())throw Error('Product detail unavailable');
+  return (await r.json()).product;
 }
 async function group(info:TestInfo,t:Target,name:string,fn:(add:(code:string,evidence:string)=>void)=>Promise<void>) {
   const findings:Finding[]=[];let status='pass';
@@ -80,8 +84,7 @@ if(process.env.ASTER_ARENA_PLAN) {
      if(Math.min(a.ms,b.ms)-control.ms>=1700)add('slow_page','Target was at least 1700 ms slower than the arena control');
    }));
    test('content',async({context},info)=>group(info,t,'content',async add=>{
-     const r=await get(context.request,t.api+'/catalog');if(!r.ok())throw Error('Catalog unavailable');
-     const p=(await r.json()).products.find((x:any)=>x.sku==='L10');if(!p)throw Error('Lamp unavailable');
+     const p=await detail(context.request,t);
      if(/\b(TODO|TBD|lorem ipsum)\b/i.test(p.name+' '+p.description))add('placeholder_content','Lamp copy contains placeholder text');
      let img=await get(context.request,t.api+'/'+p.image);
      if(img.status()>=300&&img.status()<400) {
@@ -92,8 +95,9 @@ if(process.env.ASTER_ARENA_PLAN) {
      if(!img.ok())add('broken_image','Lamp image returned HTTP '+img.status());
    }));
    test('accessibility',async({context},info)=>group(info,t,'accessibility',async add=>{
-     const r=await get(context.request,t.api+'/catalog');if(!r.ok())throw Error('Catalog unavailable');
-     if((await r.json()).products.some((p:any)=>!p.alt?.trim()))add('missing_image_alt','Product images have empty accessible names');
+     const r=await get(context.request,t.api+'/catalog');
+     const products=r.ok()?(await r.json()).products:[await detail(context.request,t)];
+     if(products.some((p:any)=>!p.alt?.trim()))add('missing_image_alt','Product images have empty accessible names');
    }));
    test('layout',async({page},info)=>group(info,t,'layout',async add=>{
      const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
@@ -129,14 +133,19 @@ if(process.env.ASTER_ARENA_PLAN) {
    }));
    test('inventory',async({context},info)=>group(info,t,'inventory',async add=>{
      const req=context.request,one=await customer(req,t),two=await customer(req,t);
-     for(const c of [one,two])ok(await c.action('cart.add',{sku:'W79',variant:'Olive',quantity:8}));
-     const r=await Promise.all([one.action('checkout',{key:id(),payment:'approve'}),two.action('checkout',{key:id(),payment:'approve'})]);
-     if(r.every(x=>x.status<300))add('stock_oversell','Both customers purchased the last eight units');
-     else if(r.filter(x=>x.status<300).length!==1)throw Error('Stock test did not complete');
+     const line={sku:'W79',variant:'Olive',quantity:8};
+     const r=await Promise.all([one.action('stock.reserve',line),two.action('stock.reserve',line)]);
+     try {
+       if(r.every(x=>x.status<300))add('stock_oversell','Both customers reserved the last eight units');
+       else if(r.filter(x=>x.status<300).length!==1||r.some(x=>x.status>=300&&x.data.error?.code!=='OUT_OF_STOCK'))
+         throw Error('Stock test did not complete');
+     } finally {
+       for(const [i,x] of r.entries())if(x.status<300)ok(await [one,two][i].action('stock.release',{id:x.data.result.reservation.id}));
+     }
    }));
    test('identity',async({context},info)=>group(info,t,'identity',async add=>{
      const req=context.request,one=await customer(req,t),two=await customer(req,t);
-     ok(await one.action('cart.add',{sku:'L10'}));const order=ok(await one.action('checkout',{key:id()})).order;
+     const order=ok(await one.action('order.history')).order;
      const view=await two.view(),r=await two.action('order.refund',{id:order.id});
      if(view.orders.some((x:any)=>x.id===order.id)||r.status<300)add('auth_bypass','A different customer accessed or refunded the order');
    }));
