@@ -7,7 +7,7 @@
   "title": "Prepare reproducible verification inputs for pending reviews",
   "outcome": "Collect structural observations and content hashes for the 14 pending reviews without certifying their outcomes.",
   "status": "done",
-  "revision": 8,
+  "revision": 12,
   "priority": 1,
   "required": false,
   "required_capability": 2,
@@ -66,16 +66,16 @@
   "worker": "codex",
   "lease": null,
   "result": {
-    "at": 1798560842,
+    "at": 1798599673,
     "verifier": "codex",
     "mode": "self",
-    "task_hash": "5e2029a90148252b1acbdce5a21821e45f45eb2b40f07c49561269c3fa05d4c2",
+    "task_hash": "68c4dbfeca248832931c749faae3509673351ccbad452a8214a7d619a547268f",
     "checks": [
       {
         "id": "AC1",
         "pass": true,
         "detail": "ok",
-        "sha256": "bf318589b0607e9808d1197aa7287b0a929b5e06f841e9fc19429f8cce081ab9"
+        "sha256": "8af5520c2c695e30311f7afdcbac905e4a01c35cca9fdeef37d146216bb47c04"
       }
     ],
     "prerequisites": [],
@@ -126,6 +126,30 @@
     },
     {
       "at": 1798560842,
+      "actor": "codex",
+      "action": "finish",
+      "detail": "Verification passed"
+    },
+    {
+      "at": 1798599672,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Refresh self-check after regenerating the Phase A verification handoff"
+    },
+    {
+      "at": 1798599672,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798599673,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798599673,
       "actor": "codex",
       "action": "finish",
       "detail": "Verification passed"
