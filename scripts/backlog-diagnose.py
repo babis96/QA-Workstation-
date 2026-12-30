@@ -14,7 +14,7 @@ bp = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(bp)
 
 
-def diagnose(project, tasks, *, now=None, capability=3, actions=None, budget=0, currency="EUR"):
+def diagnose(project, tasks, *, now=None, capability=3, actions=None, budget=0, currency="EUR", trust_path=None):
     if capability not in range(4) or type(budget) is not int or budget < 0:
         bp.fail("invalid worker capability or budget")
     if not isinstance(currency, str) or not re.fullmatch(r"[A-Z]{3}", currency):
@@ -22,7 +22,7 @@ def diagnose(project, tasks, *, now=None, capability=3, actions=None, budget=0, 
     actions = bp.ACTIONS if actions is None else set(actions)
     if not actions <= bp.ACTIONS:
         bp.fail("invalid worker actions")
-    ctx = bp.Context(project, tasks, now=int(time.time()) if now is None else now)
+    ctx = bp.Context(project, tasks, now=int(time.time()) if now is None else now, trust_path=trust_path)
     rows = []
     for ident, task in sorted(tasks.items()):
         effective = ctx.state(task)
@@ -74,6 +74,7 @@ def diagnose(project, tasks, *, now=None, capability=3, actions=None, budget=0, 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
+    parser.add_argument("--trust", type=Path, help="Trusted verifier configuration")
     parser.add_argument("--id")
     parser.add_argument("--capability", type=int, default=3, choices=range(4))
     parser.add_argument("--actions", default="read,edit,test")
@@ -86,7 +87,7 @@ def main():
             tasks = project.load()
             result = diagnose(project, tasks, capability=args.capability,
                               actions=bp.permissions_arg(args.actions),
-                              budget=args.budget_minor, currency=args.currency)
+                              budget=args.budget_minor, currency=args.currency, trust_path=args.trust)
         if args.id:
             selected = [r for r in result["tasks"] if r["id"] == args.id]
             if not selected:
