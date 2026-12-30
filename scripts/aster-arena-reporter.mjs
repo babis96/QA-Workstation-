@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import {readPlan,normalize,validateOrigin} from '../lib/aster-arena.mjs';
 export default class AsterReporter {
-  events=[];nativeByCase={};blocked=[];native={passed:0,failed:0,skipped:0,other:0};errors=0;
+  events=[];nativeByCase={};nativeErrors={};blocked=[];native={passed:0,failed:0,skipped:0,other:0};errors=0;
   onError() {this.errors++;console.error('Aster runner encountered a global Playwright error.');}
   onTestEnd(test,result) {
     const a=result.annotations?.find(x=>x.type==='aster-check');
@@ -16,7 +16,15 @@ export default class AsterReporter {
       const k=result.status==='passed'?'passed':result.status==='failed'?'failed':result.status==='skipped'?'skipped':'other';
       this.native[k]++;
       const id=test.titlePath().join(' ').match(/Aster ([a-f0-9-]{36})/)?.[1];
-      if(id)this.nativeByCase[id]=result.status;
+      if(id) {
+        this.nativeByCase[id]=result.status;
+        if(result.status!=='passed')this.nativeErrors[id]={
+          status:result.status,
+          steps:(result.steps||[]).filter(s=>s.error).map(s=>s.title).slice(0,3),
+          errors:(result.errors||[]).map(e=>String(e.message||'').replace(/\x1b\[[0-9;]*m/g,'').split('\n')[0]
+            .replace(/https?:\/\/\S+/g,'[url]').slice(0,160)).slice(0,2)
+        };
+      }
     }
   }
   onEnd() {
@@ -24,7 +32,7 @@ export default class AsterReporter {
     const results=normalize(plan,this.events,this.nativeByCase);
     fs.writeFileSync(process.env.ASTER_ARENA_OUTPUT,JSON.stringify(results,null,2),{flag:'wx',mode:0o600});
     fs.writeFileSync(process.env.ASTER_ARENA_OUTPUT+'.native.json',JSON.stringify({nativeCheckout:this.native,
-      byCase:this.nativeByCase,blocked:this.blocked,globalErrors:this.errors,
+      byCase:this.nativeByCase,nativeErrors:this.nativeErrors,blocked:this.blocked,globalErrors:this.errors,
       note:'Native checkout tests stop at the form. Intentional fault failures are expected. This summary does not certify a release.'},null,2),{flag:'wx',mode:0o600});
   }
 }

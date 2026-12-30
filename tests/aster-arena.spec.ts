@@ -27,15 +27,16 @@ async function post(request:APIRequestContext,url:string,data:object,token?:stri
   const origin=validateOrigin(process.env.ASTER_ARENA_ORIGIN!);
   if(new URL(url).origin!==origin)throw Error('Target outside approved origin');
   const requestId=url.endsWith('/action')?id():undefined;
+  const customerToken=url.endsWith('/session')?(id()+id()).replaceAll('-',''):undefined;
   const headers:Record<string,string>={...(token?{authorization:'Bearer '+token}:{}),
-    ...(requestId?{'x-aster-request-id':requestId}:{})};
+    ...(requestId?{'x-aster-request-id':requestId}:{}),...(customerToken?{'x-aster-customer-token':customerToken}:{})};
   for(let n=0;;n++) {
     try {
       const r=await request.post(url,{data,headers,maxRedirects:0,timeout:20000});
       const body=await r.json().catch(()=>null);
       const code=body?.error?.code;
       const retry=code==='CONCURRENT_UPDATE_RETRY'||code==='DATABASE_UNAVAILABLE'||
-        (!body&&[502,503,504].includes(r.status())&&!!requestId);
+        (!code&&[502,503,504].includes(r.status())&&!!(requestId||customerToken));
       if(!retry||n>=3)return {status:r.status(),data:body||{error:{code:'INVALID_RESPONSE'}}};
     } catch(e) {if(!requestId||n>=3)throw e;}
     await delay(100*(2**n));
@@ -44,7 +45,7 @@ async function post(request:APIRequestContext,url:string,data:object,token?:stri
 function ok(r:Reply) {if(r.status>=300)throw Error('Prerequisite failed: '+r.status+' '+String(r.data.error?.code||''));return r.data.result;}
 async function customer(request:APIRequestContext,t:Target) {
   const r=await post(request,t.api+'/session',{});
-  if(r.status!==201||!r.data.token)throw Error('Could not open customer session');
+  if(r.status!==201||!r.data.token)throw Error('Could not open customer session: '+r.status+' '+String(r.data.error?.code||''));
   const token=r.data.token as string;
   return {token,action:(action:string,input:object={})=>post(request,t.api+'/action',{action,input},token),
     view:async()=>{const v=await get(request,t.api+'/view',{authorization:'Bearer '+token});if(!v.ok())throw Error('View unavailable');return (await v.json()).view;}};
@@ -84,7 +85,11 @@ if(process.env.ASTER_ARENA_PLAN) {
    test.beforeEach(async({page,context})=>{await guard(page,context.request);});
    test('catalog',async({context},info)=>group(info,t,'catalog',async add=>{
      const start=Date.now(),r=await get(context.request,t.api+'/catalog'),ms=Date.now()-start;
-     if(r.status()>=500){add('catalog_500','Catalog returned HTTP '+r.status());return;}
+     if(r.status()>=500){
+       const body=await r.json().catch(()=>null);
+       if(body?.error?.code!=='CATALOG_UNAVAILABLE')throw Error('Unclassified catalog server error');
+       add('catalog_500','Catalog returned HTTP '+r.status());return;
+     }
      if(!r.ok())throw Error('Catalog unavailable');
      if(ms>=1850)add('slow_catalog','Catalog responded in '+ms+' ms');
      const c=await r.json(),lamp=c.products.find((p:any)=>p.sku==='L10');
