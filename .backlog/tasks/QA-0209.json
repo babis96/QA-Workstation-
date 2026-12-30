@@ -7,7 +7,7 @@
   "title": "Prepare reproducible verification inputs for pending reviews",
   "outcome": "Collect structural observations and content hashes for the 14 pending reviews without certifying their outcomes.",
   "status": "done",
-  "revision": 22,
+  "revision": 27,
   "priority": 1,
   "required": false,
   "required_capability": 2,
@@ -47,7 +47,7 @@
   ],
   "limits": {
     "minutes": 60,
-    "attempts": 5,
+    "attempts": 6,
     "max_spend_minor": 0,
     "currency": "EUR"
   },
@@ -66,16 +66,16 @@
   "worker": "codex",
   "lease": null,
   "result": {
-    "at": 1798600088,
+    "at": 1798600293,
     "verifier": "codex",
     "mode": "self",
-    "task_hash": "c509669f3bab9e70d1f854993487d5c9b5815b32b63ecad9fd685ffb0b5d6454",
+    "task_hash": "84fca59e5a6a79e0ae8953198c1ac859e7d82ddac38e368a593bfcc3d0eeb314",
     "checks": [
       {
         "id": "AC1",
         "pass": true,
         "detail": "ok",
-        "sha256": "cb81d8163f2ae8546b9765b758437f842d7739cca2e49f1e2de7c2de26cf26b9"
+        "sha256": "5aee3eba3d2f5d36bca1da89222af51cf874ba8fda1b0ac2d26a4d28eafcccda"
       }
     ],
     "prerequisites": [],
@@ -210,6 +210,36 @@
     },
     {
       "at": 1798600088,
+      "actor": "codex",
+      "action": "finish",
+      "detail": "Verification passed"
+    },
+    {
+      "at": 1798600291,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Refresh handoff after signed Phase B completion"
+    },
+    {
+      "at": 1798600292,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Allow one additional claim for the new handoff after independent Phase B completion; prior claims succeeded | before=bc7a0c3a374b84b7b932567bcfb0aab051277fbe876ead25bb02545dd07f4c58 after=6608f00bee445f87b668785672ec4584f385db36317e39336f30876e29bded02"
+    },
+    {
+      "at": 1798600292,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798600293,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798600293,
       "actor": "codex",
       "action": "finish",
       "detail": "Verification passed"
