@@ -1,0 +1,24 @@
+{
+  "task_id": "FIX-002-09",
+  "source_commit": "5d4847a841a1c903551f45004580e1379804f12f",
+  "artifacts": [
+    {
+      "path": "lib/product-gate-attestation.mjs",
+      "sha256": "4c27212eed14df6fe16f44f2140962494591f05f1f9562a0b5022c0ccfc1f4e8"
+    },
+    {
+      "path": "scripts/verify-product-gates.mjs",
+      "sha256": "5c1fbe96eebd399ba0a3969efc039bf449db327fa03fa6c2b6eeb5c19a91b0dc"
+    }
+  ],
+  "runs": [
+    {
+      "name": "shared_gate_rejects_missing_evidence",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-002-09-1.txt",
+      "log_sha256": "d64769631ad8edc65ef8be59e6c72a65fdd86654cb49157912a28d3b78233d81"
+    }
+  ]
+}
