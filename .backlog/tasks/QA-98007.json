@@ -7,7 +7,7 @@
   "title": "Audit every FIX checkpoint and consolidate evidence gaps",
   "outcome": "Produce a reproducible 92-row audit, separate fixture status from operational verification, and add narrowly justified local evidence bindings without changing original acceptance.",
   "status": "awaiting_verification",
-  "revision": 7,
+  "revision": 10,
   "priority": 2,
   "required": false,
   "required_capability": 2,
@@ -140,6 +140,24 @@
     },
     {
       "at": 1798467193,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798652990,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Refresh stale FIX audit after independent review states and evidence changed; add a regression guard."
+    },
+    {
+      "at": 1798652990,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798653021,
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"

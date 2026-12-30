@@ -2,14 +2,14 @@
   "checkpoints": [
     {
       "dependencies": {
-        "QA-0201": "awaiting_verification"
+        "QA-0201": "done"
       },
       "description": "Κλείδωσε το tree A–H και επιβεβαίωσε ότι το ενσωματωμένο patch αντιστοιχεί στο ελεγμένο tree.",
       "engineeringStatus": "VERIFIED",
       "evidence": "config/product-baseline.json",
       "evidenceSha256": "823f9fd29b38bb4dd6bb092e733e9bd359c0ac78cd8f46bd5a4d6d9072280ce6",
       "id": "FIX-001-01",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [],
       "relatedOriginalIds": [
@@ -23,7 +23,7 @@
     },
     {
       "dependencies": {
-        "QA-0201": "awaiting_verification"
+        "QA-0201": "done"
       },
       "description": "Σύγκρινε branches και παλιές πιστοποιήσεις με την παρούσα έκδοση. Για κάθε αρχικό ID συμπλήρωσε σύμβολο, ενεργό σημείο κλήσης και test.",
       "engineeringStatus": "PARTIAL",
@@ -45,14 +45,14 @@
     },
     {
       "dependencies": {
-        "QA-0201": "awaiting_verification"
+        "QA-0201": "done"
       },
       "description": "Αντιστοίχισε ξεχωριστά TB, REPORT, CP, L και τις νέες ονομασίες A–H. Μην εξισώνεις το γράμμα μιας φάσης με την παλιά αρίθμηση.",
       "engineeringStatus": "VERIFIED",
       "evidence": "config/product-legacy-resolved-map.json",
       "evidenceSha256": "840d20bbbb3256492c5d3ef471f3e0f011cc23d63426671050dc9159329b60be",
       "id": "FIX-001-03",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [],
       "relatedOriginalIds": [
@@ -66,14 +66,14 @@
     },
     {
       "dependencies": {
-        "QA-0201": "awaiting_verification"
+        "QA-0201": "done"
       },
       "description": "Δώσε στα 200 IDs του Α τεκμήριο ή ακριβή λόγο εκκρεμότητας. Έλεγξε διπλότυπα και εξαρτήσεις.",
       "engineeringStatus": "VERIFIED",
       "evidence": "config/product-implementation-trace.json",
-      "evidenceSha256": "8a77e9ad056027c8106061c01571ec70f319cdd016e02e787667be6b60311f80",
+      "evidenceSha256": "410acdd1e803bb0f90464b77e3650b533dd9732aebe071b2230ce8ea994a34b3",
       "id": "FIX-001-04",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [],
       "relatedOriginalIds": [
@@ -87,14 +87,14 @@
     },
     {
       "dependencies": {
-        "QA-0201": "awaiting_verification"
+        "QA-0201": "done"
       },
       "description": "Κατέγραψε για κάθε εγγραφή του Β αν υπάρχει επαναχρησιμοποιήσιμος κώδικας εκτός κεντρικού planner.",
       "engineeringStatus": "VERIFIED",
       "evidence": "config/product-ecja-reuse.json",
       "evidenceSha256": "4f03d101355157b9a5e506dc6c61c3689e7fe3dd9adea8b39a4114ea4902d861",
       "id": "FIX-001-05",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [
         "UEA-021"
@@ -110,12 +110,12 @@
     },
     {
       "dependencies": {
-        "QA-0202": "awaiting_verification"
+        "QA-0202": "done"
       },
       "description": "Βρες το ήδη εγκατεστημένο Node 24 στο ~/.local/opt και σε νέο μη διαδραστικό shell. Δεύτερη εκτέλεση χωρίς επανεγκατάσταση.",
       "engineeringStatus": "PARTIAL",
       "evidence": "docs/wsl-runtime-observations.md",
-      "evidenceSha256": "bce4558ac795cae8af0e26ac162b991b9ada4a86e35ffaf0e635c3e2d15e95e5",
+      "evidenceSha256": "16f7d85699c493ed493f1adc0dd1bcfbae99cf43d35aaa905b71d55584259ac4",
       "id": "FIX-002-01",
       "operationalStatus": "open",
       "primaryCause": "wsl",
@@ -132,14 +132,14 @@
     },
     {
       "dependencies": {
-        "QA-0202": "awaiting_verification"
+        "QA-0202": "done"
       },
       "description": "Έλεγξε έκδοση npm, lockfile, browser binaries, Poppler και γραμματοσειρές πριν από τα tests. Κατέγραψε αποκλίσεις από pinned εκδόσεις.",
       "engineeringStatus": "PARTIAL",
       "evidence": "docs/wsl-runtime-observations.md",
-      "evidenceSha256": "bce4558ac795cae8af0e26ac162b991b9ada4a86e35ffaf0e635c3e2d15e95e5",
+      "evidenceSha256": "16f7d85699c493ed493f1adc0dd1bcfbae99cf43d35aaa905b71d55584259ac4",
       "id": "FIX-002-02",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": "wsl",
       "relatedIdsWithMappedLocalTests": [],
       "relatedOriginalIds": [
@@ -152,12 +152,12 @@
     },
     {
       "dependencies": {
-        "QA-0202": "awaiting_verification"
+        "QA-0202": "done"
       },
       "description": "Δοκίμασε καθαρό WSL, επανεκκίνηση μετά από διακοπή και επαναφορά backup με έλεγχο hash.",
       "engineeringStatus": "PARTIAL",
       "evidence": "docs/wsl-runtime-observations.md",
-      "evidenceSha256": "bce4558ac795cae8af0e26ac162b991b9ada4a86e35ffaf0e635c3e2d15e95e5",
+      "evidenceSha256": "16f7d85699c493ed493f1adc0dd1bcfbae99cf43d35aaa905b71d55584259ac4",
       "id": "FIX-002-03",
       "operationalStatus": "open",
       "primaryCause": "wsl",
@@ -175,14 +175,14 @@
     },
     {
       "dependencies": {
-        "QA-0202": "awaiting_verification"
+        "QA-0202": "done"
       },
       "description": "T119 — Έλεγξε headers, cookies, nested JSON, κωδικοποιημένες URL, προσωπικά δεδομένα και άγνωστα πεδία με μοναδικούς συνθετικούς δείκτες.",
       "engineeringStatus": "VERIFIED",
       "evidence": "certifications/PRODUCT-INCREMENT-146.md",
       "evidenceSha256": "43e5a286679b95c5fbc5a2e8572bee0f653d0c097202364da9efcfe9070100d6",
       "id": "FIX-002-04",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [
         "APQA-015",
@@ -198,14 +198,14 @@
     },
     {
       "dependencies": {
-        "QA-0202": "awaiting_verification"
+        "QA-0202": "done"
       },
       "description": "T119 — Έλεγξε χωριστά traces, screenshots, logs, clipboard, προσωρινά αρχεία και τελικό PDF. Μπλόκαρε μη ελεγμένες εξόδους.",
       "engineeringStatus": "PARTIAL",
       "evidence": "certifications/PRODUCT-INCREMENT-119.md",
       "evidenceSha256": "4f868de6ca78b814d73880a029549835336515a448e0c7c7a94b59224a370651",
       "id": "FIX-002-05",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": "private_exports",
       "relatedIdsWithMappedLocalTests": [
         "APQA-015",
@@ -223,14 +223,14 @@
     },
     {
       "dependencies": {
-        "QA-0202": "awaiting_verification"
+        "QA-0202": "done"
       },
       "description": "T120 — Σύνδεσε κάθε τεκμήριο με tenant, order, run, scope, revision κανόνα, case, browser, χρόνο και digest πραγματικών bytes.",
       "engineeringStatus": "PARTIAL",
       "evidence": "certifications/PRODUCT-INCREMENT-119.md",
       "evidenceSha256": "4f868de6ca78b814d73880a029549835336515a448e0c7c7a94b59224a370651",
       "id": "FIX-002-06",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": "private_exports",
       "relatedIdsWithMappedLocalTests": [
         "RIE-005",
@@ -246,14 +246,14 @@
     },
     {
       "dependencies": {
-        "QA-0202": "awaiting_verification"
+        "QA-0202": "done"
       },
       "description": "T120 — Απόρριψε μικτή προέλευση, παλιό run ή παραποιημένο αρχείο πριν από staging, έγκριση και παράδοση.",
       "engineeringStatus": "PARTIAL",
       "evidence": "certifications/PRODUCT-INCREMENT-119.md",
       "evidenceSha256": "4f868de6ca78b814d73880a029549835336515a448e0c7c7a94b59224a370651",
       "id": "FIX-002-07",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": "private_exports",
       "relatedIdsWithMappedLocalTests": [
         "RIE-005"
@@ -268,14 +268,14 @@
     },
     {
       "dependencies": {
-        "QA-0202": "awaiting_verification"
+        "QA-0202": "done"
       },
       "description": "T121 — Έλεγξε ακύρωση πριν από claim, κατά την πλοήγηση και μετά από restart με μηδέν νέες ενέργειες μετά τη διακοπή.",
       "engineeringStatus": "VERIFIED",
       "evidence": "certifications/PRODUCT-INCREMENT-068.md",
       "evidenceSha256": "2f9238dd4c9ede23888fe377d4d2a902cf4b480a4a6b0cba4cc0f0e757a3efb7",
       "id": "FIX-002-08",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [
         "APQA-014",
@@ -291,14 +291,14 @@
     },
     {
       "dependencies": {
-        "QA-0202": "awaiting_verification"
+        "QA-0202": "done"
       },
       "description": "Εφάρμοσε κοινό υποχρεωτικό μητρώο gates σε CLI, CI και dashboard. Απαγόρευσε GO με ελλιπή στοιχεία.",
       "engineeringStatus": "VERIFIED",
       "evidence": "certifications/PRODUCT-INCREMENT-067.md",
       "evidenceSha256": "fc0dd7df94b074e4e5d2344832e2b0665c9a47bfea37af97b9e0208feee7ab32",
       "id": "FIX-002-09",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [
         "QBE-005"
@@ -313,14 +313,14 @@
     },
     {
       "dependencies": {
-        "QA-0202": "awaiting_verification"
+        "QA-0202": "done"
       },
       "description": "Δοκίμασε backup, migration και επαναφορά SQLite σε ξεχωριστή εγκατάσταση χωρίς ανάμειξη πελατών.",
       "engineeringStatus": "VERIFIED",
       "evidence": "certifications/PRODUCT-INCREMENT-012.md",
       "evidenceSha256": "3a810c1b0b5a3f136caa0a33ef886fd479ebc3124b9c51777adb6ddb9bf20a82",
       "id": "FIX-002-10",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [
         "QBE-004",
@@ -336,14 +336,14 @@
     },
     {
       "dependencies": {
-        "QA-0203": "awaiting_verification"
+        "QA-0203": "done"
       },
       "description": "Σύνδεσε φόρμα πελάτη και παραγγελία με πραγματικά όρια ανάθεσης αντί της σταθερής contract.limits.",
       "engineeringStatus": "VERIFIED",
       "evidence": "certifications/PRODUCT-INCREMENT-146.md",
       "evidenceSha256": "43e5a286679b95c5fbc5a2e8572bee0f653d0c097202364da9efcfe9070100d6",
       "id": "FIX-003-01",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [
         "ECJA-001",
@@ -363,14 +363,14 @@
     },
     {
       "dependencies": {
-        "QA-0203": "awaiting_verification"
+        "QA-0203": "done"
       },
       "description": "Δείξε την ακριβή κάλυψη, εξαιρέσεις, προθεσμία και τιμή πριν από αποδοχή. Απόρριψε 31ο URL και 6ο SKU.",
       "engineeringStatus": "VERIFIED",
       "evidence": "tests/qbe-intake-server.test.mjs",
       "evidenceSha256": "c8afbae10bd581854695703becd1b8f117b514b1ab6f6ea7ea07a85629d54ae8",
       "id": "FIX-003-02",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [
         "ECJA-001",
@@ -389,7 +389,7 @@
     },
     {
       "dependencies": {
-        "QA-0203": "awaiting_verification"
+        "QA-0203": "done"
       },
       "description": "Αντικατάστησε το authorityVerified=true της προσομοίωσης με αποδεικτικό ελέγχου domain και έλεγχο εξουσίας εκπροσώπου στη διαδρομή πελάτη.",
       "engineeringStatus": "PARTIAL",
@@ -398,7 +398,11 @@
       "id": "FIX-003-03",
       "operationalStatus": "open",
       "primaryCause": "domain_authority",
-      "relatedIdsWithMappedLocalTests": [],
+      "relatedIdsWithMappedLocalTests": [
+        "APQA-002",
+        "ECJA-004",
+        "QBE-040"
+      ],
       "relatedOriginalIds": [
         "APQA-002",
         "ECJA-004",
@@ -410,17 +414,19 @@
     },
     {
       "dependencies": {
-        "QA-0203": "awaiting_verification"
+        "QA-0203": "done"
       },
       "description": "Αποθήκευσε έκδοση συναίνεσης με προθεσμία, ανάκληση και υποχρεωτική επανέγκριση σε αλλαγή scope.",
       "engineeringStatus": "VERIFIED",
       "evidence": "tests/qbe-intake-draft.test.mjs",
-      "evidenceSha256": "225d023fc40878556d09565ce19215bdf98e012cebbbef2e08cae474cb412374",
+      "evidenceSha256": "a74c8e6c2bf57c120d576c9a98fcfac14a8dd16a6b857d2c40c5ac46df7a25ec",
       "id": "FIX-003-04",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [
-        "QBE-036"
+        "APQA-018",
+        "QBE-036",
+        "QBE-040"
       ],
       "relatedOriginalIds": [
         "APQA-018",
@@ -433,14 +439,14 @@
     },
     {
       "dependencies": {
-        "QA-0203": "awaiting_verification"
+        "QA-0203": "done"
       },
       "description": "Έλεγξε πραγματικά selectors πριν από ενεργοποίηση. Ασαφής αντιστοίχιση δημιουργεί εξαίρεση.",
       "engineeringStatus": "VERIFIED",
       "evidence": "certifications/PRODUCT-INCREMENT-146.md",
       "evidenceSha256": "43e5a286679b95c5fbc5a2e8572bee0f653d0c097202364da9efcfe9070100d6",
       "id": "FIX-003-05",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [
         "ECJA-005",
@@ -458,14 +464,14 @@
     },
     {
       "dependencies": {
-        "QA-0203": "awaiting_verification"
+        "QA-0203": "done"
       },
       "description": "Αντικατάστησε την ύπαρξη selector ως ένδειξη έγκρισης επιχειρηματικών κανόνων με έκδοση και ρητή επιβεβαίωση κάθε κανόνα.",
       "engineeringStatus": "VERIFIED",
       "evidence": "certifications/PRODUCT-INCREMENT-146.md",
       "evidenceSha256": "43e5a286679b95c5fbc5a2e8572bee0f653d0c097202364da9efcfe9070100d6",
       "id": "FIX-003-06",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [
         "UEA-018"
@@ -483,14 +489,14 @@
     },
     {
       "dependencies": {
-        "QA-0203": "awaiting_verification"
+        "QA-0203": "done"
       },
       "description": "Δέσμευσε αποθήκη, URL, πολιτική και scope στην ίδια παραγγελία και απόρριψε διαφορετικό storePath.",
       "engineeringStatus": "VERIFIED",
       "evidence": "certifications/PRODUCT-INCREMENT-146.md",
       "evidenceSha256": "43e5a286679b95c5fbc5a2e8572bee0f653d0c097202364da9efcfe9070100d6",
       "id": "FIX-003-07",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [
         "APQA-003",
@@ -508,17 +514,18 @@
     },
     {
       "dependencies": {
-        "QA-0203": "awaiting_verification"
+        "QA-0203": "done"
       },
       "description": "Σταμάτησε την εκτέλεση όταν υπάρχει operator_review_required ή ανοικτή υποχρεωτική εξαίρεση. Έλεγξε και την απευθείας είσοδο CLI.",
       "engineeringStatus": "VERIFIED",
       "evidence": "certifications/PRODUCT-INCREMENT-146.md",
       "evidenceSha256": "43e5a286679b95c5fbc5a2e8572bee0f653d0c097202364da9efcfe9070100d6",
       "id": "FIX-003-08",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [
-        "ECJA-005"
+        "ECJA-005",
+        "QBE-047"
       ],
       "relatedOriginalIds": [
         "ECJA-005",
@@ -532,17 +539,18 @@
     },
     {
       "dependencies": {
-        "QA-0203": "awaiting_verification"
+        "QA-0203": "done"
       },
       "description": "Ενεργοποίησε μία φορά την εγκεκριμένη ανάθεση μετά το preflight και την επίλυση εξαιρέσεων. Δοκίμασε ταυτόχρονη ενεργοποίηση.",
       "engineeringStatus": "VERIFIED",
       "evidence": "certifications/PRODUCT-INCREMENT-146.md",
       "evidenceSha256": "43e5a286679b95c5fbc5a2e8572bee0f653d0c097202364da9efcfe9070100d6",
       "id": "FIX-003-09",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [
-        "ECJA-007"
+        "ECJA-007",
+        "QBE-047"
       ],
       "relatedOriginalIds": [
         "UEA-025",
@@ -555,7 +563,7 @@
     },
     {
       "dependencies": {
-        "QA-0203": "awaiting_verification"
+        "QA-0203": "done"
       },
       "description": "Πιστοποίησε τον πρώτο πραγματικό adapter σε ανεξάρτητες εγκαταστάσεις και καθόρισε πότε απορρίπτεται μη υποστηριζόμενο κατάστημα.",
       "engineeringStatus": "VERIFIED",
@@ -579,14 +587,14 @@
     },
     {
       "dependencies": {
-        "QA-0203": "awaiting_verification"
+        "QA-0203": "done"
       },
       "description": "Σύνδεσε χειροκίνητη επιβεβαίωση είσπραξης ή εγκεκριμένο πάροχο με έλεγχο ποσού, νομίσματος, ακύρωσης και επιστροφής σε sandbox.",
       "engineeringStatus": "VERIFIED",
       "evidence": "certifications/PRODUCT-INCREMENT-042.md",
       "evidenceSha256": "1563e12a94ec4558a7814ec293ebac4a3d34981ed939ec7cc2bceaf7b256c748",
       "id": "FIX-003-11",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [
         "ECJA-006",
@@ -606,7 +614,7 @@
     },
     {
       "dependencies": {
-        "QA-0203": "awaiting_verification"
+        "QA-0203": "done"
       },
       "description": "Ξεχωριστή εξωτερική έγκριση όρων, τιμολόγησης και πραγματικής πληρωμής. Παραμένει κλειστή μέχρι το N-03.",
       "engineeringStatus": "BLOCKED",
@@ -630,14 +638,14 @@
     },
     {
       "dependencies": {
-        "QA-0204": "awaiting_verification"
+        "QA-0204": "done"
       },
       "description": "Ενοποίησε τους έξι πίνακες προδιαγραφών με μοναδικό ECJA-T ID και απόρριψη ασυμφωνιών.",
       "engineeringStatus": "VERIFIED",
       "evidence": "tests/ecja-specifications.test.mjs",
       "evidenceSha256": "a7f776c347ba3270f48a045d00139d3c37b44861a632b1b32c145505ef464cdb",
       "id": "FIX-004-01",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [],
       "relatedOriginalIds": [
@@ -650,14 +658,14 @@
     },
     {
       "dependencies": {
-        "QA-0204": "awaiting_verification"
+        "QA-0204": "done"
       },
       "description": "Υλοποίησε μητρώο runner ανά περίπτωση. Κατάργησε την καθολική επιστροφή runner=null μόνο για πιστοποιημένες συνδέσεις.",
       "engineeringStatus": "VERIFIED",
       "evidence": "tests/ecja-t013.test.mjs",
       "evidenceSha256": "2b23604be16b9761fbd923ecde9e83d571e47b01ce115d3e06e8224020fa7818",
       "id": "FIX-004-02",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [
         "UEA-021"
@@ -672,14 +680,14 @@
     },
     {
       "dependencies": {
-        "QA-0204": "awaiting_verification"
+        "QA-0204": "done"
       },
       "description": "Αξιολόγησε τις 21 προσωρινές αντιστοιχίσεις και δώσε στις άλλες 100 ρητό τύπο εκτέλεσης ή τεκμηριωμένο εμπόδιο.",
       "engineeringStatus": "VERIFIED",
       "evidence": "tests/ecja-execution-plan.test.mjs",
       "evidenceSha256": "d17689feec37d3d5b142ddabfc44d0788c7131c3eb57785541a851ff43e9ac95",
       "id": "FIX-004-03",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [],
       "relatedOriginalIds": [
@@ -692,14 +700,14 @@
     },
     {
       "dependencies": {
-        "QA-0204": "awaiting_verification"
+        "QA-0204": "done"
       },
       "description": "Πρώτο πλήρες δείγμα T013 με €24, απουσία τιμής, άρνηση άδειας και απόδειξη αποτελέσματος στην αναφορά.",
       "engineeringStatus": "VERIFIED",
       "evidence": "certifications/PRODUCT-INCREMENT-002.md",
       "evidenceSha256": "b63c32c35de5b68b7394ecddbb9aaaead7a0b7ed6bd012ca707775d2e95d6ab5",
       "id": "FIX-004-04",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [
         "ECJA-011"
@@ -714,14 +722,14 @@
     },
     {
       "dependencies": {
-        "QA-0204": "awaiting_verification"
+        "QA-0204": "done"
       },
       "description": "Σύνδεσε τον planner με την εκτέλεση αντί της αποκλειστικής τροφοδότησης χειροκίνητου cases. Έλεγξε ότι λείπουσα περίπτωση δεν εξαφανίζεται.",
       "engineeringStatus": "VERIFIED",
       "evidence": "certifications/PRODUCT-INCREMENT-003.md",
       "evidenceSha256": "e28f06c30b52e32d9d89dca967cc093d366b3064f9575f90c94716a929cb94f8",
       "id": "FIX-004-05",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [],
       "relatedOriginalIds": [
@@ -734,14 +742,14 @@
     },
     {
       "dependencies": {
-        "QA-0204": "awaiting_verification"
+        "QA-0204": "done"
       },
       "description": "Διαχώρισε αυτοματοποιημένα, χειροκίνητα, sandbox και LOCAL. Κάθε χειροκίνητη περίπτωση απαιτεί ανθρώπινη απόδειξη.",
       "engineeringStatus": "VERIFIED",
       "evidence": "certifications/PRODUCT-INCREMENT-004.md",
       "evidenceSha256": "82f1f6b00efb2f01ded70edd0f106f7284892af75d7b3bfa66e787e44b921292",
       "id": "FIX-004-06",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [],
       "relatedOriginalIds": [
@@ -754,14 +762,14 @@
     },
     {
       "dependencies": {
-        "QA-0204": "awaiting_verification"
+        "QA-0204": "done"
       },
       "description": "Αφαίρεσε το όριο 10 περιπτώσεων ως εμπόδιο πλήρους σχεδίου μέσω παρτίδων με κοινό προϋπολογισμό. Έλεγξε 10, 11 και 121 IDs.",
       "engineeringStatus": "VERIFIED",
       "evidence": "certifications/PRODUCT-INCREMENT-005.md",
       "evidenceSha256": "deddfc40d8a3eab2f9dedfb96d3a696702ec67a6a585f3181fbd48caf0b439b1",
       "id": "FIX-004-07",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [
         "ECJA-012",
@@ -779,7 +787,7 @@
     },
     {
       "dependencies": {
-        "QA-0205": "awaiting_verification"
+        "QA-0205": "done"
       },
       "description": "Πιστοποίησε ολόκληρη διαδρομή σε ιδιωτικό staging με πραγματική αλλαγή κατάστασης και καθαρισμό.",
       "engineeringStatus": "BLOCKED",
@@ -799,14 +807,14 @@
     },
     {
       "dependencies": {
-        "QA-0205": "awaiting_verification"
+        "QA-0205": "done"
       },
       "description": "Διαχώρισε ρητά τοπικό περιβάλλον, staging και λειτουργία παραγωγής. Διατήρησε τον περιορισμό loopback στα fixtures.",
       "engineeringStatus": "VERIFIED",
       "evidence": "certifications/PRODUCT-INCREMENT-146.md",
       "evidenceSha256": "43e5a286679b95c5fbc5a2e8572bee0f653d0c097202364da9efcfe9070100d6",
       "id": "FIX-005-02",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [
         "APQA-001",
@@ -822,14 +830,14 @@
     },
     {
       "dependencies": {
-        "QA-0205": "awaiting_verification"
+        "QA-0205": "done"
       },
       "description": "Εφάρμοσε ανεξάρτητη άδεια ανά API, διαδρομή, μέθοδο, επανάληψη και τρίτο πόρο.",
       "engineeringStatus": "VERIFIED",
       "evidence": "certifications/PRODUCT-INCREMENT-010.md",
       "evidenceSha256": "0d9c367fd7b7b0c898c76a6fa1489d106f90b5bc5e3984c3af0f22763482bb67",
       "id": "FIX-005-03",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [
         "APQA-003",
@@ -845,14 +853,14 @@
     },
     {
       "dependencies": {
-        "QA-0205": "awaiting_verification"
+        "QA-0205": "done"
       },
       "description": "Μέτρησε ενιαία όρια σελίδων, χρόνου, bytes και requests στους τρεις browsers. Δοκίμασε εξάντληση στη μέση διαδρομής.",
       "engineeringStatus": "VERIFIED",
       "evidence": "certifications/PRODUCT-INCREMENT-007.md",
       "evidenceSha256": "210a37ce85991f41edd5d71e81c87ed0bd45a9e5050e81021a064ae3589e5a51",
       "id": "FIX-005-04",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [
         "APQA-014",
@@ -868,7 +876,7 @@
     },
     {
       "dependencies": {
-        "QA-0205": "awaiting_verification"
+        "QA-0205": "done"
       },
       "description": "Πιστοποίησε θετικό και αρνητικό δείγμα ανά γραμμή Β και ξεχωριστή απόρριψη χωρίς άδεια.",
       "engineeringStatus": "PARTIAL",
@@ -877,7 +885,9 @@
       "id": "FIX-005-05",
       "operationalStatus": "open",
       "primaryCause": "staging",
-      "relatedIdsWithMappedLocalTests": [],
+      "relatedIdsWithMappedLocalTests": [
+        "APQA-022"
+      ],
       "relatedOriginalIds": [
         "APQA-022",
         "UEA-035"
@@ -888,14 +898,14 @@
     },
     {
       "dependencies": {
-        "QA-0205": "awaiting_verification"
+        "QA-0205": "done"
       },
       "description": "Επανέλεγξε αναμενόμενα αποτελέσματα από ανεξάρτητες εγκεκριμένες πηγές. Κενό expected ή άγνωστο πεδίο δεν επιτρέπει PASS.",
       "engineeringStatus": "VERIFIED",
       "evidence": "certifications/PRODUCT-INCREMENT-008.md",
       "evidenceSha256": "0738ab7b8a9813aadc5439b0256bfb2de226ce5cb32f295eed9317f24686ce5c",
       "id": "FIX-005-06",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [
         "QBE-051",
@@ -913,14 +923,14 @@
     },
     {
       "dependencies": {
-        "QA-0205": "awaiting_verification"
+        "QA-0205": "done"
       },
       "description": "Έλεγξε κάθε συμφωνημένο συνδυασμό browser και viewport. Απουσία engine καταγράφεται ως κενό κάλυψης.",
       "engineeringStatus": "VERIFIED",
       "evidence": "certifications/PRODUCT-INCREMENT-009.md",
       "evidenceSha256": "2f842dc1df5b6e0c1cb50dd97357b611d33342c5292d29222116811767d26d54",
       "id": "FIX-005-07",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [
         "ECJA-012",
@@ -936,14 +946,14 @@
     },
     {
       "dependencies": {
-        "QA-0205": "awaiting_verification"
+        "QA-0205": "done"
       },
       "description": "Τεκμηρίωσε χωριστά σφάλμα προϊόντος, σφάλμα runner, αδυναμία πρόσβασης, ελλιπή δεδομένα και μη εφαρμοσιμότητα.",
       "engineeringStatus": "VERIFIED",
       "evidence": "certifications/PRODUCT-INCREMENT-011.md",
       "evidenceSha256": "fb38cf9ba7373bb0b156e02dd41f9c1f4f19555d64806838852a720f0f53195d",
       "id": "FIX-005-08",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [
         "RIE-004",
@@ -959,7 +969,7 @@
     },
     {
       "dependencies": {
-        "QA-0205": "awaiting_verification"
+        "QA-0205": "done"
       },
       "description": "Πιστοποίησε μεμονωμένα τις επιτρεπόμενες λειτουργίες παραγωγής μόνο μετά από εξωτερική άδεια και έλεγχο Q.",
       "engineeringStatus": "BLOCKED",
@@ -981,14 +991,14 @@
     },
     {
       "dependencies": {
-        "QA-0206": "awaiting_verification"
+        "QA-0206": "done"
       },
       "description": "Ενοποίησε αποτελέσματα από planner, manual QA, API, παλιά reports και browsers σε κοινό μοντέλο.",
       "engineeringStatus": "VERIFIED",
       "evidence": "certifications/PRODUCT-INCREMENT-031.md",
       "evidenceSha256": "5c46c3acff5aaf5d9713fe69ea2c1ad414e88bf6682e3e52f713799b91533291",
       "id": "FIX-006-01",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [
         "ECJA-015",
@@ -1009,14 +1019,14 @@
     },
     {
       "dependencies": {
-        "QA-0206": "awaiting_verification"
+        "QA-0206": "done"
       },
       "description": "Συμφώνησε αριθμούς dashboard, HTML, PDF και receipt ανά ID, επανάληψη και browser. Απόρριψε ελλείψεις και διπλές εγγραφές.",
       "engineeringStatus": "VERIFIED",
       "evidence": "certifications/PRODUCT-INCREMENT-033.md",
       "evidenceSha256": "d7d7ab209933418f8d53fc2dad4c86f02f1581a1409ed93d4cfa16a049200ab7",
       "id": "FIX-006-02",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [
         "QBE-055",
@@ -1037,14 +1047,14 @@
     },
     {
       "dependencies": {
-        "QA-0206": "awaiting_verification"
+        "QA-0206": "done"
       },
       "description": "Διατήρησε πραγματική αιτία αποτυχίας αντί του γενικού selector visibility mismatch σε οικονομικά και άλλα ευρήματα.",
       "engineeringStatus": "VERIFIED",
       "evidence": "certifications/PRODUCT-INCREMENT-039.md",
       "evidenceSha256": "f27fab5be9e8dae4fc56420ead506433452c641395d337c7aa88f7bf10514092",
       "id": "FIX-006-03",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [
         "QBE-054",
@@ -1064,7 +1074,7 @@
     },
     {
       "dependencies": {
-        "QA-0206": "awaiting_verification"
+        "QA-0206": "done"
       },
       "description": "Πρόσθεσε βήματα αναπαραγωγής, αναμενόμενο, πραγματικό, επίπτωση και ορατή αναφορά στην αντίστοιχη εικόνα ανά εύρημα.",
       "engineeringStatus": "VERIFIED",
@@ -1087,7 +1097,7 @@
     },
     {
       "dependencies": {
-        "QA-0206": "awaiting_verification"
+        "QA-0206": "done"
       },
       "description": "Σύνδεσε κάθε εικόνα με την ταυτότητα ευρήματος και έλεγξε απόκρυψη πριν από εξαγωγή. Αποτυχία λήψης απαιτούμενης εικόνας εμποδίζει παράδοση.",
       "engineeringStatus": "VERIFIED",
@@ -1114,7 +1124,7 @@
     },
     {
       "dependencies": {
-        "QA-0206": "awaiting_verification"
+        "QA-0206": "done"
       },
       "description": "Έλεγξε όλες τις 60 διαδρομές του Γ και απέκλεισε όσες δεν έχουν εγκεκριμένη έξοδο.",
       "engineeringStatus": "PARTIAL",
@@ -1141,14 +1151,14 @@
     },
     {
       "dependencies": {
-        "QA-0206": "awaiting_verification"
+        "QA-0206": "done"
       },
       "description": "Πιστοποίησε EL/EN και HTML σε άδειο, μεγάλο, μικτό και ελλιπές report με εικόνες και συμφωνία ποσών.",
       "engineeringStatus": "VERIFIED",
       "evidence": "tests/premium-financial-report.test.mjs",
       "evidenceSha256": "35442d9ccfbc71f458f1f3190e350e0ff55792d06b72d5374f74d80e5a701ec4",
       "id": "FIX-006-07",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [
         "ECJA-015",
@@ -1170,7 +1180,7 @@
     },
     {
       "dependencies": {
-        "QA-0206": "awaiting_verification"
+        "QA-0206": "done"
       },
       "description": "Πρόσθεσε έλεγχο ταυτότητας και ρόλου εγκρίνοντος. Αλλαγή οποιουδήποτε αρχείου απαιτεί νέα έγκριση.",
       "engineeringStatus": "BLOCKED",
@@ -1191,14 +1201,14 @@
     },
     {
       "dependencies": {
-        "QA-0206": "awaiting_verification"
+        "QA-0206": "done"
       },
       "description": "Δοκίμασε atomic export με παράλληλες δημοσιεύσεις και διακοπή ανάμεσα σε rename και καταγραφή receipt.",
       "engineeringStatus": "VERIFIED",
       "evidence": "tests/publication-recovery.test.mjs",
       "evidenceSha256": "839cc5aa10f8be5a84421236de8c435675950c0194309ad1ba2ce47cd0bc171e",
       "id": "FIX-006-09",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [
         "QBE-055",
@@ -1218,7 +1228,7 @@
     },
     {
       "dependencies": {
-        "QA-0206": "awaiting_verification"
+        "QA-0206": "done"
       },
       "description": "Επιβεβαίωσε πραγματική παραλαβή από ορισμένο παραλήπτη, λήξη, ανάκληση και διαγραφή.",
       "engineeringStatus": "BLOCKED",
@@ -1241,7 +1251,7 @@
     },
     {
       "dependencies": {
-        "QA-0206": "awaiting_verification"
+        "QA-0206": "done"
       },
       "description": "Σύγκρινε διορθώσεις ανά εύρημα με ίδια βάση και διακριτή έκδοση καταστήματος. Μη συγκρίσιμο αποτέλεσμα παραμένει unverified.",
       "engineeringStatus": "PARTIAL",
@@ -1270,7 +1280,7 @@
     },
     {
       "dependencies": {
-        "QA-0207": "awaiting_verification"
+        "QA-0207": "done"
       },
       "description": "**E-01** — Το test ελέγχει μορφή SHA και παρουσία αρχείων. **Κλείσιμο** — Σύγκρινε πραγματικό parent, tree και hashes με ανεξάρτητο manifest. Δοκίμασε διαφορετικό έγκυρο SHA.",
       "engineeringStatus": "VERIFIED",
@@ -1290,7 +1300,7 @@
     },
     {
       "dependencies": {
-        "QA-0207": "awaiting_verification"
+        "QA-0207": "done"
       },
       "description": "**E-02** — Επιλεγμένα μυστικά και μικρό σχήμα metadata. **Κλείσιμο** — Τρέξε το T119 σε κάθε ενεργό exporter με ελεγχόμενα δεδομένα και έλεγξε το παραγόμενο αρχείο.",
       "engineeringStatus": "PARTIAL",
@@ -1313,7 +1323,7 @@
     },
     {
       "dependencies": {
-        "QA-0207": "awaiting_verification"
+        "QA-0207": "done"
       },
       "description": "**E-03** — Έλεγχος βασικών πεδίων scope. **Κλείσιμο** — Επανυπολόγισε digest, ταυτότητα και προέλευση για κάθε πραγματικό τεκμήριο. Αλλαγή bytes μπλοκάρει export.",
       "engineeringStatus": "PARTIAL",
@@ -1336,7 +1346,7 @@
     },
     {
       "dependencies": {
-        "QA-0207": "awaiting_verification"
+        "QA-0207": "done"
       },
       "description": "**E-04** — Στατική απογραφή και hashes. **Κλείσιμο** — Κλείσε με δοκιμή ή τεκμηριωμένη εξαίρεση κάθε διαδρομή Γ. Η ενημέρωση hash μόνη της δεν αρκεί.",
       "engineeringStatus": "VERIFIED",
@@ -1360,7 +1370,7 @@
     },
     {
       "dependencies": {
-        "QA-0207": "awaiting_verification"
+        "QA-0207": "done"
       },
       "description": "**E-05** — Έλεγχος συνολικών TAP και ονομάτων. **Κλείσιμο** — Έλεγξε ακριβές σύνολο περιπτώσεων και συμφωνία πλήθους με ανεξάρτητο manifest. Απόρριψε περικομμένα ή διπλά αποτελέσματα.",
       "engineeringStatus": "VERIFIED",
@@ -1382,7 +1392,7 @@
     },
     {
       "dependencies": {
-        "QA-0207": "awaiting_verification"
+        "QA-0207": "done"
       },
       "description": "**E-06** — Ο verifier μοιράζεται parser και τοπικό receipt. **Κλείσιμο** — Δεύτερη ανεξάρτητη ανάγνωση και σύγκριση με έμπιστη βάση πριν και μετά. Δοκίμασε ταυτόχρονη αλλαγή report και receipt.",
       "engineeringStatus": "VERIFIED",
@@ -1404,14 +1414,14 @@
     },
     {
       "dependencies": {
-        "QA-0207": "awaiting_verification"
+        "QA-0207": "done"
       },
       "description": "**E-07** — Επιλεγμένα regression και βασικά φυσικά PDF checks. **Κλείσιμο** — Εκτέλεσε όλες τις υποχρεωτικές suites στο ίδιο build και έλεγξε κείμενα, εικόνες και σελιδοποίηση στις πραγματικές εξόδους H.",
       "engineeringStatus": "VERIFIED",
       "evidence": "certifications/PRODUCT-INCREMENT-043.md",
       "evidenceSha256": "11c2fd2c82d0ccd11e788a1db54ac93b32669c5ba240bca76303ec2d2d67427b",
       "id": "FIX-007-07",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [
         "RIE-026",
@@ -1428,14 +1438,14 @@
     },
     {
       "dependencies": {
-        "QA-0207": "awaiting_verification"
+        "QA-0207": "done"
       },
       "description": "**F-01** — Αναγνώριση από γνωστά strings. **Κλείσιμο** — Μέτρησε ακρίβεια σε άγνωστα themes ανά πλατφόρμα, αμφίσημα και αρνητικά δείγματα.",
       "engineeringStatus": "VERIFIED",
       "evidence": "certifications/PRODUCT-INCREMENT-043.md",
       "evidenceSha256": "11c2fd2c82d0ccd11e788a1db54ac93b32669c5ba240bca76303ec2d2d67427b",
       "id": "FIX-007-08",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [
         "UEA-005"
@@ -1450,14 +1460,14 @@
     },
     {
       "dependencies": {
-        "QA-0207": "awaiting_verification"
+        "QA-0207": "done"
       },
       "description": "**F-02** — Σύνδεσμοι και δυνατότητες DOM. **Κλείσιμο** — Εξήγαγε πραγματικές κατηγορίες, προϊόντα, SKU, παραλλαγές, pagination και αφαίρεσε διπλά.",
       "engineeringStatus": "VERIFIED",
       "evidence": "certifications/PRODUCT-INCREMENT-043.md",
       "evidenceSha256": "11c2fd2c82d0ccd11e788a1db54ac93b32669c5ba240bca76303ec2d2d67427b",
       "id": "FIX-007-09",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [
         "UEA-008"
@@ -1473,7 +1483,7 @@
     },
     {
       "dependencies": {
-        "QA-0207": "awaiting_verification"
+        "QA-0207": "done"
       },
       "description": "**F-03** — Το test εξετάζει plan αντί πραγματικής πορείας checkout. **Κλείσιμο** — Επιβεβαίωσε διαδοχικά προϊόν, προσθήκη, σωστό καλάθι και checkout stop σε staging.",
       "engineeringStatus": "PARTIAL",
@@ -1493,14 +1503,14 @@
     },
     {
       "dependencies": {
-        "QA-0207": "awaiting_verification"
+        "QA-0207": "done"
       },
       "description": "**F-04** — Περιορισμένο fallback ανάγνωσης. **Κλείσιμο** — Επαλήθευσε αλλαγές DOM, διπλά στοιχεία, αμφισημία και καμία λάθος ενέργεια στο benchmark P-04.",
       "engineeringStatus": "VERIFIED",
       "evidence": "certifications/PRODUCT-INCREMENT-043.md",
       "evidenceSha256": "11c2fd2c82d0ccd11e788a1db54ac93b32669c5ba240bca76303ec2d2d67427b",
       "id": "FIX-007-11",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [
         "UEA-011",
@@ -1516,14 +1526,14 @@
     },
     {
       "dependencies": {
-        "QA-0207": "awaiting_verification"
+        "QA-0207": "done"
       },
       "description": "**F-05** — Παράγεται σχέδιο δυνατοτήτων. **Κλείσιμο** — Σύνδεσε εγκεκριμένο σχέδιο με πραγματικές εκτελέσεις και ledger 121. Έλεγξε εξαρτήσεις και μη διαθέσιμους κανόνες.",
       "engineeringStatus": "VERIFIED",
       "evidence": "certifications/PRODUCT-INCREMENT-043.md",
       "evidenceSha256": "11c2fd2c82d0ccd11e788a1db54ac93b32669c5ba240bca76303ec2d2d67427b",
       "id": "FIX-007-12",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [
         "QBE-050",
@@ -1540,14 +1550,14 @@
     },
     {
       "dependencies": {
-        "QA-0207": "awaiting_verification"
+        "QA-0207": "done"
       },
       "description": "**F-06** — Γλώσσα HTML και μεμονωμένη απόρριψη cookie. **Κλείσιμο** — Σύνδεσε διαχείριση popup με την κύρια ροή, επαλήθευση επιτρεπόμενης επιλογής και locale για χρήματα και κείμενα.",
       "engineeringStatus": "VERIFIED",
       "evidence": "certifications/PRODUCT-INCREMENT-043.md",
       "evidenceSha256": "11c2fd2c82d0ccd11e788a1db54ac93b32669c5ba240bca76303ec2d2d67427b",
       "id": "FIX-007-13",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [],
       "relatedOriginalIds": [
@@ -1560,14 +1570,14 @@
     },
     {
       "dependencies": {
-        "QA-0207": "awaiting_verification"
+        "QA-0207": "done"
       },
       "description": "**F-07** — Βοηθητική ουρά και retry σε timeout. **Κλείσιμο** — Ανάκτηση από αποθηκευμένο βήμα μετά από διακοπή, με όριο προσπαθειών και χωρίς επανάληψη αβέβαιης μεταβολής.",
       "engineeringStatus": "VERIFIED",
       "evidence": "certifications/PRODUCT-INCREMENT-043.md",
       "evidenceSha256": "11c2fd2c82d0ccd11e788a1db54ac93b32669c5ba240bca76303ec2d2d67427b",
       "id": "FIX-007-14",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [],
       "relatedOriginalIds": [
@@ -1580,14 +1590,14 @@
     },
     {
       "dependencies": {
-        "QA-0207": "awaiting_verification"
+        "QA-0207": "done"
       },
       "description": "**F-08** — 10 παραλλαγές ενός generator. **Κλείσιμο** — Δοκίμασε 10 ανεξάρτητες ρυθμίσεις μέχρι εγκεκριμένο onboarding. Στόχος ≥9/10 χωρίς αλλαγή κώδικα. Χωριστά το ευρύτερο P-03.",
       "engineeringStatus": "VERIFIED",
       "evidence": "certifications/PRODUCT-INCREMENT-043.md",
       "evidenceSha256": "11c2fd2c82d0ccd11e788a1db54ac93b32669c5ba240bca76303ec2d2d67427b",
       "id": "FIX-007-15",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [],
       "relatedOriginalIds": [
@@ -1600,7 +1610,7 @@
     },
     {
       "dependencies": {
-        "QA-0207": "awaiting_verification"
+        "QA-0207": "done"
       },
       "description": "**G-01** — Αριθμητική μονάδων. **Κλείσιμο** — Άλλαξε πραγματική ποσότητα και SKU σε staging, έλεγξε ελάχιστο, μέγιστο, μη έγκυρο και ανανέωση τιμής.",
       "engineeringStatus": "PARTIAL",
@@ -1623,14 +1633,14 @@
     },
     {
       "dependencies": {
-        "QA-0207": "awaiting_verification"
+        "QA-0207": "done"
       },
       "description": "**G-02** — Σταθερή έκπτωση και υπέρβαση συνόλου. **Κλείσιμο** — Δοκίμασε ποσοστά, λήξη, εξαιρέσεις προϊόντων, συνδυασμούς, σειρά εφαρμογής και αφαίρεση.",
       "engineeringStatus": "VERIFIED",
       "evidence": "certifications/PRODUCT-INCREMENT-043.md",
       "evidenceSha256": "11c2fd2c82d0ccd11e788a1db54ac93b32669c5ba240bca76303ec2d2d67427b",
       "id": "FIX-007-17",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [],
       "relatedOriginalIds": [
@@ -1643,14 +1653,14 @@
     },
     {
       "dependencies": {
-        "QA-0207": "awaiting_verification"
+        "QA-0207": "done"
       },
       "description": "**G-03** — Μία οριακή στρογγυλοποίηση. **Κλείσιμο** — Έλεγξε φόρο ανά γραμμή και παραγγελία, διαφορετικούς συντελεστές, τιμή με ή χωρίς φόρο και μεταφορικά.",
       "engineeringStatus": "VERIFIED",
       "evidence": "certifications/PRODUCT-INCREMENT-043.md",
       "evidenceSha256": "11c2fd2c82d0ccd11e788a1db54ac93b32669c5ba240bca76303ec2d2d67427b",
       "id": "FIX-007-18",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [
         "QBE-051",
@@ -1666,7 +1676,7 @@
     },
     {
       "dependencies": {
-        "QA-0207": "awaiting_verification"
+        "QA-0207": "done"
       },
       "description": "**G-04** — Συνθετικά όρια με μηδενικό κουπόνι. **Κλείσιμο** — Επανέλαβε πριν και μετά την έκπτωση με πραγματικά SKU, περιοχή και μεταφορική. Επαλήθευσε UI και API.",
       "engineeringStatus": "PARTIAL",
@@ -1689,14 +1699,14 @@
     },
     {
       "dependencies": {
-        "QA-0207": "awaiting_verification"
+        "QA-0207": "done"
       },
       "description": "**G-05** — Σύγκριση δοσμένων αντικειμένων. **Κλείσιμο** — Έλεγξε χωριστή απόκλιση μόνο σε UI ή API σε πραγματική ροή. Απουσία πηγής καταγράφεται ως κενό.",
       "engineeringStatus": "VERIFIED",
       "evidence": "certifications/PRODUCT-INCREMENT-043.md",
       "evidenceSha256": "11c2fd2c82d0ccd11e788a1db54ac93b32669c5ba240bca76303ec2d2d67427b",
       "id": "FIX-007-20",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [
         "ECJA-011"
@@ -1711,14 +1721,14 @@
     },
     {
       "dependencies": {
-        "QA-0207": "awaiting_verification"
+        "QA-0207": "done"
       },
       "description": "**G-06** — Στατική διαφορά stock και ποσότητας. **Κλείσιμο** — Δοκίμασε εξάντληση ανά παραλλαγή, μεταβολή μεταξύ σελίδων και επαναφορά αποθέματος σε sandbox.",
       "engineeringStatus": "VERIFIED",
       "evidence": "certifications/PRODUCT-INCREMENT-043.md",
       "evidenceSha256": "11c2fd2c82d0ccd11e788a1db54ac93b32669c5ba240bca76303ec2d2d67427b",
       "id": "FIX-007-21",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [
         "QBE-053",
@@ -1734,7 +1744,7 @@
     },
     {
       "dependencies": {
-        "QA-0207": "awaiting_verification"
+        "QA-0207": "done"
       },
       "description": "**G-07** — Σύγκριση orderCount και όριο refund. **Κλείσιμο** — Δοκίμασε ταυτόχρονη υποβολή, διπλό click, αβέβαιη απάντηση και επανάληψη με μία μόνο εγγραφή σε sandbox.",
       "engineeringStatus": "VERIFIED",
@@ -1757,14 +1767,14 @@
     },
     {
       "dependencies": {
-        "QA-0207": "awaiting_verification"
+        "QA-0207": "done"
       },
       "description": "**G-08** — Δύο capture IDs και reload. **Κλείσιμο** — Επανεκκίνηση από καθαρή κατάσταση και αναπαραγωγή πλήρους διαδρομής. Αντικρουόμενες παρατηρήσεις προς διερεύνηση.",
       "engineeringStatus": "VERIFIED",
       "evidence": "certifications/PRODUCT-INCREMENT-043.md",
       "evidenceSha256": "11c2fd2c82d0ccd11e788a1db54ac93b32669c5ba240bca76303ec2d2d67427b",
       "id": "FIX-007-23",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [
         "UEA-017"
@@ -1779,16 +1789,18 @@
     },
     {
       "dependencies": {
-        "QA-0207": "awaiting_verification"
+        "QA-0207": "done"
       },
       "description": "**G-09** — 100 μεταβολές πεδίων και 100 υγιείς μάρτυρες. **Κλείσιμο** — Τυφλό benchmark από άκρο σε άκρο με πραγματικές συνθετικές βλάβες και μέτρηση ανά πηγή και κατηγορία.",
       "engineeringStatus": "VERIFIED",
       "evidence": "certifications/PRODUCT-INCREMENT-043.md",
       "evidenceSha256": "11c2fd2c82d0ccd11e788a1db54ac93b32669c5ba240bca76303ec2d2d67427b",
       "id": "FIX-007-24",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
-      "relatedIdsWithMappedLocalTests": [],
+      "relatedIdsWithMappedLocalTests": [
+        "APQA-022"
+      ],
       "relatedOriginalIds": [
         "UEA-035",
         "UEA-036",
@@ -1800,7 +1812,7 @@
     },
     {
       "dependencies": {
-        "QA-0207": "awaiting_verification"
+        "QA-0207": "done"
       },
       "description": "**G-10** — Προκαθορισμένη φράση και severity unassessed. **Κλείσιμο** — Αξιολόγηση σοβαρότητας, εμπιστοσύνης και επιπτώσεων με συγκεκριμένη απόδειξη και έγκριση χειριστή.",
       "engineeringStatus": "PARTIAL",
@@ -1821,16 +1833,18 @@
     },
     {
       "dependencies": {
-        "QA-0207": "awaiting_verification"
+        "QA-0207": "done"
       },
       "description": "**H-01** — Έλεγχος helper με έτοιμα booleans. **Κλείσιμο** — Πραγματική εισαγωγή από φόρμα, συνέχιση πρόχειρου και απόρριψη μη επιλέξιμου πελάτη πριν από εκτέλεση.",
       "engineeringStatus": "VERIFIED",
       "evidence": "certifications/PRODUCT-INCREMENT-043.md",
       "evidenceSha256": "11c2fd2c82d0ccd11e788a1db54ac93b32669c5ba240bca76303ec2d2d67427b",
       "id": "FIX-007-26",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [
+        "ECJA-004",
+        "QBE-040",
         "QBE-041"
       ],
       "relatedOriginalIds": [
@@ -1844,7 +1858,7 @@
     },
     {
       "dependencies": {
-        "QA-0207": "awaiting_verification"
+        "QA-0207": "done"
       },
       "description": "**H-02** — Μεμονωμένοι έλεγχοι άδειας. **Κλείσιμο** — Δοκίμασε πραγματική ανάκληση εν μέσω εκτέλεσης, ανοικτές εξαιρέσεις και αποτροπή παράκαμψης από CLI.",
       "engineeringStatus": "VERIFIED",
@@ -1854,7 +1868,9 @@
       "operationalStatus": "open",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [
-        "APQA-003"
+        "APQA-003",
+        "APQA-018",
+        "QBE-047"
       ],
       "relatedOriginalIds": [
         "APQA-003",
@@ -1867,14 +1883,14 @@
     },
     {
       "dependencies": {
-        "QA-0207": "awaiting_verification"
+        "QA-0207": "done"
       },
       "description": "**H-03** — Τρεις browsers σε μία περίπτωση cart. **Κλείσιμο** — Σύνδεσε πλήρη συμφωνημένη διαδρομή και όλες τις διαστάσεις με πραγματικό planner και αναφορά ανά browser.",
       "engineeringStatus": "VERIFIED",
       "evidence": "certifications/PRODUCT-INCREMENT-043.md",
       "evidenceSha256": "11c2fd2c82d0ccd11e788a1db54ac93b32669c5ba240bca76303ec2d2d67427b",
       "id": "FIX-007-28",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [
         "ECJA-012"
@@ -1889,14 +1905,14 @@
     },
     {
       "dependencies": {
-        "QA-0207": "awaiting_verification"
+        "QA-0207": "done"
       },
       "description": "**H-04** — Τελικό snapshot και callback CLI. **Κλείσιμο** — Ζωντανή οθόνη με πρόοδο, εμπόδια, επανεκκίνηση και stop. Τα αποτυχημένα βήματα πρέπει επίσης να ενημερώνουν την οθόνη.",
       "engineeringStatus": "VERIFIED",
       "evidence": "certifications/PRODUCT-INCREMENT-146.md",
       "evidenceSha256": "43e5a286679b95c5fbc5a2e8572bee0f653d0c097202364da9efcfe9070100d6",
       "id": "FIX-007-29",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [
         "RIE-004"
@@ -1911,14 +1927,14 @@
     },
     {
       "dependencies": {
-        "QA-0207": "awaiting_verification"
+        "QA-0207": "done"
       },
       "description": "**H-05** — Δίγλωσσα αρχεία και PNG στον φάκελο. **Κλείσιμο** — Αποτύπωσε πραγματικές αιτίες, αναπαραγωγή και αντιστοιχισμένες εικόνες στο PDF. Έλεγξε νόμισμα και δεκαδική ακρίβεια.",
       "engineeringStatus": "VERIFIED",
       "evidence": "certifications/PRODUCT-INCREMENT-041.md",
       "evidenceSha256": "e8f2b7ff70f5e85db2638bbb07854953ddeef46a64a48953a84872058de85017",
       "id": "FIX-007-30",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [
         "RIE-022",
@@ -1937,14 +1953,14 @@
     },
     {
       "dependencies": {
-        "QA-0207": "awaiting_verification"
+        "QA-0207": "done"
       },
       "description": "**H-06** — Το test του script ελέγχει έγκριση αντί τεκμηρίων. **Κλείσιμο** — Διατήρησε τον αρχικό στόχο screenshots και βημάτων αναπαραγωγής. Έλεγξε πλήρη αλυσίδα εικόνας και απουσία διαρροής.",
       "engineeringStatus": "VERIFIED",
       "evidence": "certifications/PRODUCT-INCREMENT-043.md",
       "evidenceSha256": "11c2fd2c82d0ccd11e788a1db54ac93b32669c5ba240bca76303ec2d2d67427b",
       "id": "FIX-007-31",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
       "relatedIdsWithMappedLocalTests": [
         "RIE-005",
@@ -1961,7 +1977,7 @@
     },
     {
       "dependencies": {
-        "QA-0207": "awaiting_verification"
+        "QA-0207": "done"
       },
       "description": "**H-07** — Το test ελέγχει δημοσίευση με προσομοίωση χειριστή. **Κλείσιμο** — Διατήρησε τον αρχικό στόχο τελικής ανθρώπινης έγκρισης με προεπισκόπηση, απόρριψη και δεσμευμένο digest.",
       "engineeringStatus": "PARTIAL",
@@ -1981,7 +1997,7 @@
     },
     {
       "dependencies": {
-        "QA-0207": "awaiting_verification"
+        "QA-0207": "done"
       },
       "description": "**H-08** — Τοπική παράδοση και μία επιτυχής διόρθωση. **Κλείσιμο** — Έλεγξε πραγματική παραλαβή, πολλαπλά ευρήματα, νέα προβλήματα, διακοπή μετά το claim και ανάκτηση χωρίς διπλό retest.",
       "engineeringStatus": "PARTIAL",
@@ -2007,7 +2023,7 @@
     },
     {
       "dependencies": {
-        "QA-0208": "awaiting_verification"
+        "QA-0208": "done"
       },
       "description": "Πάγωσε τον υποψήφιο κώδικα και εκτέλεσε σε καθαρό περιβάλλον όλα τα υποχρεωτικά regression και τις αποφάσεις E–H με τα ενισχυμένα κριτήρια.",
       "engineeringStatus": "VERIFIED",
@@ -2027,16 +2043,18 @@
     },
     {
       "dependencies": {
-        "QA-0208": "awaiting_verification"
+        "QA-0208": "done"
       },
       "description": "Επανέλαβε 20 διαφορετικά σενάρια αντί για 20 επαναλήψεις του ίδιου cart. Επισύναψε ανά order αναμενόμενο, αποτέλεσμα και receipt ή λόγο άρνησης.",
       "engineeringStatus": "VERIFIED",
       "evidence": "certifications/PRODUCT-INCREMENT-035.md",
       "evidenceSha256": "2945ac31e66aae8109d65afb5d9eb417156b44008afa629e520f4ed619467db3",
       "id": "FIX-008-02",
-      "operationalStatus": "open",
+      "operationalStatus": "awaiting_verification",
       "primaryCause": null,
-      "relatedIdsWithMappedLocalTests": [],
+      "relatedIdsWithMappedLocalTests": [
+        "APQA-022"
+      ],
       "relatedOriginalIds": [
         "APQA-022",
         "UEA-035"
@@ -2047,7 +2065,7 @@
     },
     {
       "dependencies": {
-        "QA-0208": "awaiting_verification"
+        "QA-0208": "done"
       },
       "description": "Επανέλεγξε ανεξάρτητα κάθε αρχικό ID, κάθε γραμμή καταλόγου και κάθε ενεργή έξοδο. Κανένα υποχρεωτικό skip ως επιτυχία.",
       "engineeringStatus": "PARTIAL",
@@ -2068,7 +2086,7 @@
     },
     {
       "dependencies": {
-        "QA-0208": "awaiting_verification"
+        "QA-0208": "done"
       },
       "description": "Κατέγραψε πραγματικό ενεργό χρόνο χειριστή ανά στάδιο και ξεχωριστά χρόνο μηχανής. Έλεγξε τον στόχο των 30 λεπτών.",
       "engineeringStatus": "BLOCKED",
@@ -2087,7 +2105,7 @@
     },
     {
       "dependencies": {
-        "QA-0208": "awaiting_verification"
+        "QA-0208": "done"
       },
       "description": "Κράτησε ανοιχτά TB-015, N-03, Q-03 και την εμπορική επικύρωση μέχρι πραγματικές αποδείξεις. Έκδωσε χωριστή απόφαση για κάθε επιτρεπόμενο περιβάλλον.",
       "engineeringStatus": "BLOCKED",
@@ -2216,21 +2234,20 @@
     "VERIFIED": 65
   },
   "groupReviews": {
-    "QA-0201": "awaiting_verification",
-    "QA-0202": "awaiting_verification",
-    "QA-0203": "awaiting_verification",
-    "QA-0204": "awaiting_verification",
-    "QA-0205": "awaiting_verification",
-    "QA-0206": "awaiting_verification",
-    "QA-0207": "awaiting_verification",
-    "QA-0208": "awaiting_verification"
+    "QA-0201": "done",
+    "QA-0202": "done",
+    "QA-0203": "done",
+    "QA-0204": "done",
+    "QA-0205": "done",
+    "QA-0206": "done",
+    "QA-0207": "done",
+    "QA-0208": "done"
   },
   "mappedLocalTestBindings": {
-    "bindings": 100,
-    "distinctOriginalIds": 97,
+    "bindings": 109,
+    "distinctOriginalIds": 106,
     "scope": "Mapping inventory only; consult source-pinned CI receipts for actual execution.",
     "unmappedOriginalIds": [
-      "APQA-002",
       "APQA-008",
       "APQA-009",
       "APQA-010",
@@ -2238,17 +2255,14 @@
       "APQA-012",
       "APQA-016",
       "APQA-017",
-      "APQA-018",
       "APQA-019",
       "APQA-020",
       "APQA-021",
-      "APQA-022",
       "APQA-023",
       "APQA-024",
       "APQA-025",
       "ECJA-002",
       "ECJA-003",
-      "ECJA-004",
       "ECJA-009",
       "ECJA-010",
       "ECJA-014",
@@ -2269,17 +2283,13 @@
       "QBE-025",
       "QBE-026",
       "QBE-027",
-      "QBE-028",
       "QBE-029",
       "QBE-033",
       "QBE-034",
       "QBE-039",
-      "QBE-040",
-      "QBE-042",
       "QBE-044",
       "QBE-045",
       "QBE-046",
-      "QBE-047",
       "QBE-048",
       "QBE-049",
       "QBE-056",
@@ -2288,7 +2298,6 @@
       "QBE-062",
       "QBE-063",
       "QBE-064",
-      "QBE-066",
       "QBE-071",
       "QBE-072",
       "RIE-001",
@@ -2336,16 +2345,17 @@
     ]
   },
   "operationalCounts": {
+    "awaiting_verification": 59,
     "blocked": 7,
-    "open": 85
+    "open": 26
   },
   "phaseReviews": {
-    "QA-0101": "awaiting_verification",
-    "QA-0102": "awaiting_verification",
-    "QA-0103": "awaiting_verification",
-    "QA-0104": "awaiting_verification",
-    "QA-0105": "awaiting_verification",
-    "QA-0106": "awaiting_verification"
+    "QA-0101": "done",
+    "QA-0102": "done",
+    "QA-0103": "done",
+    "QA-0104": "done",
+    "QA-0105": "done",
+    "QA-0106": "done"
   },
   "scope": "Inventory and evidence reconciliation only; neither CI execution nor independent acceptance.",
   "version": 1

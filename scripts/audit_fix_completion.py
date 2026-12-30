@@ -171,18 +171,27 @@ def build(root=ROOT, clusters=CLUSTERS):
     }
 
 
+def render(root=ROOT):
+    """Return the canonical inventory for the current working tree."""
+    return json.dumps(build(root), ensure_ascii=False, indent=2, sort_keys=True) + "\n"
+
+
+def check_report(root=ROOT):
+    rendered = render(root)
+    require(read(root, REPORT).decode() == rendered, "FIX_AUDIT_STALE")
+    return json.loads(rendered)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--print", action="store_true")
     mode.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    rendered = json.dumps(build(), ensure_ascii=False, indent=2, sort_keys=True) + "\n"
     if args.print:
-        sys.stdout.write(rendered)
+        sys.stdout.write(render())
     else:
-        require(read(ROOT, REPORT).decode() == rendered, "FIX_AUDIT_STALE")
-        summary = json.loads(rendered)
+        summary = check_report()
         print("FIX_AUDIT_CONSISTENT", summary["engineeringCounts"], summary["operationalCounts"])
 
 

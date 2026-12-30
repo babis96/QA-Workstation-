@@ -6,6 +6,21 @@ from scripts import audit_fix_completion as audit
 
 
 class FixCompletionAuditTests(unittest.TestCase):
+    def test_checked_in_report_matches_current_inventory(self):
+        summary = audit.check_report()
+        self.assertEqual(len(summary["checkpoints"]), 92)
+
+    def test_stale_report_is_rejected(self):
+        original = audit.read
+
+        def changed(root, rel):
+            data = original(root, rel)
+            return data + b" " if rel == audit.REPORT else data
+
+        with patch.object(audit, "read", side_effect=changed):
+            with self.assertRaisesRegex(ValueError, "FIX_AUDIT_STALE"):
+                audit.check_report()
+
     def test_exact_inventory_and_distinct_statuses(self):
         result = audit.build()
         self.assertEqual(len(result["checkpoints"]), 92)
