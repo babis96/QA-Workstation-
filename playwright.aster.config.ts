@@ -3,7 +3,7 @@ const browsers=(process.env.ASTER_ARENA_BROWSER||'chromium').split(',');
 if(browsers.length!==1)throw Error('Use a fresh campaign for each browser run');
 if(browsers.some(x=>!['chromium','firefox','webkit'].includes(x)))throw Error('Invalid browser');
 export default defineConfig({
-  testDir:'./tests',testMatch:'aster-arena.spec.ts',fullyParallel:true,workers:3,retries:0,timeout:60000,
+  testDir:'./tests',testMatch:'aster-arena.spec.ts',fullyParallel:true,workers:2,retries:0,timeout:60000,
   reporter:[['./scripts/aster-arena-reporter.mjs']],
   outputDir:process.env.ASTER_ARENA_OUTPUT+'.artifacts',
   use:{serviceWorkers:'block',trace:'off',screenshot:'off',video:'off',

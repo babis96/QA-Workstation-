@@ -8,18 +8,40 @@ type Finding={code:string;evidence:string};
 type Reply={status:number;data:any};
 const id=()=>crypto.randomUUID();
 const delay=(ms:number)=>new Promise(r=>setTimeout(r,ms));
+// Keep intentional application failures visible. Only retry transport failures
+// or a server-declared revision conflict. Writes reuse an idempotency key.
 async function get(request:APIRequestContext,url:string,headers:Record<string,string>={}) {
   const origin=validateOrigin(process.env.ASTER_ARENA_ORIGIN!);
   if(new URL(url).origin!==origin)throw Error('Target outside approved origin');
-  return request.get(url,{headers,maxRedirects:0,timeout:20000});
+  for(let n=0;;n++) {
+    try {
+      const r=await request.get(url,{headers,maxRedirects:0,timeout:20000});
+      if(![502,503,504].includes(r.status())||n>=3)return r;
+      const body=await r.json().catch(()=>null);
+      if(body?.error?.code&&body.error.code!=='DATABASE_UNAVAILABLE')return r;
+    } catch(e) {if(n>=3)throw e;}
+    await delay(100*(2**n));
+  }
 }
 async function post(request:APIRequestContext,url:string,data:object,token?:string):Promise<Reply> {
   const origin=validateOrigin(process.env.ASTER_ARENA_ORIGIN!);
   if(new URL(url).origin!==origin)throw Error('Target outside approved origin');
-  const r=await request.post(url,{data,headers:token?{authorization:'Bearer '+token}:{},maxRedirects:0,timeout:20000});
-  return {status:r.status(),data:await r.json()};
+  const requestId=url.endsWith('/action')?id():undefined;
+  const headers:Record<string,string>={...(token?{authorization:'Bearer '+token}:{}),
+    ...(requestId?{'x-aster-request-id':requestId}:{})};
+  for(let n=0;;n++) {
+    try {
+      const r=await request.post(url,{data,headers,maxRedirects:0,timeout:20000});
+      const body=await r.json().catch(()=>null);
+      const code=body?.error?.code;
+      const retry=code==='CONCURRENT_UPDATE_RETRY'||code==='DATABASE_UNAVAILABLE'||
+        (!body&&[502,503,504].includes(r.status())&&!!requestId);
+      if(!retry||n>=3)return {status:r.status(),data:body||{error:{code:'INVALID_RESPONSE'}}};
+    } catch(e) {if(!requestId||n>=3)throw e;}
+    await delay(100*(2**n));
+  }
 }
-function ok(r:Reply) {if(r.status>=300)throw Error('Prerequisite failed: '+r.status);return r.data.result;}
+function ok(r:Reply) {if(r.status>=300)throw Error('Prerequisite failed: '+r.status+' '+String(r.data.error?.code||''));return r.data.result;}
 async function customer(request:APIRequestContext,t:Target) {
   const r=await post(request,t.api+'/session',{});
   if(r.status!==201||!r.data.token)throw Error('Could not open customer session');
@@ -32,11 +54,11 @@ async function detail(request:APIRequestContext,t:Target) {
   return (await r.json()).product;
 }
 async function group(info:TestInfo,t:Target,name:string,fn:(add:(code:string,evidence:string)=>void)=>Promise<void>) {
-  const findings:Finding[]=[];let status='pass';
+  const findings:Finding[]=[];let status='pass',reason='';
   const add=(code:string,evidence:string)=>{if(!findings.some(f=>f.code===code))findings.push({code,evidence});};
   try {await fn(add);if(findings.length)status='fail';}
-  catch {status='blocked';}
-  info.annotations.push({type:'aster-check',description:JSON.stringify({caseId:t.caseId,group:name,status,findings})});
+  catch(e) {status='blocked';reason=e instanceof Error?e.message.split('\n')[0].replace(/https?:\/\/\S+/g,'[url]').slice(0,160):'Unknown error';}
+  info.annotations.push({type:'aster-check',description:JSON.stringify({caseId:t.caseId,group:name,status,findings,...(reason?{reason}:{})})});
   expect(status,'Aster check must complete without findings').toBe('pass');
 }
 async function guard(page:Page,request:APIRequestContext) {

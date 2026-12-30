@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import {readPlan,normalize,validateOrigin} from '../lib/aster-arena.mjs';
 export default class AsterReporter {
-  events=[];nativeByCase={};native={passed:0,failed:0,skipped:0,other:0};errors=0;
+  events=[];nativeByCase={};blocked=[];native={passed:0,failed:0,skipped:0,other:0};errors=0;
   onError() {this.errors++;console.error('Aster runner encountered a global Playwright error.');}
   onTestEnd(test,result) {
     const a=result.annotations?.find(x=>x.type==='aster-check');
@@ -10,6 +10,7 @@ export default class AsterReporter {
         const e=JSON.parse(a.description);
         if(!['passed','failed'].includes(result.status))e.status='blocked';
         this.events.push(e);
+        if(e.status==='blocked')this.blocked.push({caseId:e.caseId,group:e.group,reason:e.reason||'Test interrupted'});
       } catch {this.errors++;}
     } else if(result.annotations?.some(x=>x.type==='checkout-scope')) {
       const k=result.status==='passed'?'passed':result.status==='failed'?'failed':result.status==='skipped'?'skipped':'other';
@@ -23,7 +24,7 @@ export default class AsterReporter {
     const results=normalize(plan,this.events,this.nativeByCase);
     fs.writeFileSync(process.env.ASTER_ARENA_OUTPUT,JSON.stringify(results,null,2),{flag:'wx',mode:0o600});
     fs.writeFileSync(process.env.ASTER_ARENA_OUTPUT+'.native.json',JSON.stringify({nativeCheckout:this.native,
-      byCase:this.nativeByCase,globalErrors:this.errors,
+      byCase:this.nativeByCase,blocked:this.blocked,globalErrors:this.errors,
       note:'Native checkout tests stop at the form. Intentional fault failures are expected. This summary does not certify a release.'},null,2),{flag:'wx',mode:0o600});
   }
 }

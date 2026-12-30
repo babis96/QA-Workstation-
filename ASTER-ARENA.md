@@ -38,3 +38,9 @@ results even when test assertions fail, and incomplete checks remain visible. Ex
 Run adapter unit tests with
 
     node --test tests/aster-arena.unit.mjs
+
+The runner retries explicit revision conflicts and transport failures within a
+bounded budget. Each action carries an idempotency key, so retrying a lost
+response cannot repeat a mutation. Expected fault responses are not retried.
+The native summary includes blocked-check reasons for diagnosis. Parallel
+workers are limited to two, while the inventory check still races two buyers.
