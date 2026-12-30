@@ -1,0 +1,24 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {CHECKS,HOSTED,normalize,validateOrigin,validatePlan} from '../lib/aster-arena.mjs';
+const id='12345678-1234-1234-1234-123456789abc';
+const plan={version:1,targets:[{caseId:id,url:HOSTED+'/arena/t/'+id,api:HOSTED+'/api/arena/target/'+id}]};
+test('only the approved hosted origin or numeric loopback is accepted',()=>{
+  assert.equal(validateOrigin(HOSTED),HOSTED);
+  assert.equal(validateOrigin('http://127.0.0.1:4173'),'http://127.0.0.1:4173');
+  for(const s of ['https://example.com','http://localhost:4173','http://127.0.0.1.evil:4173','https://user:pass@'+new URL(HOSTED).host,
+    HOSTED+'/arena',HOSTED+'?x=1'])assert.throws(()=>validateOrigin(s));
+});
+test('plans cannot redirect to a foreign origin or duplicate cases',()=>{
+  assert.equal(validatePlan(plan,HOSTED),plan);
+  assert.throws(()=>validatePlan({...plan,targets:[...plan.targets,...plan.targets]},HOSTED));
+  assert.throws(()=>validatePlan({...plan,targets:[{...plan.targets[0],api:'https://example.com'}]},HOSTED));
+});
+test('missing and blocked groups never become passes',()=>{
+  const events=CHECKS.map(group=>({caseId:id,group,status:'pass',findings:[]}));
+  assert.equal(normalize(plan,events)[0].status,'pass');
+  assert.equal(normalize(plan,events.slice(1))[0].status,'inconclusive');
+  events[0].status='blocked';assert.equal(normalize(plan,events)[0].checks[0].status,'blocked');
+  events[1]={...events[1],status:'fail',findings:[{code:'soft_404',evidence:'HTTP 200 observed'}]};
+  const result=normalize(plan,events)[0];assert.equal(result.status,'fail');assert.equal(result.findings.length,1);
+});

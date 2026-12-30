@@ -1,0 +1,25 @@
+import fs from 'node:fs';
+import {readPlan,normalize,validateOrigin} from '../lib/aster-arena.mjs';
+export default class AsterReporter {
+  events=[];native={passed:0,failed:0,skipped:0,other:0};
+  onTestEnd(test,result) {
+    const a=result.annotations?.find(x=>x.type==='aster-check');
+    if(a) {
+      try {
+        const e=JSON.parse(a.description);
+        if(!['passed','failed'].includes(result.status))e.status='blocked';
+        this.events.push(e);
+      } catch { /* Missing evidence remains not_run. */ }
+    } else {
+      const k=result.status==='passed'?'passed':result.status==='failed'?'failed':result.status==='skipped'?'skipped':'other';
+      this.native[k]++;
+    }
+  }
+  onEnd() {
+    const origin=validateOrigin(process.env.ASTER_ARENA_ORIGIN),plan=readPlan(process.env.ASTER_ARENA_PLAN,origin);
+    const results=normalize(plan,this.events);
+    fs.writeFileSync(process.env.ASTER_ARENA_OUTPUT,JSON.stringify(results,null,2),{flag:'wx',mode:0o600});
+    fs.writeFileSync(process.env.ASTER_ARENA_OUTPUT+'.native.json',JSON.stringify({nativeCheckout:this.native,
+      note:'Native checkout tests stop at the form. Intentional fault failures are expected. This summary does not certify a release.'},null,2),{flag:'wx',mode:0o600});
+  }
+}
