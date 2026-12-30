@@ -78,6 +78,23 @@ const server = http.createServer((req, res) => {
       'X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"});
     return res.end(fs.readFileSync(path.join(__dirname,url.pathname.slice(1))));
   }
+  if(url.pathname==='/api/live/profile'&&req.method==='GET'){
+    try{return json(res,200,{profile:publicAudits.getProfile()});}
+    catch{return json(res,503,{error:'PUBLIC_AUDIT_STORAGE_UNAVAILABLE'});}
+  }
+  if(url.pathname==='/api/live/profile'&&req.method==='POST'){
+    if(previewMode)return json(res,403,{error:'PREVIEW_EXECUTION_DISABLED'});
+    readDashboardJson(req,64).then(input=>{
+      if(!input||typeof input!=='object'||Array.isArray(input)||Object.keys(input).length!==1)
+        return json(res,400,{error:'INVALID_REQUEST'});
+      try{return json(res,200,{profile:publicAudits.updateProfile(input.action)});}
+      catch(e){
+        const code=e.message==='INVALID_REQUEST'?400:e.message==='PROFILE_REQUIRED'||e.message==='PRIVATE_ARTIFACT_BUSY'?409:503;
+        return json(res,code,{error:code===400?'INVALID_REQUEST':code===409?'PROFILE_REQUIRED_OR_BUSY':'PUBLIC_AUDIT_STORAGE_UNAVAILABLE'});
+      }
+    }).catch(()=>{if(!res.writableEnded)json(res,400,{error:'INVALID_REQUEST'});});
+    return;
+  }
   if(url.pathname==='/api/live/runs'&&req.method==='GET'){
     try{return json(res,200,{runs:publicAudits.list()});}
     catch{return json(res,503,{error:'PUBLIC_AUDIT_STORAGE_UNAVAILABLE'});}
@@ -89,8 +106,8 @@ const server = http.createServer((req, res) => {
         return json(res,400,{error:'INVALID_REQUEST'});
       try{return json(res,200,{run:await publicAudits.start()});}
       catch(e){
-        const code=e.message==='RATE_LIMIT_60_SECONDS'?429:e.message==='PRIVATE_ARTIFACT_BUSY'?409:503;
-        return json(res,code,{error:code===429?'RATE_LIMIT_60_SECONDS':code===409?'PUBLIC_AUDIT_BUSY':'PUBLIC_AUDIT_STORAGE_UNAVAILABLE'});
+        const code=e.message==='RATE_LIMIT_60_SECONDS'?429:e.message==='PRIVATE_ARTIFACT_BUSY'?409:e.message==='APPROVED_PLAN_REQUIRED'?403:503;
+        return json(res,code,{error:code===429?'RATE_LIMIT_60_SECONDS':code===409?'PUBLIC_AUDIT_BUSY':code===403?'APPROVED_PLAN_REQUIRED':'PUBLIC_AUDIT_STORAGE_UNAVAILABLE'});
       }
     }).catch(()=>{if(!res.writableEnded)json(res,400,{error:'INVALID_REQUEST'});});
     return;

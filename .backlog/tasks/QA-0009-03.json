@@ -7,7 +7,7 @@
   "title": "Add bounded public read-only observations to the operator dashboard",
   "outcome": "Expose scoped public HTTP observations and private history without enabling external runner execution.",
   "status": "awaiting_verification",
-  "revision": 3,
+  "revision": 6,
   "priority": 4,
   "required": false,
   "required_capability": 3,
@@ -90,6 +90,24 @@
     },
     {
       "at": 1798604542,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798604983,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Align local onboarding and reporting with the verified hosted workspace."
+    },
+    {
+      "at": 1798604984,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798605047,
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"

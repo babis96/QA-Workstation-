@@ -31,6 +31,9 @@ test('blocked, redirected, truncated and missing content do not pass',async()=>{
 test('private history persists, rate limits and stays independent of fixture execution',async t=>{
  const engDir=fixture(t),store=createPublicAuditStore({engDir,fetcher:ok});
  assert.deepEqual(store.list(),[]);
+ await assert.rejects(store.start(),/APPROVED_PLAN_REQUIRED/);
+ store.updateProfile('register');assert.equal(store.getProfile().status,'DRAFT');
+ store.updateProfile('approve');
  const run=await store.start();assert.equal(run.status,'PASS');
  assert.equal(createPublicAuditStore({engDir}).list()[0].id,run.id);
  const dir=path.join(engDir,'.dashboard-public-audits');
@@ -41,6 +44,7 @@ test('private history persists, rate limits and stays independent of fixture exe
 });
 test('unfinished observations recover as incomplete',async t=>{
  const engDir=fixture(t),store=createPublicAuditStore({engDir,fetcher:ok});
+ store.updateProfile('register');store.updateProfile('approve');
  const run=await store.start(),file=path.join(engDir,'.dashboard-public-audits',run.id+'.json');
  const record=JSON.parse(fs.readFileSync(file,'utf8'));record.status='RUNNING';record.result={};
  fs.writeFileSync(file,JSON.stringify(record));
@@ -60,11 +64,17 @@ test('local HTTP routes require same origin and persist a real-path response',as
  const origin='http://127.0.0.1:'+server.address().port;
  assert.equal((await original(origin+'/live.html')).status,200);
  assert.equal((await original(origin+'/live.mjs')).status,200);
- const post=headers=>original(origin+'/api/live/audit',{method:'POST',headers:{'content-type':'application/json',...headers},body:'{}'});
+ const post=(headers,path='audit',body={})=>original(origin+'/api/live/'+path,{method:'POST',headers:{'content-type':'application/json',...headers},body:JSON.stringify(body)});
  assert.equal((await post({origin:'https://evil.invalid'})).status,403);
  assert.equal((await post({})).status,403);
+ assert.equal((await post({origin})).status,403);
+ assert.equal((await post({origin},'profile',{action:'register'})).status,200);
+ assert.equal((await post({origin})).status,403);
+ assert.equal((await post({origin},'profile',{action:'approve'})).status,200);
  const response=await post({origin});assert.equal(response.status,200);
  assert.equal((await response.json()).run.status,'PASS');
  const history=await (await original(origin+'/api/live/runs')).json();
  assert.equal(history.runs.length,1);
+ assert.equal((await post({origin},'profile',{action:'revoke'})).status,200);
+ assert.equal((await post({origin})).status,403);
 });

@@ -29,7 +29,8 @@ The separate Live checks page uses a fixed two-page allowlist for Unieuro.
 It performs unauthenticated GET requests, limits response size and time, and
 records status, HTML checks, timing and SHA-256 in the private engagement root.
 The local API requires the same loopback access boundary as the operator UI.
-The preview mode cannot start these requests. A lock serializes execution and
+Register and approve the fixed versioned plan before starting a request. Revocation
+blocks subsequent runs. Preview mode cannot start these requests. A lock serializes execution and
 enforces a 60-second minimum interval. Interrupted runs remain incomplete.
 
 These observations do not test checkout, grant execution approval or certify
