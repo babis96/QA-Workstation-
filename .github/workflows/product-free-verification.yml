@@ -42,6 +42,8 @@ jobs:
         run: bash scripts/qa-ci-setup.sh browsers
       - name: Verify scoped assignment and PDF privacy gates
         run: python3 scripts/verify_scoped_gates.py
+      - name: Check evidence scope at staging and publication boundaries
+        run: node --test tests/qa-evidence-scope-boundary.test.cjs tests/qa-evidence-staging-boundary.test.mjs
       - name: Check privacy across separate output formats
         run: node --test tests/qa-output-privacy.test.mjs
       - name: Verify backlog and planning records
