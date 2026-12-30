@@ -1,0 +1,36 @@
+{
+  "task_id": "FIX-007-18",
+  "source_commit": "38c3ed260feaa16e148da48d42c512fb4db32c4f",
+  "artifacts": [
+    {
+      "path": "lib/competitive-finance.mjs",
+      "sha256": "f8699d1f2270002ed5cd35ee51fa8dc7ee2661ff4e4b40048e1f7402fe1ab106"
+    },
+    {
+      "path": "fixtures/business-oracles.json",
+      "sha256": "dcc1bc2c09b715185668fc8960c9232e2ec1cba2c0cd607e00bc9b06c6190ee7"
+    },
+    {
+      "path": "lib/fixture-commerce-sandbox.cjs",
+      "sha256": "73e71663aa5dbb3eee63c398c7a75d80517ad13ad13a3c80707722fcec198bf3"
+    },
+    {
+      "path": "tests/helpers/commerce-sandbox-check.mjs",
+      "sha256": "87ea9b189b88148ebac2269b2a90929263c3741fdd138a4a499251fc6721e84a"
+    },
+    {
+      "path": "tests/phase-eh.test.mjs",
+      "sha256": "accb798dc33775eb6f1aa21cf2c87f5dfd24e46792899de322507fad8a99ad6b"
+    }
+  ],
+  "runs": [
+    {
+      "name": "G-03 tax rounding and shipping tax use explicit policies",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-007-18-1.txt",
+      "log_sha256": "3750246021bc554a07f6b16af698c021f7277c445ca61cdd3d7e00ead79489a0"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "task_id": "FIX-007-24",
+  "source_commit": "38c3ed260feaa16e148da48d42c512fb4db32c4f",
+  "artifacts": [
+    {
+      "path": "lib/competitive-triage.mjs",
+      "sha256": "1ebed498dd392bed85c82c5e753b10abaf615fd41f22a8fb19b6fc284b2d3d07"
+    },
+    {
+      "path": "tests/phase-eh.test.mjs",
+      "sha256": "accb798dc33775eb6f1aa21cf2c87f5dfd24e46792899de322507fad8a99ad6b"
+    },
+    {
+      "path": "lib/fixture-commerce-sandbox.cjs",
+      "sha256": "73e71663aa5dbb3eee63c398c7a75d80517ad13ad13a3c80707722fcec198bf3"
+    },
+    {
+      "path": "fixtures/commerce-sandbox.mjs",
+      "sha256": "1c8f6fea3b9aa40870f2a7ab363c93ef925a75287d5c2755d2f606b0a2e88fe0"
+    },
+    {
+      "path": "tests/helpers/commerce-sandbox-check.mjs",
+      "sha256": "87ea9b189b88148ebac2269b2a90929263c3741fdd138a4a499251fc6721e84a"
+    }
+  ],
+  "runs": [
+    {
+      "name": "G-09 seeded benchmark measures recall and precision with healthy controls",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-007-24-1.txt",
+      "log_sha256": "2be28cb9b85127b530db61e53b17c0a96c66ccf27c05467380a61d9c11e7f5db"
+    }
+  ]
+}

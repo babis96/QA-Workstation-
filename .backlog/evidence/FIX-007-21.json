@@ -1,0 +1,36 @@
+{
+  "task_id": "FIX-007-21",
+  "source_commit": "38c3ed260feaa16e148da48d42c512fb4db32c4f",
+  "artifacts": [
+    {
+      "path": "lib/phase-eh-business.mjs",
+      "sha256": "e7a3713e5af8682ab515e83b59f8a4b6471a9deb99eaabe77e89f7ccdddc18d5"
+    },
+    {
+      "path": "lib/qbe-order-fixture.cjs",
+      "sha256": "0c32664734ffa3062d0744f16b6df2891ad57925c658ad6e7099ffe25f579116"
+    },
+    {
+      "path": "lib/fixture-commerce-sandbox.cjs",
+      "sha256": "73e71663aa5dbb3eee63c398c7a75d80517ad13ad13a3c80707722fcec198bf3"
+    },
+    {
+      "path": "tests/helpers/commerce-sandbox-check.mjs",
+      "sha256": "87ea9b189b88148ebac2269b2a90929263c3741fdd138a4a499251fc6721e84a"
+    },
+    {
+      "path": "tests/phase-eh.test.mjs",
+      "sha256": "accb798dc33775eb6f1aa21cf2c87f5dfd24e46792899de322507fad8a99ad6b"
+    }
+  ],
+  "runs": [
+    {
+      "name": "G-06 stock and quantity mismatches remain distinct",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-007-21-1.txt",
+      "log_sha256": "ec3f0c1b1f92b327a585ec038b41987ca5ebeff7fb74485ffd8fccffb5cb09c7"
+    }
+  ]
+}
