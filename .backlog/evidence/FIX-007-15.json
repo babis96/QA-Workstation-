@@ -1,0 +1,32 @@
+{
+  "task_id": "FIX-007-15",
+  "source_commit": "be97a747e21d8a02a612aa296b2428a4bc669d34",
+  "artifacts": [
+    {
+      "path": "fixtures/phase-eh-shops.mjs",
+      "sha256": "aece86b8a7a9afd63eeddf1a0225b7031e200bab80c69c1e3afc0f9d7b42c66d"
+    },
+    {
+      "path": "tests/phase-eh-browser.test.mjs",
+      "sha256": "072bfcdba90bcfd0ba1d97ca70603c9ba3eeb4e4b01a51c71adf5a4089be7e1c"
+    },
+    {
+      "path": "fixtures/onboarding-benchmark.mjs",
+      "sha256": "1c5fb663ddb2b935c1322ae4d04be98527a30836bd77b7a29480356b2d5b5089"
+    },
+    {
+      "path": "lib/phase-eh-service.mjs",
+      "sha256": "6476f1a3e3d2d683bf2c401b779168b8f259828ca0681f11f6c356e44ce8538e"
+    }
+  ],
+  "runs": [
+    {
+      "name": "F-08 ten controlled storefronts are discovered without per-shop code changes",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-007-15-1.txt",
+      "log_sha256": "6a97c6dbf1d8e3e763808946df45d3b3aa4a43899a893beb4eb735a107ec5077"
+    }
+  ]
+}

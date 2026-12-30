@@ -1,0 +1,40 @@
+{
+  "task_id": "FIX-007-20",
+  "source_commit": "be97a747e21d8a02a612aa296b2428a4bc669d34",
+  "artifacts": [
+    {
+      "path": "lib/phase-eh-business.mjs",
+      "sha256": "e7a3713e5af8682ab515e83b59f8a4b6471a9deb99eaabe77e89f7ccdddc18d5"
+    },
+    {
+      "path": "lib/fixture-business-oracle.mjs",
+      "sha256": "7baa4f1ab18bae9aad1568d0275f226b09a34c6defe5ffb5f4db71ab148d0a0e"
+    },
+    {
+      "path": "lib/fixture-commerce-sandbox.cjs",
+      "sha256": "73e71663aa5dbb3eee63c398c7a75d80517ad13ad13a3c80707722fcec198bf3"
+    },
+    {
+      "path": "fixtures/commerce-sandbox.mjs",
+      "sha256": "1c8f6fea3b9aa40870f2a7ab363c93ef925a75287d5c2755d2f606b0a2e88fe0"
+    },
+    {
+      "path": "tests/helpers/commerce-sandbox-check.mjs",
+      "sha256": "87ea9b189b88148ebac2269b2a90929263c3741fdd138a4a499251fc6721e84a"
+    },
+    {
+      "path": "tests/phase-eh-browser.test.mjs",
+      "sha256": "072bfcdba90bcfd0ba1d97ca70603c9ba3eeb4e4b01a51c71adf5a4089be7e1c"
+    }
+  ],
+  "runs": [
+    {
+      "name": "G-05 UI and API discrepancies are attributed independently",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-007-20-1.txt",
+      "log_sha256": "4bb65c4137dbece1735e5db64794b4aa9aaab6ffea702040279653720e4e2880"
+    }
+  ]
+}

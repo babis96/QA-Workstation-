@@ -1,0 +1,68 @@
+{
+  "task_id": "FIX-007-30",
+  "source_commit": "be97a747e21d8a02a612aa296b2428a4bc669d34",
+  "artifacts": [
+    {
+      "path": "dashboard/premium-report.mjs",
+      "sha256": "7fdcee55511716c3c20105c5cf39d44c47a87117ca473bdaf785b7c6224a466e"
+    },
+    {
+      "path": "dashboard/monetary-value.mjs",
+      "sha256": "d7e856c213ec4065df4091c68f341708fc0badc4e1f4165e9ba79baff2717c35"
+    },
+    {
+      "path": "lib/phase-eh-service.mjs",
+      "sha256": "6476f1a3e3d2d683bf2c401b779168b8f259828ca0681f11f6c356e44ce8538e"
+    },
+    {
+      "path": "tests/premium-financial-report.test.mjs",
+      "sha256": "35442d9ccfbc71f458f1f3190e350e0ff55792d06b72d5374f74d80e5a701ec4"
+    },
+    {
+      "path": "tests/phase-eh-browser.test.mjs",
+      "sha256": "072bfcdba90bcfd0ba1d97ca70603c9ba3eeb4e4b01a51c71adf5a4089be7e1c"
+    },
+    {
+      "path": "tests/helpers/printed-finding-check.mjs",
+      "sha256": "c7560398256cea2dc0fae65c2f78d6db40141acd2f8bdf4b57a67bdfb6ebd04b"
+    },
+    {
+      "path": "tests/helpers/pdf-capture-check.mjs",
+      "sha256": "c011c531ff1cbdb0fb9d0c8246d5901e0ce1d8d7de06eee479ebe7edf8c3b60d"
+    }
+  ],
+  "runs": [
+    {
+      "name": "minor units use observed currency precision without guessing missing currency",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-007-30-1.txt",
+      "log_sha256": "a582e6ae6e948d1b27ef565b2e91b68d88844acb95fb21148c7609a45c7e28c2"
+    },
+    {
+      "name": "fixture observations retain separate expected and observed monetary contexts",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-007-30-2.txt",
+      "log_sha256": "912fa8ac46cdd31ae678d49a65d76cadb1c6db2b01c40ee19ab579faa9d68167"
+    },
+    {
+      "name": "bilingual printed reports preserve monetary units and the matching evidence image",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-007-30-3.txt",
+      "log_sha256": "d32e6b82c5f1c071e77f76f643fa1a9cead9ef222da6bdd697f6d02c1bef9235"
+    },
+    {
+      "name": "H-05 bilingual PDF and screenshot package is staged privately",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-007-30-4.txt",
+      "log_sha256": "431963ab779f050eac082b6afa7d5bd3af6013fb5f4d62ad6724865ef6950f98"
+    }
+  ]
+}

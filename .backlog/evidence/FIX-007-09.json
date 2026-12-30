@@ -1,0 +1,44 @@
+{
+  "task_id": "FIX-007-09",
+  "source_commit": "be97a747e21d8a02a612aa296b2428a4bc669d34",
+  "artifacts": [
+    {
+      "path": "lib/phase-eh-discovery.mjs",
+      "sha256": "b02fb1ade4830003aabf7d41654f5dbc69ff0fd54467e6c93e628897a6e9668f"
+    },
+    {
+      "path": "lib/competitive-discovery.mjs",
+      "sha256": "543a9aa2bc878bd3c2d9e1441641ef7091c3f6d22a428a00051e56639043a80d"
+    },
+    {
+      "path": "lib/fixture-discovery-facts.mjs",
+      "sha256": "30da5db01788dabdaeba97119fb931c5f9faaa86b1258cca9b8b26ed6567e91d"
+    },
+    {
+      "path": "fixtures/discovery-catalog.mjs",
+      "sha256": "51c631f133b31c640a13c087689cfa331539379fce291f650a94be10be2f3908"
+    },
+    {
+      "path": "tests/phase-eh-browser.test.mjs",
+      "sha256": "072bfcdba90bcfd0ba1d97ca70603c9ba3eeb4e4b01a51c71adf5a4089be7e1c"
+    }
+  ],
+  "runs": [
+    {
+      "name": "F-02 discovery graph bounds scope and rejects external links",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-007-09-1.txt",
+      "log_sha256": "7b79326492bac4cacd4f54f1a974463fefedba7b01283ae9664cfaa5a043e6e0"
+    },
+    {
+      "name": "F-08 ten controlled storefronts are discovered without per-shop code changes",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-007-09-2.txt",
+      "log_sha256": "6a97c6dbf1d8e3e763808946df45d3b3aa4a43899a893beb4eb735a107ec5077"
+    }
+  ]
+}

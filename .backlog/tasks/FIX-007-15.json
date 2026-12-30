@@ -6,8 +6,8 @@
   "level": 2,
   "title": "**F-08** — 10 παραλλαγές ενός generator. **Κλείσιμο** — Δοκίμασε 10 ανεξάρτητες ρυθμίσεις μέχρι εγκεκριμένο onboarding. Στόχος ≥9/10 χωρίς αλλαγή κώδικα. Χωρ…",
   "outcome": "Verify or complete this checkpoint: **F-08** — 10 παραλλαγές ενός generator. **Κλείσιμο** — Δοκίμασε 10 ανεξάρτητες ρυθμίσεις μέχρι εγκεκριμένο onboarding. Στόχος ≥9/10 χωρίς αλλαγή κώδικα. Χωριστά το ευρύτερο P-03.",
-  "status": "open",
-  "revision": 1,
+  "status": "awaiting_verification",
+  "revision": 3,
   "priority": 2,
   "required": true,
   "required_capability": 2,
@@ -65,7 +65,7 @@
       }
     }
   ],
-  "worker": null,
+  "worker": "codex",
   "lease": null,
   "result": null,
   "events": [
@@ -74,6 +74,18 @@
       "actor": "migration",
       "action": "add",
       "detail": "Imported into backlog protocol v1"
+    },
+    {
+      "at": 1798607238,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798607239,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
     }
   ],
   "provenance": {

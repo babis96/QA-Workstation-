@@ -6,8 +6,8 @@
   "level": 2,
   "title": "**H-06** — Το test του script ελέγχει έγκριση αντί τεκμηρίων. **Κλείσιμο** — Διατήρησε τον αρχικό στόχο screenshots και βημάτων αναπαραγωγής. Έλεγξε πλήρη αλ…",
   "outcome": "Verify or complete this checkpoint: **H-06** — Το test του script ελέγχει έγκριση αντί τεκμηρίων. **Κλείσιμο** — Διατήρησε τον αρχικό στόχο screenshots και βημάτων αναπαραγωγής. Έλεγξε πλήρη αλυσίδα εικόνας και απουσία διαρροής.",
-  "status": "open",
-  "revision": 1,
+  "status": "awaiting_verification",
+  "revision": 3,
   "priority": 2,
   "required": true,
   "required_capability": 2,
@@ -65,7 +65,7 @@
       }
     }
   ],
-  "worker": null,
+  "worker": "codex",
   "lease": null,
   "result": null,
   "events": [
@@ -74,6 +74,18 @@
       "actor": "migration",
       "action": "add",
       "detail": "Imported into backlog protocol v1"
+    },
+    {
+      "at": 1798607252,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798607253,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
     }
   ],
   "provenance": {

@@ -1,0 +1,36 @@
+{
+  "task_id": "FIX-007-28",
+  "source_commit": "be97a747e21d8a02a612aa296b2428a4bc669d34",
+  "artifacts": [
+    {
+      "path": "lib/fixture-viewports.mjs",
+      "sha256": "ad7e8e4f5341946ca1de697fa877ea70fbf36ea373d5a8c0026db32b70ebf540"
+    },
+    {
+      "path": "tests/phase-eh-browser.test.mjs",
+      "sha256": "072bfcdba90bcfd0ba1d97ca70603c9ba3eeb4e4b01a51c71adf5a4089be7e1c"
+    },
+    {
+      "path": "lib/phase-eh-service.mjs",
+      "sha256": "6476f1a3e3d2d683bf2c401b779168b8f259828ca0681f11f6c356e44ce8538e"
+    },
+    {
+      "path": "tests/helpers/journey-matrix.mjs",
+      "sha256": "9e63793531a24410062b29463d00b7326bc3e6ccf40eac590a9ea727cdf6dd15"
+    },
+    {
+      "path": "tests/fixture-viewports.test.mjs",
+      "sha256": "0ebd04755c46fe87b922dbca835830805cfa3f7b71afab6f8eb970feb13a4502"
+    }
+  ],
+  "runs": [
+    {
+      "name": "H-03 Chromium Firefox and WebKit execute scoped UI and API checks",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-007-28-1.txt",
+      "log_sha256": "93f7cc336376f31d087f14de579e4913dc93e9746193bef72d63576024282651"
+    }
+  ]
+}

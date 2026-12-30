@@ -1,0 +1,60 @@
+{
+  "task_id": "FIX-007-11",
+  "source_commit": "be97a747e21d8a02a612aa296b2428a4bc669d34",
+  "artifacts": [
+    {
+      "path": "lib/qbe-selector-verification.mjs",
+      "sha256": "026206c1bfad48a8ad799f28ce0de0a7572be18e2081d9966812d169b900ec89"
+    },
+    {
+      "path": "lib/competitive-selectors.mjs",
+      "sha256": "75d677e9ef2b9407c77a66931e44202e3f7bda208c403d1685013828c4ee4ece"
+    },
+    {
+      "path": "lib/phase-eh-discovery.mjs",
+      "sha256": "b02fb1ade4830003aabf7d41654f5dbc69ff0fd54467e6c93e628897a6e9668f"
+    },
+    {
+      "path": "tests/phase-eh-browser.test.mjs",
+      "sha256": "072bfcdba90bcfd0ba1d97ca70603c9ba3eeb4e4b01a51c71adf5a4089be7e1c"
+    },
+    {
+      "path": "tests/phase-eh.test.mjs",
+      "sha256": "accb798dc33775eb6f1aa21cf2c87f5dfd24e46792899de322507fad8a99ad6b"
+    },
+    {
+      "path": "lib/qbe-adapter-registry.cjs",
+      "sha256": "faa4c1a8f46276751b94d7ff617e522df746259be182d44418cb2c9be57457a8"
+    },
+    {
+      "path": "lib/competitive-adapters.mjs",
+      "sha256": "6f1ef5cad3abe8060156d22821c6d64d8c6ef4743c87b9b0cd2fbe1c442fa641"
+    },
+    {
+      "path": "tests/helpers/selector-benchmark.mjs",
+      "sha256": "79ad429c809001a633f04343d1ce98b84e52022acd0768130ea1b1268cb6eda2"
+    },
+    {
+      "path": "tests/helpers/adapter-review-check.mjs",
+      "sha256": "0e6ad2a93d2b8b671e6c298cf1f509d5650fce43a30e0cdbad081b6f7b256dab"
+    }
+  ],
+  "runs": [
+    {
+      "name": "F-04 selector alternatives are bounded and ambiguous candidates cannot authorize actions",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-007-11-1.txt",
+      "log_sha256": "8936c9c1a7b52339dd6b94ff94109d649a009e6435dc46014322bb3aad14d933"
+    },
+    {
+      "name": "F-08 ten controlled storefronts are discovered without per-shop code changes",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-007-11-2.txt",
+      "log_sha256": "6a97c6dbf1d8e3e763808946df45d3b3aa4a43899a893beb4eb735a107ec5077"
+    }
+  ]
+}

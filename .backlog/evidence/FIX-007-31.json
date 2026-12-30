@@ -1,0 +1,56 @@
+{
+  "task_id": "FIX-007-31",
+  "source_commit": "be97a747e21d8a02a612aa296b2428a4bc669d34",
+  "artifacts": [
+    {
+      "path": "lib/scoped-evidence.mjs",
+      "sha256": "dd9fb5369d519485b3910ce4c9dfd6ce1eec633fa063230a9887db87868d52ba"
+    },
+    {
+      "path": "tests/scoped-evidence.test.mjs",
+      "sha256": "471bf4286f7219f1211c61301fa7611a869ff05e502efb51e3843b1cb3c3ce0f"
+    },
+    {
+      "path": "lib/fixture-screenshot.mjs",
+      "sha256": "57d803f708fd59b6ccdfa21a05cf74b038af6d29d658782639bd1af113cb4ced"
+    },
+    {
+      "path": "lib/qbe-evidence-provenance.cjs",
+      "sha256": "c2c980e292b459f194a94a8d33cd4e8f4a082c7c87c6d4681658b64ea46632e2"
+    },
+    {
+      "path": "tests/helpers/capture-privacy.mjs",
+      "sha256": "fda2f0358b3e0331fa3a0bbc2d515bd591139fc04c0453418e1560674b3bc360"
+    },
+    {
+      "path": "tests/helpers/printed-finding-check.mjs",
+      "sha256": "c7560398256cea2dc0fae65c2f78d6db40141acd2f8bdf4b57a67bdfb6ebd04b"
+    }
+  ],
+  "runs": [
+    {
+      "name": "H-05 bilingual PDF and screenshot package is staged privately",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-007-31-1.txt",
+      "log_sha256": "431963ab779f050eac082b6afa7d5bd3af6013fb5f4d62ad6724865ef6950f98"
+    },
+    {
+      "name": "H-06 publication requires approval bound to the exact package",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-007-31-2.txt",
+      "log_sha256": "eb554ccfa956e30eb7b9aba93def61d0b318d2647cc2981d82f36a08b306355b"
+    },
+    {
+      "name": "replacing image and its file checksum cannot bypass capture provenance",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-007-31-3.txt",
+      "log_sha256": "9781d3a21ed0df1f1ade700fcc1341b98811d26c7cdf62208acd06cc1a944913"
+    }
+  ]
+}
