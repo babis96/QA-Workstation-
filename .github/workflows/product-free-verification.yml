@@ -128,7 +128,9 @@ jobs:
           echo "RECEIPT_SHA256 $receipt"
           tree=$(git rev-parse 'HEAD^{tree}')
           printf 'source=%s\nmanifest=%s\ntree=%s\nreceipt=%s\n' "$source" "$manifest" "$tree" "$receipt" >> "$GITHUB_OUTPUT"
-          python3 scripts/independent_product_audit.py --gate-dir "$RUNNER_TEMP/qa-product-gates" --expected-source "$source" --expected-manifest "$manifest" --expected-receipt "$receipt"
+          python3 scripts/independent_product_audit.py --gate-dir "$RUNNER_TEMP/qa-product-gates" --expected-source "$source" --expected-manifest "$manifest" --expected-receipt "$receipt" > "$RUNNER_TEMP/qa-independent-orders.log"
+          python3 scripts/verify-order-receipt-records.py "$RUNNER_TEMP/qa-independent-orders.log"
+          cat "$RUNNER_TEMP/qa-independent-orders.log"
           node -e 'const r=require(process.env.RUNNER_TEMP+"/qa-product-gates/receipt.json"); console.log(JSON.stringify({scope:r.scope,manifestSha:r.manifestSha,sourceSha:r.sourceSha,reports:r.reports},null,2))'
       - name: Show failing test diagnostics
         if: failure()

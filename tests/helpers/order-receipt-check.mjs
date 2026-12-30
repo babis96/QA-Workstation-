@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
+import {gzipSync} from 'node:zlib';
 import {execFileSync} from 'node:child_process';
 import {checkPrintedResults} from './printed-result-check.mjs';
 import {verifyPrintedCaptures} from './pdf-capture-check.mjs';
@@ -50,7 +51,8 @@ export async function checkOrderReceipt({scenario,scope,directory,digest,executa
   visual[lang]={pages,embeddedCaptures:matches.length};
   printed[lang]=sha(pdf);
  }
+ // Preserve the exact synthetic receipt bytes for independent evidence review.
  return {scenario:scenario.id,scope,expected:{status:scenario.status,findings:scenario.findings},
   actual:receipt.outcomes.map(r=>({engine:r.engine,status:r.status,
-   findings:r.modelFindings.map(f=>f.source+':'+f.field)})),receipt:digest,printed,visual};
+   findings:r.modelFindings.map(f=>f.source+':'+f.field)})),receipt:digest,receiptGzip:gzipSync(bytes).toString('base64'),printed,visual};
 }
