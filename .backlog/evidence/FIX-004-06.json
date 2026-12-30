@@ -1,0 +1,52 @@
+{
+  "task_id": "FIX-004-06",
+  "source_commit": "38c3ed260feaa16e148da48d42c512fb4db32c4f",
+  "artifacts": [
+    {
+      "path": "lib/ecja-execution-plan.mjs",
+      "sha256": "42ecd71ae9a643364fc319a745c94645e06a733d1375cdebbb0175e050a4a1e3"
+    },
+    {
+      "path": "lib/ecja-review-evidence.mjs",
+      "sha256": "44fc922f862a887e8dba5ae55ba5f222700492a001f111012c7c143788db6007"
+    },
+    {
+      "path": "lib/ecja-applicability.mjs",
+      "sha256": "e23b99a823ea29f29349be0fc736e348db03a94da58d99dae35ee376deb06c9c"
+    },
+    {
+      "path": "tests/ecja-review-evidence.test.mjs",
+      "sha256": "e52ea90307bfd16d4a635c1d4a3f9cdf841a0a04d81da27742b1ca9166984c44"
+    },
+    {
+      "path": "tests/ecja-applicability.test.mjs",
+      "sha256": "230a78134d9dbaedb2c0671b88c86df337a78d1f66432254075b0469e029c7bf"
+    }
+  ],
+  "runs": [
+    {
+      "name": "execution modes distinguish sandbox, local and automated cases and require all seven reviews",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-004-06-1.txt",
+      "log_sha256": "4e10b04671122a34a409480e107e29096a5ab046816d34a33920794a65408721"
+    },
+    {
+      "name": "human review requires trusted role and signature bound to evidence, scope and expiry",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-004-06-2.txt",
+      "log_sha256": "a1fa8bf39604feac9b36690dfca1ca22cac38f1a260a62ae066b7f7af828af6a"
+    },
+    {
+      "name": "non-applicability requires signed scoped review and actual source bytes",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-004-06-3.txt",
+      "log_sha256": "55394edae2a8ff63975dcc02cf630bb8195df198da2a5f9576d28caaa022db41"
+    }
+  ]
+}

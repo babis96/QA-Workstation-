@@ -1,0 +1,32 @@
+{
+  "task_id": "FIX-004-03",
+  "source_commit": "38c3ed260feaa16e148da48d42c512fb4db32c4f",
+  "artifacts": [
+    {
+      "path": "lib/ecja-execution-plan.mjs",
+      "sha256": "42ecd71ae9a643364fc319a745c94645e06a733d1375cdebbb0175e050a4a1e3"
+    },
+    {
+      "path": "tests/ecja-execution-plan.test.mjs",
+      "sha256": "d17689feec37d3d5b142ddabfc44d0788c7131c3eb57785541a851ff43e9ac95"
+    }
+  ],
+  "runs": [
+    {
+      "name": "all 121 cases have an execution type and 21 legacy mappings are reviewed",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-004-03-1.txt",
+      "log_sha256": "1363bf935e609ba67be503b45a93b4f58a4dd02c2d9b54894f2f0d372d084c68"
+    },
+    {
+      "name": "unknown scope and duplicate cases fail closed",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-004-03-2.txt",
+      "log_sha256": "b6582660ceeabf75c3efbc2e06de8db4a72d7538cfa98ebe106642dcecae93f2"
+    }
+  ]
+}

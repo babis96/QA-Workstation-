@@ -1,0 +1,40 @@
+{
+  "task_id": "FIX-002-02",
+  "source_commit": "38c3ed260feaa16e148da48d42c512fb4db32c4f",
+  "artifacts": [
+    {
+      "path": "lib/runtime-preflight.mjs",
+      "sha256": "9619b77354c6bee9df827dc16f524e7014ed35bc2bee2cf2524d7140562b86ed"
+    },
+    {
+      "path": "scripts/qa-runtime-audit.mjs",
+      "sha256": "b50e46d284381953a5a27524124bfcc202b0f768645e6e010031116626d32ae8"
+    },
+    {
+      "path": "scripts/verify-product-gates.mjs",
+      "sha256": "5c1fbe96eebd399ba0a3969efc039bf449db327fa03fa6c2b6eeb5c19a91b0dc"
+    },
+    {
+      "path": "tests/runtime-preflight.test.mjs",
+      "sha256": "81ad01fd1326dab30dc557fccf68d5244ecd13e7bc69da9f4c0fc47e3435d0fb"
+    }
+  ],
+  "runs": [
+    {
+      "name": "runtime audit records lockfile tools and browser presence without claiming launches",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-002-02-1.txt",
+      "log_sha256": "362d21c61eac1bad5ce4d17931c80aa2cefda5da5e4f1bbfc67651a0cc92cd90"
+    },
+    {
+      "name": "runtime audit blocks mismatched versions missing tools browsers and fonts",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-002-02-2.txt",
+      "log_sha256": "46b472bf178c2ec29546c69f27b13e36c14edf26028891bc6f80163f706cef0e"
+    }
+  ]
+}

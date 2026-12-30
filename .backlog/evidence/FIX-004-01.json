@@ -1,0 +1,40 @@
+{
+  "task_id": "FIX-004-01",
+  "source_commit": "38c3ed260feaa16e148da48d42c512fb4db32c4f",
+  "artifacts": [
+    {
+      "path": "lib/ecja-specifications.mjs",
+      "sha256": "52cdc624897f2ad607a2fc7ee9e97b3124d9206717960be9a2396b764d2ad024"
+    },
+    {
+      "path": "lib/ecja-specifications.json",
+      "sha256": "043d001a51a260e6ca2b5bdc619f432b04bc78931b7f93238b73354a1e9c68f9"
+    },
+    {
+      "path": "lib/ecja-catalog.json",
+      "sha256": "44d1d53457b45a8c09b98b268e3b19f0c3016760993dbcf27b3392d1c92f5957"
+    },
+    {
+      "path": "tests/ecja-specifications.test.mjs",
+      "sha256": "a7f776c347ba3270f48a045d00139d3c37b44861a632b1b32c145505ef464cdb"
+    }
+  ],
+  "runs": [
+    {
+      "name": "six specification tables join by unique ID independent of row order",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-004-01-1.txt",
+      "log_sha256": "c5efdc967f025af63186dfed44b25b8d340cefbf5cc0b3711f8670079549785d"
+    },
+    {
+      "name": "missing, duplicate, mismatched and malformed specification rows are rejected",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-004-01-2.txt",
+      "log_sha256": "0636a34c49336efd2be002098d24baa19d9fd5a16d0e2761654744010f317cc8"
+    }
+  ]
+}
