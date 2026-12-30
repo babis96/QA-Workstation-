@@ -1,0 +1,12 @@
+Check: instance backup and migrated restore verify hash and exact tenant set without overwriting
+Command: ['node', '--test', '--test-name-pattern=^instance\\ backup\\ and\\ migrated\\ restore\\ verify\\ hash\\ and\\ exact\\ tenant\\ set\\ without\\ overwriting$', 'tests/sqlite-recovery.test.mjs']
+Local fixture test only.
+✔ instance backup and migrated restore verify hash and exact tenant set without overwriting (61.725208ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 259.745387

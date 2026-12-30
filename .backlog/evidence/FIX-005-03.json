@@ -1,0 +1,28 @@
+{
+  "task_id": "FIX-005-03",
+  "source_commit": "38c3ed260feaa16e148da48d42c512fb4db32c4f",
+  "artifacts": [
+    {
+      "path": "lib/fixture-resource-grants.mjs",
+      "sha256": "34255b34277ba5e949a46696ac75cae9362c9eb205906346063d18e93f8ebe42"
+    },
+    {
+      "path": "lib/qbe-store.cjs",
+      "sha256": "4a6fa7be5051f64fa371fed1af1b9ef3e0a2dbc87087439e4bde4472bcd9f32f"
+    },
+    {
+      "path": "tests/fixture-resource-grants.test.mjs",
+      "sha256": "4622161d19810f0509187f57a5cca77c47446d045ea565b5653e40c96b95b2ff"
+    }
+  ],
+  "runs": [
+    {
+      "name": "exact resource grants bind purpose, method, origin, attempts and durable scope",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-005-03-1.txt",
+      "log_sha256": "a83a53025d4624cfe3b69d812b0d5f278e8a2e46c430101c777aabeae96cf5f3"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+Check: request and byte budgets are shared across browser contexts
+Command: ['node', '--test', '--test-name-pattern=^request\\ and\\ byte\\ budgets\\ are\\ shared\\ across\\ browser\\ contexts$', 'tests/shared-browser-budget.test.mjs']
+Local fixture test only.
+✔ request and byte budgets are shared across browser contexts (4.626028ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 221.127427

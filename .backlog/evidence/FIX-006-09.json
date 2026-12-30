@@ -1,0 +1,44 @@
+{
+  "task_id": "FIX-006-09",
+  "source_commit": "38c3ed260feaa16e148da48d42c512fb4db32c4f",
+  "artifacts": [
+    {
+      "path": "lib/phase-eh-service.mjs",
+      "sha256": "6476f1a3e3d2d683bf2c401b779168b8f259828ca0681f11f6c356e44ce8538e"
+    },
+    {
+      "path": "lib/qbe-delivery.cjs",
+      "sha256": "7878b082cead66e4ee8e273ae4b50c34fd5fc13e69bc886d9377ed981bf9a465"
+    },
+    {
+      "path": "tests/publication-recovery.test.mjs",
+      "sha256": "839cc5aa10f8be5a84421236de8c435675950c0194309ad1ba2ce47cd0bc171e"
+    }
+  ],
+  "runs": [
+    {
+      "name": "publication recovers SIGKILL before rename",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-006-09-1.txt",
+      "log_sha256": "3ff80be3bd854fcf6ece09b8c456388f4be7a5337d0caa9731352dae6fb26559"
+    },
+    {
+      "name": "publication recovers SIGKILL after rename",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-006-09-2.txt",
+      "log_sha256": "6493c752858f633fa472a8e2edb49b9947751ba3743e6ad65cbb9e90002515c5"
+    },
+    {
+      "name": "parallel publication has one winner and recovery rejects tampered or ambiguous folders",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-006-09-3.txt",
+      "log_sha256": "5fbda35d934b8437a4b0d681b0db9a1b39c46de3925406a4457db23211e8775d"
+    }
+  ]
+}

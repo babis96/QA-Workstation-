@@ -1,0 +1,28 @@
+{
+  "task_id": "FIX-002-10",
+  "source_commit": "38c3ed260feaa16e148da48d42c512fb4db32c4f",
+  "artifacts": [
+    {
+      "path": "lib/qbe-sqlite-recovery.cjs",
+      "sha256": "c77f293e0e2c34f28102490982fa4c82ff79f333fd6217f0150cb07ad53de220"
+    },
+    {
+      "path": "lib/qbe-store.cjs",
+      "sha256": "4a6fa7be5051f64fa371fed1af1b9ef3e0a2dbc87087439e4bde4472bcd9f32f"
+    },
+    {
+      "path": "tests/sqlite-recovery.test.mjs",
+      "sha256": "3d598ebf7f377e4c1a00a7e8d2bdcde4acffae83179a518cc7d1c63ad686a4e6"
+    }
+  ],
+  "runs": [
+    {
+      "name": "instance backup and migrated restore verify hash and exact tenant set without overwriting",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-002-10-1.txt",
+      "log_sha256": "31ab49465256162bf7dbf9536bdd5e6e016f0048de1466854108e4b523c408a1"
+    }
+  ]
+}

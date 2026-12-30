@@ -1,0 +1,12 @@
+Check: publication recovers SIGKILL before rename
+Command: ['node', '--test', '--test-name-pattern=^publication\\ recovers\\ SIGKILL\\ before\\ rename$', 'tests/publication-recovery.test.mjs']
+Local fixture test only.
+✔ publication recovers SIGKILL before rename (7040.008084ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8440.265883

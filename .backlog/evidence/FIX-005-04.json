@@ -1,0 +1,44 @@
+{
+  "task_id": "FIX-005-04",
+  "source_commit": "38c3ed260feaa16e148da48d42c512fb4db32c4f",
+  "artifacts": [
+    {
+      "path": "lib/fixture-batch-budget.mjs",
+      "sha256": "bf7aa4768e23c8e6f7c3796377153bb8f3bb58e3c6bbabc851519da42220e184"
+    },
+    {
+      "path": "lib/qbe-execution-gateway.mjs",
+      "sha256": "765b3714d438b2afe3a19896f1433e5e852091801b0b02fa446b3ec34dabe306"
+    },
+    {
+      "path": "tests/shared-browser-budget.test.mjs",
+      "sha256": "f7220705e37ea3bee8c823456ba05d6567c43dff27f379e709ef0e763df9b2cf"
+    }
+  ],
+  "runs": [
+    {
+      "name": "request and byte budgets are shared across browser contexts",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-005-04-1.txt",
+      "log_sha256": "b9f0700b32961e8e8162a08c40a28b6924cffd525c06efa64dc99b0c2097618c"
+    },
+    {
+      "name": "revocation and elapsed time block requests before fetch",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-005-04-2.txt",
+      "log_sha256": "0e582ad8002424ea8e3b16e4be8b00c14536ad4987e81de0cd37aa7879f4b982"
+    },
+    {
+      "name": "page budget counts navigation across browsers and stops midway without another fetch",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-005-04-3.txt",
+      "log_sha256": "4e5c767af3714da70167f28df30835a7c5cfb8d8e2dbc26178414edd12f015a1"
+    }
+  ]
+}
