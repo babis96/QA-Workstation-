@@ -1,13 +1,10 @@
-Evidence source: successful CI primary tests and scoped receipt, local fixture scope.
-https://github.com/babis96/QA-Workstation-/actions/runs/52679596358
+Successful verify job: https://github.com/babis96/QA-Workstation-/actions/runs/52679596358/job/163030198037
 Source commit: be97a747e21d8a02a612aa296b2428a4bc669d34
-Scoped receipt SHA256: e498ded2832cfff078bee2b9a073e6a80793b0ef09454c3e4bdf1c0cff4e29fe
-Receipt: .backlog/evidence/logs/SCOPED-be97-52679596358.json
-Review check: t121_stop_before_during_and_after_restart
-Verified scoped reports:
-[]
-Primary passing test lines:
+Test file: tests/fixture-stop-monitor.test.mjs
+Test SHA256: 17d3bd26f784dcd3379f78dd2cb5f97ab486588b8280647e870e296dd0accd5d
+Covers stop before claim, persistent restart, in-flight HTTP and browser navigation, with no subsequent requests.
 2026-12-30T04:35:32.3122863Z ✔ stop before claim blocks execution and a resumed store retains its generation (10.609456ms)
 2026-12-30T04:35:32.3638646Z ✔ a restarted worker cannot claim while the persistent stop is set (46.419485ms)
 2026-12-30T04:35:32.4386458Z ✔ a stop and resume in another process aborts an in-flight HTTP response (75.821433ms)
 2026-12-30T04:35:32.6226826Z ✔ stopping during browser navigation closes the old context and prevents subsequent requests (185.556462ms)
+2026-12-30T04:35:32.6227582Z ✔ a version 27 store migrates stop generation without losing its stop state (10.594471ms)
