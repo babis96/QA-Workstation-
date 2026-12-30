@@ -1,0 +1,32 @@
+Check: legacy_namespaces_do_not_alias
+Command: ['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3', '/tmp/qa-product-work/check_legacy.py']
+PASS: distinct legacy namespaces, 498 target references and 33 scenario aliases; textual mapping only
+test_legacy_namespaces_are_distinct (tests.python.test_product_traceability.ProductTraceabilityTests.test_legacy_namespaces_are_distinct) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.059s
+
+OK
+
+Supplemental check source:
+import json,subprocess
+from pathlib import Path
+src='38c3ed260feaa16e148da48d42c512fb4db32c4f'
+raw=subprocess.check_output(['git','cat-file','blob',src+':config/product-legacy-resolved-map.json'])
+m=json.loads(raw)
+idx=m['indexes']['legacyNamespaces']
+assert set(idx)=={'TB','REPORT-TB','COMPETITIVE-TB','CP','L'}
+all_targets=[p for group in idx.values() for p in group]
+assert len(all_targets)==len(set(all_targets))
+for ns,targets in idx.items():
+ assert all(p.startswith(ns+'/') for p in targets),ns
+for r in m['rows']:
+ assert r['target'] in all_targets and r['target'].endswith('/'+r['id']),r
+ assert r['target'].split('/')[0] in idx
+assert len(m['rows'])==m['summary']['references']
+assert {p['id'] for p in m['indexes']['planningPhases']}==set('ABCDEF')
+aliases=m['indexes']['scenarioAliases']
+assert len({x['alias'] for x in aliases})==len(aliases)
+assert all(x['fix'].startswith('FIX-') and x['alias'] not in idx for x in aliases)
+subprocess.run(['python3','-m','unittest','-v','tests.python.test_product_traceability.ProductTraceabilityTests.test_legacy_namespaces_are_distinct'],check=True)
+print('PASS: distinct legacy namespaces,',len(m['rows']),'target references and',len(aliases),'scenario aliases; textual mapping only')

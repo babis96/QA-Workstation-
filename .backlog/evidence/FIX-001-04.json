@@ -1,0 +1,56 @@
+{
+  "task_id": "FIX-001-04",
+  "source_commit": "38c3ed260feaa16e148da48d42c512fb4db32c4f",
+  "artifacts": [
+    {
+      "path": "config/product-implementation-trace.json",
+      "sha256": "47f963b36ba9f2eb355aadc79e344b2ead7fa3ccf4bbc3550346723357b24a7e"
+    },
+    {
+      "path": "lib/product-implementation-trace.mjs",
+      "sha256": "0f6a54ac47d020bad37350b6c35eacaa14fff7487355469625c998777a9b7f7d"
+    },
+    {
+      "path": "scripts/audit-implementation-trace.mjs",
+      "sha256": "08be56da79075255f28fb45d2e0991a1676184099cc5f26c33e84406611e91b6"
+    },
+    {
+      "path": "tests/implementation-trace.test.mjs",
+      "sha256": "3bf9649c711f6b7658b27d9887a14c4ae1e14dfb733bec9b43254ed7509b78e3"
+    }
+  ],
+  "runs": [
+    {
+      "name": "trace records lexical callers and named tests without certifying acceptance",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-001-04-1.txt",
+      "log_sha256": "c97875e792aea47d5c9c3277cdf1f8bd928c1559a131edbd1bb43f29183dbe71"
+    },
+    {
+      "name": "trace rejects missing requirements and duplicate artifacts",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-001-04-2.txt",
+      "log_sha256": "45f4242016ab152b92ec6329e96ab40610ab71d2bf5ec0baadffa4827e4436b1"
+    },
+    {
+      "name": "trace rejects cycles and unknown task dependencies",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-001-04-3.txt",
+      "log_sha256": "24b96d218f5fe2fa794c6c32f59a3b0dd99140a571baf1e16ea86fe7407c5b45"
+    },
+    {
+      "name": "source paths reject traversal and missing artifacts",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-001-04-4.txt",
+      "log_sha256": "6ffad1fdb31a8ec4472756d3b0364021fc47930960e33fd07288c43193dc3113"
+    }
+  ]
+}
