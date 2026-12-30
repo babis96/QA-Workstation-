@@ -13,10 +13,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts import independent_product_audit as audit
+from lib.independent_product_sources import source_anchor as independent_source_anchor, verify_source_rows
 
 MANIFEST_SHA = "5a447511f3de0fb1a427eda8fc7d940769c6bd6e2c66ffd40674e50404538584"
-EXCLUDED = {".git", "node_modules", "artifacts", "test-results", "playwright-report", "__pycache__"}
-SOURCE = re.compile(r"\.(?:mjs|cjs|js|ts|tsx|json|css|html|py|sh|php|htaccess|png|lock)$")
 HEX40 = re.compile(r"[a-f0-9]{40}\Z")
 HEX64 = re.compile(r"[a-f0-9]{64}\Z")
 
@@ -34,44 +33,13 @@ def git(*args):
     return subprocess.check_output(["git", *args], cwd=ROOT)
 
 
-def verify_source_rows(rows, root, tracked):
-    require(isinstance(rows, list) and rows, "SOURCE_ROWS")
-    supplied = {}
-    for row in rows:
-        require(isinstance(row, dict) and set(row) == {"path", "sha256"}, "SOURCE_ROW")
-        name, digest = row["path"], row["sha256"]
-        require(isinstance(name, str) and name and "\\" not in name and not name.startswith("/") and
-                all(part not in {"", ".", ".."} for part in name.split("/")) and name not in supplied and
-                isinstance(digest, str) and HEX64.fullmatch(digest), "SOURCE_PATH")
-        supplied[name] = digest
-    actual = {}
-    for current, dirs, names in os.walk(root, followlinks=False):
-        directory = Path(current)
-        dirs[:] = [d for d in dirs if d not in EXCLUDED and not d.startswith(".qa-")]
-        for name in dirs + names:
-            if name in EXCLUDED or name.startswith(".qa-"):
-                continue
-            require(not (directory / name).is_symlink(), "SOURCE_SYMLINK")
-        for name in names:
-            if name in EXCLUDED or name.startswith(".qa-") or not SOURCE.search(name):
-                continue
-            file = directory / name
-            require(file.is_file(), "SOURCE_NOT_FILE")
-            rel = file.relative_to(root).as_posix()
-            require(rel in tracked, "UNTRACKED_SOURCE " + rel)
-            actual[rel] = sha(file.read_bytes())
-    require(actual == supplied, "SOURCE_SET_OR_DIGEST_CHANGED")
-    # Keep the JS traversal order after independently checking every path and byte.
-    return sha(json.dumps(rows, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
-
-
 def source_anchor():
-    code = ("import {sourceManifest} from './lib/phase-eh-gates.mjs';"
-            "process.stdout.write(JSON.stringify(sourceManifest(process.cwd())))")
-    rows = json.loads(subprocess.check_output(
-        ["node", "--input-type=module", "-e", code], cwd=ROOT, timeout=60))
-    tracked = set(git("ls-files", "-z").decode("utf-8").split("\0"))
-    return verify_source_rows(rows, ROOT, tracked)
+    return independent_source_anchor(ROOT)
+
+
+def private_output(path):
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    return os.fdopen(fd, "wb")
 
 
 def check_identity(commit, parent, tree):
@@ -107,7 +75,7 @@ def run_independent(args):
                     "SUITE_PATH")
             tap_file = directory / (str(index) + ".tap")
             err_file = directory / (str(index) + ".stderr")
-            with tap_file.open("xb") as out, err_file.open("xb") as err:
+            with private_output(tap_file) as out, private_output(err_file) as err:
                 result = subprocess.run(
                     ["node", "--test", "--test-reporter=tap", "--test-concurrency=1", file],
                     cwd=ROOT, env=env, stdout=out, stderr=err, timeout=1800, check=False)
@@ -121,7 +89,8 @@ def run_independent(args):
         receipt = {"version": 1, "scope": manifest["scope"], "manifestSha": MANIFEST_SHA,
                    "sourceSha": args.source, "reports": reports}
         body = json.dumps(receipt, ensure_ascii=False, indent=2).encode("utf-8")
-        (directory / "receipt.json").write_bytes(body)
+        with private_output(directory / "receipt.json") as out:
+            out.write(body)
         result = audit.audit_gates(directory, args.source, MANIFEST_SHA, sha(body))
         require(source_anchor() == args.source, "SOURCE_CHANGED_DURING_RUN")
         check_identity(args.commit, args.parent, args.tree)

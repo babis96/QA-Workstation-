@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-98010",
+  "project": "QA",
+  "parent_id": "QA-0007",
+  "level": 2,
+  "title": "Harden independent mandatory gate bundle verification",
+  "outcome": "Recheck source and private gate outputs against independently supplied anchors before and after the audit.",
+  "status": "awaiting_verification",
+  "revision": 4,
+  "priority": 1,
+  "required": false,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Reuse the existing independent source audit and preserve mandatory acceptance.",
+    "Reject replaced, linked, or changed gate outputs and source files.",
+    "Exercise tampering and source changes with regression tests."
+  ],
+  "scope": {
+    "include": [
+      "Independent mandatory gate source and receipt verification for FIX-007-06 and local regression evidence."
+    ],
+    "exclude": [
+      "Main, paid services, live actions, changes to original acceptance or independent certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "scripts/independent_product_audit.py",
+      "purpose": "Existing independent gate audit"
+    },
+    {
+      "path": "scripts/verify_independent_ci.py",
+      "purpose": "Independent source validation"
+    },
+    {
+      "path": "config/product-mandatory-gates.json",
+      "purpose": "Pinned mandatory suite contract"
+    }
+  ],
+  "outputs": [
+    "lib/independent_product_sources.py",
+    "scripts/independent_product_audit.py",
+    "scripts/verify_independent_ci.py",
+    "tests/python/test_independent_product_audit.py",
+    "tests/python/test_independent_ci.py",
+    "certifications/PRODUCT-INCREMENT-149.md"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Independent audit checks the current source against the expected source anchor.",
+      "check": {
+        "kind": "file_contains",
+        "path": "scripts/independent_product_audit.py",
+        "text": "GATE_SOURCE_CHANGED"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Changed and linked gate outputs are rejected by regression tests.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/python/test_independent_product_audit.py",
+        "text": "test_gate_bundle_rejects_changed_outputs"
+      }
+    },
+    {
+      "id": "AC3",
+      "statement": "Record the scope and actual results without certifying a checkpoint.",
+      "check": {
+        "kind": "file_contains",
+        "path": "certifications/PRODUCT-INCREMENT-149.md",
+        "text": "FIX-007-06"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798656491,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798656492,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798656600,
+      "actor": "codex",
+      "action": "renew",
+      "detail": "Lease renewed"
+    },
+    {
+      "at": 1798656905,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

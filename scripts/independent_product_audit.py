@@ -5,14 +5,17 @@ import hashlib
 import json
 import os
 import re
+import stat
 import subprocess
 import sys
 from collections import Counter
+from contextlib import contextmanager
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from lib.executed_test_evidence import audit_bindings
+from lib.independent_product_sources import source_anchor
 ID = re.compile(r"(?:QBE|APQA|UEA|ECJA|RIE)-\d{3}\Z")
 HEX = re.compile(r"[a-f0-9]{64}\Z")
 PINNED_MANIFEST_COMMIT = "ead91e5fd182e96b58b082add2eb71a6798c7ec4"
@@ -262,12 +265,96 @@ def verify_receipt_bytes(raw, expected):
     return json.loads(raw)
 
 
+def read_gate_file(directory, name):
+    """Read a bounded private gate output without following links or replacements."""
+    directory = Path(directory).absolute()
+    require(re.fullmatch(r"(?:[0-9]{1,5}\.(?:tap|stderr)|receipt\.json)", name), "GATE_FILE_NAME")
+    require(directory.resolve(strict=True) == directory, "GATE_DIRECTORY_LINK")
+
+    def private(info):
+        return (os.name != "posix" or
+                (info.st_uid == os.getuid() and not info.st_mode & 0o077))
+
+    def identity(info):
+        return (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
+
+    def windows_acl():
+        if os.name != "nt":
+            return
+        code = ("const p=require('./lib/windows-private-path.cjs');"
+                "p.assertWindowsPrivatePath(process.argv[1],'directory');"
+                "p.assertWindowsPrivatePath(process.argv[2],'file');")
+        result = subprocess.run(["node", "-e", code, str(directory), str(file)], cwd=ROOT,
+                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60)
+        require(result.returncode == 0, "GATE_FILE_PRIVATE")
+
+    parent = directory.lstat()
+    require(stat.S_ISDIR(parent.st_mode) and private(parent), "GATE_DIRECTORY_PRIVATE")
+    file = directory / name
+    before = file.lstat()
+    require(stat.S_ISREG(before.st_mode) and before.st_nlink == 1 and private(before) and
+            before.st_size <= 32 * 1024 * 1024, "GATE_FILE_PRIVATE")
+    windows_acl()
+    fd = os.open(file, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0) |
+                 getattr(os, "O_BINARY", 0))
+    with os.fdopen(fd, "rb") as stream:
+        opened = os.fstat(stream.fileno())
+        require(identity(opened) == identity(before) and opened.st_nlink == 1, "GATE_FILE_CHANGED")
+        data = stream.read(32 * 1024 * 1024 + 1)
+        after = os.fstat(stream.fileno())
+    named, parent_after = file.lstat(), directory.lstat()
+    require(len(data) == before.st_size and identity(after) == identity(before) == identity(named) and
+            (parent.st_dev, parent.st_ino, parent.st_ctime_ns, parent.st_mode, parent.st_uid) ==
+            (parent_after.st_dev, parent_after.st_ino, parent_after.st_ctime_ns,
+             parent_after.st_mode, parent_after.st_uid) and private(parent_after), "GATE_FILE_CHANGED")
+    windows_acl()
+    return data
+
+
+class GateBundle:
+    def __init__(self, directory):
+        self.directory = directory
+        self.hashes = {}
+
+    def read(self, name):
+        data = read_gate_file(self.directory, name)
+        digest = sha(data)
+        require(self.hashes.setdefault(name, digest) == digest, "GATE_FILE_CHANGED " + name)
+        return data
+
+    def recheck(self):
+        for name in list(self.hashes):
+            self.read(name)
+
+
+@contextmanager
+def anchored_gate_bundle(directory, expected_source, expected_manifest, expected_receipt):
+    require(HEX.fullmatch(expected_source) and HEX.fullmatch(expected_manifest) and
+            HEX.fullmatch(expected_receipt), "EXPECTED_HASH")
+    require(expected_manifest == PINNED_MANIFEST_SHA and source_anchor(ROOT) == expected_source,
+            "GATE_SOURCE_CHANGED")
+    require(sha((ROOT / "config/product-mandatory-gates.json").read_bytes()) == expected_manifest,
+            "MANIFEST_HASH")
+    bundle = GateBundle(directory)
+    verify_receipt_bytes(bundle.read("receipt.json"), expected_receipt)
+    yield bundle
+    bundle.recheck()
+    require(source_anchor(ROOT) == expected_source, "GATE_SOURCE_CHANGED")
+    require(sha((ROOT / "config/product-mandatory-gates.json").read_bytes()) == expected_manifest,
+            "MANIFEST_HASH")
+
+
 def audit_gates(directory, expected_source, expected_manifest, expected_receipt):
+    with anchored_gate_bundle(directory, expected_source, expected_manifest, expected_receipt) as bundle:
+        return audit_gate_contents(bundle, expected_source, expected_manifest, expected_receipt)
+
+
+def audit_gate_contents(bundle, expected_source, expected_manifest, expected_receipt):
     require(HEX.fullmatch(expected_source) and HEX.fullmatch(expected_manifest), "EXPECTED_HASH")
     raw = (ROOT / "config/product-mandatory-gates.json").read_bytes()
     require(sha(raw) == expected_manifest, "MANIFEST_HASH")
     manifest = json.loads(raw)
-    receipt = verify_receipt_bytes((directory / "receipt.json").read_bytes(), expected_receipt)
+    receipt = verify_receipt_bytes(bundle.read("receipt.json"), expected_receipt)
     require(receipt["version"] == manifest["version"] and receipt["scope"] == manifest["scope"] and
             receipt["sourceSha"] == expected_source and receipt["manifestSha"] == expected_manifest, "GATE_RECEIPT")
     suites, reports = manifest["suites"], receipt["reports"]
@@ -277,8 +364,8 @@ def audit_gates(directory, expected_source, expected_manifest, expected_receipt)
         file = suite["file"]
         require(SUITE.fullmatch(file) and ".." not in file.split("/") and (ROOT / file).is_file()
                 and report["file"] == file, "SUITE_PATH")
-        tap = (directory / (str(index) + ".tap")).read_bytes()
-        stderr = (directory / (str(index) + ".stderr")).read_bytes()
+        tap = bundle.read(str(index) + ".tap")
+        stderr = bundle.read(str(index) + ".stderr")
         require(sha(tap) == report["tapSha256"] and sha(stderr) == report["stderrSha256"], "SUITE_HASH_" + file)
         names = verify_tap(tap.decode(), suite["requiredNames"])
         require(names == report["names"], "SUITE_NAMES_" + file)

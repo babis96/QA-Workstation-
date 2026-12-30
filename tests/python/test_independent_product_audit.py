@@ -1,5 +1,10 @@
 import unittest
+import os
+import tempfile
+from pathlib import Path
+from unittest.mock import patch
 
+from scripts import independent_product_audit as audit
 from scripts.independent_product_audit import verify_tap, order_evidence, verify_manifest_pin, verify_receipt_bytes, sha
 
 
@@ -12,6 +17,58 @@ def tap(names):
 
 
 class IndependentAuditTests(unittest.TestCase):
+    def test_gate_bundle_rejects_changed_outputs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            root.chmod(0o700)
+            for name, body in (("receipt.json", b"{}"), ("0.tap", b"original")):
+                (root / name).write_bytes(body)
+                (root / name).chmod(0o600)
+            with patch.object(audit, "source_anchor", return_value="a" * 64):
+                with self.assertRaisesRegex(ValueError, "GATE_FILE_CHANGED"):
+                    with audit.anchored_gate_bundle(root, "a" * 64, audit.PINNED_MANIFEST_SHA, sha(b"{}")) as bundle:
+                        self.assertEqual(bundle.read("0.tap"), b"original")
+                        (root / "0.tap").write_bytes(b"changed")
+
+    def test_gate_bundle_rechecks_source_and_receipt(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            root.chmod(0o700)
+            receipt = root / "receipt.json"
+            receipt.write_bytes(b"{}")
+            receipt.chmod(0o600)
+            with patch.object(audit, "source_anchor", side_effect=["a" * 64, "b" * 64]):
+                with self.assertRaisesRegex(ValueError, "GATE_SOURCE_CHANGED"):
+                    with audit.anchored_gate_bundle(root, "a" * 64, audit.PINNED_MANIFEST_SHA, sha(b"{}")):
+                        pass
+            with patch.object(audit, "source_anchor", return_value="a" * 64):
+                with self.assertRaisesRegex(ValueError, "RECEIPT_HASH"):
+                    with audit.anchored_gate_bundle(root, "a" * 64, audit.PINNED_MANIFEST_SHA, sha(b"other")):
+                        pass
+
+    @unittest.skipUnless(os.name == "posix", "POSIX private file permissions")
+    def test_gate_bundle_rejects_links_and_public_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            root.chmod(0o700)
+            target = root / "target"
+            target.write_bytes(b"x")
+            target.chmod(0o600)
+            (root / "0.tap").symlink_to(target)
+            with self.assertRaisesRegex(ValueError, "GATE_FILE_PRIVATE"):
+                audit.read_gate_file(root, "0.tap")
+            (root / "0.tap").unlink()
+            os.link(target, root / "0.tap")
+            with self.assertRaisesRegex(ValueError, "GATE_FILE_PRIVATE"):
+                audit.read_gate_file(root, "0.tap")
+            (root / "0.tap").unlink()
+            target.rename(root / "0.tap")
+            (root / "0.tap").chmod(0o644)
+            with self.assertRaisesRegex(ValueError, "GATE_FILE_PRIVATE"):
+                audit.read_gate_file(root, "0.tap")
+            with self.assertRaisesRegex(ValueError, "GATE_FILE_NAME"):
+                audit.read_gate_file(root, "../0.tap")
+
     def test_pinned_manifest_rejects_modified_and_replaced_inputs(self):
         from pathlib import Path
         raw = Path("config/product-mandatory-gates.json").read_bytes()
