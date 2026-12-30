@@ -39,10 +39,41 @@ results even when test assertions fail, and incomplete checks remain visible. Ex
 
 Run adapter unit tests with
 
-    node --test tests/aster-arena.unit.mjs
+    node --test tests/aster-arena.unit.mjs tests/aster-native.unit.mjs
 
 The runner retries explicit revision conflicts and transport failures within a
 bounded budget. Each customer session and action carries an idempotency key, so retrying a lost
 response cannot repeat a mutation. Expected fault responses are not retried.
 The native summary includes blocked-check reasons for diagnosis. Parallel
 workers are limited to two, while the inventory check still races two buyers.
+
+## Original Workstation suites
+
+For a second, independent run of the unmodified Workstation smoke, pages,
+pricing, accessibility, responsive, API and journey accessibility suites, use a
+fresh public plan and run
+
+    node scripts/aster-native-suites.mjs --plan aster-public-plan.json --origin https://aster-qa-eshop-lab.anast-stathopoulos.chatgpt.site --out aster-native-suites.json
+
+The same authorized storage-state and browser requirements apply. The adapter
+generates a private temporary sites configuration and removes it afterward.
+The JSON records each original test's status by target and suite. Expected
+injected defects cause native tests to fail. Skipped, timed-out and interrupted
+tests remain visible and yield exit 2. Missing suites and missing cases also
+yield exit 2. A clean run yields 0 and findings yield 1. The pinned scope has
+28 checks per target across seven suites. The native report is separate from
+the benchmark's normalized findings.
+HTTP checks that assume origin-wide paths, visual snapshots without an
+approved reference, and external provider exercises are not run by this
+command. The main adapter covers scoped HTTP observations and a separate
+visual check. Provider exercises require their own test credentials.
+
+## Verification scope
+
+The v7 lab benchmark has 37 targets with 39 injected findings. The local
+normalized adapter run matched all 39 findings without false positives or
+false negatives. The original checkout contract passed 35 search journeys.
+Two search journeys were blocked by injected catalog failures; both separately
+passed a direct-product checkout. These outcomes remain distinct in the native
+evidence. The benchmark measures the configured lab cases only and does not
+certify the full Workstation or real payment providers.
