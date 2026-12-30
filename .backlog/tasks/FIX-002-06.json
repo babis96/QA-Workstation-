@@ -6,8 +6,8 @@
   "level": 2,
   "title": "T120 — Σύνδεσε κάθε τεκμήριο με tenant, order, run, scope, revision κανόνα, case, browser, χρόνο και digest πραγματικών bytes.",
   "outcome": "Verify or complete this checkpoint: T120 — Σύνδεσε κάθε τεκμήριο με tenant, order, run, scope, revision κανόνα, case, browser, χρόνο και digest πραγματικών bytes.",
-  "status": "awaiting_verification",
-  "revision": 3,
+  "status": "open",
+  "revision": 4,
   "priority": 1,
   "required": true,
   "required_capability": 2,
@@ -69,7 +69,7 @@
       }
     }
   ],
-  "worker": "codex",
+  "worker": null,
   "lease": null,
   "result": null,
   "events": [
@@ -90,6 +90,12 @@
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798608096,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Capture provenance is checked, but all required evidence types and time provenance are not yet established."
     }
   ],
   "provenance": {

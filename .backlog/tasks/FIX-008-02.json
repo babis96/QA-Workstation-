@@ -6,8 +6,8 @@
   "level": 2,
   "title": "Επανέλαβε 20 διαφορετικά σενάρια αντί για 20 επαναλήψεις του ίδιου cart. Επισύναψε ανά order αναμενόμενο, αποτέλεσμα και receipt ή λόγο άρνησης.",
   "outcome": "Verify or complete this checkpoint: Επανέλαβε 20 διαφορετικά σενάρια αντί για 20 επαναλήψεις του ίδιου cart. Επισύναψε ανά order αναμενόμενο, αποτέλεσμα και receipt ή λόγο άρνησης.",
-  "status": "awaiting_verification",
-  "revision": 3,
+  "status": "open",
+  "revision": 4,
   "priority": 2,
   "required": true,
   "required_capability": 2,
@@ -65,7 +65,7 @@
       }
     }
   ],
-  "worker": "codex",
+  "worker": null,
   "lease": null,
   "result": null,
   "events": [
@@ -86,6 +86,12 @@
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798608099,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Twenty synthetic order summaries and receipt digests were retained, but the per-order receipt files or denial reasons were not attached."
     }
   ],
   "provenance": {

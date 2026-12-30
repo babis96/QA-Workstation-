@@ -6,8 +6,8 @@
   "level": 2,
   "title": "Σύγκρινε διορθώσεις ανά εύρημα με ίδια βάση και διακριτή έκδοση καταστήματος. Μη συγκρίσιμο αποτέλεσμα παραμένει unverified.",
   "outcome": "Verify or complete this checkpoint: Σύγκρινε διορθώσεις ανά εύρημα με ίδια βάση και διακριτή έκδοση καταστήματος. Μη συγκρίσιμο αποτέλεσμα παραμένει unverified.",
-  "status": "awaiting_verification",
-  "revision": 3,
+  "status": "open",
+  "revision": 4,
   "priority": 2,
   "required": true,
   "required_capability": 2,
@@ -65,7 +65,7 @@
       }
     }
   ],
-  "worker": "codex",
+  "worker": null,
   "lease": null,
   "result": null,
   "events": [
@@ -86,6 +86,12 @@
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798608097,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Local retest claims were exercised. Actual recipient delivery and merchant-version provenance remain unverified."
     }
   ],
   "provenance": {
