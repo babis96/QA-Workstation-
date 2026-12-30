@@ -6,8 +6,8 @@
   "level": 2,
   "title": "T119 — Έλεγξε χωριστά traces, screenshots, logs, clipboard, προσωρινά αρχεία και τελικό PDF. Μπλόκαρε μη ελεγμένες εξόδους.",
   "outcome": "Verify or complete this checkpoint: T119 — Έλεγξε χωριστά traces, screenshots, logs, clipboard, προσωρινά αρχεία και τελικό PDF. Μπλόκαρε μη ελεγμένες εξόδους.",
-  "status": "open",
-  "revision": 4,
+  "status": "awaiting_verification",
+  "revision": 6,
   "priority": 1,
   "required": true,
   "required_capability": 2,
@@ -69,7 +69,7 @@
       }
     }
   ],
-  "worker": null,
+  "worker": "codex",
   "lease": null,
   "result": null,
   "events": [
@@ -96,6 +96,18 @@
       "actor": "codex",
       "action": "reopen",
       "detail": "Trace, screenshot, log, clipboard, temporary-file and PDF output coverage is incomplete; unverified outputs must be blocked."
+    },
+    {
+      "at": 1798611081,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798611082,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
     }
   ],
   "provenance": {

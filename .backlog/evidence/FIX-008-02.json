@@ -1,6 +1,6 @@
 {
   "task_id": "FIX-008-02",
-  "source_commit": "be97a747e21d8a02a612aa296b2428a4bc669d34",
+  "source_commit": "5b2eecb72c207f60497811e6287a447c8439f62f",
   "artifacts": [
     {
       "path": "tests/phase-eh-browser.test.mjs",
@@ -24,7 +24,7 @@
     },
     {
       "path": "tests/helpers/order-receipt-check.mjs",
-      "sha256": "04f8a2e05c894c063a2c37783435bbee3466c144541adc27ad9e34615b24f207"
+      "sha256": "8acd579e49ce0df18be44413524b2d0b77e056a72fc7a093d77c246f9824275f"
     },
     {
       "path": "tests/helpers/printed-result-check.mjs",
@@ -38,51 +38,51 @@
   "runs": [
     {
       "name": "twenty_distinct_orders_with_receipts",
-      "executed": 1,
+      "executed": 20,
       "failed": 0,
       "skipped": 0,
       "log_path": ".backlog/evidence/logs/FIX-008-02-1.txt",
-      "log_sha256": "99d0cde3d481cd88f156160ab2b6eb9238bfbd2c8a244f46dcaf82a8de52e305"
+      "log_sha256": "6735c24835c01a873bfa6e02d4d4fe67ad5b8eab6057837dd8deb8d89b7f13ba"
     },
     {
       "name": "synthetic order catalog contains 20 distinct scoped scenarios",
-      "executed": 1,
+      "executed": 20,
       "failed": 0,
       "skipped": 0,
       "log_path": ".backlog/evidence/logs/FIX-008-02-2.txt",
-      "log_sha256": "099a8f67d1478e0a39ed7459774c4812ce2c338c05d8eff25a6f48d627e3ff14"
+      "log_sha256": "5653865d809476ef333c7215b7a5620eba29e65583243653900545925a12bc44"
     },
     {
       "name": "20 distinct storefront scenarios reproduce their expected browser findings",
-      "executed": 1,
+      "executed": 20,
       "failed": 0,
       "skipped": 0,
       "log_path": ".backlog/evidence/logs/FIX-008-02-3.txt",
-      "log_sha256": "eff27cbbbe15b7317e01d68f6108a87b7f6ac7ca9cda1d0819f548ba7fd89ed4"
+      "log_sha256": "87f130a16b7dc5be812526c33530f53187b1e7b1e4dc3640d5907c31747d5149"
     },
     {
       "name": "H-07 private delivery publishes atomically and completes 20 synthetic orders",
-      "executed": 1,
+      "executed": 20,
       "failed": 0,
       "skipped": 0,
       "log_path": ".backlog/evidence/logs/FIX-008-02-4.txt",
-      "log_sha256": "e8422232484f29cd057887828db9ce737f7221455cf17b86b1d2c22b11d65419"
+      "log_sha256": "88ecde303e2d3e848e7d06c99db2997d65c9798e501f33a96c6c12c52662ed45"
     },
     {
       "name": "INDEPENDENT_LOCAL_AUDIT",
-      "executed": 1,
+      "executed": 20,
       "failed": 0,
       "skipped": 0,
       "log_path": ".backlog/evidence/logs/FIX-008-02-5.txt",
-      "log_sha256": "9c1275d048bf29919a7d0f2046ff856d8e90abce87ca38ed14363d97f1953a82"
+      "log_sha256": "5c6901dc57322b8b20a381aa7572c1ebb6776d9ca0c446de5c58c921da1be3da"
     },
     {
       "name": "ORDER_EVIDENCE",
-      "executed": 1,
+      "executed": 20,
       "failed": 0,
       "skipped": 0,
       "log_path": ".backlog/evidence/logs/FIX-008-02-6.txt",
-      "log_sha256": "dcb480b05ad615986b2841ed848aa61249eeb9da8e7204b1f332f1e21524bfa1"
+      "log_sha256": "1a7ec04d47dc76e93c0da67508d6fd20a5ce292e3703903f5e1c1b1ee6479dd4"
     }
   ]
 }

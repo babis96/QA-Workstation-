@@ -1,25 +1,8 @@
-Evidence source: successful CI primary tests and scoped receipt, local fixture scope.
-https://github.com/babis96/QA-Workstation-/actions/runs/52679596358
-Source commit: be97a747e21d8a02a612aa296b2428a4bc669d34
-Scoped receipt SHA256: e498ded2832cfff078bee2b9a073e6a80793b0ef09454c3e4bdf1c0cff4e29fe
-Receipt: .backlog/evidence/logs/SCOPED-be97-52679596358.json
+Successful CI: https://github.com/babis96/QA-Workstation-/actions/runs/52688248918
+Source commit: 5b2eecb72c207f60497811e6287a447c8439f62f
 Review check: t120_reject_mixed_and_old_runs
-Verified scoped reports:
-[
-  {
-    "file": "tests/signed-fixture-package-integration.test.cjs",
-    "names": [
-      "signed package verification checks actual files and independently trusted scope",
-      "recomputed file hashes cannot replace a signed package output",
-      "signed package rejects inconsistent rule revisions and oracle digests",
-      "attested review publication recovery and retest reject a downgraded package"
-    ],
-    "sourceSha256": "01cd7709886ad8f2fd65257ca14a5953597701939bbada5201f64b6a6c4b242e",
-    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "tapSha256": "20de66aafcb5f7ba273f3cd91fb6776b81a4517ec7840bb701f6d10f1a419e5a"
-  }
-]
-Primary passing test lines:
-2026-12-30T04:34:15.8972923Z ✔ signed capture verifies independently and rejects changed bytes, scope, signer and time (47.139512ms)
-2026-12-30T04:39:10.4927909Z ✔ receipt scope identity fingerprint and capture metadata changes fail closed (17.314366ms)
-2026-12-30T04:39:10.4929005Z ✔ replacing image and its file checksum cannot bypass capture provenance (1.248654ms)
+Actual executed evidence:
+2026-12-30T05:47:14.7840281Z ✔ mixed and stale evidence cannot enter review or publication (531.692592ms)
+2026-12-30T05:47:22.2069053Z ✔ mixed and old captures are rejected before staging (7164.012563ms)
+{"commit": "5b2eecb72c207f60497811e6287a447c8439f62f", "executedBindings": {"bindings": 77, "requirements": 74, "scope": "local test evidence only"}, "independentReceipt": "b650256af1f3ffd2e3dd46084a905ba4897ac759e2180f713e0bdd598e5b09db", "manifest": "5a447511f3de0fb1a427eda8fc7d940769c6bd6e2c66ffd40674e50404538584", "namedTests": 126, "orders": 20, "parent": "5cfd5f975eb7fe51df2a3fe565f1693b37f11ef9", "primaryReceipt": "e000d53c8a22006cf277f8f808a05a4dd6ed6e3961d5216f85aae3508cd27162", "source": "168f9508663989ba77491db18fa0bd9a022f1a5ddab24a0d9f1469376d9f7de8", "suites": 42, "tree": "d51dab68ec5054b0d9d5666c4f394a1d82cc8067"}
+Scope: local synthetic fixture evidence, independent task review required.

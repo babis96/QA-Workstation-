@@ -1,10 +1,8 @@
-Evidence source: successful CI primary order records and independent audit.
-https://github.com/babis96/QA-Workstation-/actions/runs/52679596358
-Source commit: be97a747e21d8a02a612aa296b2428a4bc669d34
+Successful CI: https://github.com/babis96/QA-Workstation-/actions/runs/52688248918
+Source commit: 5b2eecb72c207f60497811e6287a447c8439f62f
 Review check: synthetic order catalog contains 20 distinct scoped scenarios
-20 distinct synthetic orders; expected/actual findings, receipt digests and EL/EN PDF digests.
-Raw PDF and receipt files were not retained in the CI log.
-Order records: .backlog/evidence/logs/ORDERS-be97-52679596358.json
-SHA256: d1ef745d553aaa1dee77d5cc2a67933e35201f960951258de9b34eef46c07226
-Independent audit revalidated all 20 records.
-2026-12-30T04:57:18.3624657Z INDEPENDENT_CI_PASS {"commit": "be97a747e21d8a02a612aa296b2428a4bc669d34", "executedBindings": {"bindings": 77, "requirements": 74, "scope": "local test evidence only"}, "independentReceipt": "a58cbb106dd4a9047ce58b0a6b78e44bd58536143ef279df421261e6495f9312", "manifest": "5a447511f3de0fb1a427eda8fc7d940769c6bd6e2c66ffd40674e50404538584", "namedTests": 126, "orders": 20, "parent": "db27e4eb43ee460bae108bee1021897325014487", "primaryReceipt": "ec0eeea46f52707d81dbe6d53c5715297aff57520c122717f3806b0900db8b2b", "source": "77d25b63a846b1c1ec4d850489d01b58cbb1f1f5092a860489f98ae2cb09ac42", "suites": 42, "tree": "e51c8d65dfca33768029a21f3c8e9433d0f09c1f"}
+Actual executed evidence:
+20 distinct synthetic receipts, exact bytes and PDF digests verified by scripts/verify-order-receipt-records.py.
+Records: .backlog/evidence/logs/ORDERS-5b2e-52688248918.json SHA256 20a30b7664c0fb8f714960e6c88f8594dfb3cb9a6bcaa0c19d8d64a88a412c93
+{"commit": "5b2eecb72c207f60497811e6287a447c8439f62f", "executedBindings": {"bindings": 77, "requirements": 74, "scope": "local test evidence only"}, "independentReceipt": "b650256af1f3ffd2e3dd46084a905ba4897ac759e2180f713e0bdd598e5b09db", "manifest": "5a447511f3de0fb1a427eda8fc7d940769c6bd6e2c66ffd40674e50404538584", "namedTests": 126, "orders": 20, "parent": "5cfd5f975eb7fe51df2a3fe565f1693b37f11ef9", "primaryReceipt": "e000d53c8a22006cf277f8f808a05a4dd6ed6e3961d5216f85aae3508cd27162", "source": "168f9508663989ba77491db18fa0bd9a022f1a5ddab24a0d9f1469376d9f7de8", "suites": 42, "tree": "d51dab68ec5054b0d9d5666c4f394a1d82cc8067"}
+Scope: local synthetic fixture evidence, independent task review required.
