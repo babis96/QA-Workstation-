@@ -57,8 +57,14 @@ def verify(records, expected_count=20):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("input", type=Path, help="JSON array or CI log containing ORDER_EVIDENCE lines")
+    parser.add_argument("input", type=Path, nargs="?", help="JSON array or CI log containing ORDER_EVIDENCE lines")
+    parser.add_argument("--single-stdin", action="store_true")
     args = parser.parse_args()
+    if args.single_stdin:
+        require(args.input is None, "INPUT_CONFLICT")
+        print("ORDER_RECEIPTS_VERIFIED", verify([json.load(sys.stdin)], expected_count=1))
+        return
+    require(args.input is not None, "INPUT_REQUIRED")
     text = args.input.read_text(encoding="utf-8")
     if text.lstrip().startswith("["):
         records = json.loads(text)

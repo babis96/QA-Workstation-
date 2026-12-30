@@ -52,7 +52,12 @@ export async function checkOrderReceipt({scenario,scope,directory,digest,executa
   printed[lang]=sha(pdf);
  }
  // Preserve the exact synthetic receipt bytes for independent evidence review.
- return {scenario:scenario.id,scope,expected:{status:scenario.status,findings:scenario.findings},
+ const record={scenario:scenario.id,scope,expected:{status:scenario.status,findings:scenario.findings},
   actual:receipt.outcomes.map(r=>({engine:r.engine,status:r.status,
    findings:r.modelFindings.map(f=>f.source+':'+f.field)})),receipt:digest,receiptGzip:gzipSync(bytes).toString('base64'),printed,visual};
+ // An independent Python implementation checks the exact receipt bytes before
+ // the record is emitted to the CI evidence stream.
+ execFileSync('python3',[path.resolve('scripts/verify-order-receipt-records.py'),'--single-stdin'],{
+  input:JSON.stringify(record),stdio:['pipe','pipe','pipe'],timeout:10000});
+ return record;
 }
