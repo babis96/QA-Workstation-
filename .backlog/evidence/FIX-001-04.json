@@ -1,10 +1,10 @@
 {
   "task_id": "FIX-001-04",
-  "source_commit": "38c3ed260feaa16e148da48d42c512fb4db32c4f",
+  "source_commit": "5d4847a841a1c903551f45004580e1379804f12f",
   "artifacts": [
     {
       "path": "config/product-implementation-trace.json",
-      "sha256": "47f963b36ba9f2eb355aadc79e344b2ead7fa3ccf4bbc3550346723357b24a7e"
+      "sha256": "0df3e5627936adae74afe6260867b431e3b9189394f1d574795c9fc7bc1aab54"
     },
     {
       "path": "lib/product-implementation-trace.mjs",
@@ -26,7 +26,7 @@
       "failed": 0,
       "skipped": 0,
       "log_path": ".backlog/evidence/logs/FIX-001-04-1.txt",
-      "log_sha256": "c97875e792aea47d5c9c3277cdf1f8bd928c1559a131edbd1bb43f29183dbe71"
+      "log_sha256": "918697edf4865912e1537b044cc46a5bd835f5fb49a242c8ff90830deeeecae0"
     },
     {
       "name": "trace rejects missing requirements and duplicate artifacts",
@@ -34,7 +34,7 @@
       "failed": 0,
       "skipped": 0,
       "log_path": ".backlog/evidence/logs/FIX-001-04-2.txt",
-      "log_sha256": "45f4242016ab152b92ec6329e96ab40610ab71d2bf5ec0baadffa4827e4436b1"
+      "log_sha256": "a54ad0e812651f90fe84d6d39ed191134ed3630cd891bf2396f95d3eb0b90697"
     },
     {
       "name": "trace rejects cycles and unknown task dependencies",
@@ -42,7 +42,7 @@
       "failed": 0,
       "skipped": 0,
       "log_path": ".backlog/evidence/logs/FIX-001-04-3.txt",
-      "log_sha256": "24b96d218f5fe2fa794c6c32f59a3b0dd99140a571baf1e16ea86fe7407c5b45"
+      "log_sha256": "e9903e244dd1e454e315445eb2931491d3de2b0db625763f75e40709e258b73d"
     },
     {
       "name": "source paths reject traversal and missing artifacts",
@@ -50,7 +50,7 @@
       "failed": 0,
       "skipped": 0,
       "log_path": ".backlog/evidence/logs/FIX-001-04-4.txt",
-      "log_sha256": "6ffad1fdb31a8ec4472756d3b0364021fc47930960e33fd07288c43193dc3113"
+      "log_sha256": "37a73975f7aed5cf903ef24b612059e6715c56826756bf040c28e3d03ad3e3bf"
     }
   ]
 }

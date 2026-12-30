@@ -1,6 +1,6 @@
 Check: trace rejects cycles and unknown task dependencies
 Command: ['node', '--test', '--test-name-pattern=^trace\\ rejects\\ cycles\\ and\\ unknown\\ task\\ dependencies$', 'tests/implementation-trace.test.mjs']
-✔ trace rejects cycles and unknown task dependencies (13.164653ms)
+✔ trace rejects cycles and unknown task dependencies (15.367057ms)
 ℹ tests 1
 ℹ suites 0
 ℹ pass 1
@@ -8,4 +8,4 @@ Command: ['node', '--test', '--test-name-pattern=^trace\\ rejects\\ cycles\\ and
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 284.577703
+ℹ duration_ms 212.619388

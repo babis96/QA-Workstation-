@@ -1,6 +1,6 @@
 Check: trace records lexical callers and named tests without certifying acceptance
 Command: ['node', '--test', '--test-name-pattern=^trace\\ records\\ lexical\\ callers\\ and\\ named\\ tests\\ without\\ certifying\\ acceptance$', 'tests/implementation-trace.test.mjs']
-✔ trace records lexical callers and named tests without certifying acceptance (17.795173ms)
+✔ trace records lexical callers and named tests without certifying acceptance (18.349205ms)
 ℹ tests 1
 ℹ suites 0
 ℹ pass 1
@@ -8,7 +8,7 @@ Command: ['node', '--test', '--test-name-pattern=^trace\\ records\\ lexical\\ ca
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 260.508862
+ℹ duration_ms 295.204234
 
 Supplemental check source:
 import json
@@ -21,5 +21,4 @@ assert set(ids)=={x['id'] for x in s['requirements']}
 assert all(x['acceptance'] and x['remaining'].strip() and x['reviewReason'].strip() for x in rows)
 assert r['summary']['independentlyVerified']==0
 print('PASS: 200 unique source IDs, acceptance and explicit remaining reasons; no independent PASS inferred')
-
 PASS: 200 unique source IDs, acceptance and explicit remaining reasons; no independent PASS inferred
