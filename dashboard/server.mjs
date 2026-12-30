@@ -1,3 +1,4 @@
+import {createPublicAuditStore} from '../lib/dashboard-public-audits.mjs';
 import {productGateDecision} from '../lib/product-gate-attestation.mjs';
 import {dashboardAccess,readDashboardJson} from '../lib/dashboard-local-access.mjs';
 import {privateArtifactDirectory} from '../lib/private-artifact-files.mjs';
@@ -30,6 +31,7 @@ const engDir = process.env.QA_ENG_DIR || path.join(root, 'engagements');
 const PORT = Number(process.env.QA_DASH_PORT || 4173);
 const operatorJobs=createOperatorJobs({engDir:process.env.QA_ENG_DIR,repoRoot});
 const previewMode=process.env.QA_DASH_PREVIEW==='1';
+const publicAudits=createPublicAuditStore({engDir:process.env.QA_ENG_DIR});
 
 function json(res, code, data) {
   res.writeHead(code, { 'content-type': 'application/json; charset=utf-8' });
@@ -70,6 +72,28 @@ const server = http.createServer((req, res) => {
     const action=/^\/api\/(?:run\/(?:verify|audit\/|baseline\/)|hygiene\/)/.test(url.pathname)||
       (url.pathname.startsWith('/api/operator/jobs')&&req.method!=='GET');
     if(!dashboardAccess(req,{action}))return json(res,403,{error:'LOCAL_SAME_ORIGIN_REQUIRED'});
+  }
+  if(req.method==='GET'&&['/live.html','/live.mjs'].includes(url.pathname)){
+    res.writeHead(200,{'content-type':url.pathname.endsWith('.mjs')?'text/javascript; charset=utf-8':'text/html; charset=utf-8',
+      'X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"});
+    return res.end(fs.readFileSync(path.join(__dirname,url.pathname.slice(1))));
+  }
+  if(url.pathname==='/api/live/runs'&&req.method==='GET'){
+    try{return json(res,200,{runs:publicAudits.list()});}
+    catch{return json(res,503,{error:'PUBLIC_AUDIT_STORAGE_UNAVAILABLE'});}
+  }
+  if(url.pathname==='/api/live/audit'&&req.method==='POST'){
+    if(previewMode)return json(res,403,{error:'PREVIEW_EXECUTION_DISABLED'});
+    readDashboardJson(req,2).then(async input=>{
+      if(!input||typeof input!=='object'||Array.isArray(input)||Object.keys(input).length)
+        return json(res,400,{error:'INVALID_REQUEST'});
+      try{return json(res,200,{run:await publicAudits.start()});}
+      catch(e){
+        const code=e.message==='RATE_LIMIT_60_SECONDS'?429:e.message==='PRIVATE_ARTIFACT_BUSY'?409:503;
+        return json(res,code,{error:code===429?'RATE_LIMIT_60_SECONDS':code===409?'PUBLIC_AUDIT_BUSY':'PUBLIC_AUDIT_STORAGE_UNAVAILABLE'});
+      }
+    }).catch(()=>{if(!res.writableEnded)json(res,400,{error:'INVALID_REQUEST'});});
+    return;
   }
   if(previewMode&&(url.pathname.startsWith('/api/hygiene/')||
     (url.pathname.endsWith('/onboarding-drafts')&&url.searchParams.get('discover')==='1')))

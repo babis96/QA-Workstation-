@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="el"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QA Workstation | Ζωντανοί έλεγχοι</title>
+<link rel="stylesheet" href="/operator.css"><script type="module" src="/live.mjs"></script>
+</head><body>
+<div class="shell">
+<aside class="sidebar">
+ <div class="brand"><span class="mark" aria-hidden="true">Q</span><div><strong>QA Workstation</strong><small>Κονσόλα διαχείρισης</small></div></div>
+ <div class="nav-label">ΧΩΡΟΣ ΕΡΓΑΣΙΑΣ</div>
+ <nav aria-label="Χώρος εργασίας">
+  <a class="navlink" href="/#overview">Επισκόπηση</a>
+  <a class="navlink" href="/#clients">Πελάτες</a>
+  <a class="navlink" href="/#runs">Εκτελέσεις</a>
+  <a class="navlink" href="/#findings">Ευρήματα</a>
+  <a class="navlink" href="/#reports">Αναφορές</a>
+  <a class="navlink" href="/live.html" aria-current="page">Ζωντανοί έλεγχοι</a>
+ </nav>
+ <div class="side-bottom"><p>Τοπική κονσόλα QA</p></div>
+</aside>
+<div class="workspace">
+ <header class="topbar"><div><span class="eyebrow">ΛΕΙΤΟΥΡΓΙΕΣ QA</span><strong>Ζωντανοί έλεγχοι</strong></div><div class="top-actions"><button id="refresh-live" class="secondary">Ανανέωση</button></div></header>
+ <main>
+  <div class="intro"><div><h1>Έλεγχος δημόσιου καταστήματος</h1><p>Πραγματικές μετρήσεις HTTP με αποθήκευση αποτελεσμάτων.</p></div></div>
+  <section class="card">
+   <div class="section-head"><h2>Unieuro</h2><span class="pill blue">Δημόσιες σελίδες</span></div>
+   <p>Δύο σταθερές διευθύνσεις ελέγχονται με αιτήματα GET. Εξετάζονται η απόκριση, ο τίτλος HTML και ο σύνδεσμος καλαθιού στην αρχική σελίδα.</p>
+   <p class="info live-scope">Δεν γίνεται σύνδεση λογαριασμού, προσθήκη στο καλάθι ή αγορά. Ο έλεγχος δεν πιστοποιεί το checkout ή την έκδοση προϊόντος.</p>
+   <div class="actions live-actions"><button id="run-live">Εκτέλεση δημόσιου ελέγχου</button><a href="https://www.unieuro.it/online/" target="_blank" rel="noopener noreferrer">Άνοιγμα καταστήματος ↗</a></div>
+  </section>
+  <p id="live-message" class="live-status" role="status" aria-live="polite"></p>
+  <section><div class="section-head"><h2>Αποθηκευμένες αναφορές</h2></div><div id="live-results"></div></section>
+ </main>
+ <footer><span>QA Workstation · Δημόσια παρατήρηση</span><span>Χωρίς πιστοποίηση έκδοσης</span></footer>
+</div></div></body></html>

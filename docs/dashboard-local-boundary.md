@@ -22,3 +22,15 @@ These checks do not identify arbitrary sensitive text painted on a page. Use
 synthetic fixtures and mark private elements with data-private. Existing
 references without the current metadata need review and a new approved capture.
 External merchant capture and independent reviewer identity remain unavailable.
+
+## Public read-only observations
+
+The separate Live checks page uses a fixed two-page allowlist for Unieuro.
+It performs unauthenticated GET requests, limits response size and time, and
+records status, HTML checks, timing and SHA-256 in the private engagement root.
+The local API requires the same loopback access boundary as the operator UI.
+The preview mode cannot start these requests. A lock serializes execution and
+enforces a 60-second minimum interval. Interrupted runs remain incomplete.
+
+These observations do not test checkout, grant execution approval or certify
+a release. The existing fixture runner remains restricted to loopback targets.

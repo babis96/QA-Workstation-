@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0009-03",
+  "project": "QA",
+  "parent_id": "QA-0009",
+  "level": 2,
+  "title": "Add bounded public read-only observations to the operator dashboard",
+  "outcome": "Expose scoped public HTTP observations and private history without enabling external runner execution.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 4,
+  "required": false,
+  "required_capability": 3,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Reuse the existing local access and private artifact boundaries.",
+    "Keep public observation separate from release certification and the fixture runner."
+  ],
+  "scope": {
+    "include": [
+      "Read-only public HTTP observations for fixed approved pages and private local history."
+    ],
+    "exclude": [
+      "Authenticated merchant actions, checkout, external runner execution, paid services and main changes."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/README.md",
+      "purpose": "Task lifecycle"
+    },
+    {
+      "path": "docs/dashboard-local-boundary.md",
+      "purpose": "Existing access and storage boundary"
+    }
+  ],
+  "outputs": [
+    "lib/dashboard-public-audits.mjs",
+    "lib/public-readonly-audit.mjs",
+    "dashboard/live.html",
+    "dashboard/live.mjs",
+    "tests/dashboard-public-audits.test.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "The local dashboard exposes the scoped public observation service for independent review.",
+      "check": {
+        "kind": "file_exists",
+        "path": "lib/dashboard-public-audits.mjs"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Boundary and persistence regression tests are present for independent review.",
+      "check": {
+        "kind": "file_exists",
+        "path": "tests/dashboard-public-audits.test.mjs"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798604391,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798604392,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798604542,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

@@ -1,0 +1,36 @@
+QA-0009-03 local regression output
+Node tests use controlled responses. Live HTTP evidence is recorded separately in the private hosted dashboard.
+
+✔ operator UI loads real API data and edits private plans and manual results (316.177445ms)
+✔ only explicit fixed operations are accepted and output stays private (499.096691ms)
+✔ unapproved and external client execution fails closed (38.536815ms)
+✔ exit code 2 is incomplete and cancellation is never a pass (268.981989ms)
+✔ timeouts and recovered unfinished records remain non-passing (134.47844ms)
+✔ child retains execution lock if the dashboard process dies (1332.869466ms)
+✔ HTTP dashboard serves console and rejects unsafe actions (132.267457ms)
+✔ only fixed public GETs produce observations and never release authorization (74.370267ms)
+✔ blocked, redirected, truncated and missing content do not pass (196.986491ms)
+✔ private history persists, rate limits and stays independent of fixture execution (71.99636ms)
+✔ unfinished observations recover as incomplete (36.610056ms)
+✔ local HTTP routes require same origin and persist a real-path response (146.924517ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2946.544285
+
+Backlog protocol tests
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 11.119s
+
+OK
+
+Backlog lint
+{
+  "valid": true,
+  "tasks": 428
+}
