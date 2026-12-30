@@ -1,0 +1,64 @@
+{
+  "task_id": "FIX-007-05",
+  "source_commit": "a0542ded54e92b92418984f1f50e5196d683bc90",
+  "artifacts": [
+    {
+      "path": "lib/product-gate-verifier.mjs",
+      "sha256": "73e9f96a1523b5ff134ce53cbe9556c7521e37fa3e336d43a216bf699ba3c962"
+    },
+    {
+      "path": "config/product-mandatory-gates.json",
+      "sha256": "5a447511f3de0fb1a427eda8fc7d940769c6bd6e2c66ffd40674e50404538584"
+    },
+    {
+      "path": "tests/product-gate-verifier.test.mjs",
+      "sha256": "5b98ddebf178d7d894bab69ad02bc4e5f931068dac2558faca05158dd740e606"
+    },
+    {
+      "path": "scripts/independent_product_audit.py",
+      "sha256": "2020c910c67696fe3c35ab2631a6891bacca10fb4307c24f9f35de6bffcafc12"
+    },
+    {
+      "path": "tests/python/test_independent_product_audit.py",
+      "sha256": "71d2c2e2ffd9d4d9c03a7b1f4580ee57a631a0f240c858ff3de787cf0308961e"
+    },
+    {
+      "path": ".github/workflows/product-free-verification.yml",
+      "sha256": "795966408e227872e57a8ea4e4442474b022b2f9515e3b933c22a4b635383409"
+    }
+  ],
+  "runs": [
+    {
+      "name": "mandatory verifier rejects missing, duplicate, skipped and forged summaries",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-007-05-node.txt",
+      "log_sha256": "f37568acc5d2645aeae2f870e5444d86ab12c37645cd61cbf8985fd94d946237"
+    },
+    {
+      "name": "mandatory verifier rejects missing or misplaced TAP plans and truncated trailers",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-007-05-node.txt",
+      "log_sha256": "f37568acc5d2645aeae2f870e5444d86ab12c37645cd61cbf8985fd94d946237"
+    },
+    {
+      "name": "PINNED_MANDATORY_MANIFEST_VERIFIED",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-007-05-manifest.txt",
+      "log_sha256": "805a637dc2d3e3a957ac1f3f99bfaba746ba2a980ef7969e102022ad7e73fc5a"
+    },
+    {
+      "name": "INDEPENDENT_LOCAL_AUDIT",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/mandatory-a054-ci.txt",
+      "log_sha256": "3d11f95f57d4d832a6f23caafd7852335dd98fdb6c143b3aaced475fa9300b44"
+    }
+  ]
+}

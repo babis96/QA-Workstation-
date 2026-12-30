@@ -1,0 +1,24 @@
+{
+  "task_id": "FIX-008-01",
+  "source_commit": "a0542ded54e92b92418984f1f50e5196d683bc90",
+  "artifacts": [
+    {
+      "path": "lib/product-gate-verifier.mjs",
+      "sha256": "73e9f96a1523b5ff134ce53cbe9556c7521e37fa3e336d43a216bf699ba3c962"
+    },
+    {
+      "path": "scripts/verify-product-gates.mjs",
+      "sha256": "5c1fbe96eebd399ba0a3969efc039bf449db327fa03fa6c2b6eeb5c19a91b0dc"
+    }
+  ],
+  "runs": [
+    {
+      "name": "clean_pinned_mandatory_regression",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/mandatory-a054-ci.txt",
+      "log_sha256": "3d11f95f57d4d832a6f23caafd7852335dd98fdb6c143b3aaced475fa9300b44"
+    }
+  ]
+}

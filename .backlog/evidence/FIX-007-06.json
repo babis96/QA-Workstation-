@@ -1,0 +1,44 @@
+{
+  "task_id": "FIX-007-06",
+  "source_commit": "a0542ded54e92b92418984f1f50e5196d683bc90",
+  "artifacts": [
+    {
+      "path": "lib/product-gate-attestation.mjs",
+      "sha256": "4c27212eed14df6fe16f44f2140962494591f05f1f9562a0b5022c0ccfc1f4e8"
+    },
+    {
+      "path": "scripts/verify-product-gates.mjs",
+      "sha256": "5c1fbe96eebd399ba0a3969efc039bf449db327fa03fa6c2b6eeb5c19a91b0dc"
+    },
+    {
+      "path": "scripts/independent_product_audit.py",
+      "sha256": "2020c910c67696fe3c35ab2631a6891bacca10fb4307c24f9f35de6bffcafc12"
+    },
+    {
+      "path": "tests/product-gate-attestation.test.mjs",
+      "sha256": "641af251eec85b95673a85c6d924960a98f9adcc4b81309e12e0bdfa51e1a28b"
+    },
+    {
+      "path": "tests/python/test_independent_product_audit.py",
+      "sha256": "71d2c2e2ffd9d4d9c03a7b1f4580ee57a631a0f240c858ff3de787cf0308961e"
+    }
+  ],
+  "runs": [
+    {
+      "name": "test_simultaneous_report_and_receipt_change_is_rejected",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-007-06-python.txt",
+      "log_sha256": "c5b564a250982af59e216a6e2d4d801260fb640c189d8e24718891e3d88298f0"
+    },
+    {
+      "name": "INDEPENDENT_LOCAL_AUDIT",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/mandatory-a054-ci.txt",
+      "log_sha256": "3d11f95f57d4d832a6f23caafd7852335dd98fdb6c143b3aaced475fa9300b44"
+    }
+  ]
+}
