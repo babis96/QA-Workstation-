@@ -1,0 +1,7 @@
+Successful CI: https://github.com/babis96/QA-Workstation-/actions/runs/52688248918
+Source commit: 5b2eecb72c207f60497811e6287a447c8439f62f
+Review check: reusable_implementations_per_source_id
+Executed python3 scripts/audit_ecja_reuse.py
+INDEPENDENT_ECJA_REUSE {"component": 73, "local-case": 19, "no-match": 17, "test-only": 12}
+The catalog records dispositions and source references for all 121 rows. Local fixture coverage and component reuse do not establish live merchant certification. Independent semantic review remains required.
+Reviewed inventory: config/product-ecja-reuse.json SHA256 4f03d101355157b9a5e506dc6c61c3689e7fe3dd9adea8b39a4114ea4902d861

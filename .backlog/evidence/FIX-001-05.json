@@ -1,0 +1,24 @@
+{
+  "task_id": "FIX-001-05",
+  "source_commit": "5b2eecb72c207f60497811e6287a447c8439f62f",
+  "artifacts": [
+    {
+      "path": "lib/qbe-execution-plan.mjs",
+      "sha256": "bf31a5682355711d70eb243c154d902ee4c26882db1ce8c3aa52813f491bc258"
+    },
+    {
+      "path": "lib/phase-eh-service.mjs",
+      "sha256": "6476f1a3e3d2d683bf2c401b779168b8f259828ca0681f11f6c356e44ce8538e"
+    }
+  ],
+  "runs": [
+    {
+      "name": "reusable_implementations_per_source_id",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-001-05-1.txt",
+      "log_sha256": "cb3911467cd1f1fa2824d806c9b816b09cf0d6b2b9c557ac3327a07c21bbc7a8"
+    }
+  ]
+}
