@@ -6,8 +6,8 @@
   "level": 2,
   "title": "T119 — Έλεγξε headers, cookies, nested JSON, κωδικοποιημένες URL, προσωπικά δεδομένα και άγνωστα πεδία με μοναδικούς συνθετικούς δείκτες.",
   "outcome": "Verify or complete this checkpoint: T119 — Έλεγξε headers, cookies, nested JSON, κωδικοποιημένες URL, προσωπικά δεδομένα και άγνωστα πεδία με μοναδικούς συνθετικούς δείκτες.",
-  "status": "open",
-  "revision": 1,
+  "status": "awaiting_verification",
+  "revision": 3,
   "priority": 1,
   "required": true,
   "required_capability": 2,
@@ -69,7 +69,7 @@
       }
     }
   ],
-  "worker": null,
+  "worker": "codex",
   "lease": null,
   "result": null,
   "events": [
@@ -78,6 +78,18 @@
       "actor": "migration",
       "action": "add",
       "detail": "Imported into backlog protocol v1"
+    },
+    {
+      "at": 1798607443,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798607444,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
     }
   ],
   "provenance": {

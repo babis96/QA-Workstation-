@@ -1,0 +1,48 @@
+{
+  "task_id": "FIX-003-01",
+  "source_commit": "be97a747e21d8a02a612aa296b2428a4bc669d34",
+  "artifacts": [
+    {
+      "path": "lib/qbe-intake.cjs",
+      "sha256": "f5f40443b633544621036d6629a56c75060927e48daae0c5025c03f76ce9b6f4"
+    },
+    {
+      "path": "lib/qbe-product-contract.cjs",
+      "sha256": "582526ee9c984ce21485951c82b455c51d56cf7db36400abce6137e87892b249"
+    },
+    {
+      "path": "tests/qbe-intake-draft.test.mjs",
+      "sha256": "a74c8e6c2bf57c120d576c9a98fcfac14a8dd16a6b857d2c40c5ac46df7a25ec"
+    },
+    {
+      "path": "lib/fixture-intake-binding.cjs",
+      "sha256": "7ec7f77939c321e5c2c84f9d4e641a46049bfab614c711fa97c6b171f7f4c70f"
+    },
+    {
+      "path": "lib/phase-eh-service.mjs",
+      "sha256": "6476f1a3e3d2d683bf2c401b779168b8f259828ca0681f11f6c356e44ce8538e"
+    },
+    {
+      "path": "tests/phase-eh-browser.test.mjs",
+      "sha256": "072bfcdba90bcfd0ba1d97ca70603c9ba3eeb4e4b01a51c71adf5a4089be7e1c"
+    }
+  ],
+  "runs": [
+    {
+      "name": "accepted_order_plan_binds_actual_scope",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-003-01-1.txt",
+      "log_sha256": "6d2f0bfe038a346c4c90b7bfd40c0a9ed44e3a1f79326d4afc9c2b3409a1dbee"
+    },
+    {
+      "name": "H-03 Chromium Firefox and WebKit execute scoped UI and API checks",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-003-01-2.txt",
+      "log_sha256": "524dfa546fe0f15bcb7ad808a5695a87b6e1d12218a9e632b6ecbe13e3391a9d"
+    }
+  ]
+}

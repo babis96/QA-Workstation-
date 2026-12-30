@@ -1,0 +1,44 @@
+{
+  "task_id": "FIX-003-08",
+  "source_commit": "be97a747e21d8a02a612aa296b2428a4bc669d34",
+  "artifacts": [
+    {
+      "path": "lib/phase-eh-service.mjs",
+      "sha256": "6476f1a3e3d2d683bf2c401b779168b8f259828ca0681f11f6c356e44ce8538e"
+    },
+    {
+      "path": "tests/fixture-authorization.test.mjs",
+      "sha256": "a110dcfe6b2b6d17390119f70aad8c52910c9f7095ce2cdde108fd0031caf313"
+    },
+    {
+      "path": "scripts/phase-eh-fixture.mjs",
+      "sha256": "78e262f06b527b88fca032b8126061890696857f4b1fc66eed11495ba9d38ec8"
+    },
+    {
+      "path": "tests/helpers/intake-bound-flow.mjs",
+      "sha256": "e82c1088e3fdb4dc3441d4539fed721247cbcc1c51d4bf00eb2966eea0fb5717"
+    },
+    {
+      "path": "tests/phase-eh-browser.test.mjs",
+      "sha256": "072bfcdba90bcfd0ba1d97ca70603c9ba3eeb4e4b01a51c71adf5a4089be7e1c"
+    }
+  ],
+  "runs": [
+    {
+      "name": "fixture_review_blocks_open_exceptions_and_direct_execution",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-003-08-1.txt",
+      "log_sha256": "9c78cbcec6813ece493326b00d6ed7b5c94c014c09c0642696fa1997f4c70ae7"
+    },
+    {
+      "name": "H-03 Chromium Firefox and WebKit execute scoped UI and API checks",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-003-08-2.txt",
+      "log_sha256": "86423ae312952fb173e5584b1a669b46c46ce800d75e0d5d76dddf9134bd91b1"
+    }
+  ]
+}

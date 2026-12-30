@@ -1,0 +1,24 @@
+{
+  "task_id": "FIX-005-02",
+  "source_commit": "be97a747e21d8a02a612aa296b2428a4bc669d34",
+  "artifacts": [
+    {
+      "path": "lib/qbe-execution-gateway.mjs",
+      "sha256": "765b3714d438b2afe3a19896f1433e5e852091801b0b02fa446b3ec34dabe306"
+    },
+    {
+      "path": "lib/fixture-resource-grants.mjs",
+      "sha256": "34255b34277ba5e949a46696ac75cae9362c9eb205906346063d18e93f8ebe42"
+    }
+  ],
+  "runs": [
+    {
+      "name": "environment_boundary",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-005-02-1.txt",
+      "log_sha256": "4179c982b01a1db438bcd38eadc1a0b83af7757dfbd25f1e12b4d59ece6f9674"
+    }
+  ]
+}

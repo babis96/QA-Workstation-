@@ -1,0 +1,24 @@
+{
+  "task_id": "FIX-002-04",
+  "source_commit": "be97a747e21d8a02a612aa296b2428a4bc669d34",
+  "artifacts": [
+    {
+      "path": "tests/privacy-boundary.test.mjs",
+      "sha256": "fc143331eeb88420d5ed0b0f21b7dfd6758f66ca3ba0d99bdeae20a8e2a54296"
+    },
+    {
+      "path": "lib/phase-privacy.mjs",
+      "sha256": "60efd6f774f3f25f701f8ee1434f1338ce7fc7a31f45ec9548082248e60757ce"
+    }
+  ],
+  "runs": [
+    {
+      "name": "t119_nested_headers_and_urls",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-002-04-1.txt",
+      "log_sha256": "8f0f771e32d091635fc397dc77921a57b697103a760b968ae04e9cfa5660de89"
+    }
+  ]
+}

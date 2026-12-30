@@ -1,0 +1,76 @@
+{
+  "task_id": "FIX-007-29",
+  "source_commit": "be97a747e21d8a02a612aa296b2428a4bc669d34",
+  "artifacts": [
+    {
+      "path": "lib/phase-eh-service.mjs",
+      "sha256": "6476f1a3e3d2d683bf2c401b779168b8f259828ca0681f11f6c356e44ce8538e"
+    },
+    {
+      "path": "lib/qbe-live-progress.cjs",
+      "sha256": "1ef46d35a3c78ca23f1fdc66538ebf0486d4ed49f454287da226bd90ef2b54ad"
+    },
+    {
+      "path": "lib/fixture-live-server.mjs",
+      "sha256": "3a7afe98066f15775f573d718eb84542677f60f9f7de6c49b11e8e812b33afa3"
+    },
+    {
+      "path": "scripts/phase-eh-live.mjs",
+      "sha256": "ad2bfb156bd1a536e73ba44183ab674a8efe965541a8736fcfa08a14759a5920"
+    },
+    {
+      "path": "ui/fixture-live.html",
+      "sha256": "bd0acf12e470ba96042b264bf66d48ad6e9a3e6d2ae52f416b8022faf7d67b91"
+    },
+    {
+      "path": "ui/fixture-live.js",
+      "sha256": "97c4095fc9b205a91a0d6901aba95465d7f57c5c3fa8791dc45b2a5c93d679cf"
+    },
+    {
+      "path": "tests/fixture-live-progress.test.mjs",
+      "sha256": "a4eb740dbd89031df3813649270bb527ed024c045ea2887749becf83e713bee8"
+    },
+    {
+      "path": "lib/fixture-live-restart.mjs",
+      "sha256": "c77ef1a4b927841cecc1279d29150e3e7a22e55dd6c4db4ee29623e52479072c"
+    },
+    {
+      "path": "tests/helpers/fixture-live-restart-check.mjs",
+      "sha256": "e1c4812e60ca0b5ddc3dafa87a3ba36261b5dccb2d0ae087468521bfff0c20ff"
+    }
+  ],
+  "runs": [
+    {
+      "name": "live progress persists and stop revokes only the scoped execution",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-007-29-1.txt",
+      "log_sha256": "e5dc9c0b09138975e3e7c3acbb5694182100714dfd5b7ff523630ea943fa86ba"
+    },
+    {
+      "name": "actual fixture execution reports successful and unavailable browser steps",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-007-29-2.txt",
+      "log_sha256": "9e2e910804c61d1fead391138cd698de974d97d7286dc07f86b64cb41bf73c6d"
+    },
+    {
+      "name": "live CLI run and watch restore the same persisted progress without new traffic",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-007-29-3.txt",
+      "log_sha256": "29a9f8b7010199b1bd2ad23612b844e62273edbab3c642854d69d680ea32530c"
+    },
+    {
+      "name": "a confirmed product failure is recorded in live progress",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-007-29-4.txt",
+      "log_sha256": "555a70a51fcfab2ac072ae5a0210b2ead66a74e1dac7604b1133dae382abad53"
+    }
+  ]
+}

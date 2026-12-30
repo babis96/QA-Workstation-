@@ -1,0 +1,41 @@
+Evidence source: scoped and mandatory CI checks, local fixtures only.
+https://github.com/babis96/QA-Workstation-/actions/runs/52679596358
+Source commit: be97a747e21d8a02a612aa296b2428a4bc669d34
+Scoped receipt: .backlog/evidence/logs/SCOPED-be97-52679596358.json
+Scoped receipt SHA256: e498ded2832cfff078bee2b9a073e6a80793b0ef09454c3e4bdf1c0cff4e29fe
+Review check: actual fixture execution reports successful and unavailable browser steps
+Scope: The local live screen records progress, blockers and confirmed failures, rejects stale polling after stop or recovery, and supports a separately approved restart. The CLI and screen share the persisted snapshot. Uncertain actions are never resumed in place.
+Verified CI test bindings:
+[
+  {
+    "path": "tests/fixture-live-progress.test.mjs",
+    "name": "a confirmed product failure is recorded in live progress",
+    "verification": "scoped"
+  },
+  {
+    "path": "tests/fixture-live-progress.test.mjs",
+    "name": "actual fixture execution reports successful and unavailable browser steps",
+    "verification": "scoped"
+  },
+  {
+    "path": "tests/fixture-live-progress.test.mjs",
+    "name": "live CLI run and watch restore the same persisted progress without new traffic",
+    "verification": "scoped"
+  },
+  {
+    "path": "tests/fixture-live-progress.test.mjs",
+    "name": "live progress persists and stop revokes only the scoped execution",
+    "verification": "scoped"
+  },
+  {
+    "path": "tests/qbe-live-screen.test.cjs",
+    "name": "late polling cannot overwrite a newer stop result",
+    "verification": "scoped"
+  },
+  {
+    "path": "tests/qbe-live-screen.test.cjs",
+    "name": "live screen separates failures and skipped steps and clears stale data",
+    "verification": "scoped"
+  }
+]
+2026-12-30T04:57:18.3624657Z INDEPENDENT_CI_PASS {"commit": "be97a747e21d8a02a612aa296b2428a4bc669d34", "executedBindings": {"bindings": 77, "requirements": 74, "scope": "local test evidence only"}, "independentReceipt": "a58cbb106dd4a9047ce58b0a6b78e44bd58536143ef279df421261e6495f9312", "manifest": "5a447511f3de0fb1a427eda8fc7d940769c6bd6e2c66ffd40674e50404538584", "namedTests": 126, "orders": 20, "parent": "db27e4eb43ee460bae108bee1021897325014487", "primaryReceipt": "ec0eeea46f52707d81dbe6d53c5715297aff57520c122717f3806b0900db8b2b", "source": "77d25b63a846b1c1ec4d850489d01b58cbb1f1f5092a860489f98ae2cb09ac42", "suites": 42, "tree": "e51c8d65dfca33768029a21f3c8e9433d0f09c1f"}
