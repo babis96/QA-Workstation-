@@ -6,8 +6,8 @@
   "level": 2,
   "title": "Review FIX-004 contracts",
   "outcome": "Independently review the contracts and requirement crosswalk for FIX-004.",
-  "status": "awaiting_verification",
-  "revision": 6,
+  "status": "done",
+  "revision": 7,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -69,7 +69,42 @@
   ],
   "worker": "codex",
   "lease": null,
-  "result": null,
+  "result": {
+    "at": 1798602455,
+    "verifier": "anastasis-reviewer",
+    "mode": "independent",
+    "task_hash": "2626a5d83fae84e9e069c8d88d490deb8ca56f678070f23f730ded987d87727c",
+    "checks": [
+      {
+        "id": "AC1",
+        "pass": true,
+        "detail": "ok",
+        "sha256": "d1280fde0ccd2a1f530ca8e3a324058990b582ac33388bc2ee728ee5a9df3a4f"
+      }
+    ],
+    "prerequisites": [],
+    "receipt": {
+      "payload": {
+        "project": "QA",
+        "task_id": "QA-0204",
+        "revision": 6,
+        "task_hash": "2626a5d83fae84e9e069c8d88d490deb8ca56f678070f23f730ded987d87727c",
+        "prerequisites": [],
+        "checks": [
+          {
+            "id": "AC1",
+            "pass": true,
+            "detail": "ok",
+            "sha256": "d1280fde0ccd2a1f530ca8e3a324058990b582ac33388bc2ee728ee5a9df3a4f"
+          }
+        ],
+        "verifier": "anastasis-reviewer",
+        "role": "human",
+        "at": 1798602409
+      },
+      "signature": "a375d8011da1868ab0c5f56ed25388cc50f84ae5f46ce7bca466a8546b2232afc67d8c0654ee532f9f3240777fe2d65e3392d814eb3fbe21318f94a6bc7acb0d"
+    }
+  },
   "events": [
     {
       "at": 1798271697,
@@ -106,6 +141,12 @@
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798602455,
+      "actor": "anastasis-reviewer",
+      "action": "finish",
+      "detail": "Verification passed"
     }
   ],
   "provenance": null
