@@ -73,6 +73,12 @@ class BatchReviewTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             batch.inside(self.root, "../reviewer.key")
 
+    def test_product_selection_excludes_protocol_and_test_tasks(self):
+        for ident in ["FIX-001-01", "QBE-001", "APQA-001", "ECJA-021"]:
+            self.assertTrue(batch.product_id(ident))
+        for ident in ["QA-98001", "QA-0201", "../FIX-001-01"]:
+            self.assertFalse(batch.product_id(ident))
+
     def test_noninteractive_cannot_sign(self):
         with patch.object(batch.sys.stdin, "isatty", return_value=False), \
              patch.object(batch, "call") as sign:

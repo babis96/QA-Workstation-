@@ -42,9 +42,13 @@ def call(root, trust, *args):
     return json.loads(p.stdout)
 
 
+def product_id(ident):
+    return bool(re.fullmatch(r"(?:FIX-\d{3}-\d{2}|(?:QBE|APQA|UEA|RIE|ECJA)-\d{3})", ident))
+
+
 def read_task(root, ident):
-    if not re.fullmatch(r"[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+", ident):
-        raise ValueError("Invalid task ID")
+    if not product_id(ident):
+        raise ValueError("Not a product checkpoint or requirement ID")
     return json.loads(inside(root, ".backlog/tasks/" + ident + ".json").read_text())
 
 
@@ -99,7 +103,7 @@ def main(argv=None):
     parser.add_argument("--output", type=Path, default=Path.home() / "qa-review-bundle.json")
     select = parser.add_mutually_exclusive_group(required=True)
     select.add_argument("--task", action="append", help="Task ID; repeat to select more")
-    select.add_argument("--all-pending", action="store_true", help="Select all externally verified pending tasks")
+    select.add_argument("--all-pending", action="store_true", help="Select all pending product checkpoints and requirements")
     args = parser.parse_args(argv)
     if not sys.stdin.isatty():
         raise ValueError("An interactive reviewer terminal is required")
@@ -118,7 +122,8 @@ def main(argv=None):
         ids = []
         for path in sorted((root / ".backlog/tasks").glob("*.json")):
             t = json.loads(path.read_text(encoding="utf-8"))
-            if t["status"] == "awaiting_verification" and t["verification"] != "self":
+            if (product_id(t["id"]) and t["status"] == "awaiting_verification"
+                    and t["verification"] != "self"):
                 ids.append(t["id"])
     else:
         ids = args.task
