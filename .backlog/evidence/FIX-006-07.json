@@ -1,0 +1,36 @@
+{
+  "task_id": "FIX-006-07",
+  "source_commit": "be97a747e21d8a02a612aa296b2428a4bc669d34",
+  "artifacts": [
+    {
+      "path": "dashboard/premium-report.mjs",
+      "sha256": "7fdcee55511716c3c20105c5cf39d44c47a87117ca473bdaf785b7c6224a466e"
+    },
+    {
+      "path": "tests/phase-eh-browser.test.mjs",
+      "sha256": "072bfcdba90bcfd0ba1d97ca70603c9ba3eeb4e4b01a51c71adf5a4089be7e1c"
+    },
+    {
+      "path": "tests/premium-financial-report.test.mjs",
+      "sha256": "35442d9ccfbc71f458f1f3190e350e0ff55792d06b72d5374f74d80e5a701ec4"
+    }
+  ],
+  "runs": [
+    {
+      "name": "E-07 actual EL and EN PDFs pass physical page, font and raster checks",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-006-07-1.txt",
+      "log_sha256": "e77d6b215f81b104680720d17b3d2f4152c54506a802b68cd4e2c94e03f9a047"
+    },
+    {
+      "name": "report_empty_large_mixed_incomplete_and_money_reconciliation",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-006-07-2.txt",
+      "log_sha256": "c2bf7be66fbadffe1f354b79ebf8f5b223de8b8567257054d071c2a658dbdec1"
+    }
+  ]
+}

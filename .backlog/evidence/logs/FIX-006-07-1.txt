@@ -1,0 +1,26 @@
+Evidence source: independently verified local fixture CI.
+https://github.com/babis96/QA-Workstation-/actions/runs/52679596358
+Pinned source commit: be97a747e21d8a02a612aa296b2428a4bc669d34
+Review check: E-07 actual EL and EN PDFs pass physical page, font and raster checks
+Verified mandatory suites and required names:
+{
+  "tests/premium-financial-report.test.mjs": [
+    "minor units use observed currency precision without guessing missing currency",
+    "fixture observations retain separate expected and observed monetary contexts",
+    "bilingual printed reports preserve monetary units and the matching evidence image",
+    "bilingual report variants retain evidence and monetary states in physical PDFs"
+  ],
+  "tests/phase-eh-browser.test.mjs": [
+    "F-08 ten controlled storefronts are discovered without per-shop code changes",
+    "H-03 Chromium Firefox and WebKit execute scoped UI and API checks",
+    "H-04 dashboard reports measured progress and browser attribution",
+    "H-05 bilingual PDF and screenshot package is staged privately",
+    "H-06 publication requires approval bound to the exact package",
+    "H-07 private delivery publishes atomically and completes 20 synthetic orders",
+    "H-08 one scoped retest checks fixes after approved delivery",
+    "E-07 actual EL and EN PDFs pass physical page, font and raster checks"
+  ]
+}
+2026-12-30T04:57:11.6745492Z INDEPENDENT_SUITE tests/premium-financial-report.test.mjs 4
+2026-12-30T04:56:06.3962080Z INDEPENDENT_SUITE tests/phase-eh-browser.test.mjs 8
+2026-12-30T04:57:18.3624657Z INDEPENDENT_CI_PASS {"commit": "be97a747e21d8a02a612aa296b2428a4bc669d34", "executedBindings": {"bindings": 77, "requirements": 74, "scope": "local test evidence only"}, "independentReceipt": "a58cbb106dd4a9047ce58b0a6b78e44bd58536143ef279df421261e6495f9312", "manifest": "5a447511f3de0fb1a427eda8fc7d940769c6bd6e2c66ffd40674e50404538584", "namedTests": 126, "orders": 20, "parent": "db27e4eb43ee460bae108bee1021897325014487", "primaryReceipt": "ec0eeea46f52707d81dbe6d53c5715297aff57520c122717f3806b0900db8b2b", "source": "77d25b63a846b1c1ec4d850489d01b58cbb1f1f5092a860489f98ae2cb09ac42", "suites": 42, "tree": "e51c8d65dfca33768029a21f3c8e9433d0f09c1f"}

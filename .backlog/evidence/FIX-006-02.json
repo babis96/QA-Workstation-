@@ -1,0 +1,84 @@
+{
+  "task_id": "FIX-006-02",
+  "source_commit": "be97a747e21d8a02a612aa296b2428a4bc669d34",
+  "artifacts": [
+    {
+      "path": "lib/phase-eh-service.mjs",
+      "sha256": "6476f1a3e3d2d683bf2c401b779168b8f259828ca0681f11f6c356e44ce8538e"
+    },
+    {
+      "path": "dashboard/report-contract.mjs",
+      "sha256": "3ce2ac7fb407a3c6443061f9bf6264d4662dece927771034b51aac4eac3e2012"
+    },
+    {
+      "path": "lib/qbe-evidence-provenance.cjs",
+      "sha256": "c2c980e292b459f194a94a8d33cd4e8f4a082c7c87c6d4681658b64ea46632e2"
+    },
+    {
+      "path": "tests/fixture-audit-integrity.test.mjs",
+      "sha256": "33e93cba050ebc61e580e711a438eb088da7d2ef678fda0d5b55ff919ad71112"
+    },
+    {
+      "path": "tests/qbe-evidence-provenance.test.cjs",
+      "sha256": "9afbd9bc5857fbde0cccc27b8530e687243461509d302a4d2ddf979306595d94"
+    },
+    {
+      "path": "lib/qa-result-model.cjs",
+      "sha256": "4f1a843b6ef2b6391cd61699714750d83cd30a37059aca2e5b31444225f57e40"
+    },
+    {
+      "path": "lib/fixture-result-model.cjs",
+      "sha256": "d1d21f5bcc2d65f8539868578ea3d2c73d43b82da45789fa4ec01fc48a737079"
+    },
+    {
+      "path": "dashboard/premium-report.mjs",
+      "sha256": "7fdcee55511716c3c20105c5cf39d44c47a87117ca473bdaf785b7c6224a466e"
+    },
+    {
+      "path": "tests/result-model-rendering.test.mjs",
+      "sha256": "3d5a5377276cdee50ac0c250d9f46fa9a5a9071cb0e3200f47e3a01c31753d30"
+    }
+  ],
+  "runs": [
+    {
+      "name": "report_counts_reject_missing_duplicate_rows",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-006-02-1.txt",
+      "log_sha256": "3549803f366bf4f20ce0fd2e9c8739c5415d3d746475f39b8a18e4827d5b209c"
+    },
+    {
+      "name": "actual partial fixture audits reject changed observations and capture bytes",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-006-02-2.txt",
+      "log_sha256": "9b8c5937b316c6506bd967e9be34479a3013fa8369fa2a2fcb8a2faf48af24a0"
+    },
+    {
+      "name": "receipt scope identity fingerprint and capture metadata changes fail closed",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-006-02-3.txt",
+      "log_sha256": "a940f7a407524c13f775568d1eaa2da95026de899a85c8c7ed9a78a97dd9e4c5"
+    },
+    {
+      "name": "legacy dashboard and bilingual PDF retain the same result model and manual scope",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-006-02-4.txt",
+      "log_sha256": "14158c39779900c1a56da0360961cb2d88908c74a6218aa45918530da1cba805"
+    },
+    {
+      "name": "legacy view rejects altered retry summaries and preserves expected failures",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/FIX-006-02-5.txt",
+      "log_sha256": "3a23c48459b4a3533d78b73f065410795410d9133cf0ff6862f103fa7dfb2ad5"
+    }
+  ]
+}
