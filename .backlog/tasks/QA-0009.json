@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0009",
+  "project": "QA",
+  "parent_id": "QA-0000",
+  "level": 1,
+  "title": "Operator dashboard development",
+  "outcome": "Deliver an integrated local operator dashboard.",
+  "status": "open",
+  "revision": 1,
+  "priority": 4,
+  "required": false,
+  "required_capability": 3,
+  "risk": "low",
+  "verification": "self",
+  "depends_on": [],
+  "instructions": [
+    "Coordinate the dashboard implementation and independent review."
+  ],
+  "scope": {
+    "include": [
+      "Local operator dashboard"
+    ],
+    "exclude": [
+      "Live customer execution, paid services and publication."
+    ]
+  },
+  "inputs": [],
+  "outputs": [],
+  "permissions": [
+    "read"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Required dashboard work has independent verification.",
+      "check": {
+        "kind": "children_done"
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798599933,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    }
+  ],
+  "provenance": null
+}

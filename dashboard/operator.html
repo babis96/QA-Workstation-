@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QA Workstation | Operator dashboard</title>
+<link rel="stylesheet" href="/operator.css">
+<script type="module" src="/operator.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="mark" aria-hidden="true">Q</span><div><strong>QA Workstation</strong><small data-i18n="Operator console">Operator console</small></div></div>
+    <div class="nav-label" data-i18n="Workspace">WORKSPACE</div>
+    <nav id="navigation" aria-label="Workspace">
+      <button data-page="overview" aria-current="page"><span class="nav-icon">◫</span> Overview</button>
+      <button data-page="clients"><span class="nav-icon">▦</span> Clients</button>
+      <button data-page="runs"><span class="nav-icon">▷</span> Runs</button>
+      <button data-page="findings"><span class="nav-icon">⚑</span> Findings</button>
+      <button data-page="reports"><span class="nav-icon">▤</span> Reports</button>
+    </nav>
+    <div class="side-bottom"><a href="/advanced">Advanced workspace ↗</a><p>Local operator access</p></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><div><span class="eyebrow" data-i18n="QA OPERATIONS">QA OPERATIONS</span><strong id="page-title">Overview</strong></div>
+      <div class="top-actions"><span id="connection" class="pill neutral" role="status">Connecting</span><button id="language" class="secondary" aria-label="Change language">EN</button><button id="refresh" class="secondary">Refresh</button></div></header>
+    <main id="content" tabindex="-1">
+      <div id="notice" role="status" aria-live="polite"></div>
+      <div id="view"></div>
+    </main>
+    <footer><span>QA Workstation · <a href="/advanced" data-i18n="Advanced workspace">Advanced workspace</a></span><span id="updated">No refresh yet</span></footer>
+  </div>
+</div>
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <form id="dialog-form">
+    <div class="dialog-head"><h2 id="dialog-title"></h2><button type="button" id="dialog-close" class="secondary" aria-label="Close dialog">×</button></div>
+    <div id="dialog-body"></div><p id="dialog-error" role="alert"></p>
+    <div class="dialog-actions"><button type="button" id="dialog-cancel" class="secondary">Cancel</button><button type="submit" id="dialog-submit">Save</button></div>
+  </form>
+</dialog>
+</body>
+</html>

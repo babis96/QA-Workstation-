@@ -38,7 +38,8 @@ test('clipboard accepts only projected statuses and bounded retest commands',()=
 test('dashboard routes and clipboard use the reviewed boundaries',()=>{
  const server=fs.readFileSync(new URL('../dashboard/server.mjs',import.meta.url),'utf8');
  const html=fs.readFileSync(new URL('../dashboard/index.html',import.meta.url),'utf8');
- assert.equal((server.match(/return streamPrivateCommandStatus\(/g)||[]).length,3);
+ assert.equal((server.match(/USE_OPERATOR_JOB_ENDPOINT/g)||[]).length,3);
+ assert.match(server,/createOperatorJobs/);
  assert.doesNotMatch(server,/runCommandStream|child\.stdout\.on\('data'/);
  assert.match(html,/projectClipboardText\(t,l\)/);
  assert.match(server,/\/modules\/dashboard-clipboard\.mjs/);

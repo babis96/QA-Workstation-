@@ -1,0 +1,71 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {chromium} from 'playwright';
+import {createDashboardDraft} from '../lib/dashboard-client-records.mjs';
+
+test('operator console manages private drafts, plans, findings and reports in Chromium',{timeout:60000},async t=>{
+ const root=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'qa-console-browser-'));
+ const eng=path.join(root,'private');fs.mkdirSync(eng,{mode:0o700});
+ const cfg=createDashboardDraft(eng,{slug:'alpha',name:'Alpha Shop',baseUrl:'http://127.0.0.1/'});
+ const reports=path.join(eng,'alpha','reports');fs.mkdirSync(reports,{mode:0o700});
+ const save=(name,value)=>fs.writeFileSync(path.join(reports,name),JSON.stringify(value),{mode:0o600});
+ save('audit-state.json',{version:1,status:'COMPLETE',runId:'synthetic-run'});
+ save('client-summary.json',{slug:'alpha',client:cfg.name,baseUrl:cfg.baseUrl,runId:'synthetic-run',
+  timestamp:new Date().toISOString(),hasApprovedPlan:true,plannedTotal:2,requiredIds:['A','B'],
+  rows:[{id:'A',status:'PASS',level:'HEALTHY'},{id:'B',status:'FAIL',level:'BLOCKER',details:'Synthetic issue'}]});
+ const previous=process.env.QA_ENG_DIR;process.env.QA_ENG_DIR=eng;
+ let server,browser;
+ t.after(async()=>{
+  await browser?.close();
+  if(server?.listening){server.closeAllConnections();await new Promise(r=>server.close(r));}
+  if(previous===undefined)delete process.env.QA_ENG_DIR;else process.env.QA_ENG_DIR=previous;
+  fs.rmSync(root,{recursive:true,force:true});
+ });
+ ({server}=await import('../dashboard/server.mjs'));
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ browser=await chromium.launch({...(process.env.QA_DASH_TEST_CHROMIUM?{executablePath:process.env.QA_DASH_TEST_CHROMIUM}:{}),args:['--no-sandbox']});
+ const page=await browser.newPage({viewport:{width:1440,height:900}});
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('http://127.0.0.1:'+server.address().port);
+ await page.getByRole('button',{name:'EN',exact:true}).click();
+ await page.getByRole('heading',{name:'Operations overview'}).waitFor();
+ await page.getByText('Alpha Shop',{exact:true}).waitFor();
+ await page.getByRole('button',{name:'Findings',exact:true}).click();
+ await page.getByText('Synthetic issue').waitFor();
+ await page.getByRole('button',{name:'Reports',exact:true}).click();
+ await page.getByRole('heading',{name:'Report library'}).waitFor();
+ assert.equal(await page.getByRole('button',{name:'Export HTML'}).count(),1);
+ await page.getByRole('button',{name:'Clients',exact:true}).click();
+ await page.getByRole('button',{name:'Alpha Shop'}).click();
+ assert.equal(await page.getByRole('button',{name:'Run audit'}).isDisabled(),true);
+ await page.getByRole('button',{name:'Test plan',exact:true}).click();
+ await page.getByRole('button',{name:'Edit plan'}).click();
+ await page.getByRole('button',{name:'Add check'}).click();
+ await page.getByLabel('Check ID').fill('CHECK-001');
+ await page.getByLabel('Title',{exact:true}).fill('Review cart');
+ await page.getByRole('button',{name:'Save plan'}).click();
+ await page.getByRole('dialog').waitFor({state:'hidden'});
+ await page.getByRole('button',{name:'Manual QA',exact:true}).click();
+ await page.getByRole('button',{name:'Record manual QA'}).click();
+ await page.getByLabel('Check ID').fill('CHECK-001');
+ await page.getByLabel('Note').fill('Synthetic observation');
+ await page.getByRole('button',{name:'Record result'}).click();
+ await page.getByRole('dialog').waitFor({state:'hidden'});
+ await page.getByRole('button',{name:'History',exact:true}).click();
+ await page.getByText('Synthetic observation').waitFor();
+ await page.getByRole('button',{name:'Back to clients'}).click();
+ await page.getByRole('button',{name:'New client'}).click();
+ await page.getByLabel('Client name').fill('Beta Shop');
+ await page.getByLabel('Client slug').fill('beta');
+ await page.getByLabel('Target URL').fill('https://beta.example.invalid');
+ await page.getByRole('button',{name:'Create draft'}).click();
+ await page.getByRole('heading',{name:'Beta Shop'}).waitFor();
+ await page.getByRole('button',{name:'Runs',exact:true}).click();
+ await page.getByText('No runs recorded.').waitFor();
+ await page.setViewportSize({width:390,height:844});
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);
+ assert.deepEqual(errors,[]);
+});

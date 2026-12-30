@@ -13,14 +13,14 @@ import crypto from 'node:crypto';
 import { recordManualQa,manualQaRequestStatus,MANUAL_QA_BODY_LIMIT } from '../scripts/record-manual-qa.mjs';
 import { loadTestPlans } from '../scripts/test-plans.mjs';
 import { buildPortalView } from '../scripts/build-portal-view.mjs';
-import { listScheduledClients } from '../scripts/run-scheduler.mjs';
+import { listScheduledClients,planScheduledRuns } from '../scripts/run-scheduler.mjs';
 import { validSlug } from './report-contract.mjs';
 import { loadReport, renderPrivateReport } from './report-view.mjs';
 import { execFileSync } from 'node:child_process';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
-import {streamPrivateCommandStatus} from '../lib/dashboard-command-stream.mjs';
+import {createOperatorJobs} from '../lib/dashboard-operator-jobs.mjs';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -28,6 +28,7 @@ const repoRoot = path.resolve(__dirname, '..');
 const root = path.resolve(__dirname, '..');
 const engDir = process.env.QA_ENG_DIR || path.join(root, 'engagements');
 const PORT = Number(process.env.QA_DASH_PORT || 4173);
+const operatorJobs=createOperatorJobs({engDir:process.env.QA_ENG_DIR,repoRoot});
 
 function json(res, code, data) {
   res.writeHead(code, { 'content-type': 'application/json; charset=utf-8' });
@@ -54,6 +55,7 @@ function listClients() {
         blockers:rows.filter(c=>c.severity==='BLOCKER'||c.status==='FAIL').length,
         conditions:rows.filter(c=>c.severity==='CONDITION'||c.status==='WARN').length,
         timestamp:report?.contract.measuredAt, rows,
+        canExecute:cfg.executionAuthorized===true&&cfg.hasApprovedPlan===true&&/^(?:https?:\/\/)(?:127\.0\.0\.1|\[::1\])(?::\d+)?(?:\/|$)/i.test(cfg.baseUrl||''),
         hasBaseline:!!report?.image,
         baselineUrl:report?.image ? '/api/clients/'+slug+'/baseline' : null
       };
@@ -64,11 +66,12 @@ const server = http.createServer((req, res) => {
   res.setHeader('Cache-Control','no-store');
   const url = new URL(req.url || '/', 'http://127.0.0.1');
   if(url.pathname.startsWith('/api/')||url.pathname==='/report'){
-    const action=/^\/api\/(?:run\/(?:verify|audit\/|baseline\/)|hygiene\/)/.test(url.pathname);
+    const action=/^\/api\/(?:run\/(?:verify|audit\/|baseline\/)|hygiene\/)/.test(url.pathname)||
+      (url.pathname.startsWith('/api/operator/jobs')&&req.method!=='GET');
     if(!dashboardAccess(req,{action}))return json(res,403,{error:'LOCAL_SAME_ORIGIN_REQUIRED'});
   }
   // Client routes never fall back to a repository directory or shared storage.
-  const clientRoute=url.pathname==='/report' ||
+  const clientRoute=url.pathname==='/report' || url.pathname.startsWith('/api/operator/jobs') ||
     /^\/api\/(?:clients(?:\/|$)|history\/|hygiene\/|portal\/|scheduler\/|run\/(?:audit\/|baseline\/|intake))/.test(url.pathname);
   if(clientRoute){
     try{
@@ -77,9 +80,43 @@ const server = http.createServer((req, res) => {
     }catch{return json(res,503,{error:'PRIVATE_STORAGE_NOT_CONFIGURED'});}
   }
   if (url.pathname === '/' || url.pathname === '/index.html') {
-    const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
-    res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+    const html = fs.readFileSync(path.join(__dirname, 'operator.html'), 'utf8');
+    res.writeHead(200, { 'content-type': 'text/html; charset=utf-8',
+      'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'" });
     res.end(html);
+    return;
+  }
+  if(req.method==='GET'&&url.pathname==='/advanced'){
+    res.writeHead(200,{'content-type':'text/html; charset=utf-8'});
+    return res.end(fs.readFileSync(path.join(__dirname,'index.html')));
+  }
+  if(req.method==='GET'&&['/operator.mjs','/operator.css'].includes(url.pathname)){
+    res.writeHead(200,{'content-type':url.pathname.endsWith('.mjs')?'text/javascript; charset=utf-8':'text/css; charset=utf-8','X-Content-Type-Options':'nosniff'});
+    return res.end(fs.readFileSync(path.join(__dirname,url.pathname.slice(1))));
+  }
+  if(url.pathname==='/api/operator/jobs'){
+    if(req.method==='GET'){
+      try{return json(res,200,{jobs:operatorJobs.list()});}
+      catch{return json(res,503,{error:'JOB_STORAGE_REVIEW_REQUIRED'});}
+    }
+    if(req.method!=='POST')return json(res,405,{error:'METHOD_NOT_ALLOWED'});
+    readDashboardJson(req,4096).then(input=>{
+      try{return json(res,202,{job:operatorJobs.start(input)});}
+      catch(error){
+        const code=error.message==='JOB_BUSY'?409:error.message==='EXECUTION_APPROVAL_REQUIRED'||error.message==='QBE_EXTERNAL_EXECUTION_BLOCKED'?403:400;
+        return json(res,code,{error:code===409?'JOB_BUSY':code===403?'EXECUTION_APPROVAL_REQUIRED':'JOB_REQUEST_REJECTED'});
+      }
+    }).catch(error=>{if(!res.writableEnded)json(res,error.message==='BODY_TOO_LARGE'?413:400,{error:'INVALID_JOB_REQUEST'});});
+    return;
+  }
+  const cancelJob=url.pathname.match(/^\/api\/operator\/jobs\/([^/]+)\/cancel$/);
+  if(cancelJob){
+    if(req.method!=='POST')return json(res,405,{error:'METHOD_NOT_ALLOWED'});
+    readDashboardJson(req,4096).then(input=>{
+      if(!input||Object.keys(input).length!==1||input.confirmed!==true)return json(res,400,{error:'CONFIRMATION_REQUIRED'});
+      try{return json(res,202,operatorJobs.cancel(cancelJob[1]));}
+      catch{return json(res,409,{error:'JOB_NOT_ACTIVE'});}
+    }).catch(()=>{if(!res.writableEnded)json(res,400,{error:'INVALID_JOB_REQUEST'});});
     return;
   }
   if (req.method === 'GET' && ['/modules/competitive-exploratory-form.mjs','/modules/competitive-exploratory.mjs','/modules/dashboard-clipboard.mjs'].includes(url.pathname)) {
@@ -343,7 +380,7 @@ const server = http.createServer((req, res) => {
     return res.end(image);
   }
   if (url.pathname === '/api/run/verify') {
-    return streamPrivateCommandStatus(res,process.execPath,[path.join(root,'scripts','run-ops-pipeline.mjs'),'--summary-only'],{cwd:root});
+    return json(res,410,{error:'USE_OPERATOR_JOB_ENDPOINT'});
   }
   const auditMatch = url.pathname.match(/^\/api\/run\/audit\/([^/]+)$/);
   if (auditMatch) {
@@ -351,7 +388,7 @@ const server = http.createServer((req, res) => {
     if (!validSlug(slug)) return json(res,400,{error:'invalid_slug'});
     const cfg = path.join(engDir, slug, 'client-config.json');
     if (!hasClient(slug)) return json(res, 404, { error: 'missing_config' });
-    return streamPrivateCommandStatus(res,process.execPath,[path.join(root,'scripts','run-client-audit.mjs'),cfg],{cwd:root});
+    return json(res,410,{error:'USE_OPERATOR_JOB_ENDPOINT'});
   }
   const baseMatch = url.pathname.match(/^\/api\/run\/baseline\/([^/]+)$/);
   if (baseMatch) {
@@ -359,7 +396,7 @@ const server = http.createServer((req, res) => {
     if (!validSlug(slug)) return json(res,400,{error:'invalid_slug'});
     const cfg = path.join(engDir, slug, 'client-config.json');
     if (!hasClient(slug)) return json(res, 404, { error: 'missing_config' });
-    return streamPrivateCommandStatus(res,process.execPath,[path.join(root,'scripts','init-visual-baseline.mjs'),cfg],{cwd:root});
+    return json(res,410,{error:'USE_OPERATOR_JOB_ENDPOINT'});
   }
   if (url.pathname === '/api/run/intake') {
     if(req.method!=='POST')return json(res,405,{error:'METHOD_NOT_ALLOWED'});
@@ -377,6 +414,11 @@ const server = http.createServer((req, res) => {
     catch{return json(res,400,{error:'PLAN_REVIEW_REQUIRED'});}
   }
   const ptm=url.pathname.match(/^\/api\/clients\/([^/]+)\/portal$/);if(ptm){if(!validSlug(ptm[1]))return json(res,400,{error:'invalid_slug'});const rep=privateReport(ptm[1]);const bugs=(rep?.contract?.checks||[]).filter(c=>c.status==='FAIL'||c.status==='WARN');return json(res,200,buildPortalView(ptm[1],rep?.contract,bugs));}
+  if(url.pathname==='/api/scheduler/plan'){
+    if(req.method!=='GET')return json(res,405,{error:'METHOD_NOT_ALLOWED'});
+    try{return json(res,200,planScheduledRuns(engDir));}
+    catch{return json(res,400,{error:'SCHEDULER_REVIEW_REQUIRED'});}
+  }
   if(url.pathname==='/api/scheduler/clients'){
     if(req.method!=='GET')return json(res,405,{error:'METHOD_NOT_ALLOWED'});
     try{return json(res,200,{clients:listScheduledClients(engDir)});}

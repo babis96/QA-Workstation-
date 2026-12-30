@@ -14,7 +14,10 @@
     "check:fault-injection": "node scripts/check-fault-injection.mjs",
     "trust:snapshot": "node scripts/build-trust-snapshot.mjs",
     "ops:pipeline": "node scripts/run-ops-pipeline.mjs",
-    "check:phase-b-d": "node --test scripts/check-phase-b-d.integration.test.mjs"
+    "check:phase-b-d": "node --test scripts/check-phase-b-d.integration.test.mjs",
+    "dashboard": "node dashboard/server.mjs",
+    "check:dashboard": "node --test tests/dashboard-operator.test.mjs tests/dashboard-operator-ui.test.mjs tests/dashboard-local-boundary.test.mjs tests/dashboard-private-routes.test.mjs tests/dashboard-private-reports.test.mjs tests/dashboard-command-privacy.test.mjs tests/dashboard-retest-proof.test.mjs tests/dashboard-fixture-identities.test.mjs tests/dashboard-report-archive.test.mjs tests/product-dashboard-gates.test.mjs tests/private-dashboard-boundary.test.mjs",
+    "check:dashboard:browser": "node --test tests/dashboard-operator.browser.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0009-01",
+  "project": "QA",
+  "parent_id": "QA-0009",
+  "level": 2,
+  "title": "Implement local operator dashboard",
+  "outcome": "Provide integrated management of clients, runs, findings and reports.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 4,
+  "required": true,
+  "required_capability": 3,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Reuse existing private storage and report contracts.",
+    "Exercise local actions and reject unapproved execution."
+  ],
+  "scope": {
+    "include": [
+      "Local operator dashboard"
+    ],
+    "exclude": [
+      "Live customer execution, paid services and publication."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/README.md",
+      "purpose": "Backlog lifecycle"
+    },
+    {
+      "path": "docs/dashboard-local-boundary.md",
+      "purpose": "Existing local security boundary"
+    }
+  ],
+  "outputs": [
+    "dashboard/operator.html",
+    "dashboard/operator.mjs",
+    "lib/dashboard-operator-jobs.mjs",
+    "tests/dashboard-operator.test.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Operator interface is present.",
+      "check": {
+        "kind": "file_exists",
+        "path": "dashboard/operator.html"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Operator integration tests are present for independent review.",
+      "check": {
+        "kind": "file_exists",
+        "path": "tests/dashboard-operator.test.mjs"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798599933,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798599934,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798600866,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}
