@@ -7,7 +7,7 @@
   "title": "First-client operator runbook and acceptance preflight",
   "outcome": "First-client operator runbook and acceptance preflight with scoped evidence and preserved original requirements.",
   "status": "awaiting_verification",
-  "revision": 6,
+  "revision": 9,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -141,6 +141,24 @@
     },
     {
       "at": 1798711190,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798713980,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Rebind candidate to the changed source and newly executed scoped evidence."
+    },
+    {
+      "at": 1798713980,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798713981,
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"

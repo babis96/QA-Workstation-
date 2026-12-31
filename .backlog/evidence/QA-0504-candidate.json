@@ -2,12 +2,12 @@
   "schema_version": 1,
   "package_id": "QA-0504",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "346d6d5101a25173924fd74de28356d7d360a25e",
+  "source_commit": "f0ee523e71b64d78c0c43df2d1cfe14109504946",
   "engineering_complete": false,
   "artifacts": [
     {
       "path": ".backlog/verification-handoff.json",
-      "sha256": "490f5349c274a4702075289e2791927430029b06033bc2b6151498be219dbb23"
+      "sha256": "dade3dfb7bf79148733f2e8a1ba69709348084fc9d49db6287bab350015fae2f"
     },
     {
       "path": "docs/independent-ci.md",
@@ -126,7 +126,7 @@
         "OIDC rejects insecure endpoints by default and failed exchanges",
         "OIDC times out and releases its loopback listener without a response"
       ],
-      "log_path": ".backlog/evidence/logs/QA-0504-346d6d-r0.log",
+      "log_path": ".backlog/evidence/logs/QA-0504-f0ee52-r0.log",
       "log_sha256": "d0e60eb56ef3daf3fe371ad760536dd1be6c0dffcd51e5fdb7f87c416d6a0316"
     },
     {
@@ -147,7 +147,7 @@
         "global stop generation cannot revive a recurring run",
         "completion cannot record a pass after a concurrent cancellation or stop"
       ],
-      "log_path": ".backlog/evidence/logs/QA-0504-346d6d-r1.log",
+      "log_path": ".backlog/evidence/logs/QA-0504-f0ee52-r1.log",
       "log_sha256": "d170e27d60a4e1712c1802e71484c1d62c4dfb2d24843302e64c139f3a2f86ce"
     },
     {
@@ -161,7 +161,7 @@
         "test_duplicate_and_unknown_ids_rejected",
         "test_review_never_exposes_lease_tokens_or_signs"
       ],
-      "log_path": ".backlog/evidence/logs/QA-0504-346d6d-r2.log",
+      "log_path": ".backlog/evidence/logs/QA-0504-f0ee52-r2.log",
       "log_sha256": "cb2d019a1a336b22b84ff214f3be06c2c135b6864a08d2ab187f140c74f0e15e"
     },
     {
@@ -176,7 +176,7 @@
         "test_packet_preserves_original_acceptance_and_never_certifies",
         "test_unknown_and_duplicate_ids_rejected"
       ],
-      "log_path": ".backlog/evidence/logs/QA-0504-346d6d-r3.log",
+      "log_path": ".backlog/evidence/logs/QA-0504-f0ee52-r3.log",
       "log_sha256": "d714804dce112aca92249db9e722c46cfbeaf21e66e94ca66778f10ab068fccf"
     },
     {
@@ -199,7 +199,7 @@
         "test_readiness_requires_no_key_or_terminal_and_never_signs",
         "test_readiness_separates_blocked_stale_and_reviewable"
       ],
-      "log_path": ".backlog/evidence/logs/QA-0504-346d6d-r4.log",
+      "log_path": ".backlog/evidence/logs/QA-0504-f0ee52-r4.log",
       "log_sha256": "baa07501265708ad90f8967b9c5c74e6d021eb9b2e0c704181786a272c0dfe40"
     },
     {
@@ -221,7 +221,7 @@
         "test_trust_rejects_worktree_and_unsafe_permissions",
         "test_unsigned_or_skipped_report_never_finishes"
       ],
-      "log_path": ".backlog/evidence/logs/QA-0504-346d6d-r5.log",
+      "log_path": ".backlog/evidence/logs/QA-0504-f0ee52-r5.log",
       "log_sha256": "f810849059d596ded90ef78e49767368ef1331622c6f90a2addfb73f554aa057"
     },
     {
@@ -240,7 +240,7 @@
         "test_valid_but_wrong_source_digest_is_rejected",
         "test_valid_but_wrong_tree_is_rejected"
       ],
-      "log_path": ".backlog/evidence/logs/QA-0504-346d6d-r6.log",
+      "log_path": ".backlog/evidence/logs/QA-0504-f0ee52-r6.log",
       "log_sha256": "b4601f1b41153b2c86cbd958ce1cc590670596bc74de21feb18efa971685140b"
     },
     {
@@ -254,7 +254,7 @@
         "test_real_review_inputs_are_structurally_valid",
         "test_saved_report_matches_current_inputs"
       ],
-      "log_path": ".backlog/evidence/logs/QA-0504-346d6d-r7.log",
+      "log_path": ".backlog/evidence/logs/QA-0504-f0ee52-r7.log",
       "log_sha256": "93afaca75f57f45481429b5b650b7ff60ad9af454ddb846111ed1cdab21da7e1"
     },
     {
@@ -267,7 +267,7 @@
         "test_dispatch_binding",
         "test_verification_required"
       ],
-      "log_path": ".backlog/evidence/logs/QA-0504-346d6d-r8.log",
+      "log_path": ".backlog/evidence/logs/QA-0504-f0ee52-r8.log",
       "log_sha256": "2f70583ee498b8d0d7d8f454be085144814b8aea4fd7b770bed4bfd961a8677b"
     },
     {
@@ -282,7 +282,7 @@
         "test_lease_and_secrets_never_exported",
         "test_stale_and_ineligible_rejected"
       ],
-      "log_path": ".backlog/evidence/logs/QA-0504-346d6d-r9.log",
+      "log_path": ".backlog/evidence/logs/QA-0504-f0ee52-r9.log",
       "log_sha256": "5307dca541aead2a8890c813b1d084971892de71a488901c9e1ef2b86725c4ef"
     }
   ],

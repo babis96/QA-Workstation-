@@ -1,0 +1,6 @@
+✔ resource limits reject invalid budgets and paid calls before launch
+✔ local jobs do not inherit provider credentials
+✔ kernel address space limit rejects an oversized allocation
+✔ CPU and sampled resident memory limits stop the process group
+✔ wall deadline and cancellation terminate running local jobs
+✔ exiting a local job cleans up remaining process group members

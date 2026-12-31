@@ -2,20 +2,20 @@
   "schema_version": 1,
   "package_id": "QA-0505",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "346d6d5101a25173924fd74de28356d7d360a25e",
+  "source_commit": "f0ee523e71b64d78c0c43df2d1cfe14109504946",
   "engineering_complete": false,
   "artifacts": [
     {
       "path": "config/first-client-export-inventory.json",
-      "sha256": "c2f9d196ae1568f7221bd6b1dc836b3527f5ae859894ab0c53ad708e3235c73e"
+      "sha256": "ef0d69df1553d19c2208f943b4db6fd3fc634f0f8ad94e8c2822a2cd1ba6ec85"
     },
     {
       "path": "config/first-client-export-reviews.json",
-      "sha256": "2e27a54f9ec3f3e1fee2da9827c408421572feee49edab3a85eb8bbbbd3358b2"
+      "sha256": "8929838748a125f24a44a9267781ac41d6898d088f3cb91ba1dbf5798644e3af"
     },
     {
       "path": "config/first-client-output-revalidation.json",
-      "sha256": "ca5986f1e7981e5c72f248e17a923d710a448f199f51f654fa62d8f5e34758d5"
+      "sha256": "c3649f8ec720bc654d53233bdf4bcb81d9b16b8d67e7d418e1c45d334dd7045e"
     },
     {
       "path": "dashboard/report-view.mjs",
@@ -115,7 +115,7 @@
     },
     {
       "path": "scripts/qa-hub.mjs",
-      "sha256": "5c56a19a01dfeb674f9aac55ae2819118c086e2af9e183942e8a9f1165d4b57d"
+      "sha256": "b327065bf98566420cbd1f14c9f235b5ca4cabc74e01e3222edf057d96128dc8"
     },
     {
       "path": "scripts/qbe-intake-serve.cjs",
@@ -272,7 +272,7 @@
         "captures bind scope, revision, case, browser, viewport, finding and bytes",
         "tampering with bytes, metadata or signature is rejected"
       ],
-      "log_path": ".backlog/evidence/logs/QA-0505-346d6d-r0.log",
+      "log_path": ".backlog/evidence/logs/QA-0505-f0ee52-r0.log",
       "log_sha256": "65d35256d83e212dfe3e1337ea6b44443429e7fa9407c5808e082606263c0d36"
     },
     {
@@ -290,7 +290,7 @@
         "test_retest_named_writer_is_inventoried",
         "test_unregistered_writer_and_duplicate_rows_are_rejected"
       ],
-      "log_path": ".backlog/evidence/logs/QA-0505-346d6d-r1.log",
+      "log_path": ".backlog/evidence/logs/QA-0505-f0ee52-r1.log",
       "log_sha256": "96895c61b85b81fded7611055c23c3b4d6159a4bd44d56fab70da1be42422c59"
     },
     {
@@ -312,7 +312,7 @@
         "test_missing_duplicate_and_changed_bindings_are_rejected",
         "test_scoped_bindings_and_support_are_counted_separately"
       ],
-      "log_path": ".backlog/evidence/logs/QA-0505-346d6d-r2.log",
+      "log_path": ".backlog/evidence/logs/QA-0505-f0ee52-r2.log",
       "log_sha256": "8f9d37afcc6c2338fa7855812078733c0a2fee74eaf81439ed1a254afcb2f8c6"
     },
     {
@@ -326,7 +326,7 @@
         "test_changed_candidate_set_cannot_hide_a_collision",
         "test_missing_duplicate_and_stale_reviews_are_rejected"
       ],
-      "log_path": ".backlog/evidence/logs/QA-0505-346d6d-r3.log",
+      "log_path": ".backlog/evidence/logs/QA-0505-f0ee52-r3.log",
       "log_sha256": "29b6ba116fe00fd3801523c245d9b688d81d0f2de20d17744b49a007a254e18d"
     },
     {
@@ -340,7 +340,7 @@
         "test_matching_blobs_do_not_claim_unavailable_branch_objects",
         "test_missing_and_duplicate_ids_are_rejected"
       ],
-      "log_path": ".backlog/evidence/logs/QA-0505-346d6d-r4.log",
+      "log_path": ".backlog/evidence/logs/QA-0505-f0ee52-r4.log",
       "log_sha256": "dde37084f2b440be69ba09a592f130ace6bf233e13d0f83134c0c6ebe639069b"
     },
     {
@@ -354,7 +354,7 @@
         "test_duplicates_and_trailing_compressed_data_are_rejected",
         "test_exact_receipt_and_pdf_binding"
       ],
-      "log_path": ".backlog/evidence/logs/QA-0505-346d6d-r5.log",
+      "log_path": ".backlog/evidence/logs/QA-0505-f0ee52-r5.log",
       "log_sha256": "3d433d16e8c9aee1b1c5253eee9863dcf71adc1cd1df405e6eb77af212179c0a"
     },
     {
@@ -370,7 +370,7 @@
         "Aster commands reject public destinations before any browser work",
         "Aster delegated writers remain in the export inventory"
       ],
-      "log_path": ".backlog/evidence/logs/QA-0505-346d6d-r6.log",
+      "log_path": ".backlog/evidence/logs/QA-0505-f0ee52-r6.log",
       "log_sha256": "bf40d6856bdfdbf6ff87074d3658aa66390ad5159b7bd8274033f3d0e8770bcb"
     },
     {
@@ -404,7 +404,7 @@
         "intake session removes only its own unchanged private link",
         "intake session removes its own link after shutdown"
       ],
-      "log_path": ".backlog/evidence/logs/QA-0505-legacy-private-346d6d.log",
+      "log_path": ".backlog/evidence/logs/QA-0505-f0ee52-r7.log",
       "log_sha256": "9774fc77d368bfa4e448da8b343fda867d3039ed46c6f777c3f5dc495a39811e"
     }
   ],

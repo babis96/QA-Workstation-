@@ -2,9 +2,13 @@
   "schema_version": 1,
   "package_id": "QA-0518",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "baeb0cadc4f8082e9d7d8b6325d7bcb54479218a",
+  "source_commit": "f0ee523e71b64d78c0c43df2d1cfe14109504946",
   "engineering_complete": false,
   "artifacts": [
+    {
+      "path": "docs/first-client-operator-gates.md",
+      "sha256": "5532f3c788140e0ddca15e79be77ff5a365d7c2c3125e9f40edd5fd5ef43398c"
+    },
     {
       "path": "fixtures/ecja-blind-benchmark.mjs",
       "sha256": "a928808802f88a81642f97f82fcd276b7353dd896e53048762521a1d11bd3571"
@@ -26,12 +30,20 @@
       "sha256": "298a3296122eedf552f04d577dbae47b0fac1d056e2ba4e590c98bca09cc938c"
     },
     {
+      "path": "lib/local-resource-budget.mjs",
+      "sha256": "0af8c316862f8468862e353831bfabee90dbd057dc819604856347bf7cc5d8d0"
+    },
+    {
       "path": "lib/phase-eh-service.mjs",
       "sha256": "6476f1a3e3d2d683bf2c401b779168b8f259828ca0681f11f6c356e44ce8538e"
     },
     {
       "path": "scripts/ecja-blind-benchmark.mjs",
       "sha256": "e10dc42820ef9f07aee680829f7f0fadb7f109ae7044881da12fedb956f43eb5"
+    },
+    {
+      "path": "scripts/qa-hub.mjs",
+      "sha256": "b327065bf98566420cbd1f14c9f235b5ca4cabc74e01e3222edf057d96128dc8"
     },
     {
       "path": "tests/ecja-blind-benchmark.test.mjs",
@@ -48,6 +60,10 @@
     {
       "path": "tests/fixture-stop-monitor.test.mjs",
       "sha256": "17d3bd26f784dcd3379f78dd2cb5f97ab486588b8280647e870e296dd0accd5d"
+    },
+    {
+      "path": "tests/local-resource-budget.test.mjs",
+      "sha256": "54cd54f30102be225a4416ef2958adfa6d7a7c6cd54a68802ef10f68bd3714f8"
     },
     {
       "path": "tests/product-local-workflows.test.mjs",
@@ -112,10 +128,25 @@
         "queued fixture planning rejects changed bindings",
         "signed offline events advance only reviewed fixture orders once"
       ],
-      "raw_sha256": "7fa7604bcc8b7bc8ec5461bfbff95575abd9458027d1d9b5659599501905d68c",
-      "log_path": ".backlog/evidence/logs/QA-0518-r1.log",
-      "log_sha256": "d95350b909bc14b300ec41d0193cad8a2032fcf40c0d7d634d1af278772724cb",
-      "environment": "Clean detached checkout; diagnostic Chromium 158 where used. No independent certification."
+      "log_path": ".backlog/evidence/logs/QA-0518-f0ee52-r0.log",
+      "log_sha256": "f0a61f6d9b278da39e3d36a33cbdc37d5a6e9c555afb0fe2d78113193dc4e9b3"
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/local-resource-budget.test.mjs",
+      "exit_code": 0,
+      "executed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "resource limits reject invalid budgets and paid calls before launch",
+        "local jobs do not inherit provider credentials",
+        "kernel address space limit rejects an oversized allocation",
+        "CPU and sampled resident memory limits stop the process group",
+        "wall deadline and cancellation terminate running local jobs",
+        "exiting a local job cleans up remaining process group members"
+      ],
+      "log_path": ".backlog/evidence/logs/QA-0518-f0ee52-r1.log",
+      "log_sha256": "cb449ec10f43491e8833902c4d21e88b492a15a448b8686dd88c45121985d829"
     }
   ],
   "coverage": [
@@ -269,9 +300,34 @@
         "AC1",
         "AC2"
       ],
-      "disposition": "UNVERIFIED",
-      "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. The 200-case blind lab and 20 Chromium scenarios are synthetic. Full three-browser private delivery, human approval and independent verification remain required."
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/local-resource-budget.test.mjs",
+          "namedCheck": "resource limits reject invalid budgets and paid calls before launch"
+        },
+        {
+          "path": "tests/local-resource-budget.test.mjs",
+          "namedCheck": "local jobs do not inherit provider credentials"
+        },
+        {
+          "path": "tests/local-resource-budget.test.mjs",
+          "namedCheck": "kernel address space limit rejects an oversized allocation"
+        },
+        {
+          "path": "tests/local-resource-budget.test.mjs",
+          "namedCheck": "CPU and sampled resident memory limits stop the process group"
+        },
+        {
+          "path": "tests/local-resource-budget.test.mjs",
+          "namedCheck": "wall deadline and cancellation terminate running local jobs"
+        },
+        {
+          "path": "tests/local-resource-budget.test.mjs",
+          "namedCheck": "exiting a local job cleans up remaining process group members"
+        }
+      ],
+      "remaining": "Linux per-process kernel CPU and address-space limits, sampled group CPU and resident memory, deadlines, cancellation and credential removal are exercised. Sampling can miss peaks. Independent acceptance and target-host verification remain required."
     }
   ],
   "environment": "Clean detached checkout. All recorded checks are local synthetic observations.",

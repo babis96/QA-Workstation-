@@ -7,7 +7,7 @@
   "title": "Exhaustive traceability and mandatory gates",
   "outcome": "Exhaustive traceability and mandatory gates with scoped evidence and preserved original requirements.",
   "status": "awaiting_verification",
-  "revision": 12,
+  "revision": 15,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -181,6 +181,24 @@
     },
     {
       "at": 1798713137,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798713968,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Rebind candidate to the changed source and newly executed scoped evidence."
+    },
+    {
+      "at": 1798713969,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798713970,
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"

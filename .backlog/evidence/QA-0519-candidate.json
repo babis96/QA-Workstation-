@@ -2,12 +2,12 @@
   "schema_version": 1,
   "package_id": "QA-0519",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "b21a468109a5f5b93605df0486f5a60718e40734",
+  "source_commit": "f0ee523e71b64d78c0c43df2d1cfe14109504946",
   "engineering_complete": false,
   "artifacts": [
     {
       "path": "docs/first-client-operator-gates.md",
-      "sha256": "60e793de7de0f29dae75e8354b15559f8d6b2a42eeaa01b151a9da86db5e3779"
+      "sha256": "5532f3c788140e0ddca15e79be77ff5a365d7c2c3125e9f40edd5fd5ef43398c"
     },
     {
       "path": "lib/first-client-rehearsal.mjs",
@@ -92,10 +92,8 @@
         "runtime audit records lockfile tools and browser presence without claiming launches",
         "runtime audit blocks mismatched versions missing tools browsers and fonts"
       ],
-      "raw_sha256": "628e0805cd22884fa7c7e804c245037c13bb8a08be4d7daf89bb4b95b54b2da2",
-      "log_path": ".backlog/evidence/logs/QA-0519-r3-node.log",
-      "log_sha256": "6a3bbc052e274c0ecd9a175aa0a480ecb768b1d89e1261a23d948961710bfb86",
-      "environment": "Clean detached source checkout. All external proofs and keys are synthetic test fixtures."
+      "log_path": ".backlog/evidence/logs/QA-0519-f0ee52-r0.log",
+      "log_sha256": "e945a960302263535d9b3148ec73d239dad0f1bc967a6c0c298815d4c49da0c8"
     },
     {
       "command": "python3 -m unittest discover -s tests/python -p test_first_client_external_evidence.py -v",
@@ -110,10 +108,8 @@
         "test_signed_private_evidence_and_targets_are_checked",
         "test_trust_role_and_evidence_permissions_are_enforced"
       ],
-      "raw_sha256": "7eae7e65b50ffa2360efb4be4297998c4f8389a95317357c2788eed85cafa7f2",
-      "log_path": ".backlog/evidence/logs/QA-0519-r3-external.log",
-      "log_sha256": "da5fc1c1cdf8ba693914eb6cf122e536c5d14f64707f820f5e339592dbcc4558",
-      "environment": "Clean detached source checkout. All external proofs and keys are synthetic test fixtures."
+      "log_path": ".backlog/evidence/logs/QA-0519-f0ee52-r1.log",
+      "log_sha256": "da5fc1c1cdf8ba693914eb6cf122e536c5d14f64707f820f5e339592dbcc4558"
     },
     {
       "command": "python3 -m unittest discover -s tests/python -p test_first_client_readiness.py -v",
@@ -125,10 +121,8 @@
         "test_candidate_rejects_changed_artifacts_logs_and_unobserved_names",
         "test_gate_order_and_unverified_approvals"
       ],
-      "raw_sha256": "c2ad09f7e65b8d986fa86196ff7525c3388f7f83c3ce2b356d1f0d9a3efb30d7",
-      "log_path": ".backlog/evidence/logs/QA-0519-r3-readiness.log",
-      "log_sha256": "ff9a2bd29a7eecd4814b29c20f4ddef900744d5f579dc2b1efcd455c90858232",
-      "environment": "Clean detached source checkout. All external proofs and keys are synthetic test fixtures."
+      "log_path": ".backlog/evidence/logs/QA-0519-f0ee52-r2.log",
+      "log_sha256": "ff9a2bd29a7eecd4814b29c20f4ddef900744d5f579dc2b1efcd455c90858232"
     }
   ],
   "coverage": [
