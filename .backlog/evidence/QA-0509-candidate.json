@@ -1,0 +1,988 @@
+{
+  "schema_version": 1,
+  "package_id": "QA-0509",
+  "status": "CANDIDATE_EVIDENCE_READY",
+  "source_commit": "29602b76b771526b9a88e1703869b2c4b14119dc",
+  "artifacts": [
+    {
+      "path": "fixtures/discovery-family-corpus.mjs",
+      "sha256": "b2355c691d97eae0112c03a9eaccfdde862a0f84f282301a53580ede41a6f7ae"
+    },
+    {
+      "path": "lib/competitive-adapters.mjs",
+      "sha256": "6f1ef5cad3abe8060156d22821c6d64d8c6ef4743c87b9b0cd2fbe1c442fa641"
+    },
+    {
+      "path": "lib/competitive-exception-desk.mjs",
+      "sha256": "ed0c01a51cd50ef061b33cbee822f34df9fa7bd1d1640804895e1b4255f4b005"
+    },
+    {
+      "path": "lib/competitive-onboarding-discovery.mjs",
+      "sha256": "1323b51252f364eefd9ad63bb93703fac852917585c0b968af4735b222da6fed"
+    },
+    {
+      "path": "lib/competitive-onboarding.mjs",
+      "sha256": "7914aaa4ccaebe1d6059b74ecdcd5b9b96af9beb44f5caf00637155783973480"
+    },
+    {
+      "path": "lib/competitive-selectors.mjs",
+      "sha256": "75d677e9ef2b9407c77a66931e44202e3f7bda208c403d1685013828c4ee4ece"
+    },
+    {
+      "path": "lib/onboarding/permission-guard.mjs",
+      "sha256": "0c806884def4068f8e9b856d92876d41880bf6b8250629312dd88b73119f511d"
+    },
+    {
+      "path": "lib/product-business-rules.mjs",
+      "sha256": "a0a6b31379375ab14b2e798507247ea1983f29b6a655ea6fa9200a3bc7f85a3e"
+    },
+    {
+      "path": "lib/product-discovery-intelligence.mjs",
+      "sha256": "34a21c62449af9a821301818d0ee3d6109779e6a0d23b7b304aa9415f592876d"
+    },
+    {
+      "path": "lib/qbe-adapter-registry.cjs",
+      "sha256": "faa4c1a8f46276751b94d7ff617e522df746259be182d44418cb2c9be57457a8"
+    },
+    {
+      "path": "lib/qbe-discovery-quality.cjs",
+      "sha256": "a1e232ce441c37ad38f56d32deb742f99b2f94f9d6ed3b76de7c85c753d1d12e"
+    },
+    {
+      "path": "lib/qbe-onboarding-discovery.mjs",
+      "sha256": "b436c9968607719d681a2830426c590584d6db6ab30511e41fd2e8363c271d57"
+    },
+    {
+      "path": "scripts/qbe-onboard-fixture.mjs",
+      "sha256": "cae4288d7cd9edfb3a95ffc59cee3a7a1e10bf9790de357c690d159cddfa055f"
+    },
+    {
+      "path": "tests/discovery-family-corpus-browser.test.mjs",
+      "sha256": "83a1fcb6610892711546b16926e699a8a8a998df8babb04cad2e30009e70301e"
+    },
+    {
+      "path": "tests/fixture-activation-concurrency.test.mjs",
+      "sha256": "8a58efa0efff55170487b1cf5634b3bf752d46a47e953709c7ec277828cfc143"
+    },
+    {
+      "path": "tests/fixture-policy-binding.test.mjs",
+      "sha256": "903bf1a7c6ffffe45204792d485551877478f6f6ca14196ab7dc29ddb33368c8"
+    },
+    {
+      "path": "tests/fixture-rule-confirmation.test.mjs",
+      "sha256": "1c86b20daa6d467a4f175622f1f05bb8e7a482693715d77286382dc04a8d2e66"
+    },
+    {
+      "path": "tests/fixture-selector-preflight.test.mjs",
+      "sha256": "dac84543c7360a290a4f448ade971dd623c111be4809a4e2c0aaaa002db6ed62"
+    },
+    {
+      "path": "tests/legacy-onboarding-boundary.test.mjs",
+      "sha256": "6c4c940da18955cb9630e73ba40855fd9a2ef1a63c83f007fab02ff2a134d2ed"
+    },
+    {
+      "path": "tests/qbe-discovery-admission.test.cjs",
+      "sha256": "0f6ffe69e1935bdca442420bc1de072362c85c5d88f94859ecb62210f38f6493"
+    },
+    {
+      "path": "tests/qbe-discovery-quality.test.cjs",
+      "sha256": "0d9cacc9076997bed919ecf883d1015479689ee15a465ab9a62bb4b05c4c19be"
+    },
+    {
+      "path": "tests/qbe-discovery-wiring.test.mjs",
+      "sha256": "969720ea939c6b79adac016248b709153a807326ee5635fdaf419208c8cb36b8"
+    },
+    {
+      "path": "tests/qbe-intake-preparation.test.cjs",
+      "sha256": "a88a122fed6f055ea2b65bd9e420492de6da7890081b8b81b4000283db298ec5"
+    },
+    {
+      "path": "tests/qbe-onboarding-discovery.test.mjs",
+      "sha256": "3666f56ee1f2627319e215598bd8ec0baac463912a84c770b060ee5657c689e2"
+    },
+    {
+      "path": "tests/qbe-onboarding-live.test.mjs",
+      "sha256": "7a3ec7c84e2ef47338b017c36637e0b2c5c7f1efa0593d8721fc9920abcac848"
+    },
+    {
+      "path": "tests/qbe-onboarding.test.cjs",
+      "sha256": "dafd65a59198e012653796172f6e3778ab11aed308ed804f50d71a287725a35a"
+    },
+    {
+      "path": "tests/qbe-product-contract.test.cjs",
+      "sha256": "bc463274393bd5f9aedc379befe3306d73880af781dd732f70692dca87b7a058"
+    }
+  ],
+  "verification": [
+    {
+      "command": "PLAYWRIGHT_BROWSERS_PATH=/tmp/qa-diagnostic-playwright QA_EH_CHROMIUM=/tmp/chromium CHROMIUM_EXECUTABLE_PATH=/tmp/chromium node --test --test-reporter=spec tests/fixture-activation-concurrency.test.mjs tests/fixture-policy-binding.test.mjs tests/fixture-rule-confirmation.test.mjs tests/fixture-selector-preflight.test.mjs tests/legacy-onboarding-boundary.test.mjs tests/qbe-discovery-admission.test.cjs tests/qbe-discovery-quality.test.cjs tests/qbe-discovery-wiring.test.mjs tests/qbe-intake-preparation.test.cjs tests/qbe-onboarding-discovery.test.mjs tests/qbe-onboarding-live.test.mjs tests/qbe-onboarding.test.cjs tests/qbe-product-contract.test.cjs tests/discovery-family-corpus-browser.test.mjs",
+      "exit_code": 0,
+      "executed": 26,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "discovery corpus has distinct families and no page leakage across splits",
+        "read-only discovery classifies all 60 synthetic family pages",
+        "concurrent CLI approval activates exactly once after preflight and exception resolution",
+        "fixture approval binds the database scope target and exact reservation policy",
+        "a changed reservation policy blocks the running transport before fetch",
+        "each versioned business rule requires an explicit matching confirmation",
+        "preflight checks actual selectors and blocks ambiguous activation",
+        "engagement scaffolding requires a private root and preserves existing orders",
+        "pilot listing rejects missing or unscoped private roots",
+        "engagement CLI does not disclose private paths or supplied values",
+        "failed engagement scaffolding removes only its own incomplete files",
+        "archive metadata cannot authorize execution",
+        "1000 synthetic domains, 100 labelled locale cases",
+        "discovery installs fixture guard before navigation",
+        "legacy engagement writes are rejected before browser or policy access",
+        "preparation normalizes scoped paths and creates an unapproved versioned quote",
+        "preparation collects missing fields without inventing scope",
+        "preparation rejects cross-origin, credential, query, duplicate and excessive scope",
+        "onboarding observes only bound product navigation and never clicks controls",
+        "ambiguous onboarding controls remain blocked for review",
+        "foreign onboarding target is rejected before any request",
+        "onboarding rejects unapproved starting routes before navigation",
+        "orchestrator persists actual fixture runner outcomes",
+        "onboarding creates exceptions and cannot authorize execution",
+        "ECJA-099 maximum scope quote and deterministic replay",
+        "unknown versions and invalid scope fail closed"
+      ],
+      "log_path": ".backlog/evidence/logs/QA-0509-onboarding.log",
+      "log_sha256": "6a00aae90e966a10eb00c26515e25a17dc118e4c00d2e74757d7122f373689fe"
+    }
+  ],
+  "coverage": [
+    {
+      "id": "APQA-016",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/fixture-rule-confirmation.test.mjs",
+          "namedCheck": "each versioned business rule requires an explicit matching confirmation"
+        },
+        {
+          "path": "tests/qbe-intake-preparation.test.cjs",
+          "namedCheck": "preparation collects missing fields without inventing scope"
+        }
+      ],
+      "remaining": "Review original acceptance against the scoped synthetic observations; independent verification remains required."
+    },
+    {
+      "id": "APQA-017",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-intake-preparation.test.cjs",
+          "namedCheck": "preparation normalizes scoped paths and creates an unapproved versioned quote"
+        },
+        {
+          "path": "tests/qbe-intake-preparation.test.cjs",
+          "namedCheck": "preparation collects missing fields without inventing scope"
+        },
+        {
+          "path": "tests/qbe-onboarding-discovery.test.mjs",
+          "namedCheck": "ambiguous onboarding controls remain blocked for review"
+        }
+      ],
+      "remaining": "Review original acceptance against the scoped synthetic observations; independent verification remains required."
+    },
+    {
+      "id": "ECJA-002",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/discovery-family-corpus-browser.test.mjs",
+          "namedCheck": "discovery corpus has distinct families and no page leakage across splits"
+        },
+        {
+          "path": "tests/discovery-family-corpus-browser.test.mjs",
+          "namedCheck": "read-only discovery classifies all 60 synthetic family pages"
+        },
+        {
+          "path": "tests/qbe-discovery-quality.test.cjs",
+          "namedCheck": "1000 synthetic domains, 100 labelled locale cases"
+        }
+      ],
+      "remaining": "The observed corpus is synthetic. Independent real installations, per-platform qualification and holdout calibration remain unverified."
+    },
+    {
+      "id": "ECJA-007",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-onboarding-discovery.test.mjs",
+          "namedCheck": "onboarding observes only bound product navigation and never clicks controls"
+        },
+        {
+          "path": "tests/qbe-onboarding-discovery.test.mjs",
+          "namedCheck": "ambiguous onboarding controls remain blocked for review"
+        },
+        {
+          "path": "tests/qbe-onboarding-live.test.mjs",
+          "namedCheck": "orchestrator persists actual fixture runner outcomes"
+        },
+        {
+          "path": "tests/qbe-onboarding.test.cjs",
+          "namedCheck": "onboarding creates exceptions and cannot authorize execution"
+        }
+      ],
+      "remaining": "Review original acceptance against the scoped synthetic observations; independent verification remains required."
+    },
+    {
+      "id": "ECJA-008",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/discovery-family-corpus-browser.test.mjs",
+          "namedCheck": "discovery corpus has distinct families and no page leakage across splits"
+        },
+        {
+          "path": "tests/discovery-family-corpus-browser.test.mjs",
+          "namedCheck": "read-only discovery classifies all 60 synthetic family pages"
+        },
+        {
+          "path": "tests/qbe-discovery-wiring.test.mjs",
+          "namedCheck": "discovery installs fixture guard before navigation"
+        }
+      ],
+      "remaining": "Review original acceptance against the scoped synthetic observations; independent verification remains required."
+    },
+    {
+      "id": "FIX-003-05",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/fixture-selector-preflight.test.mjs",
+          "namedCheck": "preflight checks actual selectors and blocks ambiguous activation"
+        },
+        {
+          "path": "tests/qbe-onboarding-discovery.test.mjs",
+          "namedCheck": "ambiguous onboarding controls remain blocked for review"
+        },
+        {
+          "path": "tests/qbe-onboarding-discovery.test.mjs",
+          "namedCheck": "onboarding rejects unapproved starting routes before navigation"
+        }
+      ],
+      "remaining": "Only bounded synthetic selector checks were observed. Independent review and real supported platform qualification remain required."
+    },
+    {
+      "id": "FIX-003-06",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/fixture-rule-confirmation.test.mjs",
+          "namedCheck": "each versioned business rule requires an explicit matching confirmation"
+        }
+      ],
+      "remaining": "Review original acceptance against the scoped synthetic observations; independent verification remains required."
+    },
+    {
+      "id": "FIX-003-07",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/fixture-policy-binding.test.mjs",
+          "namedCheck": "fixture approval binds the database scope target and exact reservation policy"
+        },
+        {
+          "path": "tests/fixture-policy-binding.test.mjs",
+          "namedCheck": "a changed reservation policy blocks the running transport before fetch"
+        }
+      ],
+      "remaining": "Review original acceptance against the scoped synthetic observations; independent verification remains required."
+    },
+    {
+      "id": "FIX-003-08",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/fixture-activation-concurrency.test.mjs",
+          "namedCheck": "concurrent CLI approval activates exactly once after preflight and exception resolution"
+        },
+        {
+          "path": "tests/qbe-onboarding.test.cjs",
+          "namedCheck": "onboarding creates exceptions and cannot authorize execution"
+        }
+      ],
+      "remaining": "Review original acceptance against the scoped synthetic observations; independent verification remains required."
+    },
+    {
+      "id": "FIX-003-09",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/fixture-activation-concurrency.test.mjs",
+          "namedCheck": "concurrent CLI approval activates exactly once after preflight and exception resolution"
+        }
+      ],
+      "remaining": "Review original acceptance against the scoped synthetic observations; independent verification remains required."
+    },
+    {
+      "id": "FIX-003-10",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/discovery-family-corpus-browser.test.mjs",
+          "namedCheck": "discovery corpus has distinct families and no page leakage across splits"
+        },
+        {
+          "path": "tests/discovery-family-corpus-browser.test.mjs",
+          "namedCheck": "read-only discovery classifies all 60 synthetic family pages"
+        }
+      ],
+      "remaining": "The observed corpus is synthetic. Independent real installations, per-platform qualification and holdout calibration remain unverified."
+    },
+    {
+      "id": "FIX-007-08",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/discovery-family-corpus-browser.test.mjs",
+          "namedCheck": "discovery corpus has distinct families and no page leakage across splits"
+        },
+        {
+          "path": "tests/discovery-family-corpus-browser.test.mjs",
+          "namedCheck": "read-only discovery classifies all 60 synthetic family pages"
+        },
+        {
+          "path": "tests/qbe-discovery-quality.test.cjs",
+          "namedCheck": "1000 synthetic domains, 100 labelled locale cases"
+        }
+      ],
+      "remaining": "The observed corpus is synthetic. Independent real installations, per-platform qualification and holdout calibration remain unverified."
+    },
+    {
+      "id": "FIX-007-09",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/discovery-family-corpus-browser.test.mjs",
+          "namedCheck": "read-only discovery classifies all 60 synthetic family pages"
+        },
+        {
+          "path": "tests/qbe-onboarding-discovery.test.mjs",
+          "namedCheck": "onboarding observes only bound product navigation and never clicks controls"
+        }
+      ],
+      "remaining": "Read-only synthetic discovery and locale checks are partial. Full product identity, graph and approved cookie handling on independent installations remain unverified."
+    },
+    {
+      "id": "FIX-007-11",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/fixture-selector-preflight.test.mjs",
+          "namedCheck": "preflight checks actual selectors and blocks ambiguous activation"
+        },
+        {
+          "path": "tests/qbe-onboarding-discovery.test.mjs",
+          "namedCheck": "ambiguous onboarding controls remain blocked for review"
+        },
+        {
+          "path": "tests/qbe-onboarding-discovery.test.mjs",
+          "namedCheck": "onboarding rejects unapproved starting routes before navigation"
+        }
+      ],
+      "remaining": "Only bounded synthetic selector checks were observed. Independent review and real supported platform qualification remain required."
+    },
+    {
+      "id": "FIX-007-13",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-discovery-quality.test.cjs",
+          "namedCheck": "1000 synthetic domains, 100 labelled locale cases"
+        },
+        {
+          "path": "tests/qbe-onboarding-discovery.test.mjs",
+          "namedCheck": "ambiguous onboarding controls remain blocked for review"
+        }
+      ],
+      "remaining": "Read-only synthetic discovery and locale checks are partial. Full product identity, graph and approved cookie handling on independent installations remain unverified."
+    },
+    {
+      "id": "FIX-007-15",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/discovery-family-corpus-browser.test.mjs",
+          "namedCheck": "discovery corpus has distinct families and no page leakage across splits"
+        },
+        {
+          "path": "tests/discovery-family-corpus-browser.test.mjs",
+          "namedCheck": "read-only discovery classifies all 60 synthetic family pages"
+        }
+      ],
+      "remaining": "The observed corpus is synthetic. Independent real installations, per-platform qualification and holdout calibration remain unverified."
+    },
+    {
+      "id": "QA-0328",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-discovery-wiring.test.mjs",
+          "namedCheck": "legacy engagement writes are rejected before browser or policy access"
+        },
+        {
+          "path": "tests/qbe-onboarding-discovery.test.mjs",
+          "namedCheck": "foreign onboarding target is rejected before any request"
+        },
+        {
+          "path": "tests/qbe-onboarding-discovery.test.mjs",
+          "namedCheck": "onboarding rejects unapproved starting routes before navigation"
+        }
+      ],
+      "remaining": "Review original acceptance against the scoped synthetic observations; independent verification remains required."
+    },
+    {
+      "id": "QA-0371",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/fixture-selector-preflight.test.mjs",
+          "namedCheck": "preflight checks actual selectors and blocks ambiguous activation"
+        },
+        {
+          "path": "tests/qbe-onboarding-live.test.mjs",
+          "namedCheck": "orchestrator persists actual fixture runner outcomes"
+        }
+      ],
+      "remaining": "Review original acceptance against the scoped synthetic observations; independent verification remains required."
+    },
+    {
+      "id": "QA-0377",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/fixture-selector-preflight.test.mjs",
+          "namedCheck": "preflight checks actual selectors and blocks ambiguous activation"
+        },
+        {
+          "path": "tests/qbe-onboarding-discovery.test.mjs",
+          "namedCheck": "ambiguous onboarding controls remain blocked for review"
+        }
+      ],
+      "remaining": "Review original acceptance against the scoped synthetic observations; independent verification remains required."
+    },
+    {
+      "id": "QA-98002",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/fixture-selector-preflight.test.mjs",
+          "namedCheck": "preflight checks actual selectors and blocks ambiguous activation"
+        },
+        {
+          "path": "tests/qbe-onboarding-discovery.test.mjs",
+          "namedCheck": "ambiguous onboarding controls remain blocked for review"
+        }
+      ],
+      "remaining": "Review original acceptance against the scoped synthetic observations; independent verification remains required."
+    },
+    {
+      "id": "QBE-042",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/legacy-onboarding-boundary.test.mjs",
+          "namedCheck": "engagement scaffolding requires a private root and preserves existing orders"
+        },
+        {
+          "path": "tests/legacy-onboarding-boundary.test.mjs",
+          "namedCheck": "failed engagement scaffolding removes only its own incomplete files"
+        },
+        {
+          "path": "tests/qbe-intake-preparation.test.cjs",
+          "namedCheck": "preparation normalizes scoped paths and creates an unapproved versioned quote"
+        }
+      ],
+      "remaining": "Review original acceptance against the scoped synthetic observations; independent verification remains required."
+    },
+    {
+      "id": "QBE-043",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/discovery-family-corpus-browser.test.mjs",
+          "namedCheck": "read-only discovery classifies all 60 synthetic family pages"
+        },
+        {
+          "path": "tests/fixture-selector-preflight.test.mjs",
+          "namedCheck": "preflight checks actual selectors and blocks ambiguous activation"
+        },
+        {
+          "path": "tests/qbe-onboarding-discovery.test.mjs",
+          "namedCheck": "ambiguous onboarding controls remain blocked for review"
+        }
+      ],
+      "remaining": "Only bounded synthetic selector checks were observed. Independent review and real supported platform qualification remain required."
+    },
+    {
+      "id": "QBE-044",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/fixture-rule-confirmation.test.mjs",
+          "namedCheck": "each versioned business rule requires an explicit matching confirmation"
+        },
+        {
+          "path": "tests/qbe-intake-preparation.test.cjs",
+          "namedCheck": "preparation collects missing fields without inventing scope"
+        }
+      ],
+      "remaining": "Review original acceptance against the scoped synthetic observations; independent verification remains required."
+    },
+    {
+      "id": "QBE-046",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/fixture-rule-confirmation.test.mjs",
+          "namedCheck": "each versioned business rule requires an explicit matching confirmation"
+        },
+        {
+          "path": "tests/qbe-intake-preparation.test.cjs",
+          "namedCheck": "preparation normalizes scoped paths and creates an unapproved versioned quote"
+        }
+      ],
+      "remaining": "Review original acceptance against the scoped synthetic observations; independent verification remains required."
+    },
+    {
+      "id": "QBE-047",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-onboarding-discovery.test.mjs",
+          "namedCheck": "ambiguous onboarding controls remain blocked for review"
+        },
+        {
+          "path": "tests/qbe-onboarding.test.cjs",
+          "namedCheck": "onboarding creates exceptions and cannot authorize execution"
+        }
+      ],
+      "remaining": "Review original acceptance against the scoped synthetic observations; independent verification remains required."
+    },
+    {
+      "id": "UEA-004",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-onboarding-discovery.test.mjs",
+          "namedCheck": "onboarding observes only bound product navigation and never clicks controls"
+        },
+        {
+          "path": "tests/qbe-onboarding-discovery.test.mjs",
+          "namedCheck": "onboarding rejects unapproved starting routes before navigation"
+        }
+      ],
+      "remaining": "Review original acceptance against the scoped synthetic observations; independent verification remains required."
+    },
+    {
+      "id": "UEA-005",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/discovery-family-corpus-browser.test.mjs",
+          "namedCheck": "discovery corpus has distinct families and no page leakage across splits"
+        },
+        {
+          "path": "tests/discovery-family-corpus-browser.test.mjs",
+          "namedCheck": "read-only discovery classifies all 60 synthetic family pages"
+        },
+        {
+          "path": "tests/qbe-discovery-quality.test.cjs",
+          "namedCheck": "1000 synthetic domains, 100 labelled locale cases"
+        }
+      ],
+      "remaining": "Review original acceptance against the scoped synthetic observations; independent verification remains required."
+    },
+    {
+      "id": "UEA-006",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-discovery-quality.test.cjs",
+          "namedCheck": "1000 synthetic domains, 100 labelled locale cases"
+        }
+      ],
+      "remaining": "Read-only synthetic discovery and locale checks are partial. Full product identity, graph and approved cookie handling on independent installations remain unverified."
+    },
+    {
+      "id": "UEA-007",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-discovery-quality.test.cjs",
+          "namedCheck": "1000 synthetic domains, 100 labelled locale cases"
+        },
+        {
+          "path": "tests/qbe-onboarding-discovery.test.mjs",
+          "namedCheck": "ambiguous onboarding controls remain blocked for review"
+        }
+      ],
+      "remaining": "Read-only synthetic discovery and locale checks are partial. Full product identity, graph and approved cookie handling on independent installations remain unverified."
+    },
+    {
+      "id": "UEA-008",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/discovery-family-corpus-browser.test.mjs",
+          "namedCheck": "discovery corpus has distinct families and no page leakage across splits"
+        },
+        {
+          "path": "tests/discovery-family-corpus-browser.test.mjs",
+          "namedCheck": "read-only discovery classifies all 60 synthetic family pages"
+        }
+      ],
+      "remaining": "Review original acceptance against the scoped synthetic observations; independent verification remains required."
+    },
+    {
+      "id": "UEA-009",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/discovery-family-corpus-browser.test.mjs",
+          "namedCheck": "read-only discovery classifies all 60 synthetic family pages"
+        },
+        {
+          "path": "tests/qbe-onboarding-discovery.test.mjs",
+          "namedCheck": "onboarding observes only bound product navigation and never clicks controls"
+        }
+      ],
+      "remaining": "Read-only synthetic discovery and locale checks are partial. Full product identity, graph and approved cookie handling on independent installations remain unverified."
+    },
+    {
+      "id": "UEA-010",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/discovery-family-corpus-browser.test.mjs",
+          "namedCheck": "read-only discovery classifies all 60 synthetic family pages"
+        },
+        {
+          "path": "tests/qbe-onboarding-discovery.test.mjs",
+          "namedCheck": "onboarding rejects unapproved starting routes before navigation"
+        }
+      ],
+      "remaining": "Read-only synthetic discovery and locale checks are partial. Full product identity, graph and approved cookie handling on independent installations remain unverified."
+    },
+    {
+      "id": "UEA-011",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/fixture-selector-preflight.test.mjs",
+          "namedCheck": "preflight checks actual selectors and blocks ambiguous activation"
+        },
+        {
+          "path": "tests/qbe-onboarding-discovery.test.mjs",
+          "namedCheck": "ambiguous onboarding controls remain blocked for review"
+        }
+      ],
+      "remaining": "Only bounded synthetic selector checks were observed. Independent review and real supported platform qualification remain required."
+    },
+    {
+      "id": "UEA-012",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/fixture-selector-preflight.test.mjs",
+          "namedCheck": "preflight checks actual selectors and blocks ambiguous activation"
+        },
+        {
+          "path": "tests/qbe-onboarding-discovery.test.mjs",
+          "namedCheck": "ambiguous onboarding controls remain blocked for review"
+        }
+      ],
+      "remaining": "Only bounded synthetic selector checks were observed. Independent review and real supported platform qualification remain required."
+    },
+    {
+      "id": "UEA-013",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/discovery-family-corpus-browser.test.mjs",
+          "namedCheck": "discovery corpus has distinct families and no page leakage across splits"
+        },
+        {
+          "path": "tests/discovery-family-corpus-browser.test.mjs",
+          "namedCheck": "read-only discovery classifies all 60 synthetic family pages"
+        },
+        {
+          "path": "tests/qbe-onboarding-discovery.test.mjs",
+          "namedCheck": "ambiguous onboarding controls remain blocked for review"
+        }
+      ],
+      "remaining": "The observed corpus is synthetic. Independent real installations, per-platform qualification and holdout calibration remain unverified."
+    },
+    {
+      "id": "UEA-018",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/fixture-rule-confirmation.test.mjs",
+          "namedCheck": "each versioned business rule requires an explicit matching confirmation"
+        }
+      ],
+      "remaining": "Review original acceptance against the scoped synthetic observations; independent verification remains required."
+    },
+    {
+      "id": "UEA-023",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-intake-preparation.test.cjs",
+          "namedCheck": "preparation normalizes scoped paths and creates an unapproved versioned quote"
+        },
+        {
+          "path": "tests/qbe-intake-preparation.test.cjs",
+          "namedCheck": "preparation collects missing fields without inventing scope"
+        },
+        {
+          "path": "tests/qbe-product-contract.test.cjs",
+          "namedCheck": "ECJA-099 maximum scope quote and deterministic replay"
+        }
+      ],
+      "remaining": "Review original acceptance against the scoped synthetic observations; independent verification remains required."
+    },
+    {
+      "id": "UEA-024",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/fixture-policy-binding.test.mjs",
+          "namedCheck": "fixture approval binds the database scope target and exact reservation policy"
+        },
+        {
+          "path": "tests/fixture-policy-binding.test.mjs",
+          "namedCheck": "a changed reservation policy blocks the running transport before fetch"
+        },
+        {
+          "path": "tests/fixture-selector-preflight.test.mjs",
+          "namedCheck": "preflight checks actual selectors and blocks ambiguous activation"
+        }
+      ],
+      "remaining": "Review original acceptance against the scoped synthetic observations; independent verification remains required."
+    },
+    {
+      "id": "UEA-025",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/fixture-activation-concurrency.test.mjs",
+          "namedCheck": "concurrent CLI approval activates exactly once after preflight and exception resolution"
+        }
+      ],
+      "remaining": "Review original acceptance against the scoped synthetic observations; independent verification remains required."
+    },
+    {
+      "id": "UEA-030",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-onboarding-discovery.test.mjs",
+          "namedCheck": "ambiguous onboarding controls remain blocked for review"
+        },
+        {
+          "path": "tests/qbe-onboarding.test.cjs",
+          "namedCheck": "onboarding creates exceptions and cannot authorize execution"
+        }
+      ],
+      "remaining": "Review original acceptance against the scoped synthetic observations; independent verification remains required."
+    },
+    {
+      "id": "UEA-031",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/discovery-family-corpus-browser.test.mjs",
+          "namedCheck": "discovery corpus has distinct families and no page leakage across splits"
+        },
+        {
+          "path": "tests/discovery-family-corpus-browser.test.mjs",
+          "namedCheck": "read-only discovery classifies all 60 synthetic family pages"
+        }
+      ],
+      "remaining": "The observed corpus is synthetic. Independent real installations, per-platform qualification and holdout calibration remain unverified."
+    },
+    {
+      "id": "UEA-032",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/discovery-family-corpus-browser.test.mjs",
+          "namedCheck": "discovery corpus has distinct families and no page leakage across splits"
+        },
+        {
+          "path": "tests/discovery-family-corpus-browser.test.mjs",
+          "namedCheck": "read-only discovery classifies all 60 synthetic family pages"
+        }
+      ],
+      "remaining": "The observed corpus is synthetic. Independent real installations, per-platform qualification and holdout calibration remain unverified."
+    }
+  ],
+  "environment": "Clean detached checkout. Chromium 158 diagnostic runtime, synthetic loopback only. No real platform certification.",
+  "remaining": [
+    "Independent review of each original acceptance and pinned sources",
+    "Independent platform installations and real merchant authorization remain unverified"
+  ],
+  "risk": "high",
+  "rollback": "Revert scoped onboarding changes on this branch while retaining the audit trail."
+}

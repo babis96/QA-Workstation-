@@ -105,11 +105,11 @@ def candidate_integrity(root, package_id, expected_ids):
         return {"valid": False, "reason": "CANDIDATE_MISSING_STALE_OR_INVALID"}
 
 
-def evaluate_gates(engineering, approved, pilot, commercial, originals):
+def evaluate_gates(engineering, approved, pilot, commercial, originals, export_reviews_clear=True):
     prepared = len(engineering) == len(PACKAGE_IDS) and {r["id"] for r in engineering} == set(PACKAGE_IDS) and all(
         row["effective"] == "done" or (row["status"] == "awaiting_verification" and row["candidate"]["valid"])
         for row in engineering)
-    ready = prepared and all(row["effective"] == "done" for row in engineering) and approved
+    ready = prepared and all(row["effective"] == "done" for row in engineering) and approved and export_reviews_clear
     accepted = ready and pilot
     released = accepted and commercial and originals
     return {"G0": "PREPARED" if prepared else "NO_GO",
@@ -119,6 +119,7 @@ def evaluate_gates(engineering, approved, pilot, commercial, originals):
 
 
 def assess(root, backlog, trust=None):
+    from scripts.independent_product_audit import audit_export_inventory
     project = backlog.Project(root)
     with project.lock(exclusive=False):
         tasks = project.load()
@@ -135,8 +136,11 @@ def assess(root, backlog, trust=None):
                                 "candidate": candidate})
         original_ids = [r["id"] for r in route if r["namespace"] in ("requirement", "checkpoint")]
         originals = bool(original_ids) and all(ctx.is_done(i) for i in original_ids)
+        export_review = audit_export_inventory(root)
+        export_clear = ("pendingPathReviews" in export_review and not export_review["pendingPathReviews"])
         gates = evaluate_gates(engineering, ctx.is_done("QA-0520"), ctx.is_done("QA-0521"),
-                               ctx.is_done("QA-0522"), originals)
+                               ctx.is_done("QA-0522"), originals, export_clear)
         return {"schema": "first-client-readiness-v1", "gates": gates, "engineering": engineering,
-                "originals_verified": originals, "external_actions_authorized": False,
+                "originals_verified": originals, "export_review": export_review,
+                "external_actions_authorized": False,
                 "note": "Candidate integrity is not certification. Live actions require separate authorization."}

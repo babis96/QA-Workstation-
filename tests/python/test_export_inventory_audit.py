@@ -94,6 +94,40 @@ class ExportInventoryAuditTests(unittest.TestCase):
         self.write_register([self.row, row])
         self.assertEqual(audit_export_inventory(self.root)["candidates"], 2)
 
+    def test_current_inventory_requires_explicit_review_of_changed_writers(self):
+        config = self.root / "config"
+        self.writer.write_text("fs.writeFileSync('out', tenantId);\n", encoding="utf-8")
+        changed = dict(self.row, sha256=sha(self.writer.read_bytes()),
+                       signals={"scope": True, "privacy": False, "approval": False},
+                       findings=["PRIVACY_REVIEW_REQUIRED", "APPROVAL_BINDING_UNCONFIRMED"])
+        (config / "first-client-export-inventory.json").write_text(json.dumps([changed]), encoding="utf-8")
+        overlay = config / "first-client-export-reviews.json"
+        overlay.write_text(json.dumps({"version": 1, "paths": []}), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "CURRENT_EXPORT_REVIEW_INCOMPLETE"):
+            audit_export_inventory(self.root)
+        item = {"path": changed["path"], "sha256": changed["sha256"],
+                "status": "review-required", "reason": "Changed output needs independent review."}
+        overlay.write_text(json.dumps({"version": 1, "paths": [item]}), encoding="utf-8")
+        result = audit_export_inventory(self.root)
+        self.assertEqual(result["pendingPathReviews"], ["scripts/local.mjs"])
+        self.assertEqual(result["scopedReviewPaths"], 0)
+        item["status"] = "approved"
+        overlay.write_text(json.dumps({"version": 1, "paths": [item]}), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "CURRENT_EXPORT_REVIEW_INVALID"):
+            audit_export_inventory(self.root)
+        test = self.root / "tests/fixture.test.mjs"
+        test.parent.mkdir()
+        test.write_text("test('scoped observation', () => {});", encoding="utf-8")
+        item.update(status="scoped-review", test={"path": "tests/fixture.test.mjs",
+                    "name": "scoped observation", "sha256": sha(test.read_bytes())})
+        overlay.write_text(json.dumps({"version": 1, "paths": [item]}), encoding="utf-8")
+        result = audit_export_inventory(self.root)
+        self.assertEqual(result["pendingPathReviews"], [])
+        self.assertEqual(result["scopedReviewCandidates"], ["scripts/local.mjs"])
+        test.write_text("test('different', () => {});", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "CURRENT_EXPORT_TEST_CHANGED"):
+            audit_export_inventory(self.root)
+
 
 if __name__ == "__main__":
     unittest.main()

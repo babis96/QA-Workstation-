@@ -19,6 +19,9 @@ does not authorize any network, publication, billing or delivery action.
   including the trusted human approval. Confirm the specific offer, terms,
   tax and invoicing, privacy and retention, contact, private runtime and
   publication permission with the responsible owner and adviser.
+  The current export inventory must also have no unresolved path reviews.
+  A scoped review binding is a proposed review and does not replace the
+  independent QA-0505 verification.
 - G2 requires the real, separately authorized QA-0521 pilot and its human
   verification. Collect the agreed scope and recipient, verify domain and
   representative authority, run only the approved private staging scope,
@@ -61,3 +64,12 @@ The launcher never contacts a customer or authorizes release. A
 separate read-only gate assessment and independent verification for G0–G3.
 The checkpoint key is local recovery material and is not an independent
 certification key. Linux file locking is required for resumable execution.
+
+## Synthetic financial coverage
+
+Run `node scripts/ecja-local-financial.mjs` to exercise the fixed financial
+contracts in Chromium, Firefox and WebKit. It accepts optional comma-separated
+`--ids` and `--engines` selectors for diagnosis. A subset of browsers cannot
+complete the matrix and exits with code 2. Observations bind the synthetic
+fixture, variant, browser and viewport. They are never merchant approval or
+independent certification. The command accepts no target URL or credentials.

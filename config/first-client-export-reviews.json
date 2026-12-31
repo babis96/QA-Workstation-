@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "paths": [
+    {
+      "path": "lib/first-client-rehearsal.mjs",
+      "sha256": "4bb544e8a96facf3a6f23ba227fe0710653123de3dc292b5ea551ad221f60e9f",
+      "status": "review-required",
+      "reason": "Private local rehearsal checkpoints and TAP; verify private directory, source binding and retention independently."
+    },
+    {
+      "path": "lib/onboarding-jobs.mjs",
+      "sha256": "c97ed49ffbb3ec2b284890cb3763997c3695f8aff5a967a4d5db5fc1fb5c6809",
+      "status": "review-required",
+      "reason": "Private portal export and local mail spool; independent tenant and publication review remains required."
+    },
+    {
+      "path": "lib/phase-eh-export-audit.mjs",
+      "sha256": "ddaa5230abdb1826f6eaffc47490fc9979fcc3c1f491602d46263d9c72ff1518",
+      "status": "review-required",
+      "reason": "Current inventory selection changes historical audit behavior; review separately from historical export approval."
+    },
+    {
+      "path": "lib/qbe-authorized-staging.cjs",
+      "sha256": "4e8c8b1ecbf758d07c56969c4e38674ba150b0a2890808df6e140ccb3dc91c5a",
+      "status": "review-required",
+      "reason": "Private staging grant records; independent review of authority and filesystem boundaries remains required."
+    },
+    {
+      "path": "scripts/aster-arena-reporter.mjs",
+      "sha256": "f30b65b6aeb539c72c0577e0fedceb09a95b8cf60e2914b1105f64472b0f26f4",
+      "status": "review-required",
+      "reason": "Synthetic arena reporter writes operator-selected output; review output path and execution scope."
+    },
+    {
+      "path": "scripts/aster-native-reporter.mjs",
+      "sha256": "a2ed65630bca7326e8c538bb518089d12bfaf9d5d94e69101b3031a962f3ea82",
+      "status": "review-required",
+      "reason": "Native fixture reporter writes operator-selected output; review output path and execution scope."
+    },
+    {
+      "path": "scripts/aster-native-suites.mjs",
+      "sha256": "1eaca09ceee32caafb9378f5c7d168e46d8e78e0607db1be3aa4cbad223b5caf",
+      "status": "review-required",
+      "reason": "Native suite setup writes temporary fixture configuration; review private directory lifecycle."
+    },
+    {
+      "path": "scripts/aster-origin-checks.mjs",
+      "sha256": "0f3f55492bbfd667bb543ebda1215115a05e32d115c6e01ea0aa8bbe3918f6dd",
+      "status": "review-required",
+      "reason": "Origin fixture writes temporary configuration and a result; review output path and cleanup."
+    },
+    {
+      "path": "scripts/aster-origin-reporter.mjs",
+      "sha256": "1f33c4d825918fa14e39832a883bf42c7fc516c2531ac7349baa7f262baebbc2",
+      "status": "review-required",
+      "reason": "Origin reporter writes operator-selected output; review output path and execution scope."
+    },
+    {
+      "path": "scripts/aster-visual-run.mjs",
+      "sha256": "01aa170d47972c98b90bee1efb64fa82c8dc045dae60bb2f8067b07e1ed53bed",
+      "status": "review-required",
+      "reason": "Visual fixture writes private mode assets; review output path, scope and retention."
+    },
+    {
+      "path": "scripts/check-ops.mjs",
+      "sha256": "b9f61895d6366ef132c1c277cb51eabc47e44163d148ae451e2c67c80323f2a5",
+      "status": "review-required",
+      "reason": "Local operations fixtures changed; review synthetic policy and output isolation."
+    },
+    {
+      "path": "scripts/check-premium-pdf.mjs",
+      "sha256": "84dc39cae056032f7ef4ee7659d937c3195ac8bf8c6e6cd586f72012d5aab7b5",
+      "status": "review-required",
+      "reason": "Premium PDF visual proof writes private assets; review approval and output boundaries."
+    },
+    {
+      "path": "scripts/check-runtime-offline-reinstall.mjs",
+      "sha256": "8aa788ed35db4f1d18ee0f011153e580967ecb7740958d9b66de724f648a3fc5",
+      "status": "review-required",
+      "reason": "Offline reinstall copies package manifests into a temporary directory; review cleanup."
+    },
+    {
+      "path": "scripts/client-report.mjs",
+      "sha256": "b55508e65353b6d32a56e0ae95c73349ea3bb1174d1c2b5ac8115b01b84804de",
+      "status": "review-required",
+      "reason": "Client report staging and publication changed; independent approval and private-output review remain required."
+    },
+    {
+      "path": "scripts/onboarding.mjs",
+      "sha256": "9985b8a8a3a66603fcf00189a04c3000f3bb953d4c9320b074e6d8b6cff6a4b5",
+      "status": "review-required",
+      "reason": "Onboarding command writes private configuration; review authorization and filesystem boundaries."
+    },
+    {
+      "path": "scripts/qa-runtime-cache.mjs",
+      "sha256": "ade92190b54590433d68b794416f154a8e97f97458b0c70ff998b7a3757566f4",
+      "status": "review-required",
+      "reason": "Offline runtime cache writes and renames a local cache; review target path and integrity."
+    },
+    {
+      "path": "scripts/qbe-authorized-staging.mjs",
+      "sha256": "fffba3642d29665e07b1a16b4394ced810a67d814e593319e96bc6342e1b565f",
+      "status": "review-required",
+      "reason": "Staging command writes private observations; review scope and destination controls."
+    },
+    {
+      "path": "scripts/qbe-staging-grant.mjs",
+      "sha256": "712df54f3f9a08ece6db798c90d560e28240418dce59219a4376a3b421370133",
+      "status": "review-required",
+      "reason": "Grant command writes private bundles; review identity, replay and destination controls."
+    },
+    {
+      "path": "scripts/render-premium-design-proof.mjs",
+      "sha256": "a3bff0ec159d3f539b7389c01ec9b5021fa69b01072c6f87bdd081e4098d3600",
+      "status": "review-required",
+      "reason": "Design proof PDF writes a local file; review scope and output controls."
+    }
+  ]
+}

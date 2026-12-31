@@ -114,6 +114,21 @@
     "disposition": "internal-review-required"
   },
   {
+    "path": "lib/first-client-rehearsal.mjs",
+    "sha256": "4bb544e8a96facf3a6f23ba227fe0710653123de3dc292b5ea551ad221f60e9f",
+    "assessment": "static",
+    "signals": {
+      "scope": false,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "SCOPE_BINDING_UNCONFIRMED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
     "path": "lib/legacy-gate-output.mjs",
     "sha256": "1eb5a40b49059cbf9eea401d18e4a9aef7519113dbde9dd16d926ea43f412823",
     "assessment": "static",

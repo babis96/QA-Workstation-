@@ -91,7 +91,8 @@ def summarize_scoped_export_reviews(actual, review):
 
 def audit_export_inventory(root=ROOT):
     """Independently verify the static writer inventory without certifying output."""
-    register = read_json(root / "config/phase-eh-export-register.json")
+    current_register = root / "config/first-client-export-inventory.json"
+    register = read_json(current_register if current_register.exists() else root / "config/phase-eh-export-register.json")
     require(isinstance(register, list), "EXPORT_REGISTER_TYPE")
     indexed = {}
     for row in register:
@@ -146,7 +147,49 @@ def audit_export_inventory(root=ROOT):
     for path, row in actual.items():
         require(indexed[path] == row, "EXPORT_INVENTORY_ROW_" + path)
     guarded = sum(r["disposition"] == "guarded-path-review" for r in actual.values())
-    scoped = summarize_scoped_export_reviews(actual, read_json(root / "config/legacy-output-review.json"))
+    review = read_json(root / "config/legacy-output-review.json")
+    if current_register.exists():
+        # A historical review never transfers to changed source. Require an
+        # explicit disposition for every new or changed current writer.
+        historical = {r["path"]: r for group in ("routes", "additional", "support") for r in review[group]}
+        unchanged = {p: r for p, r in actual.items()
+                     if p in historical and historical[p]["sha256"] == r["sha256"]}
+        scoped = summarize_scoped_export_reviews(unchanged, review)
+        overlay = read_json(root / "config/first-client-export-reviews.json")
+        require(overlay.get("version") == 1 and isinstance(overlay.get("paths"), list),
+                "CURRENT_EXPORT_REVIEW_VERSION")
+        dispositions = {}
+        pending = []
+        scoped_candidates = []
+        for item in overlay["paths"]:
+            p = item.get("path")
+            require(p in actual and p not in unchanged and p not in dispositions and
+                    item.get("sha256") == actual[p]["sha256"] and
+                    item.get("status") in ("review-required", "scoped-review") and
+                    isinstance(item.get("reason"), str) and item["reason"].strip(),
+                    "CURRENT_EXPORT_REVIEW_INVALID " + str(p))
+            if item["status"] == "scoped-review":
+                # This binds a proposed review to source and a named test.
+                # It does not certify execution or authorize publication.
+                test = item.get("test")
+                require(isinstance(test, dict) and
+                        re.fullmatch(r"tests/(?:[A-Za-z0-9._-]+/)*[A-Za-z0-9._-]+\.test\.(?:mjs|cjs)", str(test.get("path", ""))) and
+                        ".." not in test["path"].split("/") and
+                        isinstance(test.get("name"), str) and test["name"].strip() and
+                        HEX.fullmatch(str(test.get("sha256", ""))), "CURRENT_EXPORT_TEST_INVALID " + str(p))
+                file = root / test["path"]
+                require(file.is_file() and not file.is_symlink() and file.resolve().is_relative_to(root.resolve()) and
+                        sha(file.read_bytes()) == test["sha256"] and
+                        test["name"] in file.read_text(encoding="utf-8"), "CURRENT_EXPORT_TEST_CHANGED " + str(p))
+                scoped_candidates.append(p)
+            else:
+                pending.append(p)
+            dispositions[p] = item
+        require(set(dispositions) == set(actual) - set(unchanged), "CURRENT_EXPORT_REVIEW_INCOMPLETE")
+        scoped["pendingPathReviews"] = sorted(pending)
+        scoped["scopedReviewCandidates"] = sorted(scoped_candidates)
+    else:
+        scoped = summarize_scoped_export_reviews(actual, review)
     return {"candidates": len(actual), "guardedPathReviews": guarded,
             "remainingPathReviews": len(actual) - guarded, **scoped,
             "scope": "Scoped bindings do not establish production approval."}

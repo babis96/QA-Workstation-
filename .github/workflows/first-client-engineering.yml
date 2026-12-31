@@ -44,11 +44,17 @@ jobs:
           python3 -m unittest discover -s tests/python -p test_backlog_protocol.py
           python3 -m unittest discover -s tests/python -p test_first_client_readiness.py
           python3 scripts/audit_legacy_output_review.py
+          python3 scripts/independent_product_audit.py --check-export-inventory > /dev/null
+          python3 -m unittest discover -s tests/python -p test_export_inventory_audit.py
           python3 scripts/qa-verification-handoff.py --check
           node scripts/audit-implementation-trace.mjs --check
           node scripts/audit-first-client-trace.mjs --check
           node scripts/check-secrets.mjs
-          node --test tests/node/customer-onboarding.node.mjs tests/node/onboarding-private-mail.node.mjs tests/browser/customer-onboarding.ui.mjs tests/qbe-intake-history.test.cjs tests/phase-eh.test.mjs tests/private-retest-revisions.test.mjs tests/first-client-network-safety.test.mjs tests/first-client-preflight.test.mjs tests/qbe-authorized-staging.test.cjs tests/qbe-owned-cart-lab.test.mjs tests/fixture-policy-matrix.test.mjs tests/first-client-rehearsal.test.mjs tests/qbe-onboarding-discovery.test.mjs tests/qbe-onboarding-live.test.mjs
+          node --test tests/node/customer-onboarding.node.mjs tests/node/onboarding-private-mail.node.mjs tests/browser/customer-onboarding.ui.mjs tests/qbe-intake-history.test.cjs tests/phase-eh.test.mjs tests/private-retest-revisions.test.mjs tests/first-client-network-safety.test.mjs tests/first-client-preflight.test.mjs tests/qbe-authorized-staging.test.cjs tests/qbe-owned-cart-lab.test.mjs tests/fixture-policy-matrix.test.mjs tests/first-client-rehearsal.test.mjs tests/qbe-onboarding-discovery.test.mjs tests/qbe-onboarding-live.test.mjs tests/ecja-local-financial-runner.test.mjs
+      - name: Observe fixed synthetic financial contracts in three browsers
+        run: |
+          node scripts/ecja-local-financial.mjs > "$RUNNER_TEMP/qa-financial-observations.json"
+          node -e "const r=require(process.env.RUNNER_TEMP+'/qa-financial-observations.json'); if(!r.complete || r.independentlyCertified || r.releaseAuthorized) process.exit(1); console.log('LOCAL_FINANCIAL_CASES '+r.rows.length)"
       - name: Exercise every historical and first-client output witness
         timeout-minutes: 60
         run: |
