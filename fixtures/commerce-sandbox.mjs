@@ -73,7 +73,7 @@ export async function createCommerceFixture({file,scope,clock=Date.now,taxRoundi
     const values={...state.quote,stock:state.stock['SKU-OPEN'],orderCount:state.orderCount};
     return reply(200,{...state,quote:observe(source,structuredClone(values))});
    }
-   if(req.method!=='POST'||!['/sandbox/line','/sandbox/coupons','/sandbox/delivery','/sandbox/order','/sandbox/refund'].includes(req.url)||
+   if(req.method!=='POST'||!['/sandbox/line','/sandbox/coupons','/sandbox/delivery','/sandbox/order','/sandbox/refund','/sandbox/payment','/sandbox/crm-receipt'].includes(req.url)||
     req.headers['content-type']!=='application/json')return reply(404,{error:'SANDBOX_ROUTE_DENIED'});
    let size=0;const chunks=[];
    for await(const chunk of req){size+=chunk.length;if(size>4096)return reply(413,{error:'SANDBOX_BODY_TOO_LARGE'});chunks.push(chunk);}
@@ -83,7 +83,9 @@ export async function createCommerceFixture({file,scope,clock=Date.now,taxRoundi
     '/sandbox/coupons':()=>store.coupons(body.codes,body.revision),
     '/sandbox/delivery':()=>store.delivery(body.region,body.carrier,body.revision),
     '/sandbox/order':()=>store.order(body.key,body.revision),
-    '/sandbox/refund':()=>store.refund(body.key,body.orderId,body.amount)
+    '/sandbox/refund':()=>store.refund(body.key,body.orderId,body.amount),
+    '/sandbox/payment':()=>store.sandboxPayment(body),
+    '/sandbox/crm-receipt':()=>store.sandboxCrmReceipt(body.orderId)
    };
    const result=routes[req.url]();
    // The test harness may simulate a lost response after the transaction commits.

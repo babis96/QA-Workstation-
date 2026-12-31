@@ -92,7 +92,7 @@ try {
     if (!faulty) {
       assert.equal(await run([path.join(root,'scripts/client-report.mjs'),'results.json','Pricing Demo','baseline']),0);
       const clean = execFileSync('pdftotext',['-layout',path.join(dir,'baseline.pending/report.pdf'),'-'],{encoding:'utf8'}).replace(/\s+/g,' ');
-      for (const net of ['49,99 €','50,00 €','50,01 €']) assert.ok(clean.includes(net),net);
+      for (const net of ['EUR 49,99','EUR 50,00','EUR 50,01']) assert.ok(clean.includes(net),net);
       assert.ok(!clean.includes('Αποκλίσεις ανά ποσό'));
     }
   }
@@ -106,17 +106,37 @@ try {
       await page.goto(pathToFileURL(path.join(dir,file)).href);
       await page.setViewportSize({width:360,height:800});
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),file + ': mobile horizontal overflow');
-      const text = normalize(await page.locator('#app').innerText());
-      for (const row of [
+      const internal=file.startsWith('docs/');
+      const text=normalize(await page.locator(internal?'#app':'body').innerText());
+      const legacyRows=[
         'coupon-4999 · ΦΠΑ 12,00 € 12,01 € 12,00 €',
         'coupon-5000 · Μεταφορικά 0,00 € 0,00 € 4,00 €',
         'coupon-5001 · Κουπόνι 1,00 € 0,99 € 0,99 €',
         'coupon-4999 · Πληρωτέο 65,99 € 66,00 € 65,99 €',
         'coupon-5000 · Πληρωτέο 62,00 € 62,00 € 66,00 €',
         'coupon-5001 · Πληρωτέο 62,01 € 62,02 € 62,02 €',
-      ]) {
-        assert.ok(text.includes(row),file+' '+row);
-        assert.ok(pdf.includes(row),'PDF '+row);
+      ];
+      if(internal){for(const row of legacyRows)assert.ok(text.includes(row),file+' '+row);}
+      else{
+       const rows=[
+        ['coupon-4999 · ΦΠΑ','EUR 12,00','EUR 12,01','EUR 12,00'],
+        ['coupon-5000 · Μεταφορικά','EUR 0,00','EUR 0,00','EUR 4,00'],
+        ['coupon-5001 · Εκπτώσεις','EUR 1,00','EUR 0,99','EUR 0,99'],
+        ['coupon-4999 · Σύνολο παραγγελίας','EUR 65,99','EUR 66,00','EUR 65,99'],
+        ['coupon-5000 · Σύνολο παραγγελίας','EUR 62,00','EUR 62,00','EUR 66,00'],
+        ['coupon-5001 · Σύνολο παραγγελίας','EUR 62,01','EUR 62,02','EUR 62,02'],
+       ];
+       const raw=normalize(execFileSync('pdftotext',['-raw',path.join(dir,'delivery.pending/report.pdf'),'-'],{encoding:'utf8'})).replace(/-\s+(?=\d)/g,'-');
+       for(const [label,expected,ui,api] of rows){
+        const matches=page.locator('#financial tr').filter({has:page.locator('td').filter({hasText:new RegExp('^'+label+'$')})});
+        assert.equal(await matches.count(),4,label);
+        for(const row of await matches.all()){
+         const cells=(await row.locator('td').allTextContents()).map(normalize);
+         assert.deepEqual(cells.slice(2,5),[expected,ui,api],label);
+         assert.equal(cells[5],'ΑΠΟΤΥΧΙΑ',label);
+         assert.ok(raw.includes(label+' '+cells[1]+' '+expected+' '+ui+' '+api),label+' PDF '+cells[1]);
+        }
+       }
       }
     }
   } finally { await browser.close(); }

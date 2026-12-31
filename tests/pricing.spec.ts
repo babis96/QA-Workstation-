@@ -41,9 +41,9 @@ for (const site of loadSites()) {
       const rows = [];
       for (const field of amounts) {
         expect(Number.isSafeInteger(quote[field]), field + ' API cents').toBe(true);
-        rows.push({ field, expected:c.expected[field], ui:cents(await page.locator(sel[field]).innerText()), api:quote[field] });
+        rows.push({ field, expected:c.expected[field], ui:cents(await page.locator(sel[field]).innerText()), api:quote[field], currency:quote.currency, precision:2 });
       }
-      info.annotations.push({ type:'pricing', description:JSON.stringify({ id:c.id, sku:c.sku, quantity:c.quantity, coupon:c.coupon, rule:contract.rule, rows }) });
+      info.annotations.push({ type:'pricing', description:JSON.stringify({ id:c.id, sku:c.sku, quantity:c.quantity, coupon:c.coupon, currency:quote.currency, precision:2, rule:contract.rule, rows }) });
       for (const row of rows) {
         expect.soft(row.ui, row.field + ' UI').toBe(row.expected);
         expect.soft(row.api, row.field + ' API').toBe(row.expected);

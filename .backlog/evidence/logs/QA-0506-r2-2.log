@@ -1,0 +1,47 @@
+✔ batches preserve all IDs at 10, 11 and 121 and reject duplicates (7.823291ms)
+✔ batch budget is scoped and shared by guarded browser contexts (3.193495ms)
+✔ unregistered cases remain blocked without invoking an execution resolver (2.781879ms)
+✔ rule questionnaire projects a complete reviewed draft (24.309667ms)
+✔ rule observations preserve conflicting provenance (32.375125ms)
+✔ explicit answers resolve conflicting rule observations (1.988403ms)
+✔ rule sources reject credentials query and invalid timestamps (0.594313ms)
+✔ rule inputs reject unknown fields and cross tenant scope errors (0.33983ms)
+✔ disabled rule branches discard irrelevant amounts (2.844812ms)
+✔ contradictory tax rules remain unresolved (0.55794ms)
+✔ altered rule drafts cannot be projected (1.66ms)
+✔ multilingual controls distinguish buy now from cart (4.092366ms)
+✔ unknown controls abstain and searchbox semantics remain usable (3.181948ms)
+✔ discovery discards raw labels values and markup (3.039779ms)
+✔ discovery rejects foreign links and orphan variants (4.643912ms)
+✔ discovery rejects dangling edges and duplicate nodes (1.220805ms)
+✔ discovery deduplicates edges without inventing products (0.428059ms)
+✔ calibration separates precision and abstention (0.198892ms)
+✔ calibration rejects training leakage and duplicate cases (0.119536ms)
+✔ onboarding integrates local drafts without authorization (4.675974ms)
+✔ onboarding rejects external discovery and malformed drafts (1.287453ms)
+✔ report groups repeated evidence without inventing revenue (3.553063ms)
+✔ report does not count reused evidence as independent (0.275305ms)
+✔ report retains contradictions and separates severity (0.19083ms)
+✔ report rejects foreign scope and conflicting evidence identities (3.126997ms)
+✔ local review keeps blocked coverage separate from passes (1.876468ms)
+✔ tenant limits share the existing reservation ledger (71.109626ms)
+✔ queue rejects paid or unverified requests and collisions (9.082542ms)
+✔ queue retries only explicit safe failures within attempts (14.034972ms)
+✔ queue refuses stale tokens and never retries uncertain work (8.984968ms)
+✔ stop generation blocks claims and completion after stop (17.358758ms)
+✔ orphan reconciliation requires confirmed stopped operator (38.012883ms)
+✔ queue enforces aggregate byte and request budgets across attempts (26.725048ms)
+✔ queue claims are atomic across processes (534.882349ms)
+✔ queued fixture planning binds scope without running a browser (15.008699ms)
+✔ queued fixture planning rejects changed bindings (7.0677ms)
+✔ archive metadata cannot authorize execution (1.102701ms)
+{"syntheticDomains":1000,"labelled":100,"correct":100,"elapsedMs":42.99972300000002}
+✔ 1000 synthetic domains, 100 labelled locale cases (50.079581ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1827.650259

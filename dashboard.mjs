@@ -297,7 +297,7 @@ const resultModel=legacyModel.legacyResultModel(manualScopeDigest??runKey,legacy
 resultModelChecks.assertResultView(resultModel,coverage);
 const data = { resultModel, retestComparison, exploratoryFindings, localizationAudits, visualAudits, performanceLab, accessibilityAudits, evidenceMetadata, triageGroups:groupFailures(failures), financialDiscrepancies, competitiveCoverage, schemaVersion: 2, pricing, roadmap: client ? undefined : roadmap, roadmapEvidence: client ? undefined : {commit:'86898411ed69f3494ab2f3f213dedaa76eee570f', run:50445828075, crm:'Τοπικό sandbox CRM και read-only API: επαληθευμένα fixtures, όχι πραγματικός πάροχος'}, runKey, manual, client, coverage, errors: (r.errors || []).map(e => strip(e.message || e.stack || '').slice(0, 500)), history: hist, failures, warns: [...new Set(warns)], repo: process.env.GITHUB_REPOSITORY || '' };
 import {scrub} from './lib/phase-privacy.mjs';
-import {renderPremium} from './dashboard/premium-report.mjs';
+import {renderLocalizedPremium as renderPremium} from './dashboard/render-localized-premium.mjs';
 const safe=scrub(data);
 if(process.env.QA_PREMIUM_REPORT==='1'&&!privateReport){
  if(!client)throw Error('Single client required');

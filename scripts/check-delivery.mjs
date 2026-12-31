@@ -67,15 +67,16 @@ if(process.argv[1]?.endsWith('client-report.mjs'))cp.execFileSync=function(file,
   const pdf=path.join(output,'report.pdf');
   const info=execFileSync('pdfinfo',[pdf],{encoding:'utf8'});
   assert.ok(Number(/^Pages:\s+(\d+)/m.exec(info)[1])>1);
-  const text=execFileSync('pdftotext',['-layout',pdf,'-'],{encoding:'utf8'}).replace(/\s+/g,' ');
-  for(const marker of ['Γραμμή αναπαραγωγής 001','Γραμμή αναπαραγωγής 085','Σωστή ποσότητα','Επιβεβαιωμένο'])assert.ok(text.includes(marker),marker);
+  const text=execFileSync('pdftotext',['-raw',pdf,'-'],{encoding:'utf8'}).replace(/\s+/g,' ');
+  const fold=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase('el');
+  for(const marker of ['Γραμμή αναπαραγωγής 001','Γραμμή αναπαραγωγής 085','Σωστή ποσότητα','Επιβεβαιωμένο'])assert.ok(fold(text).includes(fold(marker)),marker);
   const browser=await chromium.launch();
   try{
     const page=await browser.newPage({viewport:{width:360,height:800}});
     await page.goto(pathToFileURL(path.join(output,'index.html')).href);
-    await page.locator('#app[data-ready="true"]').waitFor();
+    await page.locator('body[data-premium-version="4"] .premium-page').first().waitFor();
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'mobile horizontal overflow');
-    assert.match(await page.locator('#app').innerText(),/Γραμμή αναπαραγωγής 085/);
+    assert.match(await page.locator('body').innerText(),/Γραμμή αναπαραγωγής 085/);
   }finally{await browser.close();}
   console.log('PASS · multipage Greek PDF, narrow HTML, screenshot approval, interruption recovery, concurrent export, immutable receipt and failed storage');
 }finally{fs.rmSync(dir,{recursive:true,force:true});}

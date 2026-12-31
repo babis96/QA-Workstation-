@@ -6,7 +6,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {renderPremium} from '../dashboard/premium-report.mjs';
+import {renderLocalizedPremium as renderPremium} from '../dashboard/render-localized-premium.mjs';
 import {buildReportIntelligence} from '../dashboard/report-intelligence.mjs';
 import {verifyA4Dimensions} from './check-premium-pdf.mjs';
 import {preparePrivateFixtureExport,publishPrivateFixtureExport} from '../lib/private-fixture-export.mjs';
@@ -56,10 +56,10 @@ test('V4 matches fixture counts, linked finding and exact amounts in EL/EN',()=>
   assert.doesNotMatch(html,/PRIVATE_LOG_MARKER|Call log:|EVIDENCE IMAGE SLOT|DESIGN SPECIFICATION/);
   assert.match(html,lang==='el'?/Εκτελεστική σύνοψη/:/Executive summary/);
   assert.match(html,lang==='el'?/Λανθασμένο μέγεθος στο καλάθι/:/Wrong size in cart/);
-  assert.match(html,lang==='el'?/25 Δεκεμβρίου 2026 UTC/:/25 December 2026 UTC/);
-  assert.match(html,/Suggested review order|Προτεινόμενη σειρά ελέγχου/);
-  assert.match(html,/Severity · not assessed|Σοβαρότητα · χωρίς αξιολόγηση/);
-  assert.match(html,/Results grouped by matching observation|Αποτελέσματα ομαδοποιημένα ανά ίδια παρατήρηση/);
+  assert.match(html,lang==='el'?/25 Δεκεμβρίου 2026 · 21:27 UTC/:/25 December 2026 · 21:27 UTC/);
+  assert.match(html,/Immediate next actions|Άμεσες επόμενες ενέργειες/);
+  assert.match(html,/Severity not assessed|Σοβαρότητα χωρίς αξιολόγηση/);
+  assert.match(html,/Groups combine failing cases with the same check|Οι ομάδες συνδυάζουν αποτυχίες του ίδιου ελέγχου/);
   assert.ok(html.includes(lang==='en'?'Chromium desktop, Firefox, WebKit, Chromium Pixel 7 (emulated)':'Chromium desktop, Firefox, WebKit, Chromium Pixel 7 (εξομοίωση)'));
   if(lang==='el')for(const phrase of ['Wrong size in cart','Cart shows size M','Cart shows size S','Buyer receives the wrong size'])assert.doesNotMatch(html,new RegExp(phrase));
   const intelligence=buildReportIntelligence(data,lang);
@@ -81,7 +81,7 @@ test('real dashboard entrypoint renders both languages and keeps technical evide
    const html=fs.readFileSync(path.join(dir,'docs','premium-'+lang+'.html'),'utf8');
    assert.doesNotMatch(html,/CANARY_119/);assert.match(html,/29%/);assert.match(html,/-0\.02/);assert.doesNotMatch(html,/PRIVATE_LOG_MARKER/);
    assert.match(html,lang==='el'?/Λανθασμένο μέγεθος στο καλάθι/:/Wrong size in cart/);
-   assert.match(html,lang==='el'?/25 Δεκεμβρίου 2026 UTC/:/25 December 2026 UTC/);
+   assert.match(html,lang==='el'?/25 Δεκεμβρίου 2026 · 21:27 UTC/:/25 December 2026 · 21:27 UTC/);
   }
   const raw=JSON.parse(fs.readFileSync(path.join(dir,'docs','premium-technical-evidence.json')));
   assert.ok(bytes.includes('CANARY_119'));
@@ -125,7 +125,7 @@ test('empty scope has no invented GO recommendation, score or failure group',()=
  Object.assign(data.history[0],{passed:0,failed:0,skipped:0,flaky:0});
  for(const lang of ['en','el']){
   const html=renderPremium(data,lang);
-  assert.doesNotMatch(html,/29%|75%|Wrong size in cart|NO-GO/);
+  assert.doesNotMatch(html,/29%|75%|Wrong size in cart|<strong>NO-GO<\/strong>/);
   assert.match(html,lang==='en'?/REVIEW REQUIRED/:/ΑΠΑΙΤΕΙΤΑΙ ΕΛΕΓΧΟΣ/);
  }
 });

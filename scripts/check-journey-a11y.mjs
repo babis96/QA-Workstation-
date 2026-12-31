@@ -26,8 +26,9 @@ const server = createServer((req, res) => {
   };
   if (p === '/') return respond(page('Shop', '<button id="menu">Μενού</button><input type="search" aria-label="Αναζήτηση"><a class="product" href="/product/1">Προϊόν 1</a>'));
   if (p === '/product/1') return respond(page('Προϊόν 1',
-    (mode.overlay ? '<div id="ov" style="display:none;position:fixed;inset:0"></div><style>@media(max-width:600px){#ov{display:block!important}}</style>' : '') +
-    '<p>Τιμή: €12.00</p><select id="variant" aria-label="Παραλλαγή"><option>M</option><option>S</option></select><button id="add" onclick="sessionStorage.setItem(\'c\',1)">Add to cart</button><a href="/cart">Καλάθι</a>'));
+    ('<p>Τιμή: €12.00</p><span style="position:relative;display:inline-block"><select id="variant" aria-label="Παραλλαγή"><option>M</option><option>S</option></select>' +
+      (mode.overlay ? '<div id="ov" style="display:none;position:absolute;inset:0"></div><style>@media(max-width:600px){#ov{display:block!important}}</style>' : '') +
+      '</span><button id="add" onclick="sessionStorage.setItem(\'c\',1)">Add to cart</button><a href="/cart">Καλάθι</a>')));
   if (p === '/cart') return respond(page('Καλάθι', '<a href="/checkout">Checkout</a>'));
   if (p === '/checkout') {
     const field = n => mode.unlabeled ? '<input name="' + n + '" required' + (mode.trap && n === 'email' ? ' onkeydown="if(event.key===\'Tab\')event.preventDefault()"' : '') + '>'

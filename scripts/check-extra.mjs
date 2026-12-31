@@ -95,7 +95,7 @@ try {
   fs.mkdirSync(path.join(dir, 'tests')); fs.mkdirSync(path.join(dir, 'lib'));
   for (const f of ['helpers.ts', 'extra-helpers.ts', 'http.spec.ts', 'content.spec.ts', 'privacy.spec.ts', 'a11y-pages.spec.ts', 'weight.spec.ts', 'exposure.spec.ts', 'pricing.spec.ts', 'checkout-contract.ts', 'sandbox.spec.ts'])
     if (fs.existsSync(path.join(root, 'tests', f))) fs.copyFileSync(path.join(root, 'tests', f), path.join(dir, 'tests', f));
-  for (const f of ['rules.cjs', 'http-checks.cjs']) fs.copyFileSync(path.join(root, 'lib', f), path.join(dir, 'lib', f));
+  for (const f of ['rules.cjs', 'http-checks.cjs', 'aster-origin-http.cjs', 'aster-arena.cjs']) fs.copyFileSync(path.join(root, 'lib', f), path.join(dir, 'lib', f));
   fs.copyFileSync(path.join(root, 'playwright.config.ts'), path.join(dir, 'playwright.config.ts'));
   fs.writeFileSync(path.join(dir, 'sites.json'), JSON.stringify({ sites: [{ name: 'Extra Fixture', baseURL: `http://127.0.0.1:${mainPort}`,
     content: { paths: ['/', '/about'] }, a11yPages: { paths: ['/', '/about'] }, weight: { paths: ['/'] }, http: { redirects: ['/legacy'] },

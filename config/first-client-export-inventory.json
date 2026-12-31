@@ -1,7 +1,7 @@
 [
   {
     "path": "dashboard.mjs",
-    "sha256": "9d6b739e5c74b5dedd8435a989b81a42a827e9771fbc6fd5e73554edf77e421f",
+    "sha256": "7fad6699fb293555e93e71f6ee4bad6e929dc601b786408d781e2e1032b2db4a",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -102,6 +102,20 @@
   {
     "path": "lib/dashboard-client-records.mjs",
     "sha256": "ec3d341e524979ff3f961254ed0e83803f9da9b7997d3d8bad9c596248d1b926",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "lib/ecja-local-boundary-worker.mjs",
+    "sha256": "87b5f3af4cfcfa0ef95e19b79c7f510e1223d40f2652a04e978c7d0c5f634cdb",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -599,7 +613,7 @@
   },
   {
     "path": "scripts/check-checkout.mjs",
-    "sha256": "772446075ee77dac79434b15c63c7e9b4819aa64e1749b1629aa8d25694bdbbd",
+    "sha256": "509cdfe0baaf027e69b9936398993b5b4d4ff7a040e76bd4bc40468f127b108b",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -614,7 +628,7 @@
   },
   {
     "path": "scripts/check-delivery.mjs",
-    "sha256": "db5d88e0f0efd82b6ad7aaa960f27e1a19b184d136abd6f16694c40fdc91c5b1",
+    "sha256": "1d13f6203cb103dead12e5f1ca1400e3c359ff21c2c4f36266713271d0cd6d52",
     "assessment": "static",
     "signals": {
       "scope": false,
@@ -645,7 +659,7 @@
   },
   {
     "path": "scripts/check-extra.mjs",
-    "sha256": "256bac136030c6cb13921de30e72abdec30df678ad36f9f99193b5b6c955ae22",
+    "sha256": "3798e3e966adc246f3d3822c8e76a60c2011b861b02ad660c2d4ae60ab099088",
     "assessment": "static",
     "signals": {
       "scope": false,
@@ -675,7 +689,7 @@
   },
   {
     "path": "scripts/check-journey-a11y.mjs",
-    "sha256": "29d6519ff231de3c048d5532a262903de9492f13c1380ed123ed83c19fc6a58b",
+    "sha256": "015f0357f8ab6569085d86ef724c1a043569dd8058db0f3b8781ecae46e9072d",
     "assessment": "static",
     "signals": {
       "scope": false,
@@ -735,7 +749,7 @@
   },
   {
     "path": "scripts/check-pages-fixture.mjs",
-    "sha256": "0da4dfdc8a2d6c2182349a2a1d0c82f97bef93ced141067704609aa7677e4a01",
+    "sha256": "32881c62035bfd214453369b52d194b806680116438c5d44e7eefcf484dde30a",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -780,7 +794,7 @@
   },
   {
     "path": "scripts/check-pricing.mjs",
-    "sha256": "3cfb23867c81d3f1471084e2f6a0a3ee96ad9ed09ff23a4aaeb2e56039e71ba4",
+    "sha256": "0d03f8470762ef4815baa7a296194f1db2003d0e0f23c9947c1185761e7d654b",
     "assessment": "static",
     "signals": {
       "scope": false,
@@ -1287,7 +1301,7 @@
   },
   {
     "path": "scripts/test-premium-v4.mjs",
-    "sha256": "28941db1dd6886d0d873f2f53c0d8777ab0b00f4ed4a79b5209bd139aae38b06",
+    "sha256": "04f262fa740b412bc7157258fc977cb160020be1553f852b70535ecb03cfb0a7",
     "assessment": "static",
     "signals": {
       "scope": true,

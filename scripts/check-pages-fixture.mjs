@@ -57,7 +57,7 @@ try {
   assert.equal(await run([exporter, 'results.json', 'Fixture', 'delivery']), 0);
   assert.ok(!fs.existsSync(path.join(dir,'delivery')));
   assert.equal(fs.readFileSync(path.join(dir, 'delivery.pending/report.pdf')).subarray(0, 5).toString(), '%PDF-');
-  assert.deepEqual(fs.readdirSync(path.join(dir, 'delivery.pending')).sort(), ['index.html', 'receipt.json', 'report.pdf']);
+  assert.deepEqual(fs.readdirSync(path.join(dir, 'delivery.pending')).sort(), ['index.html', 'premium-el.html', 'premium-el.pdf', 'receipt.json', 'report.pdf']);
   if(process.env.QA_DEMO_EXPORT)exportPrivateFixturePackage(path.join(dir,'delivery.pending'),process.env.QA_DEMO_EXPORT,'delivery');
   // The unscoped legacy entrypoint must refuse to create a PDF.
   assert.notEqual(await run([path.join(root, 'report-pdf.mjs')],{unscoped:true}), 0);

@@ -8,13 +8,16 @@ test('local coverage enumerates all 121 cases and preserves unsupported blockers
  assert.equal(new Set(plan.cases.map(c=>c.id)).size,121);
  assert.equal(plan.cases.filter(c=>c.runner==='owned-checkout').length,12);
  assert.equal(plan.cases.filter(c=>c.runner==='owned-financial').length,18);
+  assert.equal(plan.cases.filter(c=>c.runner==='owned-storefront').length,41);
+  assert.equal(plan.cases.filter(c=>c.runner==='owned-boundary').length,14);
+  assert.equal(plan.cases.filter(c=>c.runner==='owned-payment').length,6);
  assert.ok(plan.cases.filter(c=>!c.runner).every(c=>c.planReason));
  assert.throws(()=>planLocalEcjaCoverage({ids:['ECJA-T122']}));
  assert.throws(()=>planLocalEcjaCoverage({url:'https://example.invalid'}));
 });
 
 test('local coverage retains blocked cases and partial browser evidence',{timeout:120000},async()=>{
- const result=await runLocalEcjaCoverage({ids:['ECJA-T027','ECJA-T049','ECJA-T001'],engines:['chromium']});
+ const result=await runLocalEcjaCoverage({ids:['ECJA-T027','ECJA-T049','ECJA-T017'],engines:['chromium']});
  assert.equal(result.complete,false);
  assert.equal(result.independentlyCertified,false);
  assert.equal(result.releaseAuthorized,false);

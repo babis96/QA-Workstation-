@@ -2,6 +2,18 @@
   "version": 1,
   "paths": [
     {
+      "path": "dashboard.mjs",
+      "sha256": "7fad6699fb293555e93e71f6ee4bad6e929dc601b786408d781e2e1032b2db4a",
+      "status": "review-required",
+      "reason": "New or changed output path. Independently review scope, privacy, approval and failure behavior before production use."
+    },
+    {
+      "path": "lib/ecja-local-boundary-worker.mjs",
+      "sha256": "87b5f3af4cfcfa0ef95e19b79c7f510e1223d40f2652a04e978c7d0c5f634cdb",
+      "status": "review-required",
+      "reason": "New or changed output path. Independently review scope, privacy, approval and failure behavior before production use."
+    },
+    {
       "path": "lib/first-client-rehearsal.mjs",
       "sha256": "4bb544e8a96facf3a6f23ba227fe0710653123de3dc292b5ea551ad221f60e9f",
       "status": "review-required",
@@ -72,6 +84,42 @@
       "reason": "Visual fixture writes private mode assets; review output path, scope and retention."
     },
     {
+      "path": "scripts/check-checkout.mjs",
+      "sha256": "509cdfe0baaf027e69b9936398993b5b4d4ff7a040e76bd4bc40468f127b108b",
+      "status": "review-required",
+      "reason": "New or changed output path. Independently review scope, privacy, approval and failure behavior before production use."
+    },
+    {
+      "path": "scripts/check-delivery.mjs",
+      "sha256": "1d13f6203cb103dead12e5f1ca1400e3c359ff21c2c4f36266713271d0cd6d52",
+      "status": "review-required",
+      "reason": "New or changed output path. Independently review scope, privacy, approval and failure behavior before production use."
+    },
+    {
+      "path": "scripts/check-engagement.mjs",
+      "sha256": "8e7ba7488559697a998786b11b24e815bef50c187e4982fcc4061ad1d746ba8d",
+      "status": "review-required",
+      "reason": "Synthetic preflight origin binding changed; private output and scope remain subject to independent review."
+    },
+    {
+      "path": "scripts/check-extra.mjs",
+      "sha256": "3798e3e966adc246f3d3822c8e76a60c2011b861b02ad660c2d4ae60ab099088",
+      "status": "review-required",
+      "reason": "New or changed output path. Independently review scope, privacy, approval and failure behavior before production use."
+    },
+    {
+      "path": "scripts/check-journey-a11y.mjs",
+      "sha256": "015f0357f8ab6569085d86ef724c1a043569dd8058db0f3b8781ecae46e9072d",
+      "status": "review-required",
+      "reason": "New or changed output path. Independently review scope, privacy, approval and failure behavior before production use."
+    },
+    {
+      "path": "scripts/check-launch-onboarding.mjs",
+      "sha256": "8f4b830da8be8bc4deb32c39cef27648761a32d8cbdca6c0bf5e442b310cf55f",
+      "status": "review-required",
+      "reason": "Synthetic preflight origin binding changed; private output and scope remain subject to independent review."
+    },
+    {
       "path": "scripts/check-ops.mjs",
       "sha256": "b9f61895d6366ef132c1c277cb51eabc47e44163d148ae451e2c67c80323f2a5",
       "status": "scoped-review",
@@ -83,6 +131,12 @@
       }
     },
     {
+      "path": "scripts/check-pages-fixture.mjs",
+      "sha256": "32881c62035bfd214453369b52d194b806680116438c5d44e7eefcf484dde30a",
+      "status": "review-required",
+      "reason": "New or changed output path. Independently review scope, privacy, approval and failure behavior before production use."
+    },
+    {
       "path": "scripts/check-premium-pdf.mjs",
       "sha256": "84dc39cae056032f7ef4ee7659d937c3195ac8bf8c6e6cd586f72012d5aab7b5",
       "status": "scoped-review",
@@ -92,6 +146,12 @@
         "name": "visual output cannot target a shared directory or replace existing files",
         "sha256": "9cb5ec3b454ce46bd3761fe7b8d00bbe9e3a7c5f0c8b29ad1846630ca0218b2c"
       }
+    },
+    {
+      "path": "scripts/check-pricing.mjs",
+      "sha256": "0d03f8470762ef4815baa7a296194f1db2003d0e0f23c9947c1185761e7d654b",
+      "status": "review-required",
+      "reason": "New or changed output path. Independently review scope, privacy, approval and failure behavior before production use."
     },
     {
       "path": "scripts/check-runtime-offline-reinstall.mjs",
@@ -146,16 +206,10 @@
       "reason": "Design proof PDF writes a local file; review scope and output controls."
     },
     {
-      "path": "scripts/check-engagement.mjs",
-      "sha256": "8e7ba7488559697a998786b11b24e815bef50c187e4982fcc4061ad1d746ba8d",
+      "path": "scripts/test-premium-v4.mjs",
+      "sha256": "04f262fa740b412bc7157258fc977cb160020be1553f852b70535ecb03cfb0a7",
       "status": "review-required",
-      "reason": "Synthetic preflight origin binding changed; private output and scope remain subject to independent review."
-    },
-    {
-      "path": "scripts/check-launch-onboarding.mjs",
-      "sha256": "8f4b830da8be8bc4deb32c39cef27648761a32d8cbdca6c0bf5e442b310cf55f",
-      "status": "review-required",
-      "reason": "Synthetic preflight origin binding changed; private output and scope remain subject to independent review."
+      "reason": "New or changed output path. Independently review scope, privacy, approval and failure behavior before production use."
     }
   ]
 }

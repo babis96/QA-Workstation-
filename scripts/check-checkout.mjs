@@ -90,39 +90,46 @@ try {
   assert.equal(await run([path.join(root, 'scripts/client-report.mjs'), 'results.json', 'Checkout Demo', 'delivery']), 0);
   const pdfText = execFileSync('pdftotext', ['-layout',path.join(dir, 'delivery.pending/report.pdf'),'-'], { encoding: 'utf8' });
   const currentStats=JSON.parse(fs.readFileSync(path.join(dir,'results.json'),'utf8')).stats;
+  // The client PDF uses the locked premium layout. Raw extraction preserves
+  // finding order; the internal dashboard retains its own attribution table.
+  const pdfRaw = execFileSync('pdftotext',['-raw',path.join(dir,'delivery.pending/report.pdf'),'-'],{encoding:'utf8'}).replace(/\s+/g,' ');
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage();
+    const expected = {
+      'CART-VARIANT':['Chromium desktop, Chromium Pixel 7, Firefox, WebKit','desktop S · Firefox S · WebKit S · mobile S'],
+      'CART-SUBTOTAL':['Chromium desktop, Chromium Pixel 7, Firefox, WebKit','desktop 23.98 · Firefox 23.98 · WebKit 23.98 · mobile 23.98'],
+      'CART-SKU':['Chromium desktop, Chromium Pixel 7, Firefox, WebKit','desktop · Firefox · WebKit · mobile'],
+      'CHECKOUT-ENTRY':['Chromium desktop, Chromium Pixel 7, Firefox, WebKit','desktop μη διαθέσιμο · Firefox μη διαθέσιμο · WebKit μη διαθέσιμο · mobile μη διαθέσιμο'],
+      'CART-CURRENCY':['Firefox','Firefox USD'],
+    };
     for (const file of ['docs/index.html','delivery.pending/index.html']) {
       await page.goto(pathToFileURL(path.join(dir, file)).href);
       await page.setViewportSize({width:360,height:800});
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),file + ': mobile horizontal overflow');
       await page.setViewportSize({width:1280,height:720});
-      const body = await page.locator('#app').innerText();
-      if (file.startsWith('docs/')) {
+      const internal=file.startsWith('docs/');
+      const body=await page.locator(internal?'#app':'body').innerText();
+      if(internal){
         const executed=currentStats.expected+currentStats.unexpected+currentStats.flaky;
         const percent=Math.round(100*currentStats.expected/executed);
         assert.ok(body.includes(percent+'%'));
         assert.ok(body.includes('Εκτελέστηκαν '+executed+' από '+(executed+currentStats.skipped)+' περιπτώσεις'));
-        assert.ok(!body.includes('Ολοκλήρωση σχεδίου eShop'));
       }
-      else assert.ok(!body.includes('Ολοκλήρωση σχεδίου eShop'));
-      for (const [code, engines] of Object.entries({
-        'CART-VARIANT':'Chromium desktop, Chromium Pixel 7, Firefox, WebKit',
-        'CART-SUBTOTAL':'Chromium desktop, Chromium Pixel 7, Firefox, WebKit',
-        'CART-SKU':'Chromium desktop, Chromium Pixel 7, Firefox, WebKit',
-        'CHECKOUT-ENTRY':'Chromium desktop, Chromium Pixel 7, Firefox, WebKit',
-        'CART-CURRENCY':'Firefox',
-      })) {
-        assert.equal(await page.locator('[data-fault="'+code+'"] .engines').innerText(), engines);
-        const line = pdfText.split('\n').find(line => line.includes(code) && line.includes('Firefox'));
-        assert.ok(line, 'missing PDF attribution for ' + code);
-        assert.equal(line.slice(line.indexOf(code)).trim().replace(/\s+/g,' '), code + ' ' + engines);
+      assert.ok(!body.includes('Ολοκλήρωση σχεδίου eShop'));
+      for(const [code,[engines,profiles]] of Object.entries(expected)){
+        if(internal)assert.equal(await page.locator('[data-fault="'+code+'"] .engines').innerText(),engines);
+        else{
+          const finding=page.locator('article.finding').filter({has:page.locator('.finding-meta span').filter({hasText:new RegExp('^'+code+'(?: ·|$)')})});
+          assert.equal(await finding.count(),1,code);
+          assert.equal((await finding.locator('.by-profile > span:last-child').innerText()).replace(/\s+/g,' '),profiles,code);
+          const head=pdfRaw.indexOf(code+' ΑΥΤΟΜΑΤΟΠΟΙΗΜΕΝΟ');
+          assert.ok(head>=0&&pdfRaw.slice(head,head+1200).includes('ΑΝΑ ΠΡΟΦΙΛ '+profiles),'PDF attribution '+code);
+        }
       }
-      for (const label of ['CART-VARIANT','CART-SUBTOTAL','CHECKOUT-ENTRY','CART-SKU','BLOCKED','OUT-OF-SCOPE','T42','24.00','v2']) {
-        assert.ok(body.includes(label), file + ': ' + label);
-        assert.ok(pdfText.includes(label), 'PDF: ' + label);
-      }
+      const labels=internal?['CART-VARIANT','CART-SUBTOTAL','CHECKOUT-ENTRY','CART-SKU','BLOCKED','OUT-OF-SCOPE','T42','24.00','v2']:
+       ['CART-VARIANT','CART-SUBTOTAL','CHECKOUT-ENTRY','CART-SKU','Φραγή πρόσβασης','Εκτός ανάθεσης','T42','24.00'];
+      for(const label of labels){assert.ok(body.includes(label),file+': '+label);if(!internal)assert.ok(pdfText.includes(label),'PDF: '+label);}
     }
     // Capture evidence in a real browser, enter the finding and export it through the same UI as a tester.
     const evidence = await browser.newPage({ viewport: { width: 640, height: 320 } });
@@ -165,8 +172,8 @@ try {
     fs.writeFileSync(notesPath,JSON.stringify(notes),{mode:0o600});
     assert.equal(await run([path.join(root,'scripts/client-report.mjs'),'results.json','Checkout Demo','combined','manual-qa.json']),0);
     const combined = path.join(dir,'combined.pending/report.pdf');
-    const extracted = execFileSync('pdftotext',['-layout',combined,'-'],{encoding:'utf8'}).replace(/\s+/g,' ');
-    for (const v of [...Object.values(fields),'M-001','CART-VARIANT','CHECKOUT-ENTRY','Σχετική αποτυχία αυτοματισμού','variant (desktop)']) assert.ok(extracted.includes(v),v);
+    const extracted = execFileSync('pdftotext',['-raw',combined,'-'],{encoding:'utf8'}).replace(/\s+/g,' ');
+    for (const v of [...Object.values(fields),'M-001','CART-VARIANT','CHECKOUT-ENTRY','Συμφωνεί με M-001']) assert.ok(extracted.includes(v),v);
     assert.ok(!extracted.includes('Αποθήκευση ευρήματος'));
     assert.match(execFileSync('pdfimages',['-list',combined],{encoding:'utf8'}),/image\s+640\s+320\b/);
     const imported = JSON.parse(fs.readFileSync(path.join(dir,'manual-qa.json')));

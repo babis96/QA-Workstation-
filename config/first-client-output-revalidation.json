@@ -3,31 +3,18 @@
   "historical_review": "config/legacy-output-review.json",
   "overrides": [
     {
-      "id": "OUT-028",
-      "path": "scripts/check-premium-pdf.mjs",
-      "historical_sha256": "ea0393c7d755bf0ba1f196ec0da2a4611ed5acb77fb450d57746bd1c1bb9dff2",
-      "current_sha256": "84dc39cae056032f7ef4ee7659d937c3195ac8bf8c6e6cd586f72012d5aab7b5",
-      "source_change_commit": "deeebd9b3b21aaaf743afb25e1f563151f83d6ee",
-      "reason": "V4 PDF privacy and dynamic report checks were added after the historical review.",
+      "id": "OUT-001",
+      "path": "dashboard.mjs",
+      "historical_sha256": "9d6b739e5c74b5dedd8435a989b81a42a827e9771fbc6fd5e73554edf77e421f",
+      "current_sha256": "7fad6699fb293555e93e71f6ee4bad6e929dc601b786408d781e2e1032b2db4a",
+      "source_change_commit": null,
+      "change_reference": "first-client engineering and V4 regression revalidation",
+      "reason": "Current source changed for scoped safety or V4 contract regression checks. Historical review remains pinned.",
       "test": {
-        "path": "tests/pdf-visual-boundary.test.mjs",
-        "sha256": "9cb5ec3b454ce46bd3761fe7b8d00bbe9e3a7c5f0c8b29ad1846630ca0218b2c",
-        "name": "visual output cannot target a shared directory or replace existing files",
-        "witness": "check-premium-pdf.mjs"
-      }
-    },
-    {
-      "id": "OUT-035",
-      "path": "scripts/client-report.mjs",
-      "historical_sha256": "b33df70575d1b0859bb26a6fa63b3010d9f9f05a6d4da8c48b907fa85fd0acf0",
-      "current_sha256": "b55508e65353b6d32a56e0ae95c73349ea3bb1174d1c2b5ac8115b01b84804de",
-      "source_change_commit": "856772285c1a7642fe6b090a1c342870f8948d09",
-      "reason": "Client export now requires the premium layout and validates approved PDF bytes.",
-      "test": {
-        "path": "tests/client-report-diagnostics.test.mjs",
-        "sha256": "52ceb15e0cca46d4c565f8cf35cf9cec6f2cd3607da0bb4c95052cec9e528c5e",
-        "name": "client export returns bounded distinct codes for foreign manual source and run",
-        "witness": "client-report.mjs"
+        "path": "tests/dashboard-fixture-identities.test.mjs",
+        "sha256": "b9a05ab2de70f76458198197b85657933fc07815dde8cb53b7f7036d7b4203f2",
+        "name": "fixture scopes authorize rendering without changing finding identities",
+        "witness": "dashboard.mjs"
       }
     },
     {
@@ -46,18 +33,33 @@
       }
     },
     {
-      "id": "OUT-024",
-      "path": "scripts/check-ops.mjs",
-      "historical_sha256": "74091b4e01d6df91f109240df167332f4c1d21ac7ef7d099e53b8fb90628cfb0",
-      "current_sha256": "b9f61895d6366ef132c1c277cb51eabc47e44163d148ae451e2c67c80323f2a5",
+      "id": "OUT-016",
+      "path": "scripts/check-checkout.mjs",
+      "historical_sha256": "772446075ee77dac79434b15c63c7e9b4819aa64e1749b1629aa8d25694bdbbd",
+      "current_sha256": "509cdfe0baaf027e69b9936398993b5b4d4ff7a040e76bd4bc40468f127b108b",
       "source_change_commit": null,
-      "change_reference": "first-client guarded readiness CLI fixture",
-      "reason": "Synthetic operations fixture now supplies a private scoped reservation for readiness probes.",
+      "change_reference": "first-client engineering and V4 regression revalidation",
+      "reason": "Current source changed for scoped safety or V4 contract regression checks. Historical review remains pinned.",
       "test": {
-        "path": "tests/legacy-fixture-commands.test.mjs",
-        "sha256": "8cec086c2b09073ea76e2782e53cc59857731e77e98e1ab0da807dc6dabd90f3",
-        "name": "operations checks validate local gates",
-        "witness": "check-ops.mjs"
+        "path": "tests/legacy-browser-fixture-commands.test.mjs",
+        "sha256": "3f6df6e2e7f1fc33c449e5ee146a702897bbdf728e51ad7f18719652f28a37df",
+        "name": "checkout fixture checks isolated reports",
+        "witness": "check-checkout.mjs"
+      }
+    },
+    {
+      "id": "OUT-017",
+      "path": "scripts/check-delivery.mjs",
+      "historical_sha256": "db5d88e0f0efd82b6ad7aaa960f27e1a19b184d136abd6f16694c40fdc91c5b1",
+      "current_sha256": "1d13f6203cb103dead12e5f1ca1400e3c359ff21c2c4f36266713271d0cd6d52",
+      "source_change_commit": null,
+      "change_reference": "first-client engineering and V4 regression revalidation",
+      "reason": "Current source changed for scoped safety or V4 contract regression checks. Historical review remains pinned.",
+      "test": {
+        "path": "tests/legacy-browser-fixture-commands.test.mjs",
+        "sha256": "3f6df6e2e7f1fc33c449e5ee146a702897bbdf728e51ad7f18719652f28a37df",
+        "name": "delivery fixture checks recovery and private PDF output",
+        "witness": "check-delivery.mjs"
       }
     },
     {
@@ -76,6 +78,36 @@
       }
     },
     {
+      "id": "OUT-019",
+      "path": "scripts/check-extra.mjs",
+      "historical_sha256": "256bac136030c6cb13921de30e72abdec30df678ad36f9f99193b5b6c955ae22",
+      "current_sha256": "3798e3e966adc246f3d3822c8e76a60c2011b861b02ad660c2d4ae60ab099088",
+      "source_change_commit": null,
+      "change_reference": "first-client engineering and V4 regression revalidation",
+      "reason": "Current source changed for scoped safety or V4 contract regression checks. Historical review remains pinned.",
+      "test": {
+        "path": "tests/legacy-browser-fixture-commands.test.mjs",
+        "sha256": "3f6df6e2e7f1fc33c449e5ee146a702897bbdf728e51ad7f18719652f28a37df",
+        "name": "extra fixture checks detect defects without false findings",
+        "witness": "check-extra.mjs"
+      }
+    },
+    {
+      "id": "OUT-022",
+      "path": "scripts/check-journey-a11y.mjs",
+      "historical_sha256": "29d6519ff231de3c048d5532a262903de9492f13c1380ed123ed83c19fc6a58b",
+      "current_sha256": "015f0357f8ab6569085d86ef724c1a043569dd8058db0f3b8781ecae46e9072d",
+      "source_change_commit": null,
+      "change_reference": "first-client engineering and V4 regression revalidation",
+      "reason": "Current source changed for scoped safety or V4 contract regression checks. Historical review remains pinned.",
+      "test": {
+        "path": "tests/legacy-browser-fixture-commands.test.mjs",
+        "sha256": "3f6df6e2e7f1fc33c449e5ee146a702897bbdf728e51ad7f18719652f28a37df",
+        "name": "journey fixture checks accessibility and performance",
+        "witness": "check-journey-a11y.mjs"
+      }
+    },
+    {
       "id": "OUT-023",
       "path": "scripts/check-launch-onboarding.mjs",
       "historical_sha256": "487248c9cc00b88245cdf88a2341635c4e79862209e1934d0c66bba75d853ce1",
@@ -88,6 +120,94 @@
         "sha256": "8cec086c2b09073ea76e2782e53cc59857731e77e98e1ab0da807dc6dabd90f3",
         "name": "launch onboarding rejects incomplete consent",
         "witness": "check-launch-onboarding.mjs"
+      }
+    },
+    {
+      "id": "OUT-024",
+      "path": "scripts/check-ops.mjs",
+      "historical_sha256": "74091b4e01d6df91f109240df167332f4c1d21ac7ef7d099e53b8fb90628cfb0",
+      "current_sha256": "b9f61895d6366ef132c1c277cb51eabc47e44163d148ae451e2c67c80323f2a5",
+      "source_change_commit": null,
+      "change_reference": "first-client guarded readiness CLI fixture",
+      "reason": "Synthetic operations fixture now supplies a private scoped reservation for readiness probes.",
+      "test": {
+        "path": "tests/legacy-fixture-commands.test.mjs",
+        "sha256": "8cec086c2b09073ea76e2782e53cc59857731e77e98e1ab0da807dc6dabd90f3",
+        "name": "operations checks validate local gates",
+        "witness": "check-ops.mjs"
+      }
+    },
+    {
+      "id": "OUT-026",
+      "path": "scripts/check-pages-fixture.mjs",
+      "historical_sha256": "0da4dfdc8a2d6c2182349a2a1d0c82f97bef93ced141067704609aa7677e4a01",
+      "current_sha256": "32881c62035bfd214453369b52d194b806680116438c5d44e7eefcf484dde30a",
+      "source_change_commit": null,
+      "change_reference": "first-client engineering and V4 regression revalidation",
+      "reason": "Current source changed for scoped safety or V4 contract regression checks. Historical review remains pinned.",
+      "test": {
+        "path": "tests/legacy-browser-fixture-commands.test.mjs",
+        "sha256": "3f6df6e2e7f1fc33c449e5ee146a702897bbdf728e51ad7f18719652f28a37df",
+        "name": "pages fixture checks clean and faulty reports",
+        "witness": "check-pages-fixture.mjs"
+      }
+    },
+    {
+      "id": "OUT-028",
+      "path": "scripts/check-premium-pdf.mjs",
+      "historical_sha256": "ea0393c7d755bf0ba1f196ec0da2a4611ed5acb77fb450d57746bd1c1bb9dff2",
+      "current_sha256": "84dc39cae056032f7ef4ee7659d937c3195ac8bf8c6e6cd586f72012d5aab7b5",
+      "source_change_commit": "deeebd9b3b21aaaf743afb25e1f563151f83d6ee",
+      "reason": "V4 PDF privacy and dynamic report checks were added after the historical review.",
+      "test": {
+        "path": "tests/pdf-visual-boundary.test.mjs",
+        "sha256": "9cb5ec3b454ce46bd3761fe7b8d00bbe9e3a7c5f0c8b29ad1846630ca0218b2c",
+        "name": "visual output cannot target a shared directory or replace existing files",
+        "witness": "check-premium-pdf.mjs"
+      }
+    },
+    {
+      "id": "OUT-029",
+      "path": "scripts/check-pricing.mjs",
+      "historical_sha256": "3cfb23867c81d3f1471084e2f6a0a3ee96ad9ed09ff23a4aaeb2e56039e71ba4",
+      "current_sha256": "0d03f8470762ef4815baa7a296194f1db2003d0e0f23c9947c1185761e7d654b",
+      "source_change_commit": null,
+      "change_reference": "first-client engineering and V4 regression revalidation",
+      "reason": "Current source changed for scoped safety or V4 contract regression checks. Historical review remains pinned.",
+      "test": {
+        "path": "tests/legacy-browser-fixture-commands.test.mjs",
+        "sha256": "3f6df6e2e7f1fc33c449e5ee146a702897bbdf728e51ad7f18719652f28a37df",
+        "name": "pricing fixture checks exact financial rows",
+        "witness": "check-pricing.mjs"
+      }
+    },
+    {
+      "id": "OUT-035",
+      "path": "scripts/client-report.mjs",
+      "historical_sha256": "b33df70575d1b0859bb26a6fa63b3010d9f9f05a6d4da8c48b907fa85fd0acf0",
+      "current_sha256": "b55508e65353b6d32a56e0ae95c73349ea3bb1174d1c2b5ac8115b01b84804de",
+      "source_change_commit": "856772285c1a7642fe6b090a1c342870f8948d09",
+      "reason": "Client export now requires the premium layout and validates approved PDF bytes.",
+      "test": {
+        "path": "tests/client-report-diagnostics.test.mjs",
+        "sha256": "52ceb15e0cca46d4c565f8cf35cf9cec6f2cd3607da0bb4c95052cec9e528c5e",
+        "name": "client export returns bounded distinct codes for foreign manual source and run",
+        "witness": "client-report.mjs"
+      }
+    },
+    {
+      "id": "OUT-056",
+      "path": "scripts/test-premium-v4.mjs",
+      "historical_sha256": "28941db1dd6886d0d873f2f53c0d8777ab0b00f4ed4a79b5209bd139aae38b06",
+      "current_sha256": "04f262fa740b412bc7157258fc977cb160020be1553f852b70535ecb03cfb0a7",
+      "source_change_commit": null,
+      "change_reference": "first-client engineering and V4 regression revalidation",
+      "reason": "Current source changed for scoped safety or V4 contract regression checks. Historical review remains pinned.",
+      "test": {
+        "path": "tests/legacy-browser-fixture-commands.test.mjs",
+        "sha256": "3f6df6e2e7f1fc33c449e5ee146a702897bbdf728e51ad7f18719652f28a37df",
+        "name": "premium fixture checks complete and escaped evidence",
+        "witness": "test-premium-v4.mjs"
       }
     }
   ],

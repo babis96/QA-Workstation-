@@ -50,7 +50,7 @@ jobs:
           node scripts/audit-implementation-trace.mjs --check
           node scripts/audit-first-client-trace.mjs --check
           node scripts/check-secrets.mjs
-          node --test tests/node/customer-onboarding.node.mjs tests/node/onboarding-private-mail.node.mjs tests/browser/customer-onboarding.ui.mjs tests/qbe-intake-history.test.cjs tests/phase-eh.test.mjs tests/private-retest-revisions.test.mjs tests/first-client-network-safety.test.mjs tests/first-client-preflight.test.mjs tests/qbe-authorized-staging.test.cjs tests/qbe-owned-cart-lab.test.mjs tests/fixture-policy-matrix.test.mjs tests/first-client-rehearsal.test.mjs tests/qbe-onboarding-discovery.test.mjs tests/qbe-onboarding-live.test.mjs tests/ecja-local-financial-runner.test.mjs tests/ecja-local-checkout-runner.test.mjs tests/ecja-local-coverage.test.mjs tests/first-client-unit-economics.test.cjs tests/qbe-growth-consent.test.mjs tests/qbe-recurring-guard.test.mjs tests/qbe-recurring-consent.test.mjs tests/qbe-recurring.test.cjs tests/qbe-work-time.test.cjs tests/qbe-migration-retry.test.cjs tests/fixture-stop-monitor.test.mjs tests/fixture-retest-recovery.test.mjs tests/sqlite-recovery.test.mjs
+          node --test tests/node/customer-onboarding.node.mjs tests/node/onboarding-private-mail.node.mjs tests/browser/customer-onboarding.ui.mjs tests/qbe-intake-history.test.cjs tests/phase-eh.test.mjs tests/private-retest-revisions.test.mjs tests/first-client-network-safety.test.mjs tests/first-client-preflight.test.mjs tests/qbe-authorized-staging.test.cjs tests/qbe-owned-cart-lab.test.mjs tests/fixture-policy-matrix.test.mjs tests/first-client-rehearsal.test.mjs tests/qbe-onboarding-discovery.test.mjs tests/qbe-onboarding-live.test.mjs tests/ecja-local-financial-runner.test.mjs tests/ecja-local-checkout-runner.test.mjs tests/ecja-local-storefront-runner.test.mjs tests/ecja-local-boundary.test.mjs tests/premium-localization-projection.test.mjs tests/ecja-local-coverage.test.mjs tests/first-client-unit-economics.test.cjs tests/qbe-growth-consent.test.mjs tests/qbe-recurring-guard.test.mjs tests/qbe-recurring-consent.test.mjs tests/qbe-recurring.test.cjs tests/qbe-work-time.test.cjs tests/qbe-migration-retry.test.cjs tests/fixture-stop-monitor.test.mjs tests/fixture-retest-recovery.test.mjs tests/sqlite-recovery.test.mjs
       - name: Observe fixed synthetic financial contracts in three browsers
         run: |
           node scripts/ecja-local-financial.mjs > "$RUNNER_TEMP/qa-financial-observations.json"
@@ -59,6 +59,18 @@ jobs:
         run: |
           node scripts/ecja-local-checkout.mjs > "$RUNNER_TEMP/qa-checkout-observations.json"
           node -e "const r=require(process.env.RUNNER_TEMP+'/qa-checkout-observations.json'); if(!r.complete || r.independentlyCertified || r.releaseAuthorized) process.exit(1); console.log('LOCAL_CHECKOUT_CASES '+r.rows.length)"
+      - name: Observe fixed owned storefront contracts in three browsers
+        run: |
+          node scripts/ecja-local-storefront.mjs > "$RUNNER_TEMP/qa-storefront-observations.json"
+          node -e "const r=require(process.env.RUNNER_TEMP+'/qa-storefront-observations.json'); if(!r.complete || r.independentlyCertified || r.releaseAuthorized) process.exit(1); console.log('LOCAL_STOREFRONT_CASES '+r.rows.length)"
+      - name: Observe fixed local API and safety boundaries
+        run: |
+          node scripts/ecja-local-boundary.mjs ECJA-T102 ECJA-T103 ECJA-T104 ECJA-T105 ECJA-T{112..121} > "$RUNNER_TEMP/qa-boundary-observations.json"
+          node -e "const r=require(process.env.RUNNER_TEMP+'/qa-boundary-observations.json'); if(r.length!==14 || r.some(x=>x.status!=='observed-local')) process.exit(1); console.log('LOCAL_BOUNDARY_CASES '+r.length)"
+      - name: Observe synthetic payment and CRM contracts
+        run: |
+          node scripts/ecja-local-payment.mjs > "$RUNNER_TEMP/qa-payment-observations.json"
+          node -e "const r=require(process.env.RUNNER_TEMP+'/qa-payment-observations.json'); if(!r.complete || r.independentlyCertified || r.releaseAuthorized || r.rows.length!==6) process.exit(1); console.log('LOCAL_PAYMENT_CASES '+r.rows.length)"
       - name: Verify local API, delivery and operator time boundaries
         run: |
           node --test tests/qbe-ecja-api-fixture.test.mjs tests/ecja-api-sandbox-boundaries.test.mjs tests/qbe-delivery.test.cjs tests/qbe-delivery-boundaries.test.cjs tests/qbe-work-time.test.cjs tests/qbe-finding-clusters.test.cjs tests/qbe-live-screen.test.cjs
