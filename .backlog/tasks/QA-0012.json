@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0012",
+  "project": "QA",
+  "parent_id": "QA-0000",
+  "level": 1,
+  "title": "Editorial client report design",
+  "outcome": "Make the primary client report visually comparable to the approved editorial reference, preserving evidence and review gates.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 3,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Make the primary client report visually comparable to the approved editorial reference, preserving evidence and review gates.",
+    "Run bilingual rendering and privacy regressions. Submit for independent visual review."
+  ],
+  "scope": {
+    "include": [
+      "Make the primary client report visually comparable to the approved editorial reference, preserving evidence and review gates."
+    ],
+    "exclude": [
+      "Main branch changes, live customer execution, paid calls and release certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "dashboard/premium-report.mjs",
+      "purpose": "Review existing report layout and validation."
+    },
+    {
+      "path": "dashboard/premium-report.css",
+      "purpose": "Review existing report layout and validation."
+    },
+    {
+      "path": "dashboard/premium-quality-gate.mjs",
+      "purpose": "Review existing report layout and validation."
+    },
+    {
+      "path": "tests/client-report-premium-render.test.mjs",
+      "purpose": "Review existing report layout and validation."
+    }
+  ],
+  "outputs": [
+    "dashboard/premium-report.mjs",
+    "dashboard/premium-report.css",
+    "dashboard/premium-quality-gate.mjs",
+    "tests/client-report-premium-render.test.mjs",
+    "tests/premium-editorial-layout.test.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Localized report includes the editorial masthead and summary.",
+      "check": {
+        "kind": "file_contains",
+        "path": "dashboard/premium-report.mjs",
+        "text": "report-masthead"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Layout and privacy regression checks cover the new design.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/premium-editorial-layout.test.mjs",
+        "text": "editorial"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798686875,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798686875,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798687370,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}
