@@ -20,7 +20,7 @@ test('orchestrator persists actual fixture runner outcomes',async()=>{
  try{
  fs.writeFileSync(path.join(dir,'sites.json'),JSON.stringify({sites:[{baseURL,checkoutScope:{...meta,journeys:[{id:'journey',required:true,sku:'fixture',variant:'default',subtotal:'99',currency:'EUR',approvedOn:'2026-01-01',quantity:1,path:'/',selectors:Object.fromEntries(SELECTORS.map(k=>[k,'#fixture']))}]}}]}));
  fs.writeFileSync(path.join(dir,'pilot.json'),JSON.stringify({...meta,agreedJourneys:['journey'],consent:{customerConsented:true,privateStaging:true}}));
- fs.writeFileSync(policyPath,JSON.stringify({storePath,scope,request:{requests:30,bytes:1000000,costCents:0,freeVerified:true},limits:{requests:60,bytes:2000000,active:1}}));
+ fs.writeFileSync(policyPath,JSON.stringify({storePath,scope,targetOrigin:baseURL,request:{requests:30,bytes:1000000,costCents:0,freeVerified:true},limits:{requests:60,bytes:2000000,active:1}}),{mode:0o600});
  await promisify(execFile)(process.execPath,['scripts/qbe-onboard-fixture.mjs',dir],{env:{...process.env,QBE_LOCAL_POLICY:policyPath},timeout:100000});
  const s=openStore(storePath);
  try{const r=s.getOnboardingResult(scope);assert.equal(r.preflightPassed,true);assert.equal(r.discoveryPassed,true);assert.equal(r.executionAuthorized,false);assert.equal(s.getOnboardingResult({...scope,tenantId:'other'}),null);}finally{s.close();}

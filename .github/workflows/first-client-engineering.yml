@@ -48,7 +48,7 @@ jobs:
           node scripts/audit-implementation-trace.mjs --check
           node scripts/audit-first-client-trace.mjs --check
           node scripts/check-secrets.mjs
-          node --test tests/node/customer-onboarding.node.mjs tests/node/onboarding-private-mail.node.mjs tests/browser/customer-onboarding.ui.mjs tests/qbe-intake-history.test.cjs tests/phase-eh.test.mjs tests/private-retest-revisions.test.mjs tests/first-client-network-safety.test.mjs tests/first-client-preflight.test.mjs tests/qbe-authorized-staging.test.cjs tests/qbe-owned-cart-lab.test.mjs tests/fixture-policy-matrix.test.mjs tests/first-client-rehearsal.test.mjs
+          node --test tests/node/customer-onboarding.node.mjs tests/node/onboarding-private-mail.node.mjs tests/browser/customer-onboarding.ui.mjs tests/qbe-intake-history.test.cjs tests/phase-eh.test.mjs tests/private-retest-revisions.test.mjs tests/first-client-network-safety.test.mjs tests/first-client-preflight.test.mjs tests/qbe-authorized-staging.test.cjs tests/qbe-owned-cart-lab.test.mjs tests/fixture-policy-matrix.test.mjs tests/first-client-rehearsal.test.mjs tests/qbe-onboarding-discovery.test.mjs tests/qbe-onboarding-live.test.mjs
       - name: Exercise every historical and first-client output witness
         timeout-minutes: 60
         run: |
