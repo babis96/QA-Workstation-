@@ -40,6 +40,20 @@ function failureKind(error){
  if(typeof error.message==='string'&&/^[A-Z_]+$/.test(error.message))return error.message;
  return 'NAMED_TEST_FAILED';
 }
+function failureSignals(error){
+ const output=String(error.stdout||'')+'\n'+String(error.stderr||'');
+ const rules=[
+  ['ASSERTION',/AssertionError|ERR_ASSERTION/],
+  ['BROWSER_EXECUTABLE',/Executable doesn't exist/],
+  ['BROWSER_CLOSED',/Target.*closed|Browser.*closed/i],
+  ['BROWSER_TIMEOUT',/TimeoutError|timed out|timeout of \d+ms/i],
+  ['RESOURCE_LIMIT',/EAGAIN|ENOMEM|ENOSPC|No space left|Out of memory|SIGKILL/i],
+  ['PRIVATE_POLICY',/\b(?:QBE|PRIVATE|FIXTURE|READINESS)_[A-Z_]+\b/],
+  ['CHILD_PROCESS',/ERR_CHILD_PROCESS|Command failed/],
+  ['MODULE_MISSING',/ERR_MODULE_NOT_FOUND|MODULE_NOT_FOUND/]
+ ];
+ return rules.filter(([,pattern])=>pattern.test(output)).map(([label])=>label);
+}
 const escape=s=>s.replace(/[.*+?^\x24{}()|[\]\\]/g,'\\$&');
 let cursor=0;
 async function worker(){
@@ -66,12 +80,14 @@ async function worker(){
    if(!records.length)throw Error('COVERAGE_RECORDS_MISSING');
    for(const row of g.rows)results.push({id:row.id,status:coverage.classifyBehaviorWitness(records,entries,
     {root,target:row.path,witness:witnesses[row.id]})});
-  }catch(error){failures.push({file,name,reason:failureKind(error)});}
+  }catch(error){failures.push({file,name,reason:failureKind(error),signals:failureSignals(error)});}
   finally{fs.rmSync(dir,{recursive:true,force:true});}
  }
 }
 try{
- await Promise.all(Array.from({length:3},worker));
+ // Browser-heavy historical suites spawn their own workers. Serial execution
+ // avoids competing browser sessions and makes the evidence reproducible.
+ await worker();
  if(failures.length){
   for(const failure of failures)console.error('OUTPUT_WITNESS_FAILED '+JSON.stringify(failure));
   throw Error('OUTPUT_EXECUTION_FAILED');

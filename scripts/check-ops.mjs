@@ -17,7 +17,7 @@ const eq = (a, b, m) => { n++; assert.deepEqual(a, b, m); };
 const cli = (script, args, opt = {}) => spawnSync(process.execPath, [path.join(root, 'scripts', script), ...args], { encoding: 'utf8', cwd: root, ...opt });
 
 // Όταν ο server τρέχει μέσα σε αυτή τη διεργασία, το CLI πρέπει να ξεκινά ασύγχρονα (το spawnSync θα τον μπλόκαρε).
-const cliA = (script, args) => new Promise(res => { const p = spawn(process.execPath, [path.join(root, 'scripts', script), ...args], { cwd: root }); let out = ''; p.stdout.on('data', d => out += d); p.stderr.on('data', d => out += d); p.on('close', code => res({ status: code, stdout: out })); });
+const cliA = (script, args, options={}) => new Promise(res => { const p = spawn(process.execPath, [path.join(root, 'scripts', script), ...args], { cwd: root, ...options }); let out = ''; p.stdout.on('data', d => out += d); p.stderr.on('data', d => out += d); p.on('close', code => res({ status: code, stdout: out })); });
 // Αναφορά τύπου Playwright JSON
 const report = list => ({ slug:'fixture',environment:'local',baseUrl:'http://127.0.0.1/',scopeRevision:1,baselineDigest:'a'.repeat(64),buildRevision:'fixture', suites: [...new Set(list.map(x => x.file))].map(f => ({ title: f, file: f, suites: [{ title: 'Site · suite', specs: list.filter(x => x.file === f).map(x => ({ title: x.title, file: f, tests: [{ projectName: x.project || 'desktop', status: x.status, results: x.msg ? [{ errors: [{ message: x.msg }] }] : x.status==='expected' ? [{status:'passed'}] : [] }] })) }] })) });
 const t = (file, title, status, project, msg) => ({ file, title, status, project, msg });
@@ -164,8 +164,16 @@ const t = (file, title, status, project, msg) => ({ file, title, status, project
   // προέλεγχος CLI
   let mode = 'ok'; const site = http.createServer((q, s) => { if (mode === 'maint') { s.statusCode = 503; return s.end('down'); } if (mode === 'block') { s.statusCode = 403; return s.end('no'); } s.end('<title>Shop</title><body>Καλώς ήρθατε στο κατάστημα</body>'); });
   await new Promise(r => site.listen(0, '127.0.0.1', r)); const su = `http://127.0.0.1:${site.address().port}`;
-  eq((await cliA('run-readiness.mjs', [su])).status, 0, 'CLI έτοιμο'); mode = 'maint'; eq((await cliA('run-readiness.mjs', [su])).status, 3, 'CLI συντήρηση'); mode = 'block'; eq((await cliA('run-readiness.mjs', [su])).status, 3, 'CLI φραγή');
-  site.close(); eq((await cliA('run-readiness.mjs', [su])).status, 3, 'CLI μη προσβάσιμο'); srv.close();
+  const dir=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'qa-readiness-'));
+  const policy=path.join(dir,'policy.json');
+  fs.writeFileSync(policy,JSON.stringify({scope:{tenantId:'tenant',orderId:'order',runId:'run'},
+   targetOrigin:su,storePath:path.join(dir,'state.sqlite'),request:{requests:1,bytes:1000,costCents:0,freeVerified:true},
+   limits:{requests:10,bytes:10000,active:1}}),{mode:0o600});
+  const options={env:{...process.env,QBE_LOCAL_POLICY:policy}};
+  try{
+   eq((await cliA('run-readiness.mjs', [su],options)).status, 0, 'CLI έτοιμο'); mode = 'maint'; eq((await cliA('run-readiness.mjs', [su],options)).status, 3, 'CLI συντήρηση'); mode = 'block'; eq((await cliA('run-readiness.mjs', [su],options)).status, 3, 'CLI φραγή');
+   site.close(); eq((await cliA('run-readiness.mjs', [su],options)).status, 3, 'CLI μη προσβάσιμο');
+  }finally{site.close();srv.close();fs.rmSync(dir,{recursive:true,force:true});}
 }
 // ΤΒ-016 CLI
 {

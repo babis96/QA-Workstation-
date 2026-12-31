@@ -44,6 +44,21 @@
         "name": "E-04 legacy export inventory detects changes and public schema rejects extra fields",
         "witness": "phase-eh-export-audit.mjs"
       }
+    },
+    {
+      "id": "OUT-024",
+      "path": "scripts/check-ops.mjs",
+      "historical_sha256": "74091b4e01d6df91f109240df167332f4c1d21ac7ef7d099e53b8fb90628cfb0",
+      "current_sha256": "b9f61895d6366ef132c1c277cb51eabc47e44163d148ae451e2c67c80323f2a5",
+      "source_change_commit": null,
+      "change_reference": "first-client guarded readiness CLI fixture",
+      "reason": "Synthetic operations fixture now supplies a private scoped reservation for readiness probes.",
+      "test": {
+        "path": "tests/legacy-fixture-commands.test.mjs",
+        "sha256": "8cec086c2b09073ea76e2782e53cc59857731e77e98e1ab0da807dc6dabd90f3",
+        "name": "operations checks validate local gates",
+        "witness": "check-ops.mjs"
+      }
     }
   ],
   "new_routes": [

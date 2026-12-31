@@ -42,12 +42,13 @@ jobs:
         run: |
           python3 .backlog/backlog.py --root . lint
           python3 -m unittest discover -s tests/python -p test_backlog_protocol.py
+          python3 -m unittest discover -s tests/python -p test_first_client_readiness.py
           python3 scripts/audit_legacy_output_review.py
           python3 scripts/qa-verification-handoff.py --check
           node scripts/audit-implementation-trace.mjs --check
           node scripts/audit-first-client-trace.mjs --check
           node scripts/check-secrets.mjs
-          node --test tests/node/customer-onboarding.node.mjs tests/node/onboarding-private-mail.node.mjs tests/browser/customer-onboarding.ui.mjs tests/qbe-intake-history.test.cjs tests/phase-eh.test.mjs tests/private-retest-revisions.test.mjs
+          node --test tests/node/customer-onboarding.node.mjs tests/node/onboarding-private-mail.node.mjs tests/browser/customer-onboarding.ui.mjs tests/qbe-intake-history.test.cjs tests/phase-eh.test.mjs tests/private-retest-revisions.test.mjs tests/first-client-network-safety.test.mjs tests/first-client-preflight.test.mjs tests/qbe-authorized-staging.test.cjs
       - name: Exercise every historical and first-client output witness
         timeout-minutes: 60
         run: |

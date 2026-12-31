@@ -1,24 +1,11 @@
 // Έλεγχος ετοιμότητας ανάθεσης πελάτη πριν από οποιοδήποτε τρέξιμο. Δεν εκτελεί δοκιμές.
 import fs from 'node:fs';
-import {createRequire} from 'node:module';
-import {randomUUID} from 'node:crypto';
 import {assertFixtureTarget} from '../lib/qbe-execution-gateway.mjs';
-const require=createRequire(import.meta.url);
+import {withReservedRunner} from '../lib/qbe-reserved-runner.mjs';
 export async function reservedPreflightHead(url) {
   assertFixtureTarget(url);
-  const policyPath=process.env.QBE_LOCAL_POLICY;
-  if (!policyPath) throw Error('QBE_RESERVATION_POLICY_REQUIRED');
-  const policy=JSON.parse(fs.readFileSync(policyPath,'utf8'));
-  if (!path.isAbsolute(policy.storePath || '')) throw Error('QBE_ABSOLUTE_STORE_REQUIRED');
-  if (!Number.isSafeInteger(policy.request?.requests) || policy.request.requests < 1) throw Error('QBE_INVALID_REQUEST_BUDGET');
-  const {openStore}=require('../lib/qbe-store.cjs');
-  const {runReservedClient}=require('../lib/client-scheduler.cjs');
-  const store=openStore(policy.storePath);
-  try {
-    const outcome=await runReservedClient({store,scope:policy.scope,token:randomUUID(),request:policy.request,limits:policy.limits,execute:monitor=>fetch(url,{method:'HEAD',redirect:'manual',signal:AbortSignal.any([monitor.signal,AbortSignal.timeout(10000)])})});
-    if(outcome.status!=='EXECUTED') throw Error('QBE_RESERVATION_DENIED');
-    return outcome.result;
-  } finally {store.close();}
+  return withReservedRunner(url,runner=>runner.fetch(url,{method:'HEAD',signal:AbortSignal.timeout(10000)}),
+   {requireTargetBinding:true});
 }
 
 import path from 'node:path';

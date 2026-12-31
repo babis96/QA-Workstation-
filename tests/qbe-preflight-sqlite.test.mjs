@@ -16,8 +16,8 @@ test('SQLite preflight reserves before HTTP, rejects concurrent and exhausted re
  const server=createServer(async(req,res)=>{hits++;signalHit();await gate;res.end();});
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const url='http://127.0.0.1:'+server.address().port;
- const policy={storePath:join(dir,'store.sqlite'),scope:{tenantId:'tenant',orderId:'order',runId:'run'},request:{requests:1,bytes:0,costCents:0,freeVerified:true},limits:{requests:2,bytes:0,active:1}};
- writeFileSync(policyPath,JSON.stringify(policy));
+ const policy={storePath:join(dir,'store.sqlite'),targetOrigin:url,scope:{tenantId:'tenant',orderId:'order',runId:'run'},request:{requests:1,bytes:0,costCents:0,freeVerified:true},limits:{requests:2,bytes:0,active:1}};
+ writeFileSync(policyPath,JSON.stringify(policy),{mode:0o600});
  process.env.QBE_LOCAL_POLICY=policyPath;
  let first;
  try {
