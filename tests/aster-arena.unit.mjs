@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {CHECKS,HOSTED,normalize,validateOrigin,validatePlan} from '../lib/aster-arena.mjs';
+import {CHECKS,HOSTED,normalize,validateOrigin,validatePlan,checkoutDiscoveryBlocker} from '../lib/aster-arena.mjs';
 const id='12345678-1234-1234-1234-123456789abc';
 const plan={version:1,targets:[{caseId:id,url:HOSTED+'/arena/t/'+id,api:HOSTED+'/api/arena/target/'+id}]};
 test('only the approved hosted origin or numeric loopback is accepted',()=>{
@@ -34,4 +34,12 @@ test('direct checkout only replaces a blocked search path with observed discover
   assert.equal(normalize(plan,events,native,direct)[0].checks.find(c=>c.id==='checkout').status,'pass');
   events[0]={caseId:id,group:'catalog',status:'pass',findings:[]};
   assert.equal(normalize(plan,events,native,direct)[0].checks.find(c=>c.id==='checkout').status,'blocked');
+});
+test('checkout discovery blockers are explicit and unknown failures remain failures',()=>{
+ const url=HOSTED+'/arena/t/'+id;
+ assert.equal(checkoutDiscoveryBlocker(503,{error:{code:'CATALOG_UNAVAILABLE'}},url),'CATALOG_UNAVAILABLE');
+ assert.equal(checkoutDiscoveryBlocker(200,{products:[{sku:'L10',href:'?view=product&sku=X'}]},url),'BROKEN_PRODUCT_LINK');
+ assert.equal(checkoutDiscoveryBlocker(200,{products:[{sku:'L10',href:'https://other.example/?sku=L10'}]},url),'BROKEN_PRODUCT_LINK');
+ assert.equal(checkoutDiscoveryBlocker(200,{products:[{sku:'L10',href:'?view=product&sku=L10'}]},url),null);
+ assert.equal(checkoutDiscoveryBlocker(503,{error:{code:'UNKNOWN'}},url),null);
 });

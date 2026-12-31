@@ -28,3 +28,12 @@ This is a structural check. Unstructured text and images can contain information
 that automated scanning cannot recognize. Review remains necessary before a
 client receives a report. Adding a new summary field requires reviewing its
 contents and updating the field list and tests.
+
+## Primary delivery layout
+
+New client deliveries use the reviewed localized premium render as both
+`index.html` and `report.pdf`. The corresponding localized premium files
+are retained with identical hashes. The publication and recovery paths reject
+a missing or mismatched layout. Regenerate older pending packages through
+the normal review process before publication. This does not bypass the
+privacy scan, human approval or signed delivery requirements.

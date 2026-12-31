@@ -1,7 +1,7 @@
 import {test,expect,type APIRequestContext,type Page,type TestInfo} from '@playwright/test';
 import * as R from '../lib/rules.cjs';
 import {registerCheckout} from './checkout-contract';
-import {readPlan,validateOrigin} from '../lib/aster-arena.cjs';
+import {readPlan,validateOrigin,checkoutDiscoveryBlocker} from '../lib/aster-arena.cjs';
 
 type Target={caseId:string;url:string;api:string};
 type Finding={code:string;evidence:string};
@@ -95,8 +95,9 @@ if(process.env.ASTER_ARENA_PLAN) {
      const c=await r.json(),lamp=c.products.find((p:any)=>p.sku==='L10');
      if(!lamp)throw Error('Lamp unavailable');
      if(c.currency!=='EUR')add('api_currency','Catalog currency: '+c.currency);
+     if(checkoutDiscoveryBlocker(r.status(),c,t.url)){add('broken_product_link','Lamp link does not resolve to L10');return;}
      const url=new URL(lamp.href,t.url),link=await get(context.request,url.href);
-     if(!link.ok()||url.searchParams.get('sku')!=='L10')add('broken_product_link','Lamp link does not resolve to L10');
+     if(!link.ok())add('broken_product_link','Lamp link does not resolve to L10');
    }));
    test('http',async({context},info)=>group(info,t,'http',async add=>{
      const req=context.request,missing=await get(req,t.api+'/missing');
@@ -212,12 +213,7 @@ if(process.env.ASTER_ARENA_PLAN) {
      // The native search journey remains recorded separately. A direct product
      // route can independently establish checkout behavior when discovery fails.
      const r=await get(context.request,t.api+'/catalog');
-     let dependency=false;
-     if(r.status()===503)dependency=(await r.json().catch(()=>null))?.error?.code==='CATALOG_UNAVAILABLE';
-     else if(r.ok()){
-       const p=(await r.json()).products.find((x:any)=>x.sku==='L10');
-       dependency=!!p&&new URL(p.href,t.url).searchParams.get('sku')!=='L10';
-     }
+     const dependency=checkoutDiscoveryBlocker(r.status(),await r.json().catch(()=>null),t.url);
      test.skip(!dependency,'Discovery is available');
      info.annotations.push({type:'aster-direct-checkout',description:t.caseId});
      await page.goto(t.url+'?view=product&sku=L10');
@@ -234,6 +230,14 @@ if(process.env.ASTER_ARENA_PLAN) {
      await expect(page.locator('#form')).toBeVisible();
    });
    test.describe('Native checkout contract',()=>{
+     test.beforeEach(async({request},info)=>{
+       const r=await get(request,t.api+'/catalog');
+       const reason=checkoutDiscoveryBlocker(r.status(),await r.json().catch(()=>null),t.url);
+       if(reason){
+         info.annotations.push({type:'aster-checkout-blocked',description:reason});
+         test.skip(true,'BLOCKED · '+reason);
+       }
+     });
      const path='/arena/t/'+t.caseId+'?view=shop';
      registerCheckout({name:'Aster '+t.caseId,baseURL:t.url},{clientId:'aster-lab',environment:'staging',revision:t.caseId,
        journeys:[{id:'lamp-checkout',required:true,path,sku:'L10',variant:'Standard',quantity:1,subtotal:'64.00',currency:'EUR',

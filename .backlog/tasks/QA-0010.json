@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0010",
+  "project": "QA",
+  "parent_id": "QA-0000",
+  "level": 1,
+  "title": "Authorized staging read-only inspection",
+  "outcome": "Add an opt-in staging-only inspection path with signed scope, bounded requests and no changes to fixture admission.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 3,
+  "risk": "high",
+  "verification": "human",
+  "depends_on": [],
+  "instructions": [
+    "Add an opt-in staging-only inspection path with signed scope, bounded requests and no changes to fixture admission.",
+    "Run scoped regression tests. Obtain the required independent review before completion."
+  ],
+  "scope": {
+    "include": [
+      "Add an opt-in staging-only inspection path with signed scope, bounded requests and no changes to fixture admission."
+    ],
+    "exclude": [
+      "Main branch changes, live customer execution, paid calls, and release certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "lib/qbe-domain-control.cjs",
+      "purpose": "Review existing implementation and constraints."
+    },
+    {
+      "path": "lib/qbe-intake-consent.cjs",
+      "purpose": "Review existing implementation and constraints."
+    },
+    {
+      "path": "lib/qbe-execution-gateway.mjs",
+      "purpose": "Review existing implementation and constraints."
+    },
+    {
+      "path": "docs/domain-control-verification.md",
+      "purpose": "Review existing implementation and constraints."
+    }
+  ],
+  "outputs": [
+    "lib/qbe-authorized-staging.cjs",
+    "scripts/qbe-authorized-staging.mjs",
+    "tests/qbe-authorized-staging.test.cjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Require independently trusted signed approval and bounded public HTTPS requests.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/qbe-authorized-staging.cjs",
+        "text": "staging-readonly-v1"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Exercise rejection, scope, DNS, budget and replay boundaries offline.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/qbe-authorized-staging.test.cjs",
+        "text": "replay"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798682541,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798682550,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798683826,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

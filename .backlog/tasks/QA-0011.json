@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0011",
+  "project": "QA",
+  "parent_id": "QA-0000",
+  "level": 1,
+  "title": "Aster checkout prerequisite reporting",
+  "outcome": "Record unavailable discovery as blocked and retain independent direct checkout evidence.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": false,
+  "required_capability": 3,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Record unavailable discovery as blocked and retain independent direct checkout evidence.",
+    "Run the Aster regression tests and submit for independent review."
+  ],
+  "scope": {
+    "include": [
+      "Record unavailable discovery as blocked and retain independent direct checkout evidence."
+    ],
+    "exclude": [
+      "Live customer execution, paid calls and release certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "tests/aster-arena.spec.ts",
+      "purpose": "Review existing Aster checkout evidence behavior."
+    },
+    {
+      "path": "lib/aster-arena.cjs",
+      "purpose": "Review existing Aster checkout evidence behavior."
+    },
+    {
+      "path": "scripts/aster-arena-reporter.mjs",
+      "purpose": "Review existing Aster checkout evidence behavior."
+    }
+  ],
+  "outputs": [
+    "tests/aster-arena.spec.ts",
+    "lib/aster-arena.cjs",
+    "scripts/aster-arena-reporter.mjs",
+    "tests/aster-arena.unit.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Unavailable discovery is explicitly blocked.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/aster-arena.cjs",
+        "text": "checkoutDiscoveryBlocker"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Regression covers blocked discovery.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/aster-arena.unit.mjs",
+        "text": "checkout discovery blockers"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798682957,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798682958,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798683827,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

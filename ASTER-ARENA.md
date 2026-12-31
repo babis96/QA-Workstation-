@@ -24,7 +24,7 @@ customers, and repeated runs can consume it.
    contract and records each case. A failed or missing native checkout makes
    the normalized checkout check blocked when its API check passed, unless a
    separately recorded direct-product checkout passed and the catalog check
-   observed a discovery failure. The original search journey remains visible. The
+   observed a discovery failure. The original search journey remains visible. Known catalog and product-link failures mark that journey blocked without waiting for a selector timeout. A separately passing direct-product journey can establish checkout behavior, while the discovery failure remains a finding. The
    normalized findings also use Aster-specific checks and the existing
    Workstation HTTP rules. No result is a release certification.
 

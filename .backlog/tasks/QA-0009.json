@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0009",
+  "project": "QA",
+  "parent_id": "QA-0000",
+  "level": 1,
+  "title": "Primary client report quality",
+  "outcome": "Make the reviewed premium report the primary client delivery and preserve privacy and approval gates.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 1,
+  "required": false,
+  "required_capability": 3,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Make the reviewed premium report the primary client delivery and preserve privacy and approval gates.",
+    "Run scoped regression tests. Obtain the required independent review before completion."
+  ],
+  "scope": {
+    "include": [
+      "Make the reviewed premium report the primary client delivery and preserve privacy and approval gates."
+    ],
+    "exclude": [
+      "Main branch changes, live customer execution, paid calls, and release certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "dashboard/premium-report.mjs",
+      "purpose": "Review existing implementation and constraints."
+    },
+    {
+      "path": "dashboard/premium-quality-gate.mjs",
+      "purpose": "Review existing implementation and constraints."
+    },
+    {
+      "path": "scripts/client-report.mjs",
+      "purpose": "Review existing implementation and constraints."
+    }
+  ],
+  "outputs": [
+    "scripts/client-report.mjs",
+    "lib/client-delivery-layout.mjs",
+    "tests/client-delivery-layout.test.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Primary HTML and PDF select the validated localized premium render.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/client-delivery-layout.mjs",
+        "text": "clientDeliverySource"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Selection and fail-closed cases have regression coverage.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/client-delivery-layout.test.mjs",
+        "text": "rejects unsupported language"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798682541,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798682549,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798683825,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

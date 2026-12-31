@@ -7,6 +7,7 @@ import delivery from '../lib/qbe-delivery.cjs';
 import storeModule from '../lib/qbe-store.cjs';
 import privatePath from '../lib/qbe-private-path.cjs';
 import {assertClientDeliveryPdfs} from '../lib/client-artifact-privacy.mjs';
+import {clientDeliverySource,assertClientDeliveryLayout} from '../lib/client-delivery-layout.mjs';
 import {privateArtifactDirectory} from '../lib/private-artifact-files.mjs';
 import {readPrivateBytes} from '../lib/private-record-store.mjs';
 import {checkScope,checkEvidence,cleanText} from '../lib/phase-privacy.mjs';
@@ -24,8 +25,10 @@ const pending=privatePath.assertPrivatePath(dest+'.pending');
 const publish=process.env.QBE_PUBLISH_APPROVED==='1';
 const lang=process.env.QA_REPORT_LANG||'el';
 if(!['el','en'].includes(lang)||cleanText(site)!==site)throw Error('INVALID_REPORT_METADATA');
-const premium=process.env.QA_PREMIUM_REPORT==='1';
-const env = { ...process.env, QA_REPORT_SITE: site };
+// Client deliveries always use the reviewed premium layout. A renderer or
+// quality-gate failure stops the draft instead of falling back to the dashboard.
+const premium=true;
+const env = { ...process.env, QA_REPORT_SITE: site, QA_PREMIUM_REPORT:'1' };
 delete env.QA_MANUAL_FILE;
 
 delete env.GITHUB_OUTPUT;
@@ -48,6 +51,7 @@ if(process.env.QBE_RECOVER_DELIVERY==='1'){
  const digest=delivery.requireApproval(store,policy.scope,dest);
  const manifest=JSON.parse(fs.readFileSync(path.join(dest,'receipt.json'),'utf8'));
  if(manifest.scopeDigest!==scopeDigest||JSON.stringify(manifest.scope)!==JSON.stringify(policy.scope))throw Error('delivery_scope_mismatch');
+ assertClientDeliveryLayout(manifest);
  assertClientDeliveryPdfs(dest,manifest);
  store.recordDelivery(policy.scope,digest,scopeDigest,{requireIntent:true});
  if(exists(lock)){fs.unlinkSync(path.join(lock,'pid'));fs.rmdirSync(privatePath.assertPrivatePath(lock));}
@@ -66,7 +70,8 @@ try {
       const digest=delivery.requireApproval(store,policy.scope,pending);
       const manifest=JSON.parse(fs.readFileSync(path.join(pending,'receipt.json'),'utf8'));
       if(manifest.scopeDigest!==scopeDigest||JSON.stringify(manifest.scope)!==JSON.stringify(policy.scope))throw Error('delivery_scope_mismatch');
- assertClientDeliveryPdfs(pending,manifest);
+      assertClientDeliveryLayout(manifest);
+      assertClientDeliveryPdfs(pending,manifest);
       store.beginPublication(policy.scope,digest,scopeDigest);
       fs.renameSync(pending,dest);
       try{store.recordDelivery(policy.scope,digest,scopeDigest,{requireIntent:true});}
@@ -155,7 +160,7 @@ try {
   const sha = f => createHash('sha256').update(fs.readFileSync(f)).digest('hex');
   const files = {};
   for (const file of ['index.html', 'report.pdf',...(premium?['premium-'+lang+'.html','premium-'+lang+'.pdf']:[])]) {
-    const source = path.join(stage,'docs',file);
+    const source = path.join(stage,'docs',clientDeliverySource(file,lang));
     if (!fs.statSync(source).size) throw Error('Κενό αρχείο παράδοσης: ' + file);
     const target = path.join(output,file);
     fs.copyFileSync(source,target,fs.constants.COPYFILE_EXCL);
@@ -163,7 +168,9 @@ try {
     const fd = fs.openSync(target,'r+'); try { fs.fsyncSync(fd); } finally { fs.closeSync(fd); }
     files[file] = sha(target);
   }
-  fs.writeFileSync(path.join(output,'receipt.json'), JSON.stringify({ version:1,...(premium?{premiumLanguage:lang}:{}), scope:policy.scope, scopeDigest, site, run:sha(path.join(stage,'results.json')), files },null,2), {mode:0o600,flag:'wx'});
+  const manifest={ version:1,premiumLanguage:lang,scope:policy.scope,scopeDigest,site,run:sha(path.join(stage,'results.json')),files };
+  assertClientDeliveryLayout(manifest);
+  fs.writeFileSync(path.join(output,'receipt.json'), JSON.stringify(manifest,null,2), {mode:0o600,flag:'wx'});
   if (exists(dest)) throw Error('Ο φάκελος παράδοσης υπάρχει ήδη.');
   // Same-filesystem directory rename publishes the completed package in one operation.
   fs.renameSync(output,pending);
