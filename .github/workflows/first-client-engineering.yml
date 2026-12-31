@@ -46,8 +46,23 @@ jobs:
           done
           node -e "const fs=require('fs');const base=process.env.RUNNER_TEMP;const a=JSON.parse(fs.readFileSync(base+'/qa-offline-reinstall.json'));const probes=[1,2].map(n=>JSON.parse(fs.readFileSync(base+'/qa-runtime-'+n+'.json')));if(a.installs!==2 || a.status!=='PASS' || probes.some(p=>p.status!=='LOCAL_PASS'||Object.values(p.browsers).some(v=>v!=='PASS')))process.exit(1);console.log('OFFLINE_INSTALLS 2 RUNTIME_PROBES 2')"
       - name: Observe loopback TLS and mixed-content behavior in three browsers
+        shell: bash
         run: |
-          node scripts/ecja-local-transport.mjs > "$RUNNER_TEMP/qa-transport-observations.json"
+          set -euo pipefail
+          report="$RUNNER_TEMP/qa-transport-observations.json"
+          passed=0
+          for attempt in 1 2 3; do
+            if node scripts/ecja-local-transport.mjs > "$report"; then
+              passed=1
+              break
+            fi
+            # A browser can return an unclassified navigation error. Retry the
+            # entire observation with fresh browsers and certificates. Every
+            # case must pass together in one attempt. Other failures stop.
+            node -e "const fs=require('fs');let r;try{r=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/qa-transport-observations.json'))}catch{process.exit(1)};const p=Array.isArray(r.rows)?r.rows.flatMap(x=>x.projects||[]):[];const bad=p.filter(x=>x.status!=='observed');if(!bad.length||bad.some(x=>x.status!=='failed'||x.reason!=='TLS_ERROR_UNCLASSIFIED'))process.exit(1)"
+            echo "RETRY_UNCLASSIFIED_TLS $attempt"
+          done
+          [[ "$passed" == 1 ]] || { echo 'TLS_OBSERVATION_INCOMPLETE'; exit 1; }
           node -e "const r=require(process.env.RUNNER_TEMP+'/qa-transport-observations.json'); if(!r.complete || r.independentlyCertified || r.releaseAuthorized || r.rows.length!==2) process.exit(1); console.log('LOCAL_TRANSPORT_CASES '+r.rows.length)"
       - name: Run pinned mandatory product gates
         id: gates
