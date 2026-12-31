@@ -17,6 +17,7 @@ function render(){
   currency:draft.currency,environment:draft.environment,retests:draft.retests,
   priceCents:draft.quote.priceCents,exclusions:draft.quote.exclusions,digest:draft.digest},null,2):words[lang].noDraft;
  el('prepare').disabled=!ready||busy;
+ el('offer').disabled=!ready||busy;
  el('accept').disabled=!ready||busy||!draft||dirty||state!=='draft';
  el('revoke').disabled=!ready||busy||dirty||state!=='accepted';
  el('status').textContent=words[lang].states[state]+(dueAt?' · '+dueAt:'');
@@ -31,7 +32,7 @@ function fill(d){
  for(const k of ['urls','skus','journeys'])el(k).value=d[k].join('\n');
 }
 const lines=k=>el(k).value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-el('intake').addEventListener('input',()=>{dirty=true;el('preparation').textContent='';render();});
+el('intake').addEventListener('input',()=>{dirty=true;el('preparation').textContent='';el('offerPreview').textContent='';render();});
 function formDetails(){
  const details={domain:el('domain').value.trim(),urls:lines('urls'),skus:lines('skus'),journeys:lines('journeys'),
   language:el('language').value,currency:el('currency').value,environment:el('environment').value,retests:Number(el('retests').value)};
@@ -40,10 +41,10 @@ function formDetails(){
 }
 const preparationWords={
  el:{pathHelp:'Μπορείς να δώσεις διαδρομές όπως /product/sku αντί για πλήρη URL.',
- prepare:'Προέλεγχος στοιχείων',ok:'Τα στοιχεία είναι έτοιμα για αποθήκευση. Δεν δόθηκε άδεια εκτέλεσης.',
+ offer:'Προεπισκόπηση πρώτης προσφοράς',mobileOffer:'Προσθήκη mobile viewport στην πρόταση',prepare:'Προέλεγχος στοιχείων',ok:'Τα στοιχεία είναι έτοιμα για αποθήκευση. Δεν δόθηκε άδεια εκτέλεσης.',
  required:'Απαιτείται τιμή',invalid:'Μη έγκυρη ή διπλή τιμή',limit:'Υπέρβαση ορίου'},
  en:{pathHelp:'Enter paths such as /product/sku or full URLs.',
- prepare:'Check details',ok:'Details are ready to save. Execution is not authorized.',
+ offer:'Preview first-client offer',mobileOffer:'Include mobile viewport in the proposal',prepare:'Check details',ok:'Details are ready to save. Execution is not authorized.',
  required:'Value required',invalid:'Invalid or duplicate value',limit:'Limit exceeded'}
 };
 function renderPreparation(data){
@@ -55,6 +56,17 @@ function renderPreparation(data){
 async function prepare(){
  return request('/api/intake/prepare','POST',{details:formDetails(),expectedRevision:draft?.revision??0});
 }
+el('offer').addEventListener('click',async()=>{
+ lock(true);
+ try{
+  const result=await request('/api/offers/first-client','POST',{details:formDetails(),
+   expectedRevision:draft?.revision??0,mobile:el('mobileOffer').checked});
+  el('offerPreview').textContent=result.offer.title+'\n'+result.offer.description+'\n'+
+   JSON.stringify({scope:result.offer.scope,quote:result.offer.quote,terms:result.offer.terms,
+    invoice:result.invoice,publicationAllowed:false},null,2);
+ }catch(e){message(words[lang].error+' · '+e.message);}
+ finally{lock(false);}
+});
 el('prepare').addEventListener('click',async()=>{
  lock(true);
  try{renderPreparation(await prepare());}

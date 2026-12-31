@@ -49,6 +49,11 @@ test('intake browser saves and resumes a localized draft without starting an aud
  assert.equal(await page.locator('h2').first().textContent(),'Order scope');
  for(const k of ['domain','urls','skus','journeys'])await page.locator('#'+k).fill(Array.isArray(details[k])?details[k].join('\n'):details[k]);
  await page.selectOption('#retests','1');
+ await page.check('#mobileOffer');
+ await page.click('#offer');
+ await page.waitForFunction(()=>document.querySelector('#offerPreview').textContent.includes('DRAFT_NOT_ISSUED'));
+ assert.match(await page.locator('#offerPreview').textContent(),/390x844/);
+ assert.equal(store.getIntakeStatus(scope).status,'empty');
  await page.click('#save');
  await page.waitForFunction(()=>document.querySelector('#message').textContent.includes('Draft saved'));
  assert.match(await page.locator('#quote').textContent(),/9900/);
