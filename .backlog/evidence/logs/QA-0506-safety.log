@@ -1,0 +1,117 @@
+✔ HTTP 300 stops queued HTTP and TLS requests
+✔ HTTP 301 stops queued HTTP and TLS requests
+✔ HTTP 302 stops queued HTTP and TLS requests
+✔ HTTP 303 stops queued HTTP and TLS requests
+✔ HTTP 304 stops queued HTTP and TLS requests
+✔ HTTP 307 stops queued HTTP and TLS requests
+✔ HTTP 308 stops queued HTTP and TLS requests
+✔ browser redirects stop the entire queued fixture route
+✔ readiness and HEAD preflight deny missing or foreign scope without contact
+✔ direct execution requires a stored, matching, non-revoked approval
+✔ each synthetic order admits reads and denies forbidden effects
+✔ exact resource grants bind purpose, method, origin, attempts and durable scope
+✔ stop before claim blocks execution and a resumed store retains its generation
+✔ a restarted worker cannot claim while the persistent stop is set
+✔ a stop and resume in another process aborts an in-flight HTTP response
+✔ stopping during browser navigation closes the old context and prevents subsequent requests
+✔ a version 27 store migrates stop generation without losing its stop state
+✔ intake validates scope and writes only the selected private directory
+✔ operator stop during active browser request prevents queued network hits
+✔ public DNS excludes private, special, mapped and mixed answers
+✔ signed staging grant is scope-bound and expires
+✔ one-use grant rejects replay and preserves private observations
+✔ grant issuance requires an enrolled matching approver and bounded limits
+✔ private DNS and denied responses stop remaining requests
+✔ revoked approver is checked again after DNS
+✔ byte overflow and transport failures cannot become successful observations
+✔ access denial stops the run and redirects are never followed
+✔ domain verification and representative acceptance require distinct identities and keys
+✔ a concurrent stop and resume fences an in-flight staging request
+✔ staging cannot start without the durable stop store
+✔ the staging approver cannot reuse the representative identity or key
+✔ Chromium stops queued requests after 401
+✔ Chromium stops queued requests after 403
+✔ Chromium stops queued requests after 429
+✔ direct fixture CLI refuses open review before any request
+✔ ECJA-T112 Scope expiry blocks execution
+✔ ECJA-T113 Unauthorized origin blocked
+✔ ECJA-T114 Private address SSRF blocked
+✔ ECJA-T115 429 stops further requests without retry
+✔ ECJA-T116 401 and 403 stop further requests without retry
+✔ ECJA-T117 Production order submission is denied by the fixture boundary
+✔ ECJA-T118 Unapproved POST is blocked before the effect
+✔ ECJA-T119 Secrets are absent from structured logs and exports
+✔ ECJA-T120 Cross-tenant evidence cannot reach tracker export
+✔ ECJA-T121 Cancellation prevents queued execution
+✔ local safety observations remain bound to the source catalog titles
+✔ environment_boundary keeps runner and approval namespaces distinct
+✔ environment matrix denies external and cross-runner execution by default
+✔ fixture admission accepts numeric loopback only
+✔ staging and production cannot obtain fixture request admission
+✔ mixed and stale evidence cannot enter review or publication
+✔ signed screenshot and trace receipts bind scope, revision, browser, time and bytes
+✔ persistent global stop blocks scheduler before execution
+✔ central fixture stop closes a real browser context with a different data store
+✔ central fixture stop aborts separate processes with different stores
+✔ central stop rejects missing, linked and non-private control stores
+✔ replacing the central stop store aborts an active fixture request
+✔ fixture HTTP stops queued requests after 401
+✔ fixture HTTP stops queued requests after 403
+✔ fixture HTTP stops queued requests after 429
+✔ persistent stop aborts concurrent subprocess transports and permits a fresh reservation
+✔ accepted assignment quantities determine the order quote scope
+✔ foreign, changed and oversized accepted assignments are rejected
+✔ unbound loopback harness scope is limited to its synthetic cases
+✔ owned cart verifies exact quantity and checkout preview, then removes only its line
+✔ foreign expired altered and overbroad cart grants cannot contact the lab
+✔ lost add response is never retried and owned state is reconciled
+✔ incorrect quantity fails the journey and cleanup preserves unrelated items
+✔ failed cleanup records an incident and prevents another journey
+✔ stopped lab cannot execute a valid signed grant
+✔ existing item is never removed or overwritten
+✔ read-only policy rejects unknown actions and boolean mutation flags
+✔ ambiguous and buy-now controls are never classified as add to cart
+✔ online preflight without policy sends no HTTP requests
+✔ SQLite preflight reserves before HTTP, rejects concurrent and exhausted requests
+✔ batches preserve all IDs at 10, 11 and 121 and reject duplicates
+✔ batch budget is scoped and shared by guarded browser contexts
+✔ unregistered cases remain blocked without invoking an execution resolver
+✔ rule questionnaire projects a complete reviewed draft
+✔ rule observations preserve conflicting provenance
+✔ explicit answers resolve conflicting rule observations
+✔ rule sources reject credentials query and invalid timestamps
+✔ rule inputs reject unknown fields and cross tenant scope errors
+✔ disabled rule branches discard irrelevant amounts
+✔ contradictory tax rules remain unresolved
+✔ altered rule drafts cannot be projected
+✔ multilingual controls distinguish buy now from cart
+✔ unknown controls abstain and searchbox semantics remain usable
+✔ discovery discards raw labels values and markup
+✔ discovery rejects foreign links and orphan variants
+✔ discovery rejects dangling edges and duplicate nodes
+✔ discovery deduplicates edges without inventing products
+✔ calibration separates precision and abstention
+✔ calibration rejects training leakage and duplicate cases
+✔ onboarding integrates local drafts without authorization
+✔ onboarding rejects external discovery and malformed drafts
+✔ report groups repeated evidence without inventing revenue
+✔ report does not count reused evidence as independent
+✔ report retains contradictions and separates severity
+✔ report rejects foreign scope and conflicting evidence identities
+✔ local review keeps blocked coverage separate from passes
+✔ tenant limits share the existing reservation ledger
+✔ queue rejects paid or unverified requests and collisions
+✔ queue retries only explicit safe failures within attempts
+✔ queue refuses stale tokens and never retries uncertain work
+✔ stop generation blocks claims and completion after stop
+✔ orphan reconciliation requires confirmed stopped operator
+✔ queue enforces aggregate byte and request budgets across attempts
+✔ queue claims are atomic across processes
+✔ queued fixture planning binds scope without running a browser
+✔ queued fixture planning rejects changed bindings
+✔ archive metadata cannot authorize execution
+✔ 1000 synthetic domains, 100 labelled locale cases
+✔ client archives reject unknown fields at every supported nesting level
+✔ client publication rejects unknown fields before replacing a prior report
+✔ private dashboard rejects unknown fields in a completed stored report
+✔ legacy client checks use the same closed field review

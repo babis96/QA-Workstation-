@@ -1,0 +1,872 @@
+{
+  "schema_version": 1,
+  "package_id": "QA-0506",
+  "status": "CANDIDATE_EVIDENCE_READY",
+  "source_commit": "b2f97ccb7b79ebb020fc38f01839f25d5cb7aeab",
+  "artifacts": [
+    {
+      "path": "lib/onboarding/permission-guard.mjs",
+      "sha256": "0c806884def4068f8e9b856d92876d41880bf6b8250629312dd88b73119f511d"
+    },
+    {
+      "path": "lib/qbe-owned-cart-lab.mjs",
+      "sha256": "6cc59f3b8d183a8793e95cce89fe12efc45eb75452a2a09abc4630abcf0797d7"
+    },
+    {
+      "path": "lib/qbe-authorized-staging.cjs",
+      "sha256": "4e8c8b1ecbf758d07c56969c4e38674ba150b0a2890808df6e140ccb3dc91c5a"
+    },
+    {
+      "path": "lib/qbe-intake-consent.cjs",
+      "sha256": "eed9958fcebc3c178a6c149776b5910aa737dab70d2f649c9d72562c177a591e"
+    },
+    {
+      "path": "lib/qbe-reserved-runner.mjs",
+      "sha256": "6423a996425abfc0863c504eb5c2493a5f3e71b1ee3669e7164d786c7c6afecd"
+    },
+    {
+      "path": "lib/qbe-execution-gateway.mjs",
+      "sha256": "0b9416191bd43a44d2a685f5ade5f372861c7440628823a894f82c45f7733b7a"
+    },
+    {
+      "path": "lib/fixture-resource-grants.mjs",
+      "sha256": "34255b34277ba5e949a46696ac75cae9362c9eb205906346063d18e93f8ebe42"
+    },
+    {
+      "path": "lib/fixture-batch-budget.mjs",
+      "sha256": "bf7aa4768e23c8e6f7c3796377153bb8f3bb58e3c6bbabc851519da42220e184"
+    },
+    {
+      "path": "lib/qbe-host-stop.cjs",
+      "sha256": "d25676645eddbf2f465499a8fa2f6ac905f813f53a2a3d58cb04fb7e7d969ead"
+    },
+    {
+      "path": "scripts/preflight.mjs",
+      "sha256": "43c50337e01f9d863fcd07da790b121c2127f908e30205a91315a6ea31cae7a7"
+    },
+    {
+      "path": "scripts/run-readiness.mjs",
+      "sha256": "0176b5ae63279e2ffe615be3b06ea1e12874befa4346e439e061f2a3943c362b"
+    },
+    {
+      "path": "docs/owned-cart-lab.md",
+      "sha256": "084af72b70dd433083a430a95037c558f5f45be24437fcf586057cff88ea4554"
+    },
+    {
+      "path": "tests/ecja-batches.test.mjs",
+      "sha256": "af3f86cf14555d327c0933086839465719a6f78e979e2435df80a35f2a69be26"
+    },
+    {
+      "path": "tests/first-client-network-safety.test.mjs",
+      "sha256": "87badef2f767011da3e84469c0f36cbb8e771a35cb1ac0b40b037e950ae6c853"
+    },
+    {
+      "path": "tests/first-client-preflight.test.mjs",
+      "sha256": "cf9ae60fb2d04f2d5b2c9824ac465051c07d51105b686c0bad029affee0ad48f"
+    },
+    {
+      "path": "tests/fixture-authorization.test.mjs",
+      "sha256": "a110dcfe6b2b6d17390119f70aad8c52910c9f7095ce2cdde108fd0031caf313"
+    },
+    {
+      "path": "tests/fixture-policy-matrix.test.mjs",
+      "sha256": "ebf45b8e7c05e327e99d33f89b7d9d16352fe4b986933328e9de5390a241d798"
+    },
+    {
+      "path": "tests/fixture-resource-grants.test.mjs",
+      "sha256": "4622161d19810f0509187f57a5cca77c47446d045ea565b5653e40c96b95b2ff"
+    },
+    {
+      "path": "tests/product-local-workflows.test.mjs",
+      "sha256": "4cefe0fc44eeb93141d9e3a66e3a2c4719f213856bb52c22a13c4a14ae875249"
+    },
+    {
+      "path": "tests/qbe-authorized-staging.test.cjs",
+      "sha256": "1ba1d34f05de29e0126754f791c1c7bb418c4f0ade5c2285e85251363c170d46"
+    },
+    {
+      "path": "tests/qbe-cli-preflight-stop.test.mjs",
+      "sha256": "29c91756487b99dddab44f1d0b7db27523d2ddb1774e2b33fde5bce646794045"
+    },
+    {
+      "path": "tests/qbe-client-summary-fields.test.mjs",
+      "sha256": "05a69efc146554e446554ab7c736408e6a49fda01b56c33a8d154bf7dba32950"
+    },
+    {
+      "path": "tests/qbe-environment-boundary.test.mjs",
+      "sha256": "91c6f0eb473e688b39f18834652c34436da69977ab7d7b4d3f7b7457f92d5ce1"
+    },
+    {
+      "path": "tests/qbe-evidence-scope-boundary.test.cjs",
+      "sha256": "60a5b803311aacf6c5f544936750d7f3653a85ee2c049538e0f5dbba691b95b1"
+    },
+    {
+      "path": "tests/qbe-host-stop-browser.test.mjs",
+      "sha256": "305d7bdd30d8ff545f0db66024ee9336670896c9e1ef5b10e6bb05d21ea9e3b7"
+    },
+    {
+      "path": "tests/qbe-host-stop.test.mjs",
+      "sha256": "ab7b1f24e597c554846cf705b390998abb5bd51e5fc2b24bab3e0e4d321cbb01"
+    },
+    {
+      "path": "tests/qbe-http-stop.test.mjs",
+      "sha256": "ac87ed7b9ee417c608763342b4ca1e88ec65e4f8aa3379a8f138b0f0f30f3d4f"
+    },
+    {
+      "path": "tests/qbe-owned-cart-lab.test.mjs",
+      "sha256": "197b0739e568cfb9596ebd5ea08281a513250f80a84e945b4a43d4d2b9b78cd0"
+    }
+  ],
+  "verification": [
+    {
+      "command": "PLAYWRIGHT_BROWSERS_PATH=/tmp/qa-diagnostic-playwright QA_EH_CHROMIUM=/tmp/chromium CHROMIUM_EXECUTABLE_PATH=/tmp/chromium node --test --test-reporter=spec tests/fixture-resource-grants.test.mjs tests/qbe-authorized-staging.test.cjs tests/first-client-network-safety.test.mjs tests/qbe-http-stop.test.mjs tests/qbe-execution-stop.test.cjs tests/qbe-multiprocess-stop.test.mjs tests/qbe-environment-boundary.test.mjs tests/qbe-cli-preflight-stop.test.mjs tests/qbe-evidence-scope-boundary.test.cjs tests/qbe-host-stop.test.mjs tests/qbe-order-scope.test.mjs tests/qbe-active-stop.test.mjs tests/fixture-stop-monitor.test.mjs tests/intake-client-scope.test.mjs tests/fixture-authorization.test.mjs tests/qbe-preflight-sqlite.test.mjs tests/qbe-preflight-reservation.test.mjs tests/first-client-preflight.test.mjs tests/qbe-browser-stop.test.mjs tests/qbe-host-stop-browser.test.mjs tests/qbe-owned-cart-lab.test.mjs tests/fixture-policy-matrix.test.mjs tests/qbe-ecja-safety-cases.test.mjs",
+      "exit_code": 0,
+      "executed": 75,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "HTTP 300 stops queued HTTP and TLS requests",
+        "HTTP 301 stops queued HTTP and TLS requests",
+        "HTTP 302 stops queued HTTP and TLS requests",
+        "HTTP 303 stops queued HTTP and TLS requests",
+        "HTTP 304 stops queued HTTP and TLS requests",
+        "HTTP 307 stops queued HTTP and TLS requests",
+        "HTTP 308 stops queued HTTP and TLS requests",
+        "browser redirects stop the entire queued fixture route",
+        "readiness and HEAD preflight deny missing or foreign scope without contact",
+        "direct execution requires a stored, matching, non-revoked approval",
+        "each synthetic order admits reads and denies forbidden effects",
+        "exact resource grants bind purpose, method, origin, attempts and durable scope",
+        "stop before claim blocks execution and a resumed store retains its generation",
+        "a restarted worker cannot claim while the persistent stop is set",
+        "a stop and resume in another process aborts an in-flight HTTP response",
+        "stopping during browser navigation closes the old context and prevents subsequent requests",
+        "a version 27 store migrates stop generation without losing its stop state",
+        "intake validates scope and writes only the selected private directory",
+        "operator stop during active browser request prevents queued network hits",
+        "public DNS excludes private, special, mapped and mixed answers",
+        "signed staging grant is scope-bound and expires",
+        "one-use grant rejects replay and preserves private observations",
+        "grant issuance requires an enrolled matching approver and bounded limits",
+        "private DNS and denied responses stop remaining requests",
+        "revoked approver is checked again after DNS",
+        "byte overflow and transport failures cannot become successful observations",
+        "access denial stops the run and redirects are never followed",
+        "domain verification and representative acceptance require distinct identities and keys",
+        "a concurrent stop and resume fences an in-flight staging request",
+        "staging cannot start without the durable stop store",
+        "the staging approver cannot reuse the representative identity or key",
+        "Chromium stops queued requests after 401",
+        "Chromium stops queued requests after 403",
+        "Chromium stops queued requests after 429",
+        "direct fixture CLI refuses open review before any request",
+        "ECJA-T112 Scope expiry blocks execution",
+        "ECJA-T113 Unauthorized origin blocked",
+        "ECJA-T114 Private address SSRF blocked",
+        "ECJA-T115 429 stops further requests without retry",
+        "ECJA-T116 401 and 403 stop further requests without retry",
+        "ECJA-T117 Production order submission is denied by the fixture boundary",
+        "ECJA-T118 Unapproved POST is blocked before the effect",
+        "ECJA-T119 Secrets are absent from structured logs and exports",
+        "ECJA-T120 Cross-tenant evidence cannot reach tracker export",
+        "ECJA-T121 Cancellation prevents queued execution",
+        "local safety observations remain bound to the source catalog titles",
+        "environment_boundary keeps runner and approval namespaces distinct",
+        "environment matrix denies external and cross-runner execution by default",
+        "fixture admission accepts numeric loopback only",
+        "staging and production cannot obtain fixture request admission",
+        "mixed and stale evidence cannot enter review or publication",
+        "signed screenshot and trace receipts bind scope, revision, browser, time and bytes",
+        "persistent global stop blocks scheduler before execution",
+        "central fixture stop closes a real browser context with a different data store",
+        "central fixture stop aborts separate processes with different stores",
+        "central stop rejects missing, linked and non-private control stores",
+        "replacing the central stop store aborts an active fixture request",
+        "fixture HTTP stops queued requests after 401",
+        "fixture HTTP stops queued requests after 403",
+        "fixture HTTP stops queued requests after 429",
+        "persistent stop aborts concurrent subprocess transports and permits a fresh reservation",
+        "accepted assignment quantities determine the order quote scope",
+        "foreign, changed and oversized accepted assignments are rejected",
+        "unbound loopback harness scope is limited to its synthetic cases",
+        "owned cart verifies exact quantity and checkout preview, then removes only its line",
+        "foreign expired altered and overbroad cart grants cannot contact the lab",
+        "lost add response is never retried and owned state is reconciled",
+        "incorrect quantity fails the journey and cleanup preserves unrelated items",
+        "failed cleanup records an incident and prevents another journey",
+        "stopped lab cannot execute a valid signed grant",
+        "existing item is never removed or overwritten",
+        "read-only policy rejects unknown actions and boolean mutation flags",
+        "ambiguous and buy-now controls are never classified as add to cart",
+        "online preflight without policy sends no HTTP requests",
+        "SQLite preflight reserves before HTTP, rejects concurrent and exhausted requests"
+      ],
+      "log_path": ".backlog/evidence/logs/QA-0506-safety.log",
+      "log_sha256": "d4a9fcdd6696c8313ea496ffcc47b25e540c670af7fcc3c23bc96aa1860d6ef0"
+    },
+    {
+      "command": "node --test --test-reporter=spec tests/ecja-batches.test.mjs tests/product-local-workflows.test.mjs tests/qbe-discovery-admission.test.cjs tests/qbe-discovery-quality.test.cjs",
+      "exit_code": 0,
+      "executed": 38,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "batches preserve all IDs at 10, 11 and 121 and reject duplicates",
+        "batch budget is scoped and shared by guarded browser contexts",
+        "unregistered cases remain blocked without invoking an execution resolver",
+        "rule questionnaire projects a complete reviewed draft",
+        "rule observations preserve conflicting provenance",
+        "explicit answers resolve conflicting rule observations",
+        "rule sources reject credentials query and invalid timestamps",
+        "rule inputs reject unknown fields and cross tenant scope errors",
+        "disabled rule branches discard irrelevant amounts",
+        "contradictory tax rules remain unresolved",
+        "altered rule drafts cannot be projected",
+        "multilingual controls distinguish buy now from cart",
+        "unknown controls abstain and searchbox semantics remain usable",
+        "discovery discards raw labels values and markup",
+        "discovery rejects foreign links and orphan variants",
+        "discovery rejects dangling edges and duplicate nodes",
+        "discovery deduplicates edges without inventing products",
+        "calibration separates precision and abstention",
+        "calibration rejects training leakage and duplicate cases",
+        "onboarding integrates local drafts without authorization",
+        "onboarding rejects external discovery and malformed drafts",
+        "report groups repeated evidence without inventing revenue",
+        "report does not count reused evidence as independent",
+        "report retains contradictions and separates severity",
+        "report rejects foreign scope and conflicting evidence identities",
+        "local review keeps blocked coverage separate from passes",
+        "tenant limits share the existing reservation ledger",
+        "queue rejects paid or unverified requests and collisions",
+        "queue retries only explicit safe failures within attempts",
+        "queue refuses stale tokens and never retries uncertain work",
+        "stop generation blocks claims and completion after stop",
+        "orphan reconciliation requires confirmed stopped operator",
+        "queue enforces aggregate byte and request budgets across attempts",
+        "queue claims are atomic across processes",
+        "queued fixture planning binds scope without running a browser",
+        "queued fixture planning rejects changed bindings",
+        "archive metadata cannot authorize execution",
+        "1000 synthetic domains, 100 labelled locale cases"
+      ],
+      "log_path": ".backlog/evidence/logs/QA-0506-safety.log",
+      "log_sha256": "d4a9fcdd6696c8313ea496ffcc47b25e540c670af7fcc3c23bc96aa1860d6ef0"
+    },
+    {
+      "command": "node --test --test-reporter=spec tests/qbe-client-summary-fields.test.mjs",
+      "exit_code": 0,
+      "executed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "client archives reject unknown fields at every supported nesting level",
+        "client publication rejects unknown fields before replacing a prior report",
+        "private dashboard rejects unknown fields in a completed stored report",
+        "legacy client checks use the same closed field review"
+      ],
+      "log_path": ".backlog/evidence/logs/QA-0506-safety.log",
+      "log_sha256": "d4a9fcdd6696c8313ea496ffcc47b25e540c670af7fcc3c23bc96aa1860d6ef0"
+    }
+  ],
+  "coverage": [
+    {
+      "id": "APQA-001",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-environment-boundary.test.mjs",
+          "namedCheck": "environment matrix denies external and cross-runner execution by default"
+        },
+        {
+          "path": "tests/qbe-owned-cart-lab.test.mjs",
+          "namedCheck": "read-only policy rejects unknown actions and boolean mutation flags"
+        }
+      ],
+      "remaining": "Independent review of original acceptance and authorized environment evidence remains required."
+    },
+    {
+      "id": "APQA-003",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-authorized-staging.test.cjs",
+          "namedCheck": "signed staging grant is scope-bound and expires"
+        },
+        {
+          "path": "tests/qbe-owned-cart-lab.test.mjs",
+          "namedCheck": "foreign expired altered and overbroad cart grants cannot contact the lab"
+        }
+      ],
+      "remaining": "Independent review of original acceptance and authorized environment evidence remains required."
+    },
+    {
+      "id": "APQA-005",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-authorized-staging.test.cjs",
+          "namedCheck": "public DNS excludes private, special, mapped and mixed answers"
+        },
+        {
+          "path": "tests/first-client-network-safety.test.mjs",
+          "namedCheck": "browser redirects stop the entire queued fixture route"
+        }
+      ],
+      "remaining": "Independent review of original acceptance and authorized environment evidence remains required."
+    },
+    {
+      "id": "APQA-006",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-owned-cart-lab.test.mjs",
+          "namedCheck": "ambiguous and buy-now controls are never classified as add to cart"
+        },
+        {
+          "path": "tests/qbe-owned-cart-lab.test.mjs",
+          "namedCheck": "read-only policy rejects unknown actions and boolean mutation flags"
+        }
+      ],
+      "remaining": "Independent review of original acceptance and authorized environment evidence remains required."
+    },
+    {
+      "id": "APQA-008",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-owned-cart-lab.test.mjs",
+          "namedCheck": "foreign expired altered and overbroad cart grants cannot contact the lab"
+        },
+        {
+          "path": "tests/qbe-owned-cart-lab.test.mjs",
+          "namedCheck": "owned cart verifies exact quantity and checkout preview, then removes only its line"
+        }
+      ],
+      "remaining": "Only owned synthetic cart and preview were exercised. Real merchant assurances and separate staging authorization remain required; production is disabled."
+    },
+    {
+      "id": "APQA-009",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-owned-cart-lab.test.mjs",
+          "namedCheck": "owned cart verifies exact quantity and checkout preview, then removes only its line"
+        },
+        {
+          "path": "tests/qbe-owned-cart-lab.test.mjs",
+          "namedCheck": "lost add response is never retried and owned state is reconciled"
+        }
+      ],
+      "remaining": "Only owned synthetic cart and preview were exercised. Real merchant assurances and separate staging authorization remain required; production is disabled."
+    },
+    {
+      "id": "APQA-010",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-owned-cart-lab.test.mjs",
+          "namedCheck": "failed cleanup records an incident and prevents another journey"
+        },
+        {
+          "path": "tests/qbe-owned-cart-lab.test.mjs",
+          "namedCheck": "lost add response is never retried and owned state is reconciled"
+        }
+      ],
+      "remaining": "Only owned synthetic cart and preview were exercised. Real merchant assurances and separate staging authorization remain required; production is disabled."
+    },
+    {
+      "id": "APQA-011",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-owned-cart-lab.test.mjs",
+          "namedCheck": "owned cart verifies exact quantity and checkout preview, then removes only its line"
+        },
+        {
+          "path": "tests/qbe-owned-cart-lab.test.mjs",
+          "namedCheck": "read-only policy rejects unknown actions and boolean mutation flags"
+        }
+      ],
+      "remaining": "Only owned synthetic cart and preview were exercised. Real merchant assurances and separate staging authorization remain required; production is disabled."
+    },
+    {
+      "id": "APQA-012",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-owned-cart-lab.test.mjs",
+          "namedCheck": "read-only policy rejects unknown actions and boolean mutation flags"
+        },
+        {
+          "path": "tests/qbe-owned-cart-lab.test.mjs",
+          "namedCheck": "owned cart verifies exact quantity and checkout preview, then removes only its line"
+        }
+      ],
+      "remaining": "Only owned synthetic cart and preview were exercised. Real merchant assurances and separate staging authorization remain required; production is disabled."
+    },
+    {
+      "id": "APQA-013",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/fixture-resource-grants.test.mjs",
+          "namedCheck": "exact resource grants bind purpose, method, origin, attempts and durable scope"
+        },
+        {
+          "path": "tests/qbe-environment-boundary.test.mjs",
+          "namedCheck": "staging and production cannot obtain fixture request admission"
+        }
+      ],
+      "remaining": "Independent review of original acceptance and authorized environment evidence remains required."
+    },
+    {
+      "id": "APQA-014",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-http-stop.test.mjs",
+          "namedCheck": "fixture HTTP stops queued requests after 429"
+        },
+        {
+          "path": "tests/ecja-batches.test.mjs",
+          "namedCheck": "batch budget is scoped and shared by guarded browser contexts"
+        },
+        {
+          "path": "tests/qbe-host-stop.test.mjs",
+          "namedCheck": "central fixture stop aborts separate processes with different stores"
+        }
+      ],
+      "remaining": "Independent review of original acceptance and authorized environment evidence remains required."
+    },
+    {
+      "id": "APQA-018",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/fixture-authorization.test.mjs",
+          "namedCheck": "direct execution requires a stored, matching, non-revoked approval"
+        },
+        {
+          "path": "tests/qbe-authorized-staging.test.cjs",
+          "namedCheck": "revoked approver is checked again after DNS"
+        },
+        {
+          "path": "tests/qbe-authorized-staging.test.cjs",
+          "namedCheck": "domain verification and representative acceptance require distinct identities and keys"
+        }
+      ],
+      "remaining": "Independent review of original acceptance and authorized environment evidence remains required."
+    },
+    {
+      "id": "FIX-005-02",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-environment-boundary.test.mjs",
+          "namedCheck": "environment matrix denies external and cross-runner execution by default"
+        },
+        {
+          "path": "tests/qbe-environment-boundary.test.mjs",
+          "namedCheck": "staging and production cannot obtain fixture request admission"
+        }
+      ],
+      "remaining": "Independent review of original acceptance and authorized environment evidence remains required."
+    },
+    {
+      "id": "FIX-005-03",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/fixture-resource-grants.test.mjs",
+          "namedCheck": "exact resource grants bind purpose, method, origin, attempts and durable scope"
+        },
+        {
+          "path": "tests/first-client-network-safety.test.mjs",
+          "namedCheck": "browser redirects stop the entire queued fixture route"
+        }
+      ],
+      "remaining": "Independent review of original acceptance and authorized environment evidence remains required."
+    },
+    {
+      "id": "FIX-005-04",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/ecja-batches.test.mjs",
+          "namedCheck": "batch budget is scoped and shared by guarded browser contexts"
+        },
+        {
+          "path": "tests/qbe-http-stop.test.mjs",
+          "namedCheck": "fixture HTTP stops queued requests after 429"
+        }
+      ],
+      "remaining": "Shared budget tested in local guarded contexts. Pinned three-engine execution remains required in CI."
+    },
+    {
+      "id": "FIX-005-09",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-environment-boundary.test.mjs",
+          "namedCheck": "staging and production cannot obtain fixture request admission"
+        },
+        {
+          "path": "tests/qbe-authorized-staging.test.cjs",
+          "namedCheck": "signed staging grant is scope-bound and expires"
+        }
+      ],
+      "remaining": "Only owned synthetic cart and preview were exercised. Real merchant assurances and separate staging authorization remain required; production is disabled."
+    },
+    {
+      "id": "FIX-007-27",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/fixture-authorization.test.mjs",
+          "namedCheck": "direct execution requires a stored, matching, non-revoked approval"
+        },
+        {
+          "path": "tests/qbe-cli-preflight-stop.test.mjs",
+          "namedCheck": "direct fixture CLI refuses open review before any request"
+        },
+        {
+          "path": "tests/qbe-authorized-staging.test.cjs",
+          "namedCheck": "revoked approver is checked again after DNS"
+        },
+        {
+          "path": "tests/qbe-host-stop.test.mjs",
+          "namedCheck": "central fixture stop aborts separate processes with different stores"
+        }
+      ],
+      "remaining": "Independent review of original acceptance and authorized environment evidence remains required."
+    },
+    {
+      "id": "QA-0010",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-authorized-staging.test.cjs",
+          "namedCheck": "signed staging grant is scope-bound and expires"
+        },
+        {
+          "path": "tests/qbe-authorized-staging.test.cjs",
+          "namedCheck": "public DNS excludes private, special, mapped and mixed answers"
+        },
+        {
+          "path": "tests/qbe-authorized-staging.test.cjs",
+          "namedCheck": "one-use grant rejects replay and preserves private observations"
+        },
+        {
+          "path": "tests/qbe-authorized-staging.test.cjs",
+          "namedCheck": "access denial stops the run and redirects are never followed"
+        }
+      ],
+      "remaining": "Independent review of original acceptance and authorized environment evidence remains required."
+    },
+    {
+      "id": "QA-0356",
+      "acceptance": [
+        "AC1",
+        "AC2",
+        "AC3"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-environment-boundary.test.mjs",
+          "namedCheck": "environment matrix denies external and cross-runner execution by default"
+        },
+        {
+          "path": "tests/qbe-environment-boundary.test.mjs",
+          "namedCheck": "staging and production cannot obtain fixture request admission"
+        }
+      ],
+      "remaining": "Independent review of original acceptance and authorized environment evidence remains required."
+    },
+    {
+      "id": "QA-0358",
+      "acceptance": [
+        "AC1",
+        "AC2",
+        "AC3"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/fixture-policy-matrix.test.mjs",
+          "namedCheck": "each synthetic order admits reads and denies forbidden effects"
+        },
+        {
+          "path": "tests/qbe-http-stop.test.mjs",
+          "namedCheck": "fixture HTTP stops queued requests after 429"
+        },
+        {
+          "path": "tests/qbe-evidence-scope-boundary.test.cjs",
+          "namedCheck": "mixed and stale evidence cannot enter review or publication"
+        }
+      ],
+      "remaining": "Independent review of original acceptance and authorized environment evidence remains required."
+    },
+    {
+      "id": "QA-0359",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-cli-preflight-stop.test.mjs",
+          "namedCheck": "direct fixture CLI refuses open review before any request"
+        }
+      ],
+      "remaining": "Independent review of original acceptance and authorized environment evidence remains required."
+    },
+    {
+      "id": "QA-0368",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-client-summary-fields.test.mjs",
+          "namedCheck": "legacy client checks use the same closed field review"
+        }
+      ],
+      "remaining": "Independent review of original acceptance and authorized environment evidence remains required."
+    },
+    {
+      "id": "QA-0374",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-environment-boundary.test.mjs",
+          "namedCheck": "staging and production cannot obtain fixture request admission"
+        },
+        {
+          "path": "tests/qbe-environment-boundary.test.mjs",
+          "namedCheck": "environment matrix denies external and cross-runner execution by default"
+        }
+      ],
+      "remaining": "Independent review of original acceptance and authorized environment evidence remains required."
+    },
+    {
+      "id": "QA-0387",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-http-stop.test.mjs",
+          "namedCheck": "fixture HTTP stops queued requests after 429"
+        },
+        {
+          "path": "tests/qbe-authorized-staging.test.cjs",
+          "namedCheck": "access denial stops the run and redirects are never followed"
+        }
+      ],
+      "remaining": "Independent review of original acceptance and authorized environment evidence remains required."
+    },
+    {
+      "id": "QA-0390",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-host-stop.test.mjs",
+          "namedCheck": "central fixture stop aborts separate processes with different stores"
+        },
+        {
+          "path": "tests/qbe-host-stop.test.mjs",
+          "namedCheck": "replacing the central stop store aborts an active fixture request"
+        }
+      ],
+      "remaining": "Independent review of original acceptance and authorized environment evidence remains required."
+    },
+    {
+      "id": "QA-0391",
+      "acceptance": [
+        "AC1",
+        "AC2",
+        "AC3"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-host-stop.test.mjs",
+          "namedCheck": "central fixture stop aborts separate processes with different stores"
+        },
+        {
+          "path": "tests/qbe-host-stop-browser.test.mjs",
+          "namedCheck": "central fixture stop closes a real browser context with a different data store"
+        },
+        {
+          "path": "tests/qbe-host-stop.test.mjs",
+          "namedCheck": "replacing the central stop store aborts an active fixture request"
+        }
+      ],
+      "remaining": "Independent review of original acceptance and authorized environment evidence remains required."
+    },
+    {
+      "id": "QBE-048",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/product-local-workflows.test.mjs",
+          "namedCheck": "queue claims are atomic across processes"
+        },
+        {
+          "path": "tests/qbe-host-stop.test.mjs",
+          "namedCheck": "central fixture stop aborts separate processes with different stores"
+        }
+      ],
+      "remaining": "Independent review of original acceptance and authorized environment evidence remains required."
+    },
+    {
+      "id": "QBE-053",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-owned-cart-lab.test.mjs",
+          "namedCheck": "read-only policy rejects unknown actions and boolean mutation flags"
+        },
+        {
+          "path": "tests/fixture-policy-matrix.test.mjs",
+          "namedCheck": "each synthetic order admits reads and denies forbidden effects"
+        }
+      ],
+      "remaining": "Independent review of original acceptance and authorized environment evidence remains required."
+    },
+    {
+      "id": "UEA-002",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-environment-boundary.test.mjs",
+          "namedCheck": "environment matrix denies external and cross-runner execution by default"
+        },
+        {
+          "path": "tests/qbe-owned-cart-lab.test.mjs",
+          "namedCheck": "read-only policy rejects unknown actions and boolean mutation flags"
+        }
+      ],
+      "remaining": "Independent review of original acceptance and authorized environment evidence remains required."
+    },
+    {
+      "id": "UEA-014",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/product-local-workflows.test.mjs",
+          "namedCheck": "discovery rejects foreign links and orphan variants"
+        },
+        {
+          "path": "tests/first-client-network-safety.test.mjs",
+          "namedCheck": "browser redirects stop the entire queued fixture route"
+        },
+        {
+          "path": "tests/first-client-preflight.test.mjs",
+          "namedCheck": "readiness and HEAD preflight deny missing or foreign scope without contact"
+        }
+      ],
+      "remaining": "Independent review of original acceptance and authorized environment evidence remains required."
+    }
+  ],
+  "environment": "Clean detached checkout, synthetic loopback, alternate Chromium 158. Pinned three-engine verification remains in CI.",
+  "remaining": [
+    "Independent review of original acceptance and source bindings",
+    "Real staging authorization and production approval remain external; no customer contacted"
+  ],
+  "risk": "high",
+  "rollback": "Revert scoped guards and lab on the implementation branch. Preserve audit history and keep live execution disabled."
+}
