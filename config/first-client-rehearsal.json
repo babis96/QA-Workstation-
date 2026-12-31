@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "id": "intake-and-consent",
+      "suites": [
+        {
+          "file": "tests/node/customer-onboarding.node.mjs",
+          "sha256": "4b05006386b4cbfcc9c09e031428e6e8b4c29896e14e3ef817a8decb0509dea2",
+          "requiredNames": [
+            "scope, isolation, versioning and proof gates",
+            "DNS observation cannot overwrite a concurrent revision",
+            "HTTP, automated intake, private export, and independent certification",
+            "expired and used links cannot authenticate",
+            "archival enforces retention and purges only recognized private files",
+            "failed mail is retried without sending expired login links",
+            "colleague invitations expose one question and reject stale or foreign answers",
+            "expired permission blocks further admission and can be reopened",
+            "revocation blocks admission and preserves the audit trail",
+            "shipping without a free threshold and legacy rule profiles remain supported",
+            "first-client scope rejects extra journeys and unapproved retest counts"
+          ]
+        },
+        {
+          "file": "tests/qbe-intake-draft.test.mjs",
+          "sha256": "a74c8e6c2bf57c120d576c9a98fcfac14a8dd16a6b857d2c40c5ac46df7a25ec",
+          "requiredNames": [
+            "intake derives quote from exact scope and rejects excess or mixed domains",
+            "draft revisions persist per tenant and stale updates cannot overwrite",
+            "signed consent expires or revokes and a changed scope requires new approval"
+          ]
+        },
+        {
+          "file": "tests/first-client-commercial.test.cjs",
+          "sha256": "f06c14d88062e475e27a76b4f069851e60630f3635b4c23f738e0c18fed3f6c4",
+          "requiredNames": [
+            "first-client proposal binds exact scope and remains unapproved",
+            "proposal rejects unapproved scope, excessive limits and unknown terms",
+            "invoice stays a draft and detects changed offer bytes",
+            "fixture payment display rejects mismatch and cannot verify real funds",
+            "private offer endpoint rejects stale revisions and never changes intake"
+          ]
+        },
+        {
+          "file": "tests/private-signed-package-trust.test.mjs",
+          "sha256": "571b84a0df52561af0fe07da2deb2c518f5a804494dc70811a8cbd027e3d5758",
+          "requiredNames": [
+            "signed package verifier admits only private unlinked trust registries"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "authorization-safety",
+      "suites": [
+        {
+          "file": "tests/qbe-owned-cart-lab.test.mjs",
+          "sha256": "197b0739e568cfb9596ebd5ea08281a513250f80a84e945b4a43d4d2b9b78cd0",
+          "requiredNames": [
+            "owned cart verifies exact quantity and checkout preview, then removes only its line",
+            "foreign expired altered and overbroad cart grants cannot contact the lab",
+            "lost add response is never retried and owned state is reconciled",
+            "incorrect quantity fails the journey and cleanup preserves unrelated items",
+            "failed cleanup records an incident and prevents another journey",
+            "stopped lab cannot execute a valid signed grant",
+            "existing item is never removed or overwritten",
+            "read-only policy rejects unknown actions and boolean mutation flags",
+            "ambiguous and buy-now controls are never classified as add to cart"
+          ]
+        },
+        {
+          "file": "tests/first-client-network-safety.test.mjs",
+          "sha256": "87badef2f767011da3e84469c0f36cbb8e771a35cb1ac0b40b037e950ae6c853",
+          "requiredNames": [
+            "HTTP 300 stops queued HTTP and TLS requests",
+            "HTTP 301 stops queued HTTP and TLS requests",
+            "HTTP 302 stops queued HTTP and TLS requests",
+            "HTTP 303 stops queued HTTP and TLS requests",
+            "HTTP 304 stops queued HTTP and TLS requests",
+            "HTTP 307 stops queued HTTP and TLS requests",
+            "HTTP 308 stops queued HTTP and TLS requests",
+            "browser redirects stop the entire queued fixture route"
+          ]
+        },
+        {
+          "file": "tests/qbe-authorized-staging.test.cjs",
+          "sha256": "1ba1d34f05de29e0126754f791c1c7bb418c4f0ade5c2285e85251363c170d46",
+          "requiredNames": [
+            "public DNS excludes private, special, mapped and mixed answers",
+            "signed staging grant is scope-bound and expires",
+            "one-use grant rejects replay and preserves private observations",
+            "grant issuance requires an enrolled matching approver and bounded limits",
+            "private DNS and denied responses stop remaining requests",
+            "revoked approver is checked again after DNS",
+            "byte overflow and transport failures cannot become successful observations",
+            "access denial stops the run and redirects are never followed",
+            "domain verification and representative acceptance require distinct identities and keys",
+            "a concurrent stop and resume fences an in-flight staging request",
+            "staging cannot start without the durable stop store",
+            "the staging approver cannot reuse the representative identity or key"
+          ]
+        }
+      ]
+    }
+  ]
+}

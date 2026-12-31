@@ -42,3 +42,22 @@ configured private store. The staging inspection uses the separate
 
 The approved V4 visual lock remains unchanged. Do not send an offer, charge,
 publish or run against a merchant without explicit separate authorization.
+
+## Synthetic rehearsal
+
+On a clean Linux or WSL checkout with the pinned runtime installed, select an
+existing private directory outside the repository. Run
+`node scripts/first-client-rehearsal.mjs --directory /absolute/private/directory`.
+The directory must be empty and owned by the operator with mode 0700. The
+launcher runs the pinned intake and authorization suites followed by the
+complete mandatory product gates, including the synthetic order workflow.
+It records local, private, source-bound checkpoints. After an interruption,
+use the same directory with `--resume`. A changed checkout or altered
+checkpoint is rejected. Failed attempts may leave private diagnostic files
+in that directory. Preserve or dispose of them under the retention policy.
+
+The launcher never contacts a customer or authorizes release. A
+`LAB_REHEARSAL_PASSED` result is a synthetic local observation. Use the
+separate read-only gate assessment and independent verification for G0–G3.
+The checkpoint key is local recovery material and is not an independent
+certification key. Linux file locking is required for resumable execution.

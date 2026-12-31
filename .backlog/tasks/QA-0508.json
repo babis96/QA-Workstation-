@@ -7,7 +7,7 @@
   "title": "Identity, domain control and consent",
   "outcome": "Identity, domain control and consent with scoped evidence and preserved original requirements.",
   "status": "awaiting_verification",
-  "revision": 3,
+  "revision": 6,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -119,6 +119,24 @@
     },
     {
       "at": 1798697635,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798700298,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Consent proof source changed after candidate submission; repeat the onboarding evidence against the current source."
+    },
+    {
+      "at": 1798700298,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798700336,
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"

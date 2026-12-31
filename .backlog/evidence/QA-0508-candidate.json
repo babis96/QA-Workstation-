@@ -2,7 +2,7 @@
   "schema_version": 1,
   "package_id": "QA-0508",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "dfcd3f8debe0cdb8ae3b3c06b81a32a0b6c8b6e5",
+  "source_commit": "b2f97ccb7b79ebb020fc38f01839f25d5cb7aeab",
   "artifacts": [
     {
       "path": "lib/customer-onboarding.mjs",
@@ -18,7 +18,7 @@
     },
     {
       "path": "lib/qbe-intake-consent.cjs",
-      "sha256": "9b9dde02999613f8a37e9b5f7b3ee647c8757fd5c6e775e2e6f39b8bcd19a3db"
+      "sha256": "eed9958fcebc3c178a6c149776b5910aa737dab70d2f649c9d72562c177a591e"
     },
     {
       "path": "lib/qbe-intake-history.cjs",
@@ -94,7 +94,7 @@
         "read-only audit command requires private inputs and preserves the database"
       ],
       "log_path": ".backlog/evidence/logs/QA-0508-onboarding.log",
-      "log_sha256": "2062425ceecc292be25440893b12a075e065bf0a3c09d7ba863ed319de9bb1f0"
+      "log_sha256": "388dccbf04f9f52a61b9c5cf28dda5a1daffb4e97bac7df369d650a3891b3239"
     }
   ],
   "coverage": [

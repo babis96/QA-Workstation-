@@ -1,31 +1,23 @@
-✔ client portal wizard renders and submits on desktop and mobile (1598.038089ms)
-✔ real loopback TXT verification binds the signed challenge and proof to the draft (21.919951ms)
-✔ DNS verification rejects missing tokens changed scope expired challenges and wrong keys (20.164075ms)
-✔ trusted signatures cannot turn opaque or modified source bytes into DNS proof (6.873203ms)
-✔ verifier CLI creates private challenges without exposing keys or overwriting files (614.870587ms)
-✔ scope, isolation, versioning and proof gates (70.797618ms)
-✔ DNS observation cannot overwrite a concurrent revision (13.428038ms)
-✔ HTTP, automated intake, private export, and independent certification (593.571039ms)
-✔ expired and used links cannot authenticate (6.268975ms)
-✔ archival enforces retention and purges only recognized private files (15.367109ms)
-✔ failed mail is retried without sending expired login links (11.84732ms)
-✔ colleague invitations expose one question and reject stale or foreign answers (4.741219ms)
-✔ expired permission blocks further admission and can be reopened (5.937888ms)
-✔ revocation blocks admission and preserves the audit trail (6.215045ms)
-✔ shipping without a free threshold and legacy rule profiles remain supported (0.957398ms)
-✔ first-client scope rejects extra journeys and unapproved retest counts (4.570428ms)
-✔ signed package verifier admits only private unlinked trust registries (732.640693ms)
-✔ offline domain dedup and platform hints (5.710414ms)
-✔ intake derives quote from exact scope and rejects excess or mixed domains (4.025507ms)
-✔ draft revisions persist per tenant and stale updates cannot overwrite (32.465232ms)
-✔ signed consent expires or revokes and a changed scope requires new approval (228.374527ms)
-✔ historical proofs reject tampering, foreign scope and missing evidence (107.789909ms)
-✔ read-only audit command requires private inputs and preserves the database (903.906242ms)
-ℹ tests 23
-ℹ suites 0
-ℹ pass 23
-ℹ fail 0
-ℹ cancelled 0
-ℹ skipped 0
-ℹ todo 0
-ℹ duration_ms 2448.119838
+✔ client portal wizard renders and submits on desktop and mobile
+✔ real loopback TXT verification binds the signed challenge and proof to the draft
+✔ DNS verification rejects missing tokens changed scope expired challenges and wrong keys
+✔ trusted signatures cannot turn opaque or modified source bytes into DNS proof
+✔ verifier CLI creates private challenges without exposing keys or overwriting files
+✔ scope, isolation, versioning and proof gates
+✔ DNS observation cannot overwrite a concurrent revision
+✔ HTTP, automated intake, private export, and independent certification
+✔ expired and used links cannot authenticate
+✔ archival enforces retention and purges only recognized private files
+✔ failed mail is retried without sending expired login links
+✔ colleague invitations expose one question and reject stale or foreign answers
+✔ expired permission blocks further admission and can be reopened
+✔ revocation blocks admission and preserves the audit trail
+✔ shipping without a free threshold and legacy rule profiles remain supported
+✔ first-client scope rejects extra journeys and unapproved retest counts
+✔ signed package verifier admits only private unlinked trust registries
+✔ offline domain dedup and platform hints
+✔ intake derives quote from exact scope and rejects excess or mixed domains
+✔ draft revisions persist per tenant and stale updates cannot overwrite
+✔ signed consent expires or revokes and a changed scope requires new approval
+✔ historical proofs reject tampering, foreign scope and missing evidence
+✔ read-only audit command requires private inputs and preserves the database
