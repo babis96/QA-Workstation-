@@ -130,3 +130,16 @@ test('access denial stops the run and redirects are never followed',async t=>{
  assert.equal(redirect.observations[0].http,302);
  assert.deepEqual(calls,bundle.intake.urls);
 });
+test('the staging approver cannot reuse the representative identity or key',async t=>{
+ const {bundle,approvalKey,trustPath,signers,now}=await setup(t);
+ const {grant,...base}=bundle;
+ const opts={actorId:'approver_a',privateKey:approvalKey.privateKey,
+  limits:{requests:2,bytes:1024,durationMs:10000},ttlMs:10000,now};
+ const representative=signers.find(s=>s.role==='authorized-representative');
+ fs.writeFileSync(trustPath,JSON.stringify({signers:signers.map(s=>
+  s.role==='staging-execution-approver'?{...s,publicKey:representative.publicKey}:s)}));
+ assert.throws(()=>issueAuthorizedStagingGrant(base,opts),/SIGNATURE_INVALID/);
+ fs.writeFileSync(trustPath,JSON.stringify({signers:signers.map(s=>
+  s.role==='staging-execution-approver'?{...s,id:representative.id}:s)}));
+ assert.throws(()=>issueAuthorizedStagingGrant(base,{...opts,actorId:representative.id}),/GRANT_INVALID/);
+});

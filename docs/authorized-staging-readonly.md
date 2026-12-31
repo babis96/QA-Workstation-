@@ -17,7 +17,8 @@ Follow [domain-control-verification.md](domain-control-verification.md) for
 the domain verifier and representative acceptance. The private
 `QBE_INTAKE_TRUST_PATH` registry must also enroll the approver with role
 `staging-execution-approver`, the exact tenant and origin, and its Ed25519
-public key. Enrollment and custody of keys must be handled independently by
+public key. The approver must have a different identity and key from both
+the domain verifier and representative. Enrollment and custody of keys must be handled independently by
 the responsible operator. Do not copy private keys into the repository.
 
 The request JSON contains `bundle` with `scope` (tenantId, orderId, runId),
