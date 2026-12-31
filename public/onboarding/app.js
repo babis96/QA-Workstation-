@@ -359,3 +359,6 @@ async function init(){
 }
 init().catch(e=>{notice='!'+t('error')+' · '+e.message;loginView();});
 
+window.addEventListener('hashchange',()=>{
+ if(new URLSearchParams(location.hash.slice(1)).has('verify'))init().catch(e=>{notice='!'+t('error')+' · '+e.message;loginView();});
+});
