@@ -35,7 +35,8 @@ class ReuseAuditTests(unittest.TestCase):
 
     def test_stale_source_and_anchor_are_rejected(self):
         doc = copy.deepcopy(self.document)
-        key = next(iter(doc["sourceHashes"]))
+        revised = {entry["path"] for entry in doc["sourceRevisions"]}
+        key = next(path for path in doc["sourceHashes"] if path not in revised)
         doc["sourceHashes"][key] = "0" * 64
         with self.assertRaisesRegex(ValueError, "SOURCE_HASH"):
             audit.validate(doc)
