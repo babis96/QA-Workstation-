@@ -110,7 +110,7 @@ function area(label,value,set,hint=''){
  return el('label',{class:'field'},el('span',{},t(label)),el('textarea',{value,oninput:e=>{set(e.target.value);dirty=true;}}),hint?el('small',{},t(hint)):null);
 }
 function select(label,value,opts,set){
- const s=el('select',{onchange:e=>{set(e.target.value);dirty=true;}},opts.map(([v,k])=>el('option',{value:String(v),selected:String(value)===String(v)},t(k))));
+ const s=el('select',{'aria-label':t(label),onchange:e=>{set(e.target.value);dirty=true;}},opts.map(([v,k])=>el('option',{value:String(v),selected:String(value)===String(v)},t(k))));
  return el('label',{class:'field'},el('span',{},t(label)),s);
 }
 function check(label,key){
@@ -188,7 +188,7 @@ function activeRules(r){
 }
 function ruleControl(k,values,changed=()=>{}){
  if(ruleOptions[k]){
-  const opts=ruleOptions[k],s=el('select',{required:true,onchange:e=>{
+  const opts=ruleOptions[k],s=el('select',{'aria-label':t(k),required:true,onchange:e=>{
    const hit=opts.find(([v])=>String(v)===e.target.value);
    if(hit)values[k]=hit[0];else delete values[k];
    if(k==='taxMode'&&values[k]==='none'){delete values.taxBps;delete values.taxShipping;}
@@ -245,7 +245,7 @@ function editView(){
    select('retest',data.retests,[[0,'none'],[1,'one']],v=>{data.retests=Number(v);}));
  }else if(step===2){
   for(const k of activeRules(data.rules))form.append(ruleControl(k,data.rules,()=>editView()));
-  const fieldChoice=el('select',{},meta.ruleFields.map(k=>el('option',{value:k},t(k))));
+  const fieldChoice=el('select',{'aria-label':t('question')},meta.ruleFields.map(k=>el('option',{value:k},t(k))));
   const address=el('input',{type:'email',placeholder:'name@example.org'});
   form.append(el('hr'),el('h3',{},t('colleague')),
    el('label',{class:'field'},el('span',{},t('question')),fieldChoice),
