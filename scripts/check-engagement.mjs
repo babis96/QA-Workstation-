@@ -61,7 +61,7 @@ try {
     assert.throws(() => fresh('bad' + Math.random(), bad));
   // 5. Online: 200 περνά, 403 προειδοποίηση, 404 λάθος, ανακατεύθυνση εκτός origin προειδοποίηση, μη προσβάσιμο λάθος
   const policy=path.join(tmp,'reservation.json');
-  fs.writeFileSync(policy,JSON.stringify({storePath:path.join(tmp,'budget.sqlite'),
+  fs.writeFileSync(policy,JSON.stringify({targetOrigin:'http://127.0.0.1:'+port,storePath:path.join(tmp,'budget.sqlite'),
     scope:{tenantId:'synthetic-demo',orderId:'intake',runId:'preflight'},
     request:{requests:1,bytes:1024,costCents:0,freeVerified:true},
     limits:{requests:10,bytes:10240,active:1}}),{mode:0o600});

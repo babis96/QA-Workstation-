@@ -97,3 +97,20 @@ The assumptions contain currency, net revenue, hourly operator cost, variable
 cost, fixed cost and planned orders. Monetary amounts use integer minor units.
 Incomplete time records block the estimate. The result is a scenario estimate
 and never verifies payment, tax treatment or commercial performance.
+
+## Permission-based drafts and recurring fixtures
+
+The local growth ledger accepts only signed policy reviews and scoped consent
+proofs from separately enrolled keys in the private file configured by
+`QBE_GROWTH_TRUST_PATH`. Record the original evidence digest from the reviewer
+or consent verifier. Keep the underlying source evidence privately under the
+applicable retention policy. The ledger does not verify legal sufficiency or
+send messages. A withdrawal suppresses the subject across all channels and
+cannot be reversed by a new grant. Drafts require current policy and consent
+and contain no recipient address or tracking mechanism.
+
+Fixture recurring runs check signed consent and the durable stop and payment
+state throughout execution. Cancellation or suspension interrupts the current
+child and records an interruption instead of a successful run. These controls
+apply to local fixtures. Real subscriptions, payments and outreach require
+separate authorized workflows.

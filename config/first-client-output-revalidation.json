@@ -59,6 +59,36 @@
         "name": "operations checks validate local gates",
         "witness": "check-ops.mjs"
       }
+    },
+    {
+      "id": "OUT-018",
+      "path": "scripts/check-engagement.mjs",
+      "historical_sha256": "7af669da4eb752fdb928a96baacda2bbcaf0750af19e7a1f481aeda8d4fa4497",
+      "current_sha256": "8e7ba7488559697a998786b11b24e815bef50c187e4982fcc4061ad1d746ba8d",
+      "source_change_commit": null,
+      "change_reference": "first-client implementation branch, scoped fixture origin binding",
+      "reason": "Bind the synthetic preflight to its exact loopback origin. Rerun the named witness.",
+      "test": {
+        "path": "tests/legacy-fixture-commands.test.mjs",
+        "sha256": "8cec086c2b09073ea76e2782e53cc59857731e77e98e1ab0da807dc6dabd90f3",
+        "name": "engagement checks reject unsafe scope",
+        "witness": "check-engagement.mjs"
+      }
+    },
+    {
+      "id": "OUT-023",
+      "path": "scripts/check-launch-onboarding.mjs",
+      "historical_sha256": "487248c9cc00b88245cdf88a2341635c4e79862209e1934d0c66bba75d853ce1",
+      "current_sha256": "8f4b830da8be8bc4deb32c39cef27648761a32d8cbdca6c0bf5e442b310cf55f",
+      "source_change_commit": null,
+      "change_reference": "first-client implementation branch, scoped fixture origin binding",
+      "reason": "Bind the synthetic preflight to its exact loopback origin. Rerun the named witness.",
+      "test": {
+        "path": "tests/legacy-fixture-commands.test.mjs",
+        "sha256": "8cec086c2b09073ea76e2782e53cc59857731e77e98e1ab0da807dc6dabd90f3",
+        "name": "launch onboarding rejects incomplete consent",
+        "witness": "check-launch-onboarding.mjs"
+      }
     }
   ],
   "new_routes": [

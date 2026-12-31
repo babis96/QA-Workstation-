@@ -3012,7 +3012,7 @@
             },
             {
               "path": "lib/qbe-store.cjs",
-              "line": 164
+              "line": 170
             },
             {
               "path": "lib/signed-fixture-package.mjs",
@@ -3028,7 +3028,7 @@
             },
             {
               "path": "scripts/qbe-execute-fixture.mjs",
-              "line": 25
+              "line": 26
             },
             {
               "path": "scripts/qbe-scheduler-tick.mjs",
@@ -3222,7 +3222,7 @@
           "callerCandidates": [
             {
               "path": "lib/qbe-store.cjs",
-              "line": 205
+              "line": 211
             }
           ],
           "testCandidates": [
@@ -3412,7 +3412,7 @@
             },
             {
               "path": "scripts/qbe-execute-fixture.mjs",
-              "line": 11
+              "line": 12
             },
             {
               "path": "scripts/qbe-scheduler-tick.mjs",
@@ -3528,7 +3528,7 @@
             },
             {
               "path": "scripts/qbe-execute-fixture.mjs",
-              "line": 13
+              "line": 14
             }
           ],
           "testCandidates": [
@@ -3797,7 +3797,7 @@
           "callerCandidates": [
             {
               "path": "lib/qbe-store.cjs",
-              "line": 205
+              "line": 211
             }
           ],
           "testCandidates": [
@@ -3822,7 +3822,7 @@
           "callerCandidates": [
             {
               "path": "lib/qbe-store.cjs",
-              "line": 205
+              "line": 211
             }
           ],
           "testCandidates": [
@@ -3852,7 +3852,7 @@
           "callerCandidates": [
             {
               "path": "lib/qbe-store.cjs",
-              "line": 205
+              "line": 211
             }
           ],
           "testCandidates": [
@@ -3912,7 +3912,7 @@
           "callerCandidates": [
             {
               "path": "lib/qbe-store.cjs",
-              "line": 205
+              "line": 211
             }
           ],
           "testCandidates": [
@@ -3942,7 +3942,7 @@
           "callerCandidates": [
             {
               "path": "lib/qbe-store.cjs",
-              "line": 205
+              "line": 211
             }
           ],
           "testCandidates": [
@@ -4315,11 +4315,11 @@
             },
             {
               "path": "scripts/qbe-execute-fixture.mjs",
-              "line": 20
+              "line": 21
             },
             {
               "path": "scripts/qbe-execute-fixture.mjs",
-              "line": 35
+              "line": 31
             },
             {
               "path": "scripts/qbe-intake-serve.cjs",
@@ -4493,11 +4493,11 @@
           "callerCandidates": [
             {
               "path": "scripts/qbe-execute-fixture.mjs",
-              "line": 22
+              "line": 23
             },
             {
               "path": "scripts/qbe-execute-fixture.mjs",
-              "line": 35
+              "line": 30
             },
             {
               "path": "scripts/qbe-schedule-recurring.mjs",
@@ -4525,7 +4525,7 @@
           "callerCandidates": [
             {
               "path": "scripts/qbe-execute-fixture.mjs",
-              "line": 25
+              "line": 26
             }
           ],
           "testCandidates": [
@@ -4757,7 +4757,7 @@
       }
     },
     "lib/qbe-store.cjs": {
-      "sha256": "4a6fa7be5051f64fa371fed1af1b9ef3e0a2dbc87087439e4bde4472bcd9f32f",
+      "sha256": "345b2043c11f415ebb967f1c988e3d192325b8fdc544f8cf9e4024af2a0e0a75",
       "exports": [
         "SCHEMA_VERSION",
         "assertStorePath",
@@ -4813,7 +4813,7 @@
             },
             {
               "path": "scripts/qbe-execute-fixture.mjs",
-              "line": 16
+              "line": 17
             },
             {
               "path": "scripts/qbe-intake-serve.cjs",
@@ -5285,7 +5285,7 @@
       "links": {}
     },
     "scripts/audit-output-execution.mjs": {
-      "sha256": "15d055101b489e11e8a08969173d22d8bf9773393e21b19907ef6e7ed0304516",
+      "sha256": "c480dadf9e9040fc8a558135edbf63c1d1b090216912a844cceda26f3d05b1de",
       "exports": [],
       "links": {}
     },
@@ -5335,7 +5335,7 @@
       "links": {}
     },
     "scripts/check-engagement.mjs": {
-      "sha256": "7af669da4eb752fdb928a96baacda2bbcaf0750af19e7a1f481aeda8d4fa4497",
+      "sha256": "8e7ba7488559697a998786b11b24e815bef50c187e4982fcc4061ad1d746ba8d",
       "exports": [],
       "links": {}
     },
@@ -5365,7 +5365,7 @@
       "links": {}
     },
     "scripts/check-launch-onboarding.mjs": {
-      "sha256": "487248c9cc00b88245cdf88a2341635c4e79862209e1934d0c66bba75d853ce1",
+      "sha256": "8f4b830da8be8bc4deb32c39cef27648761a32d8cbdca6c0bf5e442b310cf55f",
       "exports": [],
       "links": {}
     },
@@ -5546,7 +5546,7 @@
       "links": {}
     },
     "scripts/preflight.mjs": {
-      "sha256": "43c50337e01f9d863fcd07da790b121c2127f908e30205a91315a6ea31cae7a7",
+      "sha256": "e0025a0c209b89ae46720a9b39032283bc5dfde50012e97ca26b4640c4304c64",
       "exports": [
         "ENV_RE",
         "ID_RE",
@@ -5607,7 +5607,7 @@
       "links": {}
     },
     "scripts/qbe-execute-fixture.mjs": {
-      "sha256": "d056398f8fe288ff84c15ba15325433485c61417f796bc4d0dbe702d5f482d8b",
+      "sha256": "4ca7405b4ec62df3ac2f1a3fae975b5b4646e904efba4a1eee44351415ba45d7",
       "exports": [],
       "links": {}
     },

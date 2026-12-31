@@ -36,7 +36,7 @@ try {
  assert.match(checked.warnings[0],/loopback/);
  assert.equal(hits,0,'unreserved preflight must not contact fixture');
  const policyPath=path.join(root,'reservation.json');
- fs.writeFileSync(policyPath,JSON.stringify({storePath:path.join(root,'budget.sqlite'),scope:{tenantId:'synthetic-demo',orderId:'intake',runId:'preflight'},request:{requests:1,bytes:1024,costCents:0,freeVerified:true},limits:{requests:1,bytes:1024,active:1}}),{mode:0o600});
+ fs.writeFileSync(policyPath,JSON.stringify({targetOrigin:url,storePath:path.join(root,'budget.sqlite'),scope:{tenantId:'synthetic-demo',orderId:'intake',runId:'preflight'},request:{requests:1,bytes:1024,costCents:0,freeVerified:true},limits:{requests:1,bytes:1024,active:1}}),{mode:0o600});
  process.env.QBE_LOCAL_POLICY=policyPath;
  try {
    p.consent.customerConsented=false;

@@ -144,6 +144,18 @@
       "sha256": "a3bff0ec159d3f539b7389c01ec9b5021fa69b01072c6f87bdd081e4098d3600",
       "status": "review-required",
       "reason": "Design proof PDF writes a local file; review scope and output controls."
+    },
+    {
+      "path": "scripts/check-engagement.mjs",
+      "sha256": "8e7ba7488559697a998786b11b24e815bef50c187e4982fcc4061ad1d746ba8d",
+      "status": "review-required",
+      "reason": "Synthetic preflight origin binding changed; private output and scope remain subject to independent review."
+    },
+    {
+      "path": "scripts/check-launch-onboarding.mjs",
+      "sha256": "8f4b830da8be8bc4deb32c39cef27648761a32d8cbdca6c0bf5e442b310cf55f",
+      "status": "review-required",
+      "reason": "Synthetic preflight origin binding changed; private output and scope remain subject to independent review."
     }
   ]
 }

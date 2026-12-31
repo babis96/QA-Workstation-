@@ -81,7 +81,8 @@ export async function preflight(dir, { online = false } = {}) {
       if (r.status >= 300 && r.status < 400 && loc && new URL(loc, b.url).origin !== b.url.origin) errors.push('QBE_REDIRECT_BLOCKED');
       else if ([401, 403, 429].includes(r.status)) errors.push(`QBE_ACCESS_BLOCKED_${r.status}`);
       else if (r.status < 200 || r.status >= 300) errors.push(`το site απάντησε ${r.status}`);
-    } catch (e) { errors.push('το site δεν είναι προσβάσιμο: ' + (e.cause?.code || e.message || e.name)); }
+    } catch (e) { if(e.message==='QBE_HTTP_REDIRECT_BLOCKED')errors.push('QBE_REDIRECT_BLOCKED');
+      else errors.push('το site δεν είναι προσβάσιμο: ' + (e.cause?.code || e.message || e.name)); }
   }
   return { errors, warnings };
 }

@@ -52,7 +52,12 @@ function failureSignals(error){
   ['CHILD_PROCESS',/ERR_CHILD_PROCESS|Command failed/],
   ['MODULE_MISSING',/ERR_MODULE_NOT_FOUND|MODULE_NOT_FOUND/]
  ];
- return rules.filter(([,pattern])=>pattern.test(output)).map(([label])=>label);
+ const signals=rules.filter(([,pattern])=>pattern.test(output)).map(([label])=>label);
+ const codes=['QBE_TARGET_BINDING_REQUIRED','QBE_RESERVATION_POLICY_REQUIRED','QBE_RESERVATION_DENIED',
+  'QBE_HTTP_REDIRECT_BLOCKED','QBE_REDIRECT_BLOCKED','PRIVATE_TRUST_INVALID','QBE_PRIVATE_GIT_WORKTREE_BLOCKED',
+  'LEGACY_PRIVATE_OUTPUT_ROOT_REQUIRED','INVALID_REPORT_METADATA','QBE_EXECUTION_STOPPED',
+  'ONBOARDING_PREFLIGHT_FAILED','QBE_PRIVATE_ABSOLUTE_PATH_REQUIRED','ERR_ASSERTION'];
+ return [...signals,...codes.filter(code=>output.includes(code))];
 }
 const escape=s=>s.replace(/[.*+?^\x24{}()|[\]\\]/g,'\\$&');
 let cursor=0;
