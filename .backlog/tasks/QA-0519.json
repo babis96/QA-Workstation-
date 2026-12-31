@@ -7,7 +7,7 @@
   "title": "First-client operator runbook and acceptance preflight",
   "outcome": "First-client operator runbook and acceptance preflight with scoped evidence and preserved original requirements.",
   "status": "awaiting_verification",
-  "revision": 3,
+  "revision": 6,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -123,6 +123,24 @@
     },
     {
       "at": 1798708088,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798711186,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Rebind the signed private evidence gate and its synthetic tests."
+    },
+    {
+      "at": 1798711189,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798711190,
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"

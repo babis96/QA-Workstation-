@@ -2,9 +2,13 @@
   "schema_version": 1,
   "package_id": "QA-0519",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "baeb0cadc4f8082e9d7d8b6325d7bcb54479218a",
+  "source_commit": "b21a468109a5f5b93605df0486f5a60718e40734",
   "engineering_complete": false,
   "artifacts": [
+    {
+      "path": "docs/first-client-operator-gates.md",
+      "sha256": "60e793de7de0f29dae75e8354b15559f8d6b2a42eeaa01b151a9da86db5e3779"
+    },
     {
       "path": "lib/first-client-rehearsal.mjs",
       "sha256": "4bb544e8a96facf3a6f23ba227fe0710653123de3dc292b5ea551ad221f60e9f"
@@ -14,12 +18,16 @@
       "sha256": "0e6872e6b4dfccad7445303dfe301b952aeb47badd7c20feafd42835261fb5ae"
     },
     {
+      "path": "lib/first_client_external_evidence.py",
+      "sha256": "9fa94ab99fc4a05ce99b63a473d04be3cf0c3758a9c7d39ab8adbfc9aee3845b"
+    },
+    {
       "path": "lib/first_client_readiness.py",
-      "sha256": "8d83d585774afde43da1e758473b5dbc5667be27cb4ea980efa8e0c1a97f0653"
+      "sha256": "c539aa592265acb6df7efb18e23ae4a7fb301d18640c00ca2108f57c08035d29"
     },
     {
       "path": "scripts/first-client-readiness.py",
-      "sha256": "361f70a08df9c4674dd8d6c0374d11c72f5398240ea5b5236b742fbe31a9c1d5"
+      "sha256": "47a6b5e96fe776befed46dac481dc4d15fe01f669db5cfa32c8cbf8281d535ed"
     },
     {
       "path": "scripts/first-client-rehearsal.mjs",
@@ -36,6 +44,14 @@
     {
       "path": "tests/first-client-unit-economics.test.cjs",
       "sha256": "e70d829e8c1a38d40f41662b3b24b20673affbc15a55c171d15cc50a028f96ff"
+    },
+    {
+      "path": "tests/python/test_first_client_external_evidence.py",
+      "sha256": "f9872871c3314f43451222076b0ed17ddbd006e1ec3d8ccdb282bb0692caead1"
+    },
+    {
+      "path": "tests/python/test_first_client_readiness.py",
+      "sha256": "ed899c032da998daa2b208f8b89591bfcbfbf82332a1ba0bbf2bfd596f758cbf"
     },
     {
       "path": "tests/qbe-work-time.test.cjs",
@@ -76,10 +92,43 @@
         "runtime audit records lockfile tools and browser presence without claiming launches",
         "runtime audit blocks mismatched versions missing tools browsers and fonts"
       ],
-      "raw_sha256": "d4305327a44a2c9735715e921b199e010e3575dd17bbb495943467e16757fa94",
-      "log_path": ".backlog/evidence/logs/QA-0519-r1.log",
-      "log_sha256": "54baa73ed4c6774426b0cdfdd318e8b5c50f7df3b03ee721ef490da7f45139c7",
-      "environment": "Clean detached checkout; diagnostic Chromium 158 where used. No independent certification."
+      "raw_sha256": "628e0805cd22884fa7c7e804c245037c13bb8a08be4d7daf89bb4b95b54b2da2",
+      "log_path": ".backlog/evidence/logs/QA-0519-r3-node.log",
+      "log_sha256": "6a3bbc052e274c0ecd9a175aa0a480ecb768b1d89e1261a23d948961710bfb86",
+      "environment": "Clean detached source checkout. All external proofs and keys are synthetic test fixtures."
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/python -p test_first_client_external_evidence.py -v",
+      "exit_code": 0,
+      "executed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "test_commercial_counts_duplicates_and_measured_targets_fail_closed",
+        "test_modified_signature_evidence_and_private_paths_fail_closed",
+        "test_pilot_requires_matching_reproduction_and_receipt",
+        "test_signed_private_evidence_and_targets_are_checked",
+        "test_trust_role_and_evidence_permissions_are_enforced"
+      ],
+      "raw_sha256": "7eae7e65b50ffa2360efb4be4297998c4f8389a95317357c2788eed85cafa7f2",
+      "log_path": ".backlog/evidence/logs/QA-0519-r3-external.log",
+      "log_sha256": "da5fc1c1cdf8ba693914eb6cf122e536c5d14f64707f820f5e339592dbcc4558",
+      "environment": "Clean detached source checkout. All external proofs and keys are synthetic test fixtures."
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/python -p test_first_client_readiness.py -v",
+      "exit_code": 0,
+      "executed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "test_candidate_rejects_changed_artifacts_logs_and_unobserved_names",
+        "test_gate_order_and_unverified_approvals"
+      ],
+      "raw_sha256": "c2ad09f7e65b8d986fa86196ff7525c3388f7f83c3ce2b356d1f0d9a3efb30d7",
+      "log_path": ".backlog/evidence/logs/QA-0519-r3-readiness.log",
+      "log_sha256": "ff9a2bd29a7eecd4814b29c20f4ddef900744d5f579dc2b1efcd455c90858232",
+      "environment": "Clean detached source checkout. All external proofs and keys are synthetic test fixtures."
     }
   ],
   "coverage": [
@@ -130,9 +179,13 @@
         {
           "path": "tests/qbe-work-time.test.cjs",
           "namedCheck": "operator pauses exclude idle time and machine time is reported separately"
+        },
+        {
+          "path": "tests/python/test_first_client_external_evidence.py",
+          "namedCheck": "test_signed_private_evidence_and_targets_are_checked"
         }
       ],
-      "remaining": "Original acceptance requires independent review. A clean complete mandatory rehearsal, verified external prerequisites and owner approval remain required. No real pilot or release is authorized."
+      "remaining": "Private signed gate fixtures passed. Actual owner, human reviewer and customer evidence remain unavailable."
     },
     {
       "id": "QBE-072",
