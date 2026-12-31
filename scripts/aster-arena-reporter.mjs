@@ -1,4 +1,4 @@
-import fs from 'node:fs';
+import {writeAsterJson} from '../lib/aster-private-output.mjs';
 import {readPlan,normalize,validateOrigin} from '../lib/aster-arena.mjs';
 export default class AsterReporter {
   events=[];nativeByCase={};directByCase={};nativeErrors={};blocked=[];native={passed:0,failed:0,skipped:0,blocked:0,other:0};errors=0;
@@ -35,9 +35,9 @@ export default class AsterReporter {
   onEnd() {
     const origin=validateOrigin(process.env.ASTER_ARENA_ORIGIN),plan=readPlan(process.env.ASTER_ARENA_PLAN,origin);
     const results=normalize(plan,this.events,this.nativeByCase,this.directByCase);
-    fs.writeFileSync(process.env.ASTER_ARENA_OUTPUT,JSON.stringify(results,null,2),{flag:'wx',mode:0o600});
-    fs.writeFileSync(process.env.ASTER_ARENA_OUTPUT+'.native.json',JSON.stringify({nativeCheckout:this.native,
+    writeAsterJson(process.env.ASTER_ARENA_OUTPUT,results);
+    writeAsterJson(process.env.ASTER_ARENA_OUTPUT+'.native.json',{nativeCheckout:this.native,
       byCase:this.nativeByCase,directCheckoutByCase:this.directByCase,nativeErrors:this.nativeErrors,blocked:this.blocked,globalErrors:this.errors,
-      note:'Native checkout tests stop at the form. Intentional fault failures are expected. This summary does not certify a release.'},null,2),{flag:'wx',mode:0o600});
+      note:'Native checkout tests stop at the form. Intentional fault failures are expected. This summary does not certify a release.'});
   }
 }

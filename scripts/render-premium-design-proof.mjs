@@ -1,5 +1,5 @@
+import {newAsterOutput,writeAsterOutput} from '../lib/aster-private-output.mjs';
 // Offline design proof only. The labelled slot is a reference annotation, never client evidence.
-import fs from 'node:fs/promises';
 import path from 'node:path';
 import {chromium} from '@playwright/test';
 import {renderPremium} from '../dashboard/premium-report.mjs';
@@ -9,6 +9,8 @@ import {assertClientPdfPrivacy} from '../lib/client-artifact-privacy.mjs';
 
 const output=process.argv[2];
 if(!output||process.argv.length!==3)throw Error('Provide a new output PDF path');
+const destination=newAsterOutput(path.resolve(output));
+if(path.extname(destination)!=='.pdf')throw Error('PDF_OUTPUT_REQUIRED');
 const browser=await chromium.launch(process.env.QA_EH_CHROMIUM?{executablePath:process.env.QA_EH_CHROMIUM}:{});
 try{
  const context=await browser.newContext({offline:true,serviceWorkers:'block',viewport:{width:794,height:1123}});
@@ -30,6 +32,6 @@ try{
  await page.evaluate(()=>document.fonts.ready);
  const pdf=await page.pdf({format:'A4',printBackground:true,preferCSSPageSize:true});
  assertClientPdfPrivacy(pdf);
- await fs.writeFile(path.resolve(output),pdf,{flag:'wx',mode:0o600});
+ writeAsterOutput(destination,pdf);
  console.log('Synthetic Canva V4 design proof written');
 }finally{await browser.close();}

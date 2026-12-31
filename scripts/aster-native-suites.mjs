@@ -1,3 +1,4 @@
+import {newAsterOutput} from '../lib/aster-private-output.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -12,7 +13,7 @@ let tmp;
 try{
   if(!arg('--plan')||!arg('--origin')||!arg('--out'))throw Error('Usage: node scripts/aster-native-suites.mjs --plan public-plan.json --origin https://owned-site --out native-suites.json');
   const origin=validateOrigin(arg('--origin')),plan=readPlan(path.resolve(arg('--plan')),origin),out=path.resolve(arg('--out'));
-  if(fs.existsSync(out))throw Error('Output already exists');
+  newAsterOutput(out);
   const storage=process.env.ASTER_ARENA_STORAGE_STATE;
   if(origin===HOSTED&&(!storage||!path.isAbsolute(storage)||!fs.existsSync(storage)))throw Error('Authorized storage state required for private site');
   tmp=fs.mkdtempSync(path.join(os.tmpdir(),'aster-native-'));fs.chmodSync(tmp,0o700);

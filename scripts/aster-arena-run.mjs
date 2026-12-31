@@ -1,3 +1,4 @@
+import {newAsterOutput} from '../lib/aster-private-output.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
@@ -9,6 +10,7 @@ function arg(name) {const i=process.argv.indexOf(name);return i<0?'':process.arg
 try {
   const plan=path.resolve(arg('--plan')||''),out=path.resolve(arg('--out')||'');
   if(!arg('--plan')||!arg('--out')||!arg('--origin'))throw Error('Usage: node scripts/aster-arena-run.mjs --plan public-plan.json --origin https://owned-site --out results.json');
+  newAsterOutput(out);newAsterOutput(out+'.native.json');newAsterOutput(out+'.artifacts');
   const origin=validateOrigin(arg('--origin'));readPlan(plan,origin);
   if(fs.existsSync(out)||fs.existsSync(out+'.native.json'))throw Error('Output already exists; choose a new path');
   const storage=process.env.ASTER_ARENA_STORAGE_STATE;

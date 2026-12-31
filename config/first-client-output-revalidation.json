@@ -21,10 +21,10 @@
       "id": "OUT-008",
       "path": "lib/phase-eh-export-audit.mjs",
       "historical_sha256": "e8110fd9bf3191ccd2d78e68de1fb53d9bc2c295ca2b4d372e9cbbc89b3a8188",
-      "current_sha256": "ddaa5230abdb1826f6eaffc47490fc9979fcc3c1f491602d46263d9c72ff1518",
+      "current_sha256": "7e2f1d31f0eaa71051a57edb76b3d543e862a008b1f82ff378411826543794e6",
       "source_change_commit": null,
-      "change_reference": "first-client current export inventory integration",
-      "reason": "Current inventory is separately pinned and preserves the historical register.",
+      "change_reference": "Aster private output inventory integration",
+      "reason": "Inventory now recognizes delegated Aster private writers and retains the historical review.",
       "test": {
         "path": "tests/phase-eh.test.mjs",
         "sha256": "accb798dc33775eb6f1aa21cf2c87f5dfd24e46792899de322507fad8a99ad6b",

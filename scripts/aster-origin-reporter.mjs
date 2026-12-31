@@ -1,4 +1,4 @@
-import fs from 'node:fs';
+import {writeAsterJson} from '../lib/aster-private-output.mjs';
 import path from 'node:path';
 export default class OriginReporter {
   checks=[];errors=0;
@@ -10,8 +10,8 @@ export default class OriginReporter {
       status:result.status,warnings,errors:(result.errors||[]).length});
   }
   onEnd(result){
-    fs.writeFileSync(process.env.ASTER_ORIGIN_OUTPUT,JSON.stringify({version:1,scope:'shared origin',
+    writeAsterJson(process.env.ASTER_ORIGIN_OUTPUT,{version:1,scope:'shared origin',
       status:result.status,globalErrors:this.errors,checks:this.checks,
-      note:'These checks describe the shared host. They do not measure each injected target fault.'},null,2),{flag:'wx',mode:0o600});
+      note:'These checks describe the shared host. They do not measure each injected target fault.'});
   }
 }

@@ -29,6 +29,21 @@
     "disposition": "internal-review-required"
   },
   {
+    "path": "lib/aster-private-output.mjs",
+    "sha256": "b1cc12c335aaffe92e1c9597b8b79c57d589fa0715d2bc3209c95025b2dcea00",
+    "assessment": "static",
+    "signals": {
+      "scope": false,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "SCOPE_BINDING_UNCONFIRMED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
     "path": "lib/client-pdf-structure.mjs",
     "sha256": "8cb395de4428da0d23ff03b1ee56800af277e208db6469d77bb0c0b7b551c300",
     "assessment": "static",
@@ -203,7 +218,7 @@
   },
   {
     "path": "lib/phase-eh-export-audit.mjs",
-    "sha256": "ddaa5230abdb1826f6eaffc47490fc9979fcc3c1f491602d46263d9c72ff1518",
+    "sha256": "7e2f1d31f0eaa71051a57edb76b3d543e862a008b1f82ff378411826543794e6",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -504,7 +519,7 @@
   },
   {
     "path": "scripts/aster-arena-reporter.mjs",
-    "sha256": "f30b65b6aeb539c72c0577e0fedceb09a95b8cf60e2914b1105f64472b0f26f4",
+    "sha256": "3b14ca0257948c3a78e38dc2a00bd9e7e85373cbb8591dd9ae820f8cd00b322a",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -519,7 +534,7 @@
   },
   {
     "path": "scripts/aster-native-reporter.mjs",
-    "sha256": "a2ed65630bca7326e8c538bb518089d12bfaf9d5d94e69101b3031a962f3ea82",
+    "sha256": "fa031f624eb38ea4b0be43704402d040b982c850f3537c48a1a8d009ed7a4823",
     "assessment": "static",
     "signals": {
       "scope": false,
@@ -535,7 +550,7 @@
   },
   {
     "path": "scripts/aster-native-suites.mjs",
-    "sha256": "1eaca09ceee32caafb9378f5c7d168e46d8e78e0607db1be3aa4cbad223b5caf",
+    "sha256": "5597b0df13eba0482a835bfe23b10d75b758aa73b9e920af480960562370c948",
     "assessment": "static",
     "signals": {
       "scope": false,
@@ -551,7 +566,7 @@
   },
   {
     "path": "scripts/aster-origin-checks.mjs",
-    "sha256": "0f3f55492bbfd667bb543ebda1215115a05e32d115c6e01ea0aa8bbe3918f6dd",
+    "sha256": "1ba55ad37573303fa3616a93164a68000e9e1182f624c803dd68461dfd92b7f0",
     "assessment": "static",
     "signals": {
       "scope": false,
@@ -567,7 +582,7 @@
   },
   {
     "path": "scripts/aster-origin-reporter.mjs",
-    "sha256": "1f33c4d825918fa14e39832a883bf42c7fc516c2531ac7349baa7f262baebbc2",
+    "sha256": "88ba196fd372c8e16152e98e136d29f4809fdd1d553ea768a1afada0b736714f",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -582,7 +597,7 @@
   },
   {
     "path": "scripts/aster-visual-run.mjs",
-    "sha256": "01aa170d47972c98b90bee1efb64fa82c8dc045dae60bb2f8067b07e1ed53bed",
+    "sha256": "6bd1c122f464dc4bc62e8b02858a4fd324f681881be38f8910825503db251def",
     "assessment": "static",
     "signals": {
       "scope": false,
@@ -1185,7 +1200,7 @@
   },
   {
     "path": "scripts/render-premium-design-proof.mjs",
-    "sha256": "a3bff0ec159d3f539b7389c01ec9b5021fa69b01072c6f87bdd081e4098d3600",
+    "sha256": "748f1fafb94df470ab215305b3f41217b423a0a373a63032638b60056c75dac0",
     "assessment": "static",
     "signals": {
       "scope": false,

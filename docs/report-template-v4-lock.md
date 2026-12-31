@@ -21,7 +21,7 @@ node --test tests/premium-design-lock.test.mjs tests/premium-editorial-layout.te
 An offline synthetic design proof can be generated with a new output path. It includes the empty image slot visible in the reference. That annotation is confined to the proof and is never emitted in client reports.
 
 ~~~sh
-node scripts/render-premium-design-proof.mjs /absolute/path/Canva-V4-Design-Proof.pdf
+node scripts/render-premium-design-proof.mjs /private/owner-only/Canva-V4-Design-Proof.pdf
 ~~~
 
 Set `QA_EH_CHROMIUM` to an installed Chromium executable when the Playwright browser is unavailable. The proof uses synthetic data and does not certify a customer.

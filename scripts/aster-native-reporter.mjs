@@ -1,4 +1,4 @@
-import fs from 'node:fs';
+import {writeAsterJson} from '../lib/aster-private-output.mjs';
 import path from 'node:path';
 export default class NativeReporter {
   cases={};errors=0;
@@ -22,9 +22,9 @@ export default class NativeReporter {
     counts.checks.push({title:test.title,status:result.status,warnings,...(failureKinds.length?{failureKinds}:{})});
   }
   onEnd(result){
-    fs.writeFileSync(process.env.ASTER_NATIVE_OUTPUT,JSON.stringify({
+    writeAsterJson(process.env.ASTER_NATIVE_OUTPUT,{
       status:result.status,globalErrors:this.errors,cases:this.cases,
       note:'Workstation suites with the journey readiness fix. Failures include injected defects; skips and warnings are not passes. This report does not certify a release.'
-    },null,2),{flag:'wx',mode:0o600});
+    });
   }
 }

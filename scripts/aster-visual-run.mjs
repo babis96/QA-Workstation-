@@ -1,3 +1,4 @@
+import {newAsterOutput,writeAsterOutput,writeAsterJson} from '../lib/aster-private-output.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {chromium,firefox,webkit} from 'playwright';
@@ -17,7 +18,7 @@ try{
   const workers=Number(arg('--workers')||2),state=process.env.ASTER_ARENA_STORAGE_STATE;
   if(!['chromium','firefox','webkit'].includes(name)||!Number.isInteger(workers)||workers<1||workers>4)throw Error('Invalid browser or worker count');
   if(origin===HOSTED&&(!state||!path.isAbsolute(state)||!fs.existsSync(state)))throw Error('Authorized storage state required for private site');
-  if(fs.existsSync(out))throw Error('Output directory already exists');
+  newAsterOutput(out);
   const engine={chromium,firefox,webkit}[name];
   browser=await engine.launch(name==='chromium'&&process.env.ASTER_CHROMIUM_PATH?{executablePath:process.env.ASTER_CHROMIUM_PATH}:{});
   async function capture(url){
@@ -52,7 +53,7 @@ try{
     const stability=await comparePng(comparePage,baseline,repeat,0.001);
     if(stability.ratio>0.001)throw Error('Reference is unstable across independent contexts');
     fs.mkdirSync(out,{mode:0o700});
-    const save=(file,data)=>fs.writeFileSync(path.join(out,file),data,{flag:'wx',mode:0o600});
+    const save=(file,data)=>writeAsterOutput(path.join(out,file),Buffer.isBuffer(data)?data:Buffer.from(data));
     save('reference.png',baseline);
     const cases=new Array(plan.targets.length);let next=0;
     // Each worker has its own comparison page to avoid overlapping evaluations.
@@ -78,7 +79,7 @@ try{
     const report={version:1,reference:{url:reference,sha256:sha256(baseline),stabilityRatio:stability.ratio},
       browser:name,browserVersion:browser.version(),viewport,threshold,channelTolerance:16,cases,
       note:'Reference approval is supplied by the operator. Pixel differences require review and do not identify their cause.'};
-    save('report.json',JSON.stringify(report,null,2));
+    writeAsterJson(path.join(out,'report.json'),report);
     console.log(JSON.stringify({output:out,targets:cases.length,differences:cases.filter(c=>c.status==='difference').length,blocked:cases.filter(c=>c.status==='blocked').length}));
     process.exitCode=cases.some(c=>c.status==='blocked')?2:cases.some(c=>c.status==='difference')?1:0;
   }finally{await compareContext.close();}

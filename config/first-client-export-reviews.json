@@ -8,6 +8,17 @@
       "reason": "New or changed output path. Independently review scope, privacy, approval and failure behavior before production use."
     },
     {
+      "path": "lib/aster-private-output.mjs",
+      "sha256": "b1cc12c335aaffe92e1c9597b8b79c57d589fa0715d2bc3209c95025b2dcea00",
+      "status": "scoped-review",
+      "reason": "Private destination or inventory boundary is covered by the named local test. Independent review of the complete output and retention policy remains required.",
+      "test": {
+        "path": "tests/aster-private-output.test.mjs",
+        "name": "Aster output rejects public directories links and existing files",
+        "sha256": "b49ae808bc9e8d2508325871dc541659c4f644a6de41caa71c89f1aeed0171f1"
+      }
+    },
+    {
       "path": "lib/ecja-local-boundary-worker.mjs",
       "sha256": "87b5f3af4cfcfa0ef95e19b79c7f510e1223d40f2652a04e978c7d0c5f634cdb",
       "status": "review-required",
@@ -38,13 +49,13 @@
     },
     {
       "path": "lib/phase-eh-export-audit.mjs",
-      "sha256": "ddaa5230abdb1826f6eaffc47490fc9979fcc3c1f491602d46263d9c72ff1518",
+      "sha256": "7e2f1d31f0eaa71051a57edb76b3d543e862a008b1f82ff378411826543794e6",
       "status": "scoped-review",
-      "reason": "Scoped source and named output witness OUT-008 are bound for review; independent QA-0505 approval remains required.",
+      "reason": "Private destination or inventory boundary is covered by the named local test. Independent review of the complete output and retention policy remains required.",
       "test": {
-        "path": "tests/phase-eh.test.mjs",
-        "name": "E-04 legacy export inventory detects changes and public schema rejects extra fields",
-        "sha256": "accb798dc33775eb6f1aa21cf2c87f5dfd24e46792899de322507fad8a99ad6b"
+        "path": "tests/aster-private-output.test.mjs",
+        "name": "Aster delegated writers remain in the export inventory",
+        "sha256": "b49ae808bc9e8d2508325871dc541659c4f644a6de41caa71c89f1aeed0171f1"
       }
     },
     {
@@ -67,39 +78,69 @@
     },
     {
       "path": "scripts/aster-arena-reporter.mjs",
-      "sha256": "f30b65b6aeb539c72c0577e0fedceb09a95b8cf60e2914b1105f64472b0f26f4",
-      "status": "review-required",
-      "reason": "Synthetic arena reporter writes operator-selected output; review output path and execution scope."
+      "sha256": "3b14ca0257948c3a78e38dc2a00bd9e7e85373cbb8591dd9ae820f8cd00b322a",
+      "status": "scoped-review",
+      "reason": "Private destination or inventory boundary is covered by the named local test. Independent review of the complete output and retention policy remains required.",
+      "test": {
+        "path": "tests/aster-private-output.test.mjs",
+        "name": "Aster reporters write scoped private results and reject public destinations",
+        "sha256": "b49ae808bc9e8d2508325871dc541659c4f644a6de41caa71c89f1aeed0171f1"
+      }
     },
     {
       "path": "scripts/aster-native-reporter.mjs",
-      "sha256": "a2ed65630bca7326e8c538bb518089d12bfaf9d5d94e69101b3031a962f3ea82",
-      "status": "review-required",
-      "reason": "Native fixture reporter writes operator-selected output; review output path and execution scope."
+      "sha256": "fa031f624eb38ea4b0be43704402d040b982c850f3537c48a1a8d009ed7a4823",
+      "status": "scoped-review",
+      "reason": "Private destination or inventory boundary is covered by the named local test. Independent review of the complete output and retention policy remains required.",
+      "test": {
+        "path": "tests/aster-private-output.test.mjs",
+        "name": "Aster reporters write scoped private results and reject public destinations",
+        "sha256": "b49ae808bc9e8d2508325871dc541659c4f644a6de41caa71c89f1aeed0171f1"
+      }
     },
     {
       "path": "scripts/aster-native-suites.mjs",
-      "sha256": "1eaca09ceee32caafb9378f5c7d168e46d8e78e0607db1be3aa4cbad223b5caf",
-      "status": "review-required",
-      "reason": "Native suite setup writes temporary fixture configuration; review private directory lifecycle."
+      "sha256": "5597b0df13eba0482a835bfe23b10d75b758aa73b9e920af480960562370c948",
+      "status": "scoped-review",
+      "reason": "Private destination or inventory boundary is covered by the named local test. Independent review of the complete output and retention policy remains required.",
+      "test": {
+        "path": "tests/aster-private-output.test.mjs",
+        "name": "Aster commands reject public destinations before any browser work",
+        "sha256": "b49ae808bc9e8d2508325871dc541659c4f644a6de41caa71c89f1aeed0171f1"
+      }
     },
     {
       "path": "scripts/aster-origin-checks.mjs",
-      "sha256": "0f3f55492bbfd667bb543ebda1215115a05e32d115c6e01ea0aa8bbe3918f6dd",
-      "status": "review-required",
-      "reason": "Origin fixture writes temporary configuration and a result; review output path and cleanup."
+      "sha256": "1ba55ad37573303fa3616a93164a68000e9e1182f624c803dd68461dfd92b7f0",
+      "status": "scoped-review",
+      "reason": "Private destination or inventory boundary is covered by the named local test. Independent review of the complete output and retention policy remains required.",
+      "test": {
+        "path": "tests/aster-private-output.test.mjs",
+        "name": "Aster commands reject public destinations before any browser work",
+        "sha256": "b49ae808bc9e8d2508325871dc541659c4f644a6de41caa71c89f1aeed0171f1"
+      }
     },
     {
       "path": "scripts/aster-origin-reporter.mjs",
-      "sha256": "1f33c4d825918fa14e39832a883bf42c7fc516c2531ac7349baa7f262baebbc2",
-      "status": "review-required",
-      "reason": "Origin reporter writes operator-selected output; review output path and execution scope."
+      "sha256": "88ba196fd372c8e16152e98e136d29f4809fdd1d553ea768a1afada0b736714f",
+      "status": "scoped-review",
+      "reason": "Private destination or inventory boundary is covered by the named local test. Independent review of the complete output and retention policy remains required.",
+      "test": {
+        "path": "tests/aster-private-output.test.mjs",
+        "name": "Aster reporters write scoped private results and reject public destinations",
+        "sha256": "b49ae808bc9e8d2508325871dc541659c4f644a6de41caa71c89f1aeed0171f1"
+      }
     },
     {
       "path": "scripts/aster-visual-run.mjs",
-      "sha256": "01aa170d47972c98b90bee1efb64fa82c8dc045dae60bb2f8067b07e1ed53bed",
-      "status": "review-required",
-      "reason": "Visual fixture writes private mode assets; review output path, scope and retention."
+      "sha256": "6bd1c122f464dc4bc62e8b02858a4fd324f681881be38f8910825503db251def",
+      "status": "scoped-review",
+      "reason": "Private destination or inventory boundary is covered by the named local test. Independent review of the complete output and retention policy remains required.",
+      "test": {
+        "path": "tests/aster-private-output.test.mjs",
+        "name": "Aster commands reject public destinations before any browser work",
+        "sha256": "b49ae808bc9e8d2508325871dc541659c4f644a6de41caa71c89f1aeed0171f1"
+      }
     },
     {
       "path": "scripts/check-checkout.mjs",
@@ -214,9 +255,14 @@
     },
     {
       "path": "scripts/render-premium-design-proof.mjs",
-      "sha256": "a3bff0ec159d3f539b7389c01ec9b5021fa69b01072c6f87bdd081e4098d3600",
-      "status": "review-required",
-      "reason": "Design proof PDF writes a local file; review scope and output controls."
+      "sha256": "748f1fafb94df470ab215305b3f41217b423a0a373a63032638b60056c75dac0",
+      "status": "scoped-review",
+      "reason": "Private destination or inventory boundary is covered by the named local test. Independent review of the complete output and retention policy remains required.",
+      "test": {
+        "path": "tests/aster-private-output.test.mjs",
+        "name": "design proof rejects a public destination before starting a browser",
+        "sha256": "b49ae808bc9e8d2508325871dc541659c4f644a6de41caa71c89f1aeed0171f1"
+      }
     },
     {
       "path": "scripts/test-premium-v4.mjs",

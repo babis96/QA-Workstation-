@@ -1,3 +1,4 @@
+import {newAsterOutput,writeAsterJson} from '../lib/aster-private-output.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -13,7 +14,7 @@ try{
   const origin=validateOrigin(arg('--origin')),out=path.resolve(arg('--out'));
   const state=process.env.ASTER_ARENA_STORAGE_STATE;
   if(origin===HOSTED&&(!state||!path.isAbsolute(state)||!fs.existsSync(state)))throw Error('Authorized storage state required for private site');
-  if(fs.existsSync(out))throw Error('Output already exists');
+  newAsterOutput(out);
   tmp=fs.mkdtempSync(path.join(os.tmpdir(),'aster-origin-'));fs.chmodSync(tmp,0o700);
   const sites=path.join(tmp,'sites.json'),report=path.join(tmp,'report.json');
   const exposure=process.argv.includes('--allow-passive-exposure');
@@ -25,7 +26,7 @@ try{
   if(run.error)throw run.error;
   if(!fs.existsSync(report))throw Error('Origin report missing');
   const result=JSON.parse(fs.readFileSync(report,'utf8'));
-  fs.writeFileSync(out,JSON.stringify(result,null,2),{flag:'wx',mode:0o600});
+  writeAsterJson(out,result);
   const expected=exposure?7:6;
   const incomplete=result.globalErrors||result.checks.length!==expected||
     result.checks.some(c=>['skipped','timedOut','interrupted'].includes(c.status));
