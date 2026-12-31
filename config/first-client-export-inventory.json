@@ -1,0 +1,1350 @@
+[
+  {
+    "path": "dashboard.mjs",
+    "sha256": "9d6b739e5c74b5dedd8435a989b81a42a827e9771fbc6fd5e73554edf77e421f",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "dashboard/report-evidence.mjs",
+    "sha256": "a6ae4a218e22b03bae7a7d81e8952177edc5132d9cbe1c07d5ed62bbf894fe3d",
+    "assessment": "static",
+    "signals": {
+      "scope": false,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "SCOPE_BINDING_UNCONFIRMED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "lib/client-pdf-structure.mjs",
+    "sha256": "8cb395de4428da0d23ff03b1ee56800af277e208db6469d77bb0c0b7b551c300",
+    "assessment": "static",
+    "signals": {
+      "scope": false,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "SCOPE_BINDING_UNCONFIRMED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "lib/competitive-exploratory-evidence.mjs",
+    "sha256": "0ef0d49eed8cc5b7370fea6e17f0fc8bfe80eda9639add6eadcd9bbc576b45b3",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "lib/competitive-exploratory-store.mjs",
+    "sha256": "bff284ccedc7f02f86ef6fa8dff589bb559e9609ae9cc9ebb3f04b4f78eda4a3",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "lib/competitive-onboarding-store.mjs",
+    "sha256": "8132dc247e75e747b53fefd6011b949b1ded4b43c2546181aa46ce4d95cd0376",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "lib/competitive-retest.mjs",
+    "sha256": "8a1e485f7d13160596c1e6dd6c19c5c703827839e58182befb1fb197715dffc9",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "lib/dashboard-client-records.mjs",
+    "sha256": "ec3d341e524979ff3f961254ed0e83803f9da9b7997d3d8bad9c596248d1b926",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "lib/legacy-gate-output.mjs",
+    "sha256": "1eb5a40b49059cbf9eea401d18e4a9aef7519113dbde9dd16d926ea43f412823",
+    "assessment": "static",
+    "signals": {
+      "scope": false,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "SCOPE_BINDING_UNCONFIRMED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "lib/legacy-private-output.mjs",
+    "sha256": "b184190c33b8bb15bb3cd0b8ea7eb7c0f07a215646e079ad15bb75de2b391059",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "lib/onboarding-jobs.mjs",
+    "sha256": "c97ed49ffbb3ec2b284890cb3763997c3695f8aff5a967a4d5db5fc1fb5c6809",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": false,
+      "approval": false
+    },
+    "findings": [
+      "PRIVACY_REVIEW_REQUIRED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "lib/phase-eh-export-audit.mjs",
+    "sha256": "ddaa5230abdb1826f6eaffc47490fc9979fcc3c1f491602d46263d9c72ff1518",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": true
+    },
+    "findings": [],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "lib/phase-eh-gates.mjs",
+    "sha256": "18c7dbe7c901b6ea8d3bbde1add2a0e5968e4bcb0328971c25c72c35497cbd2b",
+    "assessment": "static",
+    "signals": {
+      "scope": false,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "SCOPE_BINDING_UNCONFIRMED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "lib/phase-eh-service.mjs",
+    "sha256": "6476f1a3e3d2d683bf2c401b779168b8f259828ca0681f11f6c356e44ce8538e",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": true
+    },
+    "findings": [],
+    "disposition": "guarded-path-review"
+  },
+  {
+    "path": "lib/phase-eh-visual.mjs",
+    "sha256": "81cb81c78a3993c9f4d8ee43c04b36f710c7a7c1ffeb0b43fd008bf76f724a75",
+    "assessment": "static",
+    "signals": {
+      "scope": false,
+      "privacy": false,
+      "approval": false
+    },
+    "findings": [
+      "SCOPE_BINDING_UNCONFIRMED",
+      "PRIVACY_REVIEW_REQUIRED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "lib/private-artifact-files.mjs",
+    "sha256": "0c098e759d289de88fd0764aba541c4a072a8b275f648570cd46de23900092d9",
+    "assessment": "static",
+    "signals": {
+      "scope": false,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "SCOPE_BINDING_UNCONFIRMED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "lib/private-client-reports.mjs",
+    "sha256": "dc0e3707df9ebcdc59f11fc3bc0b996fef374a7db0645e44f38f09b314f0379e",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "lib/private-comparison-state.mjs",
+    "sha256": "b8f0541b3919479b7d3dfab1bf421516c970084f09623d6db7565b078cdca401",
+    "assessment": "static",
+    "signals": {
+      "scope": false,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "SCOPE_BINDING_UNCONFIRMED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "lib/private-export-transaction.mjs",
+    "sha256": "9b35177e919a2d034fd30b77412c201a98f3f011e4468b9dbb8542a9345f78df",
+    "assessment": "static",
+    "signals": {
+      "scope": false,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "SCOPE_BINDING_UNCONFIRMED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "lib/private-fixture-export.mjs",
+    "sha256": "6bd45e18d8b8a262e9a1a589c56dbf67918527aab241354ee383cbb2b661f693",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "lib/private-record-store.mjs",
+    "sha256": "207fee9002c4f9bd2f0653a8792310fb1a73e0fa685692555d71c78500ad9511",
+    "assessment": "static",
+    "signals": {
+      "scope": false,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "SCOPE_BINDING_UNCONFIRMED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "lib/private-render-stage.mjs",
+    "sha256": "2a65775ea20e8f5c36a7ba1de81531b7a2e4f3048f7d4e2cf5f75542a771c8d4",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "lib/private-trace-summary.mjs",
+    "sha256": "a3778d4b2cd8a7eb86c217c3fcbd26de94242a0cadeeda2360f77f7355ef65a9",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": false,
+      "approval": false
+    },
+    "findings": [
+      "PRIVACY_REVIEW_REQUIRED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "lib/product-gate-output.mjs",
+    "sha256": "b10afdbfe89af5fcd1ab1744617ea929915dee1cd8ee8c75f48b4f84fc127001",
+    "assessment": "static",
+    "signals": {
+      "scope": false,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "SCOPE_BINDING_UNCONFIRMED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "lib/qbe-authorized-staging.cjs",
+    "sha256": "62d948cc6914a9bd97faa64b57f5e4b5c87f6fef1bcd42415cca99f04cb1cc50",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "lib/qbe-private-evidence.cjs",
+    "sha256": "b4c9a9714c8a1d084345835bf3774cedddb7fe337771fe5816981dc2865bfbca",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "lib/qbe-sqlite-recovery.cjs",
+    "sha256": "c77f293e0e2c34f28102490982fa4c82ff79f333fd6217f0150cb07ad53de220",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "lib/signed-fixture-staging.mjs",
+    "sha256": "60f91ae7c4d12c83b708cf93e67aa3f9e7a2c723fa0f91f414e3da157dcc23da",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "lib/signed-private-artifact.mjs",
+    "sha256": "ae38b003abc02659633d57a89769e9b6b4f17f643097671070563e4d2f748d01",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "lib/verified-pdf-visuals.mjs",
+    "sha256": "502b6de8f2c6e52d5a5687a1a2d42730deec6c3877514ded4d9ce35d6a8ebe7b",
+    "assessment": "static",
+    "signals": {
+      "scope": false,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "SCOPE_BINDING_UNCONFIRMED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "report-pdf.mjs",
+    "sha256": "7503b03b727d1e8c738cddcf65c97c19364d1d153ab7a7d825676d50cf22b766",
+    "assessment": "static",
+    "signals": {
+      "scope": false,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "SCOPE_BINDING_UNCONFIRMED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/aster-arena-reporter.mjs",
+    "sha256": "f30b65b6aeb539c72c0577e0fedceb09a95b8cf60e2914b1105f64472b0f26f4",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": false,
+      "approval": false
+    },
+    "findings": [
+      "PRIVACY_REVIEW_REQUIRED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/aster-native-reporter.mjs",
+    "sha256": "a2ed65630bca7326e8c538bb518089d12bfaf9d5d94e69101b3031a962f3ea82",
+    "assessment": "static",
+    "signals": {
+      "scope": false,
+      "privacy": false,
+      "approval": false
+    },
+    "findings": [
+      "SCOPE_BINDING_UNCONFIRMED",
+      "PRIVACY_REVIEW_REQUIRED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/aster-native-suites.mjs",
+    "sha256": "1eaca09ceee32caafb9378f5c7d168e46d8e78e0607db1be3aa4cbad223b5caf",
+    "assessment": "static",
+    "signals": {
+      "scope": false,
+      "privacy": false,
+      "approval": false
+    },
+    "findings": [
+      "SCOPE_BINDING_UNCONFIRMED",
+      "PRIVACY_REVIEW_REQUIRED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/aster-origin-checks.mjs",
+    "sha256": "0f3f55492bbfd667bb543ebda1215115a05e32d115c6e01ea0aa8bbe3918f6dd",
+    "assessment": "static",
+    "signals": {
+      "scope": false,
+      "privacy": false,
+      "approval": false
+    },
+    "findings": [
+      "SCOPE_BINDING_UNCONFIRMED",
+      "PRIVACY_REVIEW_REQUIRED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/aster-origin-reporter.mjs",
+    "sha256": "1f33c4d825918fa14e39832a883bf42c7fc516c2531ac7349baa7f262baebbc2",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": false,
+      "approval": false
+    },
+    "findings": [
+      "PRIVACY_REVIEW_REQUIRED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/aster-visual-run.mjs",
+    "sha256": "01aa170d47972c98b90bee1efb64fa82c8dc045dae60bb2f8067b07e1ed53bed",
+    "assessment": "static",
+    "signals": {
+      "scope": false,
+      "privacy": false,
+      "approval": false
+    },
+    "findings": [
+      "SCOPE_BINDING_UNCONFIRMED",
+      "PRIVACY_REVIEW_REQUIRED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/attest-store-build.mjs",
+    "sha256": "0b85d401c80fcb4145f0c6224f5750db2993264d2fc40f43c4bd838168737073",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/build-client-handoff.mjs",
+    "sha256": "3ff7bd33196d27b0372d49b51cef2b3b4efa8519305089fd489f36c6dc0209ff",
+    "assessment": "static",
+    "signals": {
+      "scope": false,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "SCOPE_BINDING_UNCONFIRMED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/build-evidence-report.mjs",
+    "sha256": "2dd3ec14bfb1fac0314841600dd6d3d17b58c04fffdb1bf2b262dffce64fb064",
+    "assessment": "static",
+    "signals": {
+      "scope": false,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "SCOPE_BINDING_UNCONFIRMED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/check-checkout.mjs",
+    "sha256": "772446075ee77dac79434b15c63c7e9b4819aa64e1749b1629aa8d25694bdbbd",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": false,
+      "approval": false
+    },
+    "findings": [
+      "PRIVACY_REVIEW_REQUIRED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/check-delivery.mjs",
+    "sha256": "db5d88e0f0efd82b6ad7aaa960f27e1a19b184d136abd6f16694c40fdc91c5b1",
+    "assessment": "static",
+    "signals": {
+      "scope": false,
+      "privacy": false,
+      "approval": false
+    },
+    "findings": [
+      "SCOPE_BINDING_UNCONFIRMED",
+      "PRIVACY_REVIEW_REQUIRED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/check-engagement.mjs",
+    "sha256": "7af669da4eb752fdb928a96baacda2bbcaf0750af19e7a1f481aeda8d4fa4497",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": false,
+      "approval": false
+    },
+    "findings": [
+      "PRIVACY_REVIEW_REQUIRED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/check-extra.mjs",
+    "sha256": "256bac136030c6cb13921de30e72abdec30df678ad36f9f99193b5b6c955ae22",
+    "assessment": "static",
+    "signals": {
+      "scope": false,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "SCOPE_BINDING_UNCONFIRMED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/check-history.mjs",
+    "sha256": "faa304dda893ce9bfe431d2baa756a92a74475cbb2eeff1767d59ed97e43e29b",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": false,
+      "approval": false
+    },
+    "findings": [
+      "PRIVACY_REVIEW_REQUIRED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/check-journey-a11y.mjs",
+    "sha256": "29d6519ff231de3c048d5532a262903de9492f13c1380ed123ed83c19fc6a58b",
+    "assessment": "static",
+    "signals": {
+      "scope": false,
+      "privacy": false,
+      "approval": false
+    },
+    "findings": [
+      "SCOPE_BINDING_UNCONFIRMED",
+      "PRIVACY_REVIEW_REQUIRED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/check-launch-onboarding.mjs",
+    "sha256": "487248c9cc00b88245cdf88a2341635c4e79862209e1934d0c66bba75d853ce1",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": false,
+      "approval": false
+    },
+    "findings": [
+      "PRIVACY_REVIEW_REQUIRED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/check-ops.mjs",
+    "sha256": "74091b4e01d6df91f109240df167332f4c1d21ac7ef7d099e53b8fb90628cfb0",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/check-p0-browser.mjs",
+    "sha256": "3250f338fdceb1fc36b55e25ad3d46b8b7d5abc4377d54a54b6903b027cf880c",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": false,
+      "approval": false
+    },
+    "findings": [
+      "PRIVACY_REVIEW_REQUIRED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/check-pages-fixture.mjs",
+    "sha256": "0da4dfdc8a2d6c2182349a2a1d0c82f97bef93ced141067704609aa7677e4a01",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": false,
+      "approval": false
+    },
+    "findings": [
+      "PRIVACY_REVIEW_REQUIRED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/check-pilot-run.mjs",
+    "sha256": "b245736d1109477ce9f8bc45b626184d8a544b32fbe88cf76156e5a1d29a0acb",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": false,
+      "approval": false
+    },
+    "findings": [
+      "PRIVACY_REVIEW_REQUIRED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/check-premium-pdf.mjs",
+    "sha256": "84dc39cae056032f7ef4ee7659d937c3195ac8bf8c6e6cd586f72012d5aab7b5",
+    "assessment": "static",
+    "signals": {
+      "scope": false,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "SCOPE_BINDING_UNCONFIRMED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/check-pricing.mjs",
+    "sha256": "3cfb23867c81d3f1471084e2f6a0a3ee96ad9ed09ff23a4aaeb2e56039e71ba4",
+    "assessment": "static",
+    "signals": {
+      "scope": false,
+      "privacy": false,
+      "approval": false
+    },
+    "findings": [
+      "SCOPE_BINDING_UNCONFIRMED",
+      "PRIVACY_REVIEW_REQUIRED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/check-public-policy.mjs",
+    "sha256": "8a381acfc383d1e610c781954e42f7a3a32f0b1affdbb9643c83e43cb4b7fc1c",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": false,
+      "approval": false
+    },
+    "findings": [
+      "PRIVACY_REVIEW_REQUIRED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/check-report-excellence.mjs",
+    "sha256": "ce75356fe39488f6ce2bf85b974369bd38c6b411026507c0ba9cfbb94d02e54b",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": false,
+      "approval": false
+    },
+    "findings": [
+      "PRIVACY_REVIEW_REQUIRED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/check-retests.mjs",
+    "sha256": "47325eda0cb262806aa8ea2ec9f268e1f62c4f6d1e06c35e0494f7568e36c2c3",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": false,
+      "approval": false
+    },
+    "findings": [
+      "PRIVACY_REVIEW_REQUIRED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/check-runtime-offline-reinstall.mjs",
+    "sha256": "8aa788ed35db4f1d18ee0f011153e580967ecb7740958d9b66de724f648a3fc5",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": false,
+      "approval": false
+    },
+    "findings": [
+      "PRIVACY_REVIEW_REQUIRED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/check-sandbox.mjs",
+    "sha256": "baff5580c501d8b7a49b1ce6112a1b2b44bc251b5d3a7accb290ec5cdf9b24ee",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": false,
+      "approval": false
+    },
+    "findings": [
+      "PRIVACY_REVIEW_REQUIRED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/check-webkit-lifecycle.mjs",
+    "sha256": "915d209d8b87485a6a975baba4ebd6424696abbd1278a184cbb227647f21a21f",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": false,
+      "approval": false
+    },
+    "findings": [
+      "PRIVACY_REVIEW_REQUIRED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/client-report.mjs",
+    "sha256": "b55508e65353b6d32a56e0ae95c73349ea3bb1174d1c2b5ac8115b01b84804de",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": true
+    },
+    "findings": [],
+    "disposition": "guarded-path-review"
+  },
+  {
+    "path": "scripts/compare-runs.mjs",
+    "sha256": "63695d21719cbae2415b09db444ac5bd6d8e397fc62a89a88dd757e5b857aa5a",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/competitive-financial-runner.mjs",
+    "sha256": "db49478eeeed4308432380d3aa33faafe08b301e563293ec1dad0018093b02c5",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/export-signed-private-artifact.mjs",
+    "sha256": "29247991a16c1faf8fe22b35b62a2355d5a464c3de4100fdb322a74ee700529b",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/export-signed-trace-summary.mjs",
+    "sha256": "e967c4663a972c54e13355cf9dada388d3e6781006b593f48e5608225af56d1e",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/handoff-add.mjs",
+    "sha256": "e53b4e0e227abc69be60945b5807ddbaea6d066ed88a6b056517e9df2e871492",
+    "assessment": "static",
+    "signals": {
+      "scope": false,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "SCOPE_BINDING_UNCONFIRMED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/init-visual-baseline.mjs",
+    "sha256": "d0bd339d5a98978186656bc3b68814422ad993480b643e716068b7ecc744234c",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/inspect-woocommerce-store.mjs",
+    "sha256": "17762ec52e81af575baca9ccd19724449dd11edb2fa0daeb8a83eb51b99eaec3",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": false,
+      "approval": false
+    },
+    "findings": [
+      "PRIVACY_REVIEW_REQUIRED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/intake-client.mjs",
+    "sha256": "3209a5a06c69eb0b34ff8806c7d3aa91c8fb819f0eb384c44926f47bb4c64986",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/new-engagement.mjs",
+    "sha256": "f78cc932f12acfff9d9e985402938e60fd48ca275470a32d7f4f03bc4cba2a8a",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/onboarding.mjs",
+    "sha256": "9985b8a8a3a66603fcf00189a04c3000f3bb953d4c9320b074e6d8b6cff6a4b5",
+    "assessment": "static",
+    "signals": {
+      "scope": false,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "SCOPE_BINDING_UNCONFIRMED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/prune-evidence.mjs",
+    "sha256": "90963b6b1b90d8b8c21bbbe19f562eb8aa908ca8c9615f5becca530a6ae9ec39",
+    "assessment": "static",
+    "signals": {
+      "scope": false,
+      "privacy": false,
+      "approval": false
+    },
+    "findings": [
+      "SCOPE_BINDING_UNCONFIRMED",
+      "PRIVACY_REVIEW_REQUIRED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/qa-hub.mjs",
+    "sha256": "5c56a19a01dfeb674f9aac55ae2819118c086e2af9e183942e8a9f1165d4b57d",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/qa-runtime-cache.mjs",
+    "sha256": "ade92190b54590433d68b794416f154a8e97f97458b0c70ff998b7a3757566f4",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/qbe-authorized-staging.mjs",
+    "sha256": "fffba3642d29665e07b1a16b4394ced810a67d814e593319e96bc6342e1b565f",
+    "assessment": "static",
+    "signals": {
+      "scope": false,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "SCOPE_BINDING_UNCONFIRMED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/qbe-intake-serve.cjs",
+    "sha256": "fc4aa3d0136bd49bc3bb3d498c025c1d7e518eb6b833d520dbc29c6d3e5b399c",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/qbe-staging-grant.mjs",
+    "sha256": "712df54f3f9a08ece6db798c90d560e28240418dce59219a4376a3b421370133",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/record-manual-qa.mjs",
+    "sha256": "3b1eb040478ab567c580b00b2e32d4391da266a6f10f1a72af157b1a1615d402",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/render-premium-design-proof.mjs",
+    "sha256": "a3bff0ec159d3f539b7389c01ec9b5021fa69b01072c6f87bdd081e4098d3600",
+    "assessment": "static",
+    "signals": {
+      "scope": false,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "SCOPE_BINDING_UNCONFIRMED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/run-ai-eval-gate.mjs",
+    "sha256": "6ff5ef5ee3704b2a5ce2f7a8fc8efcf1647d2cc3e76d03d74b2ebeabca7e4089",
+    "assessment": "static",
+    "signals": {
+      "scope": false,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "SCOPE_BINDING_UNCONFIRMED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/run-api-contracts.mjs",
+    "sha256": "597234b0c7522af024325ec9ade52ea5a8ed0a8c0c0e4a793565ca2114fe1d80",
+    "assessment": "static",
+    "signals": {
+      "scope": false,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "SCOPE_BINDING_UNCONFIRMED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/run-client-audit.mjs",
+    "sha256": "275066f98cdb176ff6a1db45f885b75ea3a05ceac52777d15efd4cb6dcb9b902",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/run-live-demo-audit.mjs",
+    "sha256": "680b21a0d60daa7e0642c4267423036757d2aa6795b8fb7a0c08191fe23583d1",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/run-ops-pipeline.mjs",
+    "sha256": "9e19c1824a2d4b6deaf5719781b4fddd99e569da870fedd3e7cdc637f1e60ec4",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/run-perf-budget.mjs",
+    "sha256": "77b7a816619a84af6fbeb26615cf6fb9359d7b727712e2a77cdb855b5f160661",
+    "assessment": "static",
+    "signals": {
+      "scope": false,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "SCOPE_BINDING_UNCONFIRMED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/run-scheduler.mjs",
+    "sha256": "387d1482a42cdd2160e773ad827dc44faf540caca928bddb1570bf8e01f0ddb8",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/shop-proof.mjs",
+    "sha256": "9251b2a43caf91e438722299da272648b4a3dc25a9527ae7eb154452b98a1183",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": false,
+      "approval": false
+    },
+    "findings": [
+      "PRIVACY_REVIEW_REQUIRED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/test-plans.mjs",
+    "sha256": "ad8153f8a9f4212eadda2a34769015518bafaaa1f3a9876048ebfcb662f0553c",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/test-premium-v4.mjs",
+    "sha256": "28941db1dd6886d0d873f2f53c0d8777ab0b00f4ed4a79b5209bd139aae38b06",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": false,
+      "approval": false
+    },
+    "findings": [
+      "PRIVACY_REVIEW_REQUIRED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/verify-client-report.mjs",
+    "sha256": "2525f6559425ad2f7e93c89a3f08bf5db671c1f035d99e7821eb1b1c4df8f6fa",
+    "assessment": "static",
+    "signals": {
+      "scope": false,
+      "privacy": false,
+      "approval": false
+    },
+    "findings": [
+      "SCOPE_BINDING_UNCONFIRMED",
+      "PRIVACY_REVIEW_REQUIRED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/verify-p0.mjs",
+    "sha256": "3897c6c40c1a8fd521cca30d1504cb2ecfa1cdb2d0915c1616d3f0497370242b",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": false,
+      "approval": false
+    },
+    "findings": [
+      "PRIVACY_REVIEW_REQUIRED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/verify-release-readiness.mjs",
+    "sha256": "208f5bfcc5cd8d21ca933c287b4139b2acce0be31d152a8f80b042eb6cc55acb",
+    "assessment": "static",
+    "signals": {
+      "scope": false,
+      "privacy": false,
+      "approval": false
+    },
+    "findings": [
+      "SCOPE_BINDING_UNCONFIRMED",
+      "PRIVACY_REVIEW_REQUIRED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "triage.mjs",
+    "sha256": "14794e32e17cb3376a71e2fe8f5e0eb2ef49985ac9f2ea92729e4e0a68f9dedb",
+    "assessment": "static",
+    "signals": {
+      "scope": false,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "SCOPE_BINDING_UNCONFIRMED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  }
+]

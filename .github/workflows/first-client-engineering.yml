@@ -1,0 +1,100 @@
+name: First-client engineering verification
+
+on:
+  push:
+    branches:
+      - implementation/first-client-completion-20261231
+
+permissions:
+  contents: read
+
+concurrency:
+  group: first-client-engineering-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    # Only the standard runner in a public repository is eligible.
+    if: github.event.repository.private == false && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/implementation/first-client-completion-20261231'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    outputs:
+      source: ${{ steps.gates.outputs.source }}
+      manifest: ${{ steps.gates.outputs.manifest }}
+      tree: ${{ steps.gates.outputs.tree }}
+      receipt: ${{ steps.gates.outputs.receipt }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install pinned dependencies
+        run: |
+          bash scripts/qa-ci-setup.sh npm
+          bash scripts/qa-ci-setup.sh system
+          bash scripts/qa-ci-setup.sh browsers
+      - name: Check first-client records and synthetic portal
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          python3 .backlog/backlog.py --root . lint
+          python3 -m unittest discover -s tests/python -p test_backlog_protocol.py
+          python3 scripts/audit_legacy_output_review.py
+          python3 scripts/qa-verification-handoff.py --check
+          node scripts/audit-implementation-trace.mjs --check
+          node scripts/audit-first-client-trace.mjs --check
+          node scripts/check-secrets.mjs
+          node --test tests/node/customer-onboarding.node.mjs tests/node/onboarding-private-mail.node.mjs tests/browser/customer-onboarding.ui.mjs tests/qbe-intake-history.test.cjs tests/phase-eh.test.mjs tests/private-retest-revisions.test.mjs
+      - name: Exercise every historical and first-client output witness
+        timeout-minutes: 60
+        run: |
+          node scripts/audit-legacy-output-review.mjs --run > "$RUNNER_TEMP/output-witnesses.log" 2>&1 || { echo 'OUTPUT_WITNESSES_INCOMPLETE'; exit 1; }
+          grep -E '^(LEGACY_OUTPUT_NAMED_TESTS|OUTPUT_EXECUTION_SHA256)' "$RUNNER_TEMP/output-witnesses.log"
+      - name: Run pinned mandatory product gates
+        id: gates
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/product-gate-inputs.mjs > "$RUNNER_TEMP/qa-product-inputs.json"
+          manifest=$(node -p "require(process.env.RUNNER_TEMP+'/qa-product-inputs.json').manifestSha")
+          source=$(node -p "require(process.env.RUNNER_TEMP+'/qa-product-inputs.json').sourceSha")
+          node scripts/verify-product-gates.mjs "$manifest" "$source" "$RUNNER_TEMP/qa-product-gates" > "$RUNNER_TEMP/gates.log" 2>&1 || { echo 'MANDATORY_GATES_INCOMPLETE'; exit 1; }
+          receipt=$(sha256sum "$RUNNER_TEMP/qa-product-gates/receipt.json" | cut -d ' ' -f 1)
+          tree=$(git rev-parse 'HEAD^{tree}')
+          printf 'source=%s\nmanifest=%s\ntree=%s\nreceipt=%s\n' "$source" "$manifest" "$tree" "$receipt" >> "$GITHUB_OUTPUT"
+  independent:
+    needs: verify
+    if: github.event.repository.private == false && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/implementation/first-client-completion-20261231' && needs.verify.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install pinned dependencies
+        run: |
+          bash scripts/qa-ci-setup.sh npm
+          bash scripts/qa-ci-setup.sh system
+          bash scripts/qa-ci-setup.sh browsers
+      - name: Independently verify the exact commit
+        env:
+          EXPECTED_COMMIT: ${{ github.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          EXPECTED_SOURCE: ${{ needs.verify.outputs.source }}
+          EXPECTED_MANIFEST: ${{ needs.verify.outputs.manifest }}
+          EXPECTED_TREE: ${{ needs.verify.outputs.tree }}
+          PRIMARY_RECEIPT: ${{ needs.verify.outputs.receipt }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          parent=$(bash scripts/qa-push-identity.sh "$EXPECTED_COMMIT" "$PUSH_BEFORE")
+          python3 scripts/verify_independent_ci.py \
+            --commit "$EXPECTED_COMMIT" --parent "$parent" --tree "$EXPECTED_TREE" \
+            --source "$EXPECTED_SOURCE" --manifest "$EXPECTED_MANIFEST" --receipt "$PRIMARY_RECEIPT"

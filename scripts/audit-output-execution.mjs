@@ -12,13 +12,17 @@ const root=fs.realpathSync(fileURLToPath(new URL('../',import.meta.url)));
 if(process.argv.length!==3||process.argv[2]!=='--run')throw Error('Usage: audit-output-execution.mjs --run');
 execFileSync('python3',['scripts/audit_legacy_output_review.py'],{cwd:root,stdio:'inherit'});
 const review=JSON.parse(fs.readFileSync(path.join(root,'config/legacy-output-review.json'),'utf8'));
-const rows=[...review.routes,...review.additional],groups=coverage.groupOutputTests(rows);
-const witnesses=JSON.parse(fs.readFileSync(path.join(root,'config/legacy-output-witnesses.json'),'utf8'));
+const revalidation=JSON.parse(fs.readFileSync(path.join(root,'config/first-client-output-revalidation.json'),'utf8'));
+const legacyRows=[...review.routes,...review.additional];
+const overrides=new Map(revalidation.overrides.map(r=>[r.id,r.current_sha256]));
+const rows=[...legacyRows,...revalidation.new_routes],groups=coverage.groupOutputTests(rows);
+const legacyWitnesses=JSON.parse(fs.readFileSync(path.join(root,'config/legacy-output-witnesses.json'),'utf8'));
+const witnesses={...legacyWitnesses,...Object.fromEntries(revalidation.new_routes.map(r=>[r.id,r.witness]))};
 const preload=path.join(root,'tests/helpers/output-entry-witness.cjs');
 const sha=b=>createHash('sha256').update(b).digest('hex');
 function checkSources(){
  for(const row of rows){
-  if(sha(fs.readFileSync(path.join(root,row.path)))!==row.sha256||
+  if(sha(fs.readFileSync(path.join(root,row.path)))!==(overrides.get(row.id)||row.sha256)||
    sha(fs.readFileSync(path.join(root,row.test.path)))!==row.test.sha256)
    throw Error('OUTPUT_SOURCE_CHANGED '+row.id);
  }
@@ -64,11 +68,18 @@ try{
  coverage.requireBehaviorWitnesses(results,rows,witnesses);
  const counts={'entry-executed':0,'function-called':0,unobserved:0};
  for(const r of results)counts[r.status]++;
+ const legacyIds=new Set(legacyRows.map(r=>r.id));
+ const legacyResults=results.filter(r=>legacyIds.has(r.id));
+ const legacyCounts={'entry-executed':0,'function-called':0,unobserved:0};
+ for(const r of legacyResults)legacyCounts[r.status]++;
  const report={version:3,scope:'named-test entrypoint and function execution only; no external output approval',
-  namedTests:entries.length,counts,rows:results};
+  namedTests:coverage.groupOutputTests(legacyRows).length,counts:legacyCounts,rows:legacyResults};
  const proofs=JSON.parse(fs.readFileSync(path.join(root,'config/product-scoped-ci-proofs.json'),'utf8'));
  coverage.requirePinnedOutputReport(report,proofs.outputProof);
- console.log('LEGACY_OUTPUT_NAMED_TESTS '+report.namedTests+' across '+new Set(entries.map(g=>g.file)).size+' files');
+ console.log('LEGACY_OUTPUT_NAMED_TESTS '+report.namedTests+' across '+new Set(coverage.groupOutputTests(legacyRows).map(g=>g.file)).size+' files');
  console.log('OUTPUT_EXECUTION_REPORT '+JSON.stringify(report));
  console.log('OUTPUT_EXECUTION_SHA256 '+sha(JSON.stringify(report)));
+ const current=results.filter(r=>!legacyIds.has(r.id));
+ console.log('FIRST_CLIENT_OUTPUT_WITNESSES '+JSON.stringify({scope:'observed execution only',rows:current}));
+
 }finally{fs.rmSync(scratch,{recursive:true,force:true});}

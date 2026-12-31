@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "historical_review": "config/legacy-output-review.json",
+  "overrides": [
+    {
+      "id": "OUT-028",
+      "path": "scripts/check-premium-pdf.mjs",
+      "historical_sha256": "ea0393c7d755bf0ba1f196ec0da2a4611ed5acb77fb450d57746bd1c1bb9dff2",
+      "current_sha256": "84dc39cae056032f7ef4ee7659d937c3195ac8bf8c6e6cd586f72012d5aab7b5",
+      "source_change_commit": "deeebd9b3b21aaaf743afb25e1f563151f83d6ee",
+      "reason": "V4 PDF privacy and dynamic report checks were added after the historical review.",
+      "test": {
+        "path": "tests/pdf-visual-boundary.test.mjs",
+        "sha256": "9cb5ec3b454ce46bd3761fe7b8d00bbe9e3a7c5f0c8b29ad1846630ca0218b2c",
+        "name": "visual output cannot target a shared directory or replace existing files",
+        "witness": "check-premium-pdf.mjs"
+      }
+    },
+    {
+      "id": "OUT-035",
+      "path": "scripts/client-report.mjs",
+      "historical_sha256": "b33df70575d1b0859bb26a6fa63b3010d9f9f05a6d4da8c48b907fa85fd0acf0",
+      "current_sha256": "b55508e65353b6d32a56e0ae95c73349ea3bb1174d1c2b5ac8115b01b84804de",
+      "source_change_commit": "856772285c1a7642fe6b090a1c342870f8948d09",
+      "reason": "Client export now requires the premium layout and validates approved PDF bytes.",
+      "test": {
+        "path": "tests/client-report-diagnostics.test.mjs",
+        "sha256": "52ceb15e0cca46d4c565f8cf35cf9cec6f2cd3607da0bb4c95052cec9e528c5e",
+        "name": "client export returns bounded distinct codes for foreign manual source and run",
+        "witness": "client-report.mjs"
+      }
+    },
+    {
+      "id": "OUT-008",
+      "path": "lib/phase-eh-export-audit.mjs",
+      "historical_sha256": "e8110fd9bf3191ccd2d78e68de1fb53d9bc2c295ca2b4d372e9cbbc89b3a8188",
+      "current_sha256": "ddaa5230abdb1826f6eaffc47490fc9979fcc3c1f491602d46263d9c72ff1518",
+      "source_change_commit": null,
+      "change_reference": "first-client current export inventory integration",
+      "reason": "Current inventory is separately pinned and preserves the historical register.",
+      "test": {
+        "path": "tests/phase-eh.test.mjs",
+        "sha256": "accb798dc33775eb6f1aa21cf2c87f5dfd24e46792899de322507fad8a99ad6b",
+        "name": "E-04 legacy export inventory detects changes and public schema rejects extra fields",
+        "witness": "phase-eh-export-audit.mjs"
+      }
+    }
+  ],
+  "new_routes": [
+    {
+      "id": "PORTAL-SUBMIT",
+      "path": "lib/customer-onboarding.mjs",
+      "sha256": "f8edc6a468448c53b761e92cae238026225a28dc8fb76d9618634985482279b0",
+      "visibility": "private-only",
+      "test": {
+        "path": "tests/node/customer-onboarding.node.mjs",
+        "name": "HTTP, automated intake, private export, and independent certification",
+        "sha256": "4b05006386b4cbfcc9c09e031428e6e8b4c29896e14e3ef817a8decb0509dea2"
+      },
+      "witness": {
+        "kind": "function",
+        "name": "submit"
+      }
+    },
+    {
+      "id": "PORTAL-PRIVATE-EXPORT",
+      "path": "lib/onboarding-jobs.mjs",
+      "sha256": "c97ed49ffbb3ec2b284890cb3763997c3695f8aff5a967a4d5db5fc1fb5c6809",
+      "visibility": "private-only",
+      "test": {
+        "path": "tests/node/customer-onboarding.node.mjs",
+        "name": "HTTP, automated intake, private export, and independent certification",
+        "sha256": "4b05006386b4cbfcc9c09e031428e6e8b4c29896e14e3ef817a8decb0509dea2"
+      },
+      "witness": {
+        "kind": "function",
+        "name": "publishOnboarding"
+      }
+    },
+    {
+      "id": "PORTAL-MAIL-SPOOL",
+      "path": "lib/onboarding-jobs.mjs",
+      "sha256": "c97ed49ffbb3ec2b284890cb3763997c3695f8aff5a967a4d5db5fc1fb5c6809",
+      "visibility": "loopback-only-private",
+      "test": {
+        "path": "tests/node/onboarding-private-mail.node.mjs",
+        "name": "local mail spool and private configuration reject remote or public usage",
+        "sha256": "4d19133f719648099d963639b5eb6b22c503806a22a0db63ef1cd9cdb3699acb"
+      },
+      "witness": {
+        "kind": "function",
+        "name": "sendMail"
+      }
+    },
+    {
+      "id": "PORTAL-CLI-CONFIG",
+      "path": "scripts/onboarding.mjs",
+      "sha256": "9985b8a8a3a66603fcf00189a04c3000f3bb953d4c9320b074e6d8b6cff6a4b5",
+      "visibility": "loopback-only-private",
+      "test": {
+        "path": "tests/node/onboarding-private-mail.node.mjs",
+        "name": "local mail spool and private configuration reject remote or public usage",
+        "sha256": "4d19133f719648099d963639b5eb6b22c503806a22a0db63ef1cd9cdb3699acb"
+      },
+      "witness": {
+        "kind": "entry"
+      }
+    },
+    {
+      "id": "PORTAL-CONSENT-AUDIT",
+      "path": "lib/qbe-intake-history.cjs",
+      "sha256": "80c086ff65298a893a4ad7e0745a4b6ec2a3e1955376118f7c459852bde951ed",
+      "visibility": "redacted-read-only",
+      "test": {
+        "path": "tests/node/customer-onboarding.node.mjs",
+        "name": "HTTP, automated intake, private export, and independent certification",
+        "sha256": "4b05006386b4cbfcc9c09e031428e6e8b4c29896e14e3ef817a8decb0509dea2"
+      },
+      "witness": {
+        "kind": "function",
+        "name": "verifyScopedOnboardingAcceptance"
+      }
+    },
+    {
+      "id": "PORTAL-CONSENT-CLI",
+      "path": "scripts/audit-onboarding-consent.mjs",
+      "sha256": "8508c54f82a900a7c57b3173ffea10ca1ff89c7371f2ff881367caca04d518ee",
+      "visibility": "redacted-read-only",
+      "test": {
+        "path": "tests/node/customer-onboarding.node.mjs",
+        "name": "HTTP, automated intake, private export, and independent certification",
+        "sha256": "4b05006386b4cbfcc9c09e031428e6e8b4c29896e14e3ef817a8decb0509dea2"
+      },
+      "witness": {
+        "kind": "entry"
+      }
+    }
+  ]
+}

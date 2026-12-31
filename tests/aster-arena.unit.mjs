@@ -6,7 +6,7 @@ const plan={version:1,targets:[{caseId:id,url:HOSTED+'/arena/t/'+id,api:HOSTED+'
 test('only the approved hosted origin or numeric loopback is accepted',()=>{
   assert.equal(validateOrigin(HOSTED),HOSTED);
   assert.equal(validateOrigin('http://127.0.0.1:4173'),'http://127.0.0.1:4173');
-  for(const s of ['https://example.com','http://localhost:4173','http://127.0.0.1.evil:4173','https://user:pass@'+new URL(HOSTED).host,
+  for(const s of ['https://example.com','http://localhost:4173','http://127.0.0.1.evil:4173','https://user:pass@'+new URL(HOSTED).host, // qa-allow-secret synthetic invalid URL
     HOSTED+'/arena',HOSTED+'?x=1'])assert.throws(()=>validateOrigin(s));
 });
 test('plans cannot redirect to a foreign origin or duplicate cases',()=>{
