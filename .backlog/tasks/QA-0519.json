@@ -6,8 +6,8 @@
   "level": 2,
   "title": "First-client operator runbook and acceptance preflight",
   "outcome": "First-client operator runbook and acceptance preflight with scoped evidence and preserved original requirements.",
-  "status": "open",
-  "revision": 1,
+  "status": "awaiting_verification",
+  "revision": 3,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -105,7 +105,7 @@
       }
     }
   ],
-  "worker": null,
+  "worker": "codex",
   "lease": null,
   "result": null,
   "events": [
@@ -114,6 +114,18 @@
       "actor": "codex-plan",
       "action": "add",
       "detail": "Task created"
+    },
+    {
+      "at": 1798708087,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798708088,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
     }
   ],
   "provenance": null

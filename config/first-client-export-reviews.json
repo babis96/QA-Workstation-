@@ -48,6 +48,12 @@
       }
     },
     {
+      "path": "lib/product-gate-diagnostics.mjs",
+      "sha256": "bf7f6701c1bbdaa30ed6b7b30da0ba850a4ea733d4fb95a10915eae0f49c9bf7",
+      "status": "review-required",
+      "reason": "New or changed output path. Independently review scope, privacy, approval and failure behavior before production use."
+    },
+    {
       "path": "lib/qbe-authorized-staging.cjs",
       "sha256": "4e8c8b1ecbf758d07c56969c4e38674ba150b0a2890808df6e140ccb3dc91c5a",
       "status": "review-required",

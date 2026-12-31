@@ -374,6 +374,20 @@
     "disposition": "internal-review-required"
   },
   {
+    "path": "lib/product-gate-diagnostics.mjs",
+    "sha256": "bf7f6701c1bbdaa30ed6b7b30da0ba850a4ea733d4fb95a10915eae0f49c9bf7",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
     "path": "lib/product-gate-output.mjs",
     "sha256": "b10afdbfe89af5fcd1ab1744617ea929915dee1cd8ee8c75f48b4f84fc127001",
     "assessment": "static",

@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "package_id": "QA-0515",
+  "status": "CANDIDATE_EVIDENCE_READY",
+  "source_commit": "baeb0cadc4f8082e9d7d8b6325d7bcb54479218a",
+  "engineering_complete": false,
+  "artifacts": [
+    {
+      "path": "lib/private-client-reports.mjs",
+      "sha256": "dc0e3707df9ebcdc59f11fc3bc0b996fef374a7db0645e44f38f09b314f0379e"
+    },
+    {
+      "path": "lib/private-export-transaction.mjs",
+      "sha256": "9b35177e919a2d034fd30b77412c201a98f3f011e4468b9dbb8542a9345f78df"
+    },
+    {
+      "path": "lib/private-fixture-export.mjs",
+      "sha256": "6bd45e18d8b8a262e9a1a589c56dbf67918527aab241354ee383cbb2b661f693"
+    },
+    {
+      "path": "lib/private-render-stage.mjs",
+      "sha256": "2a65775ea20e8f5c36a7ba1de81531b7a2e4f3048f7d4e2cf5f75542a771c8d4"
+    },
+    {
+      "path": "lib/qbe-delivery.cjs",
+      "sha256": "7878b082cead66e4ee8e273ae4b50c34fd5fc13e69bc886d9377ed981bf9a465"
+    },
+    {
+      "path": "tests/private-client-reports.test.mjs",
+      "sha256": "b29e6f027abb6d123fe65b405f731478b8b09a2fd657990b50b687d824040c0e"
+    },
+    {
+      "path": "tests/private-fixture-export.test.mjs",
+      "sha256": "28ba8ce9675293a8c96e4b4fd77265ab9c0377a1c338164c6bba60fb32ab53aa"
+    },
+    {
+      "path": "tests/private-report-pdf.test.mjs",
+      "sha256": "f746ac118b8475bd37766a93d77293dc95be1df7c88777c7911c32895315efb8"
+    },
+    {
+      "path": "tests/qbe-delivery-boundaries.test.cjs",
+      "sha256": "b5fe1f97df000a1da69134da5fcbf810fdcb3cdcdf87077ed970bf2e082e844c"
+    },
+    {
+      "path": "tests/qbe-delivery.test.cjs",
+      "sha256": "9c0357f952ce7df4f5734e3567fb41920cf9a05bee63e9ed19ca4b24ba06cdca"
+    },
+    {
+      "path": "tests/qbe-evidence-retention.test.cjs",
+      "sha256": "d77d9deb1b0beebaf69508b4e23cdff688b8520228b967bf940b61ff9defb371"
+    }
+  ],
+  "verification": [
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/qbe-delivery.test.cjs tests/qbe-delivery-boundaries.test.cjs tests/private-client-reports.test.mjs tests/qbe-evidence-retention.test.cjs tests/private-report-pdf.test.mjs tests/private-fixture-export.test.mjs",
+      "exit_code": 0,
+      "executed": 21,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "interrupted and concurrent reports preserve prior data and block stale display",
+        "private report directories reject symlinks and untrusted scopes",
+        "late publication is rejected and interrupted replacement retains a private recovery copy",
+        "private records admit one concurrent writer and preserve existing bytes",
+        "private record publication refuses symlink destinations",
+        "fixture exports require an owned private root before work starts",
+        "fixture exports preserve collisions and reject private PDF content",
+        "invalid visual artifacts leave no partial export",
+        "visual exports are private, bound to the PDF and cannot replace existing output",
+        "synthetic package export verifies scope and digests and preserves existing output",
+        "PDF rendering rejects missing scope and nonprivate destinations before launch",
+        "PDF plans reject changed inputs and symlinks before publication",
+        "PDF admission rejects mixed sites and changed private policies",
+        "PDF batch rejects private text and invalid bytes before writing any file",
+        "PDF collision preserves existing bytes and successful output is private and exclusive",
+        "PDF renderer uses admitted bytes and blocks network requests",
+        "v19 upgrade preserves receipts and requires intent for new deliveries",
+        "PDF renderer completes while denying HTTP and WebSocket traffic",
+        "private delivery requires persistent scoped approval and intact files",
+        "delivery receipt gates a single scope-bound retest across reopen",
+        "evidence replay preserves run and expired rows disappear on reopen"
+      ],
+      "raw_sha256": "445644658ddc00bf5137fb86254b7e07810bb8eb935cb8ae530074697b5fdb4e",
+      "log_path": ".backlog/evidence/logs/QA-0515-r1.log",
+      "log_sha256": "228216ae6b190aa62459e9fa017ca34c1ceebbc6dd8b44b4f6b4995c1c3d429e",
+      "environment": "Clean detached checkout; diagnostic Chromium 158 where used. No independent certification."
+    }
+  ],
+  "coverage": [
+    {
+      "id": "ECJA-016",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-delivery.test.cjs",
+          "namedCheck": "private delivery requires persistent scoped approval and intact files"
+        },
+        {
+          "path": "tests/qbe-delivery.test.cjs",
+          "namedCheck": "delivery receipt gates a single scope-bound retest across reopen"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Real designated-recipient acknowledgement, revocation and deletion under the agreed terms remain unverified. Local private storage tests do not establish receipt."
+    },
+    {
+      "id": "FIX-006-09",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/private-client-reports.test.mjs",
+          "namedCheck": "interrupted and concurrent reports preserve prior data and block stale display"
+        },
+        {
+          "path": "tests/private-client-reports.test.mjs",
+          "namedCheck": "late publication is rejected and interrupted replacement retains a private recovery copy"
+        },
+        {
+          "path": "tests/private-client-reports.test.mjs",
+          "namedCheck": "private records admit one concurrent writer and preserve existing bytes"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Real designated-recipient acknowledgement, revocation and deletion under the agreed terms remain unverified. Local private storage tests do not establish receipt."
+    },
+    {
+      "id": "FIX-006-10",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-delivery.test.cjs",
+          "namedCheck": "private delivery requires persistent scoped approval and intact files"
+        },
+        {
+          "path": "tests/qbe-delivery.test.cjs",
+          "namedCheck": "delivery receipt gates a single scope-bound retest across reopen"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Real designated-recipient acknowledgement, revocation and deletion under the agreed terms remain unverified. Local private storage tests do not establish receipt."
+    },
+    {
+      "id": "FIX-007-33",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-delivery.test.cjs",
+          "namedCheck": "private delivery requires persistent scoped approval and intact files"
+        },
+        {
+          "path": "tests/qbe-delivery.test.cjs",
+          "namedCheck": "delivery receipt gates a single scope-bound retest across reopen"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Real designated-recipient acknowledgement, revocation and deletion under the agreed terms remain unverified. Local private storage tests do not establish receipt."
+    },
+    {
+      "id": "QA-0317",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/private-fixture-export.test.mjs",
+          "namedCheck": "fixture exports require an owned private root before work starts"
+        },
+        {
+          "path": "tests/private-fixture-export.test.mjs",
+          "namedCheck": "synthetic package export verifies scope and digests and preserves existing output"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Real designated-recipient acknowledgement, revocation and deletion under the agreed terms remain unverified. Local private storage tests do not establish receipt."
+    },
+    {
+      "id": "QBE-057",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-delivery.test.cjs",
+          "namedCheck": "private delivery requires persistent scoped approval and intact files"
+        },
+        {
+          "path": "tests/qbe-delivery.test.cjs",
+          "namedCheck": "delivery receipt gates a single scope-bound retest across reopen"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Real designated-recipient acknowledgement, revocation and deletion under the agreed terms remain unverified. Local private storage tests do not establish receipt."
+    },
+    {
+      "id": "RIE-032",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/private-client-reports.test.mjs",
+          "namedCheck": "interrupted and concurrent reports preserve prior data and block stale display"
+        },
+        {
+          "path": "tests/private-report-pdf.test.mjs",
+          "namedCheck": "PDF collision preserves existing bytes and successful output is private and exclusive"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Real designated-recipient acknowledgement, revocation and deletion under the agreed terms remain unverified. Local private storage tests do not establish receipt."
+    },
+    {
+      "id": "RIE-033",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-delivery.test.cjs",
+          "namedCheck": "private delivery requires persistent scoped approval and intact files"
+        },
+        {
+          "path": "tests/qbe-delivery.test.cjs",
+          "namedCheck": "delivery receipt gates a single scope-bound retest across reopen"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Real designated-recipient acknowledgement, revocation and deletion under the agreed terms remain unverified. Local private storage tests do not establish receipt."
+    },
+    {
+      "id": "RIE-038",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/private-client-reports.test.mjs",
+          "namedCheck": "private records admit one concurrent writer and preserve existing bytes"
+        },
+        {
+          "path": "tests/qbe-delivery.test.cjs",
+          "namedCheck": "delivery receipt gates a single scope-bound retest across reopen"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Real designated-recipient acknowledgement, revocation and deletion under the agreed terms remain unverified. Local private storage tests do not establish receipt."
+    },
+    {
+      "id": "RIE-039",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-evidence-retention.test.cjs",
+          "namedCheck": "evidence replay preserves run and expired rows disappear on reopen"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Real designated-recipient acknowledgement, revocation and deletion under the agreed terms remain unverified. Local private storage tests do not establish receipt."
+    }
+  ],
+  "environment": "Clean detached checkout. All recorded checks are local synthetic observations.",
+  "remaining": [
+    "Real designated-recipient acknowledgement, revocation and deletion under the agreed terms remain unverified. Local private storage tests do not establish receipt.",
+    "Independent native verification of all original acceptance criteria."
+  ],
+  "risk": "high",
+  "rollback": "Revert scoped changes on the implementation branch while retaining the audit trail."
+}

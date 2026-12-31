@@ -1,0 +1,741 @@
+{
+  "schema_version": 1,
+  "package_id": "QA-0510",
+  "status": "CANDIDATE_EVIDENCE_READY",
+  "source_commit": "baeb0cadc4f8082e9d7d8b6325d7bcb54479218a",
+  "engineering_complete": false,
+  "artifacts": [
+    {
+      "path": "fixtures/ecja-journey.mjs",
+      "sha256": "4dab28c8b5f2a3ac3e39953a3bba9ee4cbe341b82544947f72d0717699a75459"
+    },
+    {
+      "path": "fixtures/ecja-storefront.mjs",
+      "sha256": "dfe692d0ecdc8d9eeed4000bbd87f750ef17284c10485958a864d583be7daf73"
+    },
+    {
+      "path": "lib/ecja-execution-plan.mjs",
+      "sha256": "42ecd71ae9a643364fc319a745c94645e06a733d1375cdebbb0175e050a4a1e3"
+    },
+    {
+      "path": "lib/ecja-local-boundary-runner.mjs",
+      "sha256": "04ed55aef8fdb72442647abf86691a134de809ed936ae3918f5085d6d7825e9f"
+    },
+    {
+      "path": "lib/ecja-local-checkout-runner.mjs",
+      "sha256": "cd88ea057f723d57b1f4c0baa20f590f89111790b58b4779642a55807d9442b8"
+    },
+    {
+      "path": "lib/ecja-local-coverage.mjs",
+      "sha256": "dbde3632981e2778aa3902f79bc372fbc63fcc6403aa6daa7d4931f787d028a2"
+    },
+    {
+      "path": "lib/ecja-local-financial-runner.mjs",
+      "sha256": "119e466b8b87c8fa211b1302423969aa6ececeba29c810ffc4f8370b5473c619"
+    },
+    {
+      "path": "lib/ecja-local-journey-runner.mjs",
+      "sha256": "a7609960eb9c4c0abc614c605d6e4772ac4589e9ad012506e6396684c5f3ff39"
+    },
+    {
+      "path": "lib/ecja-local-ledger.mjs",
+      "sha256": "396da95eab44e3ccb9652b08f9ad167d32b6b83766e7644faf27feba76f52d27"
+    },
+    {
+      "path": "lib/ecja-local-payment-runner.mjs",
+      "sha256": "351391708576048d942aff7087fc405075454e1bf4fc7c3a048b1f6e424566dc"
+    },
+    {
+      "path": "lib/ecja-local-performance-runner.mjs",
+      "sha256": "3d9e98ff80d10d9fe015a3a0439b15b1133859353ee6b5f1f2895e6ca57af637"
+    },
+    {
+      "path": "lib/ecja-local-storefront-runner.mjs",
+      "sha256": "797828fa2b25692f3391b874f297e1e7ed7af680a48b5c7f08cbad96ff929106"
+    },
+    {
+      "path": "lib/ecja-local-transport-runner.mjs",
+      "sha256": "da416605fd15900ff36eb015fa9b1fa7d7e7b8f4335710e2fd0d8a334055e481"
+    },
+    {
+      "path": "lib/ecja-local-visual-runner.mjs",
+      "sha256": "945b7739d61f4287d199757faf18e86007d2dad6e84f8ec63c6fa9b62bac4ae9"
+    },
+    {
+      "path": "lib/ecja-specifications.mjs",
+      "sha256": "52cdc624897f2ad607a2fc7ee9e97b3124d9206717960be9a2396b764d2ad024"
+    },
+    {
+      "path": "tests/ecja-applicability.test.mjs",
+      "sha256": "230a78134d9dbaedb2c0671b88c86df337a78d1f66432254075b0469e029c7bf"
+    },
+    {
+      "path": "tests/ecja-batches.test.mjs",
+      "sha256": "af3f86cf14555d327c0933086839465719a6f78e979e2435df80a35f2a69be26"
+    },
+    {
+      "path": "tests/ecja-execution-plan.test.mjs",
+      "sha256": "d17689feec37d3d5b142ddabfc44d0788c7131c3eb57785541a851ff43e9ac95"
+    },
+    {
+      "path": "tests/ecja-local-boundary.test.mjs",
+      "sha256": "5398c38915ccb67baf0e737eaaa5d70a98f01459b891988bef4531bb8a4d92fa"
+    },
+    {
+      "path": "tests/ecja-local-checkout-runner.test.mjs",
+      "sha256": "de14717b5aa06c4ba5ce43b427dd4340fd8c36a06f2cd68874bb56b719faf7b7"
+    },
+    {
+      "path": "tests/ecja-local-coverage.test.mjs",
+      "sha256": "34d33516abcfbe799d80ffaee1338b62655cbc770de418a829cab0951a5a24ea"
+    },
+    {
+      "path": "tests/ecja-local-financial-runner.test.mjs",
+      "sha256": "bf726b196e036234fa9931082318500f03370c703d088fa9235753d8022dfe51"
+    },
+    {
+      "path": "tests/ecja-local-journey.test.mjs",
+      "sha256": "b481aa75840fa1bc213d1ef0619e1e9527886d41d9d17ec3c6e5bd3009eea748"
+    },
+    {
+      "path": "tests/ecja-local-ledger.test.mjs",
+      "sha256": "aa3ba331d306bbb64ebcdeafbaf744196f35f11e508a89fe4983191869a4b6f6"
+    },
+    {
+      "path": "tests/ecja-local-payment.test.mjs",
+      "sha256": "366c4f71f4cfcde265a51e74093eac93f7f55476481046e8fd4d79ae19f36417"
+    },
+    {
+      "path": "tests/ecja-local-storefront-runner.test.mjs",
+      "sha256": "c461a75c8575c6716b9331a7fc1661e761a3e9ee507d254674ae6ac1fb45667d"
+    },
+    {
+      "path": "tests/ecja-local-transport.test.mjs",
+      "sha256": "0b4f8e1e2b3e7f6481714322d97d2e9c375033f606c2cff9c2d9c0758acf1e18"
+    },
+    {
+      "path": "tests/ecja-local-visual.test.mjs",
+      "sha256": "91bc2afa1a7ed3ca6c08bc1af78f7422bb00a0c7f62bce80988afbf945198d4b"
+    },
+    {
+      "path": "tests/ecja-review-evidence.test.mjs",
+      "sha256": "e52ea90307bfd16d4a635c1d4a3f9cdf841a0a04d81da27742b1ca9166984c44"
+    },
+    {
+      "path": "tests/ecja-specifications.test.mjs",
+      "sha256": "a7f776c347ba3270f48a045d00139d3c37b44861a632b1b32c145505ef464cdb"
+    }
+  ],
+  "verification": [
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/ecja-local-coverage.test.mjs tests/ecja-local-checkout-runner.test.mjs tests/ecja-local-financial-runner.test.mjs tests/ecja-local-storefront-runner.test.mjs tests/ecja-local-journey.test.mjs tests/ecja-local-transport.test.mjs tests/ecja-local-visual.test.mjs tests/ecja-local-payment.test.mjs tests/ecja-local-boundary.test.mjs tests/ecja-local-ledger.test.mjs",
+      "exit_code": 0,
+      "executed": 49,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "local boundary worker observes all fixed API and safety contracts without external authority",
+        "checkout plan rejects foreign targets and unknown or duplicate cases",
+        "ECJA-T024 owned checkout contract",
+        "ECJA-T025 owned checkout contract",
+        "ECJA-T026 owned checkout contract",
+        "ECJA-T027 owned checkout contract",
+        "ECJA-T028 owned checkout contract",
+        "ECJA-T029 owned checkout contract",
+        "ECJA-T030 owned checkout contract",
+        "ECJA-T032 owned checkout contract",
+        "ECJA-T033 owned checkout contract",
+        "ECJA-T036 owned checkout contract",
+        "ECJA-T044 owned checkout contract",
+        "ECJA-T046 owned checkout contract",
+        "owned checkout cases mutate and clean isolated carts in Chromium",
+        "local coverage enumerates all 121 cases and preserves unsupported blockers",
+        "local coverage retains blocked cases and partial browser evidence",
+        "local financial plan rejects external targets, unknown and duplicate cases",
+        "financial runner observes each variant without certifying a partial browser matrix",
+        "ECJA-T049 synthetic financial contract",
+        "ECJA-T050 synthetic financial contract",
+        "ECJA-T051 synthetic financial contract",
+        "ECJA-T052 synthetic financial contract",
+        "ECJA-T053 synthetic financial contract",
+        "ECJA-T054 synthetic financial contract",
+        "ECJA-T055 synthetic financial contract",
+        "ECJA-T056 synthetic financial contract",
+        "ECJA-T057 synthetic financial contract",
+        "ECJA-T058 synthetic financial contract",
+        "ECJA-T059 synthetic financial contract",
+        "ECJA-T060 synthetic financial contract",
+        "ECJA-T061 synthetic financial contract",
+        "ECJA-T062 synthetic financial contract",
+        "ECJA-T063 synthetic financial contract",
+        "ECJA-T064 synthetic financial contract",
+        "ECJA-T065 synthetic financial contract",
+        "ECJA-T066 synthetic financial contract",
+        "all fixed financial contracts produce scoped Chromium observations",
+        "owned journey validates its fixed scope and observes checkout state",
+        "journey detects unavailable variants and invalid quantity regressions",
+        "local evidence binds scope, source, case outcomes, counts and limitations",
+        "all six synthetic payment cases observe distinct contracts and no release authority",
+        "payment coverage rejects external targets and unknown cases",
+        "failed CRM write rolls back order and stock; committed payment survives reopen and replay",
+        "storefront plan is fixed and rejects arbitrary targets",
+        "owned storefront observes real navigation, accessibility and metadata in Chromium",
+        "storefront defects produce specific failed observations",
+        "owned TLS observes mixed content and rejects untrusted certificates without bypass",
+        "visual comparison requires an independently signed exact baseline"
+      ],
+      "raw_sha256": "e70342a44423cd4dcab7c2d547d0118bfaf2e0396d1fe7b94ce4971d8642a4df",
+      "log_path": ".backlog/evidence/logs/QA-0510-r1.log",
+      "log_sha256": "54c0153b1d428fd8842daa53345f59d0c06084a91747bebe5e1bbf83eb35d1de",
+      "environment": "Clean detached checkout; diagnostic Chromium 158 where used. No independent certification."
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/ecja-specifications.test.mjs tests/ecja-execution-plan.test.mjs tests/ecja-batches.test.mjs tests/ecja-applicability.test.mjs tests/ecja-review-evidence.test.mjs",
+      "exit_code": 0,
+      "executed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "non-applicability requires signed scoped review and actual source bytes",
+        "batches preserve all IDs at 10, 11 and 121 and reject duplicates",
+        "batch budget is scoped and shared by guarded browser contexts",
+        "unregistered cases remain blocked without invoking an execution resolver",
+        "all 121 cases have an execution type and 21 legacy mappings are reviewed",
+        "unknown scope and duplicate cases fail closed",
+        "execution modes distinguish sandbox, local and automated cases and require all seven reviews",
+        "human review requires trusted role and signature bound to evidence, scope and expiry",
+        "six specification tables join by unique ID independent of row order",
+        "missing, duplicate, mismatched and malformed specification rows are rejected"
+      ],
+      "raw_sha256": "cc1bd95a10af6a7a67db4076d4c5246402faa2df4a046c2de7f977c9b971bb40",
+      "log_path": ".backlog/evidence/logs/QA-0510-r2.log",
+      "log_sha256": "a9634bc2161df86202cf415fde8f502b0a730849d772c42a2635f585f0300ea3",
+      "environment": "Clean detached checkout; diagnostic Chromium 158 where used. No independent certification."
+    }
+  ],
+  "coverage": [
+    {
+      "id": "ECJA-009",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/ecja-local-coverage.test.mjs",
+          "namedCheck": "local coverage enumerates all 121 cases and preserves unsupported blockers"
+        },
+        {
+          "path": "tests/ecja-batches.test.mjs",
+          "namedCheck": "batches preserve all IDs at 10, 11 and 121 and reject duplicates"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Private staging and the complete three-browser and approved visual matrix require independent verification. Local observations cover owned fixtures only."
+    },
+    {
+      "id": "ECJA-010",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/ecja-local-checkout-runner.test.mjs",
+          "namedCheck": "owned checkout cases mutate and clean isolated carts in Chromium"
+        },
+        {
+          "path": "tests/ecja-local-journey.test.mjs",
+          "namedCheck": "owned journey validates its fixed scope and observes checkout state"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Private staging and the complete three-browser and approved visual matrix require independent verification. Local observations cover owned fixtures only."
+    },
+    {
+      "id": "ECJA-012",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/ecja-local-coverage.test.mjs",
+          "namedCheck": "local coverage retains blocked cases and partial browser evidence"
+        },
+        {
+          "path": "tests/ecja-local-ledger.test.mjs",
+          "namedCheck": "local evidence binds scope, source, case outcomes, counts and limitations"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Private staging and the complete three-browser and approved visual matrix require independent verification. Local observations cover owned fixtures only."
+    },
+    {
+      "id": "FIX-004-01",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/ecja-specifications.test.mjs",
+          "namedCheck": "six specification tables join by unique ID independent of row order"
+        },
+        {
+          "path": "tests/ecja-specifications.test.mjs",
+          "namedCheck": "missing, duplicate, mismatched and malformed specification rows are rejected"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Private staging and the complete three-browser and approved visual matrix require independent verification. Local observations cover owned fixtures only."
+    },
+    {
+      "id": "FIX-004-02",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/ecja-execution-plan.test.mjs",
+          "namedCheck": "all 121 cases have an execution type and 21 legacy mappings are reviewed"
+        },
+        {
+          "path": "tests/ecja-batches.test.mjs",
+          "namedCheck": "unregistered cases remain blocked without invoking an execution resolver"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Private staging and the complete three-browser and approved visual matrix require independent verification. Local observations cover owned fixtures only."
+    },
+    {
+      "id": "FIX-004-03",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/ecja-execution-plan.test.mjs",
+          "namedCheck": "all 121 cases have an execution type and 21 legacy mappings are reviewed"
+        },
+        {
+          "path": "tests/ecja-local-coverage.test.mjs",
+          "namedCheck": "local coverage enumerates all 121 cases and preserves unsupported blockers"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Private staging and the complete three-browser and approved visual matrix require independent verification. Local observations cover owned fixtures only."
+    },
+    {
+      "id": "FIX-004-04",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Private staging and the complete three-browser and approved visual matrix require independent verification. Local observations cover owned fixtures only."
+    },
+    {
+      "id": "FIX-004-05",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/ecja-local-coverage.test.mjs",
+          "namedCheck": "local coverage enumerates all 121 cases and preserves unsupported blockers"
+        },
+        {
+          "path": "tests/ecja-batches.test.mjs",
+          "namedCheck": "unregistered cases remain blocked without invoking an execution resolver"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Private staging and the complete three-browser and approved visual matrix require independent verification. Local observations cover owned fixtures only."
+    },
+    {
+      "id": "FIX-004-06",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/ecja-review-evidence.test.mjs",
+          "namedCheck": "execution modes distinguish sandbox, local and automated cases and require all seven reviews"
+        },
+        {
+          "path": "tests/ecja-local-coverage.test.mjs",
+          "namedCheck": "local coverage retains blocked cases and partial browser evidence"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Private staging and the complete three-browser and approved visual matrix require independent verification. Local observations cover owned fixtures only."
+    },
+    {
+      "id": "FIX-004-07",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/ecja-batches.test.mjs",
+          "namedCheck": "batches preserve all IDs at 10, 11 and 121 and reject duplicates"
+        },
+        {
+          "path": "tests/ecja-batches.test.mjs",
+          "namedCheck": "batch budget is scoped and shared by guarded browser contexts"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Private staging and the complete three-browser and approved visual matrix require independent verification. Local observations cover owned fixtures only."
+    },
+    {
+      "id": "FIX-005-01",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Private staging and the complete three-browser and approved visual matrix require independent verification. Local observations cover owned fixtures only."
+    },
+    {
+      "id": "FIX-005-07",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/ecja-local-coverage.test.mjs",
+          "namedCheck": "local coverage retains blocked cases and partial browser evidence"
+        },
+        {
+          "path": "tests/ecja-local-ledger.test.mjs",
+          "namedCheck": "local evidence binds scope, source, case outcomes, counts and limitations"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Private staging and the complete three-browser and approved visual matrix require independent verification. Local observations cover owned fixtures only."
+    },
+    {
+      "id": "FIX-005-08",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/ecja-local-boundary.test.mjs",
+          "namedCheck": "local boundary worker observes all fixed API and safety contracts without external authority"
+        },
+        {
+          "path": "tests/ecja-local-coverage.test.mjs",
+          "namedCheck": "local coverage retains blocked cases and partial browser evidence"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Private staging and the complete three-browser and approved visual matrix require independent verification. Local observations cover owned fixtures only."
+    },
+    {
+      "id": "FIX-007-10",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/ecja-local-journey.test.mjs",
+          "namedCheck": "owned journey validates its fixed scope and observes checkout state"
+        },
+        {
+          "path": "tests/ecja-local-journey.test.mjs",
+          "namedCheck": "journey detects unavailable variants and invalid quantity regressions"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Private staging and the complete three-browser and approved visual matrix require independent verification. Local observations cover owned fixtures only."
+    },
+    {
+      "id": "FIX-007-12",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/ecja-local-coverage.test.mjs",
+          "namedCheck": "local coverage enumerates all 121 cases and preserves unsupported blockers"
+        },
+        {
+          "path": "tests/ecja-batches.test.mjs",
+          "namedCheck": "batches preserve all IDs at 10, 11 and 121 and reject duplicates"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Private staging and the complete three-browser and approved visual matrix require independent verification. Local observations cover owned fixtures only."
+    },
+    {
+      "id": "FIX-007-14",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Private staging and the complete three-browser and approved visual matrix require independent verification. Local observations cover owned fixtures only."
+    },
+    {
+      "id": "FIX-007-16",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/ecja-local-checkout-runner.test.mjs",
+          "namedCheck": "owned checkout cases mutate and clean isolated carts in Chromium"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Private staging and the complete three-browser and approved visual matrix require independent verification. Local observations cover owned fixtures only."
+    },
+    {
+      "id": "FIX-007-21",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/ecja-local-storefront-runner.test.mjs",
+          "namedCheck": "owned storefront observes real navigation, accessibility and metadata in Chromium"
+        },
+        {
+          "path": "tests/ecja-local-storefront-runner.test.mjs",
+          "namedCheck": "storefront defects produce specific failed observations"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Private staging and the complete three-browser and approved visual matrix require independent verification. Local observations cover owned fixtures only."
+    },
+    {
+      "id": "FIX-007-22",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/ecja-local-payment.test.mjs",
+          "namedCheck": "all six synthetic payment cases observe distinct contracts and no release authority"
+        },
+        {
+          "path": "tests/ecja-local-payment.test.mjs",
+          "namedCheck": "failed CRM write rolls back order and stock; committed payment survives reopen and replay"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Private staging and the complete three-browser and approved visual matrix require independent verification. Local observations cover owned fixtures only."
+    },
+    {
+      "id": "FIX-007-23",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/ecja-local-payment.test.mjs",
+          "namedCheck": "failed CRM write rolls back order and stock; committed payment survives reopen and replay"
+        },
+        {
+          "path": "tests/ecja-local-journey.test.mjs",
+          "namedCheck": "owned journey validates its fixed scope and observes checkout state"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Private staging and the complete three-browser and approved visual matrix require independent verification. Local observations cover owned fixtures only."
+    },
+    {
+      "id": "FIX-007-28",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/ecja-local-coverage.test.mjs",
+          "namedCheck": "local coverage retains blocked cases and partial browser evidence"
+        },
+        {
+          "path": "tests/ecja-local-ledger.test.mjs",
+          "namedCheck": "local evidence binds scope, source, case outcomes, counts and limitations"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Private staging and the complete three-browser and approved visual matrix require independent verification. Local observations cover owned fixtures only."
+    },
+    {
+      "id": "QA-0322",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/ecja-local-coverage.test.mjs",
+          "namedCheck": "local coverage retains blocked cases and partial browser evidence"
+        },
+        {
+          "path": "tests/ecja-local-ledger.test.mjs",
+          "namedCheck": "local evidence binds scope, source, case outcomes, counts and limitations"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Private staging and the complete three-browser and approved visual matrix require independent verification. Local observations cover owned fixtures only."
+    },
+    {
+      "id": "QA-0361",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Private staging and the complete three-browser and approved visual matrix require independent verification. Local observations cover owned fixtures only."
+    },
+    {
+      "id": "QA-0363",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Private staging and the complete three-browser and approved visual matrix require independent verification. Local observations cover owned fixtures only."
+    },
+    {
+      "id": "QA-0389",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Private staging and the complete three-browser and approved visual matrix require independent verification. Local observations cover owned fixtures only."
+    },
+    {
+      "id": "QBE-049",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/ecja-local-boundary.test.mjs",
+          "namedCheck": "local boundary worker observes all fixed API and safety contracts without external authority"
+        },
+        {
+          "path": "tests/ecja-local-journey.test.mjs",
+          "namedCheck": "owned journey validates its fixed scope and observes checkout state"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Private staging and the complete three-browser and approved visual matrix require independent verification. Local observations cover owned fixtures only."
+    },
+    {
+      "id": "QBE-052",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/ecja-local-coverage.test.mjs",
+          "namedCheck": "local coverage retains blocked cases and partial browser evidence"
+        },
+        {
+          "path": "tests/ecja-local-ledger.test.mjs",
+          "namedCheck": "local evidence binds scope, source, case outcomes, counts and limitations"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Private staging and the complete three-browser and approved visual matrix require independent verification. Local observations cover owned fixtures only."
+    },
+    {
+      "id": "UEA-015",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/ecja-local-coverage.test.mjs",
+          "namedCheck": "local coverage enumerates all 121 cases and preserves unsupported blockers"
+        },
+        {
+          "path": "tests/ecja-batches.test.mjs",
+          "namedCheck": "batches preserve all IDs at 10, 11 and 121 and reject duplicates"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Private staging and the complete three-browser and approved visual matrix require independent verification. Local observations cover owned fixtures only."
+    },
+    {
+      "id": "UEA-016",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/ecja-local-checkout-runner.test.mjs",
+          "namedCheck": "owned checkout cases mutate and clean isolated carts in Chromium"
+        },
+        {
+          "path": "tests/ecja-local-journey.test.mjs",
+          "namedCheck": "owned journey validates its fixed scope and observes checkout state"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Private staging and the complete three-browser and approved visual matrix require independent verification. Local observations cover owned fixtures only."
+    },
+    {
+      "id": "UEA-017",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/ecja-local-financial-runner.test.mjs",
+          "namedCheck": "all fixed financial contracts produce scoped Chromium observations"
+        },
+        {
+          "path": "tests/ecja-local-journey.test.mjs",
+          "namedCheck": "journey detects unavailable variants and invalid quantity regressions"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Private staging and the complete three-browser and approved visual matrix require independent verification. Local observations cover owned fixtures only."
+    },
+    {
+      "id": "UEA-020",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/ecja-local-boundary.test.mjs",
+          "namedCheck": "local boundary worker observes all fixed API and safety contracts without external authority"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Private staging and the complete three-browser and approved visual matrix require independent verification. Local observations cover owned fixtures only."
+    }
+  ],
+  "environment": "Clean detached checkout. All recorded checks are local synthetic observations.",
+  "remaining": [
+    "Private staging and the complete three-browser and approved visual matrix require independent verification. Local observations cover owned fixtures only.",
+    "Independent native verification of all original acceptance criteria."
+  ],
+  "risk": "high",
+  "rollback": "Revert scoped changes on the implementation branch while retaining the audit trail.",
+  "observations": [
+    {
+      "path": ".backlog/evidence/observations/QA-0510-local-coverage.json",
+      "sha256": "50eafe8d179dcc173ea2a71f7c4129811f51fc015ff916b27e28e1f7461f127f",
+      "source_commit": "baeb0cadc4f8082e9d7d8b6325d7bcb54479218a",
+      "command": "PLAYWRIGHT_BROWSERS_PATH=/tmp/qa-diagnostic-playwright node scripts/ecja-local-coverage.mjs --engines chromium",
+      "exit_code": 2,
+      "reason": "Partial browser matrix and unapproved visual baseline; 94 Chromium observations and 26 local-only cases."
+    }
+  ]
+}

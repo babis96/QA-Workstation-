@@ -1,0 +1,333 @@
+{
+  "schema_version": 1,
+  "package_id": "QA-0513",
+  "status": "CANDIDATE_EVIDENCE_READY",
+  "source_commit": "baeb0cadc4f8082e9d7d8b6325d7bcb54479218a",
+  "engineering_complete": false,
+  "artifacts": [
+    {
+      "path": "lib/finding-assessment.mjs",
+      "sha256": "e3ccbb9906f153c65445a6da8d2e2a5f95c899934e5d5077b9fdd2e996443e35"
+    },
+    {
+      "path": "lib/qbe-delivery-reviews.cjs",
+      "sha256": "8e64e6666f09d1d8e5021b7d965b5f488f6156169aba7bbd1c7aa9c45d3e7b0b"
+    },
+    {
+      "path": "lib/qbe-finding-clusters.cjs",
+      "sha256": "7883cb97f54f0be55bfdc7fcd66b0fd61ed0e58b27f053dd9fb8bfbd4bdc4484"
+    },
+    {
+      "path": "lib/qbe-review-identity.cjs",
+      "sha256": "f7909436bbdf44b25ce86af5e5c1a12a3ac2ed04524ed881c385ba8ac8c8faa3"
+    },
+    {
+      "path": "lib/qbe-review-oidc.cjs",
+      "sha256": "9d698e4b2475e99c185fc9022baae6678f86f2b719539d05da0bc138057e59bd"
+    },
+    {
+      "path": "tests/qbe-finding-clusters.test.cjs",
+      "sha256": "442f7cff0a3f1e1098825732f463f8ca52ce84dc056bc9f1165c3a569f5061e5"
+    },
+    {
+      "path": "tests/qbe-finding-review-identity.test.mjs",
+      "sha256": "3415c8ccc92b8270190281571fc69feaad7b9edbac9ee115c728a1166a20c447"
+    },
+    {
+      "path": "tests/qbe-fixture-findings.test.mjs",
+      "sha256": "40c30cf9da207462702ef8a0e05c951bbe433bccd940195e65e2f5c84bff177b"
+    },
+    {
+      "path": "tests/qbe-review-identity.test.cjs",
+      "sha256": "9523c906ec86660eebeb41ea341424c1f5e7fc97fbe3b04132322d71e5047320"
+    },
+    {
+      "path": "tests/qbe-review-oidc.test.cjs",
+      "sha256": "f85e60d1cec8bc7ab0b7014ccf95ed4a3a2d8ea859e045be11f2e5dfe7c278a1"
+    },
+    {
+      "path": "tests/qbe-workflow-triage.test.mjs",
+      "sha256": "16a9f6ae0fd4e5df6dd4179ded217f31fc1be5673eebf6c1271cf1dd3431cdca"
+    }
+  ],
+  "verification": [
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/qbe-finding-review-identity.test.mjs tests/qbe-review-identity.test.cjs tests/qbe-review-oidc.test.cjs tests/qbe-workflow-triage.test.mjs tests/qbe-finding-clusters.test.cjs tests/qbe-fixture-findings.test.mjs",
+      "exit_code": 0,
+      "executed": 13,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "clusters preserve evidence and isolate tenant order and run",
+        "finding assessments require a current tenant-scoped human reviewer identity",
+        "guarded Chromium collects local fixture findings",
+        "delivery review requires a separately signed identity bound to the exact decision",
+        "identity rejects foreign issuer, audience, tenant, subject, role and machine authentication",
+        "identity rejects invalid keys, algorithms, duplicate trust and token tampering",
+        "identity validates authentication freshness and expiry at the review time",
+        "revoking the trusted human identity invalidates a previously signed decision",
+        "the durable review store refuses old submissions and rechecks revocation before publication",
+        "OIDC authorization code with PKCE authenticates the exact review",
+        "OIDC rejects insecure endpoints by default and failed exchanges",
+        "OIDC times out and releases its loopback listener without a response",
+        "demo workflow triage writes only to the selected private directory"
+      ],
+      "raw_sha256": "848e25abe168f0f34d68d4af2439fcd1b1ab23e29c8b9cdf8430c2c7e2adef0f",
+      "log_path": ".backlog/evidence/logs/QA-0513-r1.log",
+      "log_sha256": "b32c0598cd0c5a154a20f41f5c2a917de928f3926a18789b9e7a40b54a23ca14",
+      "environment": "Clean detached checkout; diagnostic Chromium 158 where used. No independent certification."
+    }
+  ],
+  "coverage": [
+    {
+      "id": "ECJA-014",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-finding-review-identity.test.mjs",
+          "namedCheck": "finding assessments require a current tenant-scoped human reviewer identity"
+        },
+        {
+          "path": "tests/qbe-review-identity.test.cjs",
+          "namedCheck": "delivery review requires a separately signed identity bound to the exact decision"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Human identity, role enrollment and actual review decisions remain external. Local test identities do not authorize delivery."
+    },
+    {
+      "id": "FIX-006-08",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-review-identity.test.cjs",
+          "namedCheck": "identity rejects foreign issuer, audience, tenant, subject, role and machine authentication"
+        },
+        {
+          "path": "tests/qbe-review-identity.test.cjs",
+          "namedCheck": "revoking the trusted human identity invalidates a previously signed decision"
+        },
+        {
+          "path": "tests/qbe-review-identity.test.cjs",
+          "namedCheck": "the durable review store refuses old submissions and rechecks revocation before publication"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Human identity, role enrollment and actual review decisions remain external. Local test identities do not authorize delivery."
+    },
+    {
+      "id": "FIX-007-25",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Human identity, role enrollment and actual review decisions remain external. Local test identities do not authorize delivery."
+    },
+    {
+      "id": "FIX-007-32",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-review-identity.test.cjs",
+          "namedCheck": "delivery review requires a separately signed identity bound to the exact decision"
+        },
+        {
+          "path": "tests/qbe-review-identity.test.cjs",
+          "namedCheck": "the durable review store refuses old submissions and rechecks revocation before publication"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Human identity, role enrollment and actual review decisions remain external. Local test identities do not authorize delivery."
+    },
+    {
+      "id": "QA-0385",
+      "acceptance": [
+        "AC1",
+        "AC2",
+        "AC3"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-review-identity.test.cjs",
+          "namedCheck": "identity rejects foreign issuer, audience, tenant, subject, role and machine authentication"
+        },
+        {
+          "path": "tests/qbe-review-oidc.test.cjs",
+          "namedCheck": "OIDC authorization code with PKCE authenticates the exact review"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Human identity, role enrollment and actual review decisions remain external. Local test identities do not authorize delivery."
+    },
+    {
+      "id": "QA-0386",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-finding-review-identity.test.mjs",
+          "namedCheck": "finding assessments require a current tenant-scoped human reviewer identity"
+        },
+        {
+          "path": "tests/qbe-review-identity.test.cjs",
+          "namedCheck": "identity validates authentication freshness and expiry at the review time"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Human identity, role enrollment and actual review decisions remain external. Local test identities do not authorize delivery."
+    },
+    {
+      "id": "QBE-056",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-finding-review-identity.test.mjs",
+          "namedCheck": "finding assessments require a current tenant-scoped human reviewer identity"
+        },
+        {
+          "path": "tests/qbe-review-identity.test.cjs",
+          "namedCheck": "delivery review requires a separately signed identity bound to the exact decision"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Human identity, role enrollment and actual review decisions remain external. Local test identities do not authorize delivery."
+    },
+    {
+      "id": "RIE-010",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Human identity, role enrollment and actual review decisions remain external. Local test identities do not authorize delivery."
+    },
+    {
+      "id": "RIE-011",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Human identity, role enrollment and actual review decisions remain external. Local test identities do not authorize delivery."
+    },
+    {
+      "id": "RIE-012",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Human identity, role enrollment and actual review decisions remain external. Local test identities do not authorize delivery."
+    },
+    {
+      "id": "RIE-013",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Human identity, role enrollment and actual review decisions remain external. Local test identities do not authorize delivery."
+    },
+    {
+      "id": "RIE-019",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Human identity, role enrollment and actual review decisions remain external. Local test identities do not authorize delivery."
+    },
+    {
+      "id": "RIE-020",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Human identity, role enrollment and actual review decisions remain external. Local test identities do not authorize delivery."
+    },
+    {
+      "id": "RIE-028",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-finding-clusters.test.cjs",
+          "namedCheck": "clusters preserve evidence and isolate tenant order and run"
+        },
+        {
+          "path": "tests/qbe-review-identity.test.cjs",
+          "namedCheck": "identity validates authentication freshness and expiry at the review time"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Human identity, role enrollment and actual review decisions remain external. Local test identities do not authorize delivery."
+    },
+    {
+      "id": "RIE-030",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-finding-review-identity.test.mjs",
+          "namedCheck": "finding assessments require a current tenant-scoped human reviewer identity"
+        },
+        {
+          "path": "tests/qbe-workflow-triage.test.mjs",
+          "namedCheck": "demo workflow triage writes only to the selected private directory"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Human identity, role enrollment and actual review decisions remain external. Local test identities do not authorize delivery."
+    },
+    {
+      "id": "RIE-031",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-review-identity.test.cjs",
+          "namedCheck": "delivery review requires a separately signed identity bound to the exact decision"
+        },
+        {
+          "path": "tests/qbe-review-identity.test.cjs",
+          "namedCheck": "the durable review store refuses old submissions and rechecks revocation before publication"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Human identity, role enrollment and actual review decisions remain external. Local test identities do not authorize delivery."
+    }
+  ],
+  "environment": "Clean detached checkout. All recorded checks are local synthetic observations.",
+  "remaining": [
+    "Human identity, role enrollment and actual review decisions remain external. Local test identities do not authorize delivery.",
+    "Independent native verification of all original acceptance criteria."
+  ],
+  "risk": "high",
+  "rollback": "Revert scoped changes on the implementation branch while retaining the audit trail."
+}

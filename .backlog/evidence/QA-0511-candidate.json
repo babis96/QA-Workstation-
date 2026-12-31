@@ -1,0 +1,324 @@
+{
+  "schema_version": 1,
+  "package_id": "QA-0511",
+  "status": "CANDIDATE_EVIDENCE_READY",
+  "source_commit": "baeb0cadc4f8082e9d7d8b6325d7bcb54479218a",
+  "engineering_complete": false,
+  "artifacts": [
+    {
+      "path": "fixtures/ecja-financial-cases.mjs",
+      "sha256": "78bc305c69a46d7ed10d23efd46d6278cf288ec8573408dd870a4ee3949edc38"
+    },
+    {
+      "path": "lib/competitive-finance.mjs",
+      "sha256": "f8699d1f2270002ed5cd35ee51fa8dc7ee2661ff4e4b40048e1f7402fe1ab106"
+    },
+    {
+      "path": "lib/ecja-financial-lab.mjs",
+      "sha256": "05903bbc111fac2aaf03a53f2aaf2027b799f64eaba791b2f72718ff6df9764e"
+    },
+    {
+      "path": "lib/ecja-fixture-api.mjs",
+      "sha256": "ee28fd85df6714b0e0ba2a57f0ae5ea5001ef17a5b141c5c31828c4326638ad4"
+    },
+    {
+      "path": "lib/ecja-local-financial-runner.mjs",
+      "sha256": "119e466b8b87c8fa211b1302423969aa6ececeba29c810ffc4f8370b5473c619"
+    },
+    {
+      "path": "lib/fixture-business-oracle.mjs",
+      "sha256": "7baa4f1ab18bae9aad1568d0275f226b09a34c6defe5ffb5f4db71ab148d0a0e"
+    },
+    {
+      "path": "tests/ecja-api-sandbox-boundaries.test.mjs",
+      "sha256": "42db6ac81afa91c6475de459257306d75165395b48d701e6efaaa0a28150ad9c"
+    },
+    {
+      "path": "tests/ecja-financial-mutation-boundaries.test.mjs",
+      "sha256": "bc1365335c8ebc6bff7e16fcf7821ac0a5c29f2d6ae9a47e8c221d8630a8e2ad"
+    },
+    {
+      "path": "tests/ecja-local-financial-runner.test.mjs",
+      "sha256": "bf726b196e036234fa9931082318500f03370c703d088fa9235753d8022dfe51"
+    },
+    {
+      "path": "tests/fixture-business-oracle.test.mjs",
+      "sha256": "11734d30b27aa9f449771b4fcac881d46944e1ea2b86f143f74372738873efbd"
+    },
+    {
+      "path": "tests/qbe-ecja-api-fixture.test.mjs",
+      "sha256": "410a328ee4cd6fd2acc432cc730b09496e03095bee76dc16e47aa26b0d78ff57"
+    }
+  ],
+  "verification": [
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/ecja-local-financial-runner.test.mjs tests/fixture-business-oracle.test.mjs tests/qbe-ecja-api-fixture.test.mjs tests/ecja-api-sandbox-boundaries.test.mjs",
+      "exit_code": 0,
+      "executed": 31,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "local API contracts detect real HTTP status schema and latency faults",
+        "local gateway refuses a redirect before any request reaches the other origin",
+        "sandbox payment success decline cancellation replay and amount bind to durable state",
+        "local financial plan rejects external targets, unknown and duplicate cases",
+        "financial runner observes each variant without certifying a partial browser matrix",
+        "ECJA-T049 synthetic financial contract",
+        "ECJA-T050 synthetic financial contract",
+        "ECJA-T051 synthetic financial contract",
+        "ECJA-T052 synthetic financial contract",
+        "ECJA-T053 synthetic financial contract",
+        "ECJA-T054 synthetic financial contract",
+        "ECJA-T055 synthetic financial contract",
+        "ECJA-T056 synthetic financial contract",
+        "ECJA-T057 synthetic financial contract",
+        "ECJA-T058 synthetic financial contract",
+        "ECJA-T059 synthetic financial contract",
+        "ECJA-T060 synthetic financial contract",
+        "ECJA-T061 synthetic financial contract",
+        "ECJA-T062 synthetic financial contract",
+        "ECJA-T063 synthetic financial contract",
+        "ECJA-T064 synthetic financial contract",
+        "ECJA-T065 synthetic financial contract",
+        "ECJA-T066 synthetic financial contract",
+        "all fixed financial contracts produce scoped Chromium observations",
+        "only pinned nonempty oracle contracts can authorize business assertions",
+        "both sources and both repetitions must provide every approved field",
+        "ECJA-T102 and T103 check actual scoped HTTP status and JSON fields",
+        "ECJA-T105 does not follow a redirect to another origin",
+        "API fixture refuses invalid permission and path before a request",
+        "ECJA-T104 reports an observed response slower than the approved fixture limit",
+        "API fixture classifies an authentication refusal as blocked"
+      ],
+      "raw_sha256": "7a09667552f4e858f95d2ed983f1377a215ff0e284eed88e1d6b7949dc63726c",
+      "log_path": ".backlog/evidence/logs/QA-0511-r1.log",
+      "log_sha256": "a3285e4b8b8b71870712f190de0656328dd3b1c9c484df9355746c4f001f3559",
+      "environment": "Clean detached checkout; diagnostic Chromium 158 where used. No independent certification."
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/ecja-financial-mutation-boundaries.test.mjs",
+      "exit_code": 0,
+      "executed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "every local financial contract accepts its real HTTP HTML and API bytes",
+        "every local financial contract rejects altered amounts independently in HTML and API",
+        "every local financial contract rejects a changed API revision and foreign session"
+      ],
+      "raw_sha256": "9c88064498699b1dd7a53e7547e5201bf63a7fe8ad74c73f3621391dcf68d962",
+      "log_path": ".backlog/evidence/logs/QA-0511-r2.log",
+      "log_sha256": "41b00f27f0546ac6f01e068eff8b00509554350dd2b5f916b742a9462c7c2246",
+      "environment": "Clean detached checkout; diagnostic Chromium 158 where used. No independent certification."
+    }
+  ],
+  "coverage": [
+    {
+      "id": "ECJA-011",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/ecja-local-financial-runner.test.mjs",
+          "namedCheck": "all fixed financial contracts produce scoped Chromium observations"
+        },
+        {
+          "path": "tests/ecja-financial-mutation-boundaries.test.mjs",
+          "namedCheck": "every local financial contract accepts its real HTTP HTML and API bytes"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Approved merchant financial rules and source observations are still required. Synthetic amounts and local API checks cannot establish merchant correctness."
+    },
+    {
+      "id": "FIX-005-05",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/ecja-local-financial-runner.test.mjs",
+          "namedCheck": "all fixed financial contracts produce scoped Chromium observations"
+        },
+        {
+          "path": "tests/ecja-financial-mutation-boundaries.test.mjs",
+          "namedCheck": "every local financial contract rejects altered amounts independently in HTML and API"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Approved merchant financial rules and source observations are still required. Synthetic amounts and local API checks cannot establish merchant correctness."
+    },
+    {
+      "id": "FIX-005-06",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/fixture-business-oracle.test.mjs",
+          "namedCheck": "only pinned nonempty oracle contracts can authorize business assertions"
+        },
+        {
+          "path": "tests/fixture-business-oracle.test.mjs",
+          "namedCheck": "both sources and both repetitions must provide every approved field"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Approved merchant financial rules and source observations are still required. Synthetic amounts and local API checks cannot establish merchant correctness."
+    },
+    {
+      "id": "FIX-007-17",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Approved merchant financial rules and source observations are still required. Synthetic amounts and local API checks cannot establish merchant correctness."
+    },
+    {
+      "id": "FIX-007-18",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Approved merchant financial rules and source observations are still required. Synthetic amounts and local API checks cannot establish merchant correctness."
+    },
+    {
+      "id": "FIX-007-19",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Approved merchant financial rules and source observations are still required. Synthetic amounts and local API checks cannot establish merchant correctness."
+    },
+    {
+      "id": "FIX-007-20",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/ecja-local-financial-runner.test.mjs",
+          "namedCheck": "all fixed financial contracts produce scoped Chromium observations"
+        },
+        {
+          "path": "tests/ecja-financial-mutation-boundaries.test.mjs",
+          "namedCheck": "every local financial contract rejects altered amounts independently in HTML and API"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Approved merchant financial rules and source observations are still required. Synthetic amounts and local API checks cannot establish merchant correctness."
+    },
+    {
+      "id": "QA-0333",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/fixture-business-oracle.test.mjs",
+          "namedCheck": "only pinned nonempty oracle contracts can authorize business assertions"
+        },
+        {
+          "path": "tests/fixture-business-oracle.test.mjs",
+          "namedCheck": "both sources and both repetitions must provide every approved field"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Approved merchant financial rules and source observations are still required. Synthetic amounts and local API checks cannot establish merchant correctness."
+    },
+    {
+      "id": "QA-0388",
+      "acceptance": [
+        "AC1",
+        "AC2",
+        "AC3"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/ecja-api-sandbox-boundaries.test.mjs",
+          "namedCheck": "local API contracts detect real HTTP status schema and latency faults"
+        },
+        {
+          "path": "tests/ecja-api-sandbox-boundaries.test.mjs",
+          "namedCheck": "local gateway refuses a redirect before any request reaches the other origin"
+        },
+        {
+          "path": "tests/qbe-ecja-api-fixture.test.mjs",
+          "namedCheck": "API fixture refuses invalid permission and path before a request"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Approved merchant financial rules and source observations are still required. Synthetic amounts and local API checks cannot establish merchant correctness."
+    },
+    {
+      "id": "QBE-051",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/ecja-local-financial-runner.test.mjs",
+          "namedCheck": "all fixed financial contracts produce scoped Chromium observations"
+        },
+        {
+          "path": "tests/ecja-financial-mutation-boundaries.test.mjs",
+          "namedCheck": "every local financial contract accepts its real HTTP HTML and API bytes"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Approved merchant financial rules and source observations are still required. Synthetic amounts and local API checks cannot establish merchant correctness."
+    },
+    {
+      "id": "RIE-014",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/ecja-local-financial-runner.test.mjs",
+          "namedCheck": "all fixed financial contracts produce scoped Chromium observations"
+        },
+        {
+          "path": "tests/ecja-financial-mutation-boundaries.test.mjs",
+          "namedCheck": "every local financial contract rejects altered amounts independently in HTML and API"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Approved merchant financial rules and source observations are still required. Synthetic amounts and local API checks cannot establish merchant correctness."
+    },
+    {
+      "id": "UEA-019",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/ecja-local-financial-runner.test.mjs",
+          "namedCheck": "all fixed financial contracts produce scoped Chromium observations"
+        },
+        {
+          "path": "tests/ecja-financial-mutation-boundaries.test.mjs",
+          "namedCheck": "every local financial contract accepts its real HTTP HTML and API bytes"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Approved merchant financial rules and source observations are still required. Synthetic amounts and local API checks cannot establish merchant correctness."
+    }
+  ],
+  "environment": "Clean detached checkout. All recorded checks are local synthetic observations.",
+  "remaining": [
+    "Approved merchant financial rules and source observations are still required. Synthetic amounts and local API checks cannot establish merchant correctness.",
+    "Independent native verification of all original acceptance criteria."
+  ],
+  "risk": "high",
+  "rollback": "Revert scoped changes on the implementation branch while retaining the audit trail."
+}

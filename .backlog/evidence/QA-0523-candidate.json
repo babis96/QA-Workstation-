@@ -1,0 +1,586 @@
+{
+  "schema_version": 1,
+  "package_id": "QA-0523",
+  "status": "CANDIDATE_EVIDENCE_READY",
+  "source_commit": "b7d2aa9dcffca72d6853d9e63cb25ee996409238",
+  "engineering_complete": false,
+  "artifacts": [
+    {
+      "path": "lib/qbe-archive-review.cjs",
+      "sha256": "94813523885959c841e8d48a7d238dd1f79301ca4e2c90be9b20d0c952feb4f3"
+    },
+    {
+      "path": "lib/qbe-common-crawl.cjs",
+      "sha256": "598a39b787a5800b18096601307c4a4e0a94f00fe03b60fd1b415d726305f2e3"
+    },
+    {
+      "path": "lib/qbe-directory-import.cjs",
+      "sha256": "d8e7b71bd3fd1b6ba89f66b88c75dba9fc8084485d90e764c67525149d92c475"
+    },
+    {
+      "path": "lib/qbe-discovery-quality.cjs",
+      "sha256": "a1e232ce441c37ad38f56d32deb742f99b2f94f9d6ed3b76de7c85c753d1d12e"
+    },
+    {
+      "path": "lib/qbe-growth-consent.cjs",
+      "sha256": "c9d4c029e49f5984df2ae72bc1ccd33a68460b150b2c7987eea13fe83335f08c"
+    },
+    {
+      "path": "lib/qbe-growth-draft.cjs",
+      "sha256": "b117ff94a18a2c18a7fa474d7d80f62f450e62f1b7a383c7ebde73ab7009c653"
+    },
+    {
+      "path": "lib/qbe-http-archive.cjs",
+      "sha256": "51a0db0cbb226fee77acfdaaa39df5d10263829300c525b2336362c40ff5bf3c"
+    },
+    {
+      "path": "lib/qbe-lead-policy.cjs",
+      "sha256": "dc47348b28f9010392f9b7c58d43e1e34afd2defe1ae0d0942a11b1abe72903e"
+    },
+    {
+      "path": "tests/qbe-archive-persistence.test.cjs",
+      "sha256": "1b3216abcb7f2ed963f20bfd79216f6bf94d7d3e1ea91aa0b7dce4a1e2461bca"
+    },
+    {
+      "path": "tests/qbe-archive-review.test.cjs",
+      "sha256": "d0c8187a5173b2b5eb3a7a367688a6e9628d4936b119bcb6e5ec5e0fffe4989c"
+    },
+    {
+      "path": "tests/qbe-common-crawl.test.cjs",
+      "sha256": "2828e9f3c81686bfa097a1dfaf4c266d907ad803cfdb05b414be41e991e8d80d"
+    },
+    {
+      "path": "tests/qbe-directory-import.test.cjs",
+      "sha256": "f863ddbc9efcfe3eab04f8bbd41cea346e417943fdbd5c3fb1aac68c531856b7"
+    },
+    {
+      "path": "tests/qbe-discovery-quality.test.cjs",
+      "sha256": "0d9cacc9076997bed919ecf883d1015479689ee15a465ab9a62bb4b05c4c19be"
+    },
+    {
+      "path": "tests/qbe-domain-intelligence.test.cjs",
+      "sha256": "3bb12e1aaf46f407de74fc1a1a41d3a96030ce99ebb94ce0f28fe344bf2b419d"
+    },
+    {
+      "path": "tests/qbe-growth-consent.test.mjs",
+      "sha256": "a71713e0b4fcf59dac5d70989e5bf8387cbb860a671c5dc638ecb54a2a5a6b5f"
+    },
+    {
+      "path": "tests/qbe-http-archive.test.cjs",
+      "sha256": "3134b7a9972fdff26ed3eaeb1c5cadf6a764322104c6036383eef241a8ebf4b6"
+    },
+    {
+      "path": "tests/qbe-lead-lifecycle.test.cjs",
+      "sha256": "159177259e428e56929807ff14e9844b7ada63afce62ca4a30d4dc53cda81c85"
+    },
+    {
+      "path": "tests/qbe-lead-policy.test.cjs",
+      "sha256": "830713e901dd3e6b1f86848df72226ba7959ab1a62d7922878417e3482a6e956"
+    },
+    {
+      "path": "tests/qbe-offer-draft.test.cjs",
+      "sha256": "18486a0e3546dc4c2fb73ee1a093c7b54bdaa82a62f93649f147e35928167b09"
+    }
+  ],
+  "verification": [
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/qbe-archive-review.test.cjs tests/qbe-discovery-quality.test.cjs tests/qbe-domain-intelligence.test.cjs tests/qbe-http-archive.test.cjs tests/qbe-common-crawl.test.cjs tests/qbe-directory-import.test.cjs tests/qbe-archive-persistence.test.cjs tests/qbe-lead-policy.test.cjs tests/qbe-lead-lifecycle.test.cjs tests/qbe-growth-consent.test.mjs tests/qbe-offer-draft.test.cjs",
+      "exit_code": 0,
+      "executed": 19,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "archive import survives reopen and deduplicates replay",
+        "offline archive benchmark deduplicates 1000 domains and checks 100 labelled platform samples",
+        "archive redirects merge only observed permanent root destinations and preserve unknown states",
+        "archive review rejects changed data expired policy private URLs and untrusted signatures",
+        "offline archive import preserves provenance without granting live access",
+        "directory import requires review and strips contact data",
+        "1000 synthetic domains, 100 labelled locale cases",
+        "offline domain dedup and platform hints",
+        "growth drafts require independently signed policy and scoped consent",
+        "withdrawal suppresses all channels across reopen and cannot be undone by a new grant",
+        "growth proof rejects tampering wrong source stale events and role substitution",
+        "growth policy denial and trust revocation invalidate prior eligibility",
+        "legacy suppression denies even with valid signed growth evidence",
+        "growth proof history is immutable and shared signing keys are rejected",
+        "growth migration installs the ledger on an existing version 29 database",
+        "offline HTTP Archive adapter denies unverified or paid queries",
+        "manual-only lifecycle cannot escalate to outreach",
+        "review priority never grants outreach",
+        "localized offers reuse immutable quote contract and cannot send or charge"
+      ],
+      "raw_sha256": "26be5fda0ebaa65fd08606cd2c9fd963aa7f19abd90dce9fa13c1bf3548b6615",
+      "log_path": ".backlog/evidence/logs/QA-0523-r1.log",
+      "log_sha256": "d25024fe6dd86e1106748daccce7b391577c95ff8adbd7af6a8b7d36e6429706",
+      "environment": "Clean detached checkout; diagnostic Chromium 158 where used. No independent certification."
+    }
+  ],
+  "coverage": [
+    {
+      "id": "QA-0006",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-archive-review.test.cjs",
+          "namedCheck": "offline archive benchmark deduplicates 1000 domains and checks 100 labelled platform samples"
+        },
+        {
+          "path": "tests/qbe-growth-consent.test.mjs",
+          "namedCheck": "growth drafts require independently signed policy and scoped consent"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. The 1,000 domains and 100 labels are synthetic. Independent manual labelling, source terms, jurisdiction policy and legal review remain required. Archive hints do not authorize live access or outreach."
+    },
+    {
+      "id": "QBE-006",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-archive-persistence.test.cjs",
+          "namedCheck": "archive import survives reopen and deduplicates replay"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. The 1,000 domains and 100 labels are synthetic. Independent manual labelling, source terms, jurisdiction policy and legal review remain required. Archive hints do not authorize live access or outreach."
+    },
+    {
+      "id": "QBE-007",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-common-crawl.test.cjs",
+          "namedCheck": "offline archive import preserves provenance without granting live access"
+        },
+        {
+          "path": "tests/qbe-http-archive.test.cjs",
+          "namedCheck": "offline HTTP Archive adapter denies unverified or paid queries"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. The 1,000 domains and 100 labels are synthetic. Independent manual labelling, source terms, jurisdiction policy and legal review remain required. Archive hints do not authorize live access or outreach."
+    },
+    {
+      "id": "QBE-008",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-directory-import.test.cjs",
+          "namedCheck": "directory import requires review and strips contact data"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. The 1,000 domains and 100 labels are synthetic. Independent manual labelling, source terms, jurisdiction policy and legal review remain required. Archive hints do not authorize live access or outreach."
+    },
+    {
+      "id": "QBE-009",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-archive-review.test.cjs",
+          "namedCheck": "offline archive benchmark deduplicates 1000 domains and checks 100 labelled platform samples"
+        },
+        {
+          "path": "tests/qbe-archive-review.test.cjs",
+          "namedCheck": "archive redirects merge only observed permanent root destinations and preserve unknown states"
+        },
+        {
+          "path": "tests/qbe-domain-intelligence.test.cjs",
+          "namedCheck": "offline domain dedup and platform hints"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. The 1,000 domains and 100 labels are synthetic. Independent manual labelling, source terms, jurisdiction policy and legal review remain required. Archive hints do not authorize live access or outreach."
+    },
+    {
+      "id": "QBE-010",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-archive-review.test.cjs",
+          "namedCheck": "offline archive benchmark deduplicates 1000 domains and checks 100 labelled platform samples"
+        },
+        {
+          "path": "tests/qbe-domain-intelligence.test.cjs",
+          "namedCheck": "offline domain dedup and platform hints"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. The 1,000 domains and 100 labels are synthetic. Independent manual labelling, source terms, jurisdiction policy and legal review remain required. Archive hints do not authorize live access or outreach."
+    },
+    {
+      "id": "QBE-011",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-discovery-quality.test.cjs",
+          "namedCheck": "1000 synthetic domains, 100 labelled locale cases"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. The 1,000 domains and 100 labels are synthetic. Independent manual labelling, source terms, jurisdiction policy and legal review remain required. Archive hints do not authorize live access or outreach."
+    },
+    {
+      "id": "QBE-012",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-archive-review.test.cjs",
+          "namedCheck": "archive redirects merge only observed permanent root destinations and preserve unknown states"
+        },
+        {
+          "path": "tests/qbe-discovery-quality.test.cjs",
+          "namedCheck": "1000 synthetic domains, 100 labelled locale cases"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. The 1,000 domains and 100 labels are synthetic. Independent manual labelling, source terms, jurisdiction policy and legal review remain required. Archive hints do not authorize live access or outreach."
+    },
+    {
+      "id": "QBE-013",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-archive-review.test.cjs",
+          "namedCheck": "offline archive benchmark deduplicates 1000 domains and checks 100 labelled platform samples"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. The 1,000 domains and 100 labels are synthetic. Independent manual labelling, source terms, jurisdiction policy and legal review remain required. Archive hints do not authorize live access or outreach."
+    },
+    {
+      "id": "QBE-014",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-common-crawl.test.cjs",
+          "namedCheck": "offline archive import preserves provenance without granting live access"
+        },
+        {
+          "path": "tests/qbe-http-archive.test.cjs",
+          "namedCheck": "offline HTTP Archive adapter denies unverified or paid queries"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. The 1,000 domains and 100 labels are synthetic. Independent manual labelling, source terms, jurisdiction policy and legal review remain required. Archive hints do not authorize live access or outreach."
+    },
+    {
+      "id": "QBE-015",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. The 1,000 domains and 100 labels are synthetic. Independent manual labelling, source terms, jurisdiction policy and legal review remain required. Archive hints do not authorize live access or outreach."
+    },
+    {
+      "id": "QBE-016",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. The 1,000 domains and 100 labels are synthetic. Independent manual labelling, source terms, jurisdiction policy and legal review remain required. Archive hints do not authorize live access or outreach."
+    },
+    {
+      "id": "QBE-017",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. The 1,000 domains and 100 labels are synthetic. Independent manual labelling, source terms, jurisdiction policy and legal review remain required. Archive hints do not authorize live access or outreach."
+    },
+    {
+      "id": "QBE-018",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. The 1,000 domains and 100 labels are synthetic. Independent manual labelling, source terms, jurisdiction policy and legal review remain required. Archive hints do not authorize live access or outreach."
+    },
+    {
+      "id": "QBE-020",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. The 1,000 domains and 100 labels are synthetic. Independent manual labelling, source terms, jurisdiction policy and legal review remain required. Archive hints do not authorize live access or outreach."
+    },
+    {
+      "id": "QBE-021",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-lead-policy.test.cjs",
+          "namedCheck": "review priority never grants outreach"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. The 1,000 domains and 100 labels are synthetic. Independent manual labelling, source terms, jurisdiction policy and legal review remain required. Archive hints do not authorize live access or outreach."
+    },
+    {
+      "id": "QBE-022",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-growth-consent.test.mjs",
+          "namedCheck": "withdrawal suppresses all channels across reopen and cannot be undone by a new grant"
+        },
+        {
+          "path": "tests/qbe-growth-consent.test.mjs",
+          "namedCheck": "growth policy denial and trust revocation invalidate prior eligibility"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. The 1,000 domains and 100 labels are synthetic. Independent manual labelling, source terms, jurisdiction policy and legal review remain required. Archive hints do not authorize live access or outreach."
+    },
+    {
+      "id": "QBE-023",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-growth-consent.test.mjs",
+          "namedCheck": "growth drafts require independently signed policy and scoped consent"
+        },
+        {
+          "path": "tests/qbe-growth-consent.test.mjs",
+          "namedCheck": "growth proof rejects tampering wrong source stale events and role substitution"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. The 1,000 domains and 100 labels are synthetic. Independent manual labelling, source terms, jurisdiction policy and legal review remain required. Archive hints do not authorize live access or outreach."
+    },
+    {
+      "id": "QBE-024",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-growth-consent.test.mjs",
+          "namedCheck": "withdrawal suppresses all channels across reopen and cannot be undone by a new grant"
+        },
+        {
+          "path": "tests/qbe-growth-consent.test.mjs",
+          "namedCheck": "legacy suppression denies even with valid signed growth evidence"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. The 1,000 domains and 100 labels are synthetic. Independent manual labelling, source terms, jurisdiction policy and legal review remain required. Archive hints do not authorize live access or outreach."
+    },
+    {
+      "id": "QBE-026",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-growth-consent.test.mjs",
+          "namedCheck": "growth drafts require independently signed policy and scoped consent"
+        },
+        {
+          "path": "tests/qbe-growth-consent.test.mjs",
+          "namedCheck": "growth policy denial and trust revocation invalidate prior eligibility"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. The 1,000 domains and 100 labels are synthetic. Independent manual labelling, source terms, jurisdiction policy and legal review remain required. Archive hints do not authorize live access or outreach."
+    },
+    {
+      "id": "QBE-027",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-lead-lifecycle.test.cjs",
+          "namedCheck": "manual-only lifecycle cannot escalate to outreach"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. The 1,000 domains and 100 labels are synthetic. Independent manual labelling, source terms, jurisdiction policy and legal review remain required. Archive hints do not authorize live access or outreach."
+    },
+    {
+      "id": "QBE-028",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-directory-import.test.cjs",
+          "namedCheck": "directory import requires review and strips contact data"
+        },
+        {
+          "path": "tests/qbe-growth-consent.test.mjs",
+          "namedCheck": "growth drafts require independently signed policy and scoped consent"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. The 1,000 domains and 100 labels are synthetic. Independent manual labelling, source terms, jurisdiction policy and legal review remain required. Archive hints do not authorize live access or outreach."
+    },
+    {
+      "id": "QBE-029",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-growth-consent.test.mjs",
+          "namedCheck": "growth policy denial and trust revocation invalidate prior eligibility"
+        },
+        {
+          "path": "tests/qbe-growth-consent.test.mjs",
+          "namedCheck": "growth migration installs the ledger on an existing version 29 database"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. The 1,000 domains and 100 labels are synthetic. Independent manual labelling, source terms, jurisdiction policy and legal review remain required. Archive hints do not authorize live access or outreach."
+    },
+    {
+      "id": "QBE-030",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-archive-persistence.test.cjs",
+          "namedCheck": "archive import survives reopen and deduplicates replay"
+        },
+        {
+          "path": "tests/qbe-lead-lifecycle.test.cjs",
+          "namedCheck": "manual-only lifecycle cannot escalate to outreach"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. The 1,000 domains and 100 labels are synthetic. Independent manual labelling, source terms, jurisdiction policy and legal review remain required. Archive hints do not authorize live access or outreach."
+    },
+    {
+      "id": "QBE-031",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-offer-draft.test.cjs",
+          "namedCheck": "localized offers reuse immutable quote contract and cannot send or charge"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. The 1,000 domains and 100 labels are synthetic. Independent manual labelling, source terms, jurisdiction policy and legal review remain required. Archive hints do not authorize live access or outreach."
+    },
+    {
+      "id": "QBE-032",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-growth-consent.test.mjs",
+          "namedCheck": "growth drafts require independently signed policy and scoped consent"
+        },
+        {
+          "path": "tests/qbe-offer-draft.test.cjs",
+          "namedCheck": "localized offers reuse immutable quote contract and cannot send or charge"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. The 1,000 domains and 100 labels are synthetic. Independent manual labelling, source terms, jurisdiction policy and legal review remain required. Archive hints do not authorize live access or outreach."
+    },
+    {
+      "id": "QBE-033",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-growth-consent.test.mjs",
+          "namedCheck": "growth drafts require independently signed policy and scoped consent"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. The 1,000 domains and 100 labels are synthetic. Independent manual labelling, source terms, jurisdiction policy and legal review remain required. Archive hints do not authorize live access or outreach."
+    },
+    {
+      "id": "QBE-034",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-growth-consent.test.mjs",
+          "namedCheck": "growth drafts require independently signed policy and scoped consent"
+        },
+        {
+          "path": "tests/qbe-growth-consent.test.mjs",
+          "namedCheck": "withdrawal suppresses all channels across reopen and cannot be undone by a new grant"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. The 1,000 domains and 100 labels are synthetic. Independent manual labelling, source terms, jurisdiction policy and legal review remain required. Archive hints do not authorize live access or outreach."
+    }
+  ],
+  "environment": "Clean detached checkout. All recorded checks are local synthetic observations.",
+  "remaining": [
+    "The 1,000 domains and 100 labels are synthetic. Independent manual labelling, source terms, jurisdiction policy and legal review remain required. Archive hints do not authorize live access or outreach.",
+    "Independent native verification of all original acceptance criteria."
+  ],
+  "risk": "high",
+  "rollback": "Revert scoped changes on the implementation branch while retaining the audit trail."
+}

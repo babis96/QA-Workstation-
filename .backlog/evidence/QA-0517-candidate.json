@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "package_id": "QA-0517",
+  "status": "CANDIDATE_EVIDENCE_READY",
+  "source_commit": "baeb0cadc4f8082e9d7d8b6325d7bcb54479218a",
+  "engineering_complete": false,
+  "artifacts": [
+    {
+      "path": "lib/first-client-unit-economics.cjs",
+      "sha256": "0e6872e6b4dfccad7445303dfe301b952aeb47badd7c20feafd42835261fb5ae"
+    },
+    {
+      "path": "lib/qbe-live-progress.cjs",
+      "sha256": "1ef46d35a3c78ca23f1fdc66538ebf0486d4ed49f454287da226bd90ef2b54ad"
+    },
+    {
+      "path": "lib/qbe-work-time.cjs",
+      "sha256": "073f692425c25afbb750c56a4f3fd9b117a466579ace0ba75ce5ce3344980e6a"
+    },
+    {
+      "path": "tests/dashboard-command-privacy.test.mjs",
+      "sha256": "f2465d2b992e327d354ccdda47d015161165ed6a24aa4866bf4351bdadaea60a"
+    },
+    {
+      "path": "tests/dashboard-local-boundary.test.mjs",
+      "sha256": "ba45b208671bfe4aeeae0e44d45d7e768f8bcf2f0a5acfb4de414d5eb325705c"
+    },
+    {
+      "path": "tests/dashboard-private-routes.test.mjs",
+      "sha256": "a052fe0af3083e5a1222cb5122fcabc3699685102d3b2821d2dd64236719b5f5"
+    },
+    {
+      "path": "tests/product-dashboard-gates.test.mjs",
+      "sha256": "88ce761b6880289435c950aff2cfccf94b3308fcdf7cd907f435caf5713dc691"
+    },
+    {
+      "path": "tests/qbe-live-screen.test.cjs",
+      "sha256": "da602daa7e8c5f087ff61931b834199306f444e12b945f7607fe65bb8386f9e1"
+    },
+    {
+      "path": "tests/qbe-work-time.test.cjs",
+      "sha256": "7acc911486b5339fb3bbd294f5e92c00c8c913ea6771c4741e4697dc307ecbf9"
+    }
+  ],
+  "verification": [
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/qbe-live-screen.test.cjs tests/dashboard-private-routes.test.mjs tests/dashboard-command-privacy.test.mjs tests/qbe-work-time.test.cjs tests/dashboard-local-boundary.test.mjs tests/product-dashboard-gates.test.mjs",
+      "exit_code": 0,
+      "executed": 24,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "dashboard streams lifecycle only when output contains split secrets",
+        "dashboard reports failure without exposing command or spawn errors",
+        "clipboard accepts only projected statuses and bounded retest commands",
+        "dashboard routes and clipboard use the reviewed boundaries",
+        "dashboard serves the clipboard boundary as a local JavaScript module",
+        "dashboard rejects nonlocal, cross-origin and unconfirmed actions",
+        "drafts and plans bind tenants, reject private data and preserve manifest hashes",
+        "private paths and contaminated historical records fail closed",
+        "concurrent plan updates serialize and clean interrupted temporary files",
+        "dashboard enforces same-origin requests and saves only unapproved drafts",
+        "private onboarding and handoff routes accept valid scoped drafts only",
+        "the dashboard uses the shared mandatory gate decision and rejects untrusted evidence",
+        "live screen separates failures and skipped steps and clears stale data",
+        "late polling cannot overwrite a newer stop result",
+        "operator pauses exclude idle time and machine time is reported separately",
+        "overlap, stale revisions, wrong actors and wrong scopes fail closed",
+        "interrupted intervals remain incomplete after a clock change",
+        "machine failure is recorded and original error survives",
+        "SQLite persists transitions and prevents event updates or deletes",
+        "schema 28 migrates to 29 without losing existing records",
+        "concurrent processes cannot start overlapping operator sessions",
+        "a killed process leaves an active session that can only be abandoned or closed with a comparable clock",
+        "private CLI records operator transitions and rejects unsafe input",
+        "authorized fixture failures record machine time and rejected requests record nothing"
+      ],
+      "raw_sha256": "874239f3d294485a16bacdb2a76ea9fb557bfce50f293e42b05690f7e2b02a96",
+      "log_path": ".backlog/evidence/logs/QA-0517-r1.log",
+      "log_sha256": "23c94c415166e5b3e8f325a15f8822c1d35a5d30ad36ca6330f963d07310a433",
+      "environment": "Clean detached checkout; diagnostic Chromium 158 where used. No independent certification."
+    }
+  ],
+  "coverage": [
+    {
+      "id": "ECJA-018",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-work-time.test.cjs",
+          "namedCheck": "operator pauses exclude idle time and machine time is reported separately"
+        },
+        {
+          "path": "tests/qbe-work-time.test.cjs",
+          "namedCheck": "machine failure is recorded and original error survives"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. The complete clean-build mandatory gates and 20-order dress rehearsal require independent verification. Operator time is measured only when a real operator records it."
+    },
+    {
+      "id": "FIX-007-29",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-live-screen.test.cjs",
+          "namedCheck": "live screen separates failures and skipped steps and clears stale data"
+        },
+        {
+          "path": "tests/qbe-live-screen.test.cjs",
+          "namedCheck": "late polling cannot overwrite a newer stop result"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. The complete clean-build mandatory gates and 20-order dress rehearsal require independent verification. Operator time is measured only when a real operator records it."
+    },
+    {
+      "id": "FIX-008-01",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. The complete clean-build mandatory gates and 20-order dress rehearsal require independent verification. Operator time is measured only when a real operator records it."
+    },
+    {
+      "id": "FIX-008-02",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. The complete clean-build mandatory gates and 20-order dress rehearsal require independent verification. Operator time is measured only when a real operator records it."
+    },
+    {
+      "id": "QA-0364",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-live-screen.test.cjs",
+          "namedCheck": "live screen separates failures and skipped steps and clears stale data"
+        },
+        {
+          "path": "tests/qbe-work-time.test.cjs",
+          "namedCheck": "machine failure is recorded and original error survives"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. The complete clean-build mandatory gates and 20-order dress rehearsal require independent verification. Operator time is measured only when a real operator records it."
+    },
+    {
+      "id": "QA-0369",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/dashboard-command-privacy.test.mjs",
+          "namedCheck": "clipboard accepts only projected statuses and bounded retest commands"
+        },
+        {
+          "path": "tests/dashboard-command-privacy.test.mjs",
+          "namedCheck": "dashboard routes and clipboard use the reviewed boundaries"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. The complete clean-build mandatory gates and 20-order dress rehearsal require independent verification. Operator time is measured only when a real operator records it."
+    },
+    {
+      "id": "QA-0373",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/dashboard-command-privacy.test.mjs",
+          "namedCheck": "dashboard streams lifecycle only when output contains split secrets"
+        },
+        {
+          "path": "tests/dashboard-local-boundary.test.mjs",
+          "namedCheck": "dashboard rejects nonlocal, cross-origin and unconfirmed actions"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. The complete clean-build mandatory gates and 20-order dress rehearsal require independent verification. Operator time is measured only when a real operator records it."
+    },
+    {
+      "id": "QA-0375",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/dashboard-command-privacy.test.mjs",
+          "namedCheck": "dashboard reports failure without exposing command or spawn errors"
+        },
+        {
+          "path": "tests/qbe-live-screen.test.cjs",
+          "namedCheck": "live screen separates failures and skipped steps and clears stale data"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. The complete clean-build mandatory gates and 20-order dress rehearsal require independent verification. Operator time is measured only when a real operator records it."
+    },
+    {
+      "id": "QBE-066",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-work-time.test.cjs",
+          "namedCheck": "operator pauses exclude idle time and machine time is reported separately"
+        },
+        {
+          "path": "tests/qbe-work-time.test.cjs",
+          "namedCheck": "authorized fixture failures record machine time and rejected requests record nothing"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. The complete clean-build mandatory gates and 20-order dress rehearsal require independent verification. Operator time is measured only when a real operator records it."
+    },
+    {
+      "id": "UEA-038",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-work-time.test.cjs",
+          "namedCheck": "operator pauses exclude idle time and machine time is reported separately"
+        },
+        {
+          "path": "tests/qbe-work-time.test.cjs",
+          "namedCheck": "overlap, stale revisions, wrong actors and wrong scopes fail closed"
+        },
+        {
+          "path": "tests/qbe-work-time.test.cjs",
+          "namedCheck": "concurrent processes cannot start overlapping operator sessions"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. The complete clean-build mandatory gates and 20-order dress rehearsal require independent verification. Operator time is measured only when a real operator records it."
+    }
+  ],
+  "environment": "Clean detached checkout. All recorded checks are local synthetic observations.",
+  "remaining": [
+    "The complete clean-build mandatory gates and 20-order dress rehearsal require independent verification. Operator time is measured only when a real operator records it.",
+    "Independent native verification of all original acceptance criteria."
+  ],
+  "risk": "high",
+  "rollback": "Revert scoped changes on the implementation branch while retaining the audit trail."
+}

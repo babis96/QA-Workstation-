@@ -1,0 +1,338 @@
+{
+  "schema_version": 1,
+  "package_id": "QA-0514",
+  "status": "CANDIDATE_EVIDENCE_READY",
+  "source_commit": "baeb0cadc4f8082e9d7d8b6325d7bcb54479218a",
+  "engineering_complete": false,
+  "artifacts": [
+    {
+      "path": "dashboard/monetary-value.mjs",
+      "sha256": "d7e856c213ec4065df4091c68f341708fc0badc4e1f4165e9ba79baff2717c35"
+    },
+    {
+      "path": "dashboard/premium-report.mjs",
+      "sha256": "4210fe9a67ea5a6a6c3f71f978d7ef6650f67f7bcece7fbe030b827c9ddadfce"
+    },
+    {
+      "path": "lib/phase-eh-visual.mjs",
+      "sha256": "81cb81c78a3993c9f4d8ee43c04b36f710c7a7c1ffeb0b43fd008bf76f724a75"
+    },
+    {
+      "path": "tests/client-report-premium-render.test.mjs",
+      "sha256": "d26320747fc1b1e405396220a45105db1d2934fe53b3157b87b082c4529af6e2"
+    },
+    {
+      "path": "tests/premium-design-lock.test.mjs",
+      "sha256": "031b33bd680701b4c0b76e2d4e304d6950846c9840ac199532805f799b19aeb9"
+    },
+    {
+      "path": "tests/premium-editorial-layout.test.mjs",
+      "sha256": "bb3f3da486d31f6897bbfe43d6b09e987bb85e47d75eae423065244a7975aff7"
+    },
+    {
+      "path": "tests/premium-financial-report.test.mjs",
+      "sha256": "35442d9ccfbc71f458f1f3190e350e0ff55792d06b72d5374f74d80e5a701ec4"
+    },
+    {
+      "path": "tests/premium-localization-projection.test.mjs",
+      "sha256": "eea10f9134da6b3f9f5074555234a8160576b4ebb05b3ad63bce5d7f8d1fdd41"
+    },
+    {
+      "path": "tests/premium-v4-physical.test.mjs",
+      "sha256": "51d3d25d9aaac08b3e77e01a72587add5747017e3730d2ec95b8de68f95b6c4c"
+    }
+  ],
+  "verification": [
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/premium-design-lock.test.mjs tests/premium-editorial-layout.test.mjs tests/client-report-premium-render.test.mjs tests/premium-financial-report.test.mjs tests/premium-v4-physical.test.mjs tests/premium-localization-projection.test.mjs",
+      "exit_code": 0,
+      "executed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "localized primary reports render and pass the existing PDF privacy gate",
+        "approved Canva V4 design lock is pinned and detects tampering",
+        "Canva V4 layout, evidence policy and bilingual print remain safe",
+        "minor units use observed currency precision without guessing missing currency",
+        "fixture observations retain separate expected and observed monetary contexts",
+        "bilingual printed reports preserve monetary units and the matching evidence image",
+        "bilingual report variants retain evidence and monetary states in physical PDFs",
+        "localized premium rendering does not expose untranslated originals in the cover or mutate evidence",
+        "physical Canva V4 PDFs have embedded fonts, page numbers and safe text bounds"
+      ],
+      "raw_sha256": "235ce5ae8431322303640959be32402a79f759a3a05972e45663c420551171cc",
+      "log_path": ".backlog/evidence/logs/QA-0514-r1.log",
+      "log_sha256": "3d4f0215bc54670a78b0f3ad1202f11d3a587fb2c652f4b52157e883f4d9cb6d",
+      "environment": "Clean detached checkout; diagnostic Chromium 158 where used. No independent certification."
+    }
+  ],
+  "coverage": [
+    {
+      "id": "ECJA-015",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/client-report-premium-render.test.mjs",
+          "namedCheck": "localized primary reports render and pass the existing PDF privacy gate"
+        },
+        {
+          "path": "tests/premium-financial-report.test.mjs",
+          "namedCheck": "bilingual report variants retain evidence and monetary states in physical PDFs"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. The locked V4 synthetic renders were tested locally. Full independent visual and real-client privacy review remain required."
+    },
+    {
+      "id": "FIX-006-05",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/premium-financial-report.test.mjs",
+          "namedCheck": "bilingual printed reports preserve monetary units and the matching evidence image"
+        },
+        {
+          "path": "tests/premium-financial-report.test.mjs",
+          "namedCheck": "bilingual report variants retain evidence and monetary states in physical PDFs"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. The locked V4 synthetic renders were tested locally. Full independent visual and real-client privacy review remain required."
+    },
+    {
+      "id": "FIX-006-07",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/premium-editorial-layout.test.mjs",
+          "namedCheck": "Canva V4 layout, evidence policy and bilingual print remain safe"
+        },
+        {
+          "path": "tests/premium-financial-report.test.mjs",
+          "namedCheck": "bilingual report variants retain evidence and monetary states in physical PDFs"
+        },
+        {
+          "path": "tests/premium-localization-projection.test.mjs",
+          "namedCheck": "localized premium rendering does not expose untranslated originals in the cover or mutate evidence"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. The locked V4 synthetic renders were tested locally. Full independent visual and real-client privacy review remain required."
+    },
+    {
+      "id": "FIX-007-07",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/premium-v4-physical.test.mjs",
+          "namedCheck": "physical Canva V4 PDFs have embedded fonts, page numbers and safe text bounds"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. The locked V4 synthetic renders were tested locally. Full independent visual and real-client privacy review remain required."
+    },
+    {
+      "id": "FIX-007-30",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/premium-financial-report.test.mjs",
+          "namedCheck": "bilingual printed reports preserve monetary units and the matching evidence image"
+        },
+        {
+          "path": "tests/premium-financial-report.test.mjs",
+          "namedCheck": "bilingual report variants retain evidence and monetary states in physical PDFs"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. The locked V4 synthetic renders were tested locally. Full independent visual and real-client privacy review remain required."
+    },
+    {
+      "id": "QA-0013",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/premium-design-lock.test.mjs",
+          "namedCheck": "approved Canva V4 design lock is pinned and detects tampering"
+        },
+        {
+          "path": "tests/premium-v4-physical.test.mjs",
+          "namedCheck": "physical Canva V4 PDFs have embedded fonts, page numbers and safe text bounds"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. The locked V4 synthetic renders were tested locally. Full independent visual and real-client privacy review remain required."
+    },
+    {
+      "id": "QBE-055",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/client-report-premium-render.test.mjs",
+          "namedCheck": "localized primary reports render and pass the existing PDF privacy gate"
+        },
+        {
+          "path": "tests/premium-v4-physical.test.mjs",
+          "namedCheck": "physical Canva V4 PDFs have embedded fonts, page numbers and safe text bounds"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. The locked V4 synthetic renders were tested locally. Full independent visual and real-client privacy review remain required."
+    },
+    {
+      "id": "RIE-015",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. The locked V4 synthetic renders were tested locally. Full independent visual and real-client privacy review remain required."
+    },
+    {
+      "id": "RIE-021",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/premium-design-lock.test.mjs",
+          "namedCheck": "approved Canva V4 design lock is pinned and detects tampering"
+        },
+        {
+          "path": "tests/premium-editorial-layout.test.mjs",
+          "namedCheck": "Canva V4 layout, evidence policy and bilingual print remain safe"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. The locked V4 synthetic renders were tested locally. Full independent visual and real-client privacy review remain required."
+    },
+    {
+      "id": "RIE-022",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/premium-financial-report.test.mjs",
+          "namedCheck": "bilingual printed reports preserve monetary units and the matching evidence image"
+        },
+        {
+          "path": "tests/premium-financial-report.test.mjs",
+          "namedCheck": "bilingual report variants retain evidence and monetary states in physical PDFs"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. The locked V4 synthetic renders were tested locally. Full independent visual and real-client privacy review remain required."
+    },
+    {
+      "id": "RIE-023",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/premium-localization-projection.test.mjs",
+          "namedCheck": "localized premium rendering does not expose untranslated originals in the cover or mutate evidence"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. The locked V4 synthetic renders were tested locally. Full independent visual and real-client privacy review remain required."
+    },
+    {
+      "id": "RIE-024",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/premium-localization-projection.test.mjs",
+          "namedCheck": "localized premium rendering does not expose untranslated originals in the cover or mutate evidence"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. The locked V4 synthetic renders were tested locally. Full independent visual and real-client privacy review remain required."
+    },
+    {
+      "id": "RIE-025",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/client-report-premium-render.test.mjs",
+          "namedCheck": "localized primary reports render and pass the existing PDF privacy gate"
+        },
+        {
+          "path": "tests/premium-editorial-layout.test.mjs",
+          "namedCheck": "Canva V4 layout, evidence policy and bilingual print remain safe"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. The locked V4 synthetic renders were tested locally. Full independent visual and real-client privacy review remain required."
+    },
+    {
+      "id": "RIE-026",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/premium-v4-physical.test.mjs",
+          "namedCheck": "physical Canva V4 PDFs have embedded fonts, page numbers and safe text bounds"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. The locked V4 synthetic renders were tested locally. Full independent visual and real-client privacy review remain required."
+    },
+    {
+      "id": "RIE-027",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/premium-financial-report.test.mjs",
+          "namedCheck": "bilingual printed reports preserve monetary units and the matching evidence image"
+        },
+        {
+          "path": "tests/premium-v4-physical.test.mjs",
+          "namedCheck": "physical Canva V4 PDFs have embedded fonts, page numbers and safe text bounds"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. The locked V4 synthetic renders were tested locally. Full independent visual and real-client privacy review remain required."
+    }
+  ],
+  "environment": "Clean detached checkout. All recorded checks are local synthetic observations.",
+  "remaining": [
+    "The locked V4 synthetic renders were tested locally. Full independent visual and real-client privacy review remain required.",
+    "Independent native verification of all original acceptance criteria."
+  ],
+  "risk": "high",
+  "rollback": "Revert scoped changes on the implementation branch while retaining the audit trail."
+}

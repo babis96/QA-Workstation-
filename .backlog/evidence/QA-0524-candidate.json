@@ -1,0 +1,467 @@
+{
+  "schema_version": 1,
+  "package_id": "QA-0524",
+  "status": "CANDIDATE_EVIDENCE_READY",
+  "source_commit": "b7d2aa9dcffca72d6853d9e63cb25ee996409238",
+  "engineering_complete": false,
+  "artifacts": [
+    {
+      "path": "lib/competitive-selectors.mjs",
+      "sha256": "75d677e9ef2b9407c77a66931e44202e3f7bda208c403d1685013828c4ee4ece"
+    },
+    {
+      "path": "lib/qbe-adapter-qualification.mjs",
+      "sha256": "f2b9e58118dd86af1145d853dff5a7ad6843537a1812b5f6692db0fdf109a874"
+    },
+    {
+      "path": "lib/qbe-adapter-registry.cjs",
+      "sha256": "faa4c1a8f46276751b94d7ff617e522df746259be182d44418cb2c9be57457a8"
+    },
+    {
+      "path": "lib/qbe-adapter-sdk.cjs",
+      "sha256": "537e39d8ac908fc60c6236a9e38e0c51dcd20e52b5dc8455eb72a4bf6b533664"
+    },
+    {
+      "path": "lib/qbe-improvement.cjs",
+      "sha256": "906c9e60f8fb72076b8421af7f96f74627ad2a565b69334985e4382c5a2ebc5f"
+    },
+    {
+      "path": "lib/qbe-recurring-guard.cjs",
+      "sha256": "000a60c2f67cddbd4619d9fdad6d778ff7d9a0ab22b5efae403a5dc74de09dd9"
+    },
+    {
+      "path": "lib/qbe-recurring.cjs",
+      "sha256": "5d585ef28c6cdeffd4929917b7709900d6e70691b557aefa50ac5e9374c36950"
+    },
+    {
+      "path": "lib/qbe-selector-verification.mjs",
+      "sha256": "026206c1bfad48a8ad799f28ce0de0a7572be18e2081d9966812d169b900ec89"
+    },
+    {
+      "path": "tests/qbe-adapter-private-files.test.cjs",
+      "sha256": "0e6d13624ff72b206adfc74fa0b8287b72713e528ca907105267319fd6f69c4c"
+    },
+    {
+      "path": "tests/qbe-adapter-sdk.test.mjs",
+      "sha256": "00ae5c06e4b025e1e3c27a8056a8dbf8dceac29e82a1b5cefae8fe2314fb9036"
+    },
+    {
+      "path": "tests/qbe-growth-consent.test.mjs",
+      "sha256": "a71713e0b4fcf59dac5d70989e5bf8387cbb860a671c5dc638ecb54a2a5a6b5f"
+    },
+    {
+      "path": "tests/qbe-recurring-consent.test.mjs",
+      "sha256": "fe917c74c4dd93fdce052350730143b189b5fb5f8a81355addd4777c39688677"
+    },
+    {
+      "path": "tests/qbe-recurring-guard.test.mjs",
+      "sha256": "0e2352e8a8d719125bd262e7d7fa89c48b5f2186a0c7fe510ce06a05d0519ddd"
+    },
+    {
+      "path": "tests/qbe-recurring-improvements.test.mjs",
+      "sha256": "86eb021258b8f84c4c9c09cc6776d466738cdbefe6a861b15f89ebcb55515d42"
+    },
+    {
+      "path": "tests/qbe-recurring.test.cjs",
+      "sha256": "d0bc60bc9fd99cba615fa636a42b3da659812b0b5e966521f94a056e8b924e44"
+    },
+    {
+      "path": "tests/selector-healing-browser.test.mjs",
+      "sha256": "30ff7b1a8afe8231ebd5e5d04aa1dbc43fbd7335d67140f65f94cb25a7acb8f4"
+    },
+    {
+      "path": "tests/selector-healing.test.mjs",
+      "sha256": "86ae5cb0a37a7d4f2840a36b2419c9fd9bbe72279754cd7532d7fe367975556e"
+    }
+  ],
+  "verification": [
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/qbe-adapter-sdk.test.mjs tests/qbe-adapter-private-files.test.cjs tests/selector-healing.test.mjs tests/selector-healing-browser.test.mjs tests/qbe-recurring-consent.test.mjs tests/qbe-recurring-guard.test.mjs tests/qbe-recurring.test.cjs tests/qbe-recurring-improvements.test.mjs tests/qbe-growth-consent.test.mjs",
+      "exit_code": 0,
+      "executed": 38,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "adapter registry rejects public directories and linked or public databases",
+        "adapter activation rejects public or linked benchmark files and preserves the active version",
+        "adapter activation rejects ambiguous reviewer identities and noncanonical signatures",
+        "adapter SDK stages immutable read-only selectors without activation",
+        "owned adapter qualification measures 100 read-only samples and blocks ambiguous controls",
+        "wrong adapter selectors fail qualification without being promoted",
+        "growth drafts require independently signed policy and scoped consent",
+        "withdrawal suppresses all channels across reopen and cannot be undone by a new grant",
+        "growth proof rejects tampering wrong source stale events and role substitution",
+        "growth policy denial and trust revocation invalidate prior eligibility",
+        "legacy suppression denies even with valid signed growth evidence",
+        "growth proof history is immutable and shared signing keys are rejected",
+        "growth migration installs the ledger on an existing version 29 database",
+        "QBE-060 subscription terms and scope require a trusted signed decision",
+        "QBE-061 scheduled consent expires and rejects changed or external targets",
+        "QBE-061 private consent loading rejects unsafe files",
+        "QBE-060 schedule creation and cancellation use the real local store",
+        "QBE-061 scheduler and executor refuse a due job without consent",
+        "QBE-061 distinct renewal occurrences use distinct durable claim identities",
+        "recurring cancellation interrupts a claimed run across connections",
+        "payment suspension stops work and cannot advance the schedule",
+        "consent replacement and expiry fail closed during execution",
+        "global stop generation cannot revive a recurring run",
+        "completion cannot record a pass after a concurrent cancellation or stop",
+        "QBE-067 repeated manual exceptions produce a review-only backlog",
+        "QBE-067 repeated decisions in one draft do not count as recurrence",
+        "QBE-067 proposals exclude notes and isolate tenant and order",
+        "QBE-067 foreign or malformed decisions cannot create proposals",
+        "QBE-067 command reads the private records without deploying changes",
+        "recurring claims persist and fail closed",
+        "retention respects legal hold and exact expiry",
+        "real DOM inspection rejects overlays, decoys and ambiguous selectors",
+        "guarded fresh browser validates a reviewed read without executing actions",
+        "UEA-012 checks uniqueness visibility enablement hit testing and context",
+        "UEA-026 distinguishes locator drift from functional and uncertain failures",
+        "UEA-027 ranks only exact contextual action matches and rejects destructive decoys",
+        "UEA-028 validation requires a fresh read-only context and rejects uncertain writes",
+        "UEA-029 promotion requires scoped signed approval and preserves the original failure"
+      ],
+      "raw_sha256": "ac130093df927524ba739deb04b5fefd05df793db5e4103b72eec4707b15c77c",
+      "log_path": ".backlog/evidence/logs/QA-0524-r1.log",
+      "log_sha256": "b1bf90773d5724c4f15834d832a37bf5a3355a10f5b346651e1bf6f7a25d8c47",
+      "environment": "Clean detached checkout; diagnostic Chromium 158 where used. No independent certification."
+    }
+  ],
+  "coverage": [
+    {
+      "id": "QA-0378",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/selector-healing.test.mjs",
+          "namedCheck": "UEA-026 distinguishes locator drift from functional and uncertain failures"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Synthetic selector, consent and scheduler tests do not establish production subscriptions or new platform qualification. Independent promotion, alerts and remaining original acceptance require review."
+    },
+    {
+      "id": "QA-0379",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/selector-healing.test.mjs",
+          "namedCheck": "UEA-027 ranks only exact contextual action matches and rejects destructive decoys"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Synthetic selector, consent and scheduler tests do not establish production subscriptions or new platform qualification. Independent promotion, alerts and remaining original acceptance require review."
+    },
+    {
+      "id": "QA-0380",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/selector-healing-browser.test.mjs",
+          "namedCheck": "guarded fresh browser validates a reviewed read without executing actions"
+        },
+        {
+          "path": "tests/selector-healing.test.mjs",
+          "namedCheck": "UEA-028 validation requires a fresh read-only context and rejects uncertain writes"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Synthetic selector, consent and scheduler tests do not establish production subscriptions or new platform qualification. Independent promotion, alerts and remaining original acceptance require review."
+    },
+    {
+      "id": "QA-0381",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/selector-healing.test.mjs",
+          "namedCheck": "UEA-029 promotion requires scoped signed approval and preserves the original failure"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Synthetic selector, consent and scheduler tests do not establish production subscriptions or new platform qualification. Independent promotion, alerts and remaining original acceptance require review."
+    },
+    {
+      "id": "QA-0382",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-recurring-improvements.test.mjs",
+          "namedCheck": "QBE-067 repeated manual exceptions produce a review-only backlog"
+        },
+        {
+          "path": "tests/qbe-recurring-improvements.test.mjs",
+          "namedCheck": "QBE-067 proposals exclude notes and isolate tenant and order"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Synthetic selector, consent and scheduler tests do not establish production subscriptions or new platform qualification. Independent promotion, alerts and remaining original acceptance require review."
+    },
+    {
+      "id": "QA-0383",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-recurring-consent.test.mjs",
+          "namedCheck": "QBE-060 subscription terms and scope require a trusted signed decision"
+        },
+        {
+          "path": "tests/qbe-recurring-consent.test.mjs",
+          "namedCheck": "QBE-061 private consent loading rejects unsafe files"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Synthetic selector, consent and scheduler tests do not establish production subscriptions or new platform qualification. Independent promotion, alerts and remaining original acceptance require review."
+    },
+    {
+      "id": "QA-0384",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-recurring-consent.test.mjs",
+          "namedCheck": "QBE-061 scheduled consent expires and rejects changed or external targets"
+        },
+        {
+          "path": "tests/qbe-recurring-consent.test.mjs",
+          "namedCheck": "QBE-061 scheduler and executor refuse a due job without consent"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Synthetic selector, consent and scheduler tests do not establish production subscriptions or new platform qualification. Independent promotion, alerts and remaining original acceptance require review."
+    },
+    {
+      "id": "QBE-060",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-recurring-consent.test.mjs",
+          "namedCheck": "QBE-060 subscription terms and scope require a trusted signed decision"
+        },
+        {
+          "path": "tests/qbe-recurring-consent.test.mjs",
+          "namedCheck": "QBE-060 schedule creation and cancellation use the real local store"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Synthetic selector, consent and scheduler tests do not establish production subscriptions or new platform qualification. Independent promotion, alerts and remaining original acceptance require review."
+    },
+    {
+      "id": "QBE-061",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-recurring-consent.test.mjs",
+          "namedCheck": "QBE-061 scheduled consent expires and rejects changed or external targets"
+        },
+        {
+          "path": "tests/qbe-recurring-consent.test.mjs",
+          "namedCheck": "QBE-061 scheduler and executor refuse a due job without consent"
+        },
+        {
+          "path": "tests/qbe-recurring-consent.test.mjs",
+          "namedCheck": "QBE-061 distinct renewal occurrences use distinct durable claim identities"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Synthetic selector, consent and scheduler tests do not establish production subscriptions or new platform qualification. Independent promotion, alerts and remaining original acceptance require review."
+    },
+    {
+      "id": "QBE-062",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Synthetic selector, consent and scheduler tests do not establish production subscriptions or new platform qualification. Independent promotion, alerts and remaining original acceptance require review."
+    },
+    {
+      "id": "QBE-063",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Synthetic selector, consent and scheduler tests do not establish production subscriptions or new platform qualification. Independent promotion, alerts and remaining original acceptance require review."
+    },
+    {
+      "id": "QBE-064",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-recurring-guard.test.mjs",
+          "namedCheck": "recurring cancellation interrupts a claimed run across connections"
+        },
+        {
+          "path": "tests/qbe-recurring-guard.test.mjs",
+          "namedCheck": "payment suspension stops work and cannot advance the schedule"
+        },
+        {
+          "path": "tests/qbe-recurring-guard.test.mjs",
+          "namedCheck": "completion cannot record a pass after a concurrent cancellation or stop"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Synthetic selector, consent and scheduler tests do not establish production subscriptions or new platform qualification. Independent promotion, alerts and remaining original acceptance require review."
+    },
+    {
+      "id": "QBE-065",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-growth-consent.test.mjs",
+          "namedCheck": "growth drafts require independently signed policy and scoped consent"
+        },
+        {
+          "path": "tests/qbe-growth-consent.test.mjs",
+          "namedCheck": "withdrawal suppresses all channels across reopen and cannot be undone by a new grant"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Synthetic selector, consent and scheduler tests do not establish production subscriptions or new platform qualification. Independent promotion, alerts and remaining original acceptance require review."
+    },
+    {
+      "id": "QBE-067",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-recurring-improvements.test.mjs",
+          "namedCheck": "QBE-067 repeated manual exceptions produce a review-only backlog"
+        },
+        {
+          "path": "tests/qbe-recurring-improvements.test.mjs",
+          "namedCheck": "QBE-067 repeated decisions in one draft do not count as recurrence"
+        },
+        {
+          "path": "tests/qbe-recurring-improvements.test.mjs",
+          "namedCheck": "QBE-067 proposals exclude notes and isolate tenant and order"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Synthetic selector, consent and scheduler tests do not establish production subscriptions or new platform qualification. Independent promotion, alerts and remaining original acceptance require review."
+    },
+    {
+      "id": "UEA-026",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/selector-healing.test.mjs",
+          "namedCheck": "UEA-026 distinguishes locator drift from functional and uncertain failures"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Synthetic selector, consent and scheduler tests do not establish production subscriptions or new platform qualification. Independent promotion, alerts and remaining original acceptance require review."
+    },
+    {
+      "id": "UEA-027",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/selector-healing.test.mjs",
+          "namedCheck": "UEA-027 ranks only exact contextual action matches and rejects destructive decoys"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Synthetic selector, consent and scheduler tests do not establish production subscriptions or new platform qualification. Independent promotion, alerts and remaining original acceptance require review."
+    },
+    {
+      "id": "UEA-028",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/selector-healing-browser.test.mjs",
+          "namedCheck": "guarded fresh browser validates a reviewed read without executing actions"
+        },
+        {
+          "path": "tests/selector-healing.test.mjs",
+          "namedCheck": "UEA-028 validation requires a fresh read-only context and rejects uncertain writes"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Synthetic selector, consent and scheduler tests do not establish production subscriptions or new platform qualification. Independent promotion, alerts and remaining original acceptance require review."
+    },
+    {
+      "id": "UEA-029",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/selector-healing.test.mjs",
+          "namedCheck": "UEA-029 promotion requires scoped signed approval and preserves the original failure"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Synthetic selector, consent and scheduler tests do not establish production subscriptions or new platform qualification. Independent promotion, alerts and remaining original acceptance require review."
+    },
+    {
+      "id": "UEA-033",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-adapter-private-files.test.cjs",
+          "namedCheck": "adapter registry rejects public directories and linked or public databases"
+        },
+        {
+          "path": "tests/qbe-adapter-sdk.test.mjs",
+          "namedCheck": "adapter SDK stages immutable read-only selectors without activation"
+        },
+        {
+          "path": "tests/qbe-adapter-sdk.test.mjs",
+          "namedCheck": "owned adapter qualification measures 100 read-only samples and blocks ambiguous controls"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Synthetic selector, consent and scheduler tests do not establish production subscriptions or new platform qualification. Independent promotion, alerts and remaining original acceptance require review."
+    }
+  ],
+  "environment": "Clean detached checkout. All recorded checks are local synthetic observations.",
+  "remaining": [
+    "Synthetic selector, consent and scheduler tests do not establish production subscriptions or new platform qualification. Independent promotion, alerts and remaining original acceptance require review.",
+    "Independent native verification of all original acceptance criteria."
+  ],
+  "risk": "high",
+  "rollback": "Revert scoped changes on the implementation branch while retaining the audit trail."
+}

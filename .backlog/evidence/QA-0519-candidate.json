@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "package_id": "QA-0519",
+  "status": "CANDIDATE_EVIDENCE_READY",
+  "source_commit": "baeb0cadc4f8082e9d7d8b6325d7bcb54479218a",
+  "engineering_complete": false,
+  "artifacts": [
+    {
+      "path": "lib/first-client-rehearsal.mjs",
+      "sha256": "4bb544e8a96facf3a6f23ba227fe0710653123de3dc292b5ea551ad221f60e9f"
+    },
+    {
+      "path": "lib/first-client-unit-economics.cjs",
+      "sha256": "0e6872e6b4dfccad7445303dfe301b952aeb47badd7c20feafd42835261fb5ae"
+    },
+    {
+      "path": "lib/first_client_readiness.py",
+      "sha256": "8d83d585774afde43da1e758473b5dbc5667be27cb4ea980efa8e0c1a97f0653"
+    },
+    {
+      "path": "scripts/first-client-readiness.py",
+      "sha256": "361f70a08df9c4674dd8d6c0374d11c72f5398240ea5b5236b742fbe31a9c1d5"
+    },
+    {
+      "path": "scripts/first-client-rehearsal.mjs",
+      "sha256": "e63138570d54e036c592c70cdeaccee70bf3792ccddffb58d3a66b4efb9ee0c1"
+    },
+    {
+      "path": "tests/first-client-preflight.test.mjs",
+      "sha256": "cf9ae60fb2d04f2d5b2c9824ac465051c07d51105b686c0bad029affee0ad48f"
+    },
+    {
+      "path": "tests/first-client-rehearsal.test.mjs",
+      "sha256": "3d20ad896b23e6dfbc2822e788e6461633a3c575f69c36ac2cc99e0748b376b2"
+    },
+    {
+      "path": "tests/first-client-unit-economics.test.cjs",
+      "sha256": "e70d829e8c1a38d40f41662b3b24b20673affbc15a55c171d15cc50a028f96ff"
+    },
+    {
+      "path": "tests/qbe-work-time.test.cjs",
+      "sha256": "7acc911486b5339fb3bbd294f5e92c00c8c913ea6771c4741e4697dc307ecbf9"
+    },
+    {
+      "path": "tests/runtime-preflight.test.mjs",
+      "sha256": "81ad01fd1326dab30dc557fccf68d5244ecd13e7bc69da9f4c0fc47e3435d0fb"
+    }
+  ],
+  "verification": [
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/first-client-preflight.test.mjs tests/first-client-rehearsal.test.mjs tests/first-client-unit-economics.test.cjs tests/qbe-work-time.test.cjs tests/runtime-preflight.test.mjs",
+      "exit_code": 0,
+      "executed": 21,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "readiness and HEAD preflight deny missing or foreign scope without contact",
+        "local rehearsal checkpoints reject modification, wrong source and reordered stages",
+        "rehearsal refuses a dirty checkout before running any suite",
+        "rehearsal rejects relative or worktree output paths",
+        "scenario economics use integer costs and never verify real revenue",
+        "incomplete time and invalid inputs never produce a profit estimate",
+        "loss scenarios and fractional costs round conservatively",
+        "operator pauses exclude idle time and machine time is reported separately",
+        "overlap, stale revisions, wrong actors and wrong scopes fail closed",
+        "interrupted intervals remain incomplete after a clock change",
+        "machine failure is recorded and original error survives",
+        "SQLite persists transitions and prevents event updates or deletes",
+        "schema 28 migrates to 29 without losing existing records",
+        "concurrent processes cannot start overlapping operator sessions",
+        "a killed process leaves an active session that can only be abandoned or closed with a comparable clock",
+        "private CLI records operator transitions and rejects unsafe input",
+        "authorized fixture failures record machine time and rejected requests record nothing",
+        "a clean shell resolves the newest existing Node 24 twice without installation",
+        "a persistent Node can run in a clean shell and a missing installation fails closed",
+        "runtime audit records lockfile tools and browser presence without claiming launches",
+        "runtime audit blocks mismatched versions missing tools browsers and fonts"
+      ],
+      "raw_sha256": "d4305327a44a2c9735715e921b199e010e3575dd17bbb495943467e16757fa94",
+      "log_path": ".backlog/evidence/logs/QA-0519-r1.log",
+      "log_sha256": "54baa73ed4c6774426b0cdfdd318e8b5c50f7df3b03ee721ef490da7f45139c7",
+      "environment": "Clean detached checkout; diagnostic Chromium 158 where used. No independent certification."
+    }
+  ],
+  "coverage": [
+    {
+      "id": "APQA-025",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/first-client-preflight.test.mjs",
+          "namedCheck": "readiness and HEAD preflight deny missing or foreign scope without contact"
+        },
+        {
+          "path": "tests/first-client-rehearsal.test.mjs",
+          "namedCheck": "local rehearsal checkpoints reject modification, wrong source and reordered stages"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. A clean complete mandatory rehearsal, verified external prerequisites and owner approval remain required. No real pilot or release is authorized."
+    },
+    {
+      "id": "ECJA-021",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. A clean complete mandatory rehearsal, verified external prerequisites and owner approval remain required. No real pilot or release is authorized."
+    },
+    {
+      "id": "QA-0005",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/first-client-preflight.test.mjs",
+          "namedCheck": "readiness and HEAD preflight deny missing or foreign scope without contact"
+        },
+        {
+          "path": "tests/first-client-unit-economics.test.cjs",
+          "namedCheck": "scenario economics use integer costs and never verify real revenue"
+        },
+        {
+          "path": "tests/qbe-work-time.test.cjs",
+          "namedCheck": "operator pauses exclude idle time and machine time is reported separately"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. A clean complete mandatory rehearsal, verified external prerequisites and owner approval remain required. No real pilot or release is authorized."
+    },
+    {
+      "id": "QBE-072",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/first-client-preflight.test.mjs",
+          "namedCheck": "readiness and HEAD preflight deny missing or foreign scope without contact"
+        },
+        {
+          "path": "tests/first-client-rehearsal.test.mjs",
+          "namedCheck": "local rehearsal checkpoints reject modification, wrong source and reordered stages"
+        },
+        {
+          "path": "tests/runtime-preflight.test.mjs",
+          "namedCheck": "runtime audit blocks mismatched versions missing tools browsers and fonts"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. A clean complete mandatory rehearsal, verified external prerequisites and owner approval remain required. No real pilot or release is authorized."
+    },
+    {
+      "id": "RIE-043",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/first-client-preflight.test.mjs",
+          "namedCheck": "readiness and HEAD preflight deny missing or foreign scope without contact"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. A clean complete mandatory rehearsal, verified external prerequisites and owner approval remain required. No real pilot or release is authorized."
+    },
+    {
+      "id": "UEA-039",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/first-client-preflight.test.mjs",
+          "namedCheck": "readiness and HEAD preflight deny missing or foreign scope without contact"
+        },
+        {
+          "path": "tests/first-client-unit-economics.test.cjs",
+          "namedCheck": "incomplete time and invalid inputs never produce a profit estimate"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. A clean complete mandatory rehearsal, verified external prerequisites and owner approval remain required. No real pilot or release is authorized."
+    }
+  ],
+  "environment": "Clean detached checkout. All recorded checks are local synthetic observations.",
+  "remaining": [
+    "A clean complete mandatory rehearsal, verified external prerequisites and owner approval remain required. No real pilot or release is authorized.",
+    "Independent native verification of all original acceptance criteria."
+  ],
+  "risk": "high",
+  "rollback": "Revert scoped changes on the implementation branch while retaining the audit trail."
+}

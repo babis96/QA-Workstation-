@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "package_id": "QA-0516",
+  "status": "CANDIDATE_EVIDENCE_READY",
+  "source_commit": "baeb0cadc4f8082e9d7d8b6325d7bcb54479218a",
+  "engineering_complete": false,
+  "artifacts": [
+    {
+      "path": "lib/competitive-retest.mjs",
+      "sha256": "8a1e485f7d13160596c1e6dd6c19c5c703827839e58182befb1fb197715dffc9"
+    },
+    {
+      "path": "lib/fixture-live-restart.mjs",
+      "sha256": "c77ef1a4b927841cecc1279d29150e3e7a22e55dd6c4db4ee29623e52479072c"
+    },
+    {
+      "path": "lib/phase-eh-service.mjs",
+      "sha256": "6476f1a3e3d2d683bf2c401b779168b8f259828ca0681f11f6c356e44ce8538e"
+    },
+    {
+      "path": "tests/dashboard-retest-proof.test.mjs",
+      "sha256": "f8e3435ef67435bf9e4cca6781626180f6f40c37c0ba3ad4230554639b25301d"
+    },
+    {
+      "path": "tests/fixture-retest-chromium.test.mjs",
+      "sha256": "3259b6915c2ab13c4ccc3d1747c0e7f4ed1ec19ab75fd1bb631db6e06e727071"
+    },
+    {
+      "path": "tests/fixture-retest-findings.test.mjs",
+      "sha256": "4d8d64eb2e5fe31feaeeec548101acc7adf0c50f2cd01e5c3793afaf37780681"
+    },
+    {
+      "path": "tests/fixture-retest-recovery.test.mjs",
+      "sha256": "2f89f7e1098694c74969f49f20d8119c1ef4988074bab35469af2fe4b7a7acc9"
+    },
+    {
+      "path": "tests/private-retest-revisions.test.mjs",
+      "sha256": "de512871521157ee60f9fddb4f7194171c4408d36be5ece99dc58143414b5dbe"
+    }
+  ],
+  "verification": [
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/fixture-retest-recovery.test.mjs tests/fixture-retest-chromium.test.mjs tests/fixture-retest-findings.test.mjs tests/private-retest-revisions.test.mjs tests/dashboard-retest-proof.test.mjs",
+      "exit_code": 0,
+      "executed": 20,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "a different declared build and identical scoped check are required to close",
+        "unscoped historical failures and duplicate check IDs cannot establish a fix",
+        "skipped runs retain the original failure and all failing builds",
+        "a different tenant never inherits a prior register",
+        "legacy incomplete registers cannot be upgraded by assuming the latest build",
+        "bounded failure history cannot silently discard a failing build",
+        "release decisions require a consistent scoped retest and reject reopened findings",
+        "fixture retest compares actual Chromium observations and leaves missing engines unverified",
+        "retest classifies each resolved open and new finding in the same case",
+        "retest marks unchanged missing or unrelated versions and observations unverified",
+        "retest refuses duplicate or uncertain findings and detects malformed rows",
+        "fixture store version is part of the approval digest before traffic",
+        "staging rejects an unbound fixture version before creating a package",
+        "incomparable retest does not consume the one available claim",
+        "a killed worker after claim resumes once and replays the stored comparison",
+        "a killed worker after starting cannot repeat an uncertain retest",
+        "v22 migration preserves legacy claims and refuses to resume them",
+        "saved revisions preserve browser identities across comparisons",
+        "revision storage rejects public roots, unsafe files and replacement",
+        "export inventory includes modules whose names end in retest"
+      ],
+      "raw_sha256": "2a7361376145a29818b8756471cf743b5cc1387ab86e3bd9bb78b3637ca4b1dc",
+      "log_path": ".backlog/evidence/logs/QA-0516-r1.log",
+      "log_sha256": "4558f7f13fa2dc439c8f96a023d51d96cccc7257d136b00d5312633e4cee1409",
+      "environment": "Clean detached checkout; diagnostic Chromium 158 where used. No independent certification."
+    }
+  ],
+  "coverage": [
+    {
+      "id": "ECJA-017",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/fixture-retest-chromium.test.mjs",
+          "namedCheck": "fixture retest compares actual Chromium observations and leaves missing engines unverified"
+        },
+        {
+          "path": "tests/fixture-retest-findings.test.mjs",
+          "namedCheck": "retest classifies each resolved open and new finding in the same case"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. A real developer reproduction and a matching authorized clean retest remain unverified. Uncomparable builds stay unverified."
+    },
+    {
+      "id": "FIX-006-11",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/dashboard-retest-proof.test.mjs",
+          "namedCheck": "a different declared build and identical scoped check are required to close"
+        },
+        {
+          "path": "tests/fixture-retest-findings.test.mjs",
+          "namedCheck": "retest marks unchanged missing or unrelated versions and observations unverified"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. A real developer reproduction and a matching authorized clean retest remain unverified. Uncomparable builds stay unverified."
+    },
+    {
+      "id": "QA-0339",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/private-retest-revisions.test.mjs",
+          "namedCheck": "saved revisions preserve browser identities across comparisons"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. A real developer reproduction and a matching authorized clean retest remain unverified. Uncomparable builds stay unverified."
+    },
+    {
+      "id": "QA-0345",
+      "acceptance": [
+        "AC1",
+        "AC2",
+        "AC3"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/fixture-retest-findings.test.mjs",
+          "namedCheck": "fixture store version is part of the approval digest before traffic"
+        },
+        {
+          "path": "tests/fixture-retest-findings.test.mjs",
+          "namedCheck": "staging rejects an unbound fixture version before creating a package"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. A real developer reproduction and a matching authorized clean retest remain unverified. Uncomparable builds stay unverified."
+    },
+    {
+      "id": "QBE-058",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/fixture-retest-chromium.test.mjs",
+          "namedCheck": "fixture retest compares actual Chromium observations and leaves missing engines unverified"
+        },
+        {
+          "path": "tests/fixture-retest-recovery.test.mjs",
+          "namedCheck": "a killed worker after claim resumes once and replays the stored comparison"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. A real developer reproduction and a matching authorized clean retest remain unverified. Uncomparable builds stay unverified."
+    },
+    {
+      "id": "RIE-034",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/private-retest-revisions.test.mjs",
+          "namedCheck": "saved revisions preserve browser identities across comparisons"
+        },
+        {
+          "path": "tests/private-retest-revisions.test.mjs",
+          "namedCheck": "revision storage rejects public roots, unsafe files and replacement"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. A real developer reproduction and a matching authorized clean retest remain unverified. Uncomparable builds stay unverified."
+    },
+    {
+      "id": "RIE-035",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/fixture-retest-findings.test.mjs",
+          "namedCheck": "incomparable retest does not consume the one available claim"
+        },
+        {
+          "path": "tests/fixture-retest-recovery.test.mjs",
+          "namedCheck": "a killed worker after claim resumes once and replays the stored comparison"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. A real developer reproduction and a matching authorized clean retest remain unverified. Uncomparable builds stay unverified."
+    },
+    {
+      "id": "RIE-036",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/fixture-retest-findings.test.mjs",
+          "namedCheck": "retest classifies each resolved open and new finding in the same case"
+        },
+        {
+          "path": "tests/fixture-retest-findings.test.mjs",
+          "namedCheck": "retest marks unchanged missing or unrelated versions and observations unverified"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. A real developer reproduction and a matching authorized clean retest remain unverified. Uncomparable builds stay unverified."
+    },
+    {
+      "id": "RIE-037",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/fixture-retest-chromium.test.mjs",
+          "namedCheck": "fixture retest compares actual Chromium observations and leaves missing engines unverified"
+        },
+        {
+          "path": "tests/private-retest-revisions.test.mjs",
+          "namedCheck": "saved revisions preserve browser identities across comparisons"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. A real developer reproduction and a matching authorized clean retest remain unverified. Uncomparable builds stay unverified."
+    }
+  ],
+  "environment": "Clean detached checkout. All recorded checks are local synthetic observations.",
+  "remaining": [
+    "A real developer reproduction and a matching authorized clean retest remain unverified. Uncomparable builds stay unverified.",
+    "Independent native verification of all original acceptance criteria."
+  ],
+  "risk": "high",
+  "rollback": "Revert scoped changes on the implementation branch while retaining the audit trail."
+}

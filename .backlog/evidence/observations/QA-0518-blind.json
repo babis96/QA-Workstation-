@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "scope": "owned-loopback-synthetic",
+  "engine": "chromium",
+  "complete": true,
+  "matches": true,
+  "metrics": {
+    "cases": 200,
+    "observed": 200,
+    "truePositives": 100,
+    "falsePositives": 0,
+    "falseNegatives": 0,
+    "cleanTrueNegatives": 100,
+    "incomplete": 0,
+    "precision": 1,
+    "recall": 1,
+    "bySource": {
+      "ui": {
+        "tp": 50,
+        "fp": 0,
+        "fn": 0
+      },
+      "api": {
+        "tp": 50,
+        "fp": 0,
+        "fn": 0
+      }
+    }
+  },
+  "independentlyCertified": false,
+  "releaseAuthorized": false,
+  "cleanupVerified": true
+}

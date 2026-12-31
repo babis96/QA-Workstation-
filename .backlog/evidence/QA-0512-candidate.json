@@ -1,0 +1,467 @@
+{
+  "schema_version": 1,
+  "package_id": "QA-0512",
+  "status": "CANDIDATE_EVIDENCE_READY",
+  "source_commit": "baeb0cadc4f8082e9d7d8b6325d7bcb54479218a",
+  "engineering_complete": false,
+  "artifacts": [
+    {
+      "path": "lib/client-artifact-privacy.mjs",
+      "sha256": "401df390cbc03daa288c966dd4ff378e28fb5185bd03d42358c44f6d9f27778a"
+    },
+    {
+      "path": "lib/fixture-result-model.cjs",
+      "sha256": "d1d21f5bcc2d65f8539868578ea3d2c73d43b82da45789fa4ec01fc48a737079"
+    },
+    {
+      "path": "lib/phase-eh-service.mjs",
+      "sha256": "6476f1a3e3d2d683bf2c401b779168b8f259828ca0681f11f6c356e44ce8538e"
+    },
+    {
+      "path": "lib/qbe-evidence-provenance.cjs",
+      "sha256": "c2c980e292b459f194a94a8d33cd4e8f4a082c7c87c6d4681658b64ea46632e2"
+    },
+    {
+      "path": "lib/qbe-fixture-evidence.cjs",
+      "sha256": "ce6896beaa08372d746c2d7d148397718e1cbdc694d60903f4c40707994eb13d"
+    },
+    {
+      "path": "lib/scoped-evidence.mjs",
+      "sha256": "dd9fb5369d519485b3910ce4c9dfd6ce1eec633fa063230a9887db87868d52ba"
+    },
+    {
+      "path": "tests/ecja-local-ledger.test.mjs",
+      "sha256": "aa3ba331d306bbb64ebcdeafbaf744196f35f11e508a89fe4983191869a4b6f6"
+    },
+    {
+      "path": "tests/qbe-evidence-provenance.test.cjs",
+      "sha256": "9afbd9bc5857fbde0cccc27b8530e687243461509d302a4d2ddf979306595d94"
+    },
+    {
+      "path": "tests/qbe-evidence-rendering.test.mjs",
+      "sha256": "782ec64857d2862b6545a4f8234508adcb95cdbf871c7ef17f10e9899553b3bd"
+    },
+    {
+      "path": "tests/qbe-evidence-sanitization.test.cjs",
+      "sha256": "67da9dfb2cb09d26abcfc94a80484731506a9a508b7ee1fa4ffb240e226103a9"
+    },
+    {
+      "path": "tests/qbe-evidence-scope-boundary.test.cjs",
+      "sha256": "60a5b803311aacf6c5f544936750d7f3653a85ee2c049538e0f5dbba691b95b1"
+    },
+    {
+      "path": "tests/qbe-fixture-evidence.test.cjs",
+      "sha256": "50af306981b5cb2c7afc635f09cfa087902f66daec84f50393a8042abd926f15"
+    },
+    {
+      "path": "tests/scoped-evidence.test.mjs",
+      "sha256": "471bf4286f7219f1211c61301fa7611a869ff05e502efb51e3843b1cb3c3ce0f"
+    }
+  ],
+  "verification": [
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/qbe-evidence-provenance.test.cjs tests/qbe-fixture-evidence.test.cjs tests/scoped-evidence.test.mjs tests/qbe-evidence-sanitization.test.cjs tests/qbe-evidence-scope-boundary.test.cjs tests/qbe-evidence-rendering.test.mjs tests/ecja-local-ledger.test.mjs",
+      "exit_code": 0,
+      "executed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "local evidence binds scope, source, case outcomes, counts and limitations",
+        "exported capture bytes are checked against finding scope and provenance",
+        "receipt scope identity fingerprint and capture metadata changes fail closed",
+        "replacing image and its file checksum cannot bypass capture provenance",
+        "unbound fixture audits are rejected and bilingual reports render real PDFs",
+        "evidence uses strict scope and finding allowlist",
+        "mixed and stale evidence cannot enter review or publication",
+        "signed screenshot and trace receipts bind scope, revision, browser, time and bytes",
+        "fixture evidence hides raw paths and groups duplicate findings",
+        "captures bind scope, revision, case, browser, viewport, finding and bytes",
+        "tampering with bytes, metadata or signature is rejected"
+      ],
+      "raw_sha256": "a0e18f6c9b5787a16ab3f786e81fa48ab05d496935a79af099d89dc4aba81c4c",
+      "log_path": ".backlog/evidence/logs/QA-0512-r1.log",
+      "log_sha256": "8aa00a9aa043916c2dcb868001e590bbcdc303d368cdd8a48c6403de8ada455f",
+      "environment": "Clean detached checkout; diagnostic Chromium 158 where used. No independent certification."
+    }
+  ],
+  "coverage": [
+    {
+      "id": "APQA-020",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-evidence-rendering.test.mjs",
+          "namedCheck": "unbound fixture audits are rejected and bilingual reports render real PDFs"
+        },
+        {
+          "path": "tests/qbe-evidence-sanitization.test.cjs",
+          "namedCheck": "evidence uses strict scope and finding allowlist"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Independent review of every original evidence contract and complete report/receipt reconciliation remains required. Signed test keys are synthetic."
+    },
+    {
+      "id": "ECJA-013",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-evidence-provenance.test.cjs",
+          "namedCheck": "exported capture bytes are checked against finding scope and provenance"
+        },
+        {
+          "path": "tests/qbe-evidence-scope-boundary.test.cjs",
+          "namedCheck": "signed screenshot and trace receipts bind scope, revision, browser, time and bytes"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Independent review of every original evidence contract and complete report/receipt reconciliation remains required. Signed test keys are synthetic."
+    },
+    {
+      "id": "FIX-006-01",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-evidence-rendering.test.mjs",
+          "namedCheck": "unbound fixture audits are rejected and bilingual reports render real PDFs"
+        },
+        {
+          "path": "tests/qbe-evidence-sanitization.test.cjs",
+          "namedCheck": "evidence uses strict scope and finding allowlist"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Independent review of every original evidence contract and complete report/receipt reconciliation remains required. Signed test keys are synthetic."
+    },
+    {
+      "id": "FIX-006-02",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-evidence-rendering.test.mjs",
+          "namedCheck": "unbound fixture audits are rejected and bilingual reports render real PDFs"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Independent review of every original evidence contract and complete report/receipt reconciliation remains required. Signed test keys are synthetic."
+    },
+    {
+      "id": "FIX-006-03",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Independent review of every original evidence contract and complete report/receipt reconciliation remains required. Signed test keys are synthetic."
+    },
+    {
+      "id": "FIX-006-04",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-evidence-rendering.test.mjs",
+          "namedCheck": "unbound fixture audits are rejected and bilingual reports render real PDFs"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Independent review of every original evidence contract and complete report/receipt reconciliation remains required. Signed test keys are synthetic."
+    },
+    {
+      "id": "FIX-007-01",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Independent review of every original evidence contract and complete report/receipt reconciliation remains required. Signed test keys are synthetic."
+    },
+    {
+      "id": "FIX-007-31",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-evidence-provenance.test.cjs",
+          "namedCheck": "exported capture bytes are checked against finding scope and provenance"
+        },
+        {
+          "path": "tests/scoped-evidence.test.mjs",
+          "namedCheck": "captures bind scope, revision, case, browser, viewport, finding and bytes"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Independent review of every original evidence contract and complete report/receipt reconciliation remains required. Signed test keys are synthetic."
+    },
+    {
+      "id": "QA-0325",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/ecja-local-ledger.test.mjs",
+          "namedCheck": "local evidence binds scope, source, case outcomes, counts and limitations"
+        },
+        {
+          "path": "tests/qbe-evidence-provenance.test.cjs",
+          "namedCheck": "receipt scope identity fingerprint and capture metadata changes fail closed"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Independent review of every original evidence contract and complete report/receipt reconciliation remains required. Signed test keys are synthetic."
+    },
+    {
+      "id": "QA-0326",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-evidence-rendering.test.mjs",
+          "namedCheck": "unbound fixture audits are rejected and bilingual reports render real PDFs"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Independent review of every original evidence contract and complete report/receipt reconciliation remains required. Signed test keys are synthetic."
+    },
+    {
+      "id": "QA-0338",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-evidence-provenance.test.cjs",
+          "namedCheck": "receipt scope identity fingerprint and capture metadata changes fail closed"
+        },
+        {
+          "path": "tests/qbe-evidence-scope-boundary.test.cjs",
+          "namedCheck": "signed screenshot and trace receipts bind scope, revision, browser, time and bytes"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Independent review of every original evidence contract and complete report/receipt reconciliation remains required. Signed test keys are synthetic."
+    },
+    {
+      "id": "QA-0349",
+      "acceptance": [
+        "AC1",
+        "AC2",
+        "AC3"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Independent review of every original evidence contract and complete report/receipt reconciliation remains required. Signed test keys are synthetic."
+    },
+    {
+      "id": "QA-0350",
+      "acceptance": [
+        "AC1",
+        "AC2",
+        "AC3"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Independent review of every original evidence contract and complete report/receipt reconciliation remains required. Signed test keys are synthetic."
+    },
+    {
+      "id": "QBE-019",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-evidence-sanitization.test.cjs",
+          "namedCheck": "evidence uses strict scope and finding allowlist"
+        },
+        {
+          "path": "tests/qbe-evidence-scope-boundary.test.cjs",
+          "namedCheck": "signed screenshot and trace receipts bind scope, revision, browser, time and bytes"
+        },
+        {
+          "path": "tests/scoped-evidence.test.mjs",
+          "namedCheck": "tampering with bytes, metadata or signature is rejected"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Independent review of every original evidence contract and complete report/receipt reconciliation remains required. Signed test keys are synthetic."
+    },
+    {
+      "id": "RIE-002",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-evidence-sanitization.test.cjs",
+          "namedCheck": "evidence uses strict scope and finding allowlist"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Independent review of every original evidence contract and complete report/receipt reconciliation remains required. Signed test keys are synthetic."
+    },
+    {
+      "id": "RIE-003",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Independent review of every original evidence contract and complete report/receipt reconciliation remains required. Signed test keys are synthetic."
+    },
+    {
+      "id": "RIE-004",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/ecja-local-ledger.test.mjs",
+          "namedCheck": "local evidence binds scope, source, case outcomes, counts and limitations"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Independent review of every original evidence contract and complete report/receipt reconciliation remains required. Signed test keys are synthetic."
+    },
+    {
+      "id": "RIE-005",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-evidence-provenance.test.cjs",
+          "namedCheck": "exported capture bytes are checked against finding scope and provenance"
+        },
+        {
+          "path": "tests/qbe-evidence-scope-boundary.test.cjs",
+          "namedCheck": "signed screenshot and trace receipts bind scope, revision, browser, time and bytes"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Independent review of every original evidence contract and complete report/receipt reconciliation remains required. Signed test keys are synthetic."
+    },
+    {
+      "id": "RIE-007",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-evidence-sanitization.test.cjs",
+          "namedCheck": "evidence uses strict scope and finding allowlist"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Independent review of every original evidence contract and complete report/receipt reconciliation remains required. Signed test keys are synthetic."
+    },
+    {
+      "id": "RIE-008",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/scoped-evidence.test.mjs",
+          "namedCheck": "captures bind scope, revision, case, browser, viewport, finding and bytes"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Independent review of every original evidence contract and complete report/receipt reconciliation remains required. Signed test keys are synthetic."
+    },
+    {
+      "id": "RIE-009",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-fixture-evidence.test.cjs",
+          "namedCheck": "fixture evidence hides raw paths and groups duplicate findings"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Independent review of every original evidence contract and complete report/receipt reconciliation remains required. Signed test keys are synthetic."
+    },
+    {
+      "id": "RIE-016",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Independent review of every original evidence contract and complete report/receipt reconciliation remains required. Signed test keys are synthetic."
+    },
+    {
+      "id": "RIE-017",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Independent review of every original evidence contract and complete report/receipt reconciliation remains required. Signed test keys are synthetic."
+    },
+    {
+      "id": "RIE-018",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Independent review of every original evidence contract and complete report/receipt reconciliation remains required. Signed test keys are synthetic."
+    },
+    {
+      "id": "UEA-034",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-evidence-rendering.test.mjs",
+          "namedCheck": "unbound fixture audits are rejected and bilingual reports render real PDFs"
+        },
+        {
+          "path": "tests/qbe-evidence-scope-boundary.test.cjs",
+          "namedCheck": "mixed and stale evidence cannot enter review or publication"
+        }
+      ],
+      "remaining": "Original acceptance requires independent review. Independent review of every original evidence contract and complete report/receipt reconciliation remains required. Signed test keys are synthetic."
+    }
+  ],
+  "environment": "Clean detached checkout. All recorded checks are local synthetic observations.",
+  "remaining": [
+    "Independent review of every original evidence contract and complete report/receipt reconciliation remains required. Signed test keys are synthetic.",
+    "Independent native verification of all original acceptance criteria."
+  ],
+  "risk": "high",
+  "rollback": "Revert scoped changes on the implementation branch while retaining the audit trail."
+}

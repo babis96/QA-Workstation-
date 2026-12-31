@@ -36,10 +36,35 @@ jobs:
           bash scripts/qa-ci-setup.sh npm
           bash scripts/qa-ci-setup.sh system
           bash scripts/qa-ci-setup.sh browsers
+      - name: Verify two offline reinstalls and repeated runtime recovery
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/check-runtime-offline-reinstall.mjs > "$RUNNER_TEMP/qa-offline-reinstall.json"
+          for attempt in 1 2; do
+            node scripts/qa-runtime-probe.mjs "$GITHUB_WORKSPACE" > "$RUNNER_TEMP/qa-runtime-$attempt.json"
+          done
+          node -e "const fs=require('fs');const base=process.env.RUNNER_TEMP;const a=JSON.parse(fs.readFileSync(base+'/qa-offline-reinstall.json'));const probes=[1,2].map(n=>JSON.parse(fs.readFileSync(base+'/qa-runtime-'+n+'.json')));if(a.installs!==2 || a.status!=='PASS' || probes.some(p=>p.status!=='LOCAL_PASS'||Object.values(p.browsers).some(v=>v!=='PASS')))process.exit(1);console.log('OFFLINE_INSTALLS 2 RUNTIME_PROBES 2')"
       - name: Observe loopback TLS and mixed-content behavior in three browsers
         run: |
           node scripts/ecja-local-transport.mjs > "$RUNNER_TEMP/qa-transport-observations.json"
           node -e "const r=require(process.env.RUNNER_TEMP+'/qa-transport-observations.json'); if(!r.complete || r.independentlyCertified || r.releaseAuthorized || r.rows.length!==2) process.exit(1); console.log('LOCAL_TRANSPORT_CASES '+r.rows.length)"
+      - name: Run pinned mandatory product gates
+        id: gates
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/product-gate-inputs.mjs > "$RUNNER_TEMP/qa-product-inputs.json"
+          manifest=$(node -p "require(process.env.RUNNER_TEMP+'/qa-product-inputs.json').manifestSha")
+          source=$(node -p "require(process.env.RUNNER_TEMP+'/qa-product-inputs.json').sourceSha")
+          node scripts/verify-product-gates.mjs "$manifest" "$source" "$RUNNER_TEMP/qa-product-gates" > "$RUNNER_TEMP/gates.log" 2>&1 || {
+            grep -E '^GATE_FAILURE (tests|scripts)/[A-Za-z0-9._/-]+ (RUN|OUTPUT|SUITE|TAP) [A-Z_]{1,100}$|^GATE_FAILURE_DETAIL ' "$RUNNER_TEMP/gates.log" || true
+            echo 'MANDATORY_GATES_INCOMPLETE'
+            exit 1
+          }
+          receipt=$(sha256sum "$RUNNER_TEMP/qa-product-gates/receipt.json" | cut -d ' ' -f 1)
+          tree=$(git rev-parse 'HEAD^{tree}')
+          printf 'source=%s\nmanifest=%s\ntree=%s\nreceipt=%s\n' "$source" "$manifest" "$tree" "$receipt" >> "$GITHUB_OUTPUT"
       - name: Check first-client records and synthetic portal
         env:
           PYTHONDONTWRITEBYTECODE: '1'
@@ -88,7 +113,7 @@ jobs:
           node scripts/ecja-blind-benchmark.mjs > "$RUNNER_TEMP/qa-blind-benchmark.json"
           node -e "const r=require(process.env.RUNNER_TEMP+'/qa-blind-benchmark.json'); if(!r.matches || r.independentlyCertified || r.releaseAuthorized) process.exit(1); console.log('BLIND_BENCHMARK_MATCHED '+r.metrics.cases)"
       - name: Verify offline archive review and read-only adapter qualification
-        run: node --test tests/qbe-archive-review.test.cjs tests/qbe-discovery-quality.test.cjs tests/qbe-adapter-sdk.test.mjs tests/selector-healing.test.mjs tests/qbe-recurring-guard.test.cjs tests/qbe-recurring-improvements.test.mjs tests/qbe-growth-consent.test.mjs
+        run: node --test tests/qbe-archive-review.test.cjs tests/qbe-discovery-quality.test.cjs tests/qbe-adapter-sdk.test.mjs tests/selector-healing.test.mjs tests/qbe-recurring-guard.test.mjs tests/qbe-recurring-improvements.test.mjs tests/qbe-growth-consent.test.mjs
       - name: Test independent visual approval and reject unapproved baselines
         run: node --test tests/ecja-local-visual.test.mjs tests/ecja-local-transport.test.mjs tests/ecja-local-journey.test.mjs tests/ecja-local-performance.test.mjs tests/ecja-local-payment.test.mjs
       - name: Verify the private local evidence ledger and replay
@@ -119,22 +144,6 @@ jobs:
             exit 1
           }
           grep -E '^(LEGACY_OUTPUT_NAMED_TESTS|OUTPUT_EXECUTION_SHA256)' "$RUNNER_TEMP/output-witnesses.log"
-      - name: Run pinned mandatory product gates
-        id: gates
-        shell: bash
-        run: |
-          set -euo pipefail
-          node scripts/product-gate-inputs.mjs > "$RUNNER_TEMP/qa-product-inputs.json"
-          manifest=$(node -p "require(process.env.RUNNER_TEMP+'/qa-product-inputs.json').manifestSha")
-          source=$(node -p "require(process.env.RUNNER_TEMP+'/qa-product-inputs.json').sourceSha")
-          node scripts/verify-product-gates.mjs "$manifest" "$source" "$RUNNER_TEMP/qa-product-gates" > "$RUNNER_TEMP/gates.log" 2>&1 || {
-            grep -E '^GATE_FAILURE (tests|scripts)/[A-Za-z0-9._/-]+ (RUN|OUTPUT|SUITE|TAP) [A-Z_]{1,100}$' "$RUNNER_TEMP/gates.log" || true
-            echo 'MANDATORY_GATES_INCOMPLETE'
-            exit 1
-          }
-          receipt=$(sha256sum "$RUNNER_TEMP/qa-product-gates/receipt.json" | cut -d ' ' -f 1)
-          tree=$(git rev-parse 'HEAD^{tree}')
-          printf 'source=%s\nmanifest=%s\ntree=%s\nreceipt=%s\n' "$source" "$manifest" "$tree" "$receipt" >> "$GITHUB_OUTPUT"
   independent:
     needs: verify
     if: github.event.repository.private == false && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/implementation/first-client-completion-20261231' && needs.verify.result == 'success'
