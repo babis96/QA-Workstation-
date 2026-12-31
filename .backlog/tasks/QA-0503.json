@@ -6,8 +6,8 @@
   "level": 2,
   "title": "Exhaustive traceability and mandatory gates",
   "outcome": "Exhaustive traceability and mandatory gates with scoped evidence and preserved original requirements.",
-  "status": "open",
-  "revision": 1,
+  "status": "blocked",
+  "revision": 3,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -118,6 +118,18 @@
       "actor": "codex-plan",
       "action": "add",
       "detail": "Task created"
+    },
+    {
+      "at": 1798696254,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798696438,
+      "actor": "codex",
+      "action": "block",
+      "detail": "Structural inventory complete. 94 requirements lack direct named bindings; case-level execution and semantic acceptance remain unverified. Full pinned mandatory runtime and independent evidence required."
     }
   ],
   "provenance": null
