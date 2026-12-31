@@ -33,6 +33,9 @@ button:disabled{opacity:.55;cursor:not-allowed}pre{white-space:pre-wrap;overflow
 <select id="environment"><option value="staging" data-text="staging">Staging</option><option value="local-fixture" data-text="local">Τοπικό δοκιμαστικό</option><option value="production" data-text="production">Παραγωγή</option></select>
 <label for="retests" data-text="retests">Επανέλεγχοι</label><select id="retests"><option value="0">0</option><option value="1">1</option></select>
 <label for="secretReference" data-text="secret">Αναφορά secret (προαιρετική)</label><input id="secretReference" placeholder="secret:demo" autocomplete="off">
+<p class="note" data-text="pathHelp">Μπορείς να δώσεις διαδρομές όπως /product/sku αντί για πλήρη URL.</p>
+<button type="button" id="prepare" data-text="prepare">Προέλεγχος στοιχείων</button>
+<p id="preparation" role="status" aria-live="polite"></p>
 <button type="submit" id="save" data-text="save">Αποθήκευση προσχεδίου</button>
 </form>
 <section><h2 data-text="preview">Προεπισκόπηση προσφοράς</h2>

@@ -7,7 +7,7 @@ const el=id=>document.getElementById(id);
 let lang='el',draft=null,dirty=false,busy=false,ready=false,state='empty',dueAt=null;
 const token=new URLSearchParams(location.hash.slice(1)).get('token')||'';
 history.replaceState(null,'',location.pathname);
-function translate(){document.documentElement.lang=lang;document.querySelectorAll('[data-text]').forEach(n=>n.textContent=words[lang][n.dataset.text]);render();}
+function translate(){document.documentElement.lang=lang;document.querySelectorAll('[data-text]').forEach(n=>n.textContent=words[lang][n.dataset.text]??preparationWords[lang][n.dataset.text]??n.textContent);render();}
 el('displayLanguage').addEventListener('change',()=>{lang=el('displayLanguage').value;translate();});
 function message(s){el('message').textContent=s;}
 function lock(value){busy=value;for(const field of el('intake').elements)field.disabled=value||!ready;render();}
@@ -16,6 +16,7 @@ function render(){
   urls:draft.urls,skus:draft.skus,journeys:draft.journeys,language:draft.language,
   currency:draft.currency,environment:draft.environment,retests:draft.retests,
   priceCents:draft.quote.priceCents,exclusions:draft.quote.exclusions,digest:draft.digest},null,2):words[lang].noDraft;
+ el('prepare').disabled=!ready||busy;
  el('accept').disabled=!ready||busy||!draft||dirty||state!=='draft';
  el('revoke').disabled=!ready||busy||dirty||state!=='accepted';
  el('status').textContent=words[lang].states[state]+(dueAt?' · '+dueAt:'');
@@ -30,14 +31,41 @@ function fill(d){
  for(const k of ['urls','skus','journeys'])el(k).value=d[k].join('\n');
 }
 const lines=k=>el(k).value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-el('intake').addEventListener('input',()=>{dirty=true;render();});
-el('intake').addEventListener('submit',async e=>{
- e.preventDefault();
+el('intake').addEventListener('input',()=>{dirty=true;el('preparation').textContent='';render();});
+function formDetails(){
  const details={domain:el('domain').value.trim(),urls:lines('urls'),skus:lines('skus'),journeys:lines('journeys'),
   language:el('language').value,currency:el('currency').value,environment:el('environment').value,retests:Number(el('retests').value)};
  if(el('secretReference').value.trim())details.secretReference=el('secretReference').value.trim();
+ return details;
+}
+const preparationWords={
+ el:{pathHelp:'Μπορείς να δώσεις διαδρομές όπως /product/sku αντί για πλήρη URL.',
+ prepare:'Προέλεγχος στοιχείων',ok:'Τα στοιχεία είναι έτοιμα για αποθήκευση. Δεν δόθηκε άδεια εκτέλεσης.',
+ required:'Απαιτείται τιμή',invalid:'Μη έγκυρη ή διπλή τιμή',limit:'Υπέρβαση ορίου'},
+ en:{pathHelp:'Enter paths such as /product/sku or full URLs.',
+ prepare:'Check details',ok:'Details are ready to save. Execution is not authorized.',
+ required:'Value required',invalid:'Invalid or duplicate value',limit:'Limit exceeded'}
+};
+function renderPreparation(data){
+ const messages={REQUIRED:'required',INVALID_VALUE:'invalid',LIMIT_EXCEEDED:'limit'};
+ el('preparation').textContent=data.ready?preparationWords[lang].ok:
+  data.issues.map(i=>(words[lang][i.field==='secretReference'?'secret':i.field]||i.field)+
+   ' · '+preparationWords[lang][messages[i.code]||'invalid']).join(' | ');
+}
+async function prepare(){
+ return request('/api/intake/prepare','POST',{details:formDetails(),expectedRevision:draft?.revision??0});
+}
+el('prepare').addEventListener('click',async()=>{
  lock(true);
- try{const data=await request('/api/intake','PUT',{details,expectedRevision:draft?.revision??0});
+ try{renderPreparation(await prepare());}
+ catch(e){message(words[lang].error+' · '+e.message);}finally{lock(false);}
+});
+el('intake').addEventListener('submit',async e=>{
+ e.preventDefault();lock(true);
+ try{
+  const prepared=await prepare();renderPreparation(prepared);
+  if(!prepared.ready){message(words[lang].error);return;}
+  const data=await request('/api/intake','PUT',{details:prepared.details,expectedRevision:draft?.revision??0});
   draft=data.draft;state='draft';dueAt=null;dirty=false;render();message(words[lang].saved);}
  catch(e){message(words[lang].error+' · '+e.message);}finally{lock(false);}
 });
