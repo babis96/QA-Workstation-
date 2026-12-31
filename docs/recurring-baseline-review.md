@@ -1,0 +1,7 @@
+# Recurring fixture baselines
+
+The recurring fixture runner stores scoped, normalized shard outcomes after execution. Partial or blocked observations cannot be approved. A complete observation is a candidate until a separately trusted reviewer signs its digest and expected baseline version. Changes generate local alert records. Monthly summaries group identical alerts and retain occurrence counts. No notification is sent.
+
+Set `QBE_LOCAL_POLICY` to the private policy used by the fixture runner. Inspect a run with `node scripts/qbe-recurring-history.mjs review RUN_ID`. A reviewer can sign the returned candidate digest, scope and expected version using the canonical bytes from `qbe-intake-consent.cjs`. The proof must have purpose `recurring-baseline`, decision `approve`, version 1, actor ID, issue and expiry timestamps in milliseconds, and an Ed25519 signature. Place the private proof path in the policy as `baselineProofPath`. Configure `QBE_BASELINE_TRUST_PATH` separately with the scoped `recurring-baseline-reviewer` public key. Both files must be private. Then run `node scripts/qbe-recurring-history.mjs approve RUN_ID`. Approval rejects stale versions, altered or incomplete observations and untrusted signatures.
+
+Run `node scripts/qbe-recurring-history.mjs summary YYYY-MM` for the scoped UTC monthly summary. The output is local and does not authorize customer contact or live execution.

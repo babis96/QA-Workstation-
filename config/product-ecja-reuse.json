@@ -38,7 +38,7 @@
     "lib/phase-privacy.mjs": "60efd6f774f3f25f701f8ee1434f1338ce7fc7a31f45ec9548082248e60757ce",
     "lib/qbe-execution-gateway.mjs": "0b9416191bd43a44d2a685f5ade5f372861c7440628823a894f82c45f7733b7a",
     "lib/qbe-order-fixture.cjs": "0c32664734ffa3062d0744f16b6df2891ad57925c658ad6e7099ffe25f579116",
-    "lib/qbe-store.cjs": "345b2043c11f415ebb967f1c988e3d192325b8fdc544f8cf9e4024af2a0e0a75",
+    "lib/qbe-store.cjs": "b29d41295b44f2299a7914f7d0a86afafc9a3c3279225936080817d5e931ca5e",
     "lib/scoped-evidence.mjs": "dd9fb5369d519485b3910ce4c9dfd6ce1eec633fa063230a9887db87868d52ba",
     "tests/accessibility.spec.ts": "dfb5cfece8b9d7ce45f80719116ef374e914e16c2f5765bf55a591f98d8f72f0",
     "tests/checkout-contract.ts": "efaa7e7d04c06f96ad1c067428b6e0518e5a6276de6d25f15387da43cf2cfa2b",
@@ -1501,10 +1501,10 @@
   "sourceRevisions": [
     {
       "path": "lib/qbe-store.cjs",
-      "baseCommit": "c17f012085cf9fbe59afebe525ce54af31b4609b",
-      "previousSha256": "4a6fa7be5051f64fa371fed1af1b9ef3e0a2dbc87087439e4bde4472bcd9f32f",
-      "sha256": "345b2043c11f415ebb967f1c988e3d192325b8fdc544f8cf9e4024af2a0e0a75",
-      "reason": "Persist execution stop generations and scoped revocation and delivery evidence in the durable store."
+      "baseCommit": "4a30af0e8e0b6f2f7c5e6c33754e744498d91756",
+      "previousSha256": "345b2043c11f415ebb967f1c988e3d192325b8fdc544f8cf9e4024af2a0e0a75",
+      "sha256": "b29d41295b44f2299a7914f7d0a86afafc9a3c3279225936080817d5e931ca5e",
+      "reason": "Install scoped recurring baseline versions and locally deduplicated alert history in the existing durable store."
     },
     {
       "path": "lib/phase-privacy.mjs",

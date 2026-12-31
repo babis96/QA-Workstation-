@@ -92,6 +92,7 @@ jobs:
           node --test tests/pdf-visual-empty-state.test.mjs tests/pdf-visual-boundary.test.mjs
           python3 scripts/audit_legacy_output_review.py
           python3 scripts/audit_ecja_reuse.py
+          python3 scripts/audit_fix_completion.py --check
           python3 -m unittest discover -s tests/python -p test_ecja_reuse.py -v
           python3 scripts/independent_product_audit.py --check-export-inventory > /dev/null
           python3 -m unittest discover -s tests/python -p test_export_inventory_audit.py
@@ -134,6 +135,8 @@ jobs:
         run: |
           node scripts/ecja-blind-benchmark.mjs > "$RUNNER_TEMP/qa-blind-benchmark.json"
           node -e "const r=require(process.env.RUNNER_TEMP+'/qa-blind-benchmark.json'); if(!r.matches || r.independentlyCertified || r.releaseAuthorized) process.exit(1); console.log('BLIND_BENCHMARK_MATCHED '+r.metrics.cases)"
+      - name: Verify recurring baseline versions and alert deduplication
+        run: node --test tests/qbe-recurring-history.test.mjs
       - name: Verify offline archive review and read-only adapter qualification
         run: node --test tests/qbe-archive-review.test.cjs tests/qbe-discovery-quality.test.cjs tests/qbe-adapter-sdk.test.mjs tests/selector-healing.test.mjs tests/qbe-recurring-guard.test.mjs tests/qbe-recurring-improvements.test.mjs tests/qbe-growth-consent.test.mjs
       - name: Test independent visual approval and reject unapproved baselines

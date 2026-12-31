@@ -15,12 +15,13 @@ const plan=planFixtureExecution({orderId:policy.scope.orderId});
 const scripts={smoke:'run-playwright-smoke.mjs',api:'run-api-contracts.mjs',a11y:'run-a11y-audit.mjs',performance:'run-perf-budget.mjs'};
 const recurring=process.argv.includes('--recurring');
 const store=recurring?storeModule.openStore(policy.storePath):null;
-let recurringScope=null,guard=null,finished=false,interrupted=false;
+let recurringScope=null,recurringDigest=null,guard=null,finished=false,interrupted=false;
 try{
 if(recurring){
  const config=JSON.parse(fs.readFileSync(privatePath.assertPrivatePath(policy.testScopePath),'utf8'));
  if(config.target!==target)throw Error('recurring_target_mismatch');
  const admission=consent.loadRecurringConsent(policy,config);
+ recurringDigest=admission.configDigest;
  const due=store.dueRecurring(policy.scope.tenantId).find(j=>j.orderId===policy.scope.orderId&&j.scopeDigest===admission.configDigest);
  if(!due||due.due<admission.firstDue)throw Error('RECURRING_DUE_INVALID');
  const candidate={...policy.scope,runId:consent.recurringRunId(policy.scope,delivery.canonicalScopeDigest(config),due.due)};
@@ -60,7 +61,11 @@ for(const shard of plan.plan.scheduled){
 }
 guard?.check();
 const complete=results.every(r=>r.status==='PASS')&&!plan.plan.partial;
-if(recurring){store.completeRecurring(recurringScope,complete?'PASS':'FAIL',guard.stopGeneration);finished=true;}
+if(recurring){
+ guard.check();
+ store.recordRecurringObservation(recurringScope,recurringDigest,results.map(({id,status})=>({id,status})),!plan.plan.partial&&results.every(r=>['PASS','WARN','FAIL'].includes(r.status)));
+ store.completeRecurring(recurringScope,complete?'PASS':'FAIL',guard.stopGeneration);finished=true;
+}
 console.log(JSON.stringify({mode:'fixture',liveAuthorized:false,...(recurringScope?{recurringRunId:recurringScope.runId}:{}),results,uncovered:plan.plan.uncovered,customerCertified:false,complete:results.every(r=>r.status==='PASS')&&!plan.plan.partial}));
 
 }catch(error){interrupted=error.message==='RECURRING_ADMISSION_REVOKED';throw error;}finally{try{if(recurringScope&&!finished)store.completeRecurring(recurringScope,interrupted||guard?.signal.aborted?'STOPPED':'FAIL');}finally{guard?.close();store?.close();}}
