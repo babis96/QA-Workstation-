@@ -128,7 +128,11 @@ export function renderPremium(data,lang='en'){
   label:L('QA SCORE','ΒΑΘΜΟΛΟΓΙΑ QA'),detail:L(pass+' of '+executed+' passed',pass+' από '+executed+' επιτυχίες')});
  const coverDescription=g=>{
   const first=g.cases[0],linked=manualRecords.find(b=>b.group===g&&b.decision==='confirmed');
-  if(linked)return escFreeText(linked.actual)+'; '+L('expected ','αναμενόταν ')+escFreeText(linked.expected)+'. '+L('Confirmed manually.','Επιβεβαιώθηκε χειροκίνητα.');
+  if(linked){
+   const a=/^Cart shows size (.+)$/.exec(String(linked.actual??'')),e=/^Cart shows size (.+)$/.exec(String(linked.expected??''));
+   if(!el&&a&&e)return 'Cart shows size '+a[1]+' when '+e[1]+' is selected; confirmed manually.';
+   return escFreeText(linked.actual)+'; '+L('expected ','αναμενόταν ')+escFreeText(linked.expected)+'. '+L('Confirmed manually.','Επιβεβαιώθηκε χειροκίνητα.');
+  }
   if(g.code==='CART-SUBTOTAL'&&first?.actual!=null&&first?.expected!=null)
    return L('Displays ','Εμφανίζει ')+first.actual+L(' instead of the approved ',' αντί για το εγκεκριμένο ')+first.expected+'.';
   if(g.code==='CHECKOUT-ENTRY')return g.title+'. '+L('Potential checkout blocker.','Πιθανή φραγή checkout.');
@@ -144,8 +148,8 @@ export function renderPremium(data,lang='en'){
   return top.length?top.map(g=>impact(g)).join(' '):L('No automated failure groups recorded.','Δεν καταγράφηκαν αυτοματοποιημένες ομάδες αποτυχίας.');
  }
  const coverRevenue=L('Revenue exposure is not estimated without validated commercial data.','Δεν εκτιμάται οικονομική έκθεση χωρίς επαληθευμένα εμπορικά στοιχεία.');
- const coverScope=L(scenarios.length+' scenarios across '+profiles.length+' browser and device profiles. Real payments and full store functionality are not certified.',
-  scenarios.length+' σενάρια σε '+profiles.length+' προφίλ browsers και συσκευών. Οι πραγματικές πληρωμές και το πλήρες κατάστημα παραμένουν ανεπιβεβαίωτα.');
+ const coverScope=L(scenarios.length+' scenarios on '+profiles.map(profile).join(', ')+'. Real payments and full store functionality are not certified.',
+  scenarios.length+' σενάρια σε '+profiles.map(profile).join(', ')+'. Οι πραγματικές πληρωμές και το πλήρες κατάστημα παραμένουν ανεπιβεβαίωτα.');
  add('cover',coverTitle,'<div class="hero"><div class="hero-inner"><div class="hero-top">'+brandMarkup('#FFFFFF')+'<span class="demo">'+esc(demo)+'</span></div>'+
  '<div class="eyebrow">'+esc(L('Executive audit dashboard · ecommerce quality assurance','Σύνοψη ελέγχου · ποιότητα ηλεκτρονικού εμπορίου'))+'</div>'+
  '<h1>'+esc(coverTitle)+'</h1><div class="meta"><div>'+label(L('Customer / website','Πελάτης / ιστότοπος'))+esc(data.client)+'</div><div>'+label(L('Audit date','Ημερομηνία ελέγχου'))+esc(auditDate)+'</div><div>'+label(L('Report reference','Κωδικός αναφοράς'))+esc(ref)+'</div></div>'+
@@ -163,7 +167,7 @@ export function renderPremium(data,lang='en'){
  bar(countsForCover(),total)+outcomeLabels+kpis+
  '<div class="cols"><div>'+label(L('Top three findings','Τρία κύρια ευρήματα'))+(coverFindings||P(L('No automated failure groups recorded.','Δεν καταγράφηκαν αυτοματοποιημένες ομάδες αποτυχίας.')))+'</div>'+
  '<div>'+label(L('Business impact','Επιχειρησιακός αντίκτυπος'))+P(impactSummary+' '+coverRevenue)+
- '<div class="scope">'+label(L('Audit scope','Πεδίο ελέγχου'))+P(L(scenarios.length+' scenarios across '+profiles.length+' profiles.',scenarios.length+' σενάρια σε '+profiles.length+' προφίλ.'))+'<p class="compact">'+esc(limitation)+'</p></div></div></div>'+
+ '<div class="scope">'+label(L('Audit scope','Πεδίο ελέγχου'))+P(coverScope)+'</div></div></div>' +
  label(L('Immediate next actions','Άμεσες επόμενες ενέργειες'))+'<div class="actions">'+(coverActions||'<div><span class="number">1</span><span>'+esc(L('Review coverage before release.','Ελέγξτε την κάλυψη πριν την κυκλοφορία.'))+'</span></div>')+'</div></div>',true);
  const numberWord=n=>['zero','one','two','three','four','five','six','seven','eight','nine','ten'][n]??String(n);
  const auditInstant=new Date(run.t);

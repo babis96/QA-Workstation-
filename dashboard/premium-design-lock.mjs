@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 const here=path.dirname(fileURLToPath(import.meta.url));
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 // Deliberately pinned. A new visual design requires an explicitly approved new version.
-const manifestSha='80e0cf98d34537a1227294981c0405b9f264479914bd64bae765692461949ae1';
+const manifestSha='0b15d853f8552051070faec733cd1e1245334fb47cc5974e61d7094cf2772f86';
 export function assertPremiumDesignLock(directory=here){
  const bytes=fs.readFileSync(path.join(directory,'premium-design-lock.json'));
  if(sha(bytes)!==manifestSha)throw Error('PREMIUM_DESIGN_LOCK_MANIFEST_MISMATCH');

@@ -7,7 +7,7 @@
   "title": "Lock the supplied Canva V4 client report design",
   "outcome": "Render the supplied Canva V4 visual design with dynamic, evidence-safe report data and prevent silent design changes. Supersedes the visual design direction in QA-0012.",
   "status": "awaiting_verification",
-  "revision": 6,
+  "revision": 9,
   "priority": 2,
   "required": false,
   "required_capability": 3,
@@ -125,6 +125,24 @@
     },
     {
       "at": 1798692944,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798693223,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Final visual inspection found duplicated scope text. Align the cover scope with the reference and repeat the checks."
+    },
+    {
+      "at": 1798693223,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798693224,
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"
