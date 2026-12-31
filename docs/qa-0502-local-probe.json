@@ -1,0 +1,95 @@
+{
+  "scope": "synthetic-local",
+  "status": "INCOMPLETE",
+  "runtime": {
+    "ready": false,
+    "wsl": false,
+    "node": "24.24.0",
+    "npm": {
+      "version": "11.21.3",
+      "pinned": null
+    },
+    "lock": {
+      "version": 3,
+      "playwright": "1.66.1"
+    },
+    "playwright": {
+      "installed": "1.66.1",
+      "browsers": {
+        "chromium": {
+          "present": false,
+          "launchVerified": false
+        },
+        "firefox": {
+          "present": false,
+          "launchVerified": false
+        },
+        "webkit": {
+          "present": false,
+          "launchVerified": false
+        }
+      }
+    },
+    "pdfTools": {
+      "pdfinfo": {
+        "present": true,
+        "version": "26.05.0"
+      },
+      "pdftotext": {
+        "present": true,
+        "version": "25.03.0"
+      },
+      "pdftoppm": {
+        "present": true,
+        "version": "26.05.0"
+      },
+      "pdffonts": {
+        "present": true,
+        "version": "25.03.0"
+      },
+      "pdfimages": {
+        "present": true,
+        "version": "25.03.0"
+      },
+      "pdfdetach": {
+        "present": true,
+        "version": "25.03.0"
+      }
+    },
+    "notoSans": true,
+    "issues": [
+      "BROWSER_MISSING_CHROMIUM",
+      "BROWSER_MISSING_FIREFOX",
+      "BROWSER_MISSING_WEBKIT"
+    ],
+    "warnings": [
+      "POPPLER_MIXED_VERSIONS"
+    ]
+  },
+  "browsers": {
+    "chromium": "FAIL",
+    "firefox": "FAIL",
+    "webkit": "FAIL"
+  },
+  "recovery": {
+    "drillVersion": 1,
+    "scope": "synthetic-linux",
+    "platform": "linux",
+    "wslKernelDetected": false,
+    "nodeVersion": "24.24.0",
+    "checks": {
+      "cleanShellRepeated": true,
+      "onlineBackupDuringWrite": true,
+      "writerKilled": true,
+      "restartRolledBackUncommitted": true,
+      "trustedHashRequired": true,
+      "tenantSetRequired": true,
+      "restoreWithoutOverwrite": true,
+      "restoredTenantIsolation": true
+    },
+    "backupSha256": "97977abe8d2a3a4af713ec6ef80f5013b9b09408808b20fb3444099ebbf2c74b",
+    "restoredSha256": "97977abe8d2a3a4af713ec6ef80f5013b9b09408808b20fb3444099ebbf2c74b",
+    "backupSchema": 29,
+    "restoredSchema": 29
+  }
+}
