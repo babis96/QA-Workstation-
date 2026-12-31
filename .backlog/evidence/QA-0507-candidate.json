@@ -1,0 +1,333 @@
+{
+  "schema_version": 1,
+  "package_id": "QA-0507",
+  "status": "CANDIDATE_EVIDENCE_READY",
+  "source_commit": "7016e626b46e56379f9c715cf89b504faadb4ee2",
+  "artifacts": [
+    {
+      "path": "lib/first-client-commercial.cjs",
+      "sha256": "3cd17c98008e46412568ae6a1d0bd91344b2534fbad7d4c33358227c7dff850b"
+    },
+    {
+      "path": "lib/qbe-intake-preparation.cjs",
+      "sha256": "027e9128935ddb3afaf86792b5e266551c5d7350438d0c13ec62a828fbad06dc"
+    },
+    {
+      "path": "lib/qbe-intake-server.cjs",
+      "sha256": "4fa2970edb6db582636ea8d057ca2da29405b94682c1eb4cfba94409309021d1"
+    },
+    {
+      "path": "lib/qbe-fixture-billing.cjs",
+      "sha256": "2d28ddadc668fd9b48ab37ea4829c809884707467b8bdff93d68a5867ad4ea07"
+    },
+    {
+      "path": "ui/qbe-intake.html",
+      "sha256": "572df78c606a39b830b2295ba6d95bb202111093c79c313d5c54f9cee0d826dd"
+    },
+    {
+      "path": "ui/qbe-intake.js",
+      "sha256": "9e675fddb2f8a19d908c70c3f9a6e743dbaf3203b854d4b2529cb482e2339624"
+    },
+    {
+      "path": "tests/first-client-commercial.test.cjs",
+      "sha256": "f06c14d88062e475e27a76b4f069851e60630f3635b4c23f738e0c18fed3f6c4"
+    },
+    {
+      "path": "tests/qbe-intake-server.test.mjs",
+      "sha256": "0506941500c4acbe238c3d16686b13a49d7680ddc5225df9612a1ac2b1c33ef6"
+    },
+    {
+      "path": "docs/first-client-commercial-drafts.md",
+      "sha256": "85dec3503bd82b2abadc50d985d02a995dc73c1ba7b7a125d4d215bdee912efb"
+    }
+  ],
+  "verification": [
+    {
+      "command": "QA_EH_CHROMIUM=/tmp/chromium node --test tests/qbe-intake-server.test.mjs tests/first-client-commercial.test.cjs tests/qbe-intake-preparation.test.cjs tests/qbe-intake-draft.test.mjs tests/qbe-offer-draft.test.cjs tests/qbe-product-contract.test.cjs",
+      "exit_code": 0,
+      "executed": 17,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "first-client proposal binds exact scope and remains unapproved",
+        "proposal rejects unapproved scope, excessive limits and unknown terms",
+        "invoice stays a draft and detects changed offer bytes",
+        "fixture payment display rejects mismatch and cannot verify real funds",
+        "private offer endpoint rejects stale revisions and never changes intake",
+        "intake derives quote from exact scope and rejects excess or mixed domains",
+        "draft revisions persist per tenant and stale updates cannot overwrite",
+        "signed consent expires or revokes and a changed scope requires new approval",
+        "preparation normalizes scoped paths and creates an unapproved versioned quote",
+        "preparation collects missing fields without inventing scope",
+        "preparation rejects cross-origin, credential, query, duplicate and excessive scope",
+        "intake HTTP rejects unauthorized origins, missing sessions and stale revisions",
+        "intake browser saves and resumes a localized draft without starting an audit",
+        "intake HTTP accepts only scoped signed evidence and records revocation",
+        "localized offers reuse immutable quote contract and cannot send or charge",
+        "ECJA-099 maximum scope quote and deterministic replay",
+        "unknown versions and invalid scope fail closed"
+      ],
+      "log_path": ".backlog/evidence/logs/QA-0507-commercial.log",
+      "log_sha256": "a7f746e516a8cd6c7166245201a27ccb9db84876a21678be58ccbbe635c9da37"
+    }
+  ],
+  "coverage": [
+    {
+      "id": "APQA-004",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/first-client-commercial.test.cjs",
+          "namedCheck": "fixture payment display rejects mismatch and cannot verify real funds"
+        }
+      ],
+      "remaining": "Real payment eligibility requires owner review."
+    },
+    {
+      "id": "ECJA-001",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-product-contract.test.cjs",
+          "namedCheck": "ECJA-099 maximum scope quote and deterministic replay"
+        }
+      ],
+      "remaining": "Product scope is a proposal pending approval."
+    },
+    {
+      "id": "ECJA-003",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "docs/first-client-commercial-drafts.md",
+          "namedCheck": null
+        }
+      ],
+      "remaining": "Copy is a draft and has no publication approval."
+    },
+    {
+      "id": "ECJA-005",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-intake-preparation.test.cjs",
+          "namedCheck": "preparation rejects cross-origin, credential, query, duplicate and excessive scope"
+        }
+      ],
+      "remaining": "Runtime preflight is a separate gate."
+    },
+    {
+      "id": "ECJA-006",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-intake-draft.test.mjs",
+          "namedCheck": "signed consent expires or revokes and a changed scope requires new approval"
+        }
+      ],
+      "remaining": "Signed sandbox billing is synthetic only."
+    },
+    {
+      "id": "FIX-003-01",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-intake-preparation.test.cjs",
+          "namedCheck": "preparation normalizes scoped paths and creates an unapproved versioned quote"
+        }
+      ],
+      "remaining": "Independent review of actual scope is required."
+    },
+    {
+      "id": "FIX-003-02",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/first-client-commercial.test.cjs",
+          "namedCheck": "proposal rejects unapproved scope, excessive limits and unknown terms"
+        }
+      ],
+      "remaining": "Price and terms remain proposed."
+    },
+    {
+      "id": "FIX-003-11",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-intake-draft.test.mjs",
+          "namedCheck": "signed consent expires or revokes and a changed scope requires new approval"
+        }
+      ],
+      "remaining": "Manual and provider-sandbox billing exercised by the nested fixture check."
+    },
+    {
+      "id": "FIX-003-12",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "EXTERNAL_APPROVAL_REQUIRED",
+      "evidence": [
+        {
+          "path": "docs/first-client-commercial-drafts.md",
+          "namedCheck": null
+        }
+      ],
+      "remaining": "External approval remains blocked."
+    },
+    {
+      "id": "FIX-007-26",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_BROWSER_INTAKE_PREVIEW; independent onboarding acceptance remains required",
+      "evidence": [
+        {
+          "path": "tests/qbe-intake-server.test.mjs",
+          "namedCheck": "intake browser saves and resumes a localized draft without starting an audit"
+        }
+      ],
+      "remaining": "Full original onboarding acceptance remains open."
+    },
+    {
+      "id": "QA-0002",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "PARENT_GATE_REMAINS_OPEN",
+      "evidence": [
+        {
+          "path": ".backlog/tasks/QA-0002.json",
+          "namedCheck": null
+        }
+      ],
+      "remaining": "Parent remains open until all required children are verified."
+    },
+    {
+      "id": "QBE-002",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/first-client-commercial.test.cjs",
+          "namedCheck": "first-client proposal binds exact scope and remains unapproved"
+        }
+      ],
+      "remaining": "Terms and delivery target need owner approval."
+    },
+    {
+      "id": "QBE-035",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/first-client-commercial.test.cjs",
+          "namedCheck": "first-client proposal binds exact scope and remains unapproved"
+        }
+      ],
+      "remaining": "Independent acceptance remains required."
+    },
+    {
+      "id": "QBE-036",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-intake-draft.test.mjs",
+          "namedCheck": "signed consent expires or revokes and a changed scope requires new approval"
+        }
+      ],
+      "remaining": "Fixture cancellation and refund only; production policy remains external."
+    },
+    {
+      "id": "QBE-037",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "SIGNED_LOCAL_MANUAL_BILLING_ONLY; live provider and bank policy require external approval",
+      "evidence": [
+        {
+          "path": "tests/qbe-intake-draft.test.mjs",
+          "namedCheck": "signed consent expires or revokes and a changed scope requires new approval"
+        }
+      ],
+      "remaining": "Manual sandbox only; no live payment provider or bank policy approved."
+    },
+    {
+      "id": "QBE-038",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-intake-draft.test.mjs",
+          "namedCheck": "signed consent expires or revokes and a changed scope requires new approval"
+        }
+      ],
+      "remaining": "Signed sandbox webhook replay is exercised by the nested fixture check."
+    },
+    {
+      "id": "QBE-039",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "DRAFT_METADATA_ONLY; accountant approval remains required",
+      "evidence": [
+        {
+          "path": "tests/first-client-commercial.test.cjs",
+          "namedCheck": "invoice stays a draft and detects changed offer bytes"
+        }
+      ],
+      "remaining": "Accountant approval and actual invoice issuance remain external."
+    }
+  ],
+  "environment": "Synthetic local, alternate Chromium 158",
+  "remaining": [
+    "Independent review of every original acceptance criterion",
+    "Owner and accountant approval of terms, tax, publication and payment",
+    "Live payments and customer actions disabled"
+  ],
+  "risk": "medium",
+  "rollback": "Revert scoped offer and UI changes. No real payment or publication was enabled."
+}

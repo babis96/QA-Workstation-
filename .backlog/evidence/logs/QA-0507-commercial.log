@@ -1,0 +1,25 @@
+✔ first-client proposal binds exact scope and remains unapproved (7.666711ms)
+✔ proposal rejects unapproved scope, excessive limits and unknown terms (2.431235ms)
+✔ invoice stays a draft and detects changed offer bytes (1.226253ms)
+✔ fixture payment display rejects mismatch and cannot verify real funds (1.203209ms)
+✔ private offer endpoint rejects stale revisions and never changes intake (104.952778ms)
+✔ intake derives quote from exact scope and rejects excess or mixed domains (4.238672ms)
+✔ draft revisions persist per tenant and stale updates cannot overwrite (24.87574ms)
+✔ signed consent expires or revokes and a changed scope requires new approval (370.285997ms)
+✔ preparation normalizes scoped paths and creates an unapproved versioned quote (4.234535ms)
+✔ preparation collects missing fields without inventing scope (0.409562ms)
+✔ preparation rejects cross-origin, credential, query, duplicate and excessive scope (1.662333ms)
+✔ intake HTTP rejects unauthorized origins, missing sessions and stale revisions (133.587365ms)
+✔ intake browser saves and resumes a localized draft without starting an audit (1135.064089ms)
+✔ intake HTTP accepts only scoped signed evidence and records revocation (44.960768ms)
+✔ localized offers reuse immutable quote contract and cannot send or charge (3.408431ms)
+✔ ECJA-099 maximum scope quote and deterministic replay (10.976898ms)
+✔ unknown versions and invalid scope fail closed (7.364217ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2620.686591
