@@ -142,3 +142,6 @@ compared 36 of 37 targets, detected the visual regression and blocked the
 catalog-unavailable target. The two clean controls had no visual difference.
 Origin HTTP and exposure checks were exercised on local HTTP. The TLS check
 remained skipped there. Warnings and blocked checks require review.
+
+The accompanying `docs/aster-benchmark-evidence.json` records the observed
+metrics, case-level fault matches, source commits and evidence hashes.

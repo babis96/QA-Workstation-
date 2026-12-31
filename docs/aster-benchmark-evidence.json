@@ -1,0 +1,517 @@
+{
+  "scope": "Aster synthetic lab only. These observations do not certify the full Workstation or real payment providers.",
+  "siteSourceCommit": "e8bf1a43bf6b6564ba7e58d89439ddbed7da64f8",
+  "liveBrowser": {
+    "campaign": "fb706682-246e-46ac-a063-1fdb4a19f27f",
+    "runner": "lab reference",
+    "verdict": "ALL_CASES_MATCH",
+    "metrics": {
+      "cases": 37,
+      "submitted": 37,
+      "truePositives": 39,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "cleanTrueNegatives": 2,
+      "unresolved": 0,
+      "falsePass": 0,
+      "missingChecks": 0,
+      "skippedChecks": 0,
+      "precision": 1,
+      "recall": 1
+    }
+  },
+  "workstationAdapter": {
+    "sourceCommit": "0e922a7424e07599ccfccd0a4552e6dca1313c77",
+    "verdict": "ALL_CASES_MATCH",
+    "metrics": {
+      "cases": 37,
+      "submitted": 37,
+      "truePositives": 39,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "cleanTrueNegatives": 2,
+      "unresolved": 0,
+      "falsePass": 0,
+      "missingChecks": 0,
+      "skippedChecks": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    "cases": [
+      {
+        "truth": [],
+        "hit": [],
+        "extra": [],
+        "missed": [],
+        "complete": true
+      },
+      {
+        "truth": [],
+        "hit": [],
+        "extra": [],
+        "missed": [],
+        "complete": true
+      },
+      {
+        "truth": [
+          "api_currency"
+        ],
+        "hit": [
+          "api_currency"
+        ],
+        "extra": [],
+        "missed": [],
+        "complete": true
+      },
+      {
+        "truth": [
+          "auth_bypass"
+        ],
+        "hit": [
+          "auth_bypass"
+        ],
+        "extra": [],
+        "missed": [],
+        "complete": true
+      },
+      {
+        "truth": [
+          "auth_bypass",
+          "consent_tracker"
+        ],
+        "hit": [
+          "auth_bypass",
+          "consent_tracker"
+        ],
+        "extra": [],
+        "missed": [],
+        "complete": true
+      },
+      {
+        "truth": [
+          "broken_image"
+        ],
+        "hit": [
+          "broken_image"
+        ],
+        "extra": [],
+        "missed": [],
+        "complete": true
+      },
+      {
+        "truth": [
+          "broken_image",
+          "missing_image_alt"
+        ],
+        "hit": [
+          "broken_image",
+          "missing_image_alt"
+        ],
+        "extra": [],
+        "missed": [],
+        "complete": true
+      },
+      {
+        "truth": [
+          "broken_product_link"
+        ],
+        "hit": [
+          "broken_product_link"
+        ],
+        "extra": [],
+        "missed": [],
+        "complete": true
+      },
+      {
+        "truth": [
+          "catalog_500"
+        ],
+        "hit": [
+          "catalog_500"
+        ],
+        "extra": [],
+        "missed": [],
+        "complete": true
+      },
+      {
+        "truth": [
+          "checkout_500"
+        ],
+        "hit": [
+          "checkout_500"
+        ],
+        "extra": [],
+        "missed": [],
+        "complete": true
+      },
+      {
+        "truth": [
+          "checkout_500",
+          "price_mismatch"
+        ],
+        "hit": [
+          "price_mismatch",
+          "checkout_500"
+        ],
+        "extra": [],
+        "missed": [],
+        "complete": true
+      },
+      {
+        "truth": [
+          "consent_tracker"
+        ],
+        "hit": [
+          "consent_tracker"
+        ],
+        "extra": [],
+        "missed": [],
+        "complete": true
+      },
+      {
+        "truth": [
+          "crm_missing"
+        ],
+        "hit": [
+          "crm_missing"
+        ],
+        "extra": [],
+        "missed": [],
+        "complete": true
+      },
+      {
+        "truth": [
+          "duplicate_order"
+        ],
+        "hit": [
+          "duplicate_order"
+        ],
+        "extra": [],
+        "missed": [],
+        "complete": true
+      },
+      {
+        "truth": [
+          "exposed_file"
+        ],
+        "hit": [
+          "exposed_file"
+        ],
+        "extra": [],
+        "missed": [],
+        "complete": true
+      },
+      {
+        "truth": [
+          "header_missing"
+        ],
+        "hit": [
+          "header_missing"
+        ],
+        "extra": [],
+        "missed": [],
+        "complete": true
+      },
+      {
+        "truth": [
+          "horizontal_overflow"
+        ],
+        "hit": [
+          "horizontal_overflow"
+        ],
+        "extra": [],
+        "missed": [],
+        "complete": true
+      },
+      {
+        "truth": [
+          "javascript_error"
+        ],
+        "hit": [
+          "javascript_error"
+        ],
+        "extra": [],
+        "missed": [],
+        "complete": true
+      },
+      {
+        "truth": [
+          "layout_shift"
+        ],
+        "hit": [
+          "layout_shift"
+        ],
+        "extra": [],
+        "missed": [],
+        "complete": true
+      },
+      {
+        "truth": [
+          "missing_image_alt"
+        ],
+        "hit": [
+          "missing_image_alt"
+        ],
+        "extra": [],
+        "missed": [],
+        "complete": true
+      },
+      {
+        "truth": [
+          "payment_timeout"
+        ],
+        "hit": [
+          "payment_timeout"
+        ],
+        "extra": [],
+        "missed": [],
+        "complete": true
+      },
+      {
+        "truth": [
+          "pg_bad_signature"
+        ],
+        "hit": [
+          "pg_bad_signature"
+        ],
+        "extra": [],
+        "missed": [],
+        "complete": true
+      },
+      {
+        "truth": [
+          "pg_bad_signature",
+          "pg_stale_webhook"
+        ],
+        "hit": [
+          "pg_bad_signature",
+          "pg_stale_webhook"
+        ],
+        "extra": [],
+        "missed": [],
+        "complete": true
+      },
+      {
+        "truth": [
+          "pg_cart_amount"
+        ],
+        "hit": [
+          "pg_cart_amount"
+        ],
+        "extra": [],
+        "missed": [],
+        "complete": true
+      },
+      {
+        "truth": [
+          "pg_cross_owner"
+        ],
+        "hit": [
+          "pg_cross_owner"
+        ],
+        "extra": [],
+        "missed": [],
+        "complete": true
+      },
+      {
+        "truth": [
+          "pg_duplicate_capture"
+        ],
+        "hit": [
+          "pg_duplicate_capture"
+        ],
+        "extra": [],
+        "missed": [],
+        "complete": true
+      },
+      {
+        "truth": [
+          "pg_refund_overflow"
+        ],
+        "hit": [
+          "pg_refund_overflow"
+        ],
+        "extra": [],
+        "missed": [],
+        "complete": true
+      },
+      {
+        "truth": [
+          "pg_skip_action"
+        ],
+        "hit": [
+          "pg_skip_action"
+        ],
+        "extra": [],
+        "missed": [],
+        "complete": true
+      },
+      {
+        "truth": [
+          "pg_stale_webhook"
+        ],
+        "hit": [
+          "pg_stale_webhook"
+        ],
+        "extra": [],
+        "missed": [],
+        "complete": true
+      },
+      {
+        "truth": [
+          "placeholder_content"
+        ],
+        "hit": [
+          "placeholder_content"
+        ],
+        "extra": [],
+        "missed": [],
+        "complete": true
+      },
+      {
+        "truth": [
+          "price_mismatch"
+        ],
+        "hit": [
+          "price_mismatch"
+        ],
+        "extra": [],
+        "missed": [],
+        "complete": true
+      },
+      {
+        "truth": [
+          "slow_catalog"
+        ],
+        "hit": [
+          "slow_catalog"
+        ],
+        "extra": [],
+        "missed": [],
+        "complete": true
+      },
+      {
+        "truth": [
+          "slow_page"
+        ],
+        "hit": [
+          "slow_page"
+        ],
+        "extra": [],
+        "missed": [],
+        "complete": true
+      },
+      {
+        "truth": [
+          "soft_404"
+        ],
+        "hit": [
+          "soft_404"
+        ],
+        "extra": [],
+        "missed": [],
+        "complete": true
+      },
+      {
+        "truth": [
+          "stock_oversell"
+        ],
+        "hit": [
+          "stock_oversell"
+        ],
+        "extra": [],
+        "missed": [],
+        "complete": true
+      },
+      {
+        "truth": [
+          "tax_rounding"
+        ],
+        "hit": [
+          "tax_rounding"
+        ],
+        "extra": [],
+        "missed": [],
+        "complete": true
+      },
+      {
+        "truth": [
+          "visual_regression"
+        ],
+        "hit": [
+          "visual_regression"
+        ],
+        "extra": [],
+        "missed": [],
+        "complete": true
+      }
+    ],
+    "nativeCheckout": {
+      "passed": 35,
+      "failed": 0,
+      "skipped": 0,
+      "other": 2
+    },
+    "nativeErrors": 2,
+    "globalErrors": 0
+  },
+  "patchedJourney": {
+    "passed": 102,
+    "failed": 0,
+    "skipped": 9,
+    "timedOut": 0,
+    "interrupted": 0
+  },
+  "extendedCleanControl": {
+    "targets": 1,
+    "passed": 35,
+    "failed": 0,
+    "skipped": 0,
+    "globalErrors": 0
+  },
+  "visual": {
+    "targets": 37,
+    "statuses": {
+      "pass": 33,
+      "difference": 3,
+      "blocked": 1
+    },
+    "cleanStatuses": [
+      "pass",
+      "pass"
+    ],
+    "visualRegression": [
+      {
+        "status": "difference",
+        "ratio": 0.3291796875
+      }
+    ],
+    "referenceStabilityRatio": 0
+  },
+  "origin": {
+    "transport": "local HTTP",
+    "statuses": {
+      "passed": 7,
+      "skipped": 1
+    },
+    "warnings": [
+      "robots.txt και sitemap.xml: HTTP-ROBOTS-DISALLOW-ALL μπλοκάρει όλους τους crawlers (αναμενόμενο μόνο σε staging) · HTTP-ROBOTS-NO-SITEMAP · HTTP-SITEMAP-PRIVATE-EMPTY intentionally has no indexable URLs",
+      "favicon, manifest, security.txt: HTTP-NO-SECURITY-TXT"
+    ],
+    "tls": "skipped on HTTP"
+  },
+  "sourceEvidenceSha256": {
+    "1798674010811-report.json": "0c09713821c351218f8c5691a0b5a27a04dcac8fab1c0b38dc8e5b77c81ecf20",
+    "1798674010811-results.json.native.json": "bce946ddab515c5ee80f93e7ad65d4508da7071bfb455fc8da680b002894375e",
+    "journey-readiness-v2-suites.json": "5e0e204c047c8cc4d984376b2c58c4ce1f1ada2b6a1356f2e5b13a49685bf136",
+    "extended-1798677437448-report.json": "497ab895c1c6dd35212c9c862d3a0279a77b0de3a14d26580400e90aad8838e7",
+    "origin-final-1798677663.json": "69767cdfe4a590de83f7b1e4a1ff1bcf3b948ba816ab43bc74ef21d263c3743c",
+    "visual-v8-1798676621112/report.json": "d43859ca34826e60ace6a95c3f382dfc43d08dc7c61d8f288ae46a528903cdea"
+  },
+  "limitations": [
+    "The hosted browser result uses the lab reference runner.",
+    "The normalized Workstation run used the pinned adapter before the later native-suite improvements.",
+    "Two original search journeys timed out; direct-product checkout was evaluated separately.",
+    "Real payment provider sandbox credentials and production certification were not exercised."
+  ]
+}
