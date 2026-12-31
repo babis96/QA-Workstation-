@@ -2,16 +2,16 @@
   "schema_version": 1,
   "package_id": "QA-0503",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "bf532521e51c1b27d8bed9fd4aac8a8585d46c2d",
+  "source_commit": "346d6d5101a25173924fd74de28356d7d360a25e",
   "engineering_complete": false,
   "artifacts": [
     {
       "path": "certifications/PRODUCT-FIX-COMPLETION-AUDIT.json",
-      "sha256": "3a3956d89a91676f02ba7bfdf808a19ac7df5c74e283028be2949b92c755c7d7"
+      "sha256": "537fc223703a38a18096acc365c433a40af9b2936e0bb69dc7396a745b4767bd"
     },
     {
       "path": "config/product-implementation-trace.json",
-      "sha256": "67bf95f13bc444499c00aafa4fd42b1057c41bfbf9c0ed561d376cbec29d769a"
+      "sha256": "db59b77c1cb06c1dea47103b4adb1f4e2f8625cd473dd8606655f7e6836af558"
     },
     {
       "path": "config/product-mandatory-gates.json",
@@ -101,7 +101,7 @@
         "mandatory verifier rejects missing or misplaced TAP plans and truncated trailers",
         "mandatory suite paths accept both module formats and reject traversal"
       ],
-      "log_path": ".backlog/evidence/logs/QA-0503-bf5325-r0.log",
+      "log_path": ".backlog/evidence/logs/QA-0503-346d6d-r0.log",
       "log_sha256": "247d436e9b2717dc23a803aef88556580672e8cfea57f8b8d4523f9e79f1b6bb"
     },
     {
@@ -120,7 +120,7 @@
         "test_valid_but_wrong_source_digest_is_rejected",
         "test_valid_but_wrong_tree_is_rejected"
       ],
-      "log_path": ".backlog/evidence/logs/QA-0503-bf5325-r1.log",
+      "log_path": ".backlog/evidence/logs/QA-0503-346d6d-r1.log",
       "log_sha256": "b4601f1b41153b2c86cbd958ce1cc590670596bc74de21feb18efa971685140b"
     },
     {
@@ -136,7 +136,7 @@
         "test_pinned_candidate_and_generated_file",
         "test_wrong_parent_and_tree_are_rejected"
       ],
-      "log_path": ".backlog/evidence/logs/QA-0503-bf5325-r2.log",
+      "log_path": ".backlog/evidence/logs/QA-0503-346d6d-r2.log",
       "log_sha256": "1baca45b711b37332595ad73248958fef3be7179e34a0b398e44158eb8550cb1"
     },
     {
@@ -156,7 +156,7 @@
         "test_removed_review_dependency_rejected",
         "test_stale_report_is_rejected"
       ],
-      "log_path": ".backlog/evidence/logs/QA-0503-bf5325-r3.log",
+      "log_path": ".backlog/evidence/logs/QA-0503-346d6d-r3.log",
       "log_sha256": "f59b4d50605d2261d7fef3020a0615c01140e772c7d3a6a2de21acadc4f4e7dd"
     },
     {
@@ -175,7 +175,7 @@
         "test_unexecuted_test_is_rejected",
         "test_wrong_commit_and_missing_receipt_are_rejected"
       ],
-      "log_path": ".backlog/evidence/logs/QA-0503-bf5325-r4.log",
+      "log_path": ".backlog/evidence/logs/QA-0503-346d6d-r4.log",
       "log_sha256": "1ad5e1b22c82a503286ba4b16f4a9a7b61e16cebbfbd1f13b24a91df07563b53"
     },
     {
@@ -190,7 +190,7 @@
         "test_missing_execution_and_changed_source_links_fail_closed",
         "test_new_scoped_binding_rejects_changed_deliverable_and_missing_run"
       ],
-      "log_path": ".backlog/evidence/logs/QA-0503-bf5325-r5.log",
+      "log_path": ".backlog/evidence/logs/QA-0503-346d6d-r5.log",
       "log_sha256": "46edd58093af2d4798d027c889691eeb2f1712dc947696a6abca69e9e62126fb"
     },
     {
@@ -204,7 +204,7 @@
         "test_missing_executed_name_fails_closed",
         "test_scoped_bindings_match_reviewed_sources"
       ],
-      "log_path": ".backlog/evidence/logs/QA-0503-bf5325-r6.log",
+      "log_path": ".backlog/evidence/logs/QA-0503-346d6d-r6.log",
       "log_sha256": "484fc719c58645afa859d55d2a28cdda2b2caf58d8013548c293176b51d9b6d3"
     }
   ],

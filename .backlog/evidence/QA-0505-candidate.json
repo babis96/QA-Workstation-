@@ -2,24 +2,36 @@
   "schema_version": 1,
   "package_id": "QA-0505",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "4dc991d62689fc3e71535ceb928aa234c40c0631",
+  "source_commit": "346d6d5101a25173924fd74de28356d7d360a25e",
   "engineering_complete": false,
   "artifacts": [
     {
       "path": "config/first-client-export-inventory.json",
-      "sha256": "f986882adf3fcb3b7e4146f59f197533f9e747174f5e49ff0251d7916fe7c030"
+      "sha256": "c2f9d196ae1568f7221bd6b1dc836b3527f5ae859894ab0c53ad708e3235c73e"
     },
     {
       "path": "config/first-client-export-reviews.json",
-      "sha256": "5168c310aa680e49585039af83e4aa6afea2b7ee557d3a574e831966b0e1114b"
+      "sha256": "2e27a54f9ec3f3e1fee2da9827c408421572feee49edab3a85eb8bbbbd3358b2"
+    },
+    {
+      "path": "config/first-client-output-revalidation.json",
+      "sha256": "ca5986f1e7981e5c72f248e17a923d710a448f199f51f654fa62d8f5e34758d5"
     },
     {
       "path": "docs/local-output-privacy.md",
       "sha256": "37e3c4de1eb3363d1043af8e0a24c0b18750a402b9ee14d01c21c05e77101f72"
     },
     {
+      "path": "lib/aster-private-output.mjs",
+      "sha256": "b1cc12c335aaffe92e1c9597b8b79c57d589fa0715d2bc3209c95025b2dcea00"
+    },
+    {
       "path": "lib/evidence-receipt.cjs",
       "sha256": "686ab8722e7e6e9d27c629e5b179ee36740d26c3344cda06b76d8ee1f3503009"
+    },
+    {
+      "path": "lib/phase-eh-export-audit.mjs",
+      "sha256": "7e2f1d31f0eaa71051a57edb76b3d543e862a008b1f82ff378411826543794e6"
     },
     {
       "path": "lib/private-client-delivery-review.mjs",
@@ -42,12 +54,52 @@
       "sha256": "ae38b003abc02659633d57a89769e9b6b4f17f643097671070563e4d2f748d01"
     },
     {
+      "path": "scripts/aster-arena-reporter.mjs",
+      "sha256": "3b14ca0257948c3a78e38dc2a00bd9e7e85373cbb8591dd9ae820f8cd00b322a"
+    },
+    {
+      "path": "scripts/aster-arena-run.mjs",
+      "sha256": "64c32add7553830f73e3744350aa814caf77bcf4cbe0736c2e687ff4ac8bb04d"
+    },
+    {
+      "path": "scripts/aster-native-reporter.mjs",
+      "sha256": "fa031f624eb38ea4b0be43704402d040b982c850f3537c48a1a8d009ed7a4823"
+    },
+    {
+      "path": "scripts/aster-native-suites.mjs",
+      "sha256": "5597b0df13eba0482a835bfe23b10d75b758aa73b9e920af480960562370c948"
+    },
+    {
+      "path": "scripts/aster-origin-checks.mjs",
+      "sha256": "1ba55ad37573303fa3616a93164a68000e9e1182f624c803dd68461dfd92b7f0"
+    },
+    {
+      "path": "scripts/aster-origin-reporter.mjs",
+      "sha256": "88ba196fd372c8e16152e98e136d29f4809fdd1d553ea768a1afada0b736714f"
+    },
+    {
+      "path": "scripts/aster-visual-run.mjs",
+      "sha256": "6bd1c122f464dc4bc62e8b02858a4fd324f681881be38f8910825503db251def"
+    },
+    {
       "path": "scripts/check-phase-b-d.integration.test.mjs",
       "sha256": "8b204e66b87794e05bc075f8f281578260d3a3c2c4c7c08756c6d51b5fd120cb"
     },
     {
       "path": "scripts/client-report.mjs",
       "sha256": "533e943e0db94173e7324e060ab3357db2296017275adb5bb3bf4284d78408de"
+    },
+    {
+      "path": "scripts/independent_product_audit.py",
+      "sha256": "a34f0aaa5ecf3ebedc263ff5a9ead01452a8df18e3a441d823705cd56365eef1"
+    },
+    {
+      "path": "scripts/render-premium-design-proof.mjs",
+      "sha256": "748f1fafb94df470ab215305b3f41217b423a0a373a63032638b60056c75dac0"
+    },
+    {
+      "path": "tests/aster-private-output.test.mjs",
+      "sha256": "b49ae808bc9e8d2508325871dc541659c4f644a6de41caa71c89f1aeed0171f1"
     },
     {
       "path": "tests/client-artifact-privacy.test.mjs",
@@ -152,10 +204,8 @@
         "captures bind scope, revision, case, browser, viewport, finding and bytes",
         "tampering with bytes, metadata or signature is rejected"
       ],
-      "raw_sha256": "8f287a6b0625e7c6e60fa482d3397260914221bde9e06ea1ad663f60201cb079",
-      "log_path": ".backlog/evidence/logs/QA-0505-r2.log",
-      "log_sha256": "3870f494ec336b873665e554e448680466ea777f94b6935443cf5796117ae406",
-      "environment": "Clean detached source checkout. Browser checks use local diagnostic Chromium where applicable. Independent verification remains required."
+      "log_path": ".backlog/evidence/logs/QA-0505-346d6d-r0.log",
+      "log_sha256": "65d35256d83e212dfe3e1337ea6b44443429e7fa9407c5808e082606263c0d36"
     },
     {
       "command": "python3 -m unittest discover -s tests/python -p test_export_inventory_audit.py -v",
@@ -172,10 +222,8 @@
         "test_retest_named_writer_is_inventoried",
         "test_unregistered_writer_and_duplicate_rows_are_rejected"
       ],
-      "raw_sha256": "77b090e0e6e2e850e48e5f05a475075a01d53ea3a40a4e5b8a63ed34fb901e11",
-      "log_path": ".backlog/evidence/logs/QA-0505-py0.log",
-      "log_sha256": "96895c61b85b81fded7611055c23c3b4d6159a4bd44d56fab70da1be42422c59",
-      "environment": "Clean detached source checkout, Python unittest. Synthetic local checks only."
+      "log_path": ".backlog/evidence/logs/QA-0505-346d6d-r1.log",
+      "log_sha256": "96895c61b85b81fded7611055c23c3b4d6159a4bd44d56fab70da1be42422c59"
     },
     {
       "command": "python3 -m unittest discover -s tests/python -p test_independent_product_audit.py -v",
@@ -196,10 +244,8 @@
         "test_missing_duplicate_and_changed_bindings_are_rejected",
         "test_scoped_bindings_and_support_are_counted_separately"
       ],
-      "raw_sha256": "6ffda782369119404a9d9fde8d6f273b84e3eec55501d3eae50f816ffcde236b",
-      "log_path": ".backlog/evidence/logs/QA-0505-py1.log",
-      "log_sha256": "8f9d37afcc6c2338fa7855812078733c0a2fee74eaf81439ed1a254afcb2f8c6",
-      "environment": "Clean detached source checkout, Python unittest. Synthetic local checks only."
+      "log_path": ".backlog/evidence/logs/QA-0505-346d6d-r2.log",
+      "log_sha256": "8f9d37afcc6c2338fa7855812078733c0a2fee74eaf81439ed1a254afcb2f8c6"
     },
     {
       "command": "python3 -m unittest discover -s tests/python -p test_legacy_resolution.py -v",
@@ -212,10 +258,8 @@
         "test_changed_candidate_set_cannot_hide_a_collision",
         "test_missing_duplicate_and_stale_reviews_are_rejected"
       ],
-      "raw_sha256": "448b94b4cd1d8fe5e88859c961a4f184c6f80ff977bce889a26a20711d3b9cd1",
-      "log_path": ".backlog/evidence/logs/QA-0505-py2.log",
-      "log_sha256": "29b6ba116fe00fd3801523c245d9b688d81d0f2de20d17744b49a007a254e18d",
-      "environment": "Clean detached source checkout, Python unittest. Synthetic local checks only."
+      "log_path": ".backlog/evidence/logs/QA-0505-346d6d-r3.log",
+      "log_sha256": "29b6ba116fe00fd3801523c245d9b688d81d0f2de20d17744b49a007a254e18d"
     },
     {
       "command": "python3 -m unittest discover -s tests/python -p test_legacy_implementation_audit.py -v",
@@ -228,10 +272,8 @@
         "test_matching_blobs_do_not_claim_unavailable_branch_objects",
         "test_missing_and_duplicate_ids_are_rejected"
       ],
-      "raw_sha256": "8264491d9ff961d6e697ac1fb4dcad2736cd959248d1a1bbda3538b822826ccb",
-      "log_path": ".backlog/evidence/logs/QA-0505-py3.log",
-      "log_sha256": "dde37084f2b440be69ba09a592f130ace6bf233e13d0f83134c0c6ebe639069b",
-      "environment": "Clean detached source checkout, Python unittest. Synthetic local checks only."
+      "log_path": ".backlog/evidence/logs/QA-0505-346d6d-r4.log",
+      "log_sha256": "dde37084f2b440be69ba09a592f130ace6bf233e13d0f83134c0c6ebe639069b"
     },
     {
       "command": "python3 -m unittest discover -s tests/python -p test_order_receipt_records.py -v",
@@ -244,10 +286,24 @@
         "test_duplicates_and_trailing_compressed_data_are_rejected",
         "test_exact_receipt_and_pdf_binding"
       ],
-      "raw_sha256": "0c159c5c55594bce211b4a83fb9165a663adbaf6d5a568d799d8014811a1e43c",
-      "log_path": ".backlog/evidence/logs/QA-0505-py4.log",
-      "log_sha256": "3d433d16e8c9aee1b1c5253eee9863dcf71adc1cd1df405e6eb77af212179c0a",
-      "environment": "Clean detached source checkout, Python unittest. Synthetic local checks only."
+      "log_path": ".backlog/evidence/logs/QA-0505-346d6d-r5.log",
+      "log_sha256": "3d433d16e8c9aee1b1c5253eee9863dcf71adc1cd1df405e6eb77af212179c0a"
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/aster-private-output.test.mjs",
+      "exit_code": 0,
+      "executed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "Aster output rejects public directories links and existing files",
+        "Aster reporters write scoped private results and reject public destinations",
+        "design proof rejects a public destination before starting a browser",
+        "Aster commands reject public destinations before any browser work",
+        "Aster delegated writers remain in the export inventory"
+      ],
+      "log_path": ".backlog/evidence/logs/QA-0505-346d6d-r6.log",
+      "log_sha256": "bf40d6856bdfdbf6ff87074d3658aa66390ad5159b7bd8274033f3d0e8770bcb"
     }
   ],
   "coverage": [
