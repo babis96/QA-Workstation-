@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "package_id": "QA-0508",
+  "status": "CANDIDATE_EVIDENCE_READY",
+  "source_commit": "dfcd3f8debe0cdb8ae3b3c06b81a32a0b6c8b6e5",
+  "artifacts": [
+    {
+      "path": "lib/customer-onboarding.mjs",
+      "sha256": "f8edc6a468448c53b761e92cae238026225a28dc8fb76d9618634985482279b0"
+    },
+    {
+      "path": "lib/onboarding-http.mjs",
+      "sha256": "0fd57b3cc40d14b1c1f57994b4dffeeb5d836d59de69639a2296b4075be0f214"
+    },
+    {
+      "path": "lib/onboarding-jobs.mjs",
+      "sha256": "c97ed49ffbb3ec2b284890cb3763997c3695f8aff5a967a4d5db5fc1fb5c6809"
+    },
+    {
+      "path": "lib/qbe-intake-consent.cjs",
+      "sha256": "9b9dde02999613f8a37e9b5f7b3ee647c8757fd5c6e775e2e6f39b8bcd19a3db"
+    },
+    {
+      "path": "lib/qbe-intake-history.cjs",
+      "sha256": "80c086ff65298a893a4ad7e0745a4b6ec2a3e1955376118f7c459852bde951ed"
+    },
+    {
+      "path": "lib/product-business-rules.mjs",
+      "sha256": "a0a6b31379375ab14b2e798507247ea1983f29b6a655ea6fa9200a3bc7f85a3e"
+    },
+    {
+      "path": "scripts/onboarding.mjs",
+      "sha256": "9985b8a8a3a66603fcf00189a04c3000f3bb953d4c9320b074e6d8b6cff6a4b5"
+    },
+    {
+      "path": "scripts/audit-onboarding-consent.mjs",
+      "sha256": "8508c54f82a900a7c57b3173ffea10ca1ff89c7371f2ff881367caca04d518ee"
+    },
+    {
+      "path": "public/onboarding/app.js",
+      "sha256": "0b2ce1dd484753780f749b04596a16dba2bd14a83b13bda346f25a6a8ddb890b"
+    },
+    {
+      "path": "public/onboarding/index.html",
+      "sha256": "1fb0893cfb0c9bc18af0d934173ea84427f1d50f7c4849d0dfc22092ad3dc62f"
+    },
+    {
+      "path": "public/onboarding/style.css",
+      "sha256": "5c8ccaa3c39367451b8e7eb0558d6c0c12362fe2d1c9b5f861027168d5e1af4c"
+    },
+    {
+      "path": "tests/node/customer-onboarding.node.mjs",
+      "sha256": "4b05006386b4cbfcc9c09e031428e6e8b4c29896e14e3ef817a8decb0509dea2"
+    },
+    {
+      "path": "tests/browser/customer-onboarding.ui.mjs",
+      "sha256": "7b85f00f5fd4d9df28891e8dd816c1c9f0957836e592c36147284b5faf9a7d07"
+    },
+    {
+      "path": "docs/first-client-portal.md",
+      "sha256": "da195c0b8af119db7e1134a81aa0a518f29884ea40e79bc2a3fadf25153d87cb"
+    }
+  ],
+  "verification": [
+    {
+      "command": "QA_EH_CHROMIUM=/tmp/chromium CHROMIUM_EXECUTABLE_PATH=/tmp/chromium node --test tests/node/customer-onboarding.node.mjs tests/domain-control.test.cjs tests/qbe-domain-intelligence.test.cjs tests/qbe-intake-history.test.cjs tests/qbe-intake-draft.test.mjs tests/browser/customer-onboarding.ui.mjs tests/private-signed-package-trust.test.mjs",
+      "exit_code": 0,
+      "executed": 23,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "client portal wizard renders and submits on desktop and mobile",
+        "real loopback TXT verification binds the signed challenge and proof to the draft",
+        "DNS verification rejects missing tokens changed scope expired challenges and wrong keys",
+        "trusted signatures cannot turn opaque or modified source bytes into DNS proof",
+        "verifier CLI creates private challenges without exposing keys or overwriting files",
+        "scope, isolation, versioning and proof gates",
+        "DNS observation cannot overwrite a concurrent revision",
+        "HTTP, automated intake, private export, and independent certification",
+        "expired and used links cannot authenticate",
+        "archival enforces retention and purges only recognized private files",
+        "failed mail is retried without sending expired login links",
+        "colleague invitations expose one question and reject stale or foreign answers",
+        "expired permission blocks further admission and can be reopened",
+        "revocation blocks admission and preserves the audit trail",
+        "shipping without a free threshold and legacy rule profiles remain supported",
+        "first-client scope rejects extra journeys and unapproved retest counts",
+        "signed package verifier admits only private unlinked trust registries",
+        "offline domain dedup and platform hints",
+        "intake derives quote from exact scope and rejects excess or mixed domains",
+        "draft revisions persist per tenant and stale updates cannot overwrite",
+        "signed consent expires or revokes and a changed scope requires new approval",
+        "historical proofs reject tampering, foreign scope and missing evidence",
+        "read-only audit command requires private inputs and preserves the database"
+      ],
+      "log_path": ".backlog/evidence/logs/QA-0508-onboarding.log",
+      "log_sha256": "2062425ceecc292be25440893b12a075e065bf0a3c09d7ba863ed319de9bb1f0"
+    }
+  ],
+  "coverage": [
+    {
+      "id": "APQA-002",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/domain-control.test.cjs",
+          "namedCheck": "DNS verification rejects missing tokens changed scope expired challenges and wrong keys"
+        }
+      ],
+      "remaining": "Real merchant authority requires independently enrolled identity."
+    },
+    {
+      "id": "ECJA-004",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/node/customer-onboarding.node.mjs",
+          "namedCheck": "HTTP, automated intake, private export, and independent certification"
+        }
+      ],
+      "remaining": "Real signed customer scope remains external."
+    },
+    {
+      "id": "FIX-003-03",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/domain-control.test.cjs",
+          "namedCheck": "real loopback TXT verification binds the signed challenge and proof to the draft"
+        }
+      ],
+      "remaining": "No real merchant domain or representative enrolled."
+    },
+    {
+      "id": "FIX-003-04",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/node/customer-onboarding.node.mjs",
+          "namedCheck": "revocation blocks admission and preserves the audit trail"
+        }
+      ],
+      "remaining": "Independent review of revision and expiry semantics required."
+    },
+    {
+      "id": "QA-0352",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/private-signed-package-trust.test.mjs",
+          "namedCheck": "signed package verifier admits only private unlinked trust registries"
+        }
+      ],
+      "remaining": "Shared trust reader integration requires independent review."
+    },
+    {
+      "id": "QA-0353",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/node/customer-onboarding.node.mjs",
+          "namedCheck": "HTTP, automated intake, private export, and independent certification"
+        }
+      ],
+      "remaining": "Historical signed scope rebuilt and tamper tested with synthetic keys."
+    },
+    {
+      "id": "QBE-040",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/node/customer-onboarding.node.mjs",
+          "namedCheck": "HTTP, automated intake, private export, and independent certification"
+        }
+      ],
+      "remaining": "Real representative identity remains unverified."
+    },
+    {
+      "id": "QBE-041",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/node/customer-onboarding.node.mjs",
+          "namedCheck": "first-client scope rejects extra journeys and unapproved retest counts"
+        }
+      ],
+      "remaining": "Production remains denied; actual staging permission is external."
+    }
+  ],
+  "environment": "Synthetic local DNS and identity; alternate Chromium 158, not pinned browser certification",
+  "remaining": [
+    "Independent review of original acceptance and trust integrations",
+    "Real merchant domain and representative proof required",
+    "No customer execution or external mail authorized"
+  ],
+  "risk": "medium",
+  "rollback": "Revert portal and scoped-history additions. Preserve private audit records under the approved retention policy."
+}
