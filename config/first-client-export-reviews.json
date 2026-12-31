@@ -236,6 +236,17 @@
       }
     },
     {
+      "path": "scripts/qa-hub.mjs",
+      "sha256": "b327065bf98566420cbd1f14c9f235b5ca4cabc74e01e3222edf057d96128dc8",
+      "status": "scoped-review",
+      "reason": "The private hub output and preview routes have a scoped synthetic witness. Resource limits do not establish production authorization.",
+      "test": {
+        "path": "tests/qa-hub-private.test.mjs",
+        "sha256": "9e3ffc65392bf057b1783f649270ff2877af5fc4edc7cf7a94bd41472b5c21c1",
+        "name": "hub confines drafts, reports and previews to private storage"
+      }
+    },
+    {
       "path": "scripts/qa-runtime-cache.mjs",
       "sha256": "ade92190b54590433d68b794416f154a8e97f97458b0c70ff998b7a3757566f4",
       "status": "review-required",

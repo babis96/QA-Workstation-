@@ -212,6 +212,21 @@
       }
     },
     {
+      "id": "OUT-045",
+      "path": "scripts/qa-hub.mjs",
+      "historical_sha256": "5c56a19a01dfeb674f9aac55ae2819118c086e2af9e183942e8a9f1165d4b57d",
+      "current_sha256": "b327065bf98566420cbd1f14c9f235b5ca4cabc74e01e3222edf057d96128dc8",
+      "source_change_commit": null,
+      "change_reference": "first-client local resource limits",
+      "reason": "Hub local subprocesses now use bounded Linux resource execution. The private-output behavior retains the existing scoped witness.",
+      "test": {
+        "path": "tests/qa-hub-private.test.mjs",
+        "sha256": "9e3ffc65392bf057b1783f649270ff2877af5fc4edc7cf7a94bd41472b5c21c1",
+        "name": "hub confines drafts, reports and previews to private storage",
+        "witness": "qa-hub.mjs"
+      }
+    },
+    {
       "id": "OUT-056",
       "path": "scripts/test-premium-v4.mjs",
       "historical_sha256": "28941db1dd6886d0d873f2f53c0d8777ab0b00f4ed4a79b5209bd139aae38b06",

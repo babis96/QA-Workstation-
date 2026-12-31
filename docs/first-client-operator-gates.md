@@ -65,6 +65,18 @@ separate read-only gate assessment and independent verification for G0–G3.
 The checkpoint key is local recovery material and is not an independent
 certification key. Linux file locking is required for resumable execution.
 
+## Local hub resource limits
+
+The hub runs its local verification and audit subprocesses on Linux or WSL
+with a 1,800-second CPU limit per process, a 24 GiB address-space limit per
+process, the requested wall deadline, and a sampled 2 GiB process-group
+resident-memory limit. Observed CPU is also accumulated across the group.
+The resident-memory and aggregate CPU checks are sampled every 100 ms and can
+miss short-lived processes or peaks. Kernel limits apply per process.
+Unsupported hosts fail closed for these jobs. Exit 125 indicates an unavailable
+or exceeded limit, 124 a deadline, and 130 cancellation. Provider credentials
+are removed from the subprocess environment. No paid calls are configured.
+
 ## Synthetic financial coverage
 
 Run `node scripts/ecja-local-financial.mjs` to exercise the fixed financial

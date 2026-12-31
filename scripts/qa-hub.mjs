@@ -3,6 +3,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import {execute} from '../lib/gate-runner.mjs';
+import {executeBudgeted,HUB_RESOURCE_BUDGET} from '../lib/local-resource-budget.mjs';
 import {validSlug} from '../dashboard/report-contract.mjs';
 import {loadReport,renderReport} from '../dashboard/report-view.mjs';
 import {acquirePrivateArtifactLock,privateArtifactDirectory,readPrivateArtifact,writePrivateArtifact}
@@ -62,7 +63,7 @@ async function main(){
  const node=(script,...args)=>{
   const file=path.join(root,'scripts',script+'.mjs');
   ensure(fs.existsSync(file),'Missing '+script);
-  return execute(process.execPath,[file,...args],opts);
+  return executeBudgeted(process.execPath,[file,...args],{...opts,budget:HUB_RESOURCE_BUDGET});
  };
  const lock=acquirePrivateArtifactLock(path.join(output,'.qa-hub.lock'));
  try{
