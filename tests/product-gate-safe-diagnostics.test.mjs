@@ -4,7 +4,16 @@ import {safeGateFailure} from '../lib/product-gate-diagnostics.mjs';
 test('gate diagnostics expose only pinned names and fixed categories',()=>{
  const tap="# Subtest: H-03 scoped browser\nnot ok 3 - H-03 scoped browser\n  ---\n  error: |-\n    Expected values to be strictly equal: private@example.org\n  code: 'ERR_ASSERTION'\n  ...\nnot ok 4 - untrusted secret\n  error: secret\n  ...\n";
  const result=safeGateFailure(tap,'token=private',['H-03 scoped browser']);
- assert.deepEqual(result,[{name:'H-03 scoped browser',signals:['ASSERTION']}]);
+ assert.deepEqual(result,[{name:'H-03 scoped browser',signals:['ASSERTION'],codes:['ERR_ASSERTION']}]);
  assert.doesNotMatch(JSON.stringify(result),/private|secret|token|untrusted/);
  assert.deepEqual(safeGateFailure('','TimeoutError: private',[]),[{name:'RUNNER',signals:['TIMEOUT']}]);
+});
+test('gate diagnostics allow only fixed source locations and error codes',()=>{
+ const tap="not ok 5 - H-05 package\n  ---\n  error: SECRET SIGNATURE_INVALID FINDING_REVIEW_SIGNATURE_INVALID\n"+
+  "  stack: |-\n    at fn (file:///private/runner/tests/phase-eh-browser.test.mjs:235:9)\n"+
+  "    at fn (file:///private/runner/lib/unknown.mjs:12:3)\n  ...";
+ const result=safeGateFailure(tap,'',['H-05 package']);
+ assert.deepEqual(result[0].locations,['tests/phase-eh-browser.test.mjs:235:9']);
+ assert.deepEqual(result[0].codes,['FINDING_REVIEW_SIGNATURE_INVALID']);
+ assert.doesNotMatch(JSON.stringify(result),/SECRET|private|unknown|runner/);
 });
