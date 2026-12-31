@@ -39,3 +39,53 @@ and a matching durable CRM receipt. A failed receipt insert rolls back the
 synthetic order and stock change. The fixture accepts no card data and has no
 payment-provider or external CRM connection. These observations cannot prove
 real payment processing or authorize a customer transaction.
+
+## Synthetic checkout journeys and lab performance
+
+Run `node scripts/ecja-local-journey.mjs` for the fixed 21 checkout,
+accessibility and responsive journeys in Chromium, Firefox and WebKit. Each
+journey uses its own loopback fixture and stops before order submission.
+The test account and transient errors exist only in the fixture.
+
+Run `node scripts/ecja-local-performance.mjs` for six Chromium lab cases.
+Three cold contexts collect LCP, CLS and navigation TTFB against synthetic
+thresholds. Third-party attribution uses a second loopback origin. Lab
+measurements never establish field INP or a merchant performance budget.
+
+## TLS and visual approval
+
+Run `node scripts/ecja-local-transport.mjs` to observe the three browsers
+against an ephemeral self-signed loopback server. T093 permits the temporary
+certificate only in the isolated mixed-content experiment. T094 leaves normal
+certificate validation enabled and requires rejection of the untrusted
+certificate. No external resource is fetched.
+
+T077 requires an independently approved visual reference for each browser.
+Set `ECJA_VISUAL_BASELINE_DIRECTORY` to an existing private directory and
+run `node scripts/ecja-local-visual.mjs --prepare chromium` (repeat for
+Firefox and WebKit). This writes a masked PNG and an unsigned request. An
+independently enrolled QA reviewer must sign the exact request with decision,
+reviewer ID, issue and expiry times. Store the signed JSON as
+`<browser>.review.json` beside the PNG. The separately provisioned
+`ECJA_REVIEW_TRUST_PATH` must identify that reviewer's public key and role.
+Run `node scripts/ecja-local-visual.mjs` to compare. Missing, stale, altered
+or untrusted approval blocks comparison. Preparation never signs or approves.
+The synthetic signing tests do not supply a real approved reference.
+
+## Local evidence ledger
+
+The 121-case plan now routes each case to an owned runner or the independent
+visual approval gate. Browser observations require all three engines for
+local completion. Performance observations use Chromium lab instrumentation.
+Neither local observation nor a complete matrix confers release approval.
+
+Set `QA_ECJA_LEDGER_PATH` to an absolute SQLite path in an existing private
+directory outside the worktree. On a clean checkout run
+`node scripts/ecja-local-ledger.mjs --cases ECJA-T106,ECJA-T077 --engines chromium --run-id example_run`.
+The command records the source commit, rule and fixture digests, exact plan,
+per-case and per-browser results, limitations and a canonical digest. It exits
+2 if any selected case remains blocked or failed. Use the same arguments with
+`--verify` to check the stored record. Repeating an identical run ID reads
+the existing record. Changing its scope is rejected. This local database
+provides integrity checks and append-only application records. It does not
+provide an independent signature or authorize a customer action.

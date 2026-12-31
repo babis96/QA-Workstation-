@@ -20,19 +20,29 @@ createProductGateDirectory(out);
 const reports=[];
 for(const [index,suite] of manifest.suites.entries()){
  if(!isProductSuitePath(suite.file))throw Error('INVALID_SUITE_PATH');
+ let phase='RUN';
+ try{
  const env={...process.env};delete env.NODE_TEST_CONTEXT;
  const run=spawnSync(process.execPath,['--test','--test-reporter=tap','--test-concurrency=1',suite.file],
   {cwd:root,env,encoding:'utf8',timeout:1800000,maxBuffer:32*1024*1024});
  const tap=run.stdout||'',stderr=run.stderr||'';
+ phase='OUTPUT';
  writeProductGateOutput(out,index+'.tap',tap);
  writeProductGateOutput(out,index+'.stderr',stderr);
  if(run.status!==0||run.error||run.signal){
+  phase='SUITE';
   console.error('FIRST_SUITE_FAILURE '+suite.file+'\n'+firstGateFailure(tap,stderr));
   throw Error('SUITE_FAILED '+suite.file);
  }
+ phase='TAP';
  const names=verifySuiteTap(tap,suite.requiredNames);
  reports.push({file:suite.file,names,tapSha256:digest(tap),stderrSha256:digest(stderr)});
  console.log(suite.file+' '+names.length+'/'+suite.requiredNames.length);
+ }catch(error){
+  const code=/^[A-Z_]{1,100}$/.test(error.message)?error.message:'GATE_ERROR';
+  console.error('GATE_FAILURE '+suite.file+' '+phase+' '+code);
+  throw error;
+ }
 }
 if(sourceDigest(root)!==expectedSource||digest(fs.readFileSync('config/product-mandatory-gates.json'))!==manifestSha)
  throw Error('SOURCE_CHANGED_DURING_RUN');

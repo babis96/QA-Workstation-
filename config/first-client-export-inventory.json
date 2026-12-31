@@ -128,6 +128,21 @@
     "disposition": "internal-review-required"
   },
   {
+    "path": "lib/ecja-local-visual-runner.mjs",
+    "sha256": "945b7739d61f4287d199757faf18e86007d2dad6e84f8ec63c6fa9b62bac4ae9",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": false,
+      "approval": false
+    },
+    "findings": [
+      "PRIVACY_REVIEW_REQUIRED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
     "path": "lib/first-client-rehearsal.mjs",
     "sha256": "4bb544e8a96facf3a6f23ba227fe0710653123de3dc292b5ea551ad221f60e9f",
     "assessment": "static",
