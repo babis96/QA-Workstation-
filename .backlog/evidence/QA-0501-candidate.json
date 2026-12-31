@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "package_id": "QA-0501",
+  "status": "CANDIDATE_EVIDENCE_READY",
+  "source_commit": "14ffe6a803b4416c4fa0b91096f60cff1b595995",
+  "artifacts": [
+    {
+      "path": "docs/first-client-baseline-audit.json",
+      "sha256": "e172a0964374cd07e3234fa6a334c4af330fbe55c10df5db30ced6e2d6fde354"
+    },
+    {
+      "path": "docs/first-client-baseline-review.md",
+      "sha256": "00c2b36942cbe7d1b872b47bd1cf4e8f49108f5f655e101b4862078c2500a5d7"
+    },
+    {
+      "path": "scripts/audit-first-client-baseline.py",
+      "sha256": "c79a4d6ddd27b58fd49b7c3f5cb9d3f44727d95a52324b857923bb9c13d3e854"
+    }
+  ],
+  "verification": [
+    {
+      "command": "python3 .backlog/backlog.py --root . lint",
+      "exit_code": 0,
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/QA-0501-lint.log",
+      "log_sha256": "9c9dd4d13778d684f6b9a581eff521078b644c9177aef8a777a8d7dd599cd9a9"
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/python -p test_backlog_protocol.py -v",
+      "exit_code": 0,
+      "executed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/QA-0501-protocol.log",
+      "log_sha256": "e6ce27542f61b4dfba8b738110d603a1fdf3811b83153a2ff5fd4d9ce0f69b7e"
+    },
+    {
+      "command": "node --test tests/qbe-intake-server.test.mjs tests/premium-design-lock.test.mjs tests/premium-editorial-layout.test.mjs tests/client-report-premium-render.test.mjs tests/premium-financial-report.test.mjs tests/premium-v4-physical.test.mjs",
+      "exit_code": 0,
+      "executed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/logs/QA-0501-v4-browser.log",
+      "log_sha256": "903c24f23c473a8c3e755d0602b82e15ed42e6e433ca3bf95d76b4a9d6d4800c"
+    }
+  ],
+  "named_protocol_tests": [
+    "test_checkpoint_import_and_mapping",
+    "test_checkpoint_report_uses_reviewed_paths_and_checks",
+    "test_claim_requires_phase_gate_and_blocked_review",
+    "test_import_preserves_ids_and_historical_status",
+    "test_incomplete_review_and_spec_drift_fail",
+    "test_parent_prerequisites_cannot_be_dropped",
+    "test_report_requires_matching_commit_logs_and_runs",
+    "test_signature_and_role_verification",
+    "test_signed_lifecycle_and_stale_evidence",
+    "test_unsigned_or_skipped_report_never_finishes"
+  ],
+  "coverage": {
+    "source_inventory": "docs/first-client-baseline-audit.json",
+    "source_ids_preserved": 432,
+    "disposition": "PRESERVED_REQUIRES_SCOPED_VERIFICATION"
+  },
+  "environment": {
+    "browser": "Alternative Chromium 158, not pinned Playwright browser",
+    "scope": "Synthetic local only"
+  },
+  "remaining": [
+    "Original acceptance requires scoped independent verification",
+    "Pinned three-browser runtime unavailable in this environment"
+  ],
+  "risk": "low",
+  "rollback": "Revert scoped integration commit; preserve original task records."
+}

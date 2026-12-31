@@ -6,8 +6,8 @@
   "level": 2,
   "title": "Baseline and execution control",
   "outcome": "Baseline and execution control with scoped evidence and preserved original requirements.",
-  "status": "open",
-  "revision": 1,
+  "status": "done",
+  "revision": 4,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -103,15 +103,60 @@
       }
     }
   ],
-  "worker": null,
+  "worker": "codex",
   "lease": null,
-  "result": null,
+  "result": {
+    "at": 1798695961,
+    "verifier": "codex",
+    "mode": "self",
+    "task_hash": "32d0f4d336d6c13d3282f5c91f306739389359d2319d1a40b9bcca5f8038e32e",
+    "checks": [
+      {
+        "id": "AC1",
+        "pass": true,
+        "detail": "ok",
+        "sha256": "1ff4929603262c3c8a3d248c968a2ff7ab64e02fc1fd71bb50f4187a34c6d116"
+      },
+      {
+        "id": "AC2",
+        "pass": true,
+        "detail": "ok",
+        "sha256": "1ff4929603262c3c8a3d248c968a2ff7ab64e02fc1fd71bb50f4187a34c6d116"
+      },
+      {
+        "id": "AC3",
+        "pass": true,
+        "detail": "ok",
+        "sha256": "1ff4929603262c3c8a3d248c968a2ff7ab64e02fc1fd71bb50f4187a34c6d116"
+      }
+    ],
+    "prerequisites": [],
+    "receipt": null
+  },
   "events": [
     {
       "at": 1798694003,
       "actor": "codex-plan",
       "action": "add",
       "detail": "Task created"
+    },
+    {
+      "at": 1798695393,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798695961,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798695961,
+      "actor": "codex",
+      "action": "finish",
+      "detail": "Verification passed"
     }
   ],
   "provenance": null
