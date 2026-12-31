@@ -1,0 +1,10 @@
+✔ stop before claim blocks execution and a resumed store retains its generation
+✔ a restarted worker cannot claim while the persistent stop is set
+✔ a stop and resume in another process aborts an in-flight HTTP response
+✔ stopping during browser navigation closes the old context and prevents subsequent requests
+✔ a version 27 store migrates stop generation without losing its stop state
+✔ recurring cancellation interrupts a claimed run across connections
+✔ payment suspension stops work and cannot advance the schedule
+✔ consent replacement and expiry fail closed during execution
+✔ global stop generation cannot revive a recurring run
+✔ completion cannot record a pass after a concurrent cancellation or stop

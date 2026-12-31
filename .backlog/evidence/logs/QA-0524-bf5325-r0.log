@@ -1,0 +1,38 @@
+✔ adapter registry rejects public directories and linked or public databases
+✔ adapter activation rejects public or linked benchmark files and preserves the active version
+✔ adapter activation rejects ambiguous reviewer identities and noncanonical signatures
+✔ adapter SDK stages immutable read-only selectors without activation
+✔ owned adapter qualification measures 100 read-only samples and blocks ambiguous controls
+✔ wrong adapter selectors fail qualification without being promoted
+✔ growth drafts require independently signed policy and scoped consent
+✔ withdrawal suppresses all channels across reopen and cannot be undone by a new grant
+✔ growth proof rejects tampering wrong source stale events and role substitution
+✔ growth policy denial and trust revocation invalidate prior eligibility
+✔ legacy suppression denies even with valid signed growth evidence
+✔ growth proof history is immutable and shared signing keys are rejected
+✔ growth migration installs the ledger on an existing version 29 database
+✔ QBE-060 subscription terms and scope require a trusted signed decision
+✔ QBE-061 scheduled consent expires and rejects changed or external targets
+✔ QBE-061 private consent loading rejects unsafe files
+✔ QBE-060 schedule creation and cancellation use the real local store
+✔ QBE-061 scheduler and executor refuse a due job without consent
+✔ QBE-061 distinct renewal occurrences use distinct durable claim identities
+✔ recurring cancellation interrupts a claimed run across connections
+✔ payment suspension stops work and cannot advance the schedule
+✔ consent replacement and expiry fail closed during execution
+✔ global stop generation cannot revive a recurring run
+✔ completion cannot record a pass after a concurrent cancellation or stop
+✔ QBE-067 repeated manual exceptions produce a review-only backlog
+✔ QBE-067 repeated decisions in one draft do not count as recurrence
+✔ QBE-067 proposals exclude notes and isolate tenant and order
+✔ QBE-067 foreign or malformed decisions cannot create proposals
+✔ QBE-067 command reads the private records without deploying changes
+✔ recurring claims persist and fail closed
+✔ retention respects legal hold and exact expiry
+✔ real DOM inspection rejects overlays, decoys and ambiguous selectors
+✔ guarded fresh browser validates a reviewed read without executing actions
+✔ UEA-012 checks uniqueness visibility enablement hit testing and context
+✔ UEA-026 distinguishes locator drift from functional and uncertain failures
+✔ UEA-027 ranks only exact contextual action matches and rejects destructive decoys
+✔ UEA-028 validation requires a fresh read-only context and rejects uncertain writes
+✔ UEA-029 promotion requires scoped signed approval and preserves the original failure

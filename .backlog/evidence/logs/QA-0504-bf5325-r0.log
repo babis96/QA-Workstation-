@@ -1,0 +1,19 @@
+✔ signed package verifier admits only private unlinked trust registries
+✔ dashboard and CLI fail closed without independently pinned complete gate evidence
+✔ mandatory verifier rejects missing, duplicate, skipped and forged summaries
+✔ mandatory verifier rejects missing or misplaced TAP plans and truncated trailers
+✔ mandatory suite paths accept both module formats and reject traversal
+✔ v19 upgrade preserves receipts and requires intent for new deliveries
+✔ PDF renderer completes while denying HTTP and WebSocket traffic
+✔ finding assessments require a current tenant-scoped human reviewer identity
+✔ interactive review authenticates with a local OIDC provider and records only the scoped decision
+✔ review evidence trust rejects other tenants, weak keys, and unsafe policy files
+✔ delivery review requires a separately signed identity bound to the exact decision
+✔ identity rejects foreign issuer, audience, tenant, subject, role and machine authentication
+✔ identity rejects invalid keys, algorithms, duplicate trust and token tampering
+✔ identity validates authentication freshness and expiry at the review time
+✔ revoking the trusted human identity invalidates a previously signed decision
+✔ the durable review store refuses old submissions and rechecks revocation before publication
+✔ OIDC authorization code with PKCE authenticates the exact review
+✔ OIDC rejects insecure endpoints by default and failed exchanges
+✔ OIDC times out and releases its loopback listener without a response

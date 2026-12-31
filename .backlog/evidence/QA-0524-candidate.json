@@ -2,9 +2,13 @@
   "schema_version": 1,
   "package_id": "QA-0524",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "b7d2aa9dcffca72d6853d9e63cb25ee996409238",
+  "source_commit": "bf532521e51c1b27d8bed9fd4aac8a8585d46c2d",
   "engineering_complete": false,
   "artifacts": [
+    {
+      "path": "docs/recurring-baseline-review.md",
+      "sha256": "3d2f8d4e2a7dfcf4bbd7777a7ca79c6dae71bd6738857951a200947e598bf459"
+    },
     {
       "path": "lib/competitive-selectors.mjs",
       "sha256": "75d677e9ef2b9407c77a66931e44202e3f7bda208c403d1685013828c4ee4ece"
@@ -30,12 +34,28 @@
       "sha256": "000a60c2f67cddbd4619d9fdad6d778ff7d9a0ab22b5efae403a5dc74de09dd9"
     },
     {
+      "path": "lib/qbe-recurring-history.cjs",
+      "sha256": "3eb2453f207dab917a76f01b224935e76c7d2364867d4648d8a817447701679b"
+    },
+    {
       "path": "lib/qbe-recurring.cjs",
       "sha256": "5d585ef28c6cdeffd4929917b7709900d6e70691b557aefa50ac5e9374c36950"
     },
     {
       "path": "lib/qbe-selector-verification.mjs",
       "sha256": "026206c1bfad48a8ad799f28ce0de0a7572be18e2081d9966812d169b900ec89"
+    },
+    {
+      "path": "lib/qbe-store.cjs",
+      "sha256": "b29d41295b44f2299a7914f7d0a86afafc9a3c3279225936080817d5e931ca5e"
+    },
+    {
+      "path": "scripts/qbe-execute-fixture.mjs",
+      "sha256": "e113954cd8478e82c3e003e769e2ef035d4e6325766a231c29f3f2b90caa2ea4"
+    },
+    {
+      "path": "scripts/qbe-recurring-history.mjs",
+      "sha256": "a3b334cb03b0c4687c49003e2139b7e0e55a3030b20205728fc4d76b8f173168"
     },
     {
       "path": "tests/qbe-adapter-private-files.test.cjs",
@@ -56,6 +76,10 @@
     {
       "path": "tests/qbe-recurring-guard.test.mjs",
       "sha256": "0e2352e8a8d719125bd262e7d7fa89c48b5f2186a0c7fe510ce06a05d0519ddd"
+    },
+    {
+      "path": "tests/qbe-recurring-history.test.mjs",
+      "sha256": "f2b240f0960230c5bea1d810d59f743f6727da4f242ba700a14ebbcf7808ace9"
     },
     {
       "path": "tests/qbe-recurring-improvements.test.mjs",
@@ -121,10 +145,23 @@
         "UEA-028 validation requires a fresh read-only context and rejects uncertain writes",
         "UEA-029 promotion requires scoped signed approval and preserves the original failure"
       ],
-      "raw_sha256": "ac130093df927524ba739deb04b5fefd05df793db5e4103b72eec4707b15c77c",
-      "log_path": ".backlog/evidence/logs/QA-0524-r1.log",
-      "log_sha256": "b1bf90773d5724c4f15834d832a37bf5a3355a10f5b346651e1bf6f7a25d8c47",
-      "environment": "Clean detached checkout; diagnostic Chromium 158 where used. No independent certification."
+      "log_path": ".backlog/evidence/logs/QA-0524-bf5325-r0.log",
+      "log_sha256": "604f8b1db833c3faf49ea99097fc5cd4f769ccace5a295c12fc93c9abab19306"
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/qbe-recurring-history.test.mjs",
+      "exit_code": 0,
+      "executed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "QBE-062 versioned baselines require signed scoped approval and reject stale revisions",
+        "QBE-063 deduplicate monthly alerts while preserving repeated occurrences and isolation",
+        "QBE-062 incomplete observations cannot be approved or treated as recovery",
+        "QBE-062 altered baseline observations fail closed"
+      ],
+      "log_path": ".backlog/evidence/logs/QA-0524-bf5325-r1.log",
+      "log_sha256": "a2d9a786141ac565cd6e44cde4e9bd57a460e35e5d9a7bc4b21a424401a19b11"
     }
   ],
   "coverage": [
@@ -290,9 +327,18 @@
         "AC1",
         "AC2"
       ],
-      "disposition": "UNVERIFIED",
-      "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. Synthetic selector, consent and scheduler tests do not establish production subscriptions or new platform qualification. Independent promotion, alerts and remaining original acceptance require review."
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-recurring-history.test.mjs",
+          "namedCheck": "QBE-062 versioned baselines require signed scoped approval and reject stale revisions"
+        },
+        {
+          "path": "tests/qbe-recurring-history.test.mjs",
+          "namedCheck": "QBE-063 deduplicate monthly alerts while preserving repeated occurrences and isolation"
+        }
+      ],
+      "remaining": "Local shard outcome versions, signed review and deduplicated monthly alerts are exercised. Independent operator review and actual customer operation remain required."
     },
     {
       "id": "QBE-063",
@@ -300,9 +346,14 @@
         "AC1",
         "AC2"
       ],
-      "disposition": "UNVERIFIED",
-      "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. Synthetic selector, consent and scheduler tests do not establish production subscriptions or new platform qualification. Independent promotion, alerts and remaining original acceptance require review."
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-recurring-history.test.mjs",
+          "namedCheck": "QBE-063 deduplicate monthly alerts while preserving repeated occurrences and isolation"
+        }
+      ],
+      "remaining": "Local shard outcome versions, signed review and deduplicated monthly alerts are exercised. Independent operator review and actual customer operation remain required."
     },
     {
       "id": "QBE-064",

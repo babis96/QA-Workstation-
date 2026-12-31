@@ -2,12 +2,12 @@
   "schema_version": 1,
   "package_id": "QA-0504",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "4dc991d62689fc3e71535ceb928aa234c40c0631",
+  "source_commit": "bf532521e51c1b27d8bed9fd4aac8a8585d46c2d",
   "engineering_complete": false,
   "artifacts": [
     {
       "path": ".backlog/verification-handoff.json",
-      "sha256": "47e1043cb7b65c7e2019bf98085baa516d3c40fc92765cff42b74423bf729f09"
+      "sha256": "7baf90ae72ceae9ec4633c486df85ad9019b7df02507f62393819d74e0cb4d8c"
     },
     {
       "path": "docs/independent-ci.md",
@@ -126,10 +126,8 @@
         "OIDC rejects insecure endpoints by default and failed exchanges",
         "OIDC times out and releases its loopback listener without a response"
       ],
-      "raw_sha256": "8a569f0e20ebded768d548d8f3a8b9bbdd7ae39001b7294d0e622aca58056149",
-      "log_path": ".backlog/evidence/logs/QA-0504-r2.log",
-      "log_sha256": "d329ae03e43fa6c0e59051d0bf736c685ffb2264e24976e3afc591e407890714",
-      "environment": "Clean detached source checkout. Browser checks use local diagnostic Chromium where applicable. Independent verification remains required."
+      "log_path": ".backlog/evidence/logs/QA-0504-bf5325-r0.log",
+      "log_sha256": "d0e60eb56ef3daf3fe371ad760536dd1be6c0dffcd51e5fdb7f87c416d6a0316"
     },
     {
       "command": "node --test --test-reporter=spec --test-concurrency=1 tests/fixture-stop-monitor.test.mjs tests/qbe-recurring-guard.test.mjs",
@@ -149,10 +147,8 @@
         "global stop generation cannot revive a recurring run",
         "completion cannot record a pass after a concurrent cancellation or stop"
       ],
-      "raw_sha256": "cf1d3169ef852331dd80932b81ff1fc1b6c3067e5be291547952a2eb8b5ca310",
-      "log_path": ".backlog/evidence/logs/QA-0504-stop.log",
-      "log_sha256": "62d068f1c5d6c5ce8116518ab9314857399226ff59ddd61b0d9fa1768ff54633",
-      "environment": "Clean detached source checkout. Browser checks use local diagnostic Chromium where applicable. Independent verification remains required."
+      "log_path": ".backlog/evidence/logs/QA-0504-bf5325-r1.log",
+      "log_sha256": "d170e27d60a4e1712c1802e71484c1d62c4dfb2d24843302e64c139f3a2f86ce"
     },
     {
       "command": "python3 -m unittest discover -s tests/python -p test_first_client_review.py -v",
@@ -165,10 +161,8 @@
         "test_duplicate_and_unknown_ids_rejected",
         "test_review_never_exposes_lease_tokens_or_signs"
       ],
-      "raw_sha256": "934d522f4c5d7563bb3a88d5674ee176e57a9f4ebcef2b3f41313c2f9f2f192d",
-      "log_path": ".backlog/evidence/logs/QA-0504-py0.log",
-      "log_sha256": "cb2d019a1a336b22b84ff214f3be06c2c135b6864a08d2ab187f140c74f0e15e",
-      "environment": "Clean detached source checkout, Python unittest. Synthetic local checks only."
+      "log_path": ".backlog/evidence/logs/QA-0504-bf5325-r2.log",
+      "log_sha256": "cb2d019a1a336b22b84ff214f3be06c2c135b6864a08d2ab187f140c74f0e15e"
     },
     {
       "command": "python3 -m unittest discover -s tests/python -p test_first_client_review_packets.py -v",
@@ -182,10 +176,8 @@
         "test_packet_preserves_original_acceptance_and_never_certifies",
         "test_unknown_and_duplicate_ids_rejected"
       ],
-      "raw_sha256": "8c99d8099740d1bee6f2d53402281adde4a7c830150f5d729202f6b1439536ed",
-      "log_path": ".backlog/evidence/logs/QA-0504-py1.log",
-      "log_sha256": "d714804dce112aca92249db9e722c46cfbeaf21e66e94ca66778f10ab068fccf",
-      "environment": "Clean detached source checkout, Python unittest. Synthetic local checks only."
+      "log_path": ".backlog/evidence/logs/QA-0504-bf5325-r3.log",
+      "log_sha256": "d714804dce112aca92249db9e722c46cfbeaf21e66e94ca66778f10ab068fccf"
     },
     {
       "command": "python3 -m unittest discover -s tests/python -p test_qa_review_batch.py -v",
@@ -207,10 +199,8 @@
         "test_readiness_requires_no_key_or_terminal_and_never_signs",
         "test_readiness_separates_blocked_stale_and_reviewable"
       ],
-      "raw_sha256": "92fa3a4a3dc88628f47382c8a0a73a30e7309626d07b805ccc513662a6ff3d38",
-      "log_path": ".backlog/evidence/logs/QA-0504-py2.log",
-      "log_sha256": "baa07501265708ad90f8967b9c5c74e6d021eb9b2e0c704181786a272c0dfe40",
-      "environment": "Clean detached source checkout, Python unittest. Synthetic local checks only."
+      "log_path": ".backlog/evidence/logs/QA-0504-bf5325-r4.log",
+      "log_sha256": "baa07501265708ad90f8967b9c5c74e6d021eb9b2e0c704181786a272c0dfe40"
     },
     {
       "command": "python3 -m unittest discover -s tests/python -p test_backlog_protocol.py -v",
@@ -231,10 +221,8 @@
         "test_trust_rejects_worktree_and_unsafe_permissions",
         "test_unsigned_or_skipped_report_never_finishes"
       ],
-      "raw_sha256": "e9ac9c49dd3ceb5f65ca490e934d01bfe64efd3db5a66e3f1fdd28a7d31d288d",
-      "log_path": ".backlog/evidence/logs/QA-0504-py3.log",
-      "log_sha256": "f810849059d596ded90ef78e49767368ef1331622c6f90a2addfb73f554aa057",
-      "environment": "Clean detached source checkout, Python unittest. Synthetic local checks only."
+      "log_path": ".backlog/evidence/logs/QA-0504-bf5325-r5.log",
+      "log_sha256": "f810849059d596ded90ef78e49767368ef1331622c6f90a2addfb73f554aa057"
     },
     {
       "command": "python3 -m unittest discover -s tests/python -p test_independent_ci.py -v",
@@ -252,10 +240,8 @@
         "test_valid_but_wrong_source_digest_is_rejected",
         "test_valid_but_wrong_tree_is_rejected"
       ],
-      "raw_sha256": "2a433e51cef98554cc03669112219911eaab3294d6ba683e26cd161a15687807",
-      "log_path": ".backlog/evidence/logs/QA-0504-py4.log",
-      "log_sha256": "b4601f1b41153b2c86cbd958ce1cc590670596bc74de21feb18efa971685140b",
-      "environment": "Clean detached source checkout, Python unittest. Synthetic local checks only."
+      "log_path": ".backlog/evidence/logs/QA-0504-bf5325-r6.log",
+      "log_sha256": "b4601f1b41153b2c86cbd958ce1cc590670596bc74de21feb18efa971685140b"
     },
     {
       "command": "python3 -m unittest discover -s tests/python -p test_qa_verification_handoff.py -v",
@@ -268,10 +254,8 @@
         "test_real_review_inputs_are_structurally_valid",
         "test_saved_report_matches_current_inputs"
       ],
-      "raw_sha256": "56e86d287a7784ce08f052f9480c9d9035c49ccba3b4dc969b412ed531468bb9",
-      "log_path": ".backlog/evidence/logs/QA-0504-py5.log",
-      "log_sha256": "93afaca75f57f45481429b5b650b7ff60ad9af454ddb846111ed1cdab21da7e1",
-      "environment": "Clean detached source checkout, Python unittest. Synthetic local checks only."
+      "log_path": ".backlog/evidence/logs/QA-0504-bf5325-r7.log",
+      "log_sha256": "93afaca75f57f45481429b5b650b7ff60ad9af454ddb846111ed1cdab21da7e1"
     },
     {
       "command": "python3 -m unittest discover -s tests/python -p test_backlog_prompter_integration.py -v",
@@ -283,10 +267,8 @@
         "test_dispatch_binding",
         "test_verification_required"
       ],
-      "raw_sha256": "91ef894fe93cfbca34b30141190a350bb56c6c7e6d2ae4a415684ff1cf6b36de",
-      "log_path": ".backlog/evidence/logs/QA-0504-py6.log",
-      "log_sha256": "2f70583ee498b8d0d7d8f454be085144814b8aea4fd7b770bed4bfd961a8677b",
-      "environment": "Clean detached source checkout, Python unittest. Synthetic local checks only."
+      "log_path": ".backlog/evidence/logs/QA-0504-bf5325-r8.log",
+      "log_sha256": "2f70583ee498b8d0d7d8f454be085144814b8aea4fd7b770bed4bfd961a8677b"
     },
     {
       "command": "python3 -m unittest discover -s tests/python -p test_backlog_prompter_compiler.py -v",
@@ -300,10 +282,8 @@
         "test_lease_and_secrets_never_exported",
         "test_stale_and_ineligible_rejected"
       ],
-      "raw_sha256": "f1fa96d2ff03362340a750d669d3bb92c1706cc58b5956bc12b40529b1c031a9",
-      "log_path": ".backlog/evidence/logs/QA-0504-py7.log",
-      "log_sha256": "5307dca541aead2a8890c813b1d084971892de71a488901c9e1ef2b86725c4ef",
-      "environment": "Clean detached source checkout, Python unittest. Synthetic local checks only."
+      "log_path": ".backlog/evidence/logs/QA-0504-bf5325-r9.log",
+      "log_sha256": "5307dca541aead2a8890c813b1d084971892de71a488901c9e1ef2b86725c4ef"
     }
   ],
   "coverage": [
