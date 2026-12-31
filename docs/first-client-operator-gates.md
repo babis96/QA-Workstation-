@@ -140,3 +140,55 @@ including 20 ambiguous samples. The resulting report can be hashed with
 cannot activate a candidate. New platforms require separate implementation
 and qualification. Recurring execution, growth drafts and healing remain
 subject to their existing scoped consent, stop and independent review gates.
+
+## Private evidence for the acceptance gates
+
+The native backlog approval is required for QA-0520, QA-0521 and QA-0522.
+The readiness command also checks a signed, private evidence manifest for the
+same clean Git commit. Without both, the relevant gate remains closed.
+
+```bash
+python3 scripts/first-client-readiness.py \
+  --trust /absolute/private/trust.json \
+  --external-evidence /absolute/private/manifest.json
+```
+
+The trust file uses the existing backlog policy format. The authorized human
+reviewer must be enrolled as `human` with an Ed25519 public key in the same
+protected directory. The private key stays with that reviewer. The manifest,
+trust file and evidence must be outside the worktree, owned by the operator,
+with directory mode 0700 and file mode 0600. This implementation requires
+POSIX ownership and permissions.
+
+The manifest has `version` 1, `sourceCommit`, `policySha256`,
+`engagementSha256` (null before a pilot), and a `receipts` object with
+optional G1, G2 and G3 entries. Each entry contains `payload` and a hex
+Ed25519 `signature`. The payload has these fields in any JSON order
+
+- `version` 1, `project` QA, `gate`, `sourceCommit`, `policySha256`
+- `scopeSha256` equal to the policy digest for G1 and G3, or engagement
+  digest for G2
+- `verifier`, Unix-second `at` and `expiresAt`, and `facts`
+
+Sign the UTF-8 bytes from the native backlog `canonical(payload)` function.
+The reviewer must inspect the underlying evidence and independently authorize
+the claim before signing. Keep each referenced artifact in
+`evidence/<sha256>.bin` beside the manifest. The verifier checks the actual
+bytes. Hashes alone cannot establish consent, payment or legal sufficiency.
+
+G1 requires owner approval, zero open safety issues and evidence for terms,
+tax and invoicing, business contact, privacy and retention, publication
+policy, private runtime, reviewer enrollment and safety review. G2 requires
+actual authority, private staging, agreed scope, recipient, quote, delivery,
+receipt, finding, reproduction, retest, coverage acknowledgement and time
+records. The delivery and receipt must bind the same report. The finding,
+reproduction and clean retest must bind the same finding. G3 requires at
+least ten distinct paid orders, private time records for each operator stage
+and separate machine time. It checks the original median, 90th percentile,
+review-time and independently assessed accuracy targets. The signed facts
+also reference acquisition, conversion, delivery, refunds, retention, cost,
+incidents, accuracy review and owner release. The exact required field names
+are defined in `lib/first_client_external_evidence.py`.
+
+This command only reports the evidence state. It cannot certify a task,
+contact a customer, charge a card, publish a report or authorize a live action.

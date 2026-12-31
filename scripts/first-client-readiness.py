@@ -19,9 +19,10 @@ spec.loader.exec_module(backlog)
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--trust", help="Protected native backlog verifier policy")
+    parser.add_argument("--external-evidence", help="Absolute private signed evidence manifest")
     args = parser.parse_args()
     try:
-        result = assess(ROOT, backlog, args.trust)
+        result = assess(ROOT, backlog, args.trust, args.external_evidence)
         print(json.dumps(result, indent=2))
         return 0 if result["gates"]["G1"] == "READY_TO_ACCEPT" else 2
     except (OSError, ValueError, KeyError, backlog.Error) as exc:

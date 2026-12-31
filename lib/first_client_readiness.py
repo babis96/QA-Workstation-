@@ -120,7 +120,7 @@ def evaluate_gates(engineering, approved, pilot, commercial, originals, export_r
             "G3": "FULL_RELEASE" if released else "NO_GO"}
 
 
-def assess(root, backlog, trust=None):
+def assess(root, backlog, trust=None, external_evidence=None):
     from scripts.independent_product_audit import audit_export_inventory
     project = backlog.Project(root)
     with project.lock(exclusive=False):
@@ -140,9 +140,17 @@ def assess(root, backlog, trust=None):
         originals = bool(original_ids) and all(ctx.is_done(i) for i in original_ids)
         export_review = audit_export_inventory(root)
         export_clear = ("pendingPathReviews" in export_review and not export_review["pendingPathReviews"])
-        gates = evaluate_gates(engineering, ctx.is_done("QA-0520"), ctx.is_done("QA-0521"),
-                               ctx.is_done("QA-0522"), originals, export_clear)
+        from lib.first_client_external_evidence import assess_external
+        commit = git(root, "rev-parse", "HEAD").decode().strip()
+        clean = not git(root, "status", "--porcelain", "--untracked-files=normal").strip()
+        external = assess_external(root, backlog, external_evidence if clean else None, trust, commit)
+        if not clean:
+            external = {g: {"verified": False, "reason": "WORKTREE_DIRTY"} for g in external}
+        gates = evaluate_gates(engineering, ctx.is_done("QA-0520") and external["G1"]["verified"],
+                               ctx.is_done("QA-0521") and external["G2"]["verified"],
+                               ctx.is_done("QA-0522") and external["G3"]["verified"], originals, export_clear)
         return {"schema": "first-client-readiness-v1", "gates": gates, "engineering": engineering,
+                "externalEvidence": external,
                 "originals_verified": originals, "export_review": export_review,
                 "external_actions_authorized": False,
                 "note": "Candidate integrity is not certification. Live actions require separate authorization."}
