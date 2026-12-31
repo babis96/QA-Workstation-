@@ -2732,7 +2732,7 @@
       "links": {}
     },
     "lib/product-business-rules.mjs": {
-      "sha256": "5c02e7ee094742c38a2e54d978cbbb6a5cbeaab1ef756af43a7849e7fb92e68f",
+      "sha256": "a0a6b31379375ab14b2e798507247ea1983f29b6a655ea6fa9200a3bc7f85a3e",
       "exports": [
         "buildRuleQuestionnaire",
         "extractRuleCandidates",
@@ -3608,7 +3608,7 @@
       }
     },
     "lib/qbe-intake-consent.cjs": {
-      "sha256": "713e76563d8739ba8c3371d91c7503959865f9389c407992b9f391e0d63c4a03",
+      "sha256": "9b9dde02999613f8a37e9b5f7b3ee647c8757fd5c6e775e2e6f39b8bcd19a3db",
       "exports": [
         "signingBytes",
         "verifyAcceptance",
@@ -3632,6 +3632,14 @@
             {
               "path": "tests/helpers/recurring-consent-fixture.cjs",
               "line": 13
+            },
+            {
+              "path": "tests/node/customer-onboarding.node.mjs",
+              "line": 134
+            },
+            {
+              "path": "tests/node/customer-onboarding.node.mjs",
+              "line": 135
             }
           ],
           "testCandidates": [
@@ -4260,6 +4268,10 @@
               "line": 18
             },
             {
+              "path": "scripts/onboarding.mjs",
+              "line": 26
+            },
+            {
               "path": "scripts/phase-eh-live.mjs",
               "line": 16
             },
@@ -4318,7 +4330,7 @@
             },
             {
               "path": "lib/qbe-intake-consent.cjs",
-              "line": 37
+              "line": 39
             },
             {
               "path": "lib/qbe-intake-history.cjs",
@@ -4343,6 +4355,10 @@
             {
               "path": "scripts/export-signed-trace-summary.mjs",
               "line": 19
+            },
+            {
+              "path": "scripts/onboarding.mjs",
+              "line": 37
             },
             {
               "path": "scripts/qa-domain-control.mjs",
@@ -5218,7 +5234,7 @@
       "links": {}
     },
     "package.json": {
-      "sha256": "14f0efd99b30b593f127ddfe0b65a85d05df6ba24714fc78633f6498092ad5c7",
+      "sha256": "25b95facb3ee95667cc151349aa63bcf35a40effe70b020fda13088f260f5a8d",
       "exports": [],
       "links": {}
     },
@@ -5473,6 +5489,11 @@
       ],
       "links": {}
     },
+    "scripts/onboarding.mjs": {
+      "sha256": "9985b8a8a3a66603fcf00189a04c3000f3bb953d4c9320b074e6d8b6cff6a4b5",
+      "exports": [],
+      "links": {}
+    },
     "scripts/phase-eh-live.mjs": {
       "sha256": "ad2bfb156bd1a536e73ba44183ab674a8efe965541a8736fcfa08a14759a5920",
       "exports": [],
@@ -5720,6 +5741,11 @@
     },
     "scripts/verify_scoped_gates.py": {
       "sha256": "5f6a4c90d0e3d18f25d0afedd59824ad5fc7e787c35ec8f1e466e233f04b8dbe",
+      "exports": [],
+      "links": {}
+    },
+    "tests/browser/customer-onboarding.ui.mjs": {
+      "sha256": "7b85f00f5fd4d9df28891e8dd816c1c9f0957836e592c36147284b5faf9a7d07",
       "exports": [],
       "links": {}
     },
@@ -6097,6 +6123,11 @@
     },
     "tests/manual-planner-result-model.test.mjs": {
       "sha256": "91c58c562035c6f42434e98b869de5549ee4fbf9fe641e1fc160983de78ec500",
+      "exports": [],
+      "links": {}
+    },
+    "tests/node/customer-onboarding.node.mjs": {
+      "sha256": "629cf6655f3d1301def31ccc677cb25e0a9f0d8df6a6165f39f663902a0b4126",
       "exports": [],
       "links": {}
     },

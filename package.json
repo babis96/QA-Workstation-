@@ -14,7 +14,10 @@
     "check:fault-injection": "node scripts/check-fault-injection.mjs",
     "trust:snapshot": "node scripts/build-trust-snapshot.mjs",
     "ops:pipeline": "node scripts/run-ops-pipeline.mjs",
-    "check:phase-b-d": "node --test scripts/check-phase-b-d.integration.test.mjs"
+    "check:phase-b-d": "node --test scripts/check-phase-b-d.integration.test.mjs",
+    "onboarding": "node scripts/onboarding.mjs",
+    "check:onboarding": "node --test tests/node/customer-onboarding.node.mjs",
+    "check:onboarding:ui": "node --test tests/browser/customer-onboarding.ui.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
