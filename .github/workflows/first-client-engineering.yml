@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: first-client-engineering-${{ github.ref }}
+  group: first-client-engineering-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: true
 
 jobs:
@@ -87,6 +87,8 @@ jobs:
         run: |
           node scripts/ecja-blind-benchmark.mjs > "$RUNNER_TEMP/qa-blind-benchmark.json"
           node -e "const r=require(process.env.RUNNER_TEMP+'/qa-blind-benchmark.json'); if(!r.matches || r.independentlyCertified || r.releaseAuthorized) process.exit(1); console.log('BLIND_BENCHMARK_MATCHED '+r.metrics.cases)"
+      - name: Verify offline archive review and read-only adapter qualification
+        run: node --test tests/qbe-archive-review.test.cjs tests/qbe-discovery-quality.test.cjs tests/qbe-adapter-sdk.test.mjs tests/selector-healing.test.mjs tests/qbe-recurring-guard.test.cjs tests/qbe-recurring-improvements.test.mjs tests/qbe-growth-consent.test.mjs
       - name: Test independent visual approval and reject unapproved baselines
         run: node --test tests/ecja-local-visual.test.mjs tests/ecja-local-transport.test.mjs tests/ecja-local-journey.test.mjs tests/ecja-local-performance.test.mjs tests/ecja-local-payment.test.mjs
       - name: Verify the private local evidence ledger and replay

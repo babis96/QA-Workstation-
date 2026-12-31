@@ -114,3 +114,29 @@ state throughout execution. Cancellation or suspension interrupts the current
 child and records an interruption instead of a successful run. These controls
 apply to local fixtures. Real subscriptions, payments and outreach require
 separate authorized workflows.
+
+## Owned benchmark and archive review
+
+Run `node scripts/ecja-blind-benchmark.mjs chromium` to score 100
+single-field mutations and 100 clean synthetic controls against the separately
+held fixture labels. The observer receives only opaque case IDs and expected
+values. The result reports UI and API counts separately. This lab measurement
+does not certify a merchant or independently validate the labels.
+
+The offline archive reviewer in `lib/qbe-archive-review.cjs` accepts a
+source-review signature, exact dataset digest and terms evidence. Provision
+`QBE_ARCHIVE_TRUST_PATH` outside the repository with the trusted
+archive-source-reviewer key for the tenant. It returns archive hints only,
+discards raw HTML, and never contacts a domain. Root redirects merge only
+when a permanent redirect and its destination are observed in the same
+snapshot. Unknown platforms, languages and store status remain unverified.
+The 1,000-domain synthetic test uses 100 labelled examples. Independent
+manual labelling and source and legal review remain required.
+
+The declarative adapter SDK stages read-only selector manifests through the
+existing registry. `qualifyOwnedAdapter` measures 100 owned DOM samples,
+including 20 ambiguous samples. The resulting report can be hashed with
+`adapterEvidenceDigest` for a separately signed registry review. The SDK
+cannot activate a candidate. New platforms require separate implementation
+and qualification. Recurring execution, growth drafts and healing remain
+subject to their existing scoped consent, stop and independent review gates.
