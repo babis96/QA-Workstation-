@@ -6,8 +6,8 @@
   "level": 2,
   "title": "Privacy, tenant isolation and export audit",
   "outcome": "Privacy, tenant isolation and export audit with scoped evidence and preserved original requirements.",
-  "status": "open",
-  "revision": 1,
+  "status": "blocked",
+  "revision": 3,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -122,6 +122,18 @@
       "actor": "codex-plan",
       "action": "add",
       "detail": "Task created"
+    },
+    {
+      "at": 1798697687,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798698445,
+      "actor": "codex",
+      "action": "block",
+      "detail": "Pinned three-browser output witness run is incomplete locally; see QA-0505-observation.json and CI 52915662423. Independent review remains required."
     }
   ],
   "provenance": null

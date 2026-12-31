@@ -8,6 +8,7 @@ const crypto=require('node:crypto');
 const {issueDomainChallenge,verifyDomainChallenge}=require('../lib/qbe-domain-control.cjs');
 const {draftIntake}=require('../lib/qbe-intake.cjs');
 const {signingBytes}=require('../lib/qbe-intake-consent.cjs');
+const {openHostStopStore}=require('../lib/qbe-host-stop.cjs');
 const {publicAddress,pinAddresses,authorize,issueAuthorizedStagingGrant,runAuthorizedStaging}=require('../lib/qbe-authorized-staging.cjs');
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 const key=()=>{
@@ -20,9 +21,15 @@ async function setup(t){
  const root=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'qa-staging-test-'));
  fs.chmodSync(root,0o700);
  const old=process.env.QBE_INTAKE_TRUST_PATH;
+ const oldStop=process.env.QBE_STAGING_STOP_STORE;
+ const stopPath=path.join(root,'stop.sqlite');
+ const stop=openHostStopStore(stopPath,{initialize:true});
+ process.env.QBE_STAGING_STOP_STORE=stopPath;
  const trustPath=path.join(root,'trust.json');
  process.env.QBE_INTAKE_TRUST_PATH=trustPath;
- t.after(()=>{if(old===undefined)delete process.env.QBE_INTAKE_TRUST_PATH;else process.env.QBE_INTAKE_TRUST_PATH=old;
+ t.after(()=>{stop.close();
+  if(oldStop===undefined)delete process.env.QBE_STAGING_STOP_STORE;else process.env.QBE_STAGING_STOP_STORE=oldStop;
+  if(old===undefined)delete process.env.QBE_INTAKE_TRUST_PATH;else process.env.QBE_INTAKE_TRUST_PATH=old;
   fs.rmSync(root,{recursive:true,force:true});});
  const domain='https://shop.example.org',scope={tenantId:'tenant_a',orderId:'order_a',runId:'run_a'};
  const intake={domain,urls:[domain+'/catalog',domain+'/product/lamp'],skus:['L10'],
@@ -44,7 +51,7 @@ async function setup(t){
   limits:{requests:2,bytes:1024,durationMs:10000}};
  const bundle={scope,intake,revision:1,acceptance:{representative,domainProof:proof.domainProof,
   domainSourceBase64:proof.domainSource.toString('base64')},grant:sign(payload,approvalKey.privateKey)};
- return {root,trustPath,signers,bundle,approvalKey,now};
+ return {root,trustPath,signers,bundle,approvalKey,domainKey,now,stop};
 }
 const publicDns=async()=>[{address:'93.184.216.34',family:4}];
 const response=(status=200,bytes=10)=>({status,bytes,sha256:sha(Buffer.alloc(bytes)),
@@ -122,13 +129,48 @@ test('access denial stops the run and redirects are never followed',async t=>{
  }});
  assert.equal(first.complete,false);assert.equal(calls.length,1);
  assert.equal(first.observations[1].reason,'STAGING_ACCESS_STOPPED');
- const next=structuredClone(bundle),payload={...next.grant.payload,nonce:crypto.randomBytes(16).toString('hex')};
- next.grant=sign(payload,approvalKey.privateKey);calls=[];
- const redirect=await runAuthorizedStaging(next,{journalDir:root,resolve:publicDns,request:async url=>{
-  calls.push(url);return response(302);
- }});
- assert.equal(redirect.observations[0].http,302);
- assert.deepEqual(calls,bundle.intake.urls);
+ for(const status of [300,301,302,303,304,307,308,399]){
+  const next=structuredClone(bundle),payload={...next.grant.payload,nonce:crypto.randomBytes(16).toString('hex')};
+  next.grant=sign(payload,approvalKey.privateKey);calls=[];
+  const redirect=await runAuthorizedStaging(next,{journalDir:root,resolve:publicDns,request:async url=>{
+   calls.push(url);return response(status);
+  }});
+  assert.equal(redirect.complete,false);
+  assert.deepEqual(redirect.observations.map(o=>o.reason),['STAGING_REDIRECT_BLOCKED','STAGING_REDIRECT_BLOCKED']);
+  assert.deepEqual(calls,[bundle.intake.urls[0]]);
+ }
+});
+test('domain verification and representative acceptance require distinct identities and keys',async t=>{
+ const {bundle,approvalKey,domainKey,trustPath,signers,now}=await setup(t);
+ for(const sameId of [false,true]){
+  const repId=sameId?'domain_a':'rep_a';
+  fs.writeFileSync(trustPath,JSON.stringify({signers:signers.map(s=>
+   s.role==='authorized-representative'?{...s,id:repId,publicKey:domainKey.publicKey}:s)}));
+  const changed=structuredClone(bundle);
+  changed.acceptance.representative=sign({...changed.acceptance.representative.payload,actorId:repId},domainKey.privateKey);
+  changed.grant=sign({...changed.grant.payload,consentSha256:sha(signingBytes(changed.acceptance.representative.payload))},
+   approvalKey.privateKey);
+  assert.throws(()=>authorize(changed,now),/INDEPENDENCE_REQUIRED/);
+ }
+});
+test('a concurrent stop and resume fences an in-flight staging request',async t=>{
+ const {root,bundle,stop}=await setup(t);let entered,calls=0,aborted=false;
+ const first=new Promise(resolve=>entered=resolve);
+ const run=runAuthorizedStaging(bundle,{journalDir:root,resolve:publicDns,
+  request:async(_url,_addresses,{signal})=>{
+   calls++;entered();
+   return new Promise(resolve=>signal.addEventListener('abort',()=>{aborted=true;resolve(response());},{once:true}));
+  }});
+ await first;stop.setExecutionStop(true);stop.setExecutionStop(false);
+ const report=await run;
+ assert.equal(report.complete,false);assert.equal(calls,1);assert.equal(aborted,true);
+ assert.deepEqual(report.observations.map(o=>o.reason),['STAGING_EXECUTION_STOPPED','STAGING_EXECUTION_STOPPED']);
+});
+test('staging cannot start without the durable stop store',async t=>{
+ const {root,bundle}=await setup(t),saved=process.env.QBE_STAGING_STOP_STORE;
+ delete process.env.QBE_STAGING_STOP_STORE;
+ try{await assert.rejects(runAuthorizedStaging(bundle,{journalDir:root,resolve:publicDns}),/STOP_STORE_REQUIRED/);}
+ finally{process.env.QBE_STAGING_STOP_STORE=saved;}
 });
 test('the staging approver cannot reuse the representative identity or key',async t=>{
  const {bundle,approvalKey,trustPath,signers,now}=await setup(t);

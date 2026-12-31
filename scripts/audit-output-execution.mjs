@@ -30,6 +30,16 @@ function checkSources(){
 checkSources();
 const scratch=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'qa-output-coverage-'));
 const run=promisify(execFile),entries=groups,results=[],failures=[];
+function failureKind(error){
+ const output=String(error.stdout||'')+'\n'+String(error.stderr||'');
+ if(/Executable doesn't exist|browserType\.launch.*executable/i.test(output))return 'BROWSER_UNAVAILABLE';
+ if(/Host system is missing dependencies|error while loading shared libraries/i.test(output))return 'BROWSER_DEPENDENCIES';
+ if(/working tree|worktree|not clean|dirty/i.test(output))return 'WORKTREE_NOT_CLEAN';
+ if(error.killed)return 'TEST_TIMEOUT';
+ if(error.code==='ERR_CHILD_PROCESS_STDIO_MAXBUFFER')return 'OUTPUT_LIMIT';
+ if(typeof error.message==='string'&&/^[A-Z_]+$/.test(error.message))return error.message;
+ return 'NAMED_TEST_FAILED';
+}
 const escape=s=>s.replace(/[.*+?^\x24{}()|[\]\\]/g,'\\$&');
 let cursor=0;
 async function worker(){
@@ -56,13 +66,16 @@ async function worker(){
    if(!records.length)throw Error('COVERAGE_RECORDS_MISSING');
    for(const row of g.rows)results.push({id:row.id,status:coverage.classifyBehaviorWitness(records,entries,
     {root,target:row.path,witness:witnesses[row.id]})});
-  }catch(error){failures.push({file,name,reason:String(error.code||error.message||'FAILED').slice(0,100)});}
+  }catch(error){failures.push({file,name,reason:failureKind(error)});}
   finally{fs.rmSync(dir,{recursive:true,force:true});}
  }
 }
 try{
  await Promise.all(Array.from({length:3},worker));
- if(failures.length)throw Error('OUTPUT_EXECUTION_FAILED '+JSON.stringify(failures));
+ if(failures.length){
+  for(const failure of failures)console.error('OUTPUT_WITNESS_FAILED '+JSON.stringify(failure));
+  throw Error('OUTPUT_EXECUTION_FAILED');
+ }
  checkSources();
  const order=new Map(rows.map((r,i)=>[r.id,i]));results.sort((a,b)=>order.get(a.id)-order.get(b.id));
  coverage.requireBehaviorWitnesses(results,rows,witnesses);
@@ -82,4 +95,8 @@ try{
  const current=results.filter(r=>!legacyIds.has(r.id));
  console.log('FIRST_CLIENT_OUTPUT_WITNESSES '+JSON.stringify({scope:'observed execution only',rows:current}));
 
+}catch(error){
+ const code=/^[A-Z_]+/.test(error.message||'')?error.message.match(/^[A-Z_]+/)[0]:'OUTPUT_AUDIT_FAILED';
+ console.error('OUTPUT_AUDIT_FAILED '+code);
+ process.exitCode=1;
 }finally{fs.rmSync(scratch,{recursive:true,force:true});}

@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "package_id": "QA-0505",
+  "status": "INCOMPLETE_OBSERVATION",
+  "source_commit": "0a021be9315ae1a8566cbe5946eb92a2c0cffca2",
+  "structural_review": {
+    "historical_routes": 60,
+    "additional_paths": 22,
+    "current_inventory": 92,
+    "new_portal_witnesses": 6
+  },
+  "checks": [
+    {
+      "command": "node scripts/audit-legacy-output-review.mjs --check",
+      "exit_code": 0
+    },
+    {
+      "command": "PLAYWRIGHT_BROWSERS_PATH=<alternate-chromium-diagnostic> node --test tests/legacy-output-direct-coverage.test.mjs tests/phase-eh.test.mjs tests/private-retest-revisions.test.mjs",
+      "environment": "Clean detached checkout, alternate Chromium 158, Firefox and WebKit unavailable",
+      "exit_code": 0,
+      "passed": 29,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "PLAYWRIGHT_BROWSERS_PATH=<alternate-chromium-diagnostic> node scripts/audit-legacy-output-review.mjs --run",
+      "environment": "Working checkout with active lease, alternate Chromium 158, Firefox and WebKit unavailable",
+      "exit_code": 1,
+      "failedNamedGroups": [
+        {
+          "file": "tests/legacy-output-direct-coverage.test.mjs",
+          "name": "direct private handoff and evidence retain the reviewed source",
+          "reason": "TEST_PROCESS_EXIT_NONZERO"
+        },
+        {
+          "file": "tests/legacy-browser-fixture-commands.test.mjs",
+          "name": "extra fixture checks detect defects without false findings",
+          "reason": "TEST_PROCESS_EXIT_NONZERO"
+        },
+        {
+          "file": "tests/legacy-browser-fixture-commands.test.mjs",
+          "name": "delivery fixture checks recovery and private PDF output",
+          "reason": "TEST_PROCESS_EXIT_NONZERO"
+        },
+        {
+          "file": "tests/legacy-browser-fixture-commands.test.mjs",
+          "name": "checkout fixture checks isolated reports",
+          "reason": "TEST_PROCESS_EXIT_NONZERO"
+        },
+        {
+          "file": "tests/legacy-browser-fixture-commands.test.mjs",
+          "name": "journey fixture checks accessibility and performance",
+          "reason": "TEST_PROCESS_EXIT_NONZERO"
+        },
+        {
+          "file": "tests/legacy-browser-fixture-commands.test.mjs",
+          "name": "pages fixture checks clean and faulty reports",
+          "reason": "TEST_PROCESS_EXIT_NONZERO"
+        },
+        {
+          "file": "tests/legacy-browser-fixture-commands.test.mjs",
+          "name": "sandbox fixture checks payment and API failures",
+          "reason": "TEST_PROCESS_EXIT_NONZERO"
+        },
+        {
+          "file": "tests/legacy-browser-fixture-commands.test.mjs",
+          "name": "pricing fixture checks exact financial rows",
+          "reason": "TEST_PROCESS_EXIT_NONZERO"
+        },
+        {
+          "file": "tests/legacy-browser-fixture-commands.test.mjs",
+          "name": "WebKit lifecycle checks browser-specific findings",
+          "reason": "TEST_PROCESS_EXIT_NONZERO"
+        },
+        {
+          "file": "tests/legacy-browser-fixture-commands.test.mjs",
+          "name": "shop proof checks browser reports and totals",
+          "reason": "TEST_PROCESS_EXIT_NONZERO"
+        },
+        {
+          "file": "tests/legacy-browser-fixture-commands.test.mjs",
+          "name": "premium fixture checks complete and escaped evidence",
+          "reason": "TEST_PROCESS_EXIT_NONZERO"
+        },
+        {
+          "file": "tests/signed-fixture-staging-browser.test.mjs",
+          "name": "attested local delivery binds oracle and output bytes through independent review",
+          "reason": "TEST_PROCESS_EXIT_NONZERO"
+        }
+      ]
+    }
+  ],
+  "remaining": [
+    "Run instrumented witnesses on clean pinned three-browser runtime",
+    "Independently review all export paths and private boundaries",
+    "CI run 52915662423 is not yet a completed independent receipt"
+  ],
+  "limitations": [
+    "Static inventory does not certify external export",
+    "No real customer data used"
+  ]
+}

@@ -17,8 +17,8 @@ Follow [domain-control-verification.md](domain-control-verification.md) for
 the domain verifier and representative acceptance. The private
 `QBE_INTAKE_TRUST_PATH` registry must also enroll the approver with role
 `staging-execution-approver`, the exact tenant and origin, and its Ed25519
-public key. The approver must have a different identity and key from both
-the domain verifier and representative. Enrollment and custody of keys must be handled independently by
+public key. All three roles must have distinct identities and keys.
+Enrollment and custody of keys must be handled independently by
 the responsible operator. Do not copy private keys into the repository.
 
 The request JSON contains `bundle` with `scope` (tenantId, orderId, runId),
@@ -27,6 +27,11 @@ domainSourceBase64). It also contains `limits` (requests, bytes, durationMs)
 and optionally `ttlMs`. The approver's private key JSON contains `signerId`
 and `privateKey`. Use private, owned files outside a Git worktree. The
 journal directory must already exist with mode 0700. Keep outputs private.
+Initialize a separate private host stop store with
+`node scripts/qbe-host-stop.mjs initialize /private/staging-stop.sqlite`
+and set `QBE_STAGING_STOP_STORE` to that absolute path. Use the same command
+with `stop`, `resume`, or `status` for operations. A stop fences existing
+runs even if the store is resumed immediately. Keep the store outside Git.
 
 ## Approve and inspect
 
@@ -43,7 +48,8 @@ node scripts/qbe-authorized-staging.mjs /private/grant-bundle.json /private/jour
 The runner accepts only exact HTTPS URLs on the approved public hostname.
 It resolves and validates public addresses, pins the connection to a
 validated address while verifying TLS for the hostname, and does not follow
-redirects or send credentials. It stops on access denial or rate limiting.
+redirects or send credentials. A redirect blocks the run. It stops on access
+denial, rate limiting, or a durable stop.
 The grant caps requests at 30, total bytes at 8 MiB, each response at 1 MiB
 and elapsed time at 60 seconds. Expiry and trust are checked during the run.
 A durable journal prevents grant reuse, including after an interrupted run.

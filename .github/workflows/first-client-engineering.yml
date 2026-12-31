@@ -51,7 +51,11 @@ jobs:
       - name: Exercise every historical and first-client output witness
         timeout-minutes: 60
         run: |
-          node scripts/audit-legacy-output-review.mjs --run > "$RUNNER_TEMP/output-witnesses.log" 2>&1 || { echo 'OUTPUT_WITNESSES_INCOMPLETE'; exit 1; }
+          node scripts/audit-legacy-output-review.mjs --run > "$RUNNER_TEMP/output-witnesses.log" 2>&1 || {
+            grep -E '^OUTPUT_(WITNESS_FAILED|AUDIT_FAILED) ' "$RUNNER_TEMP/output-witnesses.log" || true
+            echo 'OUTPUT_WITNESSES_INCOMPLETE'
+            exit 1
+          }
           grep -E '^(LEGACY_OUTPUT_NAMED_TESTS|OUTPUT_EXECUTION_SHA256)' "$RUNNER_TEMP/output-witnesses.log"
       - name: Run pinned mandatory product gates
         id: gates

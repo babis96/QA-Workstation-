@@ -51,11 +51,11 @@
           "scope": "Local loopback gateway denies a redirect before the foreign origin is contacted",
           "artifact": {
             "path": "lib/qbe-execution-gateway.mjs",
-            "sha256": "765b3714d438b2afe3a19896f1433e5e852091801b0b02fa446b3ec34dabe306"
+            "sha256": "0b9416191bd43a44d2a685f5ade5f372861c7440628823a894f82c45f7733b7a"
           },
           "caller": {
             "path": "lib/qbe-reserved-runner.mjs",
-            "sha256": "003845fe4d40a9a008f990b444b82720fb66c7bc206016c432ca06088311b7c7"
+            "sha256": "6423a996425abfc0863c504eb5c2493a5f3e71b1ee3669e7164d786c7c6afecd"
           },
           "test": {
             "path": "tests/ecja-api-sandbox-boundaries.test.mjs",
@@ -178,7 +178,7 @@
           },
           "caller": {
             "path": "lib/qbe-reserved-runner.mjs",
-            "sha256": "003845fe4d40a9a008f990b444b82720fb66c7bc206016c432ca06088311b7c7"
+            "sha256": "6423a996425abfc0863c504eb5c2493a5f3e71b1ee3669e7164d786c7c6afecd"
           },
           "test": {
             "path": "tests/ecja-batches.test.mjs",
@@ -438,11 +438,11 @@
           "scope": "Guarded browser contexts",
           "artifact": {
             "path": "lib/qbe-execution-gateway.mjs",
-            "sha256": "765b3714d438b2afe3a19896f1433e5e852091801b0b02fa446b3ec34dabe306"
+            "sha256": "0b9416191bd43a44d2a685f5ade5f372861c7440628823a894f82c45f7733b7a"
           },
           "caller": {
             "path": "lib/qbe-reserved-runner.mjs",
-            "sha256": "003845fe4d40a9a008f990b444b82720fb66c7bc206016c432ca06088311b7c7"
+            "sha256": "6423a996425abfc0863c504eb5c2493a5f3e71b1ee3669e7164d786c7c6afecd"
           },
           "test": {
             "path": "tests/shared-browser-budget.test.mjs",
@@ -483,7 +483,7 @@
           },
           "caller": {
             "path": "lib/qbe-reserved-runner.mjs",
-            "sha256": "003845fe4d40a9a008f990b444b82720fb66c7bc206016c432ca06088311b7c7"
+            "sha256": "6423a996425abfc0863c504eb5c2493a5f3e71b1ee3669e7164d786c7c6afecd"
           },
           "test": {
             "path": "tests/ecja-batches.test.mjs",
@@ -621,11 +621,11 @@
           "scope": "Local guard revocation and timing",
           "artifact": {
             "path": "lib/qbe-execution-gateway.mjs",
-            "sha256": "765b3714d438b2afe3a19896f1433e5e852091801b0b02fa446b3ec34dabe306"
+            "sha256": "0b9416191bd43a44d2a685f5ade5f372861c7440628823a894f82c45f7733b7a"
           },
           "caller": {
             "path": "lib/qbe-reserved-runner.mjs",
-            "sha256": "003845fe4d40a9a008f990b444b82720fb66c7bc206016c432ca06088311b7c7"
+            "sha256": "6423a996425abfc0863c504eb5c2493a5f3e71b1ee3669e7164d786c7c6afecd"
           },
           "test": {
             "path": "tests/shared-browser-budget.test.mjs",
@@ -687,7 +687,7 @@
           },
           "caller": {
             "path": "lib/qbe-reserved-runner.mjs",
-            "sha256": "003845fe4d40a9a008f990b444b82720fb66c7bc206016c432ca06088311b7c7"
+            "sha256": "6423a996425abfc0863c504eb5c2493a5f3e71b1ee3669e7164d786c7c6afecd"
           },
           "test": {
             "path": "tests/ecja-batches.test.mjs",
@@ -724,7 +724,7 @@
           "scope": "Local signed domain proof and representative consent reject mismatches and expiry; real identity remains unverified",
           "artifact": {
             "path": "lib/qbe-intake-consent.cjs",
-            "sha256": "9b9dde02999613f8a37e9b5f7b3ee647c8757fd5c6e775e2e6f39b8bcd19a3db"
+            "sha256": "eed9958fcebc3c178a6c149776b5910aa737dab70d2f649c9d72562c177a591e"
           },
           "caller": {
             "path": "lib/qbe-store.cjs",
@@ -888,7 +888,7 @@
           "scope": "Local signed revocation and changed draft invalidate prior consent; external queue remains unverified",
           "artifact": {
             "path": "lib/qbe-intake-consent.cjs",
-            "sha256": "9b9dde02999613f8a37e9b5f7b3ee647c8757fd5c6e775e2e6f39b8bcd19a3db"
+            "sha256": "eed9958fcebc3c178a6c149776b5910aa737dab70d2f649c9d72562c177a591e"
           },
           "caller": {
             "path": "lib/qbe-store.cjs",
@@ -989,7 +989,7 @@
           "scope": "Local signed domain proof and representative consent reject mismatches and expiry; real identity remains unverified",
           "artifact": {
             "path": "lib/qbe-intake-consent.cjs",
-            "sha256": "9b9dde02999613f8a37e9b5f7b3ee647c8757fd5c6e775e2e6f39b8bcd19a3db"
+            "sha256": "eed9958fcebc3c178a6c149776b5910aa737dab70d2f649c9d72562c177a591e"
           },
           "caller": {
             "path": "lib/qbe-store.cjs",
@@ -1336,7 +1336,7 @@
           "scope": "Local signed domain proof and representative consent reject mismatches and expiry; real identity remains unverified",
           "artifact": {
             "path": "lib/qbe-intake-consent.cjs",
-            "sha256": "9b9dde02999613f8a37e9b5f7b3ee647c8757fd5c6e775e2e6f39b8bcd19a3db"
+            "sha256": "eed9958fcebc3c178a6c149776b5910aa737dab70d2f649c9d72562c177a591e"
           },
           "caller": {
             "path": "lib/qbe-store.cjs",
