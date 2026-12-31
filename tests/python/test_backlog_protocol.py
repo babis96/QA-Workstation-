@@ -218,13 +218,20 @@ class BacklogProtocolTests(unittest.TestCase):
         with self.assertRaises(bp.Error):
             ctx.validate_report(report, self.local["QBE-001"], ".backlog/evidence/QBE-001.json")
 
+    def trust_directory(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        return Path(temp.name)
+
     def test_signature_and_role_verification(self):
-        key = self.root / "private.pem"
-        pub = self.root / "public.pem"
+        trust_dir = self.trust_directory()
+        key = trust_dir / "private.pem"
+        pub = trust_dir / "public.pem"
         subprocess.run(["openssl", "genpkey", "-algorithm", "ED25519", "-out", str(key)], check=True, capture_output=True)
         subprocess.run(["openssl", "pkey", "-in", str(key), "-pubout", "-out", str(pub)], check=True, capture_output=True)
-        trust = self.root / "trust.json"
+        trust = trust_dir / "trust.json"
         trust.write_text(json.dumps({"reviewer": {"role": "independent", "public_key": str(pub)}}))
+        trust.chmod(0o600)
         self.review()
         task = self.local["QA-0101"]
         # The phase review is signed only after the actual review process.
@@ -240,6 +247,28 @@ class BacklogProtocolTests(unittest.TestCase):
         with self.assertRaises(bp.Error):
             bp.verify_receipt(receipt, task, ctx, "worker", str(trust))
 
+    def test_trust_rejects_worktree_and_unsafe_permissions(self):
+        trust_dir = self.trust_directory()
+        trust = trust_dir / "trust.json"
+        trust.write_text("{}")
+        trust.chmod(0o644)
+        with self.assertRaises(bp.Error):
+            bp.trust_entry(str(trust), "reviewer", self.root)
+        trust.chmod(0o600)
+        trust_dir.chmod(0o755)
+        with self.assertRaises(bp.Error):
+            bp.trust_entry(str(trust), "reviewer", self.root)
+        trust_dir.chmod(0o700)
+        local = self.root / "trust.json"
+        local.write_text("{}")
+        local.chmod(0o600)
+        with self.assertRaises(bp.Error):
+            bp.trust_entry(str(local), "reviewer", self.root)
+        link = trust_dir / "link.json"
+        link.symlink_to(trust)
+        with self.assertRaises(bp.Error):
+            bp.trust_entry(str(link), "reviewer", self.root)
+
     def test_signed_lifecycle_and_stale_evidence(self):
         self.review()
         report = self.fixture_report()
@@ -249,11 +278,13 @@ class BacklogProtocolTests(unittest.TestCase):
         for task in self.local.values():
             path = self.root / ".backlog/tasks" / (task["id"] + ".json")
             path.write_text(json.dumps(task))
-        key, pub = self.root / "private.pem", self.root / "public.pem"
+        trust_dir = self.trust_directory()
+        key, pub = trust_dir / "private.pem", trust_dir / "public.pem"
         subprocess.run(["openssl", "genpkey", "-algorithm", "ED25519", "-out", str(key)], check=True, capture_output=True)
         subprocess.run(["openssl", "pkey", "-in", str(key), "-pubout", "-out", str(pub)], check=True, capture_output=True)
-        trust = self.root / "trust.json"
+        trust = trust_dir / "trust.json"
         trust.write_text(json.dumps({"reviewer": {"role": "independent", "public_key": str(pub)}}))
+        trust.chmod(0o600)
         base = [sys.executable, str(ROOT / ".backlog/backlog.py"), "--root", str(self.root), "--trust", str(trust)]
         def call(*args):
             p = subprocess.run(base + list(map(str, args)), capture_output=True, text=True)

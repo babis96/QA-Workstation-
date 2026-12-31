@@ -85,7 +85,7 @@
       "links": {}
     },
     "dashboard/premium-report.mjs": {
-      "sha256": "7fdcee55511716c3c20105c5cf39d44c47a87117ca473bdaf785b7c6224a466e",
+      "sha256": "4210fe9a67ea5a6a6c3f71f978d7ef6650f67f7bcece7fbe030b827c9ddadfce",
       "exports": [
         "renderPremium"
       ],
@@ -357,7 +357,7 @@
           "callerCandidates": [
             {
               "path": "dashboard/premium-report.mjs",
-              "line": 41
+              "line": 55
             },
             {
               "path": "scripts/test-premium-v4.mjs",
@@ -578,7 +578,7 @@
       "links": {}
     },
     "docs/private-client-reports.md": {
-      "sha256": "8571106f8605d5afd11a72d17cc92934cb142ae75ab6c67ea7d3504bf54cda01",
+      "sha256": "a74af9d1768abe8da32e29487615a2088438557df832280e2dfe3a16499de222",
       "exports": [],
       "links": {}
     },
@@ -2516,7 +2516,7 @@
           "callerCandidates": [
             {
               "path": "scripts/client-report.mjs",
-              "line": 140
+              "line": 145
             }
           ],
           "testCandidates": [
@@ -2531,11 +2531,11 @@
           "callerCandidates": [
             {
               "path": "scripts/client-report.mjs",
-              "line": 90
+              "line": 95
             },
             {
               "path": "scripts/client-report.mjs",
-              "line": 91
+              "line": 96
             }
           ],
           "testCandidates": [
@@ -2562,7 +2562,7 @@
             },
             {
               "path": "scripts/client-report.mjs",
-              "line": 26
+              "line": 27
             },
             {
               "path": "triage.mjs",
@@ -2865,7 +2865,7 @@
             },
             {
               "path": "dashboard/premium-report.mjs",
-              "line": 30
+              "line": 44
             }
           ],
           "testCandidates": [
@@ -3024,7 +3024,7 @@
             },
             {
               "path": "scripts/client-report.mjs",
-              "line": 19
+              "line": 20
             },
             {
               "path": "scripts/qbe-execute-fixture.mjs",
@@ -3112,7 +3112,7 @@
             },
             {
               "path": "scripts/client-report.mjs",
-              "line": 170
+              "line": 177
             }
           ],
           "testCandidates": [
@@ -3185,11 +3185,11 @@
             },
             {
               "path": "scripts/client-report.mjs",
-              "line": 48
+              "line": 51
             },
             {
               "path": "scripts/client-report.mjs",
-              "line": 66
+              "line": 70
             }
           ],
           "testCandidates": []
@@ -3708,7 +3708,7 @@
       }
     },
     "lib/qbe-intake-server.cjs": {
-      "sha256": "3b37208b3696ba1ad5c7ef25a6be8f9bd59f98f80c307097e9c6f672ce47434d",
+      "sha256": "9be8269dab9006b75cccd523fffac28598816aa63483639b08f97c45bf4a5b39",
       "exports": [
         "createIntakeServer"
       ],
@@ -4189,10 +4189,6 @@
             },
             {
               "path": "scripts/client-report.mjs",
-              "line": 17
-            },
-            {
-              "path": "scripts/client-report.mjs",
               "line": 18
             },
             {
@@ -4201,51 +4197,55 @@
             },
             {
               "path": "scripts/client-report.mjs",
-              "line": 21
+              "line": 20
             },
             {
               "path": "scripts/client-report.mjs",
-              "line": 23
+              "line": 22
             },
             {
               "path": "scripts/client-report.mjs",
-              "line": 38
+              "line": 24
             },
             {
               "path": "scripts/client-report.mjs",
-              "line": 53
+              "line": 41
             },
             {
               "path": "scripts/client-report.mjs",
-              "line": 89
+              "line": 57
             },
             {
               "path": "scripts/client-report.mjs",
-              "line": 97
+              "line": 94
             },
             {
               "path": "scripts/client-report.mjs",
-              "line": 101
+              "line": 102
             },
             {
               "path": "scripts/client-report.mjs",
-              "line": 110
+              "line": 106
             },
             {
               "path": "scripts/client-report.mjs",
-              "line": 119
+              "line": 115
             },
             {
               "path": "scripts/client-report.mjs",
-              "line": 128
+              "line": 124
             },
             {
               "path": "scripts/client-report.mjs",
-              "line": 137
+              "line": 133
             },
             {
               "path": "scripts/client-report.mjs",
-              "line": 143
+              "line": 142
+            },
+            {
+              "path": "scripts/client-report.mjs",
+              "line": 148
             },
             {
               "path": "scripts/init-visual-baseline.mjs",
@@ -4751,11 +4751,11 @@
             },
             {
               "path": "scripts/client-report.mjs",
-              "line": 47
+              "line": 50
             },
             {
               "path": "scripts/client-report.mjs",
-              "line": 64
+              "line": 68
             },
             {
               "path": "scripts/phase-eh-live.mjs",
@@ -5358,7 +5358,7 @@
       "links": {}
     },
     "scripts/check-premium-pdf.mjs": {
-      "sha256": "ea0393c7d755bf0ba1f196ec0da2a4611ed5acb77fb450d57746bd1c1bb9dff2",
+      "sha256": "84dc39cae056032f7ef4ee7659d937c3195ac8bf8c6e6cd586f72012d5aab7b5",
       "exports": [
         "checkPremiumPdf",
         "verifyA4Dimensions"
@@ -5410,7 +5410,7 @@
       "links": {}
     },
     "scripts/client-report.mjs": {
-      "sha256": "b33df70575d1b0859bb26a6fa63b3010d9f9f05a6d4da8c48b907fa85fd0acf0",
+      "sha256": "b55508e65353b6d32a56e0ae95c73349ea3bb1174d1c2b5ac8115b01b84804de",
       "exports": [],
       "links": {}
     },
@@ -5941,7 +5941,7 @@
       "links": {}
     },
     "tests/helpers.ts": {
-      "sha256": "592d5af6f64f3f78b62f6d6decc7a2152065be4d672ee9fb8b5b14f49a11eef1",
+      "sha256": "ddc5dd18b1d2af700fcb5aac8c21a85ebd6f00802cfcd741ee07cf9c07d30c46",
       "exports": [],
       "links": {}
     },
@@ -6041,7 +6041,7 @@
       "links": {}
     },
     "tests/journey-a11y.spec.ts": {
-      "sha256": "5247e297d7a0a7a48a4ae0e42d51ee5b827b730ab04b4ce21660d6788465dbcc",
+      "sha256": "5a26ddd199fb3aa1bf542410cb4ff52bd8d4522fa5f5b7aab9776fc095aadc23",
       "exports": [],
       "links": {}
     },
@@ -6489,7 +6489,7 @@
       "links": {}
     },
     "ui/qbe-intake.html": {
-      "sha256": "8742c603f58212c5a7455f7285d7f5b157b31ba9ca7da46bd337632268b330b2",
+      "sha256": "81203a2bfe77e02eecee4aa19981d9f23245a5b8a0c99ea4c85d31a6110e36e8",
       "exports": [],
       "links": {}
     }

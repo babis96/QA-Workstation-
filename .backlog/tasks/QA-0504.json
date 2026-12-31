@@ -6,8 +6,8 @@
   "level": 2,
   "title": "Independent verification and minimal operator handoff",
   "outcome": "Independent verification and minimal operator handoff with scoped evidence and preserved original requirements.",
-  "status": "open",
-  "revision": 1,
+  "status": "blocked",
+  "revision": 3,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -110,6 +110,18 @@
       "actor": "codex-plan",
       "action": "add",
       "detail": "Task created"
+    },
+    {
+      "at": 1798696561,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798696663,
+      "actor": "codex",
+      "action": "block",
+      "detail": "Protected trust checks and read-only batch review implemented. Original phase and FIX acceptance and independent reviewer enrollment remain outstanding."
     }
   ],
   "provenance": null

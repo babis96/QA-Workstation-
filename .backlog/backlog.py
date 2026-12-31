@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 import sys
 import subprocess
+import stat
 import tempfile
 import time
 import uuid
@@ -726,17 +727,41 @@ def openssl(*arguments):
         fail("OpenSSL unavailable or timed out: " + str(exc))
 
 
-def trust_entry(trust_path, actor):
+def protected_file(value, root, *, secret=False):
+    if not value or not Path(value).is_absolute():
+        fail("protected verifier file must be absolute")
+    file = Path(value)
+    try:
+        if file.resolve(strict=True) != file:
+            fail("protected verifier file cannot use symlinks")
+        base = Path(root).resolve(strict=True)
+        if file == base or base in file.parents:
+            fail("protected verifier files must be outside the worktree")
+        parent, info = file.parent.stat(), file.lstat()
+        owned = lambda s: s.st_uid == os.getuid()
+        if (not stat.S_ISDIR(parent.st_mode) or parent.st_mode & 0o077 or not owned(parent)
+                or not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or not owned(info)
+                or info.st_mode & (0o077 if secret else 0o022) or info.st_size > 65536):
+            fail("protected verifier file permissions are invalid")
+        return file
+    except OSError:
+        fail("protected verifier file is unavailable")
+
+
+def trust_entry(trust_path, actor, root):
     if not trust_path:
         fail("a protected --trust file is required")
-    config = read_json(trust_path)
+    trust_file = protected_file(trust_path, root, secret=True)
+    config = read_json(trust_file)
     entry = config.get(actor)
     if not isinstance(entry, dict) or set(entry) != {"role", "public_key"}:
         fail("verifier is not configured in trust file")
     role, name = entry["role"], entry["public_key"]
     if role not in ("independent", "human") or not isinstance(name, str):
         fail("invalid verifier configuration")
-    key = (Path(trust_path).resolve().parent / name).resolve(strict=True)
+    key = protected_file(trust_file.parent / name, root)
+    if key.parent != trust_file.parent:
+        fail("verifier public key must share the protected trust directory")
     der = openssl("pkey", "-pubin", "-in", key, "-outform", "DER")
     if der.returncode or len(der.stdout) != 44 or not der.stdout.startswith(bytes.fromhex("302a300506032b6570032100")):
         fail("trusted public key must be Ed25519")
@@ -778,7 +803,7 @@ def valid_signature(payload, signature, public_key):
 
 def verify_receipt(receipt, t, ctx, actor, trust_path):
     validate(receipt, RECEIPT_SCHEMA)
-    role, key = trust_entry(trust_path, actor)
+    role, key = trust_entry(trust_path, actor, ctx.root)
     payload = receipt["payload"]
     if not valid_signature(payload, receipt["signature"], key):
         fail("invalid receipt signature")
@@ -1065,11 +1090,12 @@ def main():
             actor = actor_valid(args.actor)
             if t["status"] != "awaiting_verification" or t["verification"] == "self":
                 fail("task does not require external attestation")
-            role, key = trust_entry(args.trust, actor)
+            role, key = trust_entry(args.trust, actor, ctx.root)
             if actor == t["worker"] or RANK[role] < RANK[t["verification"]]:
                 fail("verifier identity or role is insufficient")
             payload = unsigned_payload(t, ctx, actor, role, ctx.now)
-            signed = sign_payload(payload, args.private_key)
+            key_file = protected_file(args.private_key, ctx.root, secret=True)
+            signed = sign_payload(payload, key_file)
             if not valid_signature(payload, signed, key):
                 fail("private key does not match the configured verifier")
             emit({"payload": payload, "signature": signed})
