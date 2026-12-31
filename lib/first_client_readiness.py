@@ -100,14 +100,16 @@ def candidate_integrity(root, package_id, expected_ids):
                     name = evidence.get("namedCheck")
                     if name is not None and name not in observed:
                         raise ValueError("COVERAGE_WITNESS_MISSING")
-        return {"valid": True, "reason": "CANDIDATE_INTEGRITY_ONLY"}
+        return {"valid": True, "reason": "CANDIDATE_INTEGRITY_ONLY",
+                "engineeringComplete": candidate.get("engineering_complete") is True}
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError, json.JSONDecodeError):
         return {"valid": False, "reason": "CANDIDATE_MISSING_STALE_OR_INVALID"}
 
 
 def evaluate_gates(engineering, approved, pilot, commercial, originals, export_reviews_clear=True):
     prepared = len(engineering) == len(PACKAGE_IDS) and {r["id"] for r in engineering} == set(PACKAGE_IDS) and all(
-        row["effective"] == "done" or (row["status"] == "awaiting_verification" and row["candidate"]["valid"])
+        row["effective"] == "done" or (row["status"] == "awaiting_verification" and
+        row["candidate"]["valid"] and row["candidate"].get("engineeringComplete") is True)
         for row in engineering)
     ready = prepared and all(row["effective"] == "done" for row in engineering) and approved and export_reviews_clear
     accepted = ready and pilot

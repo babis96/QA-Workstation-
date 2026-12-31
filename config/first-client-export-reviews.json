@@ -10,14 +10,24 @@
     {
       "path": "lib/onboarding-jobs.mjs",
       "sha256": "c97ed49ffbb3ec2b284890cb3763997c3695f8aff5a967a4d5db5fc1fb5c6809",
-      "status": "review-required",
-      "reason": "Private portal export and local mail spool; independent tenant and publication review remains required."
+      "status": "scoped-review",
+      "reason": "Scoped source and named output witness PORTAL-PRIVATE-EXPORT are bound for review; independent QA-0505 approval remains required.",
+      "test": {
+        "path": "tests/node/customer-onboarding.node.mjs",
+        "name": "HTTP, automated intake, private export, and independent certification",
+        "sha256": "4b05006386b4cbfcc9c09e031428e6e8b4c29896e14e3ef817a8decb0509dea2"
+      }
     },
     {
       "path": "lib/phase-eh-export-audit.mjs",
       "sha256": "ddaa5230abdb1826f6eaffc47490fc9979fcc3c1f491602d46263d9c72ff1518",
-      "status": "review-required",
-      "reason": "Current inventory selection changes historical audit behavior; review separately from historical export approval."
+      "status": "scoped-review",
+      "reason": "Scoped source and named output witness OUT-008 are bound for review; independent QA-0505 approval remains required.",
+      "test": {
+        "path": "tests/phase-eh.test.mjs",
+        "name": "E-04 legacy export inventory detects changes and public schema rejects extra fields",
+        "sha256": "accb798dc33775eb6f1aa21cf2c87f5dfd24e46792899de322507fad8a99ad6b"
+      }
     },
     {
       "path": "lib/qbe-authorized-staging.cjs",
@@ -64,14 +74,24 @@
     {
       "path": "scripts/check-ops.mjs",
       "sha256": "b9f61895d6366ef132c1c277cb51eabc47e44163d148ae451e2c67c80323f2a5",
-      "status": "review-required",
-      "reason": "Local operations fixtures changed; review synthetic policy and output isolation."
+      "status": "scoped-review",
+      "reason": "Scoped source and named output witness OUT-024 are bound for review; independent QA-0505 approval remains required.",
+      "test": {
+        "path": "tests/legacy-fixture-commands.test.mjs",
+        "name": "operations checks validate local gates",
+        "sha256": "8cec086c2b09073ea76e2782e53cc59857731e77e98e1ab0da807dc6dabd90f3"
+      }
     },
     {
       "path": "scripts/check-premium-pdf.mjs",
       "sha256": "84dc39cae056032f7ef4ee7659d937c3195ac8bf8c6e6cd586f72012d5aab7b5",
-      "status": "review-required",
-      "reason": "Premium PDF visual proof writes private assets; review approval and output boundaries."
+      "status": "scoped-review",
+      "reason": "Scoped source and named output witness OUT-028 are bound for review; independent QA-0505 approval remains required.",
+      "test": {
+        "path": "tests/pdf-visual-boundary.test.mjs",
+        "name": "visual output cannot target a shared directory or replace existing files",
+        "sha256": "9cb5ec3b454ce46bd3761fe7b8d00bbe9e3a7c5f0c8b29ad1846630ca0218b2c"
+      }
     },
     {
       "path": "scripts/check-runtime-offline-reinstall.mjs",
@@ -82,14 +102,24 @@
     {
       "path": "scripts/client-report.mjs",
       "sha256": "b55508e65353b6d32a56e0ae95c73349ea3bb1174d1c2b5ac8115b01b84804de",
-      "status": "review-required",
-      "reason": "Client report staging and publication changed; independent approval and private-output review remain required."
+      "status": "scoped-review",
+      "reason": "Scoped source and named output witness OUT-035 are bound for review; independent QA-0505 approval remains required.",
+      "test": {
+        "path": "tests/client-report-diagnostics.test.mjs",
+        "name": "client export returns bounded distinct codes for foreign manual source and run",
+        "sha256": "52ceb15e0cca46d4c565f8cf35cf9cec6f2cd3607da0bb4c95052cec9e528c5e"
+      }
     },
     {
       "path": "scripts/onboarding.mjs",
       "sha256": "9985b8a8a3a66603fcf00189a04c3000f3bb953d4c9320b074e6d8b6cff6a4b5",
-      "status": "review-required",
-      "reason": "Onboarding command writes private configuration; review authorization and filesystem boundaries."
+      "status": "scoped-review",
+      "reason": "Scoped source and named output witness PORTAL-CLI-CONFIG are bound for review; independent QA-0505 approval remains required.",
+      "test": {
+        "path": "tests/node/onboarding-private-mail.node.mjs",
+        "name": "local mail spool and private configuration reject remote or public usage",
+        "sha256": "4d19133f719648099d963639b5eb6b22c503806a22a0db63ef1cd9cdb3699acb"
+      }
     },
     {
       "path": "scripts/qa-runtime-cache.mjs",

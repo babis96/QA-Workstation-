@@ -87,3 +87,13 @@ checkout and financial contracts and reports explicit blockers for the rest.
 The default catalog run exits 2 while any case or browser is unverified.
 Use `--ids` and `--engines` for a narrower diagnostic. The result remains
 synthetic and cannot authorize a merchant run.
+
+## Unit economics
+
+The existing private work-time report can be combined with a validated offer
+draft and explicit cost assumptions using `node scripts/first-client-economics.mjs`.
+Provide JSON on standard input with `offer`, `workReport` and `assumptions`.
+The assumptions contain currency, net revenue, hourly operator cost, variable
+cost, fixed cost and planned orders. Monetary amounts use integer minor units.
+Incomplete time records block the estimate. The result is a scenario estimate
+and never verifies payment, tax treatment or commercial performance.

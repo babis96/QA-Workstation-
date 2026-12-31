@@ -173,7 +173,7 @@ def audit_export_inventory(root=ROOT):
                 # It does not certify execution or authorize publication.
                 test = item.get("test")
                 require(isinstance(test, dict) and
-                        re.fullmatch(r"tests/(?:[A-Za-z0-9._-]+/)*[A-Za-z0-9._-]+\.test\.(?:mjs|cjs)", str(test.get("path", ""))) and
+                        re.fullmatch(r"tests/(?:[A-Za-z0-9._-]+/)*[A-Za-z0-9._-]+\.(?:test|node)\.(?:mjs|cjs)", str(test.get("path", ""))) and
                         ".." not in test["path"].split("/") and
                         isinstance(test.get("name"), str) and test["name"].strip() and
                         HEX.fullmatch(str(test.get("sha256", ""))), "CURRENT_EXPORT_TEST_INVALID " + str(p))

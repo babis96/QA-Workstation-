@@ -18,9 +18,12 @@ class FirstClientReadinessTests(unittest.TestCase):
         self.assertEqual(evaluate_gates(rows, True, True, True, True)["G3"], "FULL_RELEASE")
         self.assertEqual(evaluate_gates(rows, True, True, True, True, False)["G1"], "NO_GO")
         self.assertEqual(evaluate_gates(rows, True, True, True, True, False)["G3"], "NO_GO")
-        rows[0] = {**rows[0], "effective": "awaiting_verification", "status": "awaiting_verification"}
+        rows[0] = {**rows[0], "effective": "awaiting_verification", "status": "awaiting_verification",
+                   "candidate": {"valid": True, "engineeringComplete": True}}
         self.assertEqual(evaluate_gates(rows, True, True, True, True)["G0"], "PREPARED")
         self.assertEqual(evaluate_gates(rows, True, True, True, True)["G1"], "NO_GO")
+        rows[0]["candidate"] = {"valid": True, "engineeringComplete": False}
+        self.assertEqual(evaluate_gates(rows, True, True, True, True)["G0"], "NO_GO")
         rows[0]["candidate"] = {"valid": False}
         self.assertEqual(evaluate_gates(rows, True, True, True, True)["G0"], "NO_GO")
         rows[0] = rows[1]
