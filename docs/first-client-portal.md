@@ -26,3 +26,11 @@ For an authorized deployment, initialize a separate private configuration with t
 ## Verification
 
 Run `npm run check:onboarding` for the synthetic HTTP, DNS, isolation, scope, signature, expiration and revocation tests. Run `npm run check:onboarding:ui` with the pinned Playwright Chromium installed. An explicit `CHROMIUM_EXECUTABLE_PATH` may be used for a local diagnostic, but it does not certify the pinned browser. Neither test sends real mail or contacts a customer.
+
+After an independently signed acceptance, the private database retains the exact signed domain and representative proofs and scope snapshot. A read-only audit can independently reconstruct and verify that historical decision.
+
+```bash
+node scripts/audit-onboarding-consent.mjs /absolute/private/onboarding.sqlite qa-0123456789abcdef 1
+```
+
+Use the actual private path, application ID and revision. The audit reports the historical proof and current application state separately. A verified historical signature never authorizes execution or overrides a revocation. Protect and back up the private database and trust registry under the approved retention policy.

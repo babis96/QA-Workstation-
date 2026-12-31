@@ -3635,11 +3635,11 @@
             },
             {
               "path": "tests/node/customer-onboarding.node.mjs",
-              "line": 134
+              "line": 135
             },
             {
               "path": "tests/node/customer-onboarding.node.mjs",
-              "line": 135
+              "line": 136
             }
           ],
           "testCandidates": [
@@ -3693,9 +3693,10 @@
       }
     },
     "lib/qbe-intake-history.cjs": {
-      "sha256": "c2632f8ebface499245280e9227881e94cf19267b81e30b076412d62a7c5cec2",
+      "sha256": "80c086ff65298a893a4ad7e0745a4b6ec2a3e1955376118f7c459852bde951ed",
       "exports": [
-        "verifyIntakeHistory"
+        "verifyIntakeHistory",
+        "verifyScopedOnboardingAcceptance"
       ],
       "links": {
         "verifyIntakeHistory": {
@@ -3712,6 +3713,27 @@
               "name": "historical proofs reject tampering, foreign scope and missing evidence"
             }
           ]
+        },
+        "verifyScopedOnboardingAcceptance": {
+          "callerCandidates": [
+            {
+              "path": "tests/node/customer-onboarding.node.mjs",
+              "line": 148
+            },
+            {
+              "path": "tests/node/customer-onboarding.node.mjs",
+              "line": 151
+            },
+            {
+              "path": "tests/node/customer-onboarding.node.mjs",
+              "line": 153
+            },
+            {
+              "path": "tests/node/customer-onboarding.node.mjs",
+              "line": 154
+            }
+          ],
+          "testCandidates": []
         }
       }
     },
@@ -3742,7 +3764,11 @@
           "callerCandidates": [
             {
               "path": "lib/qbe-intake-history.cjs",
-              "line": 83
+              "line": 86
+            },
+            {
+              "path": "lib/qbe-intake-history.cjs",
+              "line": 139
             },
             {
               "path": "lib/qbe-store.cjs",
@@ -4334,11 +4360,11 @@
             },
             {
               "path": "lib/qbe-intake-history.cjs",
-              "line": 34
+              "line": 36
             },
             {
               "path": "lib/qbe-intake-history.cjs",
-              "line": 51
+              "line": 53
             },
             {
               "path": "lib/qbe-recurring.cjs",
@@ -6127,7 +6153,7 @@
       "links": {}
     },
     "tests/node/customer-onboarding.node.mjs": {
-      "sha256": "629cf6655f3d1301def31ccc677cb25e0a9f0d8df6a6165f39f663902a0b4126",
+      "sha256": "4b05006386b4cbfcc9c09e031428e6e8b4c29896e14e3ef817a8decb0509dea2",
       "exports": [],
       "links": {}
     },

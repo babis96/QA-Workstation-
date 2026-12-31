@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {generateKeyPairSync,sign} from 'node:crypto';
 import {createRequire} from 'node:module';
+import {spawnSync} from 'node:child_process';
 import {openOnboarding,sha,scopeFor} from '../../lib/customer-onboarding.mjs';
 import {createOnboardingServer} from '../../lib/onboarding-http.mjs';
 import {startJobs} from '../../lib/onboarding-jobs.mjs';
@@ -142,6 +143,21 @@ test('HTTP, automated intake, private export, and independent certification',asy
    assert.equal(r.status,422);
    r=await call('/api/apps/'+a.id+'/certify',{version:a.version,representative:proof},op);
    assert.equal(r.status,200);assert.equal(r.json.app.state,'certified');
+   const {verifyScopedOnboardingAcceptance}=require('../../lib/qbe-intake-history.cjs');
+   const record=JSON.parse(store.db.prepare('SELECT record FROM consent_history WHERE app=? AND revision=?').get(a.id,1).record);
+   const audit=verifyScopedOnboardingAcceptance(record);
+   assert.equal(audit.verified,true);assert.equal(audit.executionAuthorized,false);
+   const changed=structuredClone(record);changed.data.rules.taxBps++;
+   assert.throws(()=>verifyScopedOnboardingAcceptance(changed),/PORTAL_CONTRACT|PORTAL_DIGEST/);
+   const forged=structuredClone(record);forged.proofs.representative.signature=Buffer.alloc(64).toString('base64');
+   assert.throws(()=>verifyScopedOnboardingAcceptance(forged),/SIGNATURE_INVALID/);
+   assert.equal(verifyScopedOnboardingAcceptance(record,{now:audit.expiresAt+1}).effectiveState,'expired');
+   const runAudit=()=>spawnSync(process.execPath,['scripts/audit-onboarding-consent.mjs',path.join(dataDir,'onboarding.sqlite'),a.id,'1'],
+    {encoding:'utf8',env:process.env,timeout:10000});
+   const observed=runAudit();assert.equal(observed.status,0,observed.stderr);
+   assert.equal(JSON.parse(observed.stdout).currentState,'certified');
+   store.revoke(a.id,client,r.json.app.version);
+   assert.equal(JSON.parse(runAudit().stdout).currentState,'revoked');
   }finally{if(old===undefined)delete process.env.QBE_INTAKE_TRUST_PATH;else process.env.QBE_INTAKE_TRUST_PATH=old;}
   assert.equal((await call('/api/logout',{},op)).status,200);
   assert.equal((await call('/api/health',undefined,op)).status,401);
