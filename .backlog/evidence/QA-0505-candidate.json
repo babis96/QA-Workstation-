@@ -18,6 +18,10 @@
       "sha256": "ca5986f1e7981e5c72f248e17a923d710a448f199f51f654fa62d8f5e34758d5"
     },
     {
+      "path": "dashboard/report-view.mjs",
+      "sha256": "ac2d01321beb3643522aef3db0e80ee0a58320b47b3272b811b1e814e88c0310"
+    },
+    {
       "path": "docs/local-output-privacy.md",
       "sha256": "37e3c4de1eb3363d1043af8e0a24c0b18750a402b9ee14d01c21c05e77101f72"
     },
@@ -28,6 +32,14 @@
     {
       "path": "lib/evidence-receipt.cjs",
       "sha256": "686ab8722e7e6e9d27c629e5b179ee36740d26c3344cda06b76d8ee1f3503009"
+    },
+    {
+      "path": "lib/evidence.cjs",
+      "sha256": "f3bb5517771ea7137cd487ff0d1313c906b40e7630e46960611333323a33b2c8"
+    },
+    {
+      "path": "lib/notify.cjs",
+      "sha256": "22601f99344c2b27c45465d774bbbbbc2ceb6d5c4e8b16cd44ed6b9bad16a3c2"
     },
     {
       "path": "lib/phase-eh-export-audit.mjs",
@@ -94,8 +106,36 @@
       "sha256": "a34f0aaa5ecf3ebedc263ff5a9ead01452a8df18e3a441d823705cd56365eef1"
     },
     {
+      "path": "scripts/notify.mjs",
+      "sha256": "1cb973ca7b35ebc16902559ff5b65caeef520dd92905f505340464bb638e4a55"
+    },
+    {
+      "path": "scripts/prune-evidence.mjs",
+      "sha256": "90963b6b1b90d8b8c21bbbe19f562eb8aa908ca8c9615f5becca530a6ae9ec39"
+    },
+    {
+      "path": "scripts/qa-hub.mjs",
+      "sha256": "5c56a19a01dfeb674f9aac55ae2819118c086e2af9e183942e8a9f1165d4b57d"
+    },
+    {
+      "path": "scripts/qbe-intake-serve.cjs",
+      "sha256": "fc4aa3d0136bd49bc3bb3d498c025c1d7e518eb6b833d520dbc29c6d3e5b399c"
+    },
+    {
+      "path": "scripts/record-manual-qa.mjs",
+      "sha256": "3b1eb040478ab567c580b00b2e32d4391da266a6f10f1a72af157b1a1615d402"
+    },
+    {
       "path": "scripts/render-premium-design-proof.mjs",
       "sha256": "748f1fafb94df470ab215305b3f41217b423a0a373a63032638b60056c75dac0"
+    },
+    {
+      "path": "scripts/run-scheduler.mjs",
+      "sha256": "387d1482a42cdd2160e773ad827dc44faf540caca928bddb1570bf8e01f0ddb8"
+    },
+    {
+      "path": "scripts/test-plans.mjs",
+      "sha256": "ad8153f8a9f4212eadda2a34769015518bafaaa1f3a9876048ebfcb662f0553c"
     },
     {
       "path": "tests/aster-private-output.test.mjs",
@@ -108,6 +148,26 @@
     {
       "path": "tests/dashboard-command-privacy.test.mjs",
       "sha256": "f2465d2b992e327d354ccdda47d015161165ed6a24aa4866bf4351bdadaea60a"
+    },
+    {
+      "path": "tests/evidence-pruning.test.cjs",
+      "sha256": "c1b0ca15cb86b3e70d36a27b4d9ad59b774718763f6b47166185f4a1480fc875"
+    },
+    {
+      "path": "tests/legacy-scheduler-boundary.test.mjs",
+      "sha256": "8c12fcb023b016b42a03916e81dbcc0b4d71d47fb2bfd04e18b66a9716f6999d"
+    },
+    {
+      "path": "tests/legacy-test-plans.test.mjs",
+      "sha256": "565a7b3e1d7e74518eaf5cafbb3ff23fc4720c6c5ac09e3eef07e253a0a13ce2"
+    },
+    {
+      "path": "tests/manual-qa-privacy.test.mjs",
+      "sha256": "4032d4a5831f621c69e3f4047c2c63a8923a4c8eb3d365e65ec00c18e1ad39c4"
+    },
+    {
+      "path": "tests/notification-boundary.test.mjs",
+      "sha256": "4b95f21d97edad8256d18f894b3e682a97e51201f76738d25ef14c45ba2d81e6"
     },
     {
       "path": "tests/privacy-boundary.test.mjs",
@@ -146,12 +206,20 @@
       "sha256": "5baf7087a97492fbbf106e0173bdf4467a4e88067b8f4307b7b4c9d9c16e434e"
     },
     {
+      "path": "tests/qa-hub-private.test.mjs",
+      "sha256": "9e3ffc65392bf057b1783f649270ff2877af5fc4edc7cf7a94bd41472b5c21c1"
+    },
+    {
       "path": "tests/qa-pdf-privacy-structure.test.mjs",
       "sha256": "9d38fd175aa390ccd6f4035f17d7345ae40fb83ac9b891a5f158ac61561e36d0"
     },
     {
       "path": "tests/qbe-exporter-live.test.cjs",
       "sha256": "3bd641d9bd6d919eb46d039aef7dcf7f01ccbf30235a6cc3e8821aaed0f6f368"
+    },
+    {
+      "path": "tests/qbe-intake-session-files.test.mjs",
+      "sha256": "95f69495f967a24ebe391265c0646c6a3149232f27541409304f5d28bc183624"
     },
     {
       "path": "tests/qbe-output-privacy.test.mjs",
@@ -304,6 +372,40 @@
       ],
       "log_path": ".backlog/evidence/logs/QA-0505-346d6d-r6.log",
       "log_sha256": "bf40d6856bdfdbf6ff87074d3658aa66390ad5159b7bd8274033f3d0e8770bcb"
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/evidence-pruning.test.cjs tests/legacy-test-plans.test.mjs tests/legacy-scheduler-boundary.test.mjs tests/manual-qa-privacy.test.mjs tests/qa-hub-private.test.mjs tests/notification-boundary.test.mjs tests/qbe-intake-session-files.test.mjs",
+      "exit_code": 0,
+      "executed": 23,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "preview preserves files and execution requires an exact private plan",
+        "stale plans, unsafe links and unscoped directories are rejected",
+        "CLI retains exclusive intent and receipt and refuses collisions",
+        "CLI rejects missing root, missing approval and unsafe log locations",
+        "scheduler plans private tenants and never executes legacy apply",
+        "scheduler rejects unsafe paths, mismatched tenants and corrupt records",
+        "concurrent scheduler runs use a kernel lock and preserve complete log lines",
+        "legacy plans enforce private storage and tenant isolation",
+        "legacy plans reject symlinks, hard links and corrupt records",
+        "parallel legacy plan updates retain all records",
+        "legacy plan endpoint refuses unsafe storage without exposing contents",
+        "manual records are scoped, private and reject sensitive or malformed input",
+        "symlink and hardlink paths cannot redirect manual history",
+        "manual records refuse Git worktrees and shared directories",
+        "request admission rejects cross-origin, rebinding, oversized and non-JSON writes",
+        "concurrent writers preserve all records and a killed lock holder releases the lock",
+        "dashboard endpoint enforces scope, body size and privacy",
+        "notification posts require an owned loopback server and refuse redirects",
+        "dry-run notification input must be private",
+        "hub confines drafts, reports and previews to private storage",
+        "intake session rejects shared paths, unsafe inputs and existing links before opening the database",
+        "intake session removes only its own unchanged private link",
+        "intake session removes its own link after shutdown"
+      ],
+      "log_path": ".backlog/evidence/logs/QA-0505-legacy-private-346d6d.log",
+      "log_sha256": "9774fc77d368bfa4e448da8b343fda867d3039ed46c6f777c3f5dc495a39811e"
     }
   ],
   "coverage": [
@@ -573,9 +675,18 @@
         "AC1",
         "AC2"
       ],
-      "disposition": "UNVERIFIED",
-      "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/evidence-pruning.test.cjs",
+          "namedCheck": "preview preserves files and execution requires an exact private plan"
+        },
+        {
+          "path": "tests/evidence-pruning.test.cjs",
+          "namedCheck": "stale plans, unsafe links and unscoped directories are rejected"
+        }
+      ],
+      "remaining": "Owned synthetic tests exercise the scoped private boundary and failure paths. Independent review of the original acceptance and target-host evidence remain required."
     },
     {
       "id": "QA-0313",
@@ -583,9 +694,18 @@
         "AC1",
         "AC2"
       ],
-      "disposition": "UNVERIFIED",
-      "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/legacy-test-plans.test.mjs",
+          "namedCheck": "legacy plans enforce private storage and tenant isolation"
+        },
+        {
+          "path": "tests/legacy-test-plans.test.mjs",
+          "namedCheck": "legacy plan endpoint refuses unsafe storage without exposing contents"
+        }
+      ],
+      "remaining": "Owned synthetic tests exercise the scoped private boundary and failure paths. Independent review of the original acceptance and target-host evidence remain required."
     },
     {
       "id": "QA-0315",
@@ -593,9 +713,18 @@
         "AC1",
         "AC2"
       ],
-      "disposition": "UNVERIFIED",
-      "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/legacy-scheduler-boundary.test.mjs",
+          "namedCheck": "scheduler rejects unsafe paths, mismatched tenants and corrupt records"
+        },
+        {
+          "path": "tests/legacy-scheduler-boundary.test.mjs",
+          "namedCheck": "concurrent scheduler runs use a kernel lock and preserve complete log lines"
+        }
+      ],
+      "remaining": "Owned synthetic tests exercise the scoped private boundary and failure paths. Independent review of the original acceptance and target-host evidence remain required."
     },
     {
       "id": "QA-0316",
@@ -652,9 +781,22 @@
         "AC1",
         "AC2"
       ],
-      "disposition": "UNVERIFIED",
-      "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/manual-qa-privacy.test.mjs",
+          "namedCheck": "manual records refuse Git worktrees and shared directories"
+        },
+        {
+          "path": "tests/manual-qa-privacy.test.mjs",
+          "namedCheck": "symlink and hardlink paths cannot redirect manual history"
+        },
+        {
+          "path": "tests/manual-qa-privacy.test.mjs",
+          "namedCheck": "concurrent writers preserve all records and a killed lock holder releases the lock"
+        }
+      ],
+      "remaining": "Owned synthetic tests exercise the scoped private boundary and failure paths. Independent review of the original acceptance and target-host evidence remain required."
     },
     {
       "id": "QA-0323",
@@ -662,9 +804,14 @@
         "AC1",
         "AC2"
       ],
-      "disposition": "UNVERIFIED",
-      "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qa-hub-private.test.mjs",
+          "namedCheck": "hub confines drafts, reports and previews to private storage"
+        }
+      ],
+      "remaining": "Owned synthetic tests exercise the scoped private boundary and failure paths. Independent review of the original acceptance and target-host evidence remain required."
     },
     {
       "id": "QA-0324",
@@ -900,9 +1047,18 @@
         "AC1",
         "AC2"
       ],
-      "disposition": "UNVERIFIED",
-      "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/notification-boundary.test.mjs",
+          "namedCheck": "notification posts require an owned loopback server and refuse redirects"
+        },
+        {
+          "path": "tests/notification-boundary.test.mjs",
+          "namedCheck": "dry-run notification input must be private"
+        }
+      ],
+      "remaining": "Owned synthetic tests exercise the scoped private boundary and failure paths. Independent review of the original acceptance and target-host evidence remain required."
     },
     {
       "id": "QA-0346",
@@ -910,9 +1066,22 @@
         "AC1",
         "AC2"
       ],
-      "disposition": "UNVERIFIED",
-      "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-intake-session-files.test.mjs",
+          "namedCheck": "intake session rejects shared paths, unsafe inputs and existing links before opening the database"
+        },
+        {
+          "path": "tests/qbe-intake-session-files.test.mjs",
+          "namedCheck": "intake session removes only its own unchanged private link"
+        },
+        {
+          "path": "tests/qbe-intake-session-files.test.mjs",
+          "namedCheck": "intake session removes its own link after shutdown"
+        }
+      ],
+      "remaining": "Owned synthetic tests exercise the scoped private boundary and failure paths. Independent review of the original acceptance and target-host evidence remain required."
     },
     {
       "id": "QA-0348",
