@@ -6,8 +6,8 @@
   "level": 2,
   "title": "Independent verification and minimal operator handoff",
   "outcome": "Independent verification and minimal operator handoff with scoped evidence and preserved original requirements.",
-  "status": "blocked",
-  "revision": 3,
+  "status": "awaiting_verification",
+  "revision": 6,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -101,7 +101,7 @@
       }
     }
   ],
-  "worker": null,
+  "worker": "codex",
   "lease": null,
   "result": null,
   "events": [
@@ -122,6 +122,24 @@
       "actor": "codex",
       "action": "block",
       "detail": "Protected trust checks and read-only batch review implemented. Original phase and FIX acceptance and independent reviewer enrollment remain outstanding."
+    },
+    {
+      "at": 1798710600,
+      "actor": "codex",
+      "action": "unblock",
+      "detail": "Scoped local candidate and exact evidence now available; independent and external acceptance remain open."
+    },
+    {
+      "at": 1798710602,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798710605,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
     }
   ],
   "provenance": null

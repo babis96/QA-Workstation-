@@ -1,0 +1,600 @@
+{
+  "schema_version": 1,
+  "package_id": "QA-0503",
+  "status": "CANDIDATE_EVIDENCE_READY",
+  "source_commit": "4dc991d62689fc3e71535ceb928aa234c40c0631",
+  "engineering_complete": false,
+  "artifacts": [
+    {
+      "path": "certifications/PRODUCT-FIX-COMPLETION-AUDIT.json",
+      "sha256": "cf7512d775e0a97b57e3cd6514ea647f5bc272e584cdb314526523970c9d67f8"
+    },
+    {
+      "path": "config/product-implementation-trace.json",
+      "sha256": "2ea7ef1fcb60f6f26c9e4700865ec1d727a819b2fa4abb7ded5b63fefaf6a869"
+    },
+    {
+      "path": "config/product-mandatory-gates.json",
+      "sha256": "5a447511f3de0fb1a427eda8fc7d940769c6bd6e2c66ffd40674e50404538584"
+    },
+    {
+      "path": "config/product-traceability.json",
+      "sha256": "bce56dc660775cdf70906c15674e77151730c3f65f3ea3c7742e910a209da7ee"
+    },
+    {
+      "path": "lib/product-gate-diagnostics.mjs",
+      "sha256": "557923d4c658255b4073bcf7d2c8b89ac091bf9722ed894195c52f3c54b930a1"
+    },
+    {
+      "path": "lib/product-gate-verifier.mjs",
+      "sha256": "73e9f96a1523b5ff134ce53cbe9556c7521e37fa3e336d43a216bf699ba3c962"
+    },
+    {
+      "path": "lib/product-implementation-trace.mjs",
+      "sha256": "0f6a54ac47d020bad37350b6c35eacaa14fff7487355469625c998777a9b7f7d"
+    },
+    {
+      "path": "scripts/verify-product-gates.mjs",
+      "sha256": "51cd845ea7c5d2e7ef1fecb56e6a0795c343624e0b6d63d827133ef05a0bf83c"
+    },
+    {
+      "path": "tests/first-client-trace.test.mjs",
+      "sha256": "e7087e9abb489a49d60037f5dbd7ef057616538da9cfd6e788a876a117039e7d"
+    },
+    {
+      "path": "tests/implementation-trace.test.mjs",
+      "sha256": "3bf9649c711f6b7658b27d9887a14c4ae1e14dfb733bec9b43254ed7509b78e3"
+    },
+    {
+      "path": "tests/product-gate-safe-diagnostics.test.mjs",
+      "sha256": "0ad36f8c3f1693cc299e5bf89f8180c74b9da1c637f3aa769d4c9cd9ddfb464d"
+    },
+    {
+      "path": "tests/product-gate-verifier.test.mjs",
+      "sha256": "5b98ddebf178d7d894bab69ad02bc4e5f931068dac2558faca05158dd740e606"
+    },
+    {
+      "path": "tests/python/test_executed_test_evidence.py",
+      "sha256": "c07af9ab0672ec3949a2ed7f0bda1e991ccac2538935e4ce21d6e3c24e6992ad"
+    },
+    {
+      "path": "tests/python/test_fix_completion_audit.py",
+      "sha256": "cf369fe9e1b5d3cb6a85f4f1d6fd08f15287ece4533de41d6d63f95312545796"
+    },
+    {
+      "path": "tests/python/test_independent_ci.py",
+      "sha256": "e581a0bc339c0b18ce267d4628e2a6ddd917bab981c37cfe81d4d99fe583a859"
+    },
+    {
+      "path": "tests/python/test_product_traceability.py",
+      "sha256": "05d9a7621fc5c063ee97385e9f39a1badb3cffa4bc8d7975fcaab01d11adeb94"
+    },
+    {
+      "path": "tests/python/test_scoped_ci_proofs.py",
+      "sha256": "a39bb19c7866b72138952fb3ce0caff7e995f5c2ac2870c223e026ac81635f33"
+    },
+    {
+      "path": "tests/python/test_supplemental_evidence.py",
+      "sha256": "95af49c646401254d0f862480b580d023c8b7005093a10128b00cf710062b398"
+    }
+  ],
+  "verification": [
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/implementation-trace.test.mjs tests/first-client-trace.test.mjs tests/product-gate-verifier.test.mjs tests/product-gate-safe-diagnostics.test.mjs",
+      "exit_code": 0,
+      "executed": 14,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "first-client trace preserves every source ID and never certifies static links",
+        "duplicate IDs, unknown links and duplicate candidate bindings are rejected",
+        "missing or partial independent anchors cannot create executed evidence",
+        "trace records lexical callers and named tests without certifying acceptance",
+        "trace rejects missing requirements and duplicate artifacts",
+        "trace rejects cycles and unknown task dependencies",
+        "source paths reject traversal and missing artifacts",
+        "an unrelated test cannot certify a candidate symbol",
+        "trace retains existing test bindings when additional callers are added",
+        "gate diagnostics expose only pinned names and fixed categories",
+        "gate diagnostics allow only fixed source locations and error codes",
+        "mandatory verifier rejects missing, duplicate, skipped and forged summaries",
+        "mandatory verifier rejects missing or misplaced TAP plans and truncated trailers",
+        "mandatory suite paths accept both module formats and reject traversal"
+      ],
+      "raw_sha256": "e98f37b1dbde4752a42b339aa6c3a936853e34f847b497fb6cadaf02ec6a38f8",
+      "log_path": ".backlog/evidence/logs/QA-0503-r2.log",
+      "log_sha256": "8a11c7d5bf3ec9ee06ff1b47fdb8da7bf0ce67d1dac2a06736dda0b250b9479b",
+      "environment": "Clean detached source checkout. Browser checks use local diagnostic Chromium where applicable. Independent verification remains required."
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/python -p test_independent_ci.py -v",
+      "exit_code": 0,
+      "executed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "test_git_identity_requires_actual_parent_and_tree",
+        "test_hashes_actual_bytes_and_rejects_mutation",
+        "test_php_and_htaccess_are_hashed_as_source",
+        "test_rejects_duplicates_traversal_untracked_and_extra_sources",
+        "test_rejects_symlink_even_for_non_source_files",
+        "test_valid_but_modified_manifest_is_rejected",
+        "test_valid_but_wrong_source_digest_is_rejected",
+        "test_valid_but_wrong_tree_is_rejected"
+      ],
+      "raw_sha256": "2a433e51cef98554cc03669112219911eaab3294d6ba683e26cd161a15687807",
+      "log_path": ".backlog/evidence/logs/QA-0503-py9.log",
+      "log_sha256": "b4601f1b41153b2c86cbd958ce1cc590670596bc74de21feb18efa971685140b",
+      "environment": "Clean detached source checkout, Python unittest. Synthetic local checks only."
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/python -p test_product_traceability.py -v",
+      "exit_code": 0,
+      "executed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "test_duplicate_catalog_is_rejected",
+        "test_duplicate_specification_is_rejected",
+        "test_legacy_namespaces_are_distinct",
+        "test_pinned_candidate_and_generated_file",
+        "test_wrong_parent_and_tree_are_rejected"
+      ],
+      "raw_sha256": "5976ed491c346b61996bfb92cd53a33496fe70509f1577b88422e05de64af5c3",
+      "log_path": ".backlog/evidence/logs/QA-0503-py0.log",
+      "log_sha256": "1baca45b711b37332595ad73248958fef3be7179e34a0b398e44158eb8550cb1",
+      "environment": "Clean detached source checkout, Python unittest. Synthetic local checks only."
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/python -p test_fix_completion_audit.py -v",
+      "exit_code": 0,
+      "executed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "test_acceptance_mutation_rejected",
+        "test_checked_in_report_matches_current_inventory",
+        "test_duplicate_classification",
+        "test_duplicate_crosswalk_id_rejected",
+        "test_exact_inventory_and_distinct_statuses",
+        "test_missing_checkpoint_rejected",
+        "test_missing_classification",
+        "test_removed_review_dependency_rejected",
+        "test_stale_report_is_rejected"
+      ],
+      "raw_sha256": "3cd6b744d0fc6d3ab43ca4683b1e85bc0bd64987d785540eb766e09ad4da6905",
+      "log_path": ".backlog/evidence/logs/QA-0503-py1.log",
+      "log_sha256": "f59b4d50605d2261d7fef3020a0615c01140e772c7d3a6a2de21acadc4f4e7dd",
+      "environment": "Clean detached source checkout, Python unittest. Synthetic local checks only."
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/python -p test_scoped_ci_proofs.py -v",
+      "exit_code": 0,
+      "executed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "test_changed_source_is_rejected",
+        "test_exact_tree_and_named_checks_are_accepted",
+        "test_extended_proofs_require_every_named_check_and_source",
+        "test_missing_checkpoint_and_wrong_register_are_rejected",
+        "test_pending_retest_never_certifies_changed_source",
+        "test_scoped_gates_require_pinned_manifest_and_distinct_receipts",
+        "test_unexecuted_test_is_rejected",
+        "test_wrong_commit_and_missing_receipt_are_rejected"
+      ],
+      "raw_sha256": "f2a23c4b1afeb8a57ab9cc680770d68d085fe27fffd433132a9a393e0f23a5a5",
+      "log_path": ".backlog/evidence/logs/QA-0503-py2.log",
+      "log_sha256": "1ad5e1b22c82a503286ba4b16f4a9a7b61e16cebbfbd1f13b24a91df07563b53",
+      "environment": "Clean detached source checkout, Python unittest. Synthetic local checks only."
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/python -p test_executed_test_evidence.py -v",
+      "exit_code": 0,
+      "executed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "test_duplicate_and_missing_bindings_fail_closed",
+        "test_explicit_bindings_match_sources",
+        "test_missing_execution_and_changed_source_links_fail_closed",
+        "test_new_scoped_binding_rejects_changed_deliverable_and_missing_run"
+      ],
+      "raw_sha256": "7f63afc9f03d5876195dd3b3505756302f660acb173fcec84f6907a991316c93",
+      "log_path": ".backlog/evidence/logs/QA-0503-py3.log",
+      "log_sha256": "46edd58093af2d4798d027c889691eeb2f1712dc947696a6abca69e9e62126fb",
+      "environment": "Clean detached source checkout, Python unittest. Synthetic local checks only."
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/python -p test_supplemental_evidence.py -v",
+      "exit_code": 0,
+      "executed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "test_changed_review_artifact_fails_closed",
+        "test_missing_executed_name_fails_closed",
+        "test_scoped_bindings_match_reviewed_sources"
+      ],
+      "raw_sha256": "106bfe6181751db7d16119e701a9433eb1de31719e2a2bd4f0b9629ad7d9db26",
+      "log_path": ".backlog/evidence/logs/QA-0503-py4.log",
+      "log_sha256": "484fc719c58645afa859d55d2a28cdda2b2caf58d8013548c293176b51d9b6d3",
+      "environment": "Clean detached source checkout, Python unittest. Synthetic local checks only."
+    }
+  ],
+  "coverage": [
+    {
+      "id": "APQA-019",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/first-client-trace.test.mjs",
+          "namedCheck": "first-client trace preserves every source ID and never certifies static links"
+        },
+        {
+          "path": "tests/implementation-trace.test.mjs",
+          "namedCheck": "trace records lexical callers and named tests without certifying acceptance"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Complete semantic review of every original ID and catalog case, and independently execute and verify every mandatory gate on the exact commit. Static links and selected local checks cannot certify acceptance."
+    },
+    {
+      "id": "FIX-001-02",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/first-client-trace.test.mjs",
+          "namedCheck": "first-client trace preserves every source ID and never certifies static links"
+        },
+        {
+          "path": "tests/implementation-trace.test.mjs",
+          "namedCheck": "trace rejects missing requirements and duplicate artifacts"
+        },
+        {
+          "path": "tests/python/test_product_traceability.py",
+          "namedCheck": "test_pinned_candidate_and_generated_file"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Complete semantic review of every original ID and catalog case, and independently execute and verify every mandatory gate on the exact commit. Static links and selected local checks cannot certify acceptance."
+    },
+    {
+      "id": "FIX-002-09",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/product-gate-verifier.test.mjs",
+          "namedCheck": "mandatory verifier rejects missing, duplicate, skipped and forged summaries"
+        },
+        {
+          "path": "tests/product-gate-verifier.test.mjs",
+          "namedCheck": "mandatory verifier rejects missing or misplaced TAP plans and truncated trailers"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Complete semantic review of every original ID and catalog case, and independently execute and verify every mandatory gate on the exact commit. Static links and selected local checks cannot certify acceptance."
+    },
+    {
+      "id": "FIX-007-05",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/product-gate-verifier.test.mjs",
+          "namedCheck": "mandatory verifier rejects missing, duplicate, skipped and forged summaries"
+        },
+        {
+          "path": "tests/product-gate-verifier.test.mjs",
+          "namedCheck": "mandatory verifier rejects missing or misplaced TAP plans and truncated trailers"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Complete semantic review of every original ID and catalog case, and independently execute and verify every mandatory gate on the exact commit. Static links and selected local checks cannot certify acceptance."
+    },
+    {
+      "id": "FIX-007-06",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/product-gate-verifier.test.mjs",
+          "namedCheck": "mandatory verifier rejects missing, duplicate, skipped and forged summaries"
+        },
+        {
+          "path": "tests/product-gate-verifier.test.mjs",
+          "namedCheck": "mandatory verifier rejects missing or misplaced TAP plans and truncated trailers"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Complete semantic review of every original ID and catalog case, and independently execute and verify every mandatory gate on the exact commit. Static links and selected local checks cannot certify acceptance."
+    },
+    {
+      "id": "FIX-008-03",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/first-client-trace.test.mjs",
+          "namedCheck": "first-client trace preserves every source ID and never certifies static links"
+        },
+        {
+          "path": "tests/python/test_fix_completion_audit.py",
+          "namedCheck": "test_exact_inventory_and_distinct_statuses"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Complete semantic review of every original ID and catalog case, and independently execute and verify every mandatory gate on the exact commit. Static links and selected local checks cannot certify acceptance."
+    },
+    {
+      "id": "QA-0302",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/implementation-trace.test.mjs",
+          "namedCheck": "trace rejects cycles and unknown task dependencies"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Complete semantic review of every original ID and catalog case, and independently execute and verify every mandatory gate on the exact commit. Static links and selected local checks cannot certify acceptance."
+    },
+    {
+      "id": "QA-0308",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/python/test_executed_test_evidence.py",
+          "namedCheck": "test_explicit_bindings_match_sources"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Complete semantic review of every original ID and catalog case, and independently execute and verify every mandatory gate on the exact commit. Static links and selected local checks cannot certify acceptance."
+    },
+    {
+      "id": "QA-0321",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/python/test_supplemental_evidence.py",
+          "namedCheck": "test_scoped_bindings_match_reviewed_sources"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Complete semantic review of every original ID and catalog case, and independently execute and verify every mandatory gate on the exact commit. Static links and selected local checks cannot certify acceptance."
+    },
+    {
+      "id": "QA-0335",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/python/test_executed_test_evidence.py",
+          "namedCheck": "test_missing_execution_and_changed_source_links_fail_closed"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Complete semantic review of every original ID and catalog case, and independently execute and verify every mandatory gate on the exact commit. Static links and selected local checks cannot certify acceptance."
+    },
+    {
+      "id": "QA-0360",
+      "acceptance": [
+        "AC1",
+        "AC2",
+        "AC3"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/python/test_scoped_ci_proofs.py",
+          "namedCheck": "test_extended_proofs_require_every_named_check_and_source"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Complete semantic review of every original ID and catalog case, and independently execute and verify every mandatory gate on the exact commit. Static links and selected local checks cannot certify acceptance."
+    },
+    {
+      "id": "QA-0367",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/python/test_executed_test_evidence.py",
+          "namedCheck": "test_new_scoped_binding_rejects_changed_deliverable_and_missing_run"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Complete semantic review of every original ID and catalog case, and independently execute and verify every mandatory gate on the exact commit. Static links and selected local checks cannot certify acceptance."
+    },
+    {
+      "id": "QA-0407",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Complete semantic review of every original ID and catalog case, and independently execute and verify every mandatory gate on the exact commit. Static links and selected local checks cannot certify acceptance."
+    },
+    {
+      "id": "QA-98003",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/python/test_scoped_ci_proofs.py",
+          "namedCheck": "test_pending_retest_never_certifies_changed_source"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Complete semantic review of every original ID and catalog case, and independently execute and verify every mandatory gate on the exact commit. Static links and selected local checks cannot certify acceptance."
+    },
+    {
+      "id": "QA-98005",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/python/test_executed_test_evidence.py",
+          "namedCheck": "test_explicit_bindings_match_sources"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Complete semantic review of every original ID and catalog case, and independently execute and verify every mandatory gate on the exact commit. Static links and selected local checks cannot certify acceptance."
+    },
+    {
+      "id": "QA-98007",
+      "acceptance": [
+        "AC1",
+        "AC2",
+        "AC3"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/python/test_fix_completion_audit.py",
+          "namedCheck": "test_checked_in_report_matches_current_inventory"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Complete semantic review of every original ID and catalog case, and independently execute and verify every mandatory gate on the exact commit. Static links and selected local checks cannot certify acceptance."
+    },
+    {
+      "id": "QA-98010",
+      "acceptance": [
+        "AC1",
+        "AC2",
+        "AC3"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/product-gate-verifier.test.mjs",
+          "namedCheck": "mandatory verifier rejects missing, duplicate, skipped and forged summaries"
+        },
+        {
+          "path": "tests/product-gate-verifier.test.mjs",
+          "namedCheck": "mandatory verifier rejects missing or misplaced TAP plans and truncated trailers"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Complete semantic review of every original ID and catalog case, and independently execute and verify every mandatory gate on the exact commit. Static links and selected local checks cannot certify acceptance."
+    },
+    {
+      "id": "QA-98011",
+      "acceptance": [
+        "AC1",
+        "AC2",
+        "AC3"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/first-client-trace.test.mjs",
+          "namedCheck": "missing or partial independent anchors cannot create executed evidence"
+        },
+        {
+          "path": "tests/product-gate-verifier.test.mjs",
+          "namedCheck": "mandatory verifier rejects missing, duplicate, skipped and forged summaries"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Complete semantic review of every original ID and catalog case, and independently execute and verify every mandatory gate on the exact commit. Static links and selected local checks cannot certify acceptance."
+    },
+    {
+      "id": "QA-98012",
+      "acceptance": [
+        "AC1",
+        "AC2",
+        "AC3"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/python/test_independent_ci.py",
+          "namedCheck": "test_git_identity_requires_actual_parent_and_tree"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Complete semantic review of every original ID and catalog case, and independently execute and verify every mandatory gate on the exact commit. Static links and selected local checks cannot certify acceptance."
+    },
+    {
+      "id": "QBE-050",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/first-client-trace.test.mjs",
+          "namedCheck": "first-client trace preserves every source ID and never certifies static links"
+        },
+        {
+          "path": "tests/implementation-trace.test.mjs",
+          "namedCheck": "trace rejects cycles and unknown task dependencies"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Complete semantic review of every original ID and catalog case, and independently execute and verify every mandatory gate on the exact commit. Static links and selected local checks cannot certify acceptance."
+    },
+    {
+      "id": "UEA-021",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/implementation-trace.test.mjs",
+          "namedCheck": "trace records lexical callers and named tests without certifying acceptance"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Complete semantic review of every original ID and catalog case, and independently execute and verify every mandatory gate on the exact commit. Static links and selected local checks cannot certify acceptance."
+    },
+    {
+      "id": "UEA-022",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/first-client-trace.test.mjs",
+          "namedCheck": "first-client trace preserves every source ID and never certifies static links"
+        },
+        {
+          "path": "tests/implementation-trace.test.mjs",
+          "namedCheck": "trace records lexical callers and named tests without certifying acceptance"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Complete semantic review of every original ID and catalog case, and independently execute and verify every mandatory gate on the exact commit. Static links and selected local checks cannot certify acceptance."
+    }
+  ],
+  "environment": "Clean detached checkout. All recorded checks are local synthetic observations.",
+  "remaining": [
+    "Complete semantic review of every original ID and catalog case, and independently execute and verify every mandatory gate on the exact commit. Static links and selected local checks cannot certify acceptance.",
+    "Independent native verification of all original acceptance criteria."
+  ],
+  "risk": "high",
+  "rollback": "Revert scoped changes on the implementation branch while retaining the audit trail."
+}

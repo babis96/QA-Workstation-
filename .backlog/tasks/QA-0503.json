@@ -6,8 +6,8 @@
   "level": 2,
   "title": "Exhaustive traceability and mandatory gates",
   "outcome": "Exhaustive traceability and mandatory gates with scoped evidence and preserved original requirements.",
-  "status": "blocked",
-  "revision": 3,
+  "status": "awaiting_verification",
+  "revision": 6,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -109,7 +109,7 @@
       }
     }
   ],
-  "worker": null,
+  "worker": "codex",
   "lease": null,
   "result": null,
   "events": [
@@ -130,6 +130,24 @@
       "actor": "codex",
       "action": "block",
       "detail": "Structural inventory complete. 94 requirements lack direct named bindings; case-level execution and semantic acceptance remain unverified. Full pinned mandatory runtime and independent evidence required."
+    },
+    {
+      "at": 1798710597,
+      "actor": "codex",
+      "action": "unblock",
+      "detail": "Scoped local candidate and exact evidence now available; independent and external acceptance remain open."
+    },
+    {
+      "at": 1798710598,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798710599,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
     }
   ],
   "provenance": null

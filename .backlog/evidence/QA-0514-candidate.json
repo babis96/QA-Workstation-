@@ -2,7 +2,7 @@
   "schema_version": 1,
   "package_id": "QA-0514",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "baeb0cadc4f8082e9d7d8b6325d7bcb54479218a",
+  "source_commit": "4dc991d62689fc3e71535ceb928aa234c40c0631",
   "engineering_complete": false,
   "artifacts": [
     {
@@ -15,11 +15,19 @@
     },
     {
       "path": "lib/phase-eh-visual.mjs",
-      "sha256": "81cb81c78a3993c9f4d8ee43c04b36f710c7a7c1ffeb0b43fd008bf76f724a75"
+      "sha256": "f7867f389d2a579a9da0b6a983e5579b4917d33d3dc5ae405065299c6052a8e9"
     },
     {
       "path": "tests/client-report-premium-render.test.mjs",
       "sha256": "d26320747fc1b1e405396220a45105db1d2934fe53b3157b87b082c4529af6e2"
+    },
+    {
+      "path": "tests/pdf-visual-boundary.test.mjs",
+      "sha256": "9cb5ec3b454ce46bd3761fe7b8d00bbe9e3a7c5f0c8b29ad1846630ca0218b2c"
+    },
+    {
+      "path": "tests/pdf-visual-empty-state.test.mjs",
+      "sha256": "9e2e0e24f76db0f2d84cf734659560de4850641166f7af30d6a9b68f3092773c"
     },
     {
       "path": "tests/premium-design-lock.test.mjs",
@@ -44,13 +52,17 @@
   ],
   "verification": [
     {
-      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/premium-design-lock.test.mjs tests/premium-editorial-layout.test.mjs tests/client-report-premium-render.test.mjs tests/premium-financial-report.test.mjs tests/premium-v4-physical.test.mjs tests/premium-localization-projection.test.mjs",
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/premium-design-lock.test.mjs tests/premium-editorial-layout.test.mjs tests/client-report-premium-render.test.mjs tests/premium-financial-report.test.mjs tests/premium-v4-physical.test.mjs tests/premium-localization-projection.test.mjs tests/pdf-visual-empty-state.test.mjs tests/pdf-visual-boundary.test.mjs",
       "exit_code": 0,
-      "executed": 9,
+      "executed": 13,
       "failed": 0,
       "skipped": 0,
       "names": [
         "localized primary reports render and pass the existing PDF privacy gate",
+        "visual rendering rejects private PDF text and unmarked fixtures",
+        "visual output cannot target a shared directory or replace existing files",
+        "visual metadata has a closed numeric schema",
+        "only a complete localized empty findings page may be sparse",
         "approved Canva V4 design lock is pinned and detects tampering",
         "Canva V4 layout, evidence policy and bilingual print remain safe",
         "minor units use observed currency precision without guessing missing currency",
@@ -60,10 +72,10 @@
         "localized premium rendering does not expose untranslated originals in the cover or mutate evidence",
         "physical Canva V4 PDFs have embedded fonts, page numbers and safe text bounds"
       ],
-      "raw_sha256": "235ce5ae8431322303640959be32402a79f759a3a05972e45663c420551171cc",
-      "log_path": ".backlog/evidence/logs/QA-0514-r1.log",
-      "log_sha256": "3d4f0215bc54670a78b0f3ad1202f11d3a587fb2c652f4b52157e883f4d9cb6d",
-      "environment": "Clean detached checkout; diagnostic Chromium 158 where used. No independent certification."
+      "raw_sha256": "a6dcbc3577232cc4b266026ef8a2233a105126a93da6f5ab4b72b28307edabb7",
+      "log_path": ".backlog/evidence/logs/QA-0514-r2.log",
+      "log_sha256": "59ef6a0c8f4233e4050b5cc6affd93eccf0e8d3818520dcb3985393221c97ec2",
+      "environment": "Clean detached source checkout. Browser checks use local diagnostic Chromium where applicable. Independent verification remains required."
     }
   ],
   "coverage": [

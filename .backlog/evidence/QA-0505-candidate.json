@@ -1,0 +1,1160 @@
+{
+  "schema_version": 1,
+  "package_id": "QA-0505",
+  "status": "CANDIDATE_EVIDENCE_READY",
+  "source_commit": "4dc991d62689fc3e71535ceb928aa234c40c0631",
+  "engineering_complete": false,
+  "artifacts": [
+    {
+      "path": "config/first-client-export-inventory.json",
+      "sha256": "f986882adf3fcb3b7e4146f59f197533f9e747174f5e49ff0251d7916fe7c030"
+    },
+    {
+      "path": "config/first-client-export-reviews.json",
+      "sha256": "5168c310aa680e49585039af83e4aa6afea2b7ee557d3a574e831966b0e1114b"
+    },
+    {
+      "path": "docs/local-output-privacy.md",
+      "sha256": "37e3c4de1eb3363d1043af8e0a24c0b18750a402b9ee14d01c21c05e77101f72"
+    },
+    {
+      "path": "lib/evidence-receipt.cjs",
+      "sha256": "686ab8722e7e6e9d27c629e5b179ee36740d26c3344cda06b76d8ee1f3503009"
+    },
+    {
+      "path": "lib/private-client-delivery-review.mjs",
+      "sha256": "c004bc33b14103cc6b6e7ddc293037a130949074d95a1d540d09c2fbfe5f055b"
+    },
+    {
+      "path": "lib/private-client-reports.mjs",
+      "sha256": "dc0e3707df9ebcdc59f11fc3bc0b996fef374a7db0645e44f38f09b314f0379e"
+    },
+    {
+      "path": "lib/private-export-transaction.mjs",
+      "sha256": "9b35177e919a2d034fd30b77412c201a98f3f011e4468b9dbb8542a9345f78df"
+    },
+    {
+      "path": "lib/private-visual-evidence.mjs",
+      "sha256": "26652f3bafa5dddc546d75532723953a40e11a476593e003183f0702ed5b3739"
+    },
+    {
+      "path": "lib/signed-private-artifact.mjs",
+      "sha256": "ae38b003abc02659633d57a89769e9b6b4f17f643097671070563e4d2f748d01"
+    },
+    {
+      "path": "scripts/check-phase-b-d.integration.test.mjs",
+      "sha256": "8b204e66b87794e05bc075f8f281578260d3a3c2c4c7c08756c6d51b5fd120cb"
+    },
+    {
+      "path": "scripts/client-report.mjs",
+      "sha256": "533e943e0db94173e7324e060ab3357db2296017275adb5bb3bf4284d78408de"
+    },
+    {
+      "path": "tests/client-artifact-privacy.test.mjs",
+      "sha256": "1cca993ccf9555d58072bebb4fa8902327212fedf882567dc1b89ccc139e2ccf"
+    },
+    {
+      "path": "tests/dashboard-command-privacy.test.mjs",
+      "sha256": "f2465d2b992e327d354ccdda47d015161165ed6a24aa4866bf4351bdadaea60a"
+    },
+    {
+      "path": "tests/privacy-boundary.test.mjs",
+      "sha256": "fc143331eeb88420d5ed0b0f21b7dfd6758f66ca3ba0d99bdeae20a8e2a54296"
+    },
+    {
+      "path": "tests/private-client-delivery-review.test.mjs",
+      "sha256": "ec1eebc524caf6fdf76d956717fc60d70d4a8d3bc1abac277251919a9d361ebe"
+    },
+    {
+      "path": "tests/private-export-transaction.test.mjs",
+      "sha256": "e0133c4ab184a73c362418ead9649ab23bd20afb64a80fece67b648f21dfa402"
+    },
+    {
+      "path": "tests/private-fixture-export.test.mjs",
+      "sha256": "28ba8ce9675293a8c96e4b4fd77265ab9c0377a1c338164c6bba60fb32ab53aa"
+    },
+    {
+      "path": "tests/python/test_export_inventory_audit.py",
+      "sha256": "86ac363dd6326773ea08a4e6a723719048827454f4f1fef31a5fdb5194bb06f3"
+    },
+    {
+      "path": "tests/python/test_independent_product_audit.py",
+      "sha256": "71d2c2e2ffd9d4d9c03a7b1f4580ee57a631a0f240c858ff3de787cf0308961e"
+    },
+    {
+      "path": "tests/python/test_legacy_implementation_audit.py",
+      "sha256": "540819bb3e1e3118491b66a8677fc6ea4c1a6e14b59bc7e6b54382bb3633e59c"
+    },
+    {
+      "path": "tests/python/test_legacy_resolution.py",
+      "sha256": "db928f6c80b711228b1b4b470e9e028fb142576891478739ec760bf066f15a1d"
+    },
+    {
+      "path": "tests/python/test_order_receipt_records.py",
+      "sha256": "5baf7087a97492fbbf106e0173bdf4467a4e88067b8f4307b7b4c9d9c16e434e"
+    },
+    {
+      "path": "tests/qa-pdf-privacy-structure.test.mjs",
+      "sha256": "9d38fd175aa390ccd6f4035f17d7345ae40fb83ac9b891a5f158ac61561e36d0"
+    },
+    {
+      "path": "tests/qbe-exporter-live.test.cjs",
+      "sha256": "3bd641d9bd6d919eb46d039aef7dcf7f01ccbf30235a6cc3e8821aaed0f6f368"
+    },
+    {
+      "path": "tests/qbe-output-privacy.test.mjs",
+      "sha256": "84cd37b9b7e4445a6d8ebdcacb47698c5b16c7da148f868993d4122a28d4ae28"
+    },
+    {
+      "path": "tests/scoped-evidence.test.mjs",
+      "sha256": "471bf4286f7219f1211c61301fa7611a869ff05e502efb51e3843b1cb3c3ce0f"
+    }
+  ],
+  "verification": [
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/client-artifact-privacy.test.mjs tests/privacy-boundary.test.mjs tests/qa-pdf-privacy-structure.test.mjs tests/private-fixture-export.test.mjs tests/qbe-output-privacy.test.mjs tests/scoped-evidence.test.mjs tests/dashboard-command-privacy.test.mjs tests/private-export-transaction.test.mjs tests/private-client-delivery-review.test.mjs tests/qbe-exporter-live.test.cjs scripts/check-phase-b-d.integration.test.mjs",
+      "exit_code": 0,
+      "executed": 33,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "Phase B-C permission and production policies fail closed on invalid budgets and scope",
+        "Phase D privacy inspection scans nested exports and permits explicit redaction markers",
+        "Phase B-D fixture flow binds quote, guarded execution and approved delivery to one scope",
+        "client artifact text rejects credentials and personal information",
+        "actual printed client PDFs are scanned before release",
+        "dashboard streams lifecycle only when output contains split secrets",
+        "dashboard reports failure without exposing command or spawn errors",
+        "clipboard accepts only projected statuses and bounded retest commands",
+        "dashboard routes and clipboard use the reviewed boundaries",
+        "dashboard serves the clipboard boundary as a local JavaScript module",
+        "nested header names, encoded keys, personal data and unknown URL parameters are removed",
+        "text redacts tokens, credentials and private contact data",
+        "legacy client publication requires an exact signed preview and durable intent",
+        "private export recovers real SIGKILL at each publication phase",
+        "private export preserves existing destinations and rejects unsafe recovery entries",
+        "private export refuses shared roots unsafe names and redirected directories",
+        "fixture exports require an owned private root before work starts",
+        "fixture exports preserve collisions and reject private PDF content",
+        "invalid visual artifacts leave no partial export",
+        "visual exports are private, bound to the PDF and cannot replace existing output",
+        "synthetic package export verifies scope and digests and preserves existing output",
+        "PDF metadata is checked beyond visible text",
+        "PDF embedded files and JavaScript are refused before delivery",
+        "PDF name encodings and compressed object streams cannot hide actions",
+        "PDF page links reject private parameters and non-web actions",
+        "malformed PDF structures fail closed",
+        "PDF visible text rejects encoded and unknown URL parameters",
+        "real exporter produces PDF and requires independently signed approval before publication",
+        "private trace, log and temporary outputs reject distinct canaries before writing",
+        "clipboard projection drops private lines and rejects unreviewed content",
+        "real PDF text and screenshot masks protect separate output formats",
+        "captures bind scope, revision, case, browser, viewport, finding and bytes",
+        "tampering with bytes, metadata or signature is rejected"
+      ],
+      "raw_sha256": "8f287a6b0625e7c6e60fa482d3397260914221bde9e06ea1ad663f60201cb079",
+      "log_path": ".backlog/evidence/logs/QA-0505-r2.log",
+      "log_sha256": "3870f494ec336b873665e554e448680466ea777f94b6935443cf5796117ae406",
+      "environment": "Clean detached source checkout. Browser checks use local diagnostic Chromium where applicable. Independent verification remains required."
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/python -p test_export_inventory_audit.py -v",
+      "exit_code": 0,
+      "executed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "test_changed_review_binding_is_rejected",
+        "test_changed_source_and_false_signals_are_rejected",
+        "test_current_inventory_requires_explicit_review_of_changed_writers",
+        "test_delegated_private_record_writer_is_inventoried",
+        "test_inventory_is_static_and_not_a_runtime_certificate",
+        "test_retest_named_writer_is_inventoried",
+        "test_unregistered_writer_and_duplicate_rows_are_rejected"
+      ],
+      "raw_sha256": "77b090e0e6e2e850e48e5f05a475075a01d53ea3a40a4e5b8a63ed34fb901e11",
+      "log_path": ".backlog/evidence/logs/QA-0505-py0.log",
+      "log_sha256": "96895c61b85b81fded7611055c23c3b4d6159a4bd44d56fab70da1be42422c59",
+      "environment": "Clean detached source checkout, Python unittest. Synthetic local checks only."
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/python -p test_independent_product_audit.py -v",
+      "exit_code": 0,
+      "executed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "test_gate_bundle_rechecks_source_and_receipt",
+        "test_gate_bundle_rejects_changed_outputs",
+        "test_gate_bundle_rejects_links_and_public_files",
+        "test_pinned_manifest_rejects_modified_and_replaced_inputs",
+        "test_rejects_skips_and_missing_or_duplicate_results",
+        "test_rejects_tampered_order_results",
+        "test_rejects_unattached_order_evidence",
+        "test_simultaneous_report_and_receipt_change_is_rejected",
+        "test_valid_individual_results",
+        "test_missing_duplicate_and_changed_bindings_are_rejected",
+        "test_scoped_bindings_and_support_are_counted_separately"
+      ],
+      "raw_sha256": "6ffda782369119404a9d9fde8d6f273b84e3eec55501d3eae50f816ffcde236b",
+      "log_path": ".backlog/evidence/logs/QA-0505-py1.log",
+      "log_sha256": "8f9d37afcc6c2338fa7855812078733c0a2fee74eaf81439ed1a254afcb2f8c6",
+      "environment": "Clean detached source checkout, Python unittest. Synthetic local checks only."
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/python -p test_legacy_resolution.py -v",
+      "exit_code": 0,
+      "executed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "test_all_references_have_one_namespace_without_certifying_behavior",
+        "test_changed_candidate_set_cannot_hide_a_collision",
+        "test_missing_duplicate_and_stale_reviews_are_rejected"
+      ],
+      "raw_sha256": "448b94b4cd1d8fe5e88859c961a4f184c6f80ff977bce889a26a20711d3b9cd1",
+      "log_path": ".backlog/evidence/logs/QA-0505-py2.log",
+      "log_sha256": "29b6ba116fe00fd3801523c245d9b688d81d0f2de20d17744b49a007a254e18d",
+      "environment": "Clean detached source checkout, Python unittest. Synthetic local checks only."
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/python -p test_legacy_implementation_audit.py -v",
+      "exit_code": 0,
+      "executed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "test_changed_blob_branch_and_ancestor_are_rejected",
+        "test_matching_blobs_do_not_claim_unavailable_branch_objects",
+        "test_missing_and_duplicate_ids_are_rejected"
+      ],
+      "raw_sha256": "8264491d9ff961d6e697ac1fb4dcad2736cd959248d1a1bbda3538b822826ccb",
+      "log_path": ".backlog/evidence/logs/QA-0505-py3.log",
+      "log_sha256": "dde37084f2b440be69ba09a592f130ace6bf233e13d0f83134c0c6ebe639069b",
+      "environment": "Clean detached source checkout, Python unittest. Synthetic local checks only."
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/python -p test_order_receipt_records.py -v",
+      "exit_code": 0,
+      "executed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "test_digest_scope_pdf_and_outcome_tampering",
+        "test_duplicates_and_trailing_compressed_data_are_rejected",
+        "test_exact_receipt_and_pdf_binding"
+      ],
+      "raw_sha256": "0c159c5c55594bce211b4a83fb9165a663adbaf6d5a568d799d8014811a1e43c",
+      "log_path": ".backlog/evidence/logs/QA-0505-py4.log",
+      "log_sha256": "3d433d16e8c9aee1b1c5253eee9863dcf71adc1cd1df405e6eb77af212179c0a",
+      "environment": "Clean detached source checkout, Python unittest. Synthetic local checks only."
+    }
+  ],
+  "coverage": [
+    {
+      "id": "APQA-007",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "scripts/check-phase-b-d.integration.test.mjs",
+          "namedCheck": "Phase B-C permission and production policies fail closed on invalid budgets and scope"
+        },
+        {
+          "path": "tests/client-artifact-privacy.test.mjs",
+          "namedCheck": "client artifact text rejects credentials and personal information"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "APQA-015",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "scripts/check-phase-b-d.integration.test.mjs",
+          "namedCheck": "Phase D privacy inspection scans nested exports and permits explicit redaction markers"
+        },
+        {
+          "path": "tests/privacy-boundary.test.mjs",
+          "namedCheck": "nested header names, encoded keys, personal data and unknown URL parameters are removed"
+        },
+        {
+          "path": "tests/privacy-boundary.test.mjs",
+          "namedCheck": "text redacts tokens, credentials and private contact data"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "FIX-002-04",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "scripts/check-phase-b-d.integration.test.mjs",
+          "namedCheck": "Phase D privacy inspection scans nested exports and permits explicit redaction markers"
+        },
+        {
+          "path": "tests/privacy-boundary.test.mjs",
+          "namedCheck": "nested header names, encoded keys, personal data and unknown URL parameters are removed"
+        },
+        {
+          "path": "tests/privacy-boundary.test.mjs",
+          "namedCheck": "text redacts tokens, credentials and private contact data"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "FIX-002-05",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-output-privacy.test.mjs",
+          "namedCheck": "private trace, log and temporary outputs reject distinct canaries before writing"
+        },
+        {
+          "path": "tests/qbe-output-privacy.test.mjs",
+          "namedCheck": "clipboard projection drops private lines and rejects unreviewed content"
+        },
+        {
+          "path": "tests/qbe-output-privacy.test.mjs",
+          "namedCheck": "real PDF text and screenshot masks protect separate output formats"
+        },
+        {
+          "path": "tests/client-artifact-privacy.test.mjs",
+          "namedCheck": "actual printed client PDFs are scanned before release"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "FIX-002-06",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/scoped-evidence.test.mjs",
+          "namedCheck": "captures bind scope, revision, case, browser, viewport, finding and bytes"
+        },
+        {
+          "path": "tests/scoped-evidence.test.mjs",
+          "namedCheck": "tampering with bytes, metadata or signature is rejected"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "FIX-002-07",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/scoped-evidence.test.mjs",
+          "namedCheck": "captures bind scope, revision, case, browser, viewport, finding and bytes"
+        },
+        {
+          "path": "tests/scoped-evidence.test.mjs",
+          "namedCheck": "tampering with bytes, metadata or signature is rejected"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "FIX-006-06",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/python/test_export_inventory_audit.py",
+          "namedCheck": "test_current_inventory_requires_explicit_review_of_changed_writers"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "FIX-007-02",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-output-privacy.test.mjs",
+          "namedCheck": "private trace, log and temporary outputs reject distinct canaries before writing"
+        },
+        {
+          "path": "tests/qbe-output-privacy.test.mjs",
+          "namedCheck": "clipboard projection drops private lines and rejects unreviewed content"
+        },
+        {
+          "path": "tests/qbe-output-privacy.test.mjs",
+          "namedCheck": "real PDF text and screenshot masks protect separate output formats"
+        },
+        {
+          "path": "tests/python/test_export_inventory_audit.py",
+          "namedCheck": "test_current_inventory_requires_explicit_review_of_changed_writers"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "FIX-007-03",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/scoped-evidence.test.mjs",
+          "namedCheck": "captures bind scope, revision, case, browser, viewport, finding and bytes"
+        },
+        {
+          "path": "tests/scoped-evidence.test.mjs",
+          "namedCheck": "tampering with bytes, metadata or signature is rejected"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "FIX-007-04",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/python/test_export_inventory_audit.py",
+          "namedCheck": "test_inventory_is_static_and_not_a_runtime_certificate"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "QA-0306",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/private-fixture-export.test.mjs",
+          "namedCheck": "synthetic package export verifies scope and digests and preserves existing output"
+        },
+        {
+          "path": "tests/scoped-evidence.test.mjs",
+          "namedCheck": "captures bind scope, revision, case, browser, viewport, finding and bytes"
+        },
+        {
+          "path": "tests/scoped-evidence.test.mjs",
+          "namedCheck": "tampering with bytes, metadata or signature is rejected"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "QA-0310",
+      "acceptance": [
+        "AC1",
+        "AC2",
+        "AC3"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/client-artifact-privacy.test.mjs",
+          "namedCheck": "actual printed client PDFs are scanned before release"
+        },
+        {
+          "path": "tests/private-client-delivery-review.test.mjs",
+          "namedCheck": "legacy client publication requires an exact signed preview and durable intent"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "QA-0311",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/dashboard-command-privacy.test.mjs",
+          "namedCheck": "dashboard streams lifecycle only when output contains split secrets"
+        },
+        {
+          "path": "tests/dashboard-command-privacy.test.mjs",
+          "namedCheck": "dashboard reports failure without exposing command or spawn errors"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "QA-0312",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "QA-0313",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "QA-0315",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "QA-0316",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "scripts/check-phase-b-d.integration.test.mjs",
+          "namedCheck": "Phase D privacy inspection scans nested exports and permits explicit redaction markers"
+        },
+        {
+          "path": "scripts/check-phase-b-d.integration.test.mjs",
+          "namedCheck": "Phase B-D fixture flow binds quote, guarded execution and approved delivery to one scope"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "QA-0318",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/private-fixture-export.test.mjs",
+          "namedCheck": "fixture exports require an owned private root before work starts"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "QA-0319",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/client-artifact-privacy.test.mjs",
+          "namedCheck": "actual printed client PDFs are scanned before release"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "QA-0320",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "QA-0323",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "QA-0324",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/private-client-delivery-review.test.mjs",
+          "namedCheck": "legacy client publication requires an exact signed preview and durable intent"
+        },
+        {
+          "path": "tests/qbe-exporter-live.test.cjs",
+          "namedCheck": "real exporter produces PDF and requires independently signed approval before publication"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "QA-0327",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/client-artifact-privacy.test.mjs",
+          "namedCheck": "actual printed client PDFs are scanned before release"
+        },
+        {
+          "path": "tests/qbe-output-privacy.test.mjs",
+          "namedCheck": "private trace, log and temporary outputs reject distinct canaries before writing"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "QA-0330",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/dashboard-command-privacy.test.mjs",
+          "namedCheck": "dashboard streams lifecycle only when output contains split secrets"
+        },
+        {
+          "path": "tests/dashboard-command-privacy.test.mjs",
+          "namedCheck": "dashboard routes and clipboard use the reviewed boundaries"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "QA-0331",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/private-export-transaction.test.mjs",
+          "namedCheck": "private export refuses shared roots unsafe names and redirected directories"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "QA-0332",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/private-fixture-export.test.mjs",
+          "namedCheck": "invalid visual artifacts leave no partial export"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "QA-0334",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/private-client-delivery-review.test.mjs",
+          "namedCheck": "legacy client publication requires an exact signed preview and durable intent"
+        },
+        {
+          "path": "tests/qbe-exporter-live.test.cjs",
+          "namedCheck": "real exporter produces PDF and requires independently signed approval before publication"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "QA-0336",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/client-artifact-privacy.test.mjs",
+          "namedCheck": "actual printed client PDFs are scanned before release"
+        },
+        {
+          "path": "tests/qa-pdf-privacy-structure.test.mjs",
+          "namedCheck": "PDF metadata is checked beyond visible text"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "QA-0337",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/client-artifact-privacy.test.mjs",
+          "namedCheck": "client artifact text rejects credentials and personal information"
+        },
+        {
+          "path": "tests/client-artifact-privacy.test.mjs",
+          "namedCheck": "actual printed client PDFs are scanned before release"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "QA-0340",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/private-export-transaction.test.mjs",
+          "namedCheck": "private export recovers real SIGKILL at each publication phase"
+        },
+        {
+          "path": "tests/private-export-transaction.test.mjs",
+          "namedCheck": "private export preserves existing destinations and rejects unsafe recovery entries"
+        },
+        {
+          "path": "tests/private-export-transaction.test.mjs",
+          "namedCheck": "private export refuses shared roots unsafe names and redirected directories"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "QA-0341",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/private-fixture-export.test.mjs",
+          "namedCheck": "visual exports are private, bound to the PDF and cannot replace existing output"
+        },
+        {
+          "path": "tests/scoped-evidence.test.mjs",
+          "namedCheck": "captures bind scope, revision, case, browser, viewport, finding and bytes"
+        },
+        {
+          "path": "tests/scoped-evidence.test.mjs",
+          "namedCheck": "tampering with bytes, metadata or signature is rejected"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "QA-0342",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/private-fixture-export.test.mjs",
+          "namedCheck": "fixture exports require an owned private root before work starts"
+        },
+        {
+          "path": "tests/private-fixture-export.test.mjs",
+          "namedCheck": "fixture exports preserve collisions and reject private PDF content"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "QA-0343",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/dashboard-command-privacy.test.mjs",
+          "namedCheck": "dashboard reports failure without exposing command or spawn errors"
+        },
+        {
+          "path": "tests/python/test_independent_product_audit.py",
+          "namedCheck": "test_gate_bundle_rejects_changed_outputs"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "QA-0344",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "QA-0346",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "QA-0348",
+      "acceptance": [
+        "AC1",
+        "AC2",
+        "AC3"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/python/test_legacy_resolution.py",
+          "namedCheck": "test_all_references_have_one_namespace_without_certifying_behavior"
+        },
+        {
+          "path": "tests/python/test_export_inventory_audit.py",
+          "namedCheck": "test_current_inventory_requires_explicit_review_of_changed_writers"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "QA-0357",
+      "acceptance": [
+        "AC1",
+        "AC2",
+        "AC3"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qa-pdf-privacy-structure.test.mjs",
+          "namedCheck": "PDF metadata is checked beyond visible text"
+        },
+        {
+          "path": "tests/qa-pdf-privacy-structure.test.mjs",
+          "namedCheck": "PDF embedded files and JavaScript are refused before delivery"
+        },
+        {
+          "path": "tests/qa-pdf-privacy-structure.test.mjs",
+          "namedCheck": "PDF name encodings and compressed object streams cannot hide actions"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "QA-0362",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qa-pdf-privacy-structure.test.mjs",
+          "namedCheck": "PDF name encodings and compressed object streams cannot hide actions"
+        },
+        {
+          "path": "tests/qa-pdf-privacy-structure.test.mjs",
+          "namedCheck": "PDF page links reject private parameters and non-web actions"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "QA-0365",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/client-artifact-privacy.test.mjs",
+          "namedCheck": "client artifact text rejects credentials and personal information"
+        },
+        {
+          "path": "tests/qa-pdf-privacy-structure.test.mjs",
+          "namedCheck": "malformed PDF structures fail closed"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "QA-0372",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qa-pdf-privacy-structure.test.mjs",
+          "namedCheck": "PDF page links reject private parameters and non-web actions"
+        },
+        {
+          "path": "tests/qa-pdf-privacy-structure.test.mjs",
+          "namedCheck": "PDF visible text rejects encoded and unknown URL parameters"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "QA-0376",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-output-privacy.test.mjs",
+          "namedCheck": "private trace, log and temporary outputs reject distinct canaries before writing"
+        },
+        {
+          "path": "tests/qbe-output-privacy.test.mjs",
+          "namedCheck": "real PDF text and screenshot masks protect separate output formats"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "QA-98008",
+      "acceptance": [
+        "AC1",
+        "AC2",
+        "AC3"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/private-export-transaction.test.mjs",
+          "namedCheck": "private export recovers real SIGKILL at each publication phase"
+        },
+        {
+          "path": "tests/private-export-transaction.test.mjs",
+          "namedCheck": "private export refuses shared roots unsafe names and redirected directories"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "QA-98009",
+      "acceptance": [
+        "AC1",
+        "AC2",
+        "AC3"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "QBE-003",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "scripts/check-phase-b-d.integration.test.mjs",
+          "namedCheck": "Phase B-C permission and production policies fail closed on invalid budgets and scope"
+        },
+        {
+          "path": "tests/private-export-transaction.test.mjs",
+          "namedCheck": "private export refuses shared roots unsafe names and redirected directories"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "QBE-045",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "QBE-054",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "scripts/check-phase-b-d.integration.test.mjs",
+          "namedCheck": "Phase D privacy inspection scans nested exports and permits explicit redaction markers"
+        },
+        {
+          "path": "tests/privacy-boundary.test.mjs",
+          "namedCheck": "nested header names, encoded keys, personal data and unknown URL parameters are removed"
+        },
+        {
+          "path": "tests/scoped-evidence.test.mjs",
+          "namedCheck": "captures bind scope, revision, case, browser, viewport, finding and bytes"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "QBE-069",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/privacy-boundary.test.mjs",
+          "namedCheck": "nested header names, encoded keys, personal data and unknown URL parameters are removed"
+        },
+        {
+          "path": "tests/private-export-transaction.test.mjs",
+          "namedCheck": "private export refuses shared roots unsafe names and redirected directories"
+        },
+        {
+          "path": "tests/scoped-evidence.test.mjs",
+          "namedCheck": "tampering with bytes, metadata or signature is rejected"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "RIE-006",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "scripts/check-phase-b-d.integration.test.mjs",
+          "namedCheck": "Phase D privacy inspection scans nested exports and permits explicit redaction markers"
+        },
+        {
+          "path": "tests/privacy-boundary.test.mjs",
+          "namedCheck": "nested header names, encoded keys, personal data and unknown URL parameters are removed"
+        },
+        {
+          "path": "tests/privacy-boundary.test.mjs",
+          "namedCheck": "text redacts tokens, credentials and private contact data"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "RIE-029",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/client-artifact-privacy.test.mjs",
+          "namedCheck": "client artifact text rejects credentials and personal information"
+        },
+        {
+          "path": "tests/client-artifact-privacy.test.mjs",
+          "namedCheck": "actual printed client PDFs are scanned before release"
+        },
+        {
+          "path": "tests/qa-pdf-privacy-structure.test.mjs",
+          "namedCheck": "PDF metadata is checked beyond visible text"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    },
+    {
+      "id": "UEA-003",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "scripts/check-phase-b-d.integration.test.mjs",
+          "namedCheck": "Phase B-C permission and production policies fail closed on invalid budgets and scope"
+        },
+        {
+          "path": "scripts/check-phase-b-d.integration.test.mjs",
+          "namedCheck": "Phase B-D fixture flow binds quote, guarded execution and approved delivery to one scope"
+        },
+        {
+          "path": "tests/private-export-transaction.test.mjs",
+          "namedCheck": "private export refuses shared roots unsafe names and redirected directories"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+    }
+  ],
+  "environment": "Clean detached checkout. All recorded checks are local synthetic observations.",
+  "remaining": [
+    "Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output.",
+    "Independent native verification of all original acceptance criteria."
+  ],
+  "risk": "high",
+  "rollback": "Revert scoped changes on the implementation branch while retaining the audit trail."
+}

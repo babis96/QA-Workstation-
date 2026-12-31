@@ -1,0 +1,519 @@
+{
+  "schema_version": 1,
+  "package_id": "QA-0502",
+  "status": "CANDIDATE_EVIDENCE_READY",
+  "source_commit": "4dc991d62689fc3e71535ceb928aa234c40c0631",
+  "engineering_complete": false,
+  "artifacts": [
+    {
+      "path": "docs/qbe-recovery-drill.md",
+      "sha256": "227f9fc838952c81ba63530c10f2674a4e44f148f47b271083f29696639793ee"
+    },
+    {
+      "path": "docs/wsl-runtime-observations.md",
+      "sha256": "16f7d85699c493ed493f1adc0dd1bcfbae99cf43d35aaa905b71d55584259ac4"
+    },
+    {
+      "path": "lib/qbe-recovery-drill.cjs",
+      "sha256": "1e567b05ba25b573d8abc3f99d5cc6721d3feee521245a6bbe81d7c2d3d9e560"
+    },
+    {
+      "path": "lib/runtime-preflight.mjs",
+      "sha256": "9619b77354c6bee9df827dc16f524e7014ed35bc2bee2cf2524d7140562b86ed"
+    },
+    {
+      "path": "scripts/qa-ci-setup.sh",
+      "sha256": "f8635eb25245471695c83694673cdbf5c810e0a7153f0cd536aa09aede81f112"
+    },
+    {
+      "path": "scripts/qa-wsl-evidence.mjs",
+      "sha256": "f4848bdc875f2830419a85214abba100a0d1c0af3fc0091bfa38530cff199be2"
+    },
+    {
+      "path": "tests/private-export-bundle-recovery.test.mjs",
+      "sha256": "10e2dbd1dbfbbef6542068eede44d90abe4046e839d498c1c4a246770222d9d8"
+    },
+    {
+      "path": "tests/python/test_ci_setup.py",
+      "sha256": "e9886eeafa77e0a408933608fcfc4d72cd7e21433ede809cf2bd6ac74395bfab"
+    },
+    {
+      "path": "tests/python/test_qa_closeout_wsl.py",
+      "sha256": "f7fe4abf5c3535ed7071c7454f8f55944331f007762f465ce723044ccbc63988"
+    },
+    {
+      "path": "tests/python/test_qa_workflow_automation.py",
+      "sha256": "1e032fb844226c1f7a17324ecbb821299613cf79e26548d2d9654a39be6e6b1c"
+    },
+    {
+      "path": "tests/python/test_wsl_observation_validation.py",
+      "sha256": "24907848b769f7d9622139015f636e66a519ba327710ac9049cd2de341917515"
+    },
+    {
+      "path": "tests/qa-runtime-cache.test.mjs",
+      "sha256": "3b9768fb824a2a76a638d2cceebc6e599562e1e19fea6f11ad7dce2db9450480"
+    },
+    {
+      "path": "tests/qbe-migration-retry.test.cjs",
+      "sha256": "de84981ee5459fe966ee84cc8b9e6b753bd8685c916fa81ed6de8510d2263112"
+    },
+    {
+      "path": "tests/qbe-recovery-drill.test.mjs",
+      "sha256": "6a0f33672f00cd27c7bfab41fd3e0b4d63cc1aac03241276de1da81eff09b462"
+    },
+    {
+      "path": "tests/runtime-preflight.test.mjs",
+      "sha256": "81ad01fd1326dab30dc557fccf68d5244ecd13e7bc69da9f4c0fc47e3435d0fb"
+    },
+    {
+      "path": "tests/sqlite-recovery.test.mjs",
+      "sha256": "3d598ebf7f377e4c1a00a7e8d2bdcde4acffae83179a518cc7d1c63ad686a4e6"
+    }
+  ],
+  "verification": [
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/runtime-preflight.test.mjs tests/qa-runtime-cache.test.mjs tests/qbe-recovery-drill.test.mjs tests/sqlite-recovery.test.mjs tests/qbe-migration-retry.test.cjs tests/private-export-bundle-recovery.test.mjs",
+      "exit_code": 0,
+      "executed": 16,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "bundle recovery rolls back incomplete links and preserves committed files after SIGKILL",
+        "bundle rollback preserves a concurrently created or replaced destination",
+        "bundle recovery refuses a substituted committed target without deleting it",
+        "cache verifies pinned bytes and detects file, mode and manifest changes",
+        "cache refuses escaping links and hardlinked files",
+        "existing installation lock is never removed by a failed claimant",
+        "failed v19 upgrade rolls back DDL, version and evidence cleanup before retry",
+        "WSL evidence requires a Microsoft or WSL kernel",
+        "recovery drill requires an explicit mode",
+        "real SIGKILL, clean shells, online backup and hash-checked restore use isolated synthetic data",
+        "a non-WSL Linux host cannot produce WSL evidence",
+        "a clean shell resolves the newest existing Node 24 twice without installation",
+        "a persistent Node can run in a clean shell and a missing installation fails closed",
+        "runtime audit records lockfile tools and browser presence without claiming launches",
+        "runtime audit blocks mismatched versions missing tools browsers and fonts",
+        "instance backup and migrated restore verify hash and exact tenant set without overwriting"
+      ],
+      "raw_sha256": "bf346b377ac2e4a67b79a43f3788c8a194f2fc7f504ca31c74793726c9e78001",
+      "log_path": ".backlog/evidence/logs/QA-0502-r2.log",
+      "log_sha256": "1f750dbb57d49714f8429b23436eb02b65d8a1f040232b4f23d1c3602dac53ce",
+      "environment": "Clean detached source checkout. Browser checks use local diagnostic Chromium where applicable. Independent verification remains required."
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/python -p test_wsl_observation_validation.py -v",
+      "exit_code": 0,
+      "executed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "test_changed_source_and_checkpoint_claim_are_rejected",
+        "test_complete_is_consistency_only",
+        "test_incomplete_webkit_log_is_reported_without_private_text",
+        "test_log_parsing_requires_one_unique_well_formed_report",
+        "test_registered_trust_requires_private_separate_regular_files",
+        "test_signed_envelopes_reject_duplicates_and_noncanonical_encoding",
+        "test_success_claim_with_failed_browser_is_rejected",
+        "test_success_requires_every_recovery_check_and_pinned_runtime",
+        "test_unavailable_source_and_private_diagnostics_are_rejected"
+      ],
+      "raw_sha256": "1147f4601f42dbd186b30f27eda6393671fc70a6d512eb260cd9c94f8b6da63e",
+      "log_path": ".backlog/evidence/logs/QA-0502-py0.log",
+      "log_sha256": "b51b8cc7cac205438892f62fb789cac31c4c1c958b16722f83a793c07abcc768",
+      "environment": "Clean detached source checkout, Python unittest. Synthetic local checks only."
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/python -p test_qa_closeout_wsl.py -v",
+      "exit_code": 0,
+      "executed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "test_non_wsl_host_never_installs_or_collects",
+        "test_rejects_nonprivate_or_nonempty_output",
+        "test_rejects_output_symlink",
+        "test_usage_and_commit_mismatch_do_not_write"
+      ],
+      "raw_sha256": "7451225602aaa7faad0e2223e71bba99d97de638077ab7a59314a387e596d12b",
+      "log_path": ".backlog/evidence/logs/QA-0502-py1.log",
+      "log_sha256": "4ff6c6d949db8aebf694ef4976a5e99fbcb2874bce1b31cf17c841efe74d5d47",
+      "environment": "Clean detached source checkout, Python unittest. Synthetic local checks only."
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/python -p test_ci_setup.py -v",
+      "exit_code": 0,
+      "executed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "test_all_stages_use_expected_commands",
+        "test_failure_stops_the_stage",
+        "test_unknown_stage_does_not_run_tools",
+        "test_workflow_requires_all_stages"
+      ],
+      "raw_sha256": "b94ab974b20a6b8965c68ca0cece3b0b4a8066c06fccf0204b170a42f846941b",
+      "log_path": ".backlog/evidence/logs/QA-0502-py2.log",
+      "log_sha256": "426fbdeb51b93bfd4b122bcbd1b435aaad2c4846a9874b10cd213742b2dd6ea3",
+      "environment": "Clean detached source checkout, Python unittest. Synthetic local checks only."
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/python -p test_qa_workflow_automation.py -v",
+      "exit_code": 0,
+      "executed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "test_demo_test_is_still_automatic",
+        "test_external_side_effects_require_manual_opt_in"
+      ],
+      "raw_sha256": "b1e01d0ab8586e1d87099f70397ac1da4a0047e801896c17f07a39f22e22a86e",
+      "log_path": ".backlog/evidence/logs/QA-0502-py3.log",
+      "log_sha256": "ece723ef5411acc934d8eeb646c0e9bd35f3868607f7642cafb5a587f548336a",
+      "environment": "Clean detached source checkout, Python unittest. Synthetic local checks only."
+    }
+  ],
+  "coverage": [
+    {
+      "id": "FIX-002-01",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/runtime-preflight.test.mjs",
+          "namedCheck": "a clean shell resolves the newest existing Node 24 twice without installation"
+        },
+        {
+          "path": "tests/runtime-preflight.test.mjs",
+          "namedCheck": "a persistent Node can run in a clean shell and a missing installation fails closed"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Verify the full clean three-browser runtime on the target host, actual WSL or Windows storage evidence and any host-specific repair. Local synthetic recovery and validation do not authenticate a user machine."
+    },
+    {
+      "id": "FIX-002-02",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/runtime-preflight.test.mjs",
+          "namedCheck": "runtime audit records lockfile tools and browser presence without claiming launches"
+        },
+        {
+          "path": "tests/runtime-preflight.test.mjs",
+          "namedCheck": "runtime audit blocks mismatched versions missing tools browsers and fonts"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Verify the full clean three-browser runtime on the target host, actual WSL or Windows storage evidence and any host-specific repair. Local synthetic recovery and validation do not authenticate a user machine."
+    },
+    {
+      "id": "FIX-002-03",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-recovery-drill.test.mjs",
+          "namedCheck": "real SIGKILL, clean shells, online backup and hash-checked restore use isolated synthetic data"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Verify the full clean three-browser runtime on the target host, actual WSL or Windows storage evidence and any host-specific repair. Local synthetic recovery and validation do not authenticate a user machine."
+    },
+    {
+      "id": "FIX-002-10",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/sqlite-recovery.test.mjs",
+          "namedCheck": "instance backup and migrated restore verify hash and exact tenant set without overwriting"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Verify the full clean three-browser runtime on the target host, actual WSL or Windows storage evidence and any host-specific repair. Local synthetic recovery and validation do not authenticate a user machine."
+    },
+    {
+      "id": "QA-0301",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-recovery-drill.test.mjs",
+          "namedCheck": "WSL evidence requires a Microsoft or WSL kernel"
+        },
+        {
+          "path": "tests/qbe-recovery-drill.test.mjs",
+          "namedCheck": "a non-WSL Linux host cannot produce WSL evidence"
+        },
+        {
+          "path": "tests/python/test_wsl_observation_validation.py",
+          "namedCheck": "test_success_requires_every_recovery_check_and_pinned_runtime"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Verify the full clean three-browser runtime on the target host, actual WSL or Windows storage evidence and any host-specific repair. Local synthetic recovery and validation do not authenticate a user machine."
+    },
+    {
+      "id": "QA-0303",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Verify the full clean three-browser runtime on the target host, actual WSL or Windows storage evidence and any host-specific repair. Local synthetic recovery and validation do not authenticate a user machine."
+    },
+    {
+      "id": "QA-0304",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/runtime-preflight.test.mjs",
+          "namedCheck": "a clean shell resolves the newest existing Node 24 twice without installation"
+        },
+        {
+          "path": "tests/runtime-preflight.test.mjs",
+          "namedCheck": "a persistent Node can run in a clean shell and a missing installation fails closed"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Verify the full clean three-browser runtime on the target host, actual WSL or Windows storage evidence and any host-specific repair. Local synthetic recovery and validation do not authenticate a user machine."
+    },
+    {
+      "id": "QA-0305",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/python/test_ci_setup.py",
+          "namedCheck": "test_all_stages_use_expected_commands"
+        },
+        {
+          "path": "tests/python/test_ci_setup.py",
+          "namedCheck": "test_failure_stops_the_stage"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Verify the full clean three-browser runtime on the target host, actual WSL or Windows storage evidence and any host-specific repair. Local synthetic recovery and validation do not authenticate a user machine."
+    },
+    {
+      "id": "QA-0307",
+      "acceptance": [
+        "AC1",
+        "AC2",
+        "AC3"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Verify the full clean three-browser runtime on the target host, actual WSL or Windows storage evidence and any host-specific repair. Local synthetic recovery and validation do not authenticate a user machine."
+    },
+    {
+      "id": "QA-0309",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/python/test_wsl_observation_validation.py",
+          "namedCheck": "test_changed_source_and_checkpoint_claim_are_rejected"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Verify the full clean three-browser runtime on the target host, actual WSL or Windows storage evidence and any host-specific repair. Local synthetic recovery and validation do not authenticate a user machine."
+    },
+    {
+      "id": "QA-0314",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/python/test_wsl_observation_validation.py",
+          "namedCheck": "test_success_claim_with_failed_browser_is_rejected"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Verify the full clean three-browser runtime on the target host, actual WSL or Windows storage evidence and any host-specific repair. Local synthetic recovery and validation do not authenticate a user machine."
+    },
+    {
+      "id": "QA-0347",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/python/test_ci_setup.py",
+          "namedCheck": "test_all_stages_use_expected_commands"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Verify the full clean three-browser runtime on the target host, actual WSL or Windows storage evidence and any host-specific repair. Local synthetic recovery and validation do not authenticate a user machine."
+    },
+    {
+      "id": "QA-0351",
+      "acceptance": [
+        "AC1",
+        "AC2",
+        "AC3"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/python/test_wsl_observation_validation.py",
+          "namedCheck": "test_registered_trust_requires_private_separate_regular_files"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Verify the full clean three-browser runtime on the target host, actual WSL or Windows storage evidence and any host-specific repair. Local synthetic recovery and validation do not authenticate a user machine."
+    },
+    {
+      "id": "QA-0355",
+      "acceptance": [
+        "AC1",
+        "AC2",
+        "AC3"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-recovery-drill.test.mjs",
+          "namedCheck": "real SIGKILL, clean shells, online backup and hash-checked restore use isolated synthetic data"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Verify the full clean three-browser runtime on the target host, actual WSL or Windows storage evidence and any host-specific repair. Local synthetic recovery and validation do not authenticate a user machine."
+    },
+    {
+      "id": "QA-0366",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/runtime-preflight.test.mjs",
+          "namedCheck": "runtime audit records lockfile tools and browser presence without claiming launches"
+        },
+        {
+          "path": "tests/runtime-preflight.test.mjs",
+          "namedCheck": "runtime audit blocks mismatched versions missing tools browsers and fonts"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Verify the full clean three-browser runtime on the target host, actual WSL or Windows storage evidence and any host-specific repair. Local synthetic recovery and validation do not authenticate a user machine."
+    },
+    {
+      "id": "QA-0370",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-recovery-drill.test.mjs",
+          "namedCheck": "real SIGKILL, clean shells, online backup and hash-checked restore use isolated synthetic data"
+        },
+        {
+          "path": "tests/sqlite-recovery.test.mjs",
+          "namedCheck": "instance backup and migrated restore verify hash and exact tenant set without overwriting"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Verify the full clean three-browser runtime on the target host, actual WSL or Windows storage evidence and any host-specific repair. Local synthetic recovery and validation do not authenticate a user machine."
+    },
+    {
+      "id": "QA-98001",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/python/test_ci_setup.py",
+          "namedCheck": "test_all_stages_use_expected_commands"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Verify the full clean three-browser runtime on the target host, actual WSL or Windows storage evidence and any host-specific repair. Local synthetic recovery and validation do not authenticate a user machine."
+    },
+    {
+      "id": "QA-98004",
+      "acceptance": [
+        "AC1",
+        "AC2",
+        "AC3"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/python/test_ci_setup.py",
+          "namedCheck": "test_workflow_requires_all_stages"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Verify the full clean three-browser runtime on the target host, actual WSL or Windows storage evidence and any host-specific repair. Local synthetic recovery and validation do not authenticate a user machine."
+    },
+    {
+      "id": "QA-98006",
+      "acceptance": [
+        "AC1",
+        "AC2",
+        "AC3"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Verify the full clean three-browser runtime on the target host, actual WSL or Windows storage evidence and any host-specific repair. Local synthetic recovery and validation do not authenticate a user machine."
+    },
+    {
+      "id": "QBE-004",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-migration-retry.test.cjs",
+          "namedCheck": "failed v19 upgrade rolls back DDL, version and evidence cleanup before retry"
+        },
+        {
+          "path": "tests/sqlite-recovery.test.mjs",
+          "namedCheck": "instance backup and migrated restore verify hash and exact tenant set without overwriting"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Verify the full clean three-browser runtime on the target host, actual WSL or Windows storage evidence and any host-specific repair. Local synthetic recovery and validation do not authenticate a user machine."
+    },
+    {
+      "id": "QBE-070",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-recovery-drill.test.mjs",
+          "namedCheck": "real SIGKILL, clean shells, online backup and hash-checked restore use isolated synthetic data"
+        },
+        {
+          "path": "tests/sqlite-recovery.test.mjs",
+          "namedCheck": "instance backup and migrated restore verify hash and exact tenant set without overwriting"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Verify the full clean three-browser runtime on the target host, actual WSL or Windows storage evidence and any host-specific repair. Local synthetic recovery and validation do not authenticate a user machine."
+    }
+  ],
+  "environment": "Clean detached checkout. All recorded checks are local synthetic observations.",
+  "remaining": [
+    "Verify the full clean three-browser runtime on the target host, actual WSL or Windows storage evidence and any host-specific repair. Local synthetic recovery and validation do not authenticate a user machine.",
+    "Independent native verification of all original acceptance criteria."
+  ],
+  "risk": "high",
+  "rollback": "Revert scoped changes on the implementation branch while retaining the audit trail."
+}

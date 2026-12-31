@@ -1,0 +1,527 @@
+{
+  "schema_version": 1,
+  "package_id": "QA-0504",
+  "status": "CANDIDATE_EVIDENCE_READY",
+  "source_commit": "4dc991d62689fc3e71535ceb928aa234c40c0631",
+  "engineering_complete": false,
+  "artifacts": [
+    {
+      "path": ".backlog/verification-handoff.json",
+      "sha256": "47e1043cb7b65c7e2019bf98085baa516d3c40fc92765cff42b74423bf729f09"
+    },
+    {
+      "path": "docs/independent-ci.md",
+      "sha256": "8d0d2e531b4134e2720e4e1b4207c0af075d4e8f7a4e88a1c131f389258791ee"
+    },
+    {
+      "path": "lib/first_client_review_packets.py",
+      "sha256": "fb44b6ed895037a4fb40690ec72019d7a371afc7600412c94325ea52f2fc8f2c"
+    },
+    {
+      "path": "scripts/qa-first-client-packet.py",
+      "sha256": "4620ff37e8c7eadef8fe8042a4a1f8225d329e975d90bdf94751ef10050d31ef"
+    },
+    {
+      "path": "scripts/qa-verification-handoff.py",
+      "sha256": "5bbbf92046029064b8a46460509bb185176f21d854b1719d2ea58cd3cfbe4beb"
+    },
+    {
+      "path": "tests/fixture-stop-monitor.test.mjs",
+      "sha256": "17d3bd26f784dcd3379f78dd2cb5f97ab486588b8280647e870e296dd0accd5d"
+    },
+    {
+      "path": "tests/private-signed-package-trust.test.mjs",
+      "sha256": "571b84a0df52561af0fe07da2deb2c518f5a804494dc70811a8cbd027e3d5758"
+    },
+    {
+      "path": "tests/product-gate-attestation.test.mjs",
+      "sha256": "641af251eec85b95673a85c6d924960a98f9adcc4b81309e12e0bdfa51e1a28b"
+    },
+    {
+      "path": "tests/product-gate-verifier.test.mjs",
+      "sha256": "5b98ddebf178d7d894bab69ad02bc4e5f931068dac2558faca05158dd740e606"
+    },
+    {
+      "path": "tests/python/test_backlog_prompter_compiler.py",
+      "sha256": "2ce8dc8d325cdc55d395f20fd30f5e0f378a01046a947fe479f7b9a6ff912689"
+    },
+    {
+      "path": "tests/python/test_backlog_prompter_integration.py",
+      "sha256": "fa1979f0c7dbcd6dd7fdb62e3fe39b18767d246c8fe36fce82bd0aecfd85a5ae"
+    },
+    {
+      "path": "tests/python/test_backlog_protocol.py",
+      "sha256": "ca2b6f8aae6b119892e56e9dcb8f29ac269e278ad066b30628c4d44261fb732f"
+    },
+    {
+      "path": "tests/python/test_first_client_review.py",
+      "sha256": "9b3a299ef13e0091ca3373f8b01744be8b861a35754e0447df4d052da5e839d6"
+    },
+    {
+      "path": "tests/python/test_first_client_review_packets.py",
+      "sha256": "e5c957bb60e319e839daf32911ea86b5bbff5e1efee920a495b19e5b3e813d09"
+    },
+    {
+      "path": "tests/python/test_independent_ci.py",
+      "sha256": "e581a0bc339c0b18ce267d4628e2a6ddd917bab981c37cfe81d4d99fe583a859"
+    },
+    {
+      "path": "tests/python/test_qa_review_batch.py",
+      "sha256": "ecaf85e2dfde7592806f69090c794053ea8d9fbef4c3baadc62fac33e545e618"
+    },
+    {
+      "path": "tests/python/test_qa_verification_handoff.py",
+      "sha256": "39ec5f20434a3cd1f726e1506d6e56354a5ae61959efce10581df9d590caf1cb"
+    },
+    {
+      "path": "tests/qbe-delivery-boundaries.test.cjs",
+      "sha256": "b5fe1f97df000a1da69134da5fcbf810fdcb3cdcdf87077ed970bf2e082e844c"
+    },
+    {
+      "path": "tests/qbe-finding-review-identity.test.mjs",
+      "sha256": "3415c8ccc92b8270190281571fc69feaad7b9edbac9ee115c728a1166a20c447"
+    },
+    {
+      "path": "tests/qbe-recurring-guard.test.mjs",
+      "sha256": "0e2352e8a8d719125bd262e7d7fa89c48b5f2186a0c7fe510ce06a05d0519ddd"
+    },
+    {
+      "path": "tests/qbe-review-auth-cli.test.mjs",
+      "sha256": "12cc5557441c3701210644589c6c4788ed9579b8e9617e54ad52e859af2867fb"
+    },
+    {
+      "path": "tests/qbe-review-identity.test.cjs",
+      "sha256": "9523c906ec86660eebeb41ea341424c1f5e7fc97fbe3b04132322d71e5047320"
+    },
+    {
+      "path": "tests/qbe-review-oidc.test.cjs",
+      "sha256": "f85e60d1cec8bc7ab0b7014ccf95ed4a3a2d8ea859e045be11f2e5dfe7c278a1"
+    }
+  ],
+  "verification": [
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/product-gate-attestation.test.mjs tests/product-gate-verifier.test.mjs tests/qbe-review-auth-cli.test.mjs tests/qbe-review-identity.test.cjs tests/qbe-review-oidc.test.cjs tests/qbe-finding-review-identity.test.mjs tests/qbe-delivery-boundaries.test.cjs tests/private-signed-package-trust.test.mjs",
+      "exit_code": 0,
+      "executed": 19,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "signed package verifier admits only private unlinked trust registries",
+        "dashboard and CLI fail closed without independently pinned complete gate evidence",
+        "mandatory verifier rejects missing, duplicate, skipped and forged summaries",
+        "mandatory verifier rejects missing or misplaced TAP plans and truncated trailers",
+        "mandatory suite paths accept both module formats and reject traversal",
+        "v19 upgrade preserves receipts and requires intent for new deliveries",
+        "PDF renderer completes while denying HTTP and WebSocket traffic",
+        "finding assessments require a current tenant-scoped human reviewer identity",
+        "interactive review authenticates with a local OIDC provider and records only the scoped decision",
+        "review evidence trust rejects other tenants, weak keys, and unsafe policy files",
+        "delivery review requires a separately signed identity bound to the exact decision",
+        "identity rejects foreign issuer, audience, tenant, subject, role and machine authentication",
+        "identity rejects invalid keys, algorithms, duplicate trust and token tampering",
+        "identity validates authentication freshness and expiry at the review time",
+        "revoking the trusted human identity invalidates a previously signed decision",
+        "the durable review store refuses old submissions and rechecks revocation before publication",
+        "OIDC authorization code with PKCE authenticates the exact review",
+        "OIDC rejects insecure endpoints by default and failed exchanges",
+        "OIDC times out and releases its loopback listener without a response"
+      ],
+      "raw_sha256": "8a569f0e20ebded768d548d8f3a8b9bbdd7ae39001b7294d0e622aca58056149",
+      "log_path": ".backlog/evidence/logs/QA-0504-r2.log",
+      "log_sha256": "d329ae03e43fa6c0e59051d0bf736c685ffb2264e24976e3afc591e407890714",
+      "environment": "Clean detached source checkout. Browser checks use local diagnostic Chromium where applicable. Independent verification remains required."
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/fixture-stop-monitor.test.mjs tests/qbe-recurring-guard.test.mjs",
+      "exit_code": 0,
+      "executed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "stop before claim blocks execution and a resumed store retains its generation",
+        "a restarted worker cannot claim while the persistent stop is set",
+        "a stop and resume in another process aborts an in-flight HTTP response",
+        "stopping during browser navigation closes the old context and prevents subsequent requests",
+        "a version 27 store migrates stop generation without losing its stop state",
+        "recurring cancellation interrupts a claimed run across connections",
+        "payment suspension stops work and cannot advance the schedule",
+        "consent replacement and expiry fail closed during execution",
+        "global stop generation cannot revive a recurring run",
+        "completion cannot record a pass after a concurrent cancellation or stop"
+      ],
+      "raw_sha256": "cf1d3169ef852331dd80932b81ff1fc1b6c3067e5be291547952a2eb8b5ca310",
+      "log_path": ".backlog/evidence/logs/QA-0504-stop.log",
+      "log_sha256": "62d068f1c5d6c5ce8116518ab9314857399226ff59ddd61b0d9fa1768ff54633",
+      "environment": "Clean detached source checkout. Browser checks use local diagnostic Chromium where applicable. Independent verification remains required."
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/python -p test_first_client_review.py -v",
+      "exit_code": 0,
+      "executed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "test_batch_hash_binds_revision_and_evidence",
+        "test_duplicate_and_unknown_ids_rejected",
+        "test_review_never_exposes_lease_tokens_or_signs"
+      ],
+      "raw_sha256": "934d522f4c5d7563bb3a88d5674ee176e57a9f4ebcef2b3f41313c2f9f2f192d",
+      "log_path": ".backlog/evidence/logs/QA-0504-py0.log",
+      "log_sha256": "cb2d019a1a336b22b84ff214f3be06c2c135b6864a08d2ab187f140c74f0e15e",
+      "environment": "Clean detached source checkout, Python unittest. Synthetic local checks only."
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/python -p test_first_client_review_packets.py -v",
+      "exit_code": 0,
+      "executed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "test_digest_binds_acceptance_and_evidence",
+        "test_invalid_candidate_does_not_supply_witnesses",
+        "test_packet_preserves_original_acceptance_and_never_certifies",
+        "test_unknown_and_duplicate_ids_rejected"
+      ],
+      "raw_sha256": "8c99d8099740d1bee6f2d53402281adde4a7c830150f5d729202f6b1439536ed",
+      "log_path": ".backlog/evidence/logs/QA-0504-py1.log",
+      "log_sha256": "d714804dce112aca92249db9e722c46cfbeaf21e66e94ca66778f10ab068fccf",
+      "environment": "Clean detached source checkout, Python unittest. Synthetic local checks only."
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/python -p test_qa_review_batch.py -v",
+      "exit_code": 0,
+      "executed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "test_cancel_does_not_sign_or_write",
+        "test_changed_evidence_does_not_sign",
+        "test_enter_attests_selected_batch_once",
+        "test_failed_check_is_observable_but_cannot_be_reviewed",
+        "test_final_checkpoint_gate_requires_every_verified_prerequisite",
+        "test_final_finish_rechecks_evidence_and_rejects_incomplete_batch",
+        "test_key_and_path_protection",
+        "test_noninteractive_cannot_sign",
+        "test_product_selection_excludes_protocol_and_test_tasks",
+        "test_readiness_rejects_inventory_mismatch",
+        "test_readiness_requires_no_key_or_terminal_and_never_signs",
+        "test_readiness_separates_blocked_stale_and_reviewable"
+      ],
+      "raw_sha256": "92fa3a4a3dc88628f47382c8a0a73a30e7309626d07b805ccc513662a6ff3d38",
+      "log_path": ".backlog/evidence/logs/QA-0504-py2.log",
+      "log_sha256": "baa07501265708ad90f8967b9c5c74e6d021eb9b2e0c704181786a272c0dfe40",
+      "environment": "Clean detached source checkout, Python unittest. Synthetic local checks only."
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/python -p test_backlog_protocol.py -v",
+      "exit_code": 0,
+      "executed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "test_checkpoint_import_and_mapping",
+        "test_checkpoint_report_uses_reviewed_paths_and_checks",
+        "test_claim_requires_phase_gate_and_blocked_review",
+        "test_import_preserves_ids_and_historical_status",
+        "test_incomplete_review_and_spec_drift_fail",
+        "test_parent_prerequisites_cannot_be_dropped",
+        "test_report_requires_matching_commit_logs_and_runs",
+        "test_signature_and_role_verification",
+        "test_signed_lifecycle_and_stale_evidence",
+        "test_trust_rejects_worktree_and_unsafe_permissions",
+        "test_unsigned_or_skipped_report_never_finishes"
+      ],
+      "raw_sha256": "e9ac9c49dd3ceb5f65ca490e934d01bfe64efd3db5a66e3f1fdd28a7d31d288d",
+      "log_path": ".backlog/evidence/logs/QA-0504-py3.log",
+      "log_sha256": "f810849059d596ded90ef78e49767368ef1331622c6f90a2addfb73f554aa057",
+      "environment": "Clean detached source checkout, Python unittest. Synthetic local checks only."
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/python -p test_independent_ci.py -v",
+      "exit_code": 0,
+      "executed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "test_git_identity_requires_actual_parent_and_tree",
+        "test_hashes_actual_bytes_and_rejects_mutation",
+        "test_php_and_htaccess_are_hashed_as_source",
+        "test_rejects_duplicates_traversal_untracked_and_extra_sources",
+        "test_rejects_symlink_even_for_non_source_files",
+        "test_valid_but_modified_manifest_is_rejected",
+        "test_valid_but_wrong_source_digest_is_rejected",
+        "test_valid_but_wrong_tree_is_rejected"
+      ],
+      "raw_sha256": "2a433e51cef98554cc03669112219911eaab3294d6ba683e26cd161a15687807",
+      "log_path": ".backlog/evidence/logs/QA-0504-py4.log",
+      "log_sha256": "b4601f1b41153b2c86cbd958ce1cc590670596bc74de21feb18efa971685140b",
+      "environment": "Clean detached source checkout, Python unittest. Synthetic local checks only."
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/python -p test_qa_verification_handoff.py -v",
+      "exit_code": 0,
+      "executed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "test_literal_references_are_sorted_and_do_not_claim_coverage",
+        "test_real_review_inputs_are_structurally_valid",
+        "test_saved_report_matches_current_inputs"
+      ],
+      "raw_sha256": "56e86d287a7784ce08f052f9480c9d9035c49ccba3b4dc969b412ed531468bb9",
+      "log_path": ".backlog/evidence/logs/QA-0504-py5.log",
+      "log_sha256": "93afaca75f57f45481429b5b650b7ff60ad9af454ddb846111ed1cdab21da7e1",
+      "environment": "Clean detached source checkout, Python unittest. Synthetic local checks only."
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/python -p test_backlog_prompter_integration.py -v",
+      "exit_code": 0,
+      "executed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "test_dispatch_binding",
+        "test_verification_required"
+      ],
+      "raw_sha256": "91ef894fe93cfbca34b30141190a350bb56c6c7e6d2ae4a415684ff1cf6b36de",
+      "log_path": ".backlog/evidence/logs/QA-0504-py6.log",
+      "log_sha256": "2f70583ee498b8d0d7d8f454be085144814b8aea4fd7b770bed4bfd961a8677b",
+      "environment": "Clean detached source checkout, Python unittest. Synthetic local checks only."
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/python -p test_backlog_prompter_compiler.py -v",
+      "exit_code": 0,
+      "executed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "test_contract_preserved",
+        "test_deterministic_compile_and_hash",
+        "test_lease_and_secrets_never_exported",
+        "test_stale_and_ineligible_rejected"
+      ],
+      "raw_sha256": "f1fa96d2ff03362340a750d669d3bb92c1706cc58b5956bc12b40529b1c031a9",
+      "log_path": ".backlog/evidence/logs/QA-0504-py7.log",
+      "log_sha256": "5307dca541aead2a8890c813b1d084971892de71a488901c9e1ef2b86725c4ef",
+      "environment": "Clean detached source checkout, Python unittest. Synthetic local checks only."
+    }
+  ],
+  "coverage": [
+    {
+      "id": "APQA-021",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/fixture-stop-monitor.test.mjs",
+          "namedCheck": "stopping during browser navigation closes the old context and prevents subsequent requests"
+        },
+        {
+          "path": "tests/qbe-recurring-guard.test.mjs",
+          "namedCheck": "payment suspension stops work and cannot advance the schedule"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Independent reviewer enrollment and actual signed decisions for the original phase and FIX contracts remain required. Synthetic identity and packet tests do not confer trust or establish original acceptance."
+    },
+    {
+      "id": "FIX-002-08",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/fixture-stop-monitor.test.mjs",
+          "namedCheck": "stop before claim blocks execution and a resumed store retains its generation"
+        },
+        {
+          "path": "tests/fixture-stop-monitor.test.mjs",
+          "namedCheck": "a stop and resume in another process aborts an in-flight HTTP response"
+        },
+        {
+          "path": "tests/fixture-stop-monitor.test.mjs",
+          "namedCheck": "stopping during browser navigation closes the old context and prevents subsequent requests"
+        },
+        {
+          "path": "tests/qbe-recurring-guard.test.mjs",
+          "namedCheck": "payment suspension stops work and cannot advance the schedule"
+        },
+        {
+          "path": "tests/qbe-recurring-guard.test.mjs",
+          "namedCheck": "completion cannot record a pass after a concurrent cancellation or stop"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Independent reviewer enrollment and actual signed decisions for the original phase and FIX contracts remain required. Synthetic identity and packet tests do not confer trust or establish original acceptance."
+    },
+    {
+      "id": "QA-0201",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Independent reviewer enrollment and actual signed decisions for the original phase and FIX contracts remain required. Synthetic identity and packet tests do not confer trust or establish original acceptance."
+    },
+    {
+      "id": "QA-0202",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Independent reviewer enrollment and actual signed decisions for the original phase and FIX contracts remain required. Synthetic identity and packet tests do not confer trust or establish original acceptance."
+    },
+    {
+      "id": "QA-0203",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Independent reviewer enrollment and actual signed decisions for the original phase and FIX contracts remain required. Synthetic identity and packet tests do not confer trust or establish original acceptance."
+    },
+    {
+      "id": "QA-0204",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Independent reviewer enrollment and actual signed decisions for the original phase and FIX contracts remain required. Synthetic identity and packet tests do not confer trust or establish original acceptance."
+    },
+    {
+      "id": "QA-0205",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Independent reviewer enrollment and actual signed decisions for the original phase and FIX contracts remain required. Synthetic identity and packet tests do not confer trust or establish original acceptance."
+    },
+    {
+      "id": "QA-0206",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Independent reviewer enrollment and actual signed decisions for the original phase and FIX contracts remain required. Synthetic identity and packet tests do not confer trust or establish original acceptance."
+    },
+    {
+      "id": "QA-0207",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Independent reviewer enrollment and actual signed decisions for the original phase and FIX contracts remain required. Synthetic identity and packet tests do not confer trust or establish original acceptance."
+    },
+    {
+      "id": "QA-0208",
+      "acceptance": [
+        "AC1"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Independent reviewer enrollment and actual signed decisions for the original phase and FIX contracts remain required. Synthetic identity and packet tests do not confer trust or establish original acceptance."
+    },
+    {
+      "id": "QA-0401",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/python/test_backlog_prompter_compiler.py",
+          "namedCheck": "test_deterministic_compile_and_hash"
+        },
+        {
+          "path": "tests/python/test_backlog_prompter_compiler.py",
+          "namedCheck": "test_contract_preserved"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Independent reviewer enrollment and actual signed decisions for the original phase and FIX contracts remain required. Synthetic identity and packet tests do not confer trust or establish original acceptance."
+    },
+    {
+      "id": "QA-0402",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Independent reviewer enrollment and actual signed decisions for the original phase and FIX contracts remain required. Synthetic identity and packet tests do not confer trust or establish original acceptance."
+    },
+    {
+      "id": "QA-0403",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/python/test_backlog_prompter_compiler.py",
+          "namedCheck": "test_lease_and_secrets_never_exported"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Independent reviewer enrollment and actual signed decisions for the original phase and FIX contracts remain required. Synthetic identity and packet tests do not confer trust or establish original acceptance."
+    },
+    {
+      "id": "QA-0404",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "UNVERIFIED",
+      "evidence": [],
+      "remaining": "No directly matched executed witness for this original acceptance. Independent reviewer enrollment and actual signed decisions for the original phase and FIX contracts remain required. Synthetic identity and packet tests do not confer trust or establish original acceptance."
+    },
+    {
+      "id": "QA-0405",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/python/test_backlog_prompter_compiler.py",
+          "namedCheck": "test_stale_and_ineligible_rejected"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Independent reviewer enrollment and actual signed decisions for the original phase and FIX contracts remain required. Synthetic identity and packet tests do not confer trust or establish original acceptance."
+    },
+    {
+      "id": "QA-0406",
+      "acceptance": [
+        "AC1",
+        "AC2"
+      ],
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/python/test_backlog_prompter_integration.py",
+          "namedCheck": "test_dispatch_binding"
+        },
+        {
+          "path": "tests/python/test_backlog_prompter_integration.py",
+          "namedCheck": "test_verification_required"
+        }
+      ],
+      "remaining": "Selected local checks cover only part of the original acceptance. Independent reviewer enrollment and actual signed decisions for the original phase and FIX contracts remain required. Synthetic identity and packet tests do not confer trust or establish original acceptance."
+    }
+  ],
+  "environment": "Clean detached checkout. All recorded checks are local synthetic observations.",
+  "remaining": [
+    "Independent reviewer enrollment and actual signed decisions for the original phase and FIX contracts remain required. Synthetic identity and packet tests do not confer trust or establish original acceptance.",
+    "Independent native verification of all original acceptance criteria."
+  ],
+  "risk": "high",
+  "rollback": "Revert scoped changes on the implementation branch while retaining the audit trail."
+}
