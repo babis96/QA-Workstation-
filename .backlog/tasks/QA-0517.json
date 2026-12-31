@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0517",
+  "project": "QA",
+  "parent_id": "QA-0014",
+  "level": 2,
+  "title": "Operator dashboard and live project integration",
+  "outcome": "Operator dashboard and live project integration with scoped evidence and preserved original requirements.",
+  "status": "open",
+  "revision": 1,
+  "priority": 1,
+  "required": true,
+  "required_capability": 3,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [
+    "QA-0501"
+  ],
+  "instructions": [
+    "Reconcile private preview, real local coordinator, dashboard queue and Project Control. Implement read-only signed freshness/heartbeat and request/approval flow with stable IDs, no secrets/logs in UI. Show blocked/awaiting/done independently and stale/offline states; all links workflows keyboard/mobile accessible. Measure machine time vs active operator time, not invented.",
+    "Acceptance: Full UI navigation with action/empty/error/denied/expired/offline states, no false 'live', queue parity with source and correct evidence links; private access checks; capture screenshots only synthetic; no UI reports actual pilot.",
+    "Verification starting points: node --test scripts/check-competitive-dashboard.test.mjs scripts/check-competitive-dashboard-browser.test.mjs; existing dashboard regression workflow",
+    "Execution predecessor(s): QA-0516; inspect current implementation and candidate evidence before dependent work; do not treat submission as certification.",
+    "Do not change original acceptance criteria, risk, provenance or trusted verification. No main writes, paid usage, customer data, publication or live customer actions without explicit external authorization.",
+    "Follow native claim/lease/submit cycle; keep one writer. Read each routed original task and pinned input; reuse existing code and exact named tests. Candidate evidence is not certification.",
+    "Produce sanitized candidate evidence with exact executed named checks, source commit, logs/artifact hashes and per-ID disposition; independent verification remains separate."
+  ],
+  "scope": {
+    "include": [
+      "Operator dashboard and live project integration with scoped evidence and preserved original requirements."
+    ],
+    "exclude": [
+      "Main writes, paid services, publication, customer data in public Git and unauthorized live actions."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "design/FIRST_CLIENT_COMPLETION_MASTER_PLAN.md",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    },
+    {
+      "path": "config/first-client-completion.json",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    },
+    {
+      "path": "docs/dashboard-local-boundary.md",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    },
+    {
+      "path": "docs/control-panel-privacy.md",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    },
+    {
+      "path": "lib/dashboard-local-access.mjs",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    },
+    {
+      "path": "lib/dashboard-command-stream.mjs",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    }
+  ],
+  "outputs": [
+    ".backlog/evidence/QA-0517-candidate.json"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 120,
+    "attempts": 5,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Full UI navigation with action/empty/error/denied/expired/offline states, no false 'live', queue parity with source and correct evidence links; private access checks; capture screenshots only synthetic; no UI reports actual pilot.",
+      "check": {
+        "kind": "json_equals",
+        "path": ".backlog/evidence/QA-0517-candidate.json",
+        "pointer": "/package_id",
+        "value": "QA-0517"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Exact candidate handoff produced and reviewed; original acceptance and all required named test evidence remain normative.",
+      "check": {
+        "kind": "json_equals",
+        "path": ".backlog/evidence/QA-0517-candidate.json",
+        "pointer": "/status",
+        "value": "CANDIDATE_EVIDENCE_READY"
+      }
+    },
+    {
+      "id": "AC3",
+      "statement": "Versioned candidate handoff schema.",
+      "check": {
+        "kind": "json_equals",
+        "path": ".backlog/evidence/QA-0517-candidate.json",
+        "pointer": "/schema_version",
+        "value": 1
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798694013,
+      "actor": "codex-plan",
+      "action": "add",
+      "detail": "Task created"
+    }
+  ],
+  "provenance": null
+}

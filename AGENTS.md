@@ -2,6 +2,10 @@
 
 ## Backlog
 
+For first-client completion, follow the execution order in
+[`design/FIRST_CLIENT_COMPLETION_MASTER_PLAN.md`](design/FIRST_CLIENT_COMPLETION_MASTER_PLAN.md)
+and native group QA-0014. It does not replace original acceptance or verification.
+
 Use the protocol in `.backlog/README.md` for all product work. The operational
 source of truth is `.backlog/tasks/*.json`. Preserve original IDs and provenance.
 `PRODUCT_MASTER_BACKLOG.md`, the FIX checkpoint register, traceability index

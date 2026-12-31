@@ -1,5 +1,7 @@
 # PRODUCT MASTER BACKLOG
 
+> First-client execution order: [First Client Completion Master Plan](design/FIRST_CLIENT_COMPLETION_MASTER_PLAN.md) (QA-0014). This supersedes older schedules only; all original acceptance criteria, provenance and evidence requirements remain in force.
+
 
 > **Operational backlog** — The current task records are in [`.backlog/tasks/`](.backlog/tasks/).
 > Follow [the backlog protocol](.backlog/README.md) and [agent instructions](AGENTS.md).

@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0014",
+  "project": "QA",
+  "parent_id": "QA-0000",
+  "level": 1,
+  "title": "First-client completion master plan",
+  "outcome": "Complete the controlling first-client engineering, pilot and broader release execution plan with authentic evidence.",
+  "status": "open",
+  "revision": 1,
+  "priority": 1,
+  "required": true,
+  "required_capability": 3,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Coordinate QA-0501–0524 under design/FIRST_CLIENT_COMPLETION_MASTER_PLAN.md. Preserve original release gates; readiness and pilot are distinct.",
+    "Do not change original acceptance criteria, risk, provenance or trusted verification. No main writes, paid usage, customer data, publication or live customer actions without explicit external authorization.",
+    "Follow native claim/lease/submit cycle; keep one writer. Read each routed original task and pinned input; reuse existing code and exact named tests. Candidate evidence is not certification."
+  ],
+  "scope": {
+    "include": [
+      "Complete the controlling first-client engineering, pilot and broader release execution plan with authentic evidence."
+    ],
+    "exclude": [
+      "Main writes, paid services, publication, customer data in public Git and unauthorized live actions."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "design/FIRST_CLIENT_COMPLETION_MASTER_PLAN.md",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    },
+    {
+      "path": "config/first-client-completion.json",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    },
+    {
+      "path": ".backlog/README.md",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    }
+  ],
+  "outputs": [],
+  "permissions": [
+    "read"
+  ],
+  "limits": {
+    "minutes": 120,
+    "attempts": 5,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "All required packages have current independently/human verified completion; all original roadmap requirements remain intact.",
+      "check": {
+        "kind": "children_done"
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798694002,
+      "actor": "codex-plan",
+      "action": "add",
+      "detail": "Task created"
+    }
+  ],
+  "provenance": null
+}

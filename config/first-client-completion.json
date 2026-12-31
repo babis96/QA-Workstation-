@@ -1,0 +1,4123 @@
+{
+  "schema_version": 1,
+  "baseline": "50355ba15c0a59529e06818193b29df539ecc75c",
+  "product_baseline": "6f1bf0a979efe1ba68167740ee628a69996e20b4",
+  "plan_group": "QA-0014",
+  "policy": "Execution routing only; no changed legacy criteria, status or certification.",
+  "source_counts": {
+    "existing_tasks": 432,
+    "requirements": 200,
+    "checkpoints": 92,
+    "checkpoint_register": {
+      "VERIFIED": 65,
+      "PARTIAL": 20,
+      "BLOCKED": 7
+    }
+  },
+  "packages": [
+    {
+      "id": "QA-0501",
+      "title": "Baseline and execution control",
+      "stage": "foundation",
+      "inputs": [
+        "AGENTS.md",
+        ".backlog/README.md",
+        "PRODUCT_MASTER_BACKLOG.md",
+        "PRODUCT_CHECKPOINTS.md"
+      ],
+      "implementation": "Reconcile all active feature refs, ancestry, CI job conclusions, source snapshots, task states and changed files; choose one integration branch from the V4 baseline. Keep a single writer, pin each increment and record merge/reuse decisions; inspect divergent Aster/operator/pilot branches before porting only non-overlapping work.",
+      "acceptance": "Every existing requirement/task retains ID, acceptance and provenance; branch comparison and test commands recorded per feature; no main writes, no V4 drift; baseline lint and protocol regression pass.",
+      "verification_commands": "python3 .backlog/backlog.py --root . lint; python3 -m unittest discover -s tests/python -p test_backlog_protocol.py -v",
+      "candidate_output": ".backlog/evidence/QA-0501-candidate.json",
+      "engineering_autonomous": true,
+      "verification": "self",
+      "depends_on": [],
+      "execution_predecessors": []
+    },
+    {
+      "id": "QA-0502",
+      "title": "Reproducible private runtime and recovery",
+      "stage": "foundation",
+      "inputs": [
+        "docs/wsl-runtime-observations.md",
+        "docs/qbe-recovery-drill.md",
+        "scripts/qa-wsl-evidence.mjs"
+      ],
+      "implementation": "Pin Node 24, npm lockfile, Playwright/browser deps, fonts and Poppler; build portable installer/preflight with checksum and offline reuse; use isolated owned runner, private path permissions, atomic SQLite migration/backup and restore; exercise clean shell twice and SIGKILL/restart. Supply WSL observation command but do not require personal WSL for local engineering if clean equivalent exists.",
+      "acceptance": "Repeat clean installation and launches of Chromium Firefox WebKit; verified lock and backup equality, no cross-tenant recovery; report host-specific WSL or Windows gaps separately; do not claim remote WSL observation as authenticated.",
+      "verification_commands": "npm ci; npx playwright --version; node scripts/qa-wsl-evidence.mjs (read documented flags first); use existing recovery and Windows private-storage workflow",
+      "candidate_output": ".backlog/evidence/QA-0502-candidate.json",
+      "engineering_autonomous": true,
+      "verification": "independent",
+      "depends_on": [
+        "QA-0501"
+      ],
+      "execution_predecessors": [
+        "QA-0501"
+      ]
+    },
+    {
+      "id": "QA-0503",
+      "title": "Exhaustive traceability and mandatory gates",
+      "stage": "foundation",
+      "inputs": [
+        "config/product-traceability.json",
+        "config/product-executed-test-evidence.json",
+        "config/product-mandatory-gates.json",
+        "lib/product_traceability.py",
+        "scripts/verify-product-gates.mjs"
+      ],
+      "implementation": "For every 200 source IDs and 121 cases record exact original acceptance, call site, named positive/negative test, environment, mandatory flag and evidence hash or explicit genuine blocker; cover all 92 checkpoint links and 53 packages; reject duplicate/fabricated/skip/todo/missing/stale results. Add mutation tests for false PASS and branch evidence binding.",
+      "acceptance": "200/200 disposition records and 121/121 case dispositions; 92/92 checkpoint crosswalk, no unmapped row; each implemented local criterion has executed named test; every mandatory test executed exactly, no skipped/todo; unresolved criteria never PASS.",
+      "verification_commands": "python3 -m unittest discover -s tests/python -p test_product_traceability.py -v; node scripts/verify-product-gates.mjs (documented inputs)",
+      "candidate_output": ".backlog/evidence/QA-0503-candidate.json",
+      "engineering_autonomous": true,
+      "verification": "independent",
+      "depends_on": [
+        "QA-0501"
+      ],
+      "execution_predecessors": [
+        "QA-0502"
+      ]
+    },
+    {
+      "id": "QA-0504",
+      "title": "Independent verification and minimal operator handoff",
+      "stage": "foundation",
+      "inputs": [
+        ".backlog/verification-handoff.json",
+        "scripts/qa-verification-handoff.py",
+        "docs/independent-ci.md"
+      ],
+      "implementation": "Finish 14 phase/FIX review manifests; bind current spec and checks, inspect every original source contract and reuse evidence. Automate candidate bundles, trusted key enrollment instructions, review queue, single confirmation per exact batch when authorized, revocation and stale receipt rejection. No agent can self-issue trust or bypass independent reviewer.",
+      "acceptance": "Unsigned, wrong-role, stale-revision, changed-artifact and replay receipts rejected; no promotion without trusted policy and authorized signer; independently observed CI only certifies its scoped engineering claims; a one-command handoff produces a human-readable checklist and no secret in Git.",
+      "verification_commands": "python3 -m unittest discover -s tests/python -p test_backlog_protocol.py -v; python3 scripts/qa-verification-handoff.py --help",
+      "candidate_output": ".backlog/evidence/QA-0504-candidate.json",
+      "engineering_autonomous": true,
+      "verification": "independent",
+      "depends_on": [
+        "QA-0501"
+      ],
+      "execution_predecessors": [
+        "QA-0503"
+      ]
+    },
+    {
+      "id": "QA-0505",
+      "title": "Privacy, tenant isolation and export audit",
+      "stage": "engineering",
+      "inputs": [
+        "lib/private-export-transaction.mjs",
+        "lib/private-client-reports.mjs",
+        "lib/private-visual-evidence.mjs",
+        "lib/signed-private-artifact.mjs",
+        "lib/evidence-receipt.cjs",
+        "docs/local-output-privacy.md"
+      ],
+      "implementation": "Inventory all active legacy and current exporters including all 60 routes; exercise unique canary secrets in nested JSON, headers, cookies, URL, screenshots, traces, logs, clipboard, temp files, archives and PDF metadata/content. Enforce private root and scoped byte digests, reject symlinks/reparse, cross-tenant and stale source. Quarantine unsupported output, no public CI customer artifacts.",
+      "acceptance": "Every active route has positive and negative test or explicit deny; no canary in exported public bytes, no unauthorized path access, altered or swapped evidence rejected, failed atomic commit cleans up; unsupported OS remains denied.",
+      "verification_commands": "node --test tests/*private*.test.mjs (select real suite list); existing mandatory product suites and Windows private-storage proof",
+      "candidate_output": ".backlog/evidence/QA-0505-candidate.json",
+      "engineering_autonomous": true,
+      "verification": "independent",
+      "depends_on": [
+        "QA-0501"
+      ],
+      "execution_predecessors": [
+        "QA-0504"
+      ]
+    },
+    {
+      "id": "QA-0506",
+      "title": "Authorization and network safety",
+      "stage": "engineering",
+      "inputs": [
+        "lib/onboarding/permission-guard.mjs",
+        "lib/qbe-authorized-staging.cjs",
+        "lib/qbe-execution-gateway.mjs",
+        "docs/authorized-staging-readonly.md"
+      ],
+      "implementation": "Compile signed scope per tenant/order/host/path/method/action/budget/expiry. Deny writes by default, redirects and DNS rebind/SSRF, unapproved third parties and unsafe API actions; central cancellation with per-process fencing, stop on auth/rate limits. Production remains disabled unless separately authorized; staging mutations require explicit permission and cleanup.",
+      "acceptance": "Expired, revoked, wrong tenant/host/method, redirects, direct CLI, budget limit, 401/403/429 and concurrent kill-switch all fail closed; no customer target contacted by tests; stateful staging cannot run without valid grant.",
+      "verification_commands": "node --test tests/*scope*.test.mjs tests/*authorized*.test.mjs (resolve existing filenames); required gate and fault-injection suites",
+      "candidate_output": ".backlog/evidence/QA-0506-candidate.json",
+      "engineering_autonomous": true,
+      "verification": "independent",
+      "depends_on": [
+        "QA-0501"
+      ],
+      "execution_predecessors": [
+        "QA-0505"
+      ]
+    },
+    {
+      "id": "QA-0507",
+      "title": "Client offer and commercial workflow engineering",
+      "stage": "engineering",
+      "inputs": [
+        "design/QA_COMMERCIAL_READINESS_TB021_028.md",
+        "config/legacy-source-snapshots/launch.md",
+        "docs/CLIENT_ONBOARDING.md"
+      ],
+      "implementation": "Build scoped quote, intake, explicit exclusions, versioned pricing/terms/refund/cancellation, invoice metadata and manual payment verification state machine; synthetic webhook replay idempotency; prepare draft landing/profile/portfolio and owner approval packet. Proposed pilot only: one checkout journey, staging, desktop Chromium plus mobile viewport if contracted, one retest; no live payment or order.",
+      "acceptance": "Positive and negative paths for price/currency mismatch, no payment, duplicate and refund; quote rejects excessive URLs/SKUs and unauthorized scope; customer-facing drafts never published automatically; external approval remains separate.",
+      "verification_commands": "node --test tests/qbe-intake-server.test.mjs tests/qbe-intake-draft.test.mjs; node scripts/check-launch-onboarding.mjs",
+      "candidate_output": ".backlog/evidence/QA-0507-candidate.json",
+      "engineering_autonomous": true,
+      "verification": "independent",
+      "depends_on": [
+        "QA-0501"
+      ],
+      "execution_predecessors": [
+        "QA-0506"
+      ]
+    },
+    {
+      "id": "QA-0508",
+      "title": "Identity, domain control and consent",
+      "stage": "engineering",
+      "inputs": [
+        "docs/domain-control-verification.md",
+        "docs/intake-history-verification.md",
+        "lib/qbe-onboarding.cjs"
+      ],
+      "implementation": "Reuse signed DNS TXT challenge/representative identity; verify actual source, nonce, TTL, revocation, scope revision and independent enrollment; private secret references and onboarding consent history; build self-service customer instructions and fail-closed verification.",
+      "acceptance": "Loopback positive/negative DNS tests and expiry/forgery/replay failure; real merchant control and representative evidence remains absent until actual customer; no authorityVerified boolean shortcut.",
+      "verification_commands": "node --test tests/*domain*.test.mjs tests/*intake*.test.mjs (resolve existing files)",
+      "candidate_output": ".backlog/evidence/QA-0508-candidate.json",
+      "engineering_autonomous": true,
+      "verification": "independent",
+      "depends_on": [
+        "QA-0501"
+      ],
+      "execution_predecessors": [
+        "QA-0507"
+      ]
+    },
+    {
+      "id": "QA-0509",
+      "title": "Onboarding and supported adapter discovery",
+      "stage": "engineering",
+      "inputs": [
+        "lib/onboarding/models.mjs",
+        "lib/onboarding/pricing-rules.mjs",
+        "lib/competitive-onboarding.mjs",
+        "docs/woocommerce-readonly-adapter.md",
+        "scripts/preflight.mjs"
+      ],
+      "implementation": "Discover store platform, locale, navigation, product identity, candidate locators and business rules from authorized observations; no guessing selectors/prices. Confirmation revisions and exception desk; reuse WooCommerce and Shopify proof paths; unsupported platform denied. Compile atomic scoped activation.",
+      "acceptance": "Fixture variants (including ambiguous and unsupported) resolve, reject, or send human question deterministically; confirmed rules required, multiple activation attempts produce one assignment; platform qualification is only for tested environments.",
+      "verification_commands": "node scripts/check-launch-onboarding.mjs; node --test scripts/check-competitive-onboarding*.test.mjs",
+      "candidate_output": ".backlog/evidence/QA-0509-candidate.json",
+      "engineering_autonomous": true,
+      "verification": "independent",
+      "depends_on": [
+        "QA-0501"
+      ],
+      "execution_predecessors": [
+        "QA-0508"
+      ]
+    },
+    {
+      "id": "QA-0510",
+      "title": "Checkout execution and coverage engine",
+      "stage": "engineering",
+      "inputs": [
+        "lib/aster-arena.mjs",
+        "scripts/aster-native-suites.mjs",
+        "docs/ecja-code-reuse.md",
+        "docs/ecja-local-mutation-boundaries.md"
+      ],
+      "implementation": "Use 121-case catalog, plan exact compulsory scope, register real runner adapters and case-specific assertions; risk-based profile, no purchase or real payment; product → cart → quantity → checkout boundary, read-only API where approved, cross-browser attribution, cleanup and retry. Local fixtures now; private merchant run only when external consent exists.",
+      "acceptance": "121/121 case dispositions; every selected mandatory case has executed assertion or explicit BLOCKED; three-browser supported matrix verified for lab; required route/quantity cases demonstrate actual state changes and cleanup in owned fixture; private staging check still gated.",
+      "verification_commands": "node --test tests/ecja*.test.mjs; existing Playwright local fixture workflow",
+      "candidate_output": ".backlog/evidence/QA-0510-candidate.json",
+      "engineering_autonomous": true,
+      "verification": "independent",
+      "depends_on": [
+        "QA-0501"
+      ],
+      "execution_predecessors": [
+        "QA-0509"
+      ]
+    },
+    {
+      "id": "QA-0511",
+      "title": "Financial oracles and checkout rule coverage",
+      "stage": "engineering",
+      "inputs": [
+        "docs/ecja-financial-lab.md",
+        "lib/onboarding/pricing-rules.mjs"
+      ],
+      "implementation": "Test integer-cent calculation, tax rounding, shipping boundaries 49.99/50.00/50.01, coupon interaction, quantity/SKU, currencies and UI/API discrepancy. Require signed merchant rules and compare actual UI with approved API where available; no rule inference as authority.",
+      "acceptance": "Positive/negative matrix for each financial case and denied missing authority; exact cents with reproducible data; no real charge; missing API or merchant rule is explicitly unverified, not guessed PASS.",
+      "verification_commands": "node --test tests/*financial*.test.mjs tests/*pricing*.test.mjs (resolve filenames); mandatory gates",
+      "candidate_output": ".backlog/evidence/QA-0511-candidate.json",
+      "engineering_autonomous": true,
+      "verification": "independent",
+      "depends_on": [
+        "QA-0501"
+      ],
+      "execution_predecessors": [
+        "QA-0510"
+      ]
+    },
+    {
+      "id": "QA-0512",
+      "title": "Canonical evidence and provenance",
+      "stage": "engineering",
+      "inputs": [
+        "lib/qbe-evidence-provenance.cjs",
+        "lib/evidence-receipt.cjs",
+        "lib/scoped-evidence.mjs",
+        "lib/ecja-review-evidence.mjs"
+      ],
+      "implementation": "Canonical case/finding ledger with planned/executed/blocked/failed/skipped counts; evidence bound to tenant/order/run/scope/rule/case/browser/time/source commit/store build and digest. Normalize legacy results with strict schema; dedup and reproduction; track accessibility/performance scope and limitations.",
+      "acceptance": "Reject tampered bytes, stale/reused or mismatched run, unapproved images, numerical count inconsistencies and false attribution; deterministic IDs and cross-browser distinct outcomes; all evidence output routes inventoried.",
+      "verification_commands": "node --test tests/*evidence*.test.mjs (resolve relevant existing suites); product mandatory gate",
+      "candidate_output": ".backlog/evidence/QA-0512-candidate.json",
+      "engineering_autonomous": true,
+      "verification": "independent",
+      "depends_on": [
+        "QA-0501"
+      ],
+      "execution_predecessors": [
+        "QA-0511"
+      ]
+    },
+    {
+      "id": "QA-0513",
+      "title": "Finding triage, review and remediation workflow",
+      "stage": "engineering",
+      "inputs": [
+        "lib/qbe-review-evidence-trust.mjs",
+        "lib/competitive-onboarding-review.mjs",
+        "docs/QBE_DELIVERY_REVIEW.md"
+      ],
+      "implementation": "Build operator review desk with reproduction, severity, confidence, impact and fix guidance only where supported; distinct authenticated approver, review rejection and change-triggered invalidation; bind report/evidence digest and role. AI drafts recommendations, never impersonates approval.",
+      "acceptance": "Unassessed, missing evidence, low-confidence, wrong role, changed content and rejected findings prevent corresponding claims/release. Candidate review UX tested with distinct synthetic identities; no real human approval claimed.",
+      "verification_commands": "node --test tests/*review*.test.mjs; dashboard browser regression",
+      "candidate_output": ".backlog/evidence/QA-0513-candidate.json",
+      "engineering_autonomous": true,
+      "verification": "independent",
+      "depends_on": [
+        "QA-0501"
+      ],
+      "execution_predecessors": [
+        "QA-0512"
+      ]
+    },
+    {
+      "id": "QA-0514",
+      "title": "Locked V4 bilingual premium report",
+      "stage": "engineering",
+      "inputs": [
+        "docs/report-template-v4-lock.md",
+        "dashboard/premium-design-lock.json",
+        "dashboard/premium-report.mjs",
+        "dashboard/premium-report.css"
+      ],
+      "implementation": "Preserve owner-supplied V4 exact visual lock and pinned reference SHA; only dynamic data changes and verified defect fixes within lock, no silent restyle/rebaseline. Check EN/EL pagination, text extraction, exact counts, images, font, visual and PDF physical checks. No report-layout changes without explicit owner request.",
+      "acceptance": "Existing lock and physical tests pass; synthetic golden proof compares visually to 9 report pages (3 specification pages excluded); no clipped text, blank pages, leaked strings, fabricated screenshot or placeholder; actual reports contain only evidence.",
+      "verification_commands": "node --test tests/premium-design-lock.test.mjs tests/premium-editorial-layout.test.mjs tests/client-report-premium-render.test.mjs tests/premium-financial-report.test.mjs tests/premium-v4-physical.test.mjs",
+      "candidate_output": ".backlog/evidence/QA-0514-candidate.json",
+      "engineering_autonomous": true,
+      "verification": "independent",
+      "depends_on": [
+        "QA-0501"
+      ],
+      "execution_predecessors": [
+        "QA-0513"
+      ]
+    },
+    {
+      "id": "QA-0515",
+      "title": "Private delivery, acknowledgement and deletion",
+      "stage": "engineering",
+      "inputs": [
+        "lib/private-client-reports.mjs",
+        "scripts/build-client-handoff.mjs",
+        "docs/private-client-reports.md",
+        "docs/QBE_DELIVERY_REVIEW.md"
+      ],
+      "implementation": "Prepare safe delivery path with authenticated recipient, exact approved bytes, SHA-256 receipt, expiry, revocation, download/access audit and deletion; private encrypted workspace, no public links; fault injection and idempotent retry, simulate recipient in lab, real receipt only later.",
+      "acceptance": "Wrong recipient, expired/revoked link, digest change and retry denied or idempotent; deletion and retention test with synthetic data; actual receipt requires actual recipient; no paid messaging or external publication.",
+      "verification_commands": "node --test tests/*delivery*.test.mjs tests/*private*.test.mjs (resolve existing files)",
+      "candidate_output": ".backlog/evidence/QA-0515-candidate.json",
+      "engineering_autonomous": true,
+      "verification": "independent",
+      "depends_on": [
+        "QA-0501"
+      ],
+      "execution_predecessors": [
+        "QA-0514"
+      ]
+    },
+    {
+      "id": "QA-0516",
+      "title": "Retest and regression comparison",
+      "stage": "engineering",
+      "inputs": [
+        "lib/qbe-retest-jobs.cjs",
+        "lib/dashboard-retest-proof.mjs",
+        "lib/competitive-retest.mjs",
+        "design/VERIFIED_RETESTS.md"
+      ],
+      "implementation": "Compare original and fixed builds by finding/approved rule/browser/case, classify fixed/still failing/regressed/not comparable, new findings separate; multiple findings, cancel/restart after claim and no duplicate retest; record evidence of repair not a guessed status.",
+      "acceptance": "Reject same/unknown build, swapped artifacts and unsupported comparison; multi-finding retries idempotent; each fixed claim backed by executed matching evidence; real customer retest only after approved change.",
+      "verification_commands": "node scripts/check-retests.mjs; node --test tests/*retest*.test.mjs",
+      "candidate_output": ".backlog/evidence/QA-0516-candidate.json",
+      "engineering_autonomous": true,
+      "verification": "independent",
+      "depends_on": [
+        "QA-0501"
+      ],
+      "execution_predecessors": [
+        "QA-0515"
+      ]
+    },
+    {
+      "id": "QA-0517",
+      "title": "Operator dashboard and live project integration",
+      "stage": "engineering",
+      "inputs": [
+        "docs/dashboard-local-boundary.md",
+        "docs/control-panel-privacy.md",
+        "lib/dashboard-local-access.mjs",
+        "lib/dashboard-command-stream.mjs"
+      ],
+      "implementation": "Reconcile private preview, real local coordinator, dashboard queue and Project Control. Implement read-only signed freshness/heartbeat and request/approval flow with stable IDs, no secrets/logs in UI. Show blocked/awaiting/done independently and stale/offline states; all links workflows keyboard/mobile accessible. Measure machine time vs active operator time, not invented.",
+      "acceptance": "Full UI navigation with action/empty/error/denied/expired/offline states, no false 'live', queue parity with source and correct evidence links; private access checks; capture screenshots only synthetic; no UI reports actual pilot.",
+      "verification_commands": "node --test scripts/check-competitive-dashboard.test.mjs scripts/check-competitive-dashboard-browser.test.mjs; existing dashboard regression workflow",
+      "candidate_output": ".backlog/evidence/QA-0517-candidate.json",
+      "engineering_autonomous": true,
+      "verification": "independent",
+      "depends_on": [
+        "QA-0501"
+      ],
+      "execution_predecessors": [
+        "QA-0516"
+      ]
+    },
+    {
+      "id": "QA-0518",
+      "title": "Aster and independent synthetic dress rehearsal",
+      "stage": "engineering",
+      "inputs": [
+        "docs/aster-benchmark-evidence.json",
+        "lib/aster-arena.mjs",
+        "scripts/aster-arena-run.mjs",
+        "scripts/aster-visual-run.mjs"
+      ],
+      "implementation": "Compare Aster branch; use original owned lab only, known fault oracle separate from runner, repair two blocked search paths or label unsupported; run clean/faulty/patched journeys, visual and HTTP checks, complete 20 synthetic orders through intake/runner/review/private report/delivery/retest. Add crash, duplicate, privacy and cancellation fault cases. Document scope and benchmark precision/recall, no invented performance.",
+      "acceptance": "20/20 synthetic orders satisfy authorized workflow and cleanup; expected fixture faults detected and no unexpected false finding, each blocked browser/visual/TLS explicit; no mandatory skip within contracted pilot scope; distinct fixture evidence, not live certification.",
+      "verification_commands": "node scripts/aster-arena-run.mjs --help; node scripts/aster-visual-run.mjs --help; run pinned mandatory workflow and synthetic order suite",
+      "candidate_output": ".backlog/evidence/QA-0518-candidate.json",
+      "engineering_autonomous": true,
+      "verification": "independent",
+      "depends_on": [
+        "QA-0501"
+      ],
+      "execution_predecessors": [
+        "QA-0517"
+      ]
+    },
+    {
+      "id": "QA-0519",
+      "title": "First-client operator runbook and acceptance preflight",
+      "stage": "engineering",
+      "inputs": [
+        "design/QA_ENGAGEMENT_RUNBOOK.md",
+        "design/QA_PILOT_PROTOCOL.md",
+        "docs/RELEASE_GATES.md",
+        "scripts/verify-release-readiness.mjs"
+      ],
+      "implementation": "Create one recoverable first-client launcher for clean runtime: request → scoped quote → consent → preflight → guarded run → review → locked report → private delivery → retest; pause on any external gate. Provide operator checklist, SLA start only after complete authorization, capacity one pilot, incident rollback and stop; preparation decision distinct from release.",
+      "acceptance": "Dry-run succeeds on clean runner with all mandatory engineering evidence; negative drills for missing approval/privacy/runtime/policy; machine-readable PREPARED/NO_GO and READY_TO_ACCEPT decision with reason, never actual PILOT_PASS; no change to legacy release gate.",
+      "verification_commands": "node scripts/verify-release-readiness.mjs (document flags); node scripts/check-pilot-run.mjs; node scripts/check-pilot.mjs",
+      "candidate_output": ".backlog/evidence/QA-0519-candidate.json",
+      "engineering_autonomous": true,
+      "verification": "independent",
+      "depends_on": [
+        "QA-0501"
+      ],
+      "execution_predecessors": [
+        "QA-0518"
+      ]
+    },
+    {
+      "id": "QA-0520",
+      "title": "Ready-to-accept external gate and trusted approval",
+      "stage": "external",
+      "inputs": [
+        "design/QA_PILOT_PROTOCOL.md",
+        "design/QBE_RELEASE_READINESS_AUDIT.md",
+        "docs/RELEASE_GATES.md"
+      ],
+      "implementation": "Prepare an owner/adviser checklist for lawful terms, payment/tax/invoicing, business contact, data handling/retention, publication permission, supported private runtime and enrolled independent/human verifier. Only authorized parties confirm; record references and exact scope, not personal data in Git. Do not require a paid customer to declare ready to accept applications.",
+      "acceptance": "Signed independent/human verification of all mandatory engineering evidence and owner-approved commercial prerequisites; no open safety-critical issue. Until then READY_TO_ACCEPT=NO_GO. No publication or charges without explicit approval.",
+      "verification_commands": "Review candidate artifact and trusted policy via existing backlog tool; negative readiness tests",
+      "candidate_output": ".backlog/evidence/QA-0520-candidate.json",
+      "engineering_autonomous": false,
+      "verification": "human",
+      "depends_on": [
+        "QA-0501",
+        "QA-0502",
+        "QA-0503",
+        "QA-0504",
+        "QA-0505",
+        "QA-0506",
+        "QA-0507",
+        "QA-0508",
+        "QA-0509",
+        "QA-0510",
+        "QA-0511",
+        "QA-0512",
+        "QA-0513",
+        "QA-0514",
+        "QA-0515",
+        "QA-0516",
+        "QA-0517",
+        "QA-0518",
+        "QA-0519"
+      ],
+      "execution_predecessors": [
+        "QA-0519"
+      ]
+    },
+    {
+      "id": "QA-0521",
+      "title": "First real customer: authorized pilot and delivery",
+      "stage": "external",
+      "inputs": [
+        "design/QA_PILOT_PROTOCOL.md",
+        "scripts/pilot-metrics.mjs"
+      ],
+      "implementation": "After genuine inbound customer: receive written authority, private staging and approved scope, synthetic account, permitted actions and named recipient; collect actual quote/payment if legally approved, first run and private report, actual developer reproduction and clean retest, owner coverage understanding. Stop if missing consent; no forced defect claim.",
+      "acceptance": "TB-015 exact six criteria with real customer evidence, actual recipient receipt, real delivery/time logs; no false PASS if store is clean or no developer reproduction; report delivered on agreed terms, blocked criterion remains blocked.",
+      "verification_commands": "node scripts/pilot-metrics.mjs PRIVATE_PILOT_JSON --strict; node scripts/check-pilot.mjs",
+      "candidate_output": ".backlog/evidence/QA-0521-candidate.json",
+      "engineering_autonomous": false,
+      "verification": "human",
+      "depends_on": [
+        "QA-0520"
+      ],
+      "execution_predecessors": [
+        "QA-0520"
+      ]
+    },
+    {
+      "id": "QA-0522",
+      "title": "Full commercial validation and measurable economics",
+      "stage": "post-pilot",
+      "inputs": [
+        "design/QA_PILOT_PROTOCOL.md",
+        "docs/operator-time.md"
+      ],
+      "implementation": "Collect 10 genuinely paid orders before median active operator time claim; measure acquisition, conversion, delivery, refunds, retention, cost and incident rates; separate machine time. Reconcile original release and N/Q gates; no fabricated pilot or economic metric.",
+      "acceptance": "Ten actual paid orders or greater if original criteria require, median operator time target tested with records, owners approve final release; otherwise remain NO_GO for broad commercial rollout.",
+      "verification_commands": "Existing pilot metrics and strict release gate",
+      "candidate_output": ".backlog/evidence/QA-0522-candidate.json",
+      "engineering_autonomous": false,
+      "verification": "human",
+      "depends_on": [
+        "QA-0521"
+      ],
+      "execution_predecessors": [
+        "QA-0521"
+      ]
+    },
+    {
+      "id": "QA-0523",
+      "title": "Archive discovery and permission-based growth",
+      "stage": "post-pilot",
+      "inputs": [
+        "design/QA_BUSINESS_ENGINE_MASTER_DESIGN.md"
+      ],
+      "implementation": "Complete original phase F archive/dedup/technology classifier and opt-in inbound/referral workflows; source terms, dated jurisdiction policies, consent/suppression, no scraped personal email, unsolicited bulk or tracking pixels; prepare draft only, no unsolicited sending. Distinguish archive from live authorized reads.",
+      "acceptance": "Source and privacy review, 1000-domain offline benchmark with 100 independently labelled samples where original source requires; eligibility default deny, suppression/revocation propagated, no automatic sending; external legal review separate.",
+      "verification_commands": "Original phase F named checks and archive proof workflow",
+      "candidate_output": ".backlog/evidence/QA-0523-candidate.json",
+      "engineering_autonomous": false,
+      "verification": "independent",
+      "depends_on": [
+        "QA-0501"
+      ],
+      "execution_predecessors": [
+        "QA-0522"
+      ]
+    },
+    {
+      "id": "QA-0524",
+      "title": "Recurring operation, healing and adapter expansion",
+      "stage": "post-pilot",
+      "inputs": [
+        "docs/selector-healing.md",
+        "docs/recurring-exception-improvements.md",
+        "docs/fixture-recurring-consent.md"
+      ],
+      "implementation": "Complete recurring consent/expiry, approved scheduling, payment pause, alerts, comparisons, safe candidate healing and independent promotion, extension SDK. No expanded target or action without approval; agent suggestions stay drafts.",
+      "acceptance": "Recurring scope revoked/expired or missing payment denies execution; mutation and replay tests, independent candidate promotion; no new supported platform without qualification; original phase F acceptance preserved.",
+      "verification_commands": "Original phase F and existing recurring/healing tests",
+      "candidate_output": ".backlog/evidence/QA-0524-candidate.json",
+      "engineering_autonomous": false,
+      "verification": "independent",
+      "depends_on": [
+        "QA-0501"
+      ],
+      "execution_predecessors": [
+        "QA-0522"
+      ]
+    }
+  ],
+  "mapping": [
+    {
+      "id": "APQA-001",
+      "package": "QA-0506",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "APQA-002",
+      "package": "QA-0508",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "APQA-003",
+      "package": "QA-0506",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "APQA-004",
+      "package": "QA-0507",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "APQA-005",
+      "package": "QA-0506",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "APQA-006",
+      "package": "QA-0506",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "APQA-007",
+      "package": "QA-0505",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "APQA-008",
+      "package": "QA-0506",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "APQA-009",
+      "package": "QA-0506",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "APQA-010",
+      "package": "QA-0506",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "APQA-011",
+      "package": "QA-0506",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "APQA-012",
+      "package": "QA-0506",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "APQA-013",
+      "package": "QA-0506",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "APQA-014",
+      "package": "QA-0506",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "APQA-015",
+      "package": "QA-0505",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "APQA-016",
+      "package": "QA-0509",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "APQA-017",
+      "package": "QA-0509",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "APQA-018",
+      "package": "QA-0506",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "APQA-019",
+      "package": "QA-0503",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "APQA-020",
+      "package": "QA-0512",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "APQA-021",
+      "package": "QA-0504",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "APQA-022",
+      "package": "QA-0518",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "APQA-023",
+      "package": "QA-0521",
+      "namespace": "requirement",
+      "source_revision": 2,
+      "source_status": "blocked",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "APQA-024",
+      "package": "QA-0520",
+      "namespace": "requirement",
+      "source_revision": 2,
+      "source_status": "blocked",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "APQA-025",
+      "package": "QA-0519",
+      "namespace": "requirement",
+      "source_revision": 2,
+      "source_status": "blocked",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "ECJA-001",
+      "package": "QA-0507",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "ECJA-002",
+      "package": "QA-0509",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "ECJA-003",
+      "package": "QA-0507",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "ECJA-004",
+      "package": "QA-0508",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "ECJA-005",
+      "package": "QA-0507",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "ECJA-006",
+      "package": "QA-0507",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "ECJA-007",
+      "package": "QA-0509",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "ECJA-008",
+      "package": "QA-0509",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "ECJA-009",
+      "package": "QA-0510",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "ECJA-010",
+      "package": "QA-0510",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "ECJA-011",
+      "package": "QA-0511",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "ECJA-012",
+      "package": "QA-0510",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "ECJA-013",
+      "package": "QA-0512",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "ECJA-014",
+      "package": "QA-0513",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "ECJA-015",
+      "package": "QA-0514",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "ECJA-016",
+      "package": "QA-0515",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "ECJA-017",
+      "package": "QA-0516",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "ECJA-018",
+      "package": "QA-0517",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "ECJA-019",
+      "package": "QA-0521",
+      "namespace": "requirement",
+      "source_revision": 2,
+      "source_status": "blocked",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "ECJA-020",
+      "package": "QA-0522",
+      "namespace": "requirement",
+      "source_revision": 2,
+      "source_status": "blocked",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "ECJA-021",
+      "package": "QA-0519",
+      "namespace": "requirement",
+      "source_revision": 2,
+      "source_status": "blocked",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-001-01",
+      "package": "QA-0501",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-001-02",
+      "package": "QA-0503",
+      "namespace": "checkpoint",
+      "source_revision": 1,
+      "source_status": "open",
+      "checkpoint_register_status": "PARTIAL",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-001-03",
+      "package": "QA-0501",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-001-04",
+      "package": "QA-0501",
+      "namespace": "checkpoint",
+      "source_revision": 9,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-001-05",
+      "package": "QA-0501",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-002-01",
+      "package": "QA-0502",
+      "namespace": "checkpoint",
+      "source_revision": 1,
+      "source_status": "open",
+      "checkpoint_register_status": "PARTIAL",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-002-02",
+      "package": "QA-0502",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "PARTIAL",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-002-03",
+      "package": "QA-0502",
+      "namespace": "checkpoint",
+      "source_revision": 1,
+      "source_status": "open",
+      "checkpoint_register_status": "PARTIAL",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-002-04",
+      "package": "QA-0505",
+      "namespace": "checkpoint",
+      "source_revision": 6,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-002-05",
+      "package": "QA-0505",
+      "namespace": "checkpoint",
+      "source_revision": 6,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "PARTIAL",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-002-06",
+      "package": "QA-0505",
+      "namespace": "checkpoint",
+      "source_revision": 6,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "PARTIAL",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-002-07",
+      "package": "QA-0505",
+      "namespace": "checkpoint",
+      "source_revision": 6,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "PARTIAL",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-002-08",
+      "package": "QA-0504",
+      "namespace": "checkpoint",
+      "source_revision": 6,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-002-09",
+      "package": "QA-0503",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-002-10",
+      "package": "QA-0502",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-003-01",
+      "package": "QA-0507",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-003-02",
+      "package": "QA-0507",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-003-03",
+      "package": "QA-0508",
+      "namespace": "checkpoint",
+      "source_revision": 1,
+      "source_status": "open",
+      "checkpoint_register_status": "PARTIAL",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-003-04",
+      "package": "QA-0508",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-003-05",
+      "package": "QA-0509",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-003-06",
+      "package": "QA-0509",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-003-07",
+      "package": "QA-0509",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-003-08",
+      "package": "QA-0509",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-003-09",
+      "package": "QA-0509",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-003-10",
+      "package": "QA-0509",
+      "namespace": "checkpoint",
+      "source_revision": 1,
+      "source_status": "open",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-003-11",
+      "package": "QA-0507",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-003-12",
+      "package": "QA-0507",
+      "namespace": "checkpoint",
+      "source_revision": 1,
+      "source_status": "blocked",
+      "checkpoint_register_status": "BLOCKED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-004-01",
+      "package": "QA-0510",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-004-02",
+      "package": "QA-0510",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-004-03",
+      "package": "QA-0510",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-004-04",
+      "package": "QA-0510",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-004-05",
+      "package": "QA-0510",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-004-06",
+      "package": "QA-0510",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-004-07",
+      "package": "QA-0510",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-005-01",
+      "package": "QA-0510",
+      "namespace": "checkpoint",
+      "source_revision": 1,
+      "source_status": "blocked",
+      "checkpoint_register_status": "BLOCKED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-005-02",
+      "package": "QA-0506",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-005-03",
+      "package": "QA-0506",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-005-04",
+      "package": "QA-0506",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-005-05",
+      "package": "QA-0511",
+      "namespace": "checkpoint",
+      "source_revision": 1,
+      "source_status": "open",
+      "checkpoint_register_status": "PARTIAL",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-005-06",
+      "package": "QA-0511",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-005-07",
+      "package": "QA-0510",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-005-08",
+      "package": "QA-0510",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-005-09",
+      "package": "QA-0506",
+      "namespace": "checkpoint",
+      "source_revision": 1,
+      "source_status": "blocked",
+      "checkpoint_register_status": "BLOCKED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-006-01",
+      "package": "QA-0512",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-006-02",
+      "package": "QA-0512",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-006-03",
+      "package": "QA-0512",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-006-04",
+      "package": "QA-0512",
+      "namespace": "checkpoint",
+      "source_revision": 1,
+      "source_status": "open",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-006-05",
+      "package": "QA-0514",
+      "namespace": "checkpoint",
+      "source_revision": 1,
+      "source_status": "open",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-006-06",
+      "package": "QA-0505",
+      "namespace": "checkpoint",
+      "source_revision": 1,
+      "source_status": "open",
+      "checkpoint_register_status": "PARTIAL",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-006-07",
+      "package": "QA-0514",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-006-08",
+      "package": "QA-0513",
+      "namespace": "checkpoint",
+      "source_revision": 2,
+      "source_status": "blocked",
+      "checkpoint_register_status": "BLOCKED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-006-09",
+      "package": "QA-0515",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-006-10",
+      "package": "QA-0515",
+      "namespace": "checkpoint",
+      "source_revision": 1,
+      "source_status": "blocked",
+      "checkpoint_register_status": "BLOCKED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-006-11",
+      "package": "QA-0516",
+      "namespace": "checkpoint",
+      "source_revision": 4,
+      "source_status": "open",
+      "checkpoint_register_status": "PARTIAL",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-007-01",
+      "package": "QA-0512",
+      "namespace": "checkpoint",
+      "source_revision": 1,
+      "source_status": "open",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-007-02",
+      "package": "QA-0505",
+      "namespace": "checkpoint",
+      "source_revision": 1,
+      "source_status": "open",
+      "checkpoint_register_status": "PARTIAL",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-007-03",
+      "package": "QA-0505",
+      "namespace": "checkpoint",
+      "source_revision": 1,
+      "source_status": "open",
+      "checkpoint_register_status": "PARTIAL",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-007-04",
+      "package": "QA-0505",
+      "namespace": "checkpoint",
+      "source_revision": 1,
+      "source_status": "open",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-007-05",
+      "package": "QA-0503",
+      "namespace": "checkpoint",
+      "source_revision": 1,
+      "source_status": "open",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-007-06",
+      "package": "QA-0503",
+      "namespace": "checkpoint",
+      "source_revision": 1,
+      "source_status": "open",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-007-07",
+      "package": "QA-0514",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-007-08",
+      "package": "QA-0509",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-007-09",
+      "package": "QA-0509",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-007-10",
+      "package": "QA-0510",
+      "namespace": "checkpoint",
+      "source_revision": 1,
+      "source_status": "open",
+      "checkpoint_register_status": "PARTIAL",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-007-11",
+      "package": "QA-0509",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-007-12",
+      "package": "QA-0510",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-007-13",
+      "package": "QA-0509",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-007-14",
+      "package": "QA-0510",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-007-15",
+      "package": "QA-0509",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-007-16",
+      "package": "QA-0510",
+      "namespace": "checkpoint",
+      "source_revision": 1,
+      "source_status": "open",
+      "checkpoint_register_status": "PARTIAL",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-007-17",
+      "package": "QA-0511",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-007-18",
+      "package": "QA-0511",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-007-19",
+      "package": "QA-0511",
+      "namespace": "checkpoint",
+      "source_revision": 1,
+      "source_status": "open",
+      "checkpoint_register_status": "PARTIAL",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-007-20",
+      "package": "QA-0511",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-007-21",
+      "package": "QA-0510",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-007-22",
+      "package": "QA-0510",
+      "namespace": "checkpoint",
+      "source_revision": 1,
+      "source_status": "open",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-007-23",
+      "package": "QA-0510",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-007-24",
+      "package": "QA-0518",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-007-25",
+      "package": "QA-0513",
+      "namespace": "checkpoint",
+      "source_revision": 1,
+      "source_status": "open",
+      "checkpoint_register_status": "PARTIAL",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-007-26",
+      "package": "QA-0507",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-007-27",
+      "package": "QA-0506",
+      "namespace": "checkpoint",
+      "source_revision": 1,
+      "source_status": "open",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-007-28",
+      "package": "QA-0510",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-007-29",
+      "package": "QA-0517",
+      "namespace": "checkpoint",
+      "source_revision": 6,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-007-30",
+      "package": "QA-0514",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-007-31",
+      "package": "QA-0512",
+      "namespace": "checkpoint",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-007-32",
+      "package": "QA-0513",
+      "namespace": "checkpoint",
+      "source_revision": 1,
+      "source_status": "open",
+      "checkpoint_register_status": "PARTIAL",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-007-33",
+      "package": "QA-0515",
+      "namespace": "checkpoint",
+      "source_revision": 1,
+      "source_status": "open",
+      "checkpoint_register_status": "PARTIAL",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-008-01",
+      "package": "QA-0517",
+      "namespace": "checkpoint",
+      "source_revision": 1,
+      "source_status": "open",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-008-02",
+      "package": "QA-0517",
+      "namespace": "checkpoint",
+      "source_revision": 6,
+      "source_status": "awaiting_verification",
+      "checkpoint_register_status": "VERIFIED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-008-03",
+      "package": "QA-0503",
+      "namespace": "checkpoint",
+      "source_revision": 1,
+      "source_status": "open",
+      "checkpoint_register_status": "PARTIAL",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-008-04",
+      "package": "QA-0521",
+      "namespace": "checkpoint",
+      "source_revision": 1,
+      "source_status": "blocked",
+      "checkpoint_register_status": "BLOCKED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "FIX-008-05",
+      "package": "QA-0520",
+      "namespace": "checkpoint",
+      "source_revision": 1,
+      "source_status": "blocked",
+      "checkpoint_register_status": "BLOCKED",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0000",
+      "package": "QA-0501",
+      "namespace": "existing_task",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0001",
+      "package": "QA-0501",
+      "namespace": "existing_task",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "baseline reconcile; preserve original owner and disposition"
+    },
+    {
+      "id": "QA-0002",
+      "package": "QA-0507",
+      "namespace": "existing_task",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0003",
+      "package": "QA-0501",
+      "namespace": "existing_task",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "baseline reconcile; preserve original owner and disposition"
+    },
+    {
+      "id": "QA-0004",
+      "package": "QA-0501",
+      "namespace": "existing_task",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "baseline reconcile; preserve original owner and disposition"
+    },
+    {
+      "id": "QA-0005",
+      "package": "QA-0519",
+      "namespace": "existing_task",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0006",
+      "package": "QA-0523",
+      "namespace": "existing_task",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0007",
+      "package": "QA-0501",
+      "namespace": "existing_task",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "baseline reconcile; preserve original owner and disposition"
+    },
+    {
+      "id": "QA-0008",
+      "package": "QA-0501",
+      "namespace": "existing_task",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "baseline reconcile; preserve original owner and disposition"
+    },
+    {
+      "id": "QA-0009",
+      "package": "QA-0501",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "baseline reconcile; preserve original owner and disposition"
+    },
+    {
+      "id": "QA-0010",
+      "package": "QA-0506",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0011",
+      "package": "QA-0518",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0012",
+      "package": "QA-0501",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "baseline reconcile; preserve original owner and disposition"
+    },
+    {
+      "id": "QA-0013",
+      "package": "QA-0514",
+      "namespace": "existing_task",
+      "source_revision": 9,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0101",
+      "package": "QA-0501",
+      "namespace": "existing_task",
+      "source_revision": 7,
+      "source_status": "done",
+      "routing_basis": "baseline reconcile; preserve original owner and disposition"
+    },
+    {
+      "id": "QA-0102",
+      "package": "QA-0501",
+      "namespace": "existing_task",
+      "source_revision": 7,
+      "source_status": "done",
+      "routing_basis": "baseline reconcile; preserve original owner and disposition"
+    },
+    {
+      "id": "QA-0103",
+      "package": "QA-0501",
+      "namespace": "existing_task",
+      "source_revision": 4,
+      "source_status": "done",
+      "routing_basis": "baseline reconcile; preserve original owner and disposition"
+    },
+    {
+      "id": "QA-0104",
+      "package": "QA-0501",
+      "namespace": "existing_task",
+      "source_revision": 4,
+      "source_status": "done",
+      "routing_basis": "baseline reconcile; preserve original owner and disposition"
+    },
+    {
+      "id": "QA-0105",
+      "package": "QA-0501",
+      "namespace": "existing_task",
+      "source_revision": 4,
+      "source_status": "done",
+      "routing_basis": "baseline reconcile; preserve original owner and disposition"
+    },
+    {
+      "id": "QA-0106",
+      "package": "QA-0501",
+      "namespace": "existing_task",
+      "source_revision": 4,
+      "source_status": "done",
+      "routing_basis": "baseline reconcile; preserve original owner and disposition"
+    },
+    {
+      "id": "QA-0201",
+      "package": "QA-0504",
+      "namespace": "existing_task",
+      "source_revision": 10,
+      "source_status": "done",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0202",
+      "package": "QA-0504",
+      "namespace": "existing_task",
+      "source_revision": 10,
+      "source_status": "done",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0203",
+      "package": "QA-0504",
+      "namespace": "existing_task",
+      "source_revision": 24,
+      "source_status": "done",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0204",
+      "package": "QA-0504",
+      "namespace": "existing_task",
+      "source_revision": 7,
+      "source_status": "done",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0205",
+      "package": "QA-0504",
+      "namespace": "existing_task",
+      "source_revision": 7,
+      "source_status": "done",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0206",
+      "package": "QA-0504",
+      "namespace": "existing_task",
+      "source_revision": 71,
+      "source_status": "done",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0207",
+      "package": "QA-0504",
+      "namespace": "existing_task",
+      "source_revision": 38,
+      "source_status": "done",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0208",
+      "package": "QA-0504",
+      "namespace": "existing_task",
+      "source_revision": 10,
+      "source_status": "done",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0209",
+      "package": "QA-0501",
+      "namespace": "existing_task",
+      "source_revision": 62,
+      "source_status": "done",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0301",
+      "package": "QA-0502",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0302",
+      "package": "QA-0503",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0303",
+      "package": "QA-0502",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0304",
+      "package": "QA-0502",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0305",
+      "package": "QA-0502",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0306",
+      "package": "QA-0505",
+      "namespace": "existing_task",
+      "source_revision": 6,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0307",
+      "package": "QA-0502",
+      "namespace": "existing_task",
+      "source_revision": 7,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0308",
+      "package": "QA-0503",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0309",
+      "package": "QA-0502",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0310",
+      "package": "QA-0505",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0311",
+      "package": "QA-0505",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0312",
+      "package": "QA-0505",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0313",
+      "package": "QA-0505",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0314",
+      "package": "QA-0502",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0315",
+      "package": "QA-0505",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0316",
+      "package": "QA-0505",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0317",
+      "package": "QA-0515",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0318",
+      "package": "QA-0505",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0319",
+      "package": "QA-0505",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0320",
+      "package": "QA-0505",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0321",
+      "package": "QA-0503",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0322",
+      "package": "QA-0510",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0323",
+      "package": "QA-0505",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0324",
+      "package": "QA-0505",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0325",
+      "package": "QA-0512",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0326",
+      "package": "QA-0512",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0327",
+      "package": "QA-0505",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0328",
+      "package": "QA-0509",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0329",
+      "package": "QA-0501",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "baseline reconcile; preserve original owner and disposition"
+    },
+    {
+      "id": "QA-0330",
+      "package": "QA-0505",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0331",
+      "package": "QA-0505",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0332",
+      "package": "QA-0505",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0333",
+      "package": "QA-0511",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0334",
+      "package": "QA-0505",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0335",
+      "package": "QA-0503",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0336",
+      "package": "QA-0505",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0337",
+      "package": "QA-0505",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0338",
+      "package": "QA-0512",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0339",
+      "package": "QA-0516",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0340",
+      "package": "QA-0505",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0341",
+      "package": "QA-0505",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0342",
+      "package": "QA-0505",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0343",
+      "package": "QA-0505",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0344",
+      "package": "QA-0505",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0345",
+      "package": "QA-0516",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0346",
+      "package": "QA-0505",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0347",
+      "package": "QA-0502",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0348",
+      "package": "QA-0505",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0349",
+      "package": "QA-0512",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0350",
+      "package": "QA-0512",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0351",
+      "package": "QA-0502",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0352",
+      "package": "QA-0508",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0353",
+      "package": "QA-0508",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0354",
+      "package": "QA-0501",
+      "namespace": "existing_task",
+      "source_revision": 6,
+      "source_status": "awaiting_verification",
+      "routing_basis": "baseline reconcile; preserve original owner and disposition"
+    },
+    {
+      "id": "QA-0355",
+      "package": "QA-0502",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0356",
+      "package": "QA-0506",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0357",
+      "package": "QA-0505",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0358",
+      "package": "QA-0506",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0359",
+      "package": "QA-0506",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0360",
+      "package": "QA-0503",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0361",
+      "package": "QA-0510",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0362",
+      "package": "QA-0505",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0363",
+      "package": "QA-0510",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0364",
+      "package": "QA-0517",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0365",
+      "package": "QA-0505",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0366",
+      "package": "QA-0502",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0367",
+      "package": "QA-0503",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0368",
+      "package": "QA-0506",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0369",
+      "package": "QA-0517",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0370",
+      "package": "QA-0502",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0371",
+      "package": "QA-0509",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0372",
+      "package": "QA-0505",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0373",
+      "package": "QA-0517",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0374",
+      "package": "QA-0506",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0375",
+      "package": "QA-0517",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0376",
+      "package": "QA-0505",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0377",
+      "package": "QA-0509",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0378",
+      "package": "QA-0524",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0379",
+      "package": "QA-0524",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0380",
+      "package": "QA-0524",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0381",
+      "package": "QA-0524",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0382",
+      "package": "QA-0524",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0383",
+      "package": "QA-0524",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0384",
+      "package": "QA-0524",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0385",
+      "package": "QA-0513",
+      "namespace": "existing_task",
+      "source_revision": 7,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0386",
+      "package": "QA-0513",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0387",
+      "package": "QA-0506",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0388",
+      "package": "QA-0511",
+      "namespace": "existing_task",
+      "source_revision": 7,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0389",
+      "package": "QA-0510",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0390",
+      "package": "QA-0506",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0391",
+      "package": "QA-0506",
+      "namespace": "existing_task",
+      "source_revision": 7,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0392",
+      "package": "QA-0518",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0401",
+      "package": "QA-0504",
+      "namespace": "existing_task",
+      "source_revision": 5,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0402",
+      "package": "QA-0504",
+      "namespace": "existing_task",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0403",
+      "package": "QA-0504",
+      "namespace": "existing_task",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0404",
+      "package": "QA-0504",
+      "namespace": "existing_task",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0405",
+      "package": "QA-0504",
+      "namespace": "existing_task",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0406",
+      "package": "QA-0504",
+      "namespace": "existing_task",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-0407",
+      "package": "QA-0503",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-98001",
+      "package": "QA-0502",
+      "namespace": "existing_task",
+      "source_revision": 9,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-98002",
+      "package": "QA-0509",
+      "namespace": "existing_task",
+      "source_revision": 7,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-98003",
+      "package": "QA-0503",
+      "namespace": "existing_task",
+      "source_revision": 10,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-98004",
+      "package": "QA-0502",
+      "namespace": "existing_task",
+      "source_revision": 10,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-98005",
+      "package": "QA-0503",
+      "namespace": "existing_task",
+      "source_revision": 10,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-98006",
+      "package": "QA-0502",
+      "namespace": "existing_task",
+      "source_revision": 10,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-98007",
+      "package": "QA-0503",
+      "namespace": "existing_task",
+      "source_revision": 10,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-98008",
+      "package": "QA-0505",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-98009",
+      "package": "QA-0505",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-98010",
+      "package": "QA-0503",
+      "namespace": "existing_task",
+      "source_revision": 4,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-98011",
+      "package": "QA-0503",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QA-98012",
+      "package": "QA-0503",
+      "namespace": "existing_task",
+      "source_revision": 3,
+      "source_status": "awaiting_verification",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-001",
+      "package": "QA-0501",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-002",
+      "package": "QA-0507",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-003",
+      "package": "QA-0505",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-004",
+      "package": "QA-0502",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-005",
+      "package": "QA-0501",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-006",
+      "package": "QA-0523",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-007",
+      "package": "QA-0523",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-008",
+      "package": "QA-0523",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-009",
+      "package": "QA-0523",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-010",
+      "package": "QA-0523",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-011",
+      "package": "QA-0523",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-012",
+      "package": "QA-0523",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-013",
+      "package": "QA-0523",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-014",
+      "package": "QA-0523",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-015",
+      "package": "QA-0523",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-016",
+      "package": "QA-0523",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-017",
+      "package": "QA-0523",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-018",
+      "package": "QA-0523",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-019",
+      "package": "QA-0512",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-020",
+      "package": "QA-0523",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-021",
+      "package": "QA-0523",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-022",
+      "package": "QA-0523",
+      "namespace": "requirement",
+      "source_revision": 2,
+      "source_status": "blocked",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-023",
+      "package": "QA-0523",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-024",
+      "package": "QA-0523",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-025",
+      "package": "QA-0520",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-026",
+      "package": "QA-0523",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-027",
+      "package": "QA-0523",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-028",
+      "package": "QA-0523",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-029",
+      "package": "QA-0523",
+      "namespace": "requirement",
+      "source_revision": 2,
+      "source_status": "blocked",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-030",
+      "package": "QA-0523",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-031",
+      "package": "QA-0523",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-032",
+      "package": "QA-0523",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-033",
+      "package": "QA-0523",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-034",
+      "package": "QA-0523",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-035",
+      "package": "QA-0507",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-036",
+      "package": "QA-0507",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-037",
+      "package": "QA-0507",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-038",
+      "package": "QA-0507",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-039",
+      "package": "QA-0507",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-040",
+      "package": "QA-0508",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-041",
+      "package": "QA-0508",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-042",
+      "package": "QA-0509",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-043",
+      "package": "QA-0509",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-044",
+      "package": "QA-0509",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-045",
+      "package": "QA-0505",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-046",
+      "package": "QA-0509",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-047",
+      "package": "QA-0509",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-048",
+      "package": "QA-0506",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-049",
+      "package": "QA-0510",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-050",
+      "package": "QA-0503",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-051",
+      "package": "QA-0511",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-052",
+      "package": "QA-0510",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-053",
+      "package": "QA-0506",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-054",
+      "package": "QA-0505",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-055",
+      "package": "QA-0514",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-056",
+      "package": "QA-0513",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-057",
+      "package": "QA-0515",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-058",
+      "package": "QA-0516",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-059",
+      "package": "QA-0521",
+      "namespace": "requirement",
+      "source_revision": 2,
+      "source_status": "blocked",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-060",
+      "package": "QA-0524",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-061",
+      "package": "QA-0524",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-062",
+      "package": "QA-0524",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-063",
+      "package": "QA-0524",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-064",
+      "package": "QA-0524",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-065",
+      "package": "QA-0524",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-066",
+      "package": "QA-0517",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-067",
+      "package": "QA-0524",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-068",
+      "package": "QA-0518",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-069",
+      "package": "QA-0505",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-070",
+      "package": "QA-0502",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-071",
+      "package": "QA-0521",
+      "namespace": "requirement",
+      "source_revision": 2,
+      "source_status": "blocked",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "QBE-072",
+      "package": "QA-0519",
+      "namespace": "requirement",
+      "source_revision": 2,
+      "source_status": "blocked",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "RIE-001",
+      "package": "QA-0501",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "RIE-002",
+      "package": "QA-0512",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "RIE-003",
+      "package": "QA-0512",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "RIE-004",
+      "package": "QA-0512",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "RIE-005",
+      "package": "QA-0512",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "RIE-006",
+      "package": "QA-0505",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "RIE-007",
+      "package": "QA-0512",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "RIE-008",
+      "package": "QA-0512",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "RIE-009",
+      "package": "QA-0512",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "RIE-010",
+      "package": "QA-0513",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "RIE-011",
+      "package": "QA-0513",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "RIE-012",
+      "package": "QA-0513",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "RIE-013",
+      "package": "QA-0513",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "RIE-014",
+      "package": "QA-0511",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "RIE-015",
+      "package": "QA-0514",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "RIE-016",
+      "package": "QA-0512",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "RIE-017",
+      "package": "QA-0512",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "RIE-018",
+      "package": "QA-0512",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "RIE-019",
+      "package": "QA-0513",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "RIE-020",
+      "package": "QA-0513",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "RIE-021",
+      "package": "QA-0514",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "RIE-022",
+      "package": "QA-0514",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "RIE-023",
+      "package": "QA-0514",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "RIE-024",
+      "package": "QA-0514",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "RIE-025",
+      "package": "QA-0514",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "RIE-026",
+      "package": "QA-0514",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "RIE-027",
+      "package": "QA-0514",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "RIE-028",
+      "package": "QA-0513",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "RIE-029",
+      "package": "QA-0505",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "RIE-030",
+      "package": "QA-0513",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "RIE-031",
+      "package": "QA-0513",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "RIE-032",
+      "package": "QA-0515",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "RIE-033",
+      "package": "QA-0515",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "RIE-034",
+      "package": "QA-0516",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "RIE-035",
+      "package": "QA-0516",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "RIE-036",
+      "package": "QA-0516",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "RIE-037",
+      "package": "QA-0516",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "RIE-038",
+      "package": "QA-0515",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "RIE-039",
+      "package": "QA-0515",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "RIE-040",
+      "package": "QA-0518",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "RIE-041",
+      "package": "QA-0521",
+      "namespace": "requirement",
+      "source_revision": 2,
+      "source_status": "blocked",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "RIE-042",
+      "package": "QA-0522",
+      "namespace": "requirement",
+      "source_revision": 2,
+      "source_status": "blocked",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "RIE-043",
+      "package": "QA-0519",
+      "namespace": "requirement",
+      "source_revision": 2,
+      "source_status": "blocked",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "UEA-001",
+      "package": "QA-0501",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "UEA-002",
+      "package": "QA-0506",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "UEA-003",
+      "package": "QA-0505",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "UEA-004",
+      "package": "QA-0509",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "UEA-005",
+      "package": "QA-0509",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "UEA-006",
+      "package": "QA-0509",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "UEA-007",
+      "package": "QA-0509",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "UEA-008",
+      "package": "QA-0509",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "UEA-009",
+      "package": "QA-0509",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "UEA-010",
+      "package": "QA-0509",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "UEA-011",
+      "package": "QA-0509",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "UEA-012",
+      "package": "QA-0509",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "UEA-013",
+      "package": "QA-0509",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "UEA-014",
+      "package": "QA-0506",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "UEA-015",
+      "package": "QA-0510",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "UEA-016",
+      "package": "QA-0510",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "UEA-017",
+      "package": "QA-0510",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "UEA-018",
+      "package": "QA-0509",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "UEA-019",
+      "package": "QA-0511",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "UEA-020",
+      "package": "QA-0510",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "UEA-021",
+      "package": "QA-0503",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "UEA-022",
+      "package": "QA-0503",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "UEA-023",
+      "package": "QA-0509",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "UEA-024",
+      "package": "QA-0509",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "UEA-025",
+      "package": "QA-0509",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "UEA-026",
+      "package": "QA-0524",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "UEA-027",
+      "package": "QA-0524",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "UEA-028",
+      "package": "QA-0524",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "UEA-029",
+      "package": "QA-0524",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "UEA-030",
+      "package": "QA-0509",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "UEA-031",
+      "package": "QA-0509",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "UEA-032",
+      "package": "QA-0509",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "UEA-033",
+      "package": "QA-0524",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "UEA-034",
+      "package": "QA-0512",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "UEA-035",
+      "package": "QA-0518",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "UEA-036",
+      "package": "QA-0518",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "UEA-037",
+      "package": "QA-0518",
+      "namespace": "requirement",
+      "source_revision": 1,
+      "source_status": "open",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "UEA-038",
+      "package": "QA-0517",
+      "namespace": "requirement",
+      "source_revision": 2,
+      "source_status": "blocked",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    },
+    {
+      "id": "UEA-039",
+      "package": "QA-0519",
+      "namespace": "requirement",
+      "source_revision": 2,
+      "source_status": "blocked",
+      "routing_basis": "primary workstream; inspect original acceptance"
+    }
+  ]
+}

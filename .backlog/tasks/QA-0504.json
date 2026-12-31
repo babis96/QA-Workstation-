@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0504",
+  "project": "QA",
+  "parent_id": "QA-0014",
+  "level": 2,
+  "title": "Independent verification and minimal operator handoff",
+  "outcome": "Independent verification and minimal operator handoff with scoped evidence and preserved original requirements.",
+  "status": "open",
+  "revision": 1,
+  "priority": 1,
+  "required": true,
+  "required_capability": 3,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [
+    "QA-0501"
+  ],
+  "instructions": [
+    "Finish 14 phase/FIX review manifests; bind current spec and checks, inspect every original source contract and reuse evidence. Automate candidate bundles, trusted key enrollment instructions, review queue, single confirmation per exact batch when authorized, revocation and stale receipt rejection. No agent can self-issue trust or bypass independent reviewer.",
+    "Acceptance: Unsigned, wrong-role, stale-revision, changed-artifact and replay receipts rejected; no promotion without trusted policy and authorized signer; independently observed CI only certifies its scoped engineering claims; a one-command handoff produces a human-readable checklist and no secret in Git.",
+    "Verification starting points: python3 -m unittest discover -s tests/python -p test_backlog_protocol.py -v; python3 scripts/qa-verification-handoff.py --help",
+    "Execution predecessor(s): QA-0503; inspect current implementation and candidate evidence before dependent work; do not treat submission as certification.",
+    "Do not change original acceptance criteria, risk, provenance or trusted verification. No main writes, paid usage, customer data, publication or live customer actions without explicit external authorization.",
+    "Follow native claim/lease/submit cycle; keep one writer. Read each routed original task and pinned input; reuse existing code and exact named tests. Candidate evidence is not certification.",
+    "Produce sanitized candidate evidence with exact executed named checks, source commit, logs/artifact hashes and per-ID disposition; independent verification remains separate."
+  ],
+  "scope": {
+    "include": [
+      "Independent verification and minimal operator handoff with scoped evidence and preserved original requirements."
+    ],
+    "exclude": [
+      "Main writes, paid services, publication, customer data in public Git and unauthorized live actions."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "design/FIRST_CLIENT_COMPLETION_MASTER_PLAN.md",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    },
+    {
+      "path": "config/first-client-completion.json",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    },
+    {
+      "path": ".backlog/verification-handoff.json",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    },
+    {
+      "path": "scripts/qa-verification-handoff.py",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    },
+    {
+      "path": "docs/independent-ci.md",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    }
+  ],
+  "outputs": [
+    ".backlog/evidence/QA-0504-candidate.json"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 120,
+    "attempts": 5,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Unsigned, wrong-role, stale-revision, changed-artifact and replay receipts rejected; no promotion without trusted policy and authorized signer; independently observed CI only certifies its scoped engineering claims; a one-command handoff produces a human-readable checklist and no secret in Git.",
+      "check": {
+        "kind": "json_equals",
+        "path": ".backlog/evidence/QA-0504-candidate.json",
+        "pointer": "/package_id",
+        "value": "QA-0504"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Exact candidate handoff produced and reviewed; original acceptance and all required named test evidence remain normative.",
+      "check": {
+        "kind": "json_equals",
+        "path": ".backlog/evidence/QA-0504-candidate.json",
+        "pointer": "/status",
+        "value": "CANDIDATE_EVIDENCE_READY"
+      }
+    },
+    {
+      "id": "AC3",
+      "statement": "Versioned candidate handoff schema.",
+      "check": {
+        "kind": "json_equals",
+        "path": ".backlog/evidence/QA-0504-candidate.json",
+        "pointer": "/schema_version",
+        "value": 1
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798694004,
+      "actor": "codex-plan",
+      "action": "add",
+      "detail": "Task created"
+    }
+  ],
+  "provenance": null
+}

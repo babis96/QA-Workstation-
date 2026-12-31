@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0502",
+  "project": "QA",
+  "parent_id": "QA-0014",
+  "level": 2,
+  "title": "Reproducible private runtime and recovery",
+  "outcome": "Reproducible private runtime and recovery with scoped evidence and preserved original requirements.",
+  "status": "open",
+  "revision": 1,
+  "priority": 1,
+  "required": true,
+  "required_capability": 3,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [
+    "QA-0501"
+  ],
+  "instructions": [
+    "Pin Node 24, npm lockfile, Playwright/browser deps, fonts and Poppler; build portable installer/preflight with checksum and offline reuse; use isolated owned runner, private path permissions, atomic SQLite migration/backup and restore; exercise clean shell twice and SIGKILL/restart. Supply WSL observation command but do not require personal WSL for local engineering if clean equivalent exists.",
+    "Acceptance: Repeat clean installation and launches of Chromium Firefox WebKit; verified lock and backup equality, no cross-tenant recovery; report host-specific WSL or Windows gaps separately; do not claim remote WSL observation as authenticated.",
+    "Verification starting points: npm ci; npx playwright --version; node scripts/qa-wsl-evidence.mjs (read documented flags first); use existing recovery and Windows private-storage workflow",
+    "Execution predecessor(s): QA-0501; inspect current implementation and candidate evidence before dependent work; do not treat submission as certification.",
+    "Do not change original acceptance criteria, risk, provenance or trusted verification. No main writes, paid usage, customer data, publication or live customer actions without explicit external authorization.",
+    "Follow native claim/lease/submit cycle; keep one writer. Read each routed original task and pinned input; reuse existing code and exact named tests. Candidate evidence is not certification.",
+    "Produce sanitized candidate evidence with exact executed named checks, source commit, logs/artifact hashes and per-ID disposition; independent verification remains separate."
+  ],
+  "scope": {
+    "include": [
+      "Reproducible private runtime and recovery with scoped evidence and preserved original requirements."
+    ],
+    "exclude": [
+      "Main writes, paid services, publication, customer data in public Git and unauthorized live actions."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "design/FIRST_CLIENT_COMPLETION_MASTER_PLAN.md",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    },
+    {
+      "path": "config/first-client-completion.json",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    },
+    {
+      "path": "docs/wsl-runtime-observations.md",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    },
+    {
+      "path": "docs/qbe-recovery-drill.md",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    },
+    {
+      "path": "scripts/qa-wsl-evidence.mjs",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    }
+  ],
+  "outputs": [
+    ".backlog/evidence/QA-0502-candidate.json"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 120,
+    "attempts": 5,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Repeat clean installation and launches of Chromium Firefox WebKit; verified lock and backup equality, no cross-tenant recovery; report host-specific WSL or Windows gaps separately; do not claim remote WSL observation as authenticated.",
+      "check": {
+        "kind": "json_equals",
+        "path": ".backlog/evidence/QA-0502-candidate.json",
+        "pointer": "/package_id",
+        "value": "QA-0502"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Exact candidate handoff produced and reviewed; original acceptance and all required named test evidence remain normative.",
+      "check": {
+        "kind": "json_equals",
+        "path": ".backlog/evidence/QA-0502-candidate.json",
+        "pointer": "/status",
+        "value": "CANDIDATE_EVIDENCE_READY"
+      }
+    },
+    {
+      "id": "AC3",
+      "statement": "Versioned candidate handoff schema.",
+      "check": {
+        "kind": "json_equals",
+        "path": ".backlog/evidence/QA-0502-candidate.json",
+        "pointer": "/schema_version",
+        "value": 1
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798694003,
+      "actor": "codex-plan",
+      "action": "add",
+      "detail": "Task created"
+    }
+  ],
+  "provenance": null
+}

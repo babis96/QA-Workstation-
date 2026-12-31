@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0503",
+  "project": "QA",
+  "parent_id": "QA-0014",
+  "level": 2,
+  "title": "Exhaustive traceability and mandatory gates",
+  "outcome": "Exhaustive traceability and mandatory gates with scoped evidence and preserved original requirements.",
+  "status": "open",
+  "revision": 1,
+  "priority": 1,
+  "required": true,
+  "required_capability": 3,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [
+    "QA-0501"
+  ],
+  "instructions": [
+    "For every 200 source IDs and 121 cases record exact original acceptance, call site, named positive/negative test, environment, mandatory flag and evidence hash or explicit genuine blocker; cover all 92 checkpoint links and 53 packages; reject duplicate/fabricated/skip/todo/missing/stale results. Add mutation tests for false PASS and branch evidence binding.",
+    "Acceptance: 200/200 disposition records and 121/121 case dispositions; 92/92 checkpoint crosswalk, no unmapped row; each implemented local criterion has executed named test; every mandatory test executed exactly, no skipped/todo; unresolved criteria never PASS.",
+    "Verification starting points: python3 -m unittest discover -s tests/python -p test_product_traceability.py -v; node scripts/verify-product-gates.mjs (documented inputs)",
+    "Execution predecessor(s): QA-0502; inspect current implementation and candidate evidence before dependent work; do not treat submission as certification.",
+    "Do not change original acceptance criteria, risk, provenance or trusted verification. No main writes, paid usage, customer data, publication or live customer actions without explicit external authorization.",
+    "Follow native claim/lease/submit cycle; keep one writer. Read each routed original task and pinned input; reuse existing code and exact named tests. Candidate evidence is not certification.",
+    "Produce sanitized candidate evidence with exact executed named checks, source commit, logs/artifact hashes and per-ID disposition; independent verification remains separate."
+  ],
+  "scope": {
+    "include": [
+      "Exhaustive traceability and mandatory gates with scoped evidence and preserved original requirements."
+    ],
+    "exclude": [
+      "Main writes, paid services, publication, customer data in public Git and unauthorized live actions."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "design/FIRST_CLIENT_COMPLETION_MASTER_PLAN.md",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    },
+    {
+      "path": "config/first-client-completion.json",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    },
+    {
+      "path": "config/product-traceability.json",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    },
+    {
+      "path": "config/product-executed-test-evidence.json",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    },
+    {
+      "path": "config/product-mandatory-gates.json",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    },
+    {
+      "path": "lib/product_traceability.py",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    },
+    {
+      "path": "scripts/verify-product-gates.mjs",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    }
+  ],
+  "outputs": [
+    ".backlog/evidence/QA-0503-candidate.json"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 120,
+    "attempts": 5,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "200/200 disposition records and 121/121 case dispositions; 92/92 checkpoint crosswalk, no unmapped row; each implemented local criterion has executed named test; every mandatory test executed exactly, no skipped/todo; unresolved criteria never PASS.",
+      "check": {
+        "kind": "json_equals",
+        "path": ".backlog/evidence/QA-0503-candidate.json",
+        "pointer": "/package_id",
+        "value": "QA-0503"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Exact candidate handoff produced and reviewed; original acceptance and all required named test evidence remain normative.",
+      "check": {
+        "kind": "json_equals",
+        "path": ".backlog/evidence/QA-0503-candidate.json",
+        "pointer": "/status",
+        "value": "CANDIDATE_EVIDENCE_READY"
+      }
+    },
+    {
+      "id": "AC3",
+      "statement": "Versioned candidate handoff schema.",
+      "check": {
+        "kind": "json_equals",
+        "path": ".backlog/evidence/QA-0503-candidate.json",
+        "pointer": "/schema_version",
+        "value": 1
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798694004,
+      "actor": "codex-plan",
+      "action": "add",
+      "detail": "Task created"
+    }
+  ],
+  "provenance": null
+}

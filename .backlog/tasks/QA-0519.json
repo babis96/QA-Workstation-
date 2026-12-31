@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0519",
+  "project": "QA",
+  "parent_id": "QA-0014",
+  "level": 2,
+  "title": "First-client operator runbook and acceptance preflight",
+  "outcome": "First-client operator runbook and acceptance preflight with scoped evidence and preserved original requirements.",
+  "status": "open",
+  "revision": 1,
+  "priority": 1,
+  "required": true,
+  "required_capability": 3,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [
+    "QA-0501"
+  ],
+  "instructions": [
+    "Create one recoverable first-client launcher for clean runtime: request → scoped quote → consent → preflight → guarded run → review → locked report → private delivery → retest; pause on any external gate. Provide operator checklist, SLA start only after complete authorization, capacity one pilot, incident rollback and stop; preparation decision distinct from release.",
+    "Acceptance: Dry-run succeeds on clean runner with all mandatory engineering evidence; negative drills for missing approval/privacy/runtime/policy; machine-readable PREPARED/NO_GO and READY_TO_ACCEPT decision with reason, never actual PILOT_PASS; no change to legacy release gate.",
+    "Verification starting points: node scripts/verify-release-readiness.mjs (document flags); node scripts/check-pilot-run.mjs; node scripts/check-pilot.mjs",
+    "Execution predecessor(s): QA-0518; inspect current implementation and candidate evidence before dependent work; do not treat submission as certification.",
+    "Do not change original acceptance criteria, risk, provenance or trusted verification. No main writes, paid usage, customer data, publication or live customer actions without explicit external authorization.",
+    "Follow native claim/lease/submit cycle; keep one writer. Read each routed original task and pinned input; reuse existing code and exact named tests. Candidate evidence is not certification.",
+    "Produce sanitized candidate evidence with exact executed named checks, source commit, logs/artifact hashes and per-ID disposition; independent verification remains separate."
+  ],
+  "scope": {
+    "include": [
+      "First-client operator runbook and acceptance preflight with scoped evidence and preserved original requirements."
+    ],
+    "exclude": [
+      "Main writes, paid services, publication, customer data in public Git and unauthorized live actions."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "design/FIRST_CLIENT_COMPLETION_MASTER_PLAN.md",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    },
+    {
+      "path": "config/first-client-completion.json",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    },
+    {
+      "path": "design/QA_ENGAGEMENT_RUNBOOK.md",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    },
+    {
+      "path": "design/QA_PILOT_PROTOCOL.md",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    },
+    {
+      "path": "docs/RELEASE_GATES.md",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    },
+    {
+      "path": "scripts/verify-release-readiness.mjs",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    }
+  ],
+  "outputs": [
+    ".backlog/evidence/QA-0519-candidate.json"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 120,
+    "attempts": 5,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Dry-run succeeds on clean runner with all mandatory engineering evidence; negative drills for missing approval/privacy/runtime/policy; machine-readable PREPARED/NO_GO and READY_TO_ACCEPT decision with reason, never actual PILOT_PASS; no change to legacy release gate.",
+      "check": {
+        "kind": "json_equals",
+        "path": ".backlog/evidence/QA-0519-candidate.json",
+        "pointer": "/package_id",
+        "value": "QA-0519"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Exact candidate handoff produced and reviewed; original acceptance and all required named test evidence remain normative.",
+      "check": {
+        "kind": "json_equals",
+        "path": ".backlog/evidence/QA-0519-candidate.json",
+        "pointer": "/status",
+        "value": "CANDIDATE_EVIDENCE_READY"
+      }
+    },
+    {
+      "id": "AC3",
+      "statement": "Versioned candidate handoff schema.",
+      "check": {
+        "kind": "json_equals",
+        "path": ".backlog/evidence/QA-0519-candidate.json",
+        "pointer": "/schema_version",
+        "value": 1
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798694014,
+      "actor": "codex-plan",
+      "action": "add",
+      "detail": "Task created"
+    }
+  ],
+  "provenance": null
+}

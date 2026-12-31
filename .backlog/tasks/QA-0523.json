@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0523",
+  "project": "QA",
+  "parent_id": "QA-0014",
+  "level": 2,
+  "title": "Archive discovery and permission-based growth",
+  "outcome": "Archive discovery and permission-based growth with scoped evidence and preserved original requirements.",
+  "status": "open",
+  "revision": 1,
+  "priority": 5,
+  "required": true,
+  "required_capability": 3,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [
+    "QA-0501"
+  ],
+  "instructions": [
+    "Complete original phase F archive/dedup/technology classifier and opt-in inbound/referral workflows; source terms, dated jurisdiction policies, consent/suppression, no scraped personal email, unsolicited bulk or tracking pixels; prepare draft only, no unsolicited sending. Distinguish archive from live authorized reads.",
+    "Acceptance: Source and privacy review, 1000-domain offline benchmark with 100 independently labelled samples where original source requires; eligibility default deny, suppression/revocation propagated, no automatic sending; external legal review separate.",
+    "Verification starting points: Original phase F named checks and archive proof workflow",
+    "Execution predecessor(s): QA-0522; inspect current implementation and candidate evidence before dependent work; do not treat submission as certification.",
+    "Do not change original acceptance criteria, risk, provenance or trusted verification. No main writes, paid usage, customer data, publication or live customer actions without explicit external authorization.",
+    "Follow native claim/lease/submit cycle; keep one writer. Read each routed original task and pinned input; reuse existing code and exact named tests. Candidate evidence is not certification.",
+    "Produce sanitized candidate evidence with exact executed named checks, source commit, logs/artifact hashes and per-ID disposition; independent verification remains separate."
+  ],
+  "scope": {
+    "include": [
+      "Archive discovery and permission-based growth with scoped evidence and preserved original requirements."
+    ],
+    "exclude": [
+      "Main writes, paid services, publication, customer data in public Git and unauthorized live actions."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "design/FIRST_CLIENT_COMPLETION_MASTER_PLAN.md",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    },
+    {
+      "path": "config/first-client-completion.json",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    },
+    {
+      "path": "design/QA_BUSINESS_ENGINE_MASTER_DESIGN.md",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    }
+  ],
+  "outputs": [
+    ".backlog/evidence/QA-0523-candidate.json"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 120,
+    "attempts": 5,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Source and privacy review, 1000-domain offline benchmark with 100 independently labelled samples where original source requires; eligibility default deny, suppression/revocation propagated, no automatic sending; external legal review separate.",
+      "check": {
+        "kind": "json_equals",
+        "path": ".backlog/evidence/QA-0523-candidate.json",
+        "pointer": "/package_id",
+        "value": "QA-0523"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Exact candidate handoff produced and reviewed; original acceptance and all required named test evidence remain normative.",
+      "check": {
+        "kind": "json_equals",
+        "path": ".backlog/evidence/QA-0523-candidate.json",
+        "pointer": "/status",
+        "value": "CANDIDATE_EVIDENCE_READY"
+      }
+    },
+    {
+      "id": "AC3",
+      "statement": "Versioned candidate handoff schema.",
+      "check": {
+        "kind": "json_equals",
+        "path": ".backlog/evidence/QA-0523-candidate.json",
+        "pointer": "/schema_version",
+        "value": 1
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798694018,
+      "actor": "codex-plan",
+      "action": "add",
+      "detail": "Task created"
+    }
+  ],
+  "provenance": null
+}

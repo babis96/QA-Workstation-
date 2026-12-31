@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0522",
+  "project": "QA",
+  "parent_id": "QA-0014",
+  "level": 2,
+  "title": "Full commercial validation and measurable economics",
+  "outcome": "Full commercial validation and measurable economics with scoped evidence and preserved original requirements.",
+  "status": "open",
+  "revision": 1,
+  "priority": 5,
+  "required": true,
+  "required_capability": 3,
+  "risk": "high",
+  "verification": "human",
+  "depends_on": [
+    "QA-0521"
+  ],
+  "instructions": [
+    "Collect 10 genuinely paid orders before median active operator time claim; measure acquisition, conversion, delivery, refunds, retention, cost and incident rates; separate machine time. Reconcile original release and N/Q gates; no fabricated pilot or economic metric.",
+    "Acceptance: Ten actual paid orders or greater if original criteria require, median operator time target tested with records, owners approve final release; otherwise remain NO_GO for broad commercial rollout.",
+    "Verification starting points: Existing pilot metrics and strict release gate",
+    "Execution predecessor(s): QA-0521; inspect current implementation and candidate evidence before dependent work; do not treat submission as certification.",
+    "Do not change original acceptance criteria, risk, provenance or trusted verification. No main writes, paid usage, customer data, publication or live customer actions without explicit external authorization.",
+    "Follow native claim/lease/submit cycle; keep one writer. Read each routed original task and pinned input; reuse existing code and exact named tests. Candidate evidence is not certification.",
+    "Do not fabricate external proof; prepare approval handoff, block unless genuine authorized evidence exists."
+  ],
+  "scope": {
+    "include": [
+      "Full commercial validation and measurable economics with scoped evidence and preserved original requirements."
+    ],
+    "exclude": [
+      "Main writes, paid services, publication, customer data in public Git and unauthorized live actions."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "design/FIRST_CLIENT_COMPLETION_MASTER_PLAN.md",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    },
+    {
+      "path": "config/first-client-completion.json",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    },
+    {
+      "path": "design/QA_PILOT_PROTOCOL.md",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    },
+    {
+      "path": "docs/operator-time.md",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    }
+  ],
+  "outputs": [
+    ".backlog/evidence/QA-0522-candidate.json"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 120,
+    "attempts": 5,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Ten actual paid orders or greater if original criteria require, median operator time target tested with records, owners approve final release; otherwise remain NO_GO for broad commercial rollout.",
+      "check": {
+        "kind": "json_equals",
+        "path": ".backlog/evidence/QA-0522-candidate.json",
+        "pointer": "/package_id",
+        "value": "QA-0522"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Authentic protected evidence and authorized human approval; status alone does not establish approval.",
+      "check": {
+        "kind": "json_equals",
+        "path": ".backlog/evidence/QA-0522-candidate.json",
+        "pointer": "/status",
+        "value": "EXTERNAL_GATE_VERIFIED"
+      }
+    },
+    {
+      "id": "AC3",
+      "statement": "Versioned candidate handoff schema.",
+      "check": {
+        "kind": "json_equals",
+        "path": ".backlog/evidence/QA-0522-candidate.json",
+        "pointer": "/schema_version",
+        "value": 1
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798694017,
+      "actor": "codex-plan",
+      "action": "add",
+      "detail": "Task created"
+    }
+  ],
+  "provenance": null
+}

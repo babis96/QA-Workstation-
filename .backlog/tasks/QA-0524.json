@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0524",
+  "project": "QA",
+  "parent_id": "QA-0014",
+  "level": 2,
+  "title": "Recurring operation, healing and adapter expansion",
+  "outcome": "Recurring operation, healing and adapter expansion with scoped evidence and preserved original requirements.",
+  "status": "open",
+  "revision": 1,
+  "priority": 5,
+  "required": true,
+  "required_capability": 3,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [
+    "QA-0501"
+  ],
+  "instructions": [
+    "Complete recurring consent/expiry, approved scheduling, payment pause, alerts, comparisons, safe candidate healing and independent promotion, extension SDK. No expanded target or action without approval; agent suggestions stay drafts.",
+    "Acceptance: Recurring scope revoked/expired or missing payment denies execution; mutation and replay tests, independent candidate promotion; no new supported platform without qualification; original phase F acceptance preserved.",
+    "Verification starting points: Original phase F and existing recurring/healing tests",
+    "Execution predecessor(s): QA-0522; inspect current implementation and candidate evidence before dependent work; do not treat submission as certification.",
+    "Do not change original acceptance criteria, risk, provenance or trusted verification. No main writes, paid usage, customer data, publication or live customer actions without explicit external authorization.",
+    "Follow native claim/lease/submit cycle; keep one writer. Read each routed original task and pinned input; reuse existing code and exact named tests. Candidate evidence is not certification.",
+    "Produce sanitized candidate evidence with exact executed named checks, source commit, logs/artifact hashes and per-ID disposition; independent verification remains separate."
+  ],
+  "scope": {
+    "include": [
+      "Recurring operation, healing and adapter expansion with scoped evidence and preserved original requirements."
+    ],
+    "exclude": [
+      "Main writes, paid services, publication, customer data in public Git and unauthorized live actions."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "design/FIRST_CLIENT_COMPLETION_MASTER_PLAN.md",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    },
+    {
+      "path": "config/first-client-completion.json",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    },
+    {
+      "path": "docs/selector-healing.md",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    },
+    {
+      "path": "docs/recurring-exception-improvements.md",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    },
+    {
+      "path": "docs/fixture-recurring-consent.md",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    }
+  ],
+  "outputs": [
+    ".backlog/evidence/QA-0524-candidate.json"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 120,
+    "attempts": 5,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Recurring scope revoked/expired or missing payment denies execution; mutation and replay tests, independent candidate promotion; no new supported platform without qualification; original phase F acceptance preserved.",
+      "check": {
+        "kind": "json_equals",
+        "path": ".backlog/evidence/QA-0524-candidate.json",
+        "pointer": "/package_id",
+        "value": "QA-0524"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Exact candidate handoff produced and reviewed; original acceptance and all required named test evidence remain normative.",
+      "check": {
+        "kind": "json_equals",
+        "path": ".backlog/evidence/QA-0524-candidate.json",
+        "pointer": "/status",
+        "value": "CANDIDATE_EVIDENCE_READY"
+      }
+    },
+    {
+      "id": "AC3",
+      "statement": "Versioned candidate handoff schema.",
+      "check": {
+        "kind": "json_equals",
+        "path": ".backlog/evidence/QA-0524-candidate.json",
+        "pointer": "/schema_version",
+        "value": 1
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798694018,
+      "actor": "codex-plan",
+      "action": "add",
+      "detail": "Task created"
+    }
+  ],
+  "provenance": null
+}

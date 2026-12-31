@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0518",
+  "project": "QA",
+  "parent_id": "QA-0014",
+  "level": 2,
+  "title": "Aster and independent synthetic dress rehearsal",
+  "outcome": "Aster and independent synthetic dress rehearsal with scoped evidence and preserved original requirements.",
+  "status": "open",
+  "revision": 1,
+  "priority": 1,
+  "required": true,
+  "required_capability": 3,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [
+    "QA-0501"
+  ],
+  "instructions": [
+    "Compare Aster branch; use original owned lab only, known fault oracle separate from runner, repair two blocked search paths or label unsupported; run clean/faulty/patched journeys, visual and HTTP checks, complete 20 synthetic orders through intake/runner/review/private report/delivery/retest. Add crash, duplicate, privacy and cancellation fault cases. Document scope and benchmark precision/recall, no invented performance.",
+    "Acceptance: 20/20 synthetic orders satisfy authorized workflow and cleanup; expected fixture faults detected and no unexpected false finding, each blocked browser/visual/TLS explicit; no mandatory skip within contracted pilot scope; distinct fixture evidence, not live certification.",
+    "Verification starting points: node scripts/aster-arena-run.mjs --help; node scripts/aster-visual-run.mjs --help; run pinned mandatory workflow and synthetic order suite",
+    "Execution predecessor(s): QA-0517; inspect current implementation and candidate evidence before dependent work; do not treat submission as certification.",
+    "Do not change original acceptance criteria, risk, provenance or trusted verification. No main writes, paid usage, customer data, publication or live customer actions without explicit external authorization.",
+    "Follow native claim/lease/submit cycle; keep one writer. Read each routed original task and pinned input; reuse existing code and exact named tests. Candidate evidence is not certification.",
+    "Produce sanitized candidate evidence with exact executed named checks, source commit, logs/artifact hashes and per-ID disposition; independent verification remains separate."
+  ],
+  "scope": {
+    "include": [
+      "Aster and independent synthetic dress rehearsal with scoped evidence and preserved original requirements."
+    ],
+    "exclude": [
+      "Main writes, paid services, publication, customer data in public Git and unauthorized live actions."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "design/FIRST_CLIENT_COMPLETION_MASTER_PLAN.md",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    },
+    {
+      "path": "config/first-client-completion.json",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    },
+    {
+      "path": "docs/aster-benchmark-evidence.json",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    },
+    {
+      "path": "lib/aster-arena.mjs",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    },
+    {
+      "path": "scripts/aster-arena-run.mjs",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    },
+    {
+      "path": "scripts/aster-visual-run.mjs",
+      "purpose": "Read existing contract or integration anchor before implementing."
+    }
+  ],
+  "outputs": [
+    ".backlog/evidence/QA-0518-candidate.json"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 120,
+    "attempts": 5,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "20/20 synthetic orders satisfy authorized workflow and cleanup; expected fixture faults detected and no unexpected false finding, each blocked browser/visual/TLS explicit; no mandatory skip within contracted pilot scope; distinct fixture evidence, not live certification.",
+      "check": {
+        "kind": "json_equals",
+        "path": ".backlog/evidence/QA-0518-candidate.json",
+        "pointer": "/package_id",
+        "value": "QA-0518"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "Exact candidate handoff produced and reviewed; original acceptance and all required named test evidence remain normative.",
+      "check": {
+        "kind": "json_equals",
+        "path": ".backlog/evidence/QA-0518-candidate.json",
+        "pointer": "/status",
+        "value": "CANDIDATE_EVIDENCE_READY"
+      }
+    },
+    {
+      "id": "AC3",
+      "statement": "Versioned candidate handoff schema.",
+      "check": {
+        "kind": "json_equals",
+        "path": ".backlog/evidence/QA-0518-candidate.json",
+        "pointer": "/schema_version",
+        "value": 1
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798694013,
+      "actor": "codex-plan",
+      "action": "add",
+      "detail": "Task created"
+    }
+  ],
+  "provenance": null
+}
