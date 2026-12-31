@@ -36,6 +36,10 @@ jobs:
           bash scripts/qa-ci-setup.sh npm
           bash scripts/qa-ci-setup.sh system
           bash scripts/qa-ci-setup.sh browsers
+      - name: Observe loopback TLS and mixed-content behavior in three browsers
+        run: |
+          node scripts/ecja-local-transport.mjs > "$RUNNER_TEMP/qa-transport-observations.json"
+          node -e "const r=require(process.env.RUNNER_TEMP+'/qa-transport-observations.json'); if(!r.complete || r.independentlyCertified || r.releaseAuthorized || r.rows.length!==2) process.exit(1); console.log('LOCAL_TRANSPORT_CASES '+r.rows.length)"
       - name: Check first-client records and synthetic portal
         env:
           PYTHONDONTWRITEBYTECODE: '1'
@@ -79,10 +83,10 @@ jobs:
         run: |
           node scripts/ecja-local-performance.mjs > "$RUNNER_TEMP/qa-performance-observations.json"
           node -e "const r=require(process.env.RUNNER_TEMP+'/qa-performance-observations.json'); if(!r.complete || r.independentlyCertified || r.releaseAuthorized || r.rows.length!==6) process.exit(1); console.log('LOCAL_PERFORMANCE_CASES '+r.rows.length)"
-      - name: Observe loopback TLS and mixed-content behavior in three browsers
+      - name: Score 100 owned mutations and 100 clean controls
         run: |
-          node scripts/ecja-local-transport.mjs > "$RUNNER_TEMP/qa-transport-observations.json"
-          node -e "const r=require(process.env.RUNNER_TEMP+'/qa-transport-observations.json'); if(!r.complete || r.independentlyCertified || r.releaseAuthorized || r.rows.length!==2) process.exit(1); console.log('LOCAL_TRANSPORT_CASES '+r.rows.length)"
+          node scripts/ecja-blind-benchmark.mjs > "$RUNNER_TEMP/qa-blind-benchmark.json"
+          node -e "const r=require(process.env.RUNNER_TEMP+'/qa-blind-benchmark.json'); if(!r.matches || r.independentlyCertified || r.releaseAuthorized) process.exit(1); console.log('BLIND_BENCHMARK_MATCHED '+r.metrics.cases)"
       - name: Test independent visual approval and reject unapproved baselines
         run: node --test tests/ecja-local-visual.test.mjs tests/ecja-local-transport.test.mjs tests/ecja-local-journey.test.mjs tests/ecja-local-performance.test.mjs tests/ecja-local-payment.test.mjs
       - name: Verify the private local evidence ledger and replay
