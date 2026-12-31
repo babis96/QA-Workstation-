@@ -73,6 +73,8 @@ jobs:
           python3 -m unittest discover -s tests/python -p test_backlog_protocol.py
           python3 -m unittest discover -s tests/python -p test_first_client_readiness.py
           python3 -m unittest discover -s tests/python -p test_first_client_review_packets.py
+          node --test tests/private-client-delivery-review.test.mjs tests/qbe-exporter-live.test.cjs
+          node --test tests/pdf-visual-empty-state.test.mjs tests/pdf-visual-boundary.test.mjs
           python3 scripts/audit_legacy_output_review.py
           python3 scripts/independent_product_audit.py --check-export-inventory > /dev/null
           python3 -m unittest discover -s tests/python -p test_export_inventory_audit.py

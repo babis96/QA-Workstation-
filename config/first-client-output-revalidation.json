@@ -33,6 +33,21 @@
       }
     },
     {
+      "id": "OUT-011",
+      "path": "lib/phase-eh-visual.mjs",
+      "historical_sha256": "81cb81c78a3993c9f4d8ee43c04b36f710c7a7c1ffeb0b43fd008bf76f724a75",
+      "current_sha256": "f7867f389d2a579a9da0b6a983e5579b4917d33d3dc5ae405065299c6052a8e9",
+      "source_change_commit": null,
+      "change_reference": "first-client engineering and V4 regression revalidation",
+      "reason": "Current source changed for scoped safety or V4 contract regression checks. Historical review remains pinned.",
+      "test": {
+        "path": "tests/pdf-visual-boundary.test.mjs",
+        "sha256": "9cb5ec3b454ce46bd3761fe7b8d00bbe9e3a7c5f0c8b29ad1846630ca0218b2c",
+        "name": "visual output cannot target a shared directory or replace existing files",
+        "witness": "phase-eh-visual.mjs"
+      }
+    },
+    {
       "id": "OUT-016",
       "path": "scripts/check-checkout.mjs",
       "historical_sha256": "772446075ee77dac79434b15c63c7e9b4819aa64e1749b1629aa8d25694bdbbd",
@@ -185,9 +200,10 @@
       "id": "OUT-035",
       "path": "scripts/client-report.mjs",
       "historical_sha256": "b33df70575d1b0859bb26a6fa63b3010d9f9f05a6d4da8c48b907fa85fd0acf0",
-      "current_sha256": "b55508e65353b6d32a56e0ae95c73349ea3bb1174d1c2b5ac8115b01b84804de",
-      "source_change_commit": "856772285c1a7642fe6b090a1c342870f8948d09",
-      "reason": "Client export now requires the premium layout and validates approved PDF bytes.",
+      "current_sha256": "533e943e0db94173e7324e060ab3357db2296017275adb5bb3bf4284d78408de",
+      "source_change_commit": null,
+      "change_reference": "first-client engineering and V4 regression revalidation",
+      "reason": "Current source changed for scoped safety or V4 contract regression checks. Historical review remains pinned.",
       "test": {
         "path": "tests/client-report-diagnostics.test.mjs",
         "sha256": "52ceb15e0cca46d4c565f8cf35cf9cec6f2cd3607da0bb4c95052cec9e528c5e",

@@ -270,7 +270,8 @@ test('H-05 bilingual PDF and screenshot package is staged privately',{timeout:30
   assert.match(html,/SYNTHETIC DEMO/);
   assert.ok(html.includes(receipt.resultModel.digest));
   assert.ok(html.includes(lang==='el'?'Ελεγμένη διαφορά εμφανιζόμενου συνόλου.':'Reviewed displayed total mismatch.'));
-  assert.ok(html.includes(lang==='el'?'Σοβαρότητα · Υψηλή':'Severity · High'));
+  assert.ok(html.includes(lang==='el'?'Αυτοματοποιημένο · Υψηλή':'Automated · High'));
+  assert.ok(html.includes(lang==='el'?'Σοβαρότητα χωρίς αξιολόγηση':'Severity not assessed'));
   const raw=execFileSync('pdftotext',['-layout',path.join(output,'premium-'+lang+'.pdf'),'-'],{encoding:'utf8'});
   checkPrintedResults(raw,receipt.resultModel,lang);
   const matches=await verifyPrintedCaptures({pdf:path.join(output,'premium-'+lang+'.pdf'),directory:output,provenance,executablePath});
@@ -284,7 +285,8 @@ test('H-05 bilingual PDF and screenshot package is staged privately',{timeout:30
    assert.ok(printed.includes(value),'Missing printed value '+value);
   }
  }
- assert.equal(fs.readdirSync(output).filter(n=>n.startsWith('evidence-')).length,3);
+ assert.equal(fs.readdirSync(output).filter(n=>n.startsWith('evidence-')).length,
+  new Set(provenance.map(c=>c.sha256)).size);
 });
 test('H-06 publication requires approval bound to the exact package',{timeout:120000},async()=>{
  await checkCapturePrivacy(executablePath);

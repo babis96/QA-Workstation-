@@ -10,6 +10,7 @@ import {assertClientDeliveryPdfs} from '../lib/client-artifact-privacy.mjs';
 import {clientDeliverySource,assertClientDeliveryLayout} from '../lib/client-delivery-layout.mjs';
 import {privateArtifactDirectory} from '../lib/private-artifact-files.mjs';
 import {readPrivateBytes} from '../lib/private-record-store.mjs';
+import {requireClientReview} from '../lib/private-client-delivery-review.mjs';
 import {checkScope,checkEvidence,cleanText} from '../lib/phase-privacy.mjs';
 
 try {
@@ -48,7 +49,7 @@ if(process.env.QBE_RECOVER_DELIVERY==='1'){
  try{process.kill(owner,0);throw Error('exporter_still_running');}catch(e){if(e.code!=='ESRCH')throw e;}
  }
  store=storeModule.openStore(policy.storePath);
- const digest=delivery.requireApproval(store,policy.scope,dest);
+ const digest=requireClientReview({store,directory:dest,scope:policy.scope,scopeDigest,recovery:true});
  const manifest=JSON.parse(fs.readFileSync(path.join(dest,'receipt.json'),'utf8'));
  if(manifest.scopeDigest!==scopeDigest||JSON.stringify(manifest.scope)!==JSON.stringify(policy.scope))throw Error('delivery_scope_mismatch');
  assertClientDeliveryLayout(manifest);
@@ -67,12 +68,12 @@ try {
   if(publish){
     const store=storeModule.openStore(policy.storePath);
     try{
-      const digest=delivery.requireApproval(store,policy.scope,pending);
+      const digest=requireClientReview({store,directory:pending,scope:policy.scope,scopeDigest});
       const manifest=JSON.parse(fs.readFileSync(path.join(pending,'receipt.json'),'utf8'));
       if(manifest.scopeDigest!==scopeDigest||JSON.stringify(manifest.scope)!==JSON.stringify(policy.scope))throw Error('delivery_scope_mismatch');
       assertClientDeliveryLayout(manifest);
       assertClientDeliveryPdfs(pending,manifest);
-      store.beginPublication(policy.scope,digest,scopeDigest);
+      store.beginReviewedPublication(policy.scope,digest,scopeDigest,manifest.files['premium-'+manifest.premiumLanguage+'.html']);
       fs.renameSync(pending,dest);
       try{store.recordDelivery(policy.scope,digest,scopeDigest,{requireIntent:true});}
       catch(e){fs.renameSync(dest,pending);throw e;}
@@ -184,7 +185,7 @@ try {
 } catch (error) {
  // Report only known codes. Child process errors and filesystem messages can
  // contain private paths, input values or rendered content.
- const codes=['MANUAL_SCOPE_MISMATCH','MANUAL_SOURCE_MISMATCH','EVIDENCE_SCOPE_MISMATCH','approval_required','delivery_scope_mismatch','QBE_PRIVATE_GIT_WORKTREE_BLOCKED',
+ const codes=['DELIVERY_REVIEW_REQUIRED','DELIVERY_REVIEW_REJECTED','DELIVERY_REVIEW_SCOPE_INVALID','DELIVERY_REVIEW_SIGNATURE_INVALID','MANUAL_SCOPE_MISMATCH','MANUAL_SOURCE_MISMATCH','EVIDENCE_SCOPE_MISMATCH','approval_required','delivery_scope_mismatch','QBE_PRIVATE_GIT_WORKTREE_BLOCKED',
   'CLIENT_ARTIFACT_PRIVACY_REVIEW_REQUIRED','FINANCIAL_SCOPE_MISMATCH','FINANCIAL_OBSERVATION_INVALID',
   'FINANCIAL_PRIVATE_REVIEW_REQUIRED','EVIDENCE_SCOPE_MISMATCH','INVALID_EVIDENCE_METADATA',
   'ACCESSIBILITY_SCOPE_MISMATCH','LOCALIZATION_SCOPE_MISMATCH','VISUAL_SCOPE_MISMATCH',

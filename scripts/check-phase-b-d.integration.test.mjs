@@ -15,6 +15,8 @@ import { evaluateAction } from '../lib/onboarding/permission-guard.mjs';
 import { inspectExportPrivacy } from '../dashboard/privacy-guard.mjs';
 import {fixturePdf} from '../tests/helpers/fixture-pdf.mjs';
 import productionGuard from '../lib/prod-guard.cjs';
+import {testDeliveryReviewer} from '../tests/helpers/delivery-review.mjs';
+import {recordClientReview} from '../lib/private-client-delivery-review.mjs';
 
 const require = createRequire(import.meta.url);
 const { openStore } = require('../lib/qbe-store.cjs');
@@ -152,14 +154,14 @@ test('Phase B-D fixture flow binds quote, guarded execution and approved deliver
   fs.writeFileSync(resultsPath, JSON.stringify({ synthetic: true, scope }));
   const resultsDigest = sha(fs.readFileSync(resultsPath));
   const makePackage = (directory, manifestScope, pdfText='Fixture QA report') => {
-    fs.mkdirSync(directory);
+    fs.mkdirSync(directory,{mode:0o700});
     const files = {};
-    for (const [name, content] of [['index.html', '<h1>Fixture QA report</h1>'], ['report.pdf', fixturePdf(pdfText)]]) {
+    for (const [name, content] of [['index.html', '<h1>Fixture QA report</h1>'], ['report.pdf', fixturePdf(pdfText)], ['premium-en.html', '<h1>Fixture QA report</h1>'], ['premium-en.pdf', fixturePdf(pdfText)]]) {
       fs.writeFileSync(path.join(directory, name), content, { mode: 0o600 });
       files[name] = sha(content);
     }
     fs.writeFileSync(path.join(directory, 'receipt.json'), JSON.stringify({
-      version: 1, scope: manifestScope, scopeDigest, site: 'Fixture', run: resultsDigest, files,
+      version: 1, scope: manifestScope, scopeDigest, premiumLanguage:'en', site: 'Fixture', run: resultsDigest, files,
     }), { mode: 0o600 });
     return sha(fs.readFileSync(path.join(directory, 'receipt.json')));
   };
@@ -178,11 +180,27 @@ test('Phase B-D fixture flow binds quote, guarded execution and approved deliver
   const unapprovedDigest = makePackage(unapprovedPending, scope);
   const denied = publish(unapproved, true);
   assert.equal(denied.status, 1);
-  assert.match(denied.stderr, /approval_required/);
+  assert.match(denied.stderr, /DELIVERY_REVIEW_REQUIRED/);
   assert.equal(fs.existsSync(unapproved), false);
 
   store = openStore(storePath);
+  const reviewer=testDeliveryReviewer(path.join(root,'delivery-trust.json'),scope.tenantId);
+  t.after(()=>reviewer.restore());
   assert.equal(store.approveDelivery(scope, unapprovedDigest, 'operator_a'), true);
+  assert.notEqual(publish(unapproved,true).status,0,'unsigned legacy approval is insufficient');
+  assert.equal(recordClientReview({store,directory:unapprovedPending,scope,scopeDigest,
+    proof:reviewer.proof(scope,{directory:unapprovedPending,scopeDigest},'approve','en')}),true);
+  const leakDestination=path.join(root,'leaking-pdf'),leakPending=leakDestination+'.pending';
+  const leakDigest=makePackage(leakPending,scope,'Authorization: Bearer CANARY_119');
+  assert.equal(store.approveDelivery(scope,leakDigest,'operator_a'),true);
+  assert.equal(recordClientReview({store,directory:leakPending,scope,scopeDigest,
+    proof:reviewer.proof(scope,{directory:leakPending,scopeDigest},'approve','en')}),true);
+  const leak=publish(leakDestination,true);
+  assert.equal(leak.status,1);
+  assert.match(leak.stderr,/CLIENT_ARTIFACT_PRIVACY_REVIEW_REQUIRED/);
+  assert.equal(fs.existsSync(leakDestination),false);
+  assert.equal(fs.existsSync(leakPending),true);
+
   const first = publish(unapproved, true);
   assert.equal(first.status, 0, first.stderr);
   assert.equal(inspectPackage(unapproved).length, 64);
@@ -198,13 +216,5 @@ test('Phase B-D fixture flow binds quote, guarded execution and approved deliver
   assert.match(rejected.stderr, /delivery_scope_mismatch/);
   assert.equal(fs.existsSync(crossTenant), false);
   assert.equal(fs.existsSync(crossTenantPending), true);
-  const leakDestination=path.join(root,'leaking-pdf'),leakPending=leakDestination+'.pending';
-  const leakDigest=makePackage(leakPending,scope,'Authorization: Bearer CANARY_119');
-  assert.equal(store.approveDelivery(scope,leakDigest,'operator_a'),true);
-  const leak=publish(leakDestination,true);
-  assert.equal(leak.status,1);
-  assert.match(leak.stderr,/CLIENT_ARTIFACT_PRIVACY_REVIEW_REQUIRED/);
-  assert.equal(fs.existsSync(leakDestination),false);
-  assert.equal(fs.existsSync(leakPending),true);
   store.close();
 });

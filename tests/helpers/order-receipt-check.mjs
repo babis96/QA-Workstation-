@@ -42,9 +42,13 @@ export async function checkOrderReceipt({scenario,scope,directory,digest,executa
   let pages;
   try{pages=checkDeliveryVisual(file,lang).pages;}
   catch(error){
-   const page=/page-(\d+)\.ppm/.exec(error.message)?.[1];
-   const excerpt=page?execFileSync('pdftotext',['-f',page,'-l',page,'-layout',file,'-'],{encoding:'utf8'}).slice(0,1000):'';
-   throw Error('ORDER_VISUAL '+scenario.id+' '+lang+' '+error.message+' '+JSON.stringify(excerpt));
+   // Preserve only fixed diagnostic codes. PDF text and temporary paths stay private.
+   const message=String(error.message||'');
+   const known=['NOTO_FONT_MISSING','INVALID_PDF_CONTENT','INVALID_PDF_PAGES','RASTER_PAGE_COUNT',
+    'INVALID_RASTER','INVALID_RASTER_SIZE','SPARSE_PAGE_','PRIVATE_RECORD_INVALID',
+    'PRIVATE_ARTIFACT_INVALID','PDF_VISUAL_PAGES_INVALID'];
+   const code=known.find(value=>message.includes(value))||'VISUAL_CHECK_FAILED';
+   throw Error('ORDER_VISUAL '+scenario.id+' '+lang+' '+code);
   }
   const matches=await verifyPrintedCaptures({pdf:file,directory,provenance:receipt.captureProvenance,executablePath});
   assert.equal(matches.length,new Set(receipt.captureProvenance.map(c=>c.sha256)).size);
