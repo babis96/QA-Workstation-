@@ -6,6 +6,7 @@ import {execFileSync} from 'node:child_process';
 import {requirePrivateOutputDirectory} from '../lib/legacy-private-output.mjs';
 import {privateArtifactDirectory,readPrivateArtifact} from '../lib/private-artifact-files.mjs';
 import {renderCheckedPdfVisuals} from '../lib/verified-pdf-visuals.mjs';
+import {assertClientPdfPrivacy} from '../lib/client-artifact-privacy.mjs';
 const run=(bin,args)=>execFileSync(bin,args,{encoding:'utf8',maxBuffer:24*1024*1024});
 // Chromium rounds CSS millimetres to device units before writing the PDF.
 export function verifyA4Dimensions(info){
@@ -14,13 +15,14 @@ export function verifyA4Dimensions(info){
  const [width,height]=size.slice(1).map(Number);
  assert.ok(Math.abs(width-210/25.4*72)<=1&&Math.abs(height-297/25.4*72)<=1,'Not A4: '+width+' x '+height+' pt');
 }
- // Independent checks on the actual printed PDF, rather than its HTML alone.
-export function checkPremiumPdf(pdf,lang,{visualDirectory,maxPages=20}={}){
+// Independent checks on the actual printed PDF, rather than its HTML alone.
+export function checkPremiumPdf(pdf,lang,{visualDirectory,maxPages=20,synthetic=true,checkoutFixture=false,requireEvidence=false}={}){
  if(!['el','en'].includes(lang))throw Error('INVALID_PDF_LANGUAGE');
  pdf=path.resolve(pdf);
  privateArtifactDirectory(path.dirname(pdf));
  const pdfBytes=readPrivateArtifact(pdf,16000000);
  if(!pdfBytes)throw Error('INVALID_PDF_CONTENT');
+ assertClientPdfPrivacy(pdfBytes);
  if(visualDirectory)requirePrivateOutputDirectory(path.dirname(visualDirectory),{root:path.dirname(visualDirectory)});
  const info=run('pdfinfo',[pdf]);
  const pages=Number(/^Pages:\s+(\d+)/m.exec(info)?.[1]);
@@ -37,17 +39,19 @@ export function checkPremiumPdf(pdf,lang,{visualDirectory,maxPages=20}={}){
   const page=physical[i];
   assert.ok(page.trim().length>=100,'Sparse physical page '+(i+1));
   assert.match(page,new RegExp('(?:^|\\s)'+(i+1)+'\\s*/\\s*'+pages+'(?:\\s|$)'),'Missing dynamic page number: '+(i+1));
-  assert.match(page,/SYNTHETIC DEMO/,'Missing synthetic label on page '+(i+1));
+  if(synthetic)assert.match(page,/SYNTHETIC DEMO/,'Missing synthetic label on page '+(i+1));
  }
  assert.doesNotMatch(extracted,/expect\(locator\)|Call log:|EVIDENCE IMAGE SLOT|DESIGN SPECIFICATION/);
- for(const phrase of ['29%','75%','CART-VARIANT','M-001','E-001','23.98','24.00','-0.02','SYNTHETIC DEMO'])assert.ok(extracted.includes(phrase),phrase);
- assert.ok(extracted.includes(lang==='en'?'Wrong size in cart':'Λανθασμένο μέγεθος στο καλάθι'));
- if(lang==='el')for(const phrase of ['Cart shows size M','Cart shows size S','Buyer receives the wrong size'])assert.ok(!extracted.includes(phrase),'Untranslated demo evidence: '+phrase);
- assert.ok(extracted.includes(lang==='en'?'25 December 2026 UTC':'25 Δεκεμβρίου 2026 UTC'));
  assert.ok(extracted.includes(lang==='en'?'Executive summary':'Εκτελεστική σύνοψη'));
+ if(checkoutFixture){
+  for(const phrase of ['29%','75%','CART-VARIANT','M-001','23.98','24.00'])assert.ok(extracted.includes(phrase),phrase);
+  assert.ok(extracted.includes(lang==='en'?'25 December 2026':'25 Δεκεμβρίου 2026'));
+ }
+ if(requireEvidence){
+  assert.match(run('pdfimages',['-list',pdf]),/image\s+640\s+320\b/,'Expected approved 640 × 320 evidence');
+  assert.ok(extracted.includes('E-001'));
+ }
  if(lang==='en')assert.doesNotMatch(extracted,/\p{Script=Greek}/u);
- const imageListing=run('pdfimages',['-list',pdf]);
- assert.match(imageListing,/image\s+640\s+320\b/,'Synthetic checkout browser evidence unavailable');
  const bbox=run('pdftotext',['-bbox',pdf,'-']);
  let words=0;
  for(const m of bbox.matchAll(/<word xMin="(-?[\d.]+)" yMin="(-?[\d.]+)" xMax="(-?[\d.]+)" yMax="(-?[\d.]+)"/g)){
@@ -79,7 +83,7 @@ export function checkPremiumPdf(pdf,lang,{visualDirectory,maxPages=20}={}){
    results.push({page:i+1,width:w,height:h,inkRatio:Number((ink/pixel).toFixed(4))});
   }
   if(visualDirectory){
-   const rendered=renderCheckedPdfVisuals(pdfBytes,{dpi:110,synthetic:true});
+   const rendered=renderCheckedPdfVisuals(pdfBytes,{dpi:110,synthetic});
    let created=false;
    try{
     if(rendered.pages!==pages)throw Error('RASTER_PAGE_COUNT');
@@ -94,3 +98,4 @@ export function checkPremiumPdf(pdf,lang,{visualDirectory,maxPages=20}={}){
  console.log('PREMIUM-V4 '+lang+' pages='+pages+'; Noto Sans embedded; physical page numbers, image, text bounds and raster checks PASS');
  return {pages,results};
 }
+

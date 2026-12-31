@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0013",
+  "project": "QA",
+  "parent_id": "QA-0000",
+  "level": 1,
+  "title": "Lock the supplied Canva V4 client report design",
+  "outcome": "Render the supplied Canva V4 visual design with dynamic, evidence-safe report data and prevent silent design changes. Supersedes the visual design direction in QA-0012.",
+  "status": "awaiting_verification",
+  "revision": 6,
+  "priority": 2,
+  "required": false,
+  "required_capability": 3,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Align the report layout with the supplied nine-page synthetic reference and preserve evidence and privacy gates.",
+    "Pin the design files and independently pin the manifest in regression tests. Run bilingual and PDF checks."
+  ],
+  "scope": {
+    "include": [
+      "Canva V4 layout, offline fonts, visual proof and tamper detection."
+    ],
+    "exclude": [
+      "Main branch changes, live customer execution, paid calls and release certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "dashboard/premium-report.mjs",
+      "purpose": "Review the existing premium report renderer."
+    },
+    {
+      "path": "dashboard/premium-report.css",
+      "purpose": "Review the existing layout styles."
+    },
+    {
+      "path": "dashboard/premium-quality-gate.mjs",
+      "purpose": "Review the existing report validation."
+    }
+  ],
+  "outputs": [
+    "dashboard/premium-report.mjs",
+    "dashboard/premium-report.css",
+    "dashboard/premium-v4-layout.mjs",
+    "dashboard/premium-quality-gate.mjs",
+    "dashboard/premium-design-lock.mjs",
+    "dashboard/premium-design-lock.json",
+    "dashboard/fonts/noto-sans-regular.woff.b64",
+    "dashboard/fonts/noto-sans-bold.woff.b64",
+    "dashboard/fonts/OFL.txt",
+    "tests/fixtures/premium-v4-checkout.mjs",
+    "tests/premium-editorial-layout.test.mjs",
+    "tests/premium-design-lock.test.mjs",
+    "scripts/render-premium-design-proof.mjs",
+    "docs/report-template-v4-lock.md",
+    "scripts/check-premium-pdf.mjs",
+    "tests/premium-v4-physical.test.mjs"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 60,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "The renderer identifies the locked Canva V4 design.",
+      "check": {
+        "kind": "file_contains",
+        "path": "dashboard/premium-report.mjs",
+        "text": "canva-v4"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "The design lock tests include tampering detection.",
+      "check": {
+        "kind": "file_contains",
+        "path": "tests/premium-design-lock.test.mjs",
+        "text": "tamper"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798692562,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798692563,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798692595,
+      "actor": "codex",
+      "action": "release",
+      "detail": "Include the physical PDF checker and its regression test in the scoped outputs."
+    },
+    {
+      "at": 1798692596,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Cover physical PDF validation in the design lock work. | before=4a55ea0d2321d4912e6b4b87b65a0a126a4e2312d82b3afe9d43179d86a54282 after=5f093771ead48b07365736b1b23bc58e02ad68797a3e5236af1b710986de4205"
+    },
+    {
+      "at": 1798692596,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798692944,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}
