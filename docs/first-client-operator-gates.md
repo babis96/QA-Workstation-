@@ -73,3 +73,17 @@ contracts in Chromium, Firefox and WebKit. It accepts optional comma-separated
 complete the matrix and exits with code 2. Observations bind the synthetic
 fixture, variant, browser and viewport. They are never merchant approval or
 independent certification. The command accepts no target URL or credentials.
+
+## Synthetic checkout and case coverage
+
+Run `node scripts/ecja-local-checkout.mjs` for the fixed owned-cart cases.
+The runner allows only the exact planned synthetic line changes, blocks
+submission, and verifies cleanup before reporting an observation. It uses
+an isolated temporary database. No merchant URL is accepted.
+
+Run `node scripts/ecja-local-coverage.mjs --plan` to enumerate the 121
+catalog cases. Without `--plan` the command runs the locally implemented
+checkout and financial contracts and reports explicit blockers for the rest.
+The default catalog run exits 2 while any case or browser is unverified.
+Use `--ids` and `--engines` for a narrower diagnostic. The result remains
+synthetic and cannot authorize a merchant run.
