@@ -20,7 +20,8 @@ for (const S of loadSites()) {
       const targetURL = new URL(target, S.baseURL);
       if (targetURL.origin !== new URL(S.baseURL).origin) throw Error('performance target outside site origin');
       const use = testInfo.project.use as any;
-      const opts = { viewport: use.viewport, userAgent: use.userAgent, deviceScaleFactor: use.deviceScaleFactor, isMobile: use.isMobile, hasTouch: use.hasTouch };
+      const opts = { viewport: use.viewport, userAgent: use.userAgent, deviceScaleFactor: use.deviceScaleFactor, isMobile: use.isMobile, hasTouch: use.hasTouch,
+        ...(use.storageState ? { storageState: use.storageState } : {}) };
       const runs: { lcp: number; cls: number; ttfb: number }[] = [];
       for (let i = 0; i < n; i++) {
         const ctx = await browser.newContext(opts);

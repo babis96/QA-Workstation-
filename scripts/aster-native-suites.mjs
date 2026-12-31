@@ -21,15 +21,22 @@ try{
   const cli=createRequire(path.join(root,'package.json')).resolve('@playwright/test/cli');
   const env={...process.env,QA_SITES:sites,ASTER_NATIVE_TEMP:tmp,ASTER_NATIVE_OUTPUT:out};
   delete env.SITE_URL;
+  const extended=process.argv.includes('--extended');
+  env.ASTER_NATIVE_EXTENDED=extended?'1':'0';
+  // Never send unrelated QA credentials to an Aster target.
+  const login=extended&&env.ASTER_SYNTHETIC_LOGIN==='1'&&env.QA_USER==='buyer@aster.test'&&!!env.QA_PASS;
+  for(const key of Object.keys(env))if(/^QA_(USER|PASS)(_|$)/.test(key))delete env[key];
+  if(login){env.QA_USER='buyer@aster.test';env.QA_PASS=process.env.QA_PASS;}
   const r=spawnSync(process.execPath,[cli,'test','--config',path.join(root,'playwright.aster-native.config.ts')],{cwd:root,env,stdio:'inherit'});
   if(r.error)throw r.error;
   if(!fs.existsSync(out))process.exitCode=2;
   else {
     const report=JSON.parse(fs.readFileSync(out,'utf8'));
-    const incomplete=!nativeEvidenceComplete(report,plan.targets);
+    const incomplete=!nativeEvidenceComplete(report,plan.targets,extended);
     const failed=Object.values(report.cases).some(s=>Object.values(s).some(c=>c.failed));
+    const warnings=Object.values(report.cases).some(s=>Object.values(s).some(c=>c.warnings));
     console.log('Native suites evidence: '+out);
-    process.exitCode=incomplete?2:failed||r.status!==0?1:0;
+    process.exitCode=incomplete?2:failed||warnings||r.status!==0?1:0;
   }
 }catch(e){console.error(e.message);process.exitCode=2;}
 finally{if(tmp)fs.rmSync(tmp,{recursive:true,force:true});}

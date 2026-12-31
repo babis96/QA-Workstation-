@@ -12,7 +12,7 @@ export type ExtraSite = Site & {
   a11yPages?: { paths?: string[]; max?: number };
   weight?: { paths?: string[]; budgets?: { totalBytes?: number; requests?: number; imageBytes?: number } };
   privacy?: { trackerHosts?: string[] };
-  http?: { redirects?: string[] };
+  http?: { redirects?: string[]; privateStaging?: boolean };
 };
 export const X = (S: Site) => S as ExtraSite;
 

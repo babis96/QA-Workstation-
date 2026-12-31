@@ -24,11 +24,15 @@ async function toCheckout(page: Page, S: any) {
   const title = await openFirstProduct(page, S);
   test.skip(title === null, 'δεν βρέθηκε προϊόν');
   const add = page.locator(S.addToCart).first();
+  await add.waitFor({ state: 'visible', timeout: 15000 }).catch(() => {});
   test.skip(await add.count() === 0, 'δεν βρέθηκε κουμπί προσθήκης');
-  await add.evaluate((el: HTMLElement) => el.click());
-  await page.waitForTimeout(1200);
+  // Wait for the actual customer action and any resulting cart request.
+  await add.click();
+  await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
   await gotoGuarded(page, originOf(S) + S.cartPath, 'καλάθι');
   const co = page.locator(S.checkout).first();
+  // Client-rendered carts may not have hydrated when navigation completes.
+  await co.waitFor({ state: 'visible', timeout: 15000 }).catch(() => {});
   test.skip(await co.count() === 0, 'δεν βρέθηκε σύνδεσμος checkout');
   await co.click({ timeout: 15000 });
   await page.waitForLoadState('domcontentloaded');
@@ -53,6 +57,10 @@ for (const S of loadSites()) {
         const c=await coveredBy(page,S.journeyA11y.menu);if(c)issues.push('μενού: '+c);
       }
       const title = await openFirstProduct(page, S);
+      test.skip(title===null, 'δεν βρέθηκε προϊόν');
+      const add=page.locator(S.addToCart!).first();
+      await add.waitFor({state:'visible',timeout:15000}).catch(()=>{});
+      test.skip(await add.count()===0, 'δεν βρέθηκε κουμπί προσθήκης');
       if (title !== null) {
         const c = await coveredBy(page, S.addToCart!); if (c) issues.push(`κουμπί προσθήκης: ${c}`);
         if(S.journeyA11y?.variant) {

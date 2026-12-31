@@ -13,18 +13,19 @@ for (const S of loadSites()) {
       test.skip(testInfo.project.name !== 'desktop', 'μόνο desktop');
       test.setTimeout(120000);
       const c = X(S).weight;
-      const ctx0 = await browser.newContext(); const p0 = await ctx0.newPage();
+      const storageState = testInfo.project.use.storageState;
+      const ctx0 = await browser.newContext({ storageState }); const p0 = await ctx0.newPage();
       const paths = (await samplePaths(p0, S, c?.paths, 3)); await ctx0.close();
       const w: string[] = [];
       for (const p of paths) {
-        const ctx = await browser.newContext(); const page = await ctx.newPage();
+        const ctx = await browser.newContext({ storageState }); const page = await ctx.newPage();
         const rows: { url: string; bytes: number; type: string; enc: string }[] = [], pending: Promise<void>[] = [];
         page.on('response', r => pending.push((async () => {
           try { const s = await Promise.race([r.request().sizes(), new Promise<never>((_, rej) => setTimeout(() => rej(new Error('sizes timeout')), 5000))]); const h = r.headers(); rows.push({ url: r.url(), bytes: s.responseBodySize + s.responseHeadersSize, type: (h['content-type'] || '').split(';')[0], enc: h['content-encoding'] || '' }); } catch {}
         })()));
         try {
           const resp = await page.goto(origin + p, { waitUntil: 'domcontentloaded', timeout: 25000 }).catch(() => null);
-          if (!resp || resp.status() >= 400) continue;
+          if (!resp || resp.status() >= 400) throw Error(`Δεν ολοκληρώθηκε η μέτρηση βάρους για ${p}`);
           await page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {}); // τρίτα scripts που κρεμούν δεν αποτυγχάνουν τον έλεγχο
           for (let seen = -1; seen !== pending.length;) { seen = pending.length; await Promise.all(pending); await page.waitForTimeout(400); } // περιμένει να ολοκληρωθούν και οι τελευταίες απαντήσεις
           const x = R.weightIssues({

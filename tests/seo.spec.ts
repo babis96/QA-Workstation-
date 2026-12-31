@@ -8,6 +8,10 @@ for (const S of loadSites()) {
     test('βασικά στοιχεία SEO στην αρχική', async ({ page }, testInfo) => {
       test.skip(testInfo.project.name !== 'desktop', 'μόνο desktop');
       await page.goto(S.baseURL);
+      // Client-rendered storefronts can finish navigation before their heading
+      // and product images are available.
+      await page.locator('h1').first().waitFor({ state: 'visible', timeout: 15000 });
+      await page.waitForLoadState('networkidle', { timeout: 15000 });
       const title = await page.title();
       expect.soft(title.length, 'μήκος τίτλου (10-70)').toBeGreaterThanOrEqual(10);
       expect.soft(title.length, 'μήκος τίτλου (10-70)').toBeLessThanOrEqual(70);

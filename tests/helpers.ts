@@ -78,11 +78,11 @@ export async function botBlocked(page: Page): Promise<boolean> {
 
 // Πλοήγηση που, αν μπλοκαριστεί από bot protection, δηλώνεται ως προειδοποίηση και όχι ως αποτυχία.
 export async function gotoGuarded(page: Page, url: string, label: string) {
-  try { await page.goto(url, { timeout: 15000 }); }
+  try { await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 20000 }); }
   catch (e: any) {
     if (/ERR_ABORTED|ERR_EMPTY_RESPONSE|ERR_CONNECTION_RESET|ERR_HTTP2|Timeout/.test(String(e.message))) {
-      warn(test.info(), `${label}: η πλοήγηση ακυρώθηκε ή καθυστέρησε (πιθανό bot protection)`);
-      test.skip(true, 'bot protection');
+      warn(test.info(), `${label}: η πλοήγηση ακυρώθηκε ή καθυστέρησε. Η αιτία δεν επιβεβαιώθηκε.`);
+      test.skip(true, 'η πλοήγηση δεν ολοκληρώθηκε');
     }
     throw e;
   }

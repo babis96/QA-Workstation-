@@ -2,7 +2,7 @@ import { test } from '@playwright/test';
 import { loadSites, off, originOf, BLOCKED, warn } from './helpers';
 import { X, report } from './extra-helpers';
 import * as R from '../lib/rules.cjs';
-import { request, follow, tlsInfo } from '../lib/http-checks.cjs';
+import { request, follow, tlsInfo, privateEmptySitemap } from '../lib/http-checks.cjs';
 
 // Μόνο GET/HEAD προς το ίδιο origin (και TLS handshake). Δεν γίνεται καμία αλλαγή στο site.
 for (const S of loadSites()) {
@@ -79,7 +79,11 @@ for (const S of loadSites()) {
         let x = R.sitemapIssues(sm.body, origin);
         let locs = x.locs;
         if (x.isIndex && locs[0] && new URL(locs[0]).origin === origin) { const child = await request(locs[0]); x = R.sitemapIssues(child.body, origin); locs = x.locs; }
-        r.errors.push(...x.errors); r.warnings.push(...x.warnings);
+        const intentionalEmpty = X(S).http?.privateStaging === true && robots.status === 200 &&
+          privateEmptySitemap(robots.body, sm.body) && x.errors.every((e: string) => e === 'HTTP-SITEMAP-EMPTY');
+        if (intentionalEmpty) r.warnings.push('HTTP-SITEMAP-PRIVATE-EMPTY intentionally has no indexable URLs');
+        else r.errors.push(...x.errors);
+        r.warnings.push(...x.warnings);
         for (const u of locs.filter(u => { try { return new URL(u).origin === origin; } catch { return false; } }).slice(0, 5)) {
           const p = await request(u);
           if (p.status >= 400 && !BLOCKED.includes(p.status)) r.errors.push(`HTTP-SITEMAP-URL ${p.status} ${u}`);

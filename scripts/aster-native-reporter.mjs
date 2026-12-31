@@ -24,7 +24,7 @@ export default class NativeReporter {
   onEnd(result){
     fs.writeFileSync(process.env.ASTER_NATIVE_OUTPUT,JSON.stringify({
       status:result.status,globalErrors:this.errors,cases:this.cases,
-      note:'Original Workstation suites. Failures include injected defects; skips and warnings are not passes. This report does not certify a release.'
+      note:'Workstation suites with the journey readiness fix. Failures include injected defects; skips and warnings are not passes. This report does not certify a release.'
     },null,2),{flag:'wx',mode:0o600});
   }
 }
