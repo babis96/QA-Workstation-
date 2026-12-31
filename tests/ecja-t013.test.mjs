@@ -79,7 +79,10 @@ test('T013 verifies title and EUR24, reports missing price and denies unapproved
    assert.ok(receipt.results.every(r=>r.status==='unexpected'));
    const html=fs.readFileSync(path.join(staged.directory,'premium-en.html'),'utf8');
    assert.match(html,/Open \/product\/t42 in chromium/i);assert.match(html,/charged amount was not verified/i);assert.doesNotMatch(html,/PRIVATE_CANARY/);
-   assert.match(html,/Product price/i);assert.match(html,/Verified fixture capture/);assert.match(html,/Not observed/);assert.match(html,/data:image\/png;base64,/);
+   assert.ok(/Product price/i.test(html),'T013_PRICE_FINDING_MISSING');
+   assert.ok(html.includes('Approved original browser evidence'),'T013_REPORT_EVIDENCE_LABEL');
+   assert.ok(html.includes('Not observed'),'T013_UNOBSERVED_VALUE_MISSING');
+   assert.ok(/data:image\/png;base64,/.test(html),'T013_CAPTURE_MISSING');
    const pdf=path.join(staged.directory,'premium-en.pdf');
    const text=execFileSync('pdftotext',[pdf,'-'],{encoding:'utf8'});
    assert.match(text,/Product price/i);assert.match(text,/Not observed/);
