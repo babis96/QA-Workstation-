@@ -84,7 +84,7 @@ jobs:
           printf 'source=%s\nmanifest=%s\ntree=%s\nreceipt=%s\n' "$source" "$manifest" "$tree" "$receipt" >> "$GITHUB_OUTPUT"
       - name: Verify signed deployment proofs and Git object provenance
         run: |
-          node --test tests/comparison-proof.test.mjs
+          node --test tests/comparison-proof.test.mjs tests/first-client-failure-cause.test.mjs
           python3 -m unittest discover -s tests/python -p test_integrated_git_verifier.py -v
       - name: Check first-client records and synthetic portal
         env:
