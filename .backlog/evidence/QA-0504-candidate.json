@@ -2,12 +2,12 @@
   "schema_version": 1,
   "package_id": "QA-0504",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "6e928779e1a64f243b98a8195544a8a4fd4cebbb",
+  "source_commit": "588563b602aa623dcc95886a49a0b07136062265",
   "engineering_complete": false,
   "artifacts": [
     {
       "path": ".backlog/verification-handoff.json",
-      "sha256": "39ec2987f9121f59df7284588239bb8457597c7121ebbf1febe6ed0508a6abee"
+      "sha256": "c58a302a78901627d60351791fffd50b2e503ef6c0863a001b609ee80946d702"
     },
     {
       "path": "docs/independent-ci.md",
@@ -321,6 +321,24 @@
       ],
       "log_path": ".backlog/evidence/logs/QA-0504-scoped-refresh.log",
       "log_sha256": "662801b01d9565ec89fe313437bd8b0047e5a9c74975ea3335f8013b15be46a5"
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/product-gate-attestation.test.mjs tests/product-gate-verifier.test.mjs",
+      "exit_code": 0,
+      "executed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "dashboard and CLI fail closed without independently pinned complete gate evidence",
+        "mandatory verifier rejects missing, duplicate, skipped and forged summaries",
+        "mandatory verifier rejects missing or misplaced TAP plans and truncated trailers",
+        "mandatory suite paths accept both module formats and reject traversal"
+      ],
+      "raw_sha256": "d6a82a78b8f18f3a5010a5195673a23bfd9ea4397525c4542b5f4f35b68de7c2",
+      "log_path": ".backlog/evidence/logs/QA-0504-rubric-refresh.log",
+      "log_sha256": "d6a82a78b8f18f3a5010a5195673a23bfd9ea4397525c4542b5f4f35b68de7c2",
+      "source_commit": "588563b602aa623dcc95886a49a0b07136062265",
+      "environment": "Local synthetic checks of the refreshed source-bound handoff."
     }
   ],
   "coverage": [

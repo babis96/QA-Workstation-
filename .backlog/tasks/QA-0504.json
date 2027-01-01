@@ -7,7 +7,7 @@
   "title": "Independent verification and minimal operator handoff",
   "outcome": "Independent verification and minimal operator handoff with scoped evidence and preserved original requirements.",
   "status": "awaiting_verification",
-  "revision": 19,
+  "revision": 23,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -65,7 +65,7 @@
   ],
   "limits": {
     "minutes": 120,
-    "attempts": 6,
+    "attempts": 7,
     "max_spend_minor": 0,
     "currency": "EUR"
   },
@@ -215,6 +215,30 @@
     },
     {
       "at": 1798789753,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798791824,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Refresh verification handoff after the finding-review source changed."
+    },
+    {
+      "at": 1798791825,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Allow one additional zero-spend attempt for a changed source-bound handoff. | before=247acb6414e68149287989ddc2d2fc1673cdd8918910cf59109e72896ba873d3 after=4ebce0b598ee3c4716854b90b2fc2b15712e3548be7dd4678c440412856a8ade"
+    },
+    {
+      "at": 1798791826,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798791982,
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"

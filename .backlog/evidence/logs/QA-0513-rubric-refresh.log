@@ -1,0 +1,26 @@
+✔ finding severity requires signed adjudication for each of the four levels (47.888049ms)
+✔ finding confidence stays separate from severity and low confidence cannot approve (16.654109ms)
+✔ finding impact requires scoped bilingual evidence and never infers a charge (12.726252ms)
+✔ finding guidance uses recorded causes and labels unclassified failures (10.081134ms)
+✔ finding review binds exact evidence and missing oracles block observations (8.905695ms)
+✔ clusters preserve evidence and isolate tenant order and run (2.198046ms)
+✔ finding assessments require a current tenant-scoped human reviewer identity (21.364235ms)
+✔ guarded Chromium collects local fixture findings (1823.762229ms)
+✔ delivery review requires a separately signed identity bound to the exact decision (20.750106ms)
+✔ identity rejects foreign issuer, audience, tenant, subject, role and machine authentication (37.925254ms)
+✔ identity rejects invalid keys, algorithms, duplicate trust and token tampering (17.541725ms)
+✔ identity validates authentication freshness and expiry at the review time (18.417612ms)
+✔ revoking the trusted human identity invalidates a previously signed decision (9.982124ms)
+✔ the durable review store refuses old submissions and rechecks revocation before publication (33.263147ms)
+✔ OIDC authorization code with PKCE authenticates the exact review (106.555542ms)
+✔ OIDC rejects insecure endpoints by default and failed exchanges (31.551617ms)
+✔ OIDC times out and releases its loopback listener without a response (105.049234ms)
+✔ demo workflow triage writes only to the selected private directory (380.7714ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4920.792105

@@ -2,12 +2,12 @@
   "schema_version": 1,
   "package_id": "QA-0513",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "baeb0cadc4f8082e9d7d8b6325d7bcb54479218a",
+  "source_commit": "588563b602aa623dcc95886a49a0b07136062265",
   "engineering_complete": false,
   "artifacts": [
     {
       "path": "lib/finding-assessment.mjs",
-      "sha256": "e3ccbb9906f153c65445a6da8d2e2a5f95c899934e5d5077b9fdd2e996443e35"
+      "sha256": "3d10b7057564e9fdec19ec288461e4c5fbb8992500b0c6b168c4e09272f2e48c"
     },
     {
       "path": "lib/qbe-delivery-reviews.cjs",
@@ -48,6 +48,30 @@
     {
       "path": "tests/qbe-workflow-triage.test.mjs",
       "sha256": "16a9f6ae0fd4e5df6dd4179ded217f31fc1be5673eebf6c1271cf1dd3431cdca"
+    },
+    {
+      "path": "tests/first-client-finding-rubric.test.mjs",
+      "sha256": "cab78fb7ff0e19892c0e4271d3d85c3e8e9b6d55c875bae1f668430bbbbe8345"
+    },
+    {
+      "path": "lib/phase-eh-business.mjs",
+      "sha256": "e7a3713e5af8682ab515e83b59f8a4b6471a9deb99eaabe77e89f7ccdddc18d5"
+    },
+    {
+      "path": "lib/fixture-business-oracle.mjs",
+      "sha256": "7baa4f1ab18bae9aad1568d0275f226b09a34c6defe5ffb5f4db71ab148d0a0e"
+    },
+    {
+      "path": "dashboard/report-intelligence.mjs",
+      "sha256": "050dd2725f0f1cfe104003c8f9431ec5600b4f3a4aeac8098b788ad913630a06"
+    },
+    {
+      "path": "tests/fixtures/premium-v4-checkout.mjs",
+      "sha256": "39306481c0d71fa54aeb723b3b852090ff412fa0252b163ca045fe5ed81bc08e"
+    },
+    {
+      "path": "tests/helpers/finding-review.mjs",
+      "sha256": "c6983041c92bb6f083ca16832a6f7cb2d2e85f7491fdb8dfba88de24fe664c99"
     }
   ],
   "verification": [
@@ -75,7 +99,40 @@
       "raw_sha256": "848e25abe168f0f34d68d4af2439fcd1b1ab23e29c8b9cdf8430c2c7e2adef0f",
       "log_path": ".backlog/evidence/logs/QA-0513-r1.log",
       "log_sha256": "b32c0598cd0c5a154a20f41f5c2a917de928f3926a18789b9e7a40b54a23ca14",
-      "environment": "Clean detached checkout; diagnostic Chromium 158 where used. No independent certification."
+      "environment": "Clean detached checkout; diagnostic Chromium 158 where used. No independent certification.",
+      "source_commit": "baeb0cadc4f8082e9d7d8b6325d7bcb54479218a"
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/qbe-finding-review-identity.test.mjs tests/qbe-review-identity.test.cjs tests/qbe-review-oidc.test.cjs tests/qbe-workflow-triage.test.mjs tests/qbe-finding-clusters.test.cjs tests/qbe-fixture-findings.test.mjs tests/first-client-finding-rubric.test.mjs",
+      "exit_code": 0,
+      "executed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "finding severity requires signed adjudication for each of the four levels",
+        "finding confidence stays separate from severity and low confidence cannot approve",
+        "finding impact requires scoped bilingual evidence and never infers a charge",
+        "finding guidance uses recorded causes and labels unclassified failures",
+        "finding review binds exact evidence and missing oracles block observations",
+        "clusters preserve evidence and isolate tenant order and run",
+        "finding assessments require a current tenant-scoped human reviewer identity",
+        "guarded Chromium collects local fixture findings",
+        "delivery review requires a separately signed identity bound to the exact decision",
+        "identity rejects foreign issuer, audience, tenant, subject, role and machine authentication",
+        "identity rejects invalid keys, algorithms, duplicate trust and token tampering",
+        "identity validates authentication freshness and expiry at the review time",
+        "revoking the trusted human identity invalidates a previously signed decision",
+        "the durable review store refuses old submissions and rechecks revocation before publication",
+        "OIDC authorization code with PKCE authenticates the exact review",
+        "OIDC rejects insecure endpoints by default and failed exchanges",
+        "OIDC times out and releases its loopback listener without a response",
+        "demo workflow triage writes only to the selected private directory"
+      ],
+      "raw_sha256": "1f5501994177795c164e2390eedcb66f9fb5c93dd4b104162033a75eb78ab577",
+      "log_path": ".backlog/evidence/logs/QA-0513-rubric-refresh.log",
+      "log_sha256": "1f5501994177795c164e2390eedcb66f9fb5c93dd4b104162033a75eb78ab577",
+      "source_commit": "588563b602aa623dcc95886a49a0b07136062265",
+      "environment": "Local synthetic checks; browser test used diagnostic Chromium 158. The pinned browser is rechecked in CI."
     }
   ],
   "coverage": [
@@ -211,9 +268,14 @@
         "AC1",
         "AC2"
       ],
-      "disposition": "UNVERIFIED",
-      "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. Human identity, role enrollment and actual review decisions remain external. Local test identities do not authorize delivery."
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/first-client-finding-rubric.test.mjs",
+          "namedCheck": "finding severity requires signed adjudication for each of the four levels"
+        }
+      ],
+      "remaining": "Scoped synthetic golden checks now exercise this criterion. Independent semantic review and actual authorized reviewer decisions remain required."
     },
     {
       "id": "RIE-011",
@@ -221,9 +283,14 @@
         "AC1",
         "AC2"
       ],
-      "disposition": "UNVERIFIED",
-      "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. Human identity, role enrollment and actual review decisions remain external. Local test identities do not authorize delivery."
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/first-client-finding-rubric.test.mjs",
+          "namedCheck": "finding confidence stays separate from severity and low confidence cannot approve"
+        }
+      ],
+      "remaining": "Scoped synthetic golden checks now exercise this criterion. Independent semantic review and actual authorized reviewer decisions remain required."
     },
     {
       "id": "RIE-012",
@@ -231,9 +298,14 @@
         "AC1",
         "AC2"
       ],
-      "disposition": "UNVERIFIED",
-      "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. Human identity, role enrollment and actual review decisions remain external. Local test identities do not authorize delivery."
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/first-client-finding-rubric.test.mjs",
+          "namedCheck": "finding impact requires scoped bilingual evidence and never infers a charge"
+        }
+      ],
+      "remaining": "Scoped synthetic golden checks now exercise this criterion. Independent semantic review and actual authorized reviewer decisions remain required."
     },
     {
       "id": "RIE-013",
@@ -241,9 +313,14 @@
         "AC1",
         "AC2"
       ],
-      "disposition": "UNVERIFIED",
-      "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. Human identity, role enrollment and actual review decisions remain external. Local test identities do not authorize delivery."
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/first-client-finding-rubric.test.mjs",
+          "namedCheck": "finding guidance uses recorded causes and labels unclassified failures"
+        }
+      ],
+      "remaining": "Scoped synthetic golden checks now exercise this criterion. Independent semantic review and actual authorized reviewer decisions remain required."
     },
     {
       "id": "RIE-019",
