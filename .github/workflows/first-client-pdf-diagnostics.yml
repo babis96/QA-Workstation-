@@ -33,10 +33,9 @@ jobs:
           chmod 600 "$log"
           trap 'rm -f -- "$log"' EXIT
           export NODE_OPTIONS="--require=$GITHUB_WORKSPACE/scripts/qa-pdf-name-diagnostic.cjs"
-          for attempt in 1 2 3; do
+          for attempt in 1 2; do
             set +e
-            node --test --test-reporter=tap --test-concurrency=1 \
-              --test-name-pattern='H-03|H-04|H-05|H-06|H-07' tests/phase-eh-browser.test.mjs >"$log" 2>&1
+            node --test --test-reporter=tap --test-concurrency=1 tests/phase-eh-browser.test.mjs >"$log" 2>&1
             status=$?
             set -e
             echo "PDF_DIAG_ATTEMPT $attempt exit=$status"
