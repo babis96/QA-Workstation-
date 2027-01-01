@@ -6,8 +6,8 @@
   "level": 2,
   "title": "PDF structure inspection and H-07 regression",
   "outcome": "Resolve intermittent PDF name scanning failures while preserving active-content privacy controls.",
-  "status": "open",
-  "revision": 1,
+  "status": "awaiting_verification",
+  "revision": 3,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -89,7 +89,7 @@
       }
     }
   ],
-  "worker": null,
+  "worker": "codex",
   "lease": null,
   "result": null,
   "events": [
@@ -98,6 +98,18 @@
       "actor": "codex",
       "action": "add",
       "detail": "Task created"
+    },
+    {
+      "at": 1798840110,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798841347,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
     }
   ],
   "provenance": null
