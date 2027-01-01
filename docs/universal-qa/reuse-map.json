@@ -1,0 +1,812 @@
+{
+  "schema": 1,
+  "baseline": "d973a8ceddbddf3797d97f368c0c86acf465a3fc",
+  "scope": "Candidate references only. Review original acceptance, code and FIX crosswalk before implementation or reuse.",
+  "items": [
+    {
+      "id": "UQA-101",
+      "candidateSources": [
+        "QBE-001",
+        "UEA-001"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-001-01"
+    },
+    {
+      "id": "UQA-102",
+      "candidateSources": [
+        "QBE-004",
+        "APQA-003"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-003-07"
+    },
+    {
+      "id": "UQA-103",
+      "candidateSources": [
+        "QBE-041",
+        "APQA-003"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-003-04"
+    },
+    {
+      "id": "UQA-104",
+      "candidateSources": [
+        "QBE-043",
+        "UEA-033"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-007-08"
+    },
+    {
+      "id": "UQA-105",
+      "candidateSources": [
+        "APQA-019",
+        "UEA-021"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-004-02"
+    },
+    {
+      "id": "UQA-106",
+      "candidateSources": [
+        "RIE-002",
+        "RIE-003"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-006-01"
+    },
+    {
+      "id": "UQA-107",
+      "candidateSources": [
+        "UEA-035",
+        "ECJA-006"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-002-10"
+    },
+    {
+      "id": "UQA-108",
+      "candidateSources": [
+        "QBE-048",
+        "QBE-070"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-002-08"
+    },
+    {
+      "id": "UQA-109",
+      "candidateSources": [
+        "RIE-005",
+        "RIE-006"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-002-06"
+    },
+    {
+      "id": "UQA-110",
+      "candidateSources": [
+        "ECJA-008",
+        "QBE-050"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-004-01"
+    },
+    {
+      "id": "UQA-111",
+      "candidateSources": [
+        "QBE-068",
+        "APQA-022"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-008-01"
+    },
+    {
+      "id": "UQA-201",
+      "candidateSources": [
+        "UEA-014",
+        "UEA-004"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-007-09"
+    },
+    {
+      "id": "UQA-202",
+      "candidateSources": [
+        "QBE-017",
+        "UEA-016"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-007-09"
+    },
+    {
+      "id": "UQA-203",
+      "candidateSources": [
+        "QBE-017",
+        "RIE-006"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-005-05"
+    },
+    {
+      "id": "UQA-204",
+      "candidateSources": [
+        "QBE-018",
+        "RIE-027"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-007-11"
+    },
+    {
+      "id": "UQA-205",
+      "candidateSources": [
+        "QBE-043",
+        "UEA-011"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-003-05"
+    },
+    {
+      "id": "UQA-206",
+      "candidateSources": [
+        "APQA-016",
+        "APQA-017"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-005-06"
+    },
+    {
+      "id": "UQA-207",
+      "candidateSources": [
+        "APQA-006",
+        "UEA-016"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-005-01"
+    },
+    {
+      "id": "UQA-208",
+      "candidateSources": [
+        "APQA-022",
+        "QBE-068"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-008-02"
+    },
+    {
+      "id": "UQA-301",
+      "candidateSources": [
+        "QBE-040",
+        "QBE-045"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-003-03"
+    },
+    {
+      "id": "UQA-302",
+      "candidateSources": [
+        "APQA-018",
+        "QBE-045"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-003-04"
+    },
+    {
+      "id": "UQA-303",
+      "candidateSources": [
+        "APQA-002",
+        "APQA-006"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-003-08"
+    },
+    {
+      "id": "UQA-304",
+      "candidateSources": [
+        "UEA-016",
+        "UEA-017"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-005-01"
+    },
+    {
+      "id": "UQA-305",
+      "candidateSources": [
+        "UEA-008",
+        "UEA-017"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-007-20"
+    },
+    {
+      "id": "UQA-306",
+      "candidateSources": [
+        "UEA-015",
+        "UEA-021"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-007-12"
+    },
+    {
+      "id": "UQA-307",
+      "candidateSources": [
+        "QBE-058",
+        "RIE-008"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-007-14"
+    },
+    {
+      "id": "UQA-308",
+      "candidateSources": [
+        "UEA-015"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-007-14"
+    },
+    {
+      "id": "UQA-309",
+      "candidateSources": [
+        "ECJA-009",
+        "APQA-006"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-007-21"
+    },
+    {
+      "id": "UQA-310",
+      "candidateSources": [
+        "RIE-003"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-007-12"
+    },
+    {
+      "id": "UQA-311",
+      "candidateSources": [
+        "QBE-060",
+        "QBE-061"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-003-12"
+    },
+    {
+      "id": "UQA-312",
+      "candidateSources": [
+        "APQA-022"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-008-02"
+    },
+    {
+      "id": "UQA-401",
+      "candidateSources": [
+        "APQA-019",
+        "RIE-001"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-004-01"
+    },
+    {
+      "id": "UQA-402",
+      "candidateSources": [
+        "UEA-021",
+        "RIE-004"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-004-03"
+    },
+    {
+      "id": "UQA-403",
+      "candidateSources": [
+        "UEA-021"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-004-05"
+    },
+    {
+      "id": "UQA-404",
+      "candidateSources": [
+        "UEA-016",
+        "UEA-011"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-003-05"
+    },
+    {
+      "id": "UQA-405",
+      "candidateSources": [
+        "UEA-026",
+        "UEA-028"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-007-11"
+    },
+    {
+      "id": "UQA-406",
+      "candidateSources": [
+        "RIE-008",
+        "RIE-030"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-006-04"
+    },
+    {
+      "id": "UQA-407",
+      "candidateSources": [
+        "APQA-022"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-008-02"
+    },
+    {
+      "id": "UQA-501",
+      "candidateSources": [
+        "UEA-020",
+        "QBE-049"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-005-03"
+    },
+    {
+      "id": "UQA-502",
+      "candidateSources": [
+        "APQA-013",
+        "UEA-020"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-005-06"
+    },
+    {
+      "id": "UQA-503",
+      "candidateSources": [
+        "UEA-020"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-005-03"
+    },
+    {
+      "id": "UQA-504",
+      "candidateSources": [
+        "QBE-038",
+        "QBE-058"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-005-04"
+    },
+    {
+      "id": "UQA-505",
+      "candidateSources": [
+        "QBE-004"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-002-10"
+    },
+    {
+      "id": "UQA-506",
+      "candidateSources": [
+        "QBE-004"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-002-10"
+    },
+    {
+      "id": "UQA-507",
+      "candidateSources": [
+        "RIE-003",
+        "RIE-004"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-002-10"
+    },
+    {
+      "id": "UQA-508",
+      "candidateSources": [
+        "UEA-017",
+        "RIE-002"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-007-20"
+    },
+    {
+      "id": "UQA-601",
+      "candidateSources": [
+        "QBE-052",
+        "RIE-016"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-005-07"
+    },
+    {
+      "id": "UQA-602",
+      "candidateSources": [
+        "RIE-027"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-007-30"
+    },
+    {
+      "id": "UQA-603",
+      "candidateSources": [
+        "RIE-027"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-007-30"
+    },
+    {
+      "id": "UQA-604",
+      "candidateSources": [
+        "RIE-018"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-007-13"
+    },
+    {
+      "id": "UQA-605",
+      "candidateSources": [
+        "RIE-018"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-007-13"
+    },
+    {
+      "id": "UQA-606",
+      "candidateSources": [
+        "RIE-017"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-005-04"
+    },
+    {
+      "id": "UQA-607",
+      "candidateSources": [
+        "APQA-014",
+        "QBE-005"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-005-04"
+    },
+    {
+      "id": "UQA-608",
+      "candidateSources": [
+        "UEA-006"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-007-13"
+    },
+    {
+      "id": "UQA-609",
+      "candidateSources": [
+        "RIE-003"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-006-06"
+    },
+    {
+      "id": "UQA-610",
+      "candidateSources": [
+        "QBE-057"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-006-04"
+    },
+    {
+      "id": "UQA-611",
+      "candidateSources": [
+        "QBE-070"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-002-03"
+    },
+    {
+      "id": "UQA-612",
+      "candidateSources": [
+        "ECJA-011",
+        "QBE-051"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-007-18"
+    },
+    {
+      "id": "UQA-613",
+      "candidateSources": [
+        "APQA-022"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-008-01"
+    },
+    {
+      "id": "UQA-701",
+      "candidateSources": [
+        "QBE-042",
+        "APQA-017"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-003-01"
+    },
+    {
+      "id": "UQA-702",
+      "candidateSources": [
+        "QBE-048",
+        "QBE-070"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-007-29"
+    },
+    {
+      "id": "UQA-703",
+      "candidateSources": [
+        "RIE-007",
+        "RIE-009"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-006-04"
+    },
+    {
+      "id": "UQA-704",
+      "candidateSources": [
+        "RIE-005",
+        "RIE-006"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-002-06"
+    },
+    {
+      "id": "UQA-705",
+      "candidateSources": [
+        "RIE-019",
+        "RIE-026"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-006-07"
+    },
+    {
+      "id": "UQA-706",
+      "candidateSources": [
+        "QBE-057",
+        "QBE-058"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-006-11"
+    },
+    {
+      "id": "UQA-707",
+      "candidateSources": [
+        "RIE-042",
+        "QBE-071"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-006-02"
+    },
+    {
+      "id": "UQA-708",
+      "candidateSources": [
+        "QBE-049"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-005-02"
+    },
+    {
+      "id": "UQA-709",
+      "candidateSources": [
+        "RIE-007"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-006-04"
+    },
+    {
+      "id": "UQA-710",
+      "candidateSources": [
+        "QBE-025"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-006-08"
+    },
+    {
+      "id": "UQA-711",
+      "candidateSources": [
+        "RIE-015",
+        "RIE-029"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-006-05"
+    },
+    {
+      "id": "UQA-712",
+      "candidateSources": [
+        "QBE-061",
+        "QBE-064"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-003-12"
+    },
+    {
+      "id": "UQA-713",
+      "candidateSources": [
+        "ECJA-019",
+        "QBE-072"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-008-01"
+    },
+    {
+      "id": "UQA-801",
+      "candidateSources": [
+        "QBE-005",
+        "APQA-007"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-002-02"
+    },
+    {
+      "id": "UQA-802",
+      "candidateSources": [
+        "UEA-016"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-005-07"
+    },
+    {
+      "id": "UQA-803",
+      "candidateSources": [
+        "QBE-052"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-005-07"
+    },
+    {
+      "id": "UQA-804",
+      "candidateSources": [
+        "QBE-052"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-005-07"
+    },
+    {
+      "id": "UQA-805",
+      "candidateSources": [
+        "APQA-022"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-008-02"
+    },
+    {
+      "id": "UQA-901",
+      "candidateSources": [
+        "QBE-067",
+        "RIE-024"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-007-25"
+    },
+    {
+      "id": "UQA-902",
+      "candidateSources": [
+        "RIE-011",
+        "RIE-024"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-007-25"
+    },
+    {
+      "id": "UQA-903",
+      "candidateSources": [
+        "APQA-015",
+        "QBE-005"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-002-04"
+    },
+    {
+      "id": "UQA-904",
+      "candidateSources": [
+        "RIE-040"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-007-24"
+    },
+    {
+      "id": "UQA-905",
+      "candidateSources": [
+        "RIE-028"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-007-24"
+    },
+    {
+      "id": "UQA-906",
+      "candidateSources": [
+        "APQA-022",
+        "RIE-040"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-008-03"
+    },
+    {
+      "id": "UQA-1001",
+      "candidateSources": [
+        "UEA-016"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-002-01"
+    },
+    {
+      "id": "UQA-1002",
+      "candidateSources": [
+        "QBE-070"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-002-02"
+    },
+    {
+      "id": "UQA-1003",
+      "candidateSources": [
+        "QBE-070"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-002-03"
+    },
+    {
+      "id": "UQA-1004",
+      "candidateSources": [
+        "QBE-070"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-002-03"
+    },
+    {
+      "id": "UQA-1005",
+      "candidateSources": [
+        "APQA-022"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-008-01"
+    },
+    {
+      "id": "UQA-1101",
+      "candidateSources": [
+        "QBE-002",
+        "ECJA-001"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-003-02"
+    },
+    {
+      "id": "UQA-1102",
+      "candidateSources": [
+        "QBE-035",
+        "QBE-072"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-008-03"
+    },
+    {
+      "id": "UQA-1103",
+      "candidateSources": [
+        "QBE-004",
+        "QBE-036"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-003-12"
+    },
+    {
+      "id": "UQA-1104",
+      "candidateSources": [
+        "QBE-072",
+        "APQA-025"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-008-01"
+    },
+    {
+      "id": "UQA-1105",
+      "candidateSources": [
+        "QBE-072",
+        "RIE-043"
+      ],
+      "decision": "REVIEW_REQUIRED",
+      "candidateFix": "FIX-008-05"
+    }
+  ]
+}

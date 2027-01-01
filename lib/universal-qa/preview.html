@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA Workstation 2.0</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#182943;font:15px/1.5 system-ui,sans-serif}
+header{background:#102541;color:white;padding:22px max(5vw,20px)}header small{color:#9fe0d1;letter-spacing:.13em}
+main{max-width:1080px;margin:auto;padding:28px 20px}h1,h2,p{margin:0 0 12px}h1{font-size:27px}
+section{background:white;border:1px solid #d5dce7;border-radius:12px;padding:20px;margin-bottom:18px}
+button,select,input{font:inherit;border:1px solid #acb9cb;border-radius:6px;padding:8px;color:#182943;background:white}
+select,input{min-width:0;width:100%}
+button{cursor:pointer}button.primary{background:#08775f;color:white;border:0;padding:10px 20px;font-weight:650}
+button:disabled{opacity:.5;cursor:wait}.row{display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:8px;margin:9px 0}
+label{font-weight:600}small{color:#52657e}.muted{color:#52657e}.pill{display:inline-block;background:#d9f3e8;border-radius:20px;padding:4px 11px;margin:4px}
+.FAIL,.ERROR{color:#ae261f}.BLOCKED,.INCONCLUSIVE{color:#82510e}table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:9px;border-bottom:1px solid #e0e5ec;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:680px){.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}section{padding:14px;min-width:0}table{font-size:12px;table-layout:fixed}td,th{padding:5px}}
+</style><script src="/ui.js" defer></script></head>
+<body><header><small>QA WORKSTATION / 2.0</small><h1>Test Studio</h1><div>Τοπικό δοκιμαστικό περιβάλλον</div></header>
+<main><section><h2>Σχέδιο ελέγχου</h2><p class="muted">Εκτέλεση μόνο στο ενσωματωμένο δοκιμαστικό site ή API.</p>
+<label for="profile">Προφίλ</label> <select id="profile"><option value="website">Website</option><option value="api">API</option></select>
+<div id="rows"></div><button id="add">Προσθήκη ελέγχου</button> <button class="primary" id="run">Εκτέλεση</button>
+<p id="message" role="status" aria-live="polite"></p></section>
+<section><h2>Αποτελέσματα</h2><div id="summary" class="muted">Δεν έχει γίνει εκτέλεση.</div>
+<table><thead><tr><th>Περίπτωση</th><th>Αποτέλεσμα</th><th>Αναμενόμενο</th><th>Παρατήρηση</th></tr></thead><tbody id="results"></tbody></table>
+<details><summary>Τεκμήρια εκτέλεσης</summary><pre id="evidence"></pre></details></section></main></body></html>
