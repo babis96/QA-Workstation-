@@ -2,16 +2,16 @@
   "schema_version": 1,
   "package_id": "QA-0503",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "e594355b928b8464ad056af1bb6ac17c91869304",
+  "source_commit": "7883259147a71bfccfc65fd1c4b6e40207f51ac2",
   "engineering_complete": false,
   "artifacts": [
     {
       "path": "certifications/PRODUCT-FIX-COMPLETION-AUDIT.json",
-      "sha256": "7c62588c55ebfceded015f7089fd037a24f117bb2e65b0363c0c14962022c6f3"
+      "sha256": "3bf3a4e33593d3f7da5cafe55b90e01f177c7782f3ba96bd1acd0fd9a2305dcd"
     },
     {
       "path": "config/product-implementation-trace.json",
-      "sha256": "2d79ffd436501444ec9d99f9b0c033c79378349602816f49ae8df8a8ad8a994e"
+      "sha256": "24eaca7bb0c82d33cc7bfc9adbc2a3c4d111b46ff5c827e0470bcf5d74ebf603"
     },
     {
       "path": "config/product-mandatory-gates.json",
@@ -404,6 +404,45 @@
       "log_sha256": "08cc506c653612449073bd2fe3dd132b8f654003506a5dcaef6e9523257caebc",
       "source_commit": "e594355b928b8464ad056af1bb6ac17c91869304",
       "environment": "Clean source checkout, local Linux and Node 24. Diagnostic Chromium 158 where used. Pinned browsers and native Windows require CI. No independent certification.",
+      "evidence_scope": "Local synthetic checks only. Historical runs retain their own source revisions."
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/premium-structured-findings.test.mjs tests/premium-journey-projection.test.mjs tests/premium-priority-projection.test.mjs tests/first-client-journey-evidence.test.mjs tests/first-client-review-desk.test.mjs tests/implementation-trace.test.mjs tests/first-client-trace.test.mjs",
+      "exit_code": 0,
+      "executed": 24,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "journey evidence retains affected stages and the blocked checkout boundary",
+        "journey evidence never claims a form is blocked when the same scenario and profile reached it",
+        "legacy journey links actual failures to their recorded cases",
+        "review desk ranks only approved findings and preserves evidence and action criteria",
+        "finding review rejects a producer using the same signing key",
+        "finding review desk rejects a fabricated or altered fixture audit",
+        "private review previews escape text and reject changed capture bytes",
+        "first-client trace preserves every source ID and never certifies static links",
+        "duplicate IDs, unknown links and duplicate candidate bindings are rejected",
+        "missing or partial independent anchors cannot create executed evidence",
+        "trace records lexical callers and named tests without certifying acceptance",
+        "trace rejects missing requirements and duplicate artifacts",
+        "trace rejects cycles and unknown task dependencies",
+        "source paths reject traversal and missing artifacts",
+        "an unrelated test cannot certify a candidate symbol",
+        "trace retains existing test bindings when additional callers are added",
+        "V4 journey shows the blocked form separately from observed form access",
+        "V4 journey does not block a form reached in the same scenario and profile",
+        "projected V4 journey prints in both languages with safe physical page bounds",
+        "V4 priorities use reviewed findings and keep unreviewed actions provisional",
+        "V4 priorities reject changed evidence and never promote unreviewed findings",
+        "V4 priority projection escapes reviewed text and rejects duplicate observations",
+        "structured findings remove duplicate execution groups and retain rejected evidence privately",
+        "structured reviewed findings print without orphaned evidence or sparse pages"
+      ],
+      "raw_sha256": "ad38f3d4441f5dc2250b391b24b6c4f3ea1ed674d61d5672bf51cfdd2b0c05e7",
+      "log_path": ".backlog/evidence/logs/first-client-7883259-projection.log",
+      "log_sha256": "ad38f3d4441f5dc2250b391b24b6c4f3ea1ed674d61d5672bf51cfdd2b0c05e7",
+      "source_commit": "7883259147a71bfccfc65fd1c4b6e40207f51ac2",
+      "environment": "Clean source checkout, local Linux and Node 24. Diagnostic Chromium 158 where used. No independent certification.",
       "evidence_scope": "Local synthetic checks only. Historical runs retain their own source revisions."
     }
   ],
