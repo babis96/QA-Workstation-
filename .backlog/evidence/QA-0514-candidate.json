@@ -2,7 +2,7 @@
   "schema_version": 1,
   "package_id": "QA-0514",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "4dc991d62689fc3e71535ceb928aa234c40c0631",
+  "source_commit": "c4636a7beaa6a1cfb7d957bd4453ba2f65d72dfe",
   "engineering_complete": false,
   "artifacts": [
     {
@@ -48,6 +48,22 @@
     {
       "path": "tests/premium-v4-physical.test.mjs",
       "sha256": "51d3d25d9aaac08b3e77e01a72587add5747017e3730d2ec95b8de68f95b6c4c"
+    },
+    {
+      "path": "lib/premium-reference-comparison.mjs",
+      "sha256": "389ccd141a8f8cc84dc35bb8f233914aa8802cc54fd22fd727cff09d3e5d209b"
+    },
+    {
+      "path": "scripts/compare-premium-v4-reference.mjs",
+      "sha256": "8647536d90d6a0aefec0c82a8c9411d965fd848e26d2931c0372ae9e00fdbad8"
+    },
+    {
+      "path": "tests/premium-reference-comparison.test.mjs",
+      "sha256": "f9b942f220bc733170ab897337aee0f988eeccf89974be5126d0585a4373f250"
+    },
+    {
+      "path": "docs/first-client-v4-visual-review.md",
+      "sha256": "d6d2ddd01cd514a5f13badba75625cf2d2cd8658d0b5b026887b43737ed69ae9"
     }
   ],
   "verification": [
@@ -75,7 +91,33 @@
       "raw_sha256": "a6dcbc3577232cc4b266026ef8a2233a105126a93da6f5ab4b72b28307edabb7",
       "log_path": ".backlog/evidence/logs/QA-0514-r2.log",
       "log_sha256": "59ef6a0c8f4233e4050b5cc6affd93eccf0e8d3818520dcb3985393221c97ec2",
-      "environment": "Clean detached source checkout. Browser checks use local diagnostic Chromium where applicable. Independent verification remains required."
+      "environment": "Clean detached source checkout. Browser checks use local diagnostic Chromium where applicable. Independent verification remains required.",
+      "source_commit": "4dc991d62689fc3e71535ceb928aa234c40c0631",
+      "evidence_scope": "Historical local observation at the previous source commit"
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/premium-design-lock.test.mjs tests/premium-editorial-layout.test.mjs tests/client-report-premium-render.test.mjs tests/premium-financial-report.test.mjs tests/premium-v4-physical.test.mjs tests/premium-reference-comparison.test.mjs",
+      "source_commit": "c4636a7beaa6a1cfb7d957bd4453ba2f65d72dfe",
+      "environment": "Local Linux. Browser-dependent tests used alternate Chromium 158, not pinned Chromium.",
+      "exit_code": 0,
+      "executed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "localized primary reports render and pass the existing PDF privacy gate",
+        "approved Canva V4 design lock is pinned and detects tampering",
+        "Canva V4 layout, evidence policy and bilingual print remain safe",
+        "minor units use observed currency precision without guessing missing currency",
+        "fixture observations retain separate expected and observed monetary contexts",
+        "bilingual printed reports preserve monetary units and the matching evidence image",
+        "bilingual report variants retain evidence and monetary states in physical PDFs",
+        "physical raster comparison detects color shifts and identical pages",
+        "raster parser rejects corrupt, oversized and mismatched input",
+        "reference comparison refuses unpinned PDFs and symlinks",
+        "physical Canva V4 PDFs have embedded fonts, page numbers and safe text bounds"
+      ],
+      "log_path": ".backlog/evidence/logs/QA-0514-source-refresh.log",
+      "log_sha256": "c5488bdc03eca22ee9e24d10169f7e56798b3bb1848356db44896c817432e38e"
     }
   ],
   "coverage": [

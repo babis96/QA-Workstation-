@@ -7,7 +7,7 @@
   "title": "Privacy, tenant isolation and export audit",
   "outcome": "Privacy, tenant isolation and export audit with scoped evidence and preserved original requirements.",
   "status": "awaiting_verification",
-  "revision": 15,
+  "revision": 19,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -77,7 +77,7 @@
   ],
   "limits": {
     "minutes": 120,
-    "attempts": 5,
+    "attempts": 6,
     "max_spend_minor": 0,
     "currency": "EUR"
   },
@@ -203,6 +203,30 @@
     },
     {
       "at": 1798713976,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798788834,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Revalidate isolated client rendering and scoped export evidence"
+    },
+    {
+      "at": 1798788889,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "One additional zero-cost attempt to revalidate newly changed source after the five earlier submissions; acceptance and verification remain unchanged. | before=17b65d8c90fc0f5586cf4c421e630619d9c027ba7a6fab5000b8fa5124954f64 after=7013e685cfa211e5845464a12a6b912ce0c56ff956c9a0d0bf41b412d91d33fe"
+    },
+    {
+      "at": 1798788890,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798789003,
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"

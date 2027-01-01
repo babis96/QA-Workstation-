@@ -1,0 +1,21 @@
+✔ localized primary reports render and pass the existing PDF privacy gate (1907.25649ms)
+✔ approved Canva V4 design lock is pinned and detects tampering (14.423482ms)
+✔ Canva V4 layout, evidence policy and bilingual print remain safe (3256.142248ms)
+✔ minor units use observed currency precision without guessing missing currency (46.872401ms)
+✔ fixture observations retain separate expected and observed monetary contexts (2206.768412ms)
+✔ bilingual printed reports preserve monetary units and the matching evidence image (4746.720186ms)
+✔ bilingual report variants retain evidence and monetary states in physical PDFs (5873.689058ms)
+✔ physical raster comparison detects color shifts and identical pages (2.297178ms)
+✔ raster parser rejects corrupt, oversized and mismatched input (0.667906ms)
+✔ reference comparison refuses unpinned PDFs and symlinks (750.240107ms)
+PREMIUM-V4 en pages=9; Noto Sans embedded; physical page numbers, image, text bounds and raster checks PASS
+PREMIUM-V4 el pages=9; Noto Sans embedded; physical page numbers, image, text bounds and raster checks PASS
+✔ physical Canva V4 PDFs have embedded fonts, page numbers and safe text bounds (3913.042251ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 27465.811219
