@@ -1,0 +1,6 @@
+Source 7340c2e8ed82842803b8cef5c98aec0d3550a4ff
+Command python3 -m unittest discover -s tests/python -p test_first_client_readiness.py -v
+Raw output SHA-256 e8f6ef27acd66655c23e2c8e247eb58f35731f379f65ff37260093ae1a2782c9
+✔ test_candidate_rejects_changed_artifacts_logs_and_unobserved_names
+✔ test_done_receipt_cannot_override_incomplete_or_stale_evidence
+✔ test_gate_order_and_unverified_approvals

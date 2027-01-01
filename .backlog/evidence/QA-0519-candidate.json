@@ -2,7 +2,7 @@
   "schema_version": 1,
   "package_id": "QA-0519",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "de52fcb710fead4695db40915761d0435408c4c1",
+  "source_commit": "7340c2e8ed82842803b8cef5c98aec0d3550a4ff",
   "engineering_complete": false,
   "artifacts": [
     {
@@ -23,7 +23,7 @@
     },
     {
       "path": "lib/first_client_readiness.py",
-      "sha256": "c539aa592265acb6df7efb18e23ae4a7fb301d18640c00ca2108f57c08035d29"
+      "sha256": "d07f99601d08c070b8ed6f3e15b162898338e672933cc269b8fa57554728e785"
     },
     {
       "path": "scripts/first-client-readiness.py",
@@ -51,7 +51,7 @@
     },
     {
       "path": "tests/python/test_first_client_readiness.py",
-      "sha256": "ed899c032da998daa2b208f8b89591bfcbfbf82332a1ba0bbf2bfd596f758cbf"
+      "sha256": "c3454d3163430f742fe2a920cd96a9f9767c6f684c73f79c181e7f17c88295ac"
     },
     {
       "path": "tests/qbe-work-time.test.cjs",
@@ -123,6 +123,22 @@
       ],
       "log_path": ".backlog/evidence/logs/QA-0519-f0ee52-r2.log",
       "log_sha256": "ff9a2bd29a7eecd4814b29c20f4ddef900744d5f579dc2b1efcd455c90858232"
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/python -p test_first_client_readiness.py -v",
+      "exit_code": 0,
+      "executed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "test_candidate_rejects_changed_artifacts_logs_and_unobserved_names",
+        "test_done_receipt_cannot_override_incomplete_or_stale_evidence",
+        "test_gate_order_and_unverified_approvals"
+      ],
+      "log_path": ".backlog/evidence/logs/first-client-7340c2e-0519-readiness.log",
+      "log_sha256": "22536958e66924029bb8b94986971203cccd76cf732189fada469ce9e29e510e",
+      "source_commit": "7340c2e8ed82842803b8cef5c98aec0d3550a4ff",
+      "evidence_scope": "Local gate and stale-witness regression. No external approval."
     }
   ],
   "coverage": [
@@ -177,6 +193,10 @@
         {
           "path": "tests/python/test_first_client_external_evidence.py",
           "namedCheck": "test_signed_private_evidence_and_targets_are_checked"
+        },
+        {
+          "path": "tests/python/test_first_client_readiness.py",
+          "namedCheck": "test_done_receipt_cannot_override_incomplete_or_stale_evidence"
         }
       ],
       "remaining": "Private signed gate fixtures passed. Actual owner, human reviewer and customer evidence remain unavailable."
