@@ -200,10 +200,10 @@
       "id": "OUT-035",
       "path": "scripts/client-report.mjs",
       "historical_sha256": "b33df70575d1b0859bb26a6fa63b3010d9f9f05a6d4da8c48b907fa85fd0acf0",
-      "current_sha256": "533e943e0db94173e7324e060ab3357db2296017275adb5bb3bf4284d78408de",
+      "current_sha256": "c6483c53f2e39fa5743da1ab01eb54a48b46567439091429e579a5a1970d2cf5",
       "source_change_commit": null,
-      "change_reference": "first-client engineering and V4 regression revalidation",
-      "reason": "Current source changed for scoped safety or V4 contract regression checks. Historical review remains pinned.",
+      "change_reference": "first-client renderer environment isolation",
+      "reason": "The client renderer receives an allowlisted environment and private policy reads. The existing diagnostics witness remains scoped to bounded error codes.",
       "test": {
         "path": "tests/client-report-diagnostics.test.mjs",
         "sha256": "52ceb15e0cca46d4c565f8cf35cf9cec6f2cd3607da0bb4c95052cec9e528c5e",

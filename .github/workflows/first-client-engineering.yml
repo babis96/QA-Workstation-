@@ -89,6 +89,7 @@ jobs:
           python3 -m unittest discover -s tests/python -p test_first_client_readiness.py
           python3 -m unittest discover -s tests/python -p test_first_client_review_packets.py
           node --test tests/private-client-delivery-review.test.mjs tests/qbe-exporter-live.test.cjs
+          node --test tests/client-render-environment.test.mjs tests/premium-reference-comparison.test.mjs
           node --test tests/local-resource-budget.test.mjs tests/qa-hub-private.test.mjs
           node --test tests/pdf-visual-empty-state.test.mjs tests/pdf-visual-boundary.test.mjs
           python3 scripts/audit_legacy_output_review.py

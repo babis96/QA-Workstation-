@@ -9,7 +9,8 @@ import privatePath from '../lib/qbe-private-path.cjs';
 import {assertClientDeliveryPdfs} from '../lib/client-artifact-privacy.mjs';
 import {clientDeliverySource,assertClientDeliveryLayout} from '../lib/client-delivery-layout.mjs';
 import {privateArtifactDirectory} from '../lib/private-artifact-files.mjs';
-import {readPrivateBytes} from '../lib/private-record-store.mjs';
+import {readPrivateBytes,readPrivateJson} from '../lib/private-record-store.mjs';
+import {clientRenderEnvironment,isLoopbackReportFixture} from '../lib/client-render-environment.mjs';
 import {requireClientReview} from '../lib/private-client-delivery-review.mjs';
 import {checkScope,checkEvidence,cleanText} from '../lib/phase-privacy.mjs';
 
@@ -17,8 +18,10 @@ try {
 const [input, site, destination, notes] = process.argv.slice(2);
 if (!input || !site?.trim() || !destination) throw Error('Usage: npm run client-report -- results.json "Site name" new-folder');
 privatePath.assertPrivatePath(path.resolve(destination));
-const policy=JSON.parse(fs.readFileSync(privatePath.assertPrivatePath(process.env.QBE_LOCAL_POLICY),'utf8'));
-const scopeDigest=delivery.canonicalScopeDigest(JSON.parse(fs.readFileSync(privatePath.assertPrivatePath(policy.testScopePath),'utf8')));
+const policyPath=privatePath.assertPrivatePath(process.env.QBE_LOCAL_POLICY);
+const policy=readPrivateJson(policyPath,65536);
+const policyScope=readPrivateJson(privatePath.assertPrivatePath(policy.testScopePath),1000000);
+const scopeDigest=delivery.canonicalScopeDigest(policyScope);
 const root = fileURLToPath(new URL('../', import.meta.url));
 const dest = privatePath.assertPrivatePath(path.resolve(destination));
 const lock = dest + '.qa-lock';
@@ -29,11 +32,6 @@ if(!['el','en'].includes(lang)||cleanText(site)!==site)throw Error('INVALID_REPO
 // Client deliveries always use the reviewed premium layout. A renderer or
 // quality-gate failure stops the draft instead of falling back to the dashboard.
 const premium=true;
-const env = { ...process.env, QA_REPORT_SITE: site, QA_PREMIUM_REPORT:'1' };
-delete env.QA_MANUAL_FILE;
-
-delete env.GITHUB_OUTPUT;
-delete env.GITHUB_SHA;
 let stage;
 function exists(file) { try { fs.lstatSync(file); return true; } catch (e) { if (e.code === 'ENOENT') return false; throw e; } }
 // Explicit operator recovery: only after confirming the prior exporter has stopped.
@@ -84,10 +82,11 @@ try {
   const inputFile=path.resolve(input);
   privateArtifactDirectory(path.dirname(inputFile));
   const inputBytes=readPrivateBytes(inputFile,50000000);
+  const syntheticRequested=process.env.QA_SYNTHETIC_DEMO==='1';
+  if(syntheticRequested&&!isLoopbackReportFixture(JSON.parse(inputBytes.toString('utf8')),policyScope))
+    throw Error('SYNTHETIC_SCOPE_REQUIRED');
   stage = fs.mkdtempSync(path.join(path.dirname(dest), '.qa-export-'));
-  env.QA_PRIVATE_RENDER_ROOT=stage;
-  env.QA_PRIVATE_RENDER_SCOPE_DIGEST=scopeDigest;
-  delete env.QA_EXPLORATORY_REPORT_ROOT;
+  const env=clientRenderEnvironment(process.env,{site,stage,scopeDigest,policyPath,lang,synthetic:syntheticRequested});
   fs.chmodSync(stage, 0o700);
   fs.writeFileSync(path.join(stage,'results.json'),inputBytes,{flag:'wx',mode:0o600});
   fs.copyFileSync(path.join(root, 'dashboard.template.html'), path.join(stage, 'dashboard.template.html'));
