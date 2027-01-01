@@ -37,6 +37,7 @@ jobs:
         run: |
           python3 -m unittest discover -s tests/python -p test_executed_test_evidence.py -v
           python3 -m unittest discover -s tests/python -p test_supplemental_evidence.py -v
+          python3 -m unittest discover -s tests/python -p test_qa_storefront_diagnostics.py -v
           node --test tests/product-gate-safe-diagnostics.test.mjs tests/qbe-product-gate-diagnostics.test.mjs
       - name: Install pinned dependencies
         run: |
@@ -133,8 +134,14 @@ jobs:
           node scripts/ecja-local-checkout.mjs > "$RUNNER_TEMP/qa-checkout-observations.json"
           node -e "const r=require(process.env.RUNNER_TEMP+'/qa-checkout-observations.json'); if(!r.complete || r.independentlyCertified || r.releaseAuthorized) process.exit(1); console.log('LOCAL_CHECKOUT_CASES '+r.rows.length)"
       - name: Observe fixed owned storefront contracts in three browsers
+        shell: bash
         run: |
-          node scripts/ecja-local-storefront.mjs > "$RUNNER_TEMP/qa-storefront-observations.json"
+          set -euo pipefail
+          report="$RUNNER_TEMP/qa-storefront-observations.json"
+          node scripts/ecja-local-storefront.mjs > "$report" || {
+            python3 scripts/qa-storefront-diagnostics.py "$report"
+            exit 1
+          }
           node -e "const r=require(process.env.RUNNER_TEMP+'/qa-storefront-observations.json'); if(!r.complete || r.independentlyCertified || r.releaseAuthorized) process.exit(1); console.log('LOCAL_STOREFRONT_CASES '+r.rows.length)"
       - name: Observe fixed local API and safety boundaries
         run: |
