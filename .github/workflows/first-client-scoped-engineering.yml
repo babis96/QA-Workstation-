@@ -51,6 +51,9 @@ jobs:
           PYTHONDONTWRITEBYTECODE: '1'
         run: |
           set -euo pipefail
+          # The container user owns a different UID from the checkout on the host.
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git -C "$GITHUB_WORKSPACE" rev-parse --show-toplevel >/dev/null
           # Use Playwright's default lookup with the browsers in the pinned image.
           unset PLAYWRIGHT_BROWSERS_PATH
           cache_root="${XDG_CACHE_HOME:-$HOME/.cache}"
