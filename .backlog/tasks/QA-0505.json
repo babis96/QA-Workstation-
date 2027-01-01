@@ -7,7 +7,7 @@
   "title": "Privacy, tenant isolation and export audit",
   "outcome": "Privacy, tenant isolation and export audit with scoped evidence and preserved original requirements.",
   "status": "awaiting_verification",
-  "revision": 27,
+  "revision": 31,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -77,7 +77,7 @@
   ],
   "limits": {
     "minutes": 120,
-    "attempts": 8,
+    "attempts": 9,
     "max_spend_minor": 0,
     "currency": "EUR"
   },
@@ -113,7 +113,7 @@
       }
     }
   ],
-  "worker": "codex",
+  "worker": "audit-worker",
   "lease": null,
   "result": null,
   "events": [
@@ -276,6 +276,30 @@
     {
       "at": 1798799157,
       "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798814656,
+      "actor": "audit-worker",
+      "action": "reopen",
+      "detail": "Revalidate the added dashboard regression workflow."
+    },
+    {
+      "at": 1798814657,
+      "actor": "audit-worker",
+      "action": "amend",
+      "detail": "Revalidate the added dashboard regression workflow. Authorize one additional zero-cost engineering attempt for this new correction. | before=157876a3701e7d0568adbad639668779bd7743fc7258acd76041f36ab8c4e35a after=6b479dff18fbfaaddc133a0d824f8ab69022dbd1e57c9b7c919d0ee9cbcac5ca"
+    },
+    {
+      "at": 1798814658,
+      "actor": "audit-worker",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798814659,
+      "actor": "audit-worker",
       "action": "submit",
       "detail": "Submitted for verification"
     }

@@ -7,7 +7,7 @@
   "title": "Exhaustive traceability and mandatory gates",
   "outcome": "Exhaustive traceability and mandatory gates with scoped evidence and preserved original requirements.",
   "status": "awaiting_verification",
-  "revision": 31,
+  "revision": 35,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -73,7 +73,7 @@
   ],
   "limits": {
     "minutes": 120,
-    "attempts": 9,
+    "attempts": 10,
     "max_spend_minor": 0,
     "currency": "EUR"
   },
@@ -109,7 +109,7 @@
       }
     }
   ],
-  "worker": "codex",
+  "worker": "audit-worker",
   "lease": null,
   "result": null,
   "events": [
@@ -296,6 +296,30 @@
     {
       "at": 1798794918,
       "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798814596,
+      "actor": "audit-worker",
+      "action": "reopen",
+      "detail": "Revalidate source trace after dashboard ledger correction and regenerated line bindings."
+    },
+    {
+      "at": 1798814653,
+      "actor": "audit-worker",
+      "action": "amend",
+      "detail": "Revalidate the regenerated source trace after the dashboard correction. Authorize one additional zero-cost engineering attempt for this new correction. | before=9a11cde88c46e84f1f0d9bc0a9e2381ddb5067ab6de1cada617ff9e6f08c782b after=a3739e8037c1199f717a15aac5195dd26f589049a19d56ec58514acb279d6144"
+    },
+    {
+      "at": 1798814654,
+      "actor": "audit-worker",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798814655,
+      "actor": "audit-worker",
       "action": "submit",
       "detail": "Submitted for verification"
     }
