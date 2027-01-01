@@ -2,7 +2,7 @@
   "schema_version": 1,
   "package_id": "QA-0503",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "7883259147a71bfccfc65fd1c4b6e40207f51ac2",
+  "source_commit": "e9bc136dcc7cab276f62caf7e56365faad5dd82d",
   "engineering_complete": false,
   "artifacts": [
     {
@@ -23,7 +23,7 @@
     },
     {
       "path": "lib/product-gate-diagnostics.mjs",
-      "sha256": "557923d4c658255b4073bcf7d2c8b89ac091bf9722ed894195c52f3c54b930a1"
+      "sha256": "5afbcc262bba397072188e157ecadd93bbe9d5ebfe15e4f984af89891e4f5eb5"
     },
     {
       "path": "lib/product-gate-verifier.mjs",
@@ -47,7 +47,7 @@
     },
     {
       "path": "tests/product-gate-safe-diagnostics.test.mjs",
-      "sha256": "0ad36f8c3f1693cc299e5bf89f8180c74b9da1c637f3aa769d4c9cd9ddfb464d"
+      "sha256": "953ed4c418009e8d22c0d90409fab440ca85584e7abdfc6d9ec73bc754f49dc5"
     },
     {
       "path": "tests/product-gate-verifier.test.mjs",
@@ -88,6 +88,10 @@
     {
       "path": "docs/ecja-code-reuse.md",
       "sha256": "c03fe353f87ae0b5d8373ac9d5e3c78a37c2e825f3b54ddb0f194f8dc6ea97ac"
+    },
+    {
+      "path": "tests/qbe-product-gate-diagnostics.test.mjs",
+      "sha256": "6e401c2fcee184cb308058196cf962da15601fc83b11c9958ca7daffaee37b79"
     }
   ],
   "verification": [
@@ -444,6 +448,38 @@
       "source_commit": "7883259147a71bfccfc65fd1c4b6e40207f51ac2",
       "environment": "Clean source checkout, local Linux and Node 24. Diagnostic Chromium 158 where used. No independent certification.",
       "evidence_scope": "Local synthetic checks only. Historical runs retain their own source revisions."
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/implementation-trace.test.mjs tests/first-client-trace.test.mjs tests/product-gate-verifier.test.mjs tests/product-gate-safe-diagnostics.test.mjs tests/qbe-product-gate-diagnostics.test.mjs",
+      "exit_code": 0,
+      "executed": 17,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "first-client trace preserves every source ID and never certifies static links",
+        "duplicate IDs, unknown links and duplicate candidate bindings are rejected",
+        "missing or partial independent anchors cannot create executed evidence",
+        "trace records lexical callers and named tests without certifying acceptance",
+        "trace rejects missing requirements and duplicate artifacts",
+        "trace rejects cycles and unknown task dependencies",
+        "source paths reject traversal and missing artifacts",
+        "an unrelated test cannot certify a candidate symbol",
+        "trace retains existing test bindings when additional callers are added",
+        "gate diagnostics expose only pinned names and fixed categories",
+        "gate diagnostics allow only fixed source locations and error codes",
+        "gate diagnostics classify PDF privacy failures without exposing document data",
+        "mandatory verifier rejects missing, duplicate, skipped and forged summaries",
+        "mandatory verifier rejects missing or misplaced TAP plans and truncated trailers",
+        "mandatory suite paths accept both module formats and reject traversal",
+        "gate diagnostics keep the first failure instead of its later consequences",
+        "gate diagnostics remain bounded and report missing TAP"
+      ],
+      "raw_sha256": "abeb027c8f920124bafc175fc1f031e0b45bba77ef5c6819253a2355fe93d9a0",
+      "log_path": ".backlog/evidence/logs/first-client-e9bc136-0503.log",
+      "log_sha256": "abeb027c8f920124bafc175fc1f031e0b45bba77ef5c6819253a2355fe93d9a0",
+      "source_commit": "e9bc136dcc7cab276f62caf7e56365faad5dd82d",
+      "environment": "Clean source checkout, local Linux and Node 24.",
+      "evidence_scope": "Scoped diagnostic and privacy checks only. No independent certification."
     }
   ],
   "coverage": [

@@ -2,20 +2,20 @@
   "schema_version": 1,
   "package_id": "QA-0505",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "7883259147a71bfccfc65fd1c4b6e40207f51ac2",
+  "source_commit": "e9bc136dcc7cab276f62caf7e56365faad5dd82d",
   "engineering_complete": false,
   "artifacts": [
     {
       "path": ".github/workflows/first-client-engineering.yml",
-      "sha256": "b3b178a2135f3775daa8709c88b5abf5c2c921e972f859ea6691623b1f4392ae"
+      "sha256": "500731095ace23edbe640946ccc3bef8839c38f5a640c61fc5fbee0cbfb9028e"
     },
     {
       "path": "config/first-client-export-inventory.json",
-      "sha256": "04ca104a1618574ba60ff89accb5ba9012b169278ae20177988ce5060d257c4d"
+      "sha256": "54c1980d7ac8b94b423f8d1e79b3e6645d37251c3abfa5a8e745584f208c4f69"
     },
     {
       "path": "config/first-client-export-reviews.json",
-      "sha256": "cf5982b78003926c6bc7fa82aa2ef0f172bdefd79b89537b2ff8ceb50e08a4e7"
+      "sha256": "33a2de0d472aabc61dcce6d2d5d6f0984dd1a8dd957a898f33dac9d03127731e"
     },
     {
       "path": "config/first-client-output-revalidation.json",
@@ -684,6 +684,49 @@
       "source_commit": "7883259147a71bfccfc65fd1c4b6e40207f51ac2",
       "environment": "Clean source checkout, local Linux and Node 24. Diagnostic Chromium 158 where used. No independent certification.",
       "evidence_scope": "Local synthetic checks only. Historical runs retain their own source revisions."
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/first-client-output-witnesses.test.mjs tests/ecja-local-boundary.test.mjs tests/first-client-rehearsal.test.mjs tests/product-gate-safe-diagnostics.test.mjs tests/qbe-authorized-staging.test.cjs tests/qa-runtime-cache.test.mjs",
+      "exit_code": 0,
+      "executed": 28,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "local boundary worker observes all fixed API and safety contracts without external authority",
+        "owned boundary worker scrubs canaries and rejects invalid case selection",
+        "staging commands refuse missing authority without creating output",
+        "offline reinstall checks isolated cleanup and rejects divergent trees",
+        "local rehearsal checkpoints reject modification, wrong source and reordered stages",
+        "rehearsal refuses a dirty checkout before running any suite",
+        "rehearsal rejects relative or worktree output paths",
+        "gate diagnostics expose only pinned names and fixed categories",
+        "gate diagnostics allow only fixed source locations and error codes",
+        "gate diagnostics classify PDF privacy failures without exposing document data",
+        "cache verifies pinned bytes and detects file, mode and manifest changes",
+        "cache refuses escaping links and hardlinked files",
+        "existing installation lock is never removed by a failed claimant",
+        "public DNS excludes private, special, mapped and mixed answers",
+        "signed staging grant is scope-bound and expires",
+        "one-use grant rejects replay and preserves private observations",
+        "grant issuance requires an enrolled matching approver and bounded limits",
+        "private DNS and denied responses stop remaining requests",
+        "revoked approver is checked again after DNS",
+        "byte overflow and transport failures cannot become successful observations",
+        "access denial stops the run and redirects are never followed",
+        "domain verification and representative acceptance require distinct identities and keys",
+        "a concurrent stop and resume fences an in-flight staging request",
+        "staging cannot start without the durable stop store",
+        "the staging approver cannot reuse the representative identity or key",
+        "signed staging scope uses an encrypted, expiring credential without exporting it",
+        "staging credential scope expiry revocation and changed ciphertext deny transport",
+        "revoking a staging credential during a request discards its result"
+      ],
+      "raw_sha256": "a432a19384a3886ecd0933fbc94fbb555ddc841c960d8b318881750e8cb5a915",
+      "log_path": ".backlog/evidence/logs/first-client-e9bc136-0505.log",
+      "log_sha256": "a432a19384a3886ecd0933fbc94fbb555ddc841c960d8b318881750e8cb5a915",
+      "source_commit": "e9bc136dcc7cab276f62caf7e56365faad5dd82d",
+      "environment": "Clean source checkout, local Linux and Node 24.",
+      "evidence_scope": "Scoped diagnostic and privacy checks only. No independent certification."
     }
   ],
   "coverage": [

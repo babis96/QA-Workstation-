@@ -1,0 +1,36 @@
+✔ local boundary worker observes all fixed API and safety contracts without external authority (650.353734ms)
+✔ owned boundary worker scrubs canaries and rejects invalid case selection (32.347295ms)
+✔ staging commands refuse missing authority without creating output (547.418877ms)
+✔ offline reinstall checks isolated cleanup and rejects divergent trees (1547.287567ms)
+✔ local rehearsal checkpoints reject modification, wrong source and reordered stages (8.763636ms)
+✔ rehearsal refuses a dirty checkout before running any suite (34.214498ms)
+✔ rehearsal rejects relative or worktree output paths (2.88439ms)
+✔ gate diagnostics expose only pinned names and fixed categories (4.094316ms)
+✔ gate diagnostics allow only fixed source locations and error codes (0.865209ms)
+✔ gate diagnostics classify PDF privacy failures without exposing document data (0.359079ms)
+✔ cache verifies pinned bytes and detects file, mode and manifest changes (9.902226ms)
+✔ cache refuses escaping links and hardlinked files (3.146934ms)
+✔ existing installation lock is never removed by a failed claimant (159.600945ms)
+✔ public DNS excludes private, special, mapped and mixed answers (12.606475ms)
+✔ signed staging grant is scope-bound and expires (63.96852ms)
+✔ one-use grant rejects replay and preserves private observations (70.264857ms)
+✔ grant issuance requires an enrolled matching approver and bounded limits (22.782571ms)
+✔ private DNS and denied responses stop remaining requests (35.616168ms)
+✔ revoked approver is checked again after DNS (28.757265ms)
+✔ byte overflow and transport failures cannot become successful observations (25.124547ms)
+✔ access denial stops the run and redirects are never followed (182.152028ms)
+✔ domain verification and representative acceptance require distinct identities and keys (10.809883ms)
+✔ a concurrent stop and resume fences an in-flight staging request (38.442465ms)
+✔ staging cannot start without the durable stop store (11.994206ms)
+✔ the staging approver cannot reuse the representative identity or key (25.401229ms)
+✔ signed staging scope uses an encrypted, expiring credential without exporting it (34.774288ms)
+✔ staging credential scope expiry revocation and changed ciphertext deny transport (103.123335ms)
+✔ revoking a staging credential during a request discards its result (27.513002ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5133.89352
