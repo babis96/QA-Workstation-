@@ -94,9 +94,15 @@ def candidate_integrity(root, package_id, expected_ids):
                 raise ValueError("COVERAGE_INCOMPLETE")
             if any(not row.get("disposition") or not row.get("remaining") for row in rows):
                 raise ValueError("COVERAGE_INCOMPLETE")
+            witness_hashes = {}
             for row in rows:
                 for evidence in row.get("evidence", []):
-                    safe_bytes(root, evidence["path"])
+                    path = evidence["path"]
+                    if path not in witness_hashes:
+                        current = sha(safe_bytes(root, path))
+                        if current != sha(git(root, "show", f"{commit}:{path}")):
+                            raise ValueError("WITNESS_SOURCE_CHANGED")
+                        witness_hashes[path] = current
                     name = evidence.get("namedCheck")
                     if name is not None and name not in observed:
                         raise ValueError("COVERAGE_WITNESS_MISSING")
@@ -107,10 +113,22 @@ def candidate_integrity(root, package_id, expected_ids):
 
 
 def evaluate_gates(engineering, approved, pilot, commercial, originals, export_reviews_clear=True):
-    prepared = len(engineering) == len(PACKAGE_IDS) and {r["id"] for r in engineering} == set(PACKAGE_IDS) and all(
-        row["effective"] == "done" or (row["status"] == "awaiting_verification" and
-        row["candidate"]["valid"] and row["candidate"].get("engineeringComplete") is True)
-        for row in engineering)
+    def prepared_package(row):
+        candidate = row.get("candidate", {})
+        done = row.get("status") == "done" and row.get("effective") == "done"
+        awaiting = (row.get("status") == "awaiting_verification"
+                    and row.get("effective") == "awaiting_verification")
+        # The baseline is an inventory verified under its own acceptance rules.
+        # All other packages need complete, current engineering evidence even
+        # when a native receipt has already marked the task done.
+        if row["id"] == "QA-0501":
+            return candidate.get("valid") is True and done
+        return (candidate.get("valid") is True and (done or awaiting)
+                and candidate.get("engineeringComplete") is True)
+
+    prepared = (len(engineering) == len(PACKAGE_IDS)
+                and {r["id"] for r in engineering} == set(PACKAGE_IDS)
+                and all(prepared_package(row) for row in engineering))
     ready = prepared and all(row["effective"] == "done" for row in engineering) and approved and export_reviews_clear
     accepted = ready and pilot
     released = accepted and commercial and originals
