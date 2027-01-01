@@ -35,6 +35,8 @@ The local focused runs passed 15 trace and gate tests, 28 output and boundary te
 
 A fresh nine-page V4 proof was compared with the locked reference. The page images showed differences in typography, charts and layout. Pixel differences include rasterization and text changes and do not establish visual acceptance.
 
+The first CI run passed the Windows storage job and the new browser test, then stopped at the historical OUT-003 source hash. The current source was revalidated in a separate overlay while the historical review and its bounded scope were preserved.
+
 ## Verification boundary
 
 The local results and generated inventories do not confer independent approval. The mandatory full runtime and clean rehearsal must be rerun in a supported environment. No signatures, customer evidence or release approvals were created. Preserve the existing acceptance criteria and keep the release gates closed until the required evidence exists.

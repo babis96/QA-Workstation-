@@ -270,6 +270,20 @@
       "current_sha256": "fbdf9b53ad14de3b6b2f6d82ae5f043a8f992197c1adcfe6864f2fa85916f855",
       "change_reference": "scoped evidence and authenticated finding review desk with V4 journey projection",
       "reason": "Revalidate the guarded private output after the journey projection integration. Historical acceptance stays pinned and the new bilingual print tests are separately recorded."
+    },
+    {
+      "id": "OUT-003",
+      "path": "dashboard/server.mjs",
+      "historical_sha256": "e2b7059e691c8f311bb87a9868886ab774280ce30a214aad83af554c2ac5f4dc",
+      "source_change_commit": "02055ecfe0510c8069430b7de3d81c841ea957a4",
+      "test": {
+        "path": "tests/dashboard-private-routes.test.mjs",
+        "sha256": "a052fe0af3083e5a1222cb5122fcabc3699685102d3b2821d2dd64236719b5f5",
+        "name": "private onboarding and handoff routes accept valid scoped drafts only",
+        "witness": "dashboard/server.mjs"
+      },
+      "current_sha256": "aa4a10fbc35ede070951e62fa95f2c12ee275037a5727ccc46405e0191e6d593",
+      "reason": "The dashboard client projection adds report presence and bug counts. The existing private route witness still applies to its bounded scope. The separate dashboard ledger browser test covers the new display states. No additional output is approved."
     }
   ],
   "new_routes": [
