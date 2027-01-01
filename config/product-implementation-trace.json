@@ -4,7 +4,7 @@
   "summary": {
     "requirements": 200,
     "blocked": 31,
-    "withStaticCallerAndTest": 161,
+    "withStaticCallerAndTest": 159,
     "independentlyVerified": 0
   },
   "phaseParents": [
@@ -336,13 +336,7 @@
               "line": 152
             }
           ],
-          "testCandidates": [
-            {
-              "path": "tests/first-client-journey-evidence.test.mjs",
-              "line": 7,
-              "name": "journey evidence retains affected stages and the blocked checkout boundary"
-            }
-          ]
+          "testCandidates": []
         }
       }
     },
@@ -636,13 +630,7 @@
               "line": 171
             }
           ],
-          "testCandidates": [
-            {
-              "path": "tests/first-client-browser-runtime.test.mjs",
-              "line": 31,
-              "name": "axe records affected elements without exposing private labels or claiming compliance"
-            }
-          ]
+          "testCandidates": []
         }
       }
     },
@@ -2290,11 +2278,6 @@
         "prepareFixtureFindingReview": {
           "callerCandidates": [],
           "testCandidates": [
-            {
-              "path": "tests/first-client-review-desk.test.mjs",
-              "line": 37,
-              "name": "finding review desk rejects a fabricated or altered fixture audit"
-            },
             {
               "path": "tests/phase-eh-browser.test.mjs",
               "line": 236,
@@ -5895,26 +5878,6 @@
     },
     "tests/evidence-pruning.test.cjs": {
       "sha256": "c1b0ca15cb86b3e70d36a27b4d9ad59b774718763f6b47166185f4a1480fc875",
-      "exports": [],
-      "links": {}
-    },
-    "tests/first-client-browser-runtime.test.mjs": {
-      "sha256": "25606e72bf6d47f7c153500845f088dd8e1389bb6a6997faf798c51f161f65f4",
-      "exports": [],
-      "links": {}
-    },
-    "tests/first-client-journey-evidence.test.mjs": {
-      "sha256": "e517e2c730b445995935410e1efc9a5debb039d75af525cf3ec09aa6635f3d19",
-      "exports": [],
-      "links": {}
-    },
-    "tests/first-client-legacy-evidence.test.mjs": {
-      "sha256": "7bc5ac9bb6cbae1db615adebb453ecbe072e651cf484eaa2ea602ad7433d70ff",
-      "exports": [],
-      "links": {}
-    },
-    "tests/first-client-review-desk.test.mjs": {
-      "sha256": "d8357dde84439f464d64edc12674bab7e8b8621fe538b304f945b90a99c9262a",
       "exports": [],
       "links": {}
     },
@@ -10537,7 +10500,7 @@
         ]
       },
       "reviewReason": "Reuse performance observations with separate source and budget attribution.",
-      "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Comparable sample conditions and medians; lab not field INP"
+      "remaining": "No direct named test call was found in the inspected sources. AC2: Satisfy the original design acceptance: Comparable sample conditions and medians; lab not field INP"
     },
     {
       "id": "RIE-018",
@@ -10572,7 +10535,7 @@
         ]
       },
       "reviewReason": "Accessibility results require source-specific evidence and explicit coverage gaps.",
-      "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Rule IDs and affected elements; no compliance certification"
+      "remaining": "No direct named test call was found in the inspected sources. AC2: Satisfy the original design acceptance: Rule IDs and affected elements; no compliance certification"
     },
     {
       "id": "RIE-019",

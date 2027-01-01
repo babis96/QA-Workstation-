@@ -96,6 +96,19 @@
       }
     },
     {
+      "path": "lib/phase-eh-service.mjs",
+      "sha256": "b8e12c68788813e4cb6c892cf6f20c5f0412528add9455cd66ddaeed061024eb",
+      "status": "scoped-review",
+      "reason": "Current source bound to the historical scoped witness. Independent output review remains required.",
+      "test": {
+        "path": "tests/fixture-policy-binding.test.mjs",
+        "sha256": "903bf1a7c6ffffe45204792d485551877478f6f6ca14196ab7dc29ddb33368c8",
+        "name": "fixture approval binds the database scope target and exact reservation policy",
+        "witness": "phase-eh-service.mjs"
+      },
+      "legacyId": "OUT-010"
+    },
+    {
       "path": "lib/phase-eh-visual.mjs",
       "sha256": "f7867f389d2a579a9da0b6a983e5579b4917d33d3dc5ae405065299c6052a8e9",
       "status": "scoped-review",
@@ -126,13 +139,13 @@
     },
     {
       "path": "lib/qbe-authorized-staging.cjs",
-      "sha256": "4e8c8b1ecbf758d07c56969c4e38674ba150b0a2890808df6e140ccb3dc91c5a",
+      "sha256": "c7c00903864aa13a9c60853fb8b9e2850e8dd2c4f7e4a3b91b51af15aab14a13",
       "status": "scoped-review",
-      "reason": "Synthetic signed grants reject altered scope and expired authority. This scoped witness does not authorize production output or replace independent QA-0505 review.",
+      "reason": "Synthetic signed grants bind scope and expiry. Encrypted staging credentials have separate scoped tests. Independent QA-0505 review remains required.",
       "test": {
         "path": "tests/qbe-authorized-staging.test.cjs",
         "name": "signed staging grant is scope-bound and expires",
-        "sha256": "1ba1d34f05de29e0126754f791c1c7bb418c4f0ade5c2285e85251363c170d46"
+        "sha256": "2d283829fee5d331202377bf0cc40e7181c80950f8a0ef01ba7f25719d573c34"
       },
       "reviewId": "CURRENT-OUT-005",
       "executionWitness": {
@@ -257,6 +270,19 @@
         "witness": "check-extra.mjs"
       },
       "legacyId": "OUT-019"
+    },
+    {
+      "path": "scripts/check-history.mjs",
+      "sha256": "f6b17400d5dea474e26b497eaff8a8a9dcd40072beb5d19e1ca093ed16c30efb",
+      "status": "scoped-review",
+      "reason": "Current source bound to the historical scoped witness. Independent output review remains required.",
+      "test": {
+        "path": "tests/legacy-fixture-commands.test.mjs",
+        "sha256": "8cec086c2b09073ea76e2782e53cc59857731e77e98e1ab0da807dc6dabd90f3",
+        "name": "history checks preserve identities and isolation",
+        "witness": "check-history.mjs"
+      },
+      "legacyId": "OUT-020"
     },
     {
       "path": "scripts/check-journey-a11y.mjs",
@@ -434,6 +460,21 @@
         "path": "tests/aster-private-output.test.mjs",
         "name": "design proof rejects a public destination before starting a browser",
         "sha256": "b49ae808bc9e8d2508325871dc541659c4f644a6de41caa71c89f1aeed0171f1"
+      }
+    },
+    {
+      "path": "scripts/staging-secret-store.mjs",
+      "sha256": "c0a151eaae9d98ea72230dad6e3c21412f6276198c5b16c73229139b202aa358",
+      "status": "scoped-review",
+      "reason": "Private encrypted provisioning accepts credential entries only on standard input and refuses existing output. Scoped synthetic tests exercise both commands. Independent review remains required.",
+      "test": {
+        "path": "tests/staging-secret-store.test.cjs",
+        "name": "staging secret provisioning encrypts stdin and never prints credentials",
+        "sha256": "2f309185d5c915dd9c19fab6f799d91446848bbcee886eb0ca6dfa6620b3c50e"
+      },
+      "reviewId": "CURRENT-OUT-010",
+      "executionWitness": {
+        "kind": "entry"
       }
     },
     {

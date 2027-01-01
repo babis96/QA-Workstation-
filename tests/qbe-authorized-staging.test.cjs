@@ -17,7 +17,7 @@ const key=()=>{
   publicKey:pair.publicKey.export({type:'spki',format:'pem'})};
 };
 const sign=(payload,privateKey)=>({payload,signature:crypto.sign(null,signingBytes(payload),privateKey).toString('base64')});
-async function setup(t){
+async function setup(t,{secretReference}={}){
  const root=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'qa-staging-test-'));
  fs.chmodSync(root,0o700);
  const old=process.env.QBE_INTAKE_TRUST_PATH;
@@ -33,7 +33,8 @@ async function setup(t){
   fs.rmSync(root,{recursive:true,force:true});});
  const domain='https://shop.example.org',scope={tenantId:'tenant_a',orderId:'order_a',runId:'run_a'};
  const intake={domain,urls:[domain+'/catalog',domain+'/product/lamp'],skus:['L10'],
-  journeys:['catalog'],language:'el',currency:'EUR',environment:'staging',retests:0};
+  journeys:['catalog'],language:'el',currency:'EUR',environment:'staging',retests:0,
+  ...(secretReference?{secretReference}:{})};
  const draft=draftIntake(intake,1),now=Date.now(),domainKey=key(),repKey=key(),approvalKey=key();
  const signers=[['domain_a','domain-verifier',domainKey],['rep_a','authorized-representative',repKey],
   ['approver_a','staging-execution-approver',approvalKey]].map(([id,role,k])=>
@@ -184,4 +185,59 @@ test('the staging approver cannot reuse the representative identity or key',asyn
  fs.writeFileSync(trustPath,JSON.stringify({signers:signers.map(s=>
   s.role==='staging-execution-approver'?{...s,id:representative.id}:s)}));
  assert.throws(()=>issueAuthorizedStagingGrant(base,{...opts,actorId:representative.id}),/GRANT_INVALID/);
+});
+
+function provisionSecrets(t,root,scope){
+ const {sealStagingSecretStore}=require('../lib/staging-secret-store.cjs');
+ const key=crypto.randomBytes(32),keyPath=path.join(root,'secret-key'),storePath=path.join(root,'secrets.json');
+ const oldKey=process.env.QBE_STAGING_SECRET_KEY_PATH,oldStore=process.env.QBE_STAGING_SECRET_STORE_PATH;
+ process.env.QBE_STAGING_SECRET_KEY_PATH=keyPath;process.env.QBE_STAGING_SECRET_STORE_PATH=storePath;
+ fs.writeFileSync(keyPath,key,{mode:0o600});
+ const now=Date.now(),entry={scope,origin:'https://shop.example.org',reference:'secret:staging_a',
+  permission:'staging-readonly-v1',kind:'bearer',value:'synthetic-bearer-credential',notBefore:now-60000,
+  expiresAt:now+60000,revoked:false};
+ const save=entries=>fs.writeFileSync(storePath,JSON.stringify(sealStagingSecretStore(entries,key)),{mode:0o600});
+ save([entry]);
+ t.after(()=>{
+  if(oldKey===undefined)delete process.env.QBE_STAGING_SECRET_KEY_PATH;else process.env.QBE_STAGING_SECRET_KEY_PATH=oldKey;
+  if(oldStore===undefined)delete process.env.QBE_STAGING_SECRET_STORE_PATH;else process.env.QBE_STAGING_SECRET_STORE_PATH=oldStore;
+  key.fill(0);
+ });
+ return {entry,save,keyPath,storePath};
+}
+
+test('signed staging scope uses an encrypted, expiring credential without exporting it',async t=>{
+ const {root,bundle}=await setup(t,{secretReference:'secret:staging_a'});
+ const {entry,storePath}=provisionSecrets(t,root,bundle.scope);
+ assert.ok(!fs.readFileSync(storePath,'utf8').includes(entry.value));
+ let calls=0;
+ const report=await runAuthorizedStaging(bundle,{journalDir:root,resolve:publicDns,request:async(url,_addresses,options)=>{
+  calls++;assert.equal(new URL(url).origin,entry.origin);assert.equal(options.authorization,'Bearer '+entry.value);return response();
+ }});
+ assert.equal(calls,2);assert.equal(report.complete,true);
+ assert.ok(!JSON.stringify(report).includes(entry.value));assert.ok(!JSON.stringify(report).includes(entry.reference));
+});
+test('staging credential scope expiry revocation and changed ciphertext deny transport',async t=>{
+ const {root,bundle,approvalKey}=await setup(t,{secretReference:'secret:staging_a'});
+ const {entry,save,storePath}=provisionSecrets(t,root,bundle.scope);
+ const fresh=()=>{const copy=structuredClone(bundle);copy.grant=sign({...copy.grant.payload,nonce:crypto.randomBytes(16).toString('hex')},approvalKey.privateKey);return copy;};
+ for(const changed of [{scope:{...entry.scope,tenantId:'tenant_b'}},{origin:'https://other.example.org'},
+  {reference:'secret:other'},{expiresAt:Date.now()-1},{revoked:true}]){
+  save([{...entry,...changed}]);let calls=0;
+  const result=await runAuthorizedStaging(fresh(),{journalDir:root,resolve:publicDns,request:async()=>{calls++;return response();}});
+  assert.equal(calls,0);assert.equal(result.complete,false);
+  assert.ok(result.observations.every(o=>o.reason==='STAGING_SECRET_UNAVAILABLE'));
+ }
+ fs.writeFileSync(storePath,'{"version":1,"iv":"bad"}');let calls=0;
+ const result=await runAuthorizedStaging(fresh(),{journalDir:root,resolve:publicDns,request:async()=>{calls++;return response();}});
+ assert.equal(calls,0);assert.equal(result.observations[0].reason,'STAGING_SECRET_UNAVAILABLE');
+});
+test('revoking a staging credential during a request discards its result',async t=>{
+ const {root,bundle}=await setup(t,{secretReference:'secret:staging_a'});
+ const {entry,save}=provisionSecrets(t,root,bundle.scope);let calls=0;
+ const result=await runAuthorizedStaging(bundle,{journalDir:root,resolve:publicDns,request:async()=>{
+  calls++;save([{...entry,revoked:true}]);return response();
+ }});
+ assert.equal(calls,1);assert.equal(result.complete,false);assert.equal(result.bytes,0);
+ assert.ok(result.observations.every(o=>o.reason==='STAGING_SECRET_UNAVAILABLE'));
 });

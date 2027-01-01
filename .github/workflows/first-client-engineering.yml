@@ -82,9 +82,12 @@ jobs:
           receipt=$(sha256sum "$RUNNER_TEMP/qa-product-gates/receipt.json" | cut -d ' ' -f 1)
           tree=$(git rev-parse 'HEAD^{tree}')
           printf 'source=%s\nmanifest=%s\ntree=%s\nreceipt=%s\n' "$source" "$manifest" "$tree" "$receipt" >> "$GITHUB_OUTPUT"
+      - name: Verify additional first-client evidence contracts
+        run: |
+          node --test tests/first-client-legacy-evidence.test.mjs tests/first-client-browser-runtime.test.mjs tests/first-client-review-desk.test.mjs tests/first-client-journey-evidence.test.mjs
       - name: Verify signed deployment proofs and Git object provenance
         run: |
-          node --test tests/comparison-proof.test.mjs tests/first-client-failure-cause.test.mjs
+          node --test tests/comparison-proof.test.mjs tests/first-client-failure-cause.test.mjs tests/staging-secret-store.test.cjs tests/qbe-authorized-staging.test.cjs
           python3 -m unittest discover -s tests/python -p test_integrated_git_verifier.py -v
       - name: Check first-client records and synthetic portal
         env:

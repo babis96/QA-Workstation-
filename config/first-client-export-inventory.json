@@ -419,7 +419,7 @@
   },
   {
     "path": "lib/qbe-authorized-staging.cjs",
-    "sha256": "4e8c8b1ecbf758d07c56969c4e38674ba150b0a2890808df6e140ccb3dc91c5a",
+    "sha256": "c7c00903864aa13a9c60853fb8b9e2850e8dd2c4f7e4a3b91b51af15aab14a13",
     "assessment": "static",
     "signals": {
       "scope": true,
@@ -1324,6 +1324,22 @@
       "approval": false
     },
     "findings": [
+      "PRIVACY_REVIEW_REQUIRED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "scripts/staging-secret-store.mjs",
+    "sha256": "c0a151eaae9d98ea72230dad6e3c21412f6276198c5b16c73229139b202aa358",
+    "assessment": "static",
+    "signals": {
+      "scope": false,
+      "privacy": false,
+      "approval": false
+    },
+    "findings": [
+      "SCOPE_BINDING_UNCONFIRMED",
       "PRIVACY_REVIEW_REQUIRED",
       "APPROVAL_BINDING_UNCONFIRMED"
     ],

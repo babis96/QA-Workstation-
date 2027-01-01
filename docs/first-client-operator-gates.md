@@ -204,3 +204,26 @@ are defined in `lib/first_client_external_evidence.py`.
 
 This command only reports the evidence state. It cannot certify a task,
 contact a customer, charge a card, publish a report or authorize a live action.
+
+## Read-only staging credentials
+
+The staging gateway accepts an optional `secret:` reference bound into the
+signed intake and grant. Only bearer credentials for the exact tenant, order,
+run and HTTPS origin can be used. The gateway rechecks the private encrypted
+store before and after each request. Revocation, expiry, a changed credential
+or an unreadable store stops the run. Redirects and non-GET actions remain
+blocked. Browser login and production access remain unsupported.
+
+On the private operator host, create a protected key with
+`node scripts/staging-secret-store.mjs keygen --out /absolute/private/key`.
+Provision the encrypted store using
+`node scripts/staging-secret-store.mjs seal --key /absolute/private/key --out /absolute/private/store.json`.
+Supply the credential entries as JSON on standard input through a secure
+operator channel. Do not put secret values in command arguments, shell history,
+Git, reports or logs. Store the key separately from the ciphertext. Set
+`QBE_STAGING_SECRET_KEY_PATH` and `QBE_STAGING_SECRET_STORE_PATH` to the
+protected files. Each entry contains `scope`, `origin`, `reference`,
+`permission` set to `staging-readonly-v1`, `kind` set to `bearer`, `value`,
+`notBefore`, `expiresAt` and `revoked`. Times are Unix milliseconds.
+Provision a new encrypted store and switch the configured path to revoke or
+rotate credentials. The command refuses to overwrite an existing file.
