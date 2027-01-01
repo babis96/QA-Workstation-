@@ -7,7 +7,7 @@
   "title": "Exhaustive traceability and mandatory gates",
   "outcome": "Exhaustive traceability and mandatory gates with scoped evidence and preserved original requirements.",
   "status": "awaiting_verification",
-  "revision": 27,
+  "revision": 31,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -73,7 +73,7 @@
   ],
   "limits": {
     "minutes": 120,
-    "attempts": 8,
+    "attempts": 9,
     "max_spend_minor": 0,
     "currency": "EUR"
   },
@@ -271,6 +271,30 @@
     },
     {
       "at": 1798793861,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798794745,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Refresh dependent FIX audit digest after implementation trace changed."
+    },
+    {
+      "at": 1798794746,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "One zero-cost attempt to synchronize the dependent FIX audit discovered by CI. | before=d8ed400206228a174b6e2a1c0afa3760ec0865d7216ebc663881c9f18108d699 after=9a11cde88c46e84f1f0d9bc0a9e2381ddb5067ab6de1cada617ff9e6f08c782b"
+    },
+    {
+      "at": 1798794747,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798794918,
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"

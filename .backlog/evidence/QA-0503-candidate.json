@@ -2,12 +2,12 @@
   "schema_version": 1,
   "package_id": "QA-0503",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "1ed6e33c70bb42e04a3218a17bc9d5ce1b5d294f",
+  "source_commit": "a9e74967b1a4fa9c0a94a18b51152e7d59c043c3",
   "engineering_complete": false,
   "artifacts": [
     {
       "path": "certifications/PRODUCT-FIX-COMPLETION-AUDIT.json",
-      "sha256": "48af457dc5b98a3756e6bc1f14631b5cfcf6bd52c533bc572f5bca0eb083373f"
+      "sha256": "10e9590d1def0cb04dae966d909210afe6dbabc75e79541a769a13653e0027e0"
     },
     {
       "path": "config/product-implementation-trace.json",
@@ -297,6 +297,32 @@
       "log_sha256": "61de0f9322e929d47b381554636c2fe602cc16faec4d0529c4b11a53a7d6384f",
       "environment": "Clean source-bound local synthetic checks. No independent certification.",
       "source_commit": "1ed6e33c70bb42e04a3218a17bc9d5ce1b5d294f"
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/implementation-trace.test.mjs tests/first-client-trace.test.mjs tests/product-gate-verifier.test.mjs",
+      "exit_code": 0,
+      "executed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "first-client trace preserves every source ID and never certifies static links",
+        "duplicate IDs, unknown links and duplicate candidate bindings are rejected",
+        "missing or partial independent anchors cannot create executed evidence",
+        "trace records lexical callers and named tests without certifying acceptance",
+        "trace rejects missing requirements and duplicate artifacts",
+        "trace rejects cycles and unknown task dependencies",
+        "source paths reject traversal and missing artifacts",
+        "an unrelated test cannot certify a candidate symbol",
+        "trace retains existing test bindings when additional callers are added",
+        "mandatory verifier rejects missing, duplicate, skipped and forged summaries",
+        "mandatory verifier rejects missing or misplaced TAP plans and truncated trailers",
+        "mandatory suite paths accept both module formats and reject traversal"
+      ],
+      "raw_sha256": "f82e6c57f04140a2fcf148e038871c3ae6af7c0762d1862c99252c8cef5d25dc",
+      "log_path": ".backlog/evidence/logs/QA-0503-fix-audit-a9e7496.log",
+      "log_sha256": "f82e6c57f04140a2fcf148e038871c3ae6af7c0762d1862c99252c8cef5d25dc",
+      "environment": "Clean source-bound trace checks; dependent FIX audit also passed. No independent certification.",
+      "source_commit": "a9e74967b1a4fa9c0a94a18b51152e7d59c043c3"
     }
   ],
   "coverage": [
