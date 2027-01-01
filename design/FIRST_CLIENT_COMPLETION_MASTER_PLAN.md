@@ -355,3 +355,11 @@ all native acceptance and verification requirements intact. The operator
 checklist and read-only review packets in docs/first-client-operator-gates.md
 and docs/first-client-review-packets.md remain the handoff. No real customer
 operation or publication is authorized by this plan.
+
+### Cross-browser evidence correction
+
+Local regression tests now distinguish an observed finding from a case with only
+not-reproduced, blocked or skipped observations. The latter remains unconfirmed.
+A conflicting result requires both an observed and a not-reproduced outcome.
+The same-run engine records remain separate and do not count as independent
+reproduction. This correction requires fresh trace and candidate review.

@@ -91,6 +91,7 @@ jobs:
           node --test tests/private-client-delivery-review.test.mjs tests/qbe-exporter-live.test.cjs
           node --test tests/client-render-environment.test.mjs tests/premium-reference-comparison.test.mjs
           node --test tests/first-client-finding-rubric.test.mjs
+          node --test tests/first-client-browser-evidence.test.mjs
           node --test tests/local-resource-budget.test.mjs tests/qa-hub-private.test.mjs
           node --test tests/pdf-visual-empty-state.test.mjs tests/pdf-visual-boundary.test.mjs
           python3 scripts/audit_legacy_output_review.py
@@ -195,6 +196,8 @@ jobs:
           bash scripts/qa-ci-setup.sh browsers
       - name: Recheck finding rubric on the fresh runner
         run: node --test tests/first-client-finding-rubric.test.mjs
+      - name: Verify cross-browser evidence confidence
+        run: node --test tests/first-client-browser-evidence.test.mjs
       - name: Independently verify the exact commit
         env:
           EXPECTED_COMMIT: ${{ github.sha }}
