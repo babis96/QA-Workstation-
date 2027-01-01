@@ -2,12 +2,12 @@
   "schema_version": 1,
   "package_id": "QA-0519",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "fd1f44a7862076ca339b75bf03421cfee76fa34a",
+  "source_commit": "fb1adc85ca785bf504cf21789a1ae8caea1e4c4e",
   "engineering_complete": false,
   "artifacts": [
     {
       "path": ".github/workflows/first-client-scoped-engineering.yml",
-      "sha256": "24ee1c7a15c96ca30930f1c6edecd96aa35418378a2ce5d5d40bc8320353b812"
+      "sha256": "f543553fbb238a7b0b81272a1c1b172b498c0e8af7f02ca00b00e9a0a4c77d30"
     },
     {
       "path": "config/first-client-engineering-scope.json",
@@ -120,8 +120,8 @@
         "runtime audit records lockfile tools and browser presence without claiming launches",
         "runtime audit blocks mismatched versions missing tools browsers and fonts"
       ],
-      "log_path": ".backlog/evidence/logs/QA-0519-fd1f44-r0.log",
-      "log_sha256": "f0f5bd98105f46999b4f7af9470f5fbca2d60166774ef19c116106ba58a88016"
+      "log_path": ".backlog/evidence/logs/QA-0519-fb1adc-r0.log",
+      "log_sha256": "93c2ed2e893ad8da2fa53dfe57641f3184ad9158f627e920c3e61e25e30207e4"
     },
     {
       "command": "python3 -m unittest discover -s tests/python -p test_first_client_external_evidence.py -v",
@@ -136,8 +136,8 @@
         "test_signed_private_evidence_and_targets_are_checked",
         "test_trust_role_and_evidence_permissions_are_enforced"
       ],
-      "log_path": ".backlog/evidence/logs/QA-0519-fd1f44-r1.log",
-      "log_sha256": "46bc566e351df268c2da9aec41e80710a93bceddd34e1da041a080568d49c285"
+      "log_path": ".backlog/evidence/logs/QA-0519-fb1adc-r1.log",
+      "log_sha256": "0c9e13b4689b12c886f66267149f9dd6cf6874be0e1cf60bd14487f6abb11a51"
     },
     {
       "command": "python3 -m unittest discover -s tests/python -p test_first_client_readiness.py -v",
@@ -150,8 +150,8 @@
         "test_done_receipt_cannot_override_incomplete_or_stale_evidence",
         "test_gate_order_and_unverified_approvals"
       ],
-      "log_path": ".backlog/evidence/logs/QA-0519-fd1f44-r2.log",
-      "log_sha256": "897288e561a03093d662922a3dc257056a6bcf1cca8592fea6f335367a549a0c"
+      "log_path": ".backlog/evidence/logs/QA-0519-fb1adc-r2.log",
+      "log_sha256": "6b300b37788343fbece53a5ddfe1478ba63f428b1813a1473934689b4998beef"
     },
     {
       "command": "python3 -m unittest discover -s tests/python -p test_first_client_readiness.py -v",
@@ -164,9 +164,9 @@
         "test_done_receipt_cannot_override_incomplete_or_stale_evidence",
         "test_gate_order_and_unverified_approvals"
       ],
-      "log_path": ".backlog/evidence/logs/QA-0519-fd1f44-r3.log",
-      "log_sha256": "e54cdbc263b5349f7b2be580b703ba2d6d0b00809b77cf10eaf41e6405a76123",
-      "source_commit": "fd1f44a7862076ca339b75bf03421cfee76fa34a",
+      "log_path": ".backlog/evidence/logs/QA-0519-fb1adc-r3.log",
+      "log_sha256": "f3c663d80efd9c0640db823daf3b2ec0cb0e1ae1a92dad4df4f9447a99629aac",
+      "source_commit": "fb1adc85ca785bf504cf21789a1ae8caea1e4c4e",
       "evidence_scope": "Local gate and stale-witness regression. No external approval."
     }
   ],
