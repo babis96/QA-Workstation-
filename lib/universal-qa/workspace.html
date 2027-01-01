@@ -15,9 +15,9 @@
 <option value="cms">CMS workflow</option><option value="lms">LMS passed</option>
 <option value="lms-failed">LMS failed</option><option value="subscription">SaaS subscription</option>
 <option value="graphql">GraphQL</option><option value="graphql-error">GraphQL error</option>
-<option value="events">Webhook retries</option><option value="ai">AI evaluation</option><option value="ai-missing">AI without reference</option><option value="authorized-rest">Authorized staging API</option></select>
+<option value="events">Webhook retries</option><option value="ai">AI evaluation</option><option value="ai-missing">AI without reference</option><option value="authorized-rest">Authorized staging API</option><option value="authorized-web">Authorized staging HTML</option></select>
 <button id="template">Φόρτωση προτύπου</button>
-<label for="rest-grant">Εγκεκριμένο staging API</label><select id="rest-grant"></select>
+<label for="rest-grant">Εγκεκριμένο staging</label><select id="rest-grant"></select>
 <button id="rest-load">Φόρτωση εγκεκριμένων αδειών</button>
 <label for="plan">Σχέδιο JSON</label><textarea id="plan" rows="14" spellcheck="false"></textarea>
 <button id="save">Αποθήκευση σχεδίου</button><p id="digest"></p>
@@ -25,7 +25,7 @@
 <button id="enqueue">Προσθήκη στην ουρά</button></section>
 <section><h2>Εκτελέσεις</h2><button id="refresh">Ανανέωση</button><div id="runs"></div>
 <label for="selected">Εκτέλεση</label><input id="selected">
-<label for="driver">Driver</label><select id="driver"><option>web</option><option>api</option><option>quality</option><option>forms</option><option>crud</option><option>workflow</option><option>graphql</option><option>events</option><option>ai</option><option>authorized-rest</option></select>
+<label for="driver">Driver</label><select id="driver"><option>web</option><option>api</option><option>quality</option><option>forms</option><option>crud</option><option>workflow</option><option>graphql</option><option>events</option><option>ai</option><option>authorized-rest</option><option>authorized-web</option></select>
 <button id="inspect">Προβολή</button> <button id="execute">Εκτέλεση</button> <button id="stop">Διακοπή</button> <button id="quarantine">Απομόνωση ληγμένης</button>
 <pre id="report"></pre></section>
 <section><h2>Έλεγχος και παράδοση</h2>
@@ -54,7 +54,7 @@
 <label for="website">Δημόσιος ιστότοπος HTTPS</label><input id="website">
 <label for="prospect">Ανάγκες, πηγές και εκτελέσεις JSON</label><textarea id="prospect" rows="8" spellcheck="false">{"needs":[],"sources":[],"proofRuns":[]}</textarea>
 <label for="prospect-rev">Έκδοση εγγραφής</label><input id="prospect-rev" type="number" min="0" value="0">
-<button id="prospect-save">Αποθήκευση και αξιολόγηση</button> <button id="prospect-list">Λίστα</button>
+<button id="prospect-save">Αποθήκευση και αξιολόγηση</button> <button id="prospect-list">Λίστα</button> <button id="prospect-next" disabled>Επόμενη σελίδα</button>
 <pre id="market-output"></pre>
 <h3>Μαζική εισαγωγή έρευνας</h3>
 <p>Φόρτωσε δημόσια τεκμηριωμένα στοιχεία, έλεγξε την προεπισκόπηση και επιβεβαίωσε την εισαγωγή. Υπάρχουσες εγγραφές διατηρούνται.</p>

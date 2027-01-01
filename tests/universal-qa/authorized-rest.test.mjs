@@ -104,3 +104,22 @@ test('private bearer is read from owner-only file and never exposed in public gr
     assert.throws(()=>restAuthorization(a,identity),/REST_CREDENTIAL/);
   }finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+test('web-source authorization cannot be reused as a REST grant or vice versa',()=>{
+  const dir=mkdtempSync(join(tmpdir(),'uqa-web-grant-'));let store;
+  try{
+    createKeyFile(join(dir,'key'));const key=loadKey(join(dir,'key'));
+    const token=role=>issueToken(key,{...identity,role,subject:role});
+    store=openWorkspaceStore({file:join(dir,'db'),key});
+    const a=auth();a.purpose='web-source';store.registerRestGrant(token('owner'),a);
+    assert.throws(()=>store.savePlan(token('operator'),plan(a.grant)),/REST_SCOPE/);
+    const p=compilePlan({profile:profileFor('website'),grant:a.grant,cases:[{id:'home',path:'/health',
+      capability:'source-document',steps:[{action:'read',target:'titlePresent',compare:'equals',expected:true}]}]});
+    assert.equal(store.savePlan(token('operator'),p),p.digest);
+    const unsupported=compilePlan({profile:profileFor('website'),grant:a.grant,matrix:['firefox'],
+      cases:[{id:'home',path:'/health',capability:'source-document',
+        steps:[{action:'read',target:'titlePresent',compare:'equals',expected:true}]}]});
+    assert.equal(unsupported.cases[0].executable,false);
+    assert.equal(unsupported.cases[0].blockedReason,'browser_matrix_unavailable');
+  }finally{store?.close();rmSync(dir,{recursive:true,force:true});}
+});
