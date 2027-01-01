@@ -106,7 +106,7 @@ def valid_result(row):
 
 def native_windows_observation(root):
     """Reuse the recorded native probe only while its runtime source remains identical."""
-    name = ".backlog/evidence/observations/QA-native-windows-b04a2e1.json"
+    name = ".backlog/evidence/observations/QA-native-windows-7af0c08.json"
     try:
         raw = (root / name).read_bytes()
         obs = json.loads(raw)

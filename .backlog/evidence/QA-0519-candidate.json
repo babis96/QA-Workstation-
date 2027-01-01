@@ -2,7 +2,7 @@
   "schema_version": 1,
   "package_id": "QA-0519",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "dfa23a54e41b59737abd48f5fd86a5979aea9bd3",
+  "source_commit": "7af0c087f48a2e2bfa968256df2181781ec49adb",
   "engineering_complete": false,
   "artifacts": [
     {
@@ -87,7 +87,7 @@
     },
     {
       "path": "tests/runtime-preflight.test.mjs",
-      "sha256": "81ad01fd1326dab30dc557fccf68d5244ecd13e7bc69da9f4c0fc47e3435d0fb"
+      "sha256": "e6227c6c4ec1aa1495b4fb549fa7c2970a126fbef46951637a28e802db52f009"
     }
   ],
   "verification": [
@@ -294,5 +294,10 @@
     "Independent native verification of all original acceptance criteria."
   ],
   "risk": "high",
-  "rollback": "Revert scoped changes on the implementation branch while retaining the audit trail."
+  "rollback": "Revert scoped changes on the implementation branch while retaining the audit trail.",
+  "source_reconciliation": {
+    "previous_artifact_source_commit": "dfa23a54e41b59737abd48f5fd86a5979aea9bd3",
+    "artifact_source_commit": "7af0c087f48a2e2bfa968256df2181781ec49adb",
+    "reason": "Rebind only changed artifacts after the PDF parser and runtime changes. Existing historical run records retain their original scope; fresh scoped CI is tracked separately."
+  }
 }

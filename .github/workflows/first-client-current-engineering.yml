@@ -60,6 +60,9 @@ jobs:
           PYTHONDONTWRITEBYTECODE: '1'
         run: |
           set -euo pipefail
+          # The hosted container runs as root while this ephemeral home is
+          # owned by pwuser. Firefox requires the current user to own it.
+          chown "$(id -u):$(id -g)" /github/home
           export QA_CI_ROOT="$(mktemp -d "$RUNNER_TEMP/qa-current-home.XXXXXX")"
           export XDG_RUNTIME_DIR="$QA_CI_ROOT/runtime"
           export XDG_CACHE_HOME="$QA_CI_ROOT/cache"

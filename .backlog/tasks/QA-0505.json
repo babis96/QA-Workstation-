@@ -7,7 +7,7 @@
   "title": "Privacy, tenant isolation and export audit",
   "outcome": "Privacy, tenant isolation and export audit with scoped evidence and preserved original requirements.",
   "status": "awaiting_verification",
-  "revision": 35,
+  "revision": 39,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -77,7 +77,7 @@
   ],
   "limits": {
     "minutes": 120,
-    "attempts": 10,
+    "attempts": 11,
     "max_spend_minor": 0,
     "currency": "EUR"
   },
@@ -113,7 +113,7 @@
       }
     }
   ],
-  "worker": "audit-worker",
+  "worker": "codex",
   "lease": null,
   "result": null,
   "events": [
@@ -324,6 +324,30 @@
     {
       "at": 1798816050,
       "actor": "audit-worker",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798846827,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Reconcile changed PDF privacy inventory and fresh native Windows evidence."
+    },
+    {
+      "at": 1798846849,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Allow one reconciliation attempt after the current PDF source changed. | before=2f2ac6e1e0346980467c6b6ee4a307307b4acd2128d924be3dea9b09aee4d288 after=1a5247dbd444f807e5c651aa3f4722cf3f1efde031e862e505ef5db3fa608093"
+    },
+    {
+      "at": 1798846850,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798846930,
+      "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"
     }

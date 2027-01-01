@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "reportRecorded": true,
+  "scope": "Scoped local CI observations only. This is not a certification or release authorization.",
+  "sourceCommit": "da80eacf7f85da2eca93b41c27b3dd073bc10ba2",
+  "ci": {
+    "run": 53216837336,
+    "job": 164798101296,
+    "url": "https://github.com/babis96/QA-Workstation-/actions/runs/53216837336",
+    "conclusion": "failure"
+  },
+  "counts": {
+    "checks": 198,
+    "passed": 190,
+    "incomplete": 8
+  },
+  "incomplete": [
+    "node:tests/dashboard-ledger-ui.test.mjs",
+    "node:tests/ecja-t013.test.mjs",
+    "node:tests/first-client-browser-runtime.test.mjs",
+    "node:tests/phase-eh-browser.test.mjs",
+    "python:test_first_client_engineering.py",
+    "python:test_qa_verification_handoff.py",
+    "node:tests/windows-private-comparison.test.cjs",
+    "mandatory-product-gates"
+  ],
+  "notes": [
+    "The Firefox launch error was reproduced in a separate diagnostic and traced to ownership of the ephemeral container home.",
+    "A later Windows CI observation is recorded separately and was not part of this run.",
+    "The current handoff and changed candidate artifacts require reconciliation."
+  ]
+}

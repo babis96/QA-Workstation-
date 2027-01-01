@@ -6,8 +6,8 @@
   "level": 2,
   "title": "Supplemental discovery and finding witness coverage",
   "outcome": "Exercise missing discovery and finding witnesses and avoid changing query-bearing resource identities.",
-  "status": "open",
-  "revision": 1,
+  "status": "awaiting_verification",
+  "revision": 3,
   "priority": 2,
   "required": true,
   "required_capability": 3,
@@ -86,7 +86,7 @@
       }
     }
   ],
-  "worker": null,
+  "worker": "codex",
   "lease": null,
   "result": null,
   "events": [
@@ -95,6 +95,18 @@
       "actor": "codex",
       "action": "add",
       "detail": "Task created"
+    },
+    {
+      "at": 1798846481,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798846930,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
     }
   ],
   "provenance": null

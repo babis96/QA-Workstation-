@@ -2,7 +2,7 @@
   "schema_version": 1,
   "package_id": "QA-0502",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "2a522a748739ef5cde54c5d34e4206b81ffc2c19",
+  "source_commit": "7af0c087f48a2e2bfa968256df2181781ec49adb",
   "engineering_complete": false,
   "artifacts": [
     {
@@ -23,7 +23,7 @@
     },
     {
       "path": "lib/runtime-preflight.mjs",
-      "sha256": "9619b77354c6bee9df827dc16f524e7014ed35bc2bee2cf2524d7140562b86ed"
+      "sha256": "53b53f425ff84c5387b1f39dc85498edbc1341bea5b0ec2905129006833aa59e"
     },
     {
       "path": "lib/windows-comparison-lock.cjs",
@@ -35,7 +35,7 @@
     },
     {
       "path": "scripts/qa-ci-setup.sh",
-      "sha256": "f8635eb25245471695c83694673cdbf5c810e0a7153f0cd536aa09aede81f112"
+      "sha256": "4c300a6ab63579f3d653f56eb75eaee081b329ec762acfc0935164002404d5a2"
     },
     {
       "path": "scripts/qa-repair-webkit.sh",
@@ -99,7 +99,7 @@
     },
     {
       "path": "tests/runtime-preflight.test.mjs",
-      "sha256": "81ad01fd1326dab30dc557fccf68d5244ecd13e7bc69da9f4c0fc47e3435d0fb"
+      "sha256": "e6227c6c4ec1aa1495b4fb549fa7c2970a126fbef46951637a28e802db52f009"
     },
     {
       "path": "tests/sqlite-recovery.test.mjs",
@@ -670,6 +670,15 @@
       "command": "node scripts/windows-private-storage-probe.cjs",
       "exit_code": 0,
       "job_url": "https://github.com/babis96/QA-Workstation-/actions/runs/53142025691/job/164561736221"
+    },
+    {
+      "path": ".backlog/evidence/observations/QA-native-windows-7af0c08.json",
+      "sha256": "eeb707b2226bac6ceab936f5eed3e6fbbda49b47ccb80ee430c475543ab79f22"
     }
-  ]
+  ],
+  "source_reconciliation": {
+    "previous_artifact_source_commit": "2a522a748739ef5cde54c5d34e4206b81ffc2c19",
+    "artifact_source_commit": "7af0c087f48a2e2bfa968256df2181781ec49adb",
+    "reason": "Rebind only changed artifacts after the PDF parser and runtime changes. Existing historical run records retain their original scope; fresh scoped CI is tracked separately."
+  }
 }

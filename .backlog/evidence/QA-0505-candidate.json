@@ -2,7 +2,7 @@
   "schema_version": 1,
   "package_id": "QA-0505",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "719af1fbeb5d2be39a82ea1673419ab299ba6a01",
+  "source_commit": "7af0c087f48a2e2bfa968256df2181781ec49adb",
   "engineering_complete": false,
   "artifacts": [
     {
@@ -15,7 +15,7 @@
     },
     {
       "path": "config/first-client-export-inventory.json",
-      "sha256": "54c1980d7ac8b94b423f8d1e79b3e6645d37251c3abfa5a8e745584f208c4f69"
+      "sha256": "b751976525a4311989a649f3b309c786631e4fc9acbd16a6d0828684b63b7732"
     },
     {
       "path": "config/first-client-export-reviews.json",
@@ -1853,6 +1853,15 @@
       "command": "node scripts/windows-private-storage-probe.cjs",
       "exit_code": 0,
       "job_url": "https://github.com/babis96/QA-Workstation-/actions/runs/53142025691/job/164561736221"
+    },
+    {
+      "path": ".backlog/evidence/observations/QA-native-windows-7af0c08.json",
+      "sha256": "eeb707b2226bac6ceab936f5eed3e6fbbda49b47ccb80ee430c475543ab79f22"
     }
-  ]
+  ],
+  "source_reconciliation": {
+    "previous_artifact_source_commit": "719af1fbeb5d2be39a82ea1673419ab299ba6a01",
+    "artifact_source_commit": "7af0c087f48a2e2bfa968256df2181781ec49adb",
+    "reason": "Rebind only changed artifacts after the PDF parser and runtime changes. Existing historical run records retain their original scope; fresh scoped CI is tracked separately."
+  }
 }
