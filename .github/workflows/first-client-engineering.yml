@@ -31,6 +31,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - name: Validate source links before browser execution
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          python3 -m unittest discover -s tests/python -p test_executed_test_evidence.py -v
+          python3 -m unittest discover -s tests/python -p test_supplemental_evidence.py -v
       - name: Install pinned dependencies
         run: |
           bash scripts/qa-ci-setup.sh npm

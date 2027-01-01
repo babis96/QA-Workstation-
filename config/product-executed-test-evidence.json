@@ -41,7 +41,7 @@
       "symbol": "createFixtureResourceAdmission",
       "caller": {
         "path": "lib/phase-eh-service.mjs",
-        "line": 137
+        "line": 138
       },
       "test": {
         "path": "tests/fixture-resource-grants.test.mjs",
@@ -89,7 +89,7 @@
       "symbol": "scrub",
       "caller": {
         "path": "dashboard.mjs",
-        "line": 301
+        "line": 328
       },
       "test": {
         "path": "tests/privacy-boundary.test.mjs",
@@ -121,7 +121,7 @@
       "symbol": "scrub",
       "caller": {
         "path": "dashboard.mjs",
-        "line": 301
+        "line": 328
       },
       "test": {
         "path": "tests/privacy-boundary.test.mjs",
@@ -153,7 +153,7 @@
       "symbol": "prepareOnboarding",
       "caller": {
         "path": "lib/phase-eh-service.mjs",
-        "line": 161
+        "line": 162
       },
       "test": {
         "path": "tests/phase-eh.test.mjs",
@@ -169,7 +169,7 @@
       "symbol": "prepareOnboarding",
       "caller": {
         "path": "lib/phase-eh-service.mjs",
-        "line": 161
+        "line": 162
       },
       "test": {
         "path": "tests/phase-eh.test.mjs",
@@ -201,11 +201,11 @@
       "symbol": "discoverFixture",
       "caller": {
         "path": "lib/phase-eh-service.mjs",
-        "line": 138
+        "line": 139
       },
       "test": {
         "path": "tests/phase-eh-browser.test.mjs",
-        "line": 77,
+        "line": 78,
         "name": "F-08 ten controlled storefronts are discovered without per-shop code changes"
       },
       "scope": "Local storefront discovery"
@@ -233,11 +233,11 @@
       "symbol": "discoverFixture",
       "caller": {
         "path": "lib/phase-eh-service.mjs",
-        "line": 138
+        "line": 139
       },
       "test": {
         "path": "tests/phase-eh-browser.test.mjs",
-        "line": 77,
+        "line": 78,
         "name": "F-08 ten controlled storefronts are discovered without per-shop code changes"
       },
       "scope": "Read-only fixture discovery"
@@ -297,7 +297,7 @@
       "symbol": "fixtureViewports",
       "caller": {
         "path": "lib/phase-eh-service.mjs",
-        "line": 108
+        "line": 109
       },
       "test": {
         "path": "tests/fixture-viewports.test.mjs",
@@ -313,7 +313,7 @@
       "symbol": "verifyFixtureCapture",
       "caller": {
         "path": "lib/phase-eh-service.mjs",
-        "line": 441
+        "line": 443
       },
       "test": {
         "path": "tests/scoped-evidence.test.mjs",
@@ -329,7 +329,7 @@
       "symbol": "verifyFixtureCapture",
       "caller": {
         "path": "lib/phase-eh-service.mjs",
-        "line": 441
+        "line": 443
       },
       "test": {
         "path": "tests/scoped-evidence.test.mjs",
@@ -345,7 +345,7 @@
       "symbol": "scrub",
       "caller": {
         "path": "dashboard.mjs",
-        "line": 301
+        "line": 328
       },
       "test": {
         "path": "tests/privacy-boundary.test.mjs",
@@ -392,8 +392,8 @@
       "artifact": "dashboard/premium-report.mjs",
       "symbol": "renderPremium",
       "caller": {
-        "path": "lib/phase-eh-service.mjs",
-        "line": 480
+        "path": "dashboard/render-localized-premium.mjs",
+        "line": 24
       },
       "test": {
         "path": "tests/premium-financial-report.test.mjs",
@@ -408,8 +408,8 @@
       "artifact": "dashboard/premium-report.mjs",
       "symbol": "renderPremium",
       "caller": {
-        "path": "lib/phase-eh-service.mjs",
-        "line": 480
+        "path": "dashboard/render-localized-premium.mjs",
+        "line": 24
       },
       "test": {
         "path": "tests/premium-financial-report.test.mjs",
@@ -424,8 +424,8 @@
       "artifact": "dashboard/premium-report.mjs",
       "symbol": "renderPremium",
       "caller": {
-        "path": "lib/phase-eh-service.mjs",
-        "line": 480
+        "path": "dashboard/render-localized-premium.mjs",
+        "line": 24
       },
       "test": {
         "path": "tests/premium-financial-report.test.mjs",
@@ -440,8 +440,8 @@
       "artifact": "dashboard/premium-report.mjs",
       "symbol": "renderPremium",
       "caller": {
-        "path": "lib/phase-eh-service.mjs",
-        "line": 480
+        "path": "dashboard/render-localized-premium.mjs",
+        "line": 24
       },
       "test": {
         "path": "tests/premium-financial-report.test.mjs",
@@ -456,8 +456,8 @@
       "artifact": "dashboard/premium-report.mjs",
       "symbol": "renderPremium",
       "caller": {
-        "path": "lib/phase-eh-service.mjs",
-        "line": 480
+        "path": "dashboard/render-localized-premium.mjs",
+        "line": 24
       },
       "test": {
         "path": "tests/premium-financial-report.test.mjs",
@@ -473,7 +473,7 @@
       "symbol": "inspectPackage",
       "caller": {
         "path": "lib/phase-eh-service.mjs",
-        "line": 514
+        "line": 552
       },
       "test": {
         "path": "tests/publication-recovery.test.mjs",
@@ -489,7 +489,7 @@
       "symbol": "inspectPackage",
       "caller": {
         "path": "lib/phase-eh-service.mjs",
-        "line": 514
+        "line": 552
       },
       "test": {
         "path": "tests/publication-recovery.test.mjs",
@@ -505,7 +505,7 @@
       "symbol": "verifyFixtureCapture",
       "caller": {
         "path": "lib/phase-eh-service.mjs",
-        "line": 441
+        "line": 443
       },
       "test": {
         "path": "tests/scoped-evidence.test.mjs",
@@ -521,7 +521,7 @@
       "symbol": "compareFixtureFindings",
       "caller": {
         "path": "lib/phase-eh-service.mjs",
-        "line": 610
+        "line": 648
       },
       "test": {
         "path": "tests/fixture-retest-findings.test.mjs",
@@ -537,7 +537,7 @@
       "symbol": "compareFixtureFindings",
       "caller": {
         "path": "lib/phase-eh-service.mjs",
-        "line": 610
+        "line": 648
       },
       "test": {
         "path": "tests/fixture-retest-findings.test.mjs",
@@ -553,7 +553,7 @@
       "symbol": "compareFixtureFindings",
       "caller": {
         "path": "lib/phase-eh-service.mjs",
-        "line": 610
+        "line": 648
       },
       "test": {
         "path": "tests/fixture-retest-findings.test.mjs",
@@ -569,11 +569,11 @@
       "symbol": "inspectPackage",
       "caller": {
         "path": "lib/phase-eh-service.mjs",
-        "line": 514
+        "line": 552
       },
       "test": {
         "path": "tests/phase-eh-browser.test.mjs",
-        "line": 323,
+        "line": 340,
         "name": "H-07 private delivery publishes atomically and completes 20 synthetic orders"
       },
       "scope": "Synthetic delivery package integrity"
@@ -601,7 +601,7 @@
       "symbol": "requireFixtureEnvironment",
       "caller": {
         "path": "lib/phase-eh-service.mjs",
-        "line": 128
+        "line": 129
       },
       "test": {
         "path": "tests/fixture-resource-grants.test.mjs",
@@ -617,7 +617,7 @@
       "symbol": "createFixtureResourceAdmission",
       "caller": {
         "path": "lib/phase-eh-service.mjs",
-        "line": 137
+        "line": 138
       },
       "test": {
         "path": "tests/fixture-resource-grants.test.mjs",
@@ -633,7 +633,7 @@
       "symbol": "verifyFixtureCapture",
       "caller": {
         "path": "lib/phase-eh-service.mjs",
-        "line": 441
+        "line": 443
       },
       "test": {
         "path": "tests/scoped-evidence.test.mjs",
@@ -681,7 +681,7 @@
       "symbol": "canonicalScopeDigest",
       "caller": {
         "path": "lib/phase-eh-service.mjs",
-        "line": 108
+        "line": 109
       },
       "test": {
         "path": "scripts/check-phase-b-d.integration.test.mjs",
@@ -713,7 +713,7 @@
       "symbol": "validateFixtureOracle",
       "caller": {
         "path": "lib/phase-eh-service.mjs",
-        "line": 71
+        "line": 72
       },
       "test": {
         "path": "tests/fixture-business-oracle.test.mjs",
@@ -745,7 +745,7 @@
       "symbol": "fixtureIdentity",
       "caller": {
         "path": "lib/phase-eh-service.mjs",
-        "line": 247
+        "line": 248
       },
       "test": {
         "path": "tests/fixture-viewports.test.mjs",
@@ -761,7 +761,7 @@
       "symbol": "verifyFixtureCapture",
       "caller": {
         "path": "lib/phase-eh-service.mjs",
-        "line": 441
+        "line": 443
       },
       "test": {
         "path": "tests/scoped-evidence.test.mjs",
@@ -793,7 +793,7 @@
       "symbol": "compareFixtureFindings",
       "caller": {
         "path": "lib/phase-eh-service.mjs",
-        "line": 610
+        "line": 648
       },
       "test": {
         "path": "tests/fixture-retest-chromium.test.mjs",
@@ -809,7 +809,7 @@
       "symbol": "requireFixtureEnvironment",
       "caller": {
         "path": "lib/phase-eh-service.mjs",
-        "line": 128
+        "line": 129
       },
       "test": {
         "path": "tests/fixture-resource-grants.test.mjs",
@@ -825,7 +825,7 @@
       "symbol": "createFixtureResourceAdmission",
       "caller": {
         "path": "lib/phase-eh-service.mjs",
-        "line": 137
+        "line": 138
       },
       "test": {
         "path": "tests/fixture-resource-grants.test.mjs",
@@ -857,7 +857,7 @@
       "symbol": "createFixtureResourceAdmission",
       "caller": {
         "path": "lib/phase-eh-service.mjs",
-        "line": 137
+        "line": 138
       },
       "test": {
         "path": "tests/fixture-resource-grants.test.mjs",
@@ -873,7 +873,7 @@
       "symbol": "fixtureIdentity",
       "caller": {
         "path": "lib/phase-eh-service.mjs",
-        "line": 247
+        "line": 248
       },
       "test": {
         "path": "tests/fixture-viewports.test.mjs",
@@ -936,8 +936,8 @@
       "artifact": "dashboard/premium-report.mjs",
       "symbol": "renderPremium",
       "caller": {
-        "path": "lib/phase-eh-service.mjs",
-        "line": 480
+        "path": "dashboard/render-localized-premium.mjs",
+        "line": 24
       },
       "test": {
         "path": "tests/premium-financial-report.test.mjs",
@@ -952,8 +952,8 @@
       "artifact": "dashboard/premium-report.mjs",
       "symbol": "renderPremium",
       "caller": {
-        "path": "lib/phase-eh-service.mjs",
-        "line": 480
+        "path": "dashboard/render-localized-premium.mjs",
+        "line": 24
       },
       "test": {
         "path": "tests/premium-financial-report.test.mjs",
@@ -985,7 +985,7 @@
       "symbol": "legacyResultModel",
       "caller": {
         "path": "dashboard.mjs",
-        "line": 296
+        "line": 322
       },
       "test": {
         "path": "tests/qa-result-model.test.cjs",
@@ -1033,7 +1033,7 @@
       "symbol": "requireFixtureEnvironment",
       "caller": {
         "path": "lib/phase-eh-service.mjs",
-        "line": 128
+        "line": 129
       },
       "test": {
         "path": "tests/fixture-resource-grants.test.mjs",
@@ -1049,7 +1049,7 @@
       "symbol": "createFixtureResourceAdmission",
       "caller": {
         "path": "lib/phase-eh-service.mjs",
-        "line": 220
+        "line": 221
       },
       "test": {
         "path": "tests/fixture-resource-grants.test.mjs",
@@ -1065,7 +1065,7 @@
       "symbol": "createFixtureResourceAdmission",
       "caller": {
         "path": "lib/phase-eh-service.mjs",
-        "line": 220
+        "line": 221
       },
       "test": {
         "path": "tests/fixture-resource-grants.test.mjs",
@@ -1081,7 +1081,7 @@
       "symbol": "compareFixtureFindings",
       "caller": {
         "path": "lib/phase-eh-service.mjs",
-        "line": 610
+        "line": 648
       },
       "test": {
         "path": "tests/fixture-retest-chromium.test.mjs",
@@ -1097,7 +1097,7 @@
       "symbol": "inspectPackage",
       "caller": {
         "path": "lib/phase-eh-service.mjs",
-        "line": 514
+        "line": 552
       },
       "test": {
         "path": "tests/publication-recovery.test.mjs",
@@ -1113,7 +1113,7 @@
       "symbol": "requireFixtureObservations",
       "caller": {
         "path": "lib/phase-eh-service.mjs",
-        "line": 283
+        "line": 284
       },
       "test": {
         "path": "tests/fixture-business-oracle.test.mjs",
@@ -1177,7 +1177,7 @@
       "symbol": "prepareOnboarding",
       "caller": {
         "path": "lib/phase-eh-service.mjs",
-        "line": 161
+        "line": 162
       },
       "test": {
         "path": "tests/phase-eh.test.mjs",
@@ -1193,7 +1193,7 @@
       "symbol": "prepareOnboarding",
       "caller": {
         "path": "lib/phase-eh-service.mjs",
-        "line": 161
+        "line": 162
       },
       "test": {
         "path": "tests/phase-eh.test.mjs",
@@ -1209,7 +1209,7 @@
       "symbol": "prepareOnboarding",
       "caller": {
         "path": "lib/phase-eh-service.mjs",
-        "line": 161
+        "line": 162
       },
       "test": {
         "path": "tests/phase-eh.test.mjs",
@@ -1229,7 +1229,7 @@
       },
       "test": {
         "path": "tests/phase-eh-browser.test.mjs",
-        "line": 345,
+        "line": 362,
         "name": "H-07 private delivery publishes atomically and completes 20 synthetic orders"
       },
       "scope": "Twenty synthetic local orders; full adversarial coverage and real pilots remain unverified"
