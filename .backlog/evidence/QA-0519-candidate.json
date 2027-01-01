@@ -2,9 +2,21 @@
   "schema_version": 1,
   "package_id": "QA-0519",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "7340c2e8ed82842803b8cef5c98aec0d3550a4ff",
+  "source_commit": "fd1f44a7862076ca339b75bf03421cfee76fa34a",
   "engineering_complete": false,
   "artifacts": [
+    {
+      "path": ".github/workflows/first-client-scoped-engineering.yml",
+      "sha256": "24ee1c7a15c96ca30930f1c6edecd96aa35418378a2ce5d5d40bc8320353b812"
+    },
+    {
+      "path": "config/first-client-engineering-scope.json",
+      "sha256": "55be1e5b9e1b7fe01c1a0b922ef5f66c893e7bcd2e0e4ad0aa17a576d48ddfa5"
+    },
+    {
+      "path": "docs/first-client-engineering-review.md",
+      "sha256": "5682bc9acc6c83370c020091be588a6b6b247f52c2a4a66d68ee30bd9118fd9e"
+    },
     {
       "path": "docs/first-client-operator-gates.md",
       "sha256": "f733ef52a7d267699c4e9a77df60583221ddce52f0e9904fa32e1577f9a13117"
@@ -18,6 +30,10 @@
       "sha256": "0e6872e6b4dfccad7445303dfe301b952aeb47badd7c20feafd42835261fb5ae"
     },
     {
+      "path": "lib/first_client_engineering.py",
+      "sha256": "b4220a781f3a3422a43fea3089bd4d7121ae8e3db0448f281bf244846e4942a0"
+    },
+    {
       "path": "lib/first_client_external_evidence.py",
       "sha256": "9fa94ab99fc4a05ce99b63a473d04be3cf0c3758a9c7d39ab8adbfc9aee3845b"
     },
@@ -27,11 +43,19 @@
     },
     {
       "path": "scripts/first-client-readiness.py",
-      "sha256": "47a6b5e96fe776befed46dac481dc4d15fe01f669db5cfa32c8cbf8281d535ed"
+      "sha256": "b91cb29e5fbdd2afdd848bde8417451a5f957394b81bd2be27f39e1b242e46ca"
     },
     {
       "path": "scripts/first-client-rehearsal.mjs",
       "sha256": "e63138570d54e036c592c70cdeaccee70bf3792ccddffb58d3a66b4efb9ee0c1"
+    },
+    {
+      "path": "scripts/verify-first-client-engineering.py",
+      "sha256": "9a198bf254ed2e0b7fa3459150976d663362334e8659cc837274df35a2da0ca7"
+    },
+    {
+      "path": "tests/first-client-engineering-contracts.test.mjs",
+      "sha256": "cda993b6bda85ba8b9fe8a1ee560547fd95b030288730654276fdc2745bcb69e"
     },
     {
       "path": "tests/first-client-preflight.test.mjs",
@@ -44,6 +68,10 @@
     {
       "path": "tests/first-client-unit-economics.test.cjs",
       "sha256": "e70d829e8c1a38d40f41662b3b24b20673affbc15a55c171d15cc50a028f96ff"
+    },
+    {
+      "path": "tests/python/test_first_client_engineering.py",
+      "sha256": "eb9c123e6ac605bbd63dcee31c24d491a56ff938299d77373a0528da2aa3eec9"
     },
     {
       "path": "tests/python/test_first_client_external_evidence.py",
@@ -92,8 +120,8 @@
         "runtime audit records lockfile tools and browser presence without claiming launches",
         "runtime audit blocks mismatched versions missing tools browsers and fonts"
       ],
-      "log_path": ".backlog/evidence/logs/QA-0519-f0ee52-r0.log",
-      "log_sha256": "e945a960302263535d9b3148ec73d239dad0f1bc967a6c0c298815d4c49da0c8"
+      "log_path": ".backlog/evidence/logs/QA-0519-fd1f44-r0.log",
+      "log_sha256": "f0f5bd98105f46999b4f7af9470f5fbca2d60166774ef19c116106ba58a88016"
     },
     {
       "command": "python3 -m unittest discover -s tests/python -p test_first_client_external_evidence.py -v",
@@ -108,21 +136,8 @@
         "test_signed_private_evidence_and_targets_are_checked",
         "test_trust_role_and_evidence_permissions_are_enforced"
       ],
-      "log_path": ".backlog/evidence/logs/QA-0519-f0ee52-r1.log",
-      "log_sha256": "da5fc1c1cdf8ba693914eb6cf122e536c5d14f64707f820f5e339592dbcc4558"
-    },
-    {
-      "command": "python3 -m unittest discover -s tests/python -p test_first_client_readiness.py -v",
-      "exit_code": 0,
-      "executed": 2,
-      "failed": 0,
-      "skipped": 0,
-      "names": [
-        "test_candidate_rejects_changed_artifacts_logs_and_unobserved_names",
-        "test_gate_order_and_unverified_approvals"
-      ],
-      "log_path": ".backlog/evidence/logs/QA-0519-f0ee52-r2.log",
-      "log_sha256": "ff9a2bd29a7eecd4814b29c20f4ddef900744d5f579dc2b1efcd455c90858232"
+      "log_path": ".backlog/evidence/logs/QA-0519-fd1f44-r1.log",
+      "log_sha256": "46bc566e351df268c2da9aec41e80710a93bceddd34e1da041a080568d49c285"
     },
     {
       "command": "python3 -m unittest discover -s tests/python -p test_first_client_readiness.py -v",
@@ -135,9 +150,23 @@
         "test_done_receipt_cannot_override_incomplete_or_stale_evidence",
         "test_gate_order_and_unverified_approvals"
       ],
-      "log_path": ".backlog/evidence/logs/first-client-7340c2e-0519-readiness.log",
-      "log_sha256": "22536958e66924029bb8b94986971203cccd76cf732189fada469ce9e29e510e",
-      "source_commit": "7340c2e8ed82842803b8cef5c98aec0d3550a4ff",
+      "log_path": ".backlog/evidence/logs/QA-0519-fd1f44-r2.log",
+      "log_sha256": "897288e561a03093d662922a3dc257056a6bcf1cca8592fea6f335367a549a0c"
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/python -p test_first_client_readiness.py -v",
+      "exit_code": 0,
+      "executed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "test_candidate_rejects_changed_artifacts_logs_and_unobserved_names",
+        "test_done_receipt_cannot_override_incomplete_or_stale_evidence",
+        "test_gate_order_and_unverified_approvals"
+      ],
+      "log_path": ".backlog/evidence/logs/QA-0519-fd1f44-r3.log",
+      "log_sha256": "e54cdbc263b5349f7b2be580b703ba2d6d0b00809b77cf10eaf41e6405a76123",
+      "source_commit": "fd1f44a7862076ca339b75bf03421cfee76fa34a",
       "evidence_scope": "Local gate and stale-witness regression. No external approval."
     }
   ],
@@ -259,7 +288,7 @@
       "remaining": "Original acceptance requires independent review. A clean complete mandatory rehearsal, verified external prerequisites and owner approval remain required. No real pilot or release is authorized."
     }
   ],
-  "environment": "Clean detached checkout. All recorded checks are local synthetic observations.",
+  "environment": "Clean source checkout. Recorded checks are local synthetic observations.",
   "remaining": [
     "A clean complete mandatory rehearsal, verified external prerequisites and owner approval remain required. No real pilot or release is authorized.",
     "Independent native verification of all original acceptance criteria."
