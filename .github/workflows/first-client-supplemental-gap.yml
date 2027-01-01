@@ -46,3 +46,18 @@ jobs:
             tests/qbe-discovery-admission.test.cjs \
             tests/qbe-finding-clusters.test.cjs \
             scripts/check-competitive-accessibility.test.mjs | tee "$RUNNER_TEMP/qa-gap.tap"
+  windows-private-storage:
+    if: github.event.repository.private == false && github.event.repository.visibility == 'public'
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Observe Windows storage and SQLite locks
+        run: node scripts/windows-private-storage-probe.cjs
+      - name: Verify native private storage and recovery
+        run: node --test tests/windows-private-comparison.test.cjs
