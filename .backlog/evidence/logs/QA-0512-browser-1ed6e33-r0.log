@@ -1,0 +1,45 @@
+✔ same-run browser evidence preserves engine and sorts deterministically (38.049055ms)
+✔ browser evidence does not merge conflicting outcomes for the same identity (5.995354ms)
+✔ separate browser runs require distinct evidence for repeated confidence (0.428675ms)
+✔ a non-reproduced observation alone cannot imply conflicting evidence (2.31464ms)
+✔ rule questionnaire projects a complete reviewed draft (6.827856ms)
+✔ rule observations preserve conflicting provenance (11.322103ms)
+✔ explicit answers resolve conflicting rule observations (0.39923ms)
+✔ rule sources reject credentials query and invalid timestamps (0.230977ms)
+✔ rule inputs reject unknown fields and cross tenant scope errors (0.223646ms)
+✔ disabled rule branches discard irrelevant amounts (0.573522ms)
+✔ contradictory tax rules remain unresolved (0.220261ms)
+✔ altered rule drafts cannot be projected (0.260151ms)
+✔ multilingual controls distinguish buy now from cart (0.369295ms)
+✔ unknown controls abstain and searchbox semantics remain usable (0.210416ms)
+✔ discovery discards raw labels values and markup (1.730707ms)
+✔ discovery rejects foreign links and orphan variants (0.33925ms)
+✔ discovery rejects dangling edges and duplicate nodes (0.385439ms)
+✔ discovery deduplicates edges without inventing products (0.300692ms)
+✔ calibration separates precision and abstention (0.215594ms)
+✔ calibration rejects training leakage and duplicate cases (0.143326ms)
+✔ onboarding integrates local drafts without authorization (4.825816ms)
+✔ onboarding rejects external discovery and malformed drafts (0.235705ms)
+✔ report groups repeated evidence without inventing revenue (0.624609ms)
+✔ report does not count reused evidence as independent (0.139589ms)
+✔ report retains contradictions and separates severity (0.136235ms)
+✔ report rejects foreign scope and conflicting evidence identities (0.150506ms)
+✔ local review keeps blocked coverage separate from passes (1.659746ms)
+✔ tenant limits share the existing reservation ledger (27.887882ms)
+✔ queue rejects paid or unverified requests and collisions (7.918736ms)
+✔ queue retries only explicit safe failures within attempts (5.249604ms)
+✔ queue refuses stale tokens and never retries uncertain work (10.423168ms)
+✔ stop generation blocks claims and completion after stop (5.658408ms)
+✔ orphan reconciliation requires confirmed stopped operator (4.492825ms)
+✔ queue enforces aggregate byte and request budgets across attempts (11.109284ms)
+✔ queue claims are atomic across processes (639.359412ms)
+✔ queued fixture planning binds scope without running a browser (20.68502ms)
+✔ queued fixture planning rejects changed bindings (7.551798ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1493.721937

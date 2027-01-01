@@ -2,7 +2,7 @@
   "schema_version": 1,
   "package_id": "QA-0512",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "baeb0cadc4f8082e9d7d8b6325d7bcb54479218a",
+  "source_commit": "1ed6e33c70bb42e04a3218a17bc9d5ce1b5d294f",
   "engineering_complete": false,
   "artifacts": [
     {
@@ -16,6 +16,10 @@
     {
       "path": "lib/phase-eh-service.mjs",
       "sha256": "6476f1a3e3d2d683bf2c401b779168b8f259828ca0681f11f6c356e44ce8538e"
+    },
+    {
+      "path": "lib/product-report-analysis.mjs",
+      "sha256": "00343728471934b97bb2488c2c8ed1d7ae56eb45bf25ca156ae9630ec10b371c"
     },
     {
       "path": "lib/qbe-evidence-provenance.cjs",
@@ -32,6 +36,10 @@
     {
       "path": "tests/ecja-local-ledger.test.mjs",
       "sha256": "aa3ba331d306bbb64ebcdeafbaf744196f35f11e508a89fe4983191869a4b6f6"
+    },
+    {
+      "path": "tests/first-client-browser-evidence.test.mjs",
+      "sha256": "530f9d73debca83e4e42ce65607949ace45b6899ef5a42f6c3f2d01b0c55b91e"
     },
     {
       "path": "tests/qbe-evidence-provenance.test.cjs",
@@ -82,6 +90,57 @@
       "log_path": ".backlog/evidence/logs/QA-0512-r1.log",
       "log_sha256": "8aa00a9aa043916c2dcb868001e590bbcdc303d368cdd8a48c6403de8ada455f",
       "environment": "Clean detached checkout; diagnostic Chromium 158 where used. No independent certification."
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/first-client-browser-evidence.test.mjs tests/product-local-workflows.test.mjs",
+      "exit_code": 0,
+      "executed": 37,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "same-run browser evidence preserves engine and sorts deterministically",
+        "browser evidence does not merge conflicting outcomes for the same identity",
+        "separate browser runs require distinct evidence for repeated confidence",
+        "a non-reproduced observation alone cannot imply conflicting evidence",
+        "rule questionnaire projects a complete reviewed draft",
+        "rule observations preserve conflicting provenance",
+        "explicit answers resolve conflicting rule observations",
+        "rule sources reject credentials query and invalid timestamps",
+        "rule inputs reject unknown fields and cross tenant scope errors",
+        "disabled rule branches discard irrelevant amounts",
+        "contradictory tax rules remain unresolved",
+        "altered rule drafts cannot be projected",
+        "multilingual controls distinguish buy now from cart",
+        "unknown controls abstain and searchbox semantics remain usable",
+        "discovery discards raw labels values and markup",
+        "discovery rejects foreign links and orphan variants",
+        "discovery rejects dangling edges and duplicate nodes",
+        "discovery deduplicates edges without inventing products",
+        "calibration separates precision and abstention",
+        "calibration rejects training leakage and duplicate cases",
+        "onboarding integrates local drafts without authorization",
+        "onboarding rejects external discovery and malformed drafts",
+        "report groups repeated evidence without inventing revenue",
+        "report does not count reused evidence as independent",
+        "report retains contradictions and separates severity",
+        "report rejects foreign scope and conflicting evidence identities",
+        "local review keeps blocked coverage separate from passes",
+        "tenant limits share the existing reservation ledger",
+        "queue rejects paid or unverified requests and collisions",
+        "queue retries only explicit safe failures within attempts",
+        "queue refuses stale tokens and never retries uncertain work",
+        "stop generation blocks claims and completion after stop",
+        "orphan reconciliation requires confirmed stopped operator",
+        "queue enforces aggregate byte and request budgets across attempts",
+        "queue claims are atomic across processes",
+        "queued fixture planning binds scope without running a browser",
+        "queued fixture planning rejects changed bindings"
+      ],
+      "raw_sha256": "145d9648ea088dbfc70502dbf0e2f6b6fa48cfc5a6887ca4f2f8af77be640624",
+      "log_path": ".backlog/evidence/logs/QA-0512-browser-1ed6e33-r0.log",
+      "log_sha256": "145d9648ea088dbfc70502dbf0e2f6b6fa48cfc5a6887ca4f2f8af77be640624",
+      "environment": "Clean source-bound local synthetic checks. No independent certification.",
+      "source_commit": "1ed6e33c70bb42e04a3218a17bc9d5ce1b5d294f"
     }
   ],
   "coverage": [

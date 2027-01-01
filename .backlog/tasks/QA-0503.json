@@ -7,7 +7,7 @@
   "title": "Exhaustive traceability and mandatory gates",
   "outcome": "Exhaustive traceability and mandatory gates with scoped evidence and preserved original requirements.",
   "status": "awaiting_verification",
-  "revision": 23,
+  "revision": 27,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -73,7 +73,7 @@
   ],
   "limits": {
     "minutes": 120,
-    "attempts": 7,
+    "attempts": 8,
     "max_spend_minor": 0,
     "currency": "EUR"
   },
@@ -247,6 +247,30 @@
     },
     {
       "at": 1798789752,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798793687,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Revalidate source and trace after correcting cross-browser report evidence."
+    },
+    {
+      "at": 1798793717,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "One additional zero-cost attempt for newly discovered cross-browser defect and regenerated trace. | before=f58f61275b9194352467eb58dee0425fb087031e6eb78a0d23d97a72727b531f after=d8ed400206228a174b6e2a1c0afa3760ec0865d7216ebc663881c9f18108d699"
+    },
+    {
+      "at": 1798793718,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798793861,
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"
