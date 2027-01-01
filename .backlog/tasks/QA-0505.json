@@ -7,7 +7,7 @@
   "title": "Privacy, tenant isolation and export audit",
   "outcome": "Privacy, tenant isolation and export audit with scoped evidence and preserved original requirements.",
   "status": "awaiting_verification",
-  "revision": 31,
+  "revision": 35,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -77,7 +77,7 @@
   ],
   "limits": {
     "minutes": 120,
-    "attempts": 9,
+    "attempts": 10,
     "max_spend_minor": 0,
     "currency": "EUR"
   },
@@ -299,6 +299,30 @@
     },
     {
       "at": 1798814659,
+      "actor": "audit-worker",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798816047,
+      "actor": "audit-worker",
+      "action": "reopen",
+      "detail": "Revalidate the dashboard private output overlay after the CI hash failure."
+    },
+    {
+      "at": 1798816048,
+      "actor": "audit-worker",
+      "action": "amend",
+      "detail": "Authorize one zero-cost revalidation attempt for the bounded OUT-003 source correction. Acceptance and risk remain unchanged. | before=6b479dff18fbfaaddc133a0d824f8ab69022dbd1e57c9b7c919d0ee9cbcac5ca after=2f2ac6e1e0346980467c6b6ee4a307307b4acd2128d924be3dea9b09aee4d288"
+    },
+    {
+      "at": 1798816049,
+      "actor": "audit-worker",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798816050,
       "actor": "audit-worker",
       "action": "submit",
       "detail": "Submitted for verification"

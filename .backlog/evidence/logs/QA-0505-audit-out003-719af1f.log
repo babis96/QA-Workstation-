@@ -1,0 +1,15 @@
+✔ dashboard streams lifecycle only when output contains split secrets
+✔ dashboard reports failure without exposing command or spawn errors
+✔ clipboard accepts only projected statuses and bounded retest commands
+✔ dashboard routes and clipboard use the reviewed boundaries
+✔ dashboard serves the clipboard boundary as a local JavaScript module
+✔ dashboard rejects nonlocal, cross-origin and unconfirmed actions
+✔ drafts and plans bind tenants, reject private data and preserve manifest hashes
+✔ private paths and contaminated historical records fail closed
+✔ concurrent plan updates serialize and clean interrupted temporary files
+✔ dashboard enforces same-origin requests and saves only unapproved drafts
+✔ private onboarding and handoff routes accept valid scoped drafts only
+ℹ tests 11
+ℹ pass 11
+ℹ fail 0
+ℹ skipped 0

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "package_id": "QA-0505",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "02055ecfe0510c8069430b7de3d81c841ea957a4",
+  "source_commit": "719af1fbeb5d2be39a82ea1673419ab299ba6a01",
   "engineering_complete": false,
   "artifacts": [
     {
@@ -23,7 +23,7 @@
     },
     {
       "path": "config/first-client-output-revalidation.json",
-      "sha256": "01f1f72926dc2dd5c77f47d0dc71c8bd11e9a8adc90cc08d9913e84a5b0429d4"
+      "sha256": "5133d9d4fa0fa2adf2567098cc4eb902cbf01e15ccffaaea79846457693a5d3e"
     },
     {
       "path": "dashboard.mjs",
@@ -815,6 +815,31 @@
       "source_commit": "02055ecfe0510c8069430b7de3d81c841ea957a4",
       "raw_sha256": "f9d0775459193334131d8d6b8a8bbfc1741c1edf3359c8968185a0dd26edee93",
       "evidence_scope": "Local synthetic regression on the pinned source. No independent or external approval."
+    },
+    {
+      "command": "node --test --test-reporter=spec tests/dashboard-private-routes.test.mjs tests/dashboard-command-privacy.test.mjs tests/dashboard-local-boundary.test.mjs",
+      "exit_code": 0,
+      "executed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "dashboard streams lifecycle only when output contains split secrets",
+        "dashboard reports failure without exposing command or spawn errors",
+        "clipboard accepts only projected statuses and bounded retest commands",
+        "dashboard routes and clipboard use the reviewed boundaries",
+        "dashboard serves the clipboard boundary as a local JavaScript module",
+        "dashboard rejects nonlocal, cross-origin and unconfirmed actions",
+        "drafts and plans bind tenants, reject private data and preserve manifest hashes",
+        "private paths and contaminated historical records fail closed",
+        "concurrent plan updates serialize and clean interrupted temporary files",
+        "dashboard enforces same-origin requests and saves only unapproved drafts",
+        "private onboarding and handoff routes accept valid scoped drafts only"
+      ],
+      "log_path": ".backlog/evidence/logs/QA-0505-audit-out003-719af1f.log",
+      "log_sha256": "96b17667693bfea94d68055504cf6095f56cd59627f854250b4dfc0b966f094f",
+      "source_commit": "719af1fbeb5d2be39a82ea1673419ab299ba6a01",
+      "raw_sha256": "368eb9afc9b019bd8b09b391f8349a2b4db515269c95d3c0e0c9f1e1a3a630bb",
+      "evidence_scope": "Local synthetic private-route and dashboard boundary checks after the OUT-003 source change. No independent approval."
     }
   ],
   "coverage": [
