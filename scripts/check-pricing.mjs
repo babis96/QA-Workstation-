@@ -74,7 +74,8 @@ async function run(args) {
 try {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   fs.mkdirSync(path.join(dir, 'tests'));
-  for (const file of ['tests/pricing.spec.ts','tests/helpers.ts','playwright.config.ts','dashboard.template.html']) {
+  fs.mkdirSync(path.join(dir, 'lib'));
+  for (const file of ['tests/pricing.spec.ts','tests/browser-evidence.ts','lib/browser-evidence.cjs','tests/helpers.ts','playwright.config.ts','dashboard.template.html']) {
     fs.copyFileSync(path.join(root,file),path.join(dir,file));
   }
   const cases = vectors.map(([id,unit,quantity,coupon,...values])=>({id,sku:id,page:'/cart?sku='+id,api:'/quote',quantity,coupon,expected:Object.fromEntries(fields.map((f,i)=>[f,values[i]]))}));

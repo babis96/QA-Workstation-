@@ -84,7 +84,7 @@ jobs:
           printf 'source=%s\nmanifest=%s\ntree=%s\nreceipt=%s\n' "$source" "$manifest" "$tree" "$receipt" >> "$GITHUB_OUTPUT"
       - name: Verify additional first-client evidence contracts
         run: |
-          node --test tests/first-client-legacy-evidence.test.mjs tests/first-client-browser-runtime.test.mjs tests/first-client-review-desk.test.mjs tests/first-client-journey-evidence.test.mjs
+          node --test tests/first-client-legacy-evidence.test.mjs tests/first-client-browser-runtime.test.mjs tests/first-client-review-desk.test.mjs tests/first-client-journey-evidence.test.mjs tests/premium-journey-projection.test.mjs tests/premium-priority-projection.test.mjs
       - name: Verify signed deployment proofs and Git object provenance
         run: |
           node --test tests/comparison-proof.test.mjs tests/first-client-failure-cause.test.mjs tests/staging-secret-store.test.cjs tests/qbe-authorized-staging.test.cjs

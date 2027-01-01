@@ -12,10 +12,14 @@ export function buildJourneyEvidence(groups,coverage){
  const rows=[],blocked=new Map(),reached=new Set();
  const key=(scenario,profile)=>JSON.stringify([scenario,profile]);
  for(const c of coverage){
-  if(c.scope?.journeyStage==='checkout-form'&&c.status==='expected'){
-   const scenario=c.scope?.id??c.name;
-   reached.add(key(scenario,c.project));
-   rows.push({stage:'checkout-form',scenario,profile:c.project,status:'observed-passed',caseId:c.identity??c.name});
+  const stage=c.scope?.journeyStage;
+  if(!stages.some(([id])=>id===stage))continue;
+  const scenario=c.scope?.id??c.name;
+  if(c.status==='expected'){
+   if(stage==='checkout-form')reached.add(key(scenario,c.project));
+   rows.push({stage,scenario,profile:c.project,status:'observed-passed',caseId:c.identity??c.name});
+  }else if(c.status==='skipped'){
+   rows.push({stage,scenario,profile:c.project,status:String(c.reason??'').includes('BLOCKED')?'blocked':'unverified',caseId:c.identity??c.name});
   }
  }
  for(const g of groups)for(const c of g.cases){

@@ -245,6 +245,14 @@ test('H-05 bilingual PDF and screenshot package is staged privately',{timeout:30
    assessments:[{...assessment,payload:{...assessment.payload,severity:'critical'}}]}),/SIGNATURE_INVALID/);
   stage=await stageDelivery(audit,{directory:path.join(root,'order.pending'),site:'Controlled shop',executablePath,evidenceTrust,requireSignedEvidence:true,
    assessments:[assessment]});
+  for(const [lang,impact] of [['en','Reviewed displayed total mismatch.'],['el','Ελεγμένη διαφορά εμφανιζόμενου συνόλου.']]){
+   const html=fs.readFileSync(path.join(stage.directory,'premium-'+lang+'.html'),'utf8');
+   const cover=html.match(/<section id="cover"[\s\S]*?<\/section>/)?.[0];
+   const roadmap=html.match(/<section id="remediation"[\s\S]*?<\/section>/)?.[0];
+   assert.ok(cover?.includes(impact),'signed finding impact must appear on the cover');
+   assert.match(cover,/A-\d{3} · /,'cover links to the reviewed finding');
+   assert.ok(roadmap?.includes(lang==='en'?'Effort not estimated':'Χωρίς εκτίμηση προσπάθειας'));
+  }
  }finally{reviewer.restore();}
  const receipt=JSON.parse(fs.readFileSync(path.join(stage.directory,'receipt.json')));
  const provenance=receipt.captureProvenance;

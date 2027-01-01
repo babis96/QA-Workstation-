@@ -4,7 +4,7 @@
   "summary": {
     "requirements": 200,
     "blocked": 31,
-    "withStaticCallerAndTest": 159,
+    "withStaticCallerAndTest": 161,
     "independentlyVerified": 0
   },
   "phaseParents": [
@@ -84,6 +84,90 @@
       "exports": [],
       "links": {}
     },
+    "dashboard/journey-evidence.mjs": {
+      "sha256": "9defe7c5f182d7ccf5c003243d708f0b2576c30a56e3af301ee250c7657f0730",
+      "exports": [
+        "buildJourneyEvidence",
+        "buildLegacyJourneyEvidence"
+      ],
+      "links": {
+        "buildJourneyEvidence": {
+          "callerCandidates": [
+            {
+              "path": "dashboard/report-intelligence.mjs",
+              "line": 48
+            }
+          ],
+          "testCandidates": [
+            {
+              "path": "tests/first-client-journey-evidence.test.mjs",
+              "line": 20,
+              "name": "journey evidence never claims a form is blocked when the same scenario and profile reached it"
+            }
+          ]
+        },
+        "buildLegacyJourneyEvidence": {
+          "callerCandidates": [
+            {
+              "path": "dashboard.mjs",
+              "line": 324
+            }
+          ],
+          "testCandidates": []
+        }
+      }
+    },
+    "dashboard/premium-journey-projection.mjs": {
+      "sha256": "f477fc52091b331e9b90d0e23f18695ec418d414221490bd3252afeceb48e35a",
+      "exports": [
+        "projectPremiumJourney"
+      ],
+      "links": {
+        "projectPremiumJourney": {
+          "callerCandidates": [
+            {
+              "path": "dashboard/render-localized-premium.mjs",
+              "line": 21
+            }
+          ],
+          "testCandidates": [
+            {
+              "path": "tests/premium-journey-projection.test.mjs",
+              "line": 24,
+              "name": "V4 journey shows the blocked form separately from observed form access"
+            },
+            {
+              "path": "tests/premium-journey-projection.test.mjs",
+              "line": 38,
+              "name": "V4 journey does not block a form reached in the same scenario and profile"
+            }
+          ]
+        }
+      }
+    },
+    "dashboard/premium-priority-projection.mjs": {
+      "sha256": "72dff467002c0355769eb48e52181c174023d1489bf0e8bff6fdcdb06008fc1e",
+      "exports": [
+        "projectPremiumPriorities"
+      ],
+      "links": {
+        "projectPremiumPriorities": {
+          "callerCandidates": [
+            {
+              "path": "dashboard/render-localized-premium.mjs",
+              "line": 22
+            }
+          ],
+          "testCandidates": [
+            {
+              "path": "tests/premium-priority-projection.test.mjs",
+              "line": 49,
+              "name": "V4 priorities reject changed evidence and never promote unreviewed findings"
+            }
+          ]
+        }
+      }
+    },
     "dashboard/premium-report.mjs": {
       "sha256": "4210fe9a67ea5a6a6c3f71f978d7ef6650f67f7bcece7fbe030b827c9ddadfce",
       "exports": [
@@ -93,8 +177,8 @@
         "renderPremium": {
           "callerCandidates": [
             {
-              "path": "lib/phase-eh-service.mjs",
-              "line": 516
+              "path": "dashboard/render-localized-premium.mjs",
+              "line": 21
             }
           ],
           "testCandidates": [
@@ -107,6 +191,11 @@
               "path": "tests/premium-financial-report.test.mjs",
               "line": 148,
               "name": "bilingual report variants retain evidence and monetary states in physical PDFs"
+            },
+            {
+              "path": "tests/premium-journey-projection.test.mjs",
+              "line": 23,
+              "name": "V4 journey shows the blocked form separately from observed form access"
             },
             {
               "path": "tests/qbe-evidence-rendering.test.mjs",
@@ -160,6 +249,90 @@
               "path": "scripts/check-phase-b-d.integration.test.mjs",
               "line": 51,
               "name": "Phase D privacy inspection scans nested exports and permits explicit redaction markers"
+            }
+          ]
+        }
+      }
+    },
+    "dashboard/render-localized-premium.mjs": {
+      "sha256": "670767ad7eaf2f574203c4231a759c4011adb94d7b8fbd943760fd443355f11d",
+      "exports": [
+        "renderLocalizedPremium"
+      ],
+      "links": {
+        "renderLocalizedPremium": {
+          "callerCandidates": [
+            {
+              "path": "dashboard.mjs",
+              "line": 332
+            },
+            {
+              "path": "lib/phase-eh-service.mjs",
+              "line": 518
+            },
+            {
+              "path": "scripts/test-premium-v4.mjs",
+              "line": 50
+            },
+            {
+              "path": "scripts/test-premium-v4.mjs",
+              "line": 97
+            },
+            {
+              "path": "scripts/test-premium-v4.mjs",
+              "line": 112
+            },
+            {
+              "path": "scripts/test-premium-v4.mjs",
+              "line": 119
+            },
+            {
+              "path": "scripts/test-premium-v4.mjs",
+              "line": 127
+            },
+            {
+              "path": "scripts/test-premium-v4.mjs",
+              "line": 135
+            },
+            {
+              "path": "scripts/test-premium-v4.mjs",
+              "line": 155
+            },
+            {
+              "path": "scripts/test-premium-v4.mjs",
+              "line": 174
+            }
+          ],
+          "testCandidates": [
+            {
+              "path": "tests/premium-journey-projection.test.mjs",
+              "line": 17,
+              "name": "V4 journey shows the blocked form separately from observed form access"
+            },
+            {
+              "path": "tests/premium-journey-projection.test.mjs",
+              "line": 35,
+              "name": "V4 journey does not block a form reached in the same scenario and profile"
+            },
+            {
+              "path": "tests/premium-journey-projection.test.mjs",
+              "line": 48,
+              "name": "projected V4 journey prints in both languages with safe physical page bounds"
+            },
+            {
+              "path": "tests/premium-priority-projection.test.mjs",
+              "line": 29,
+              "name": "V4 priorities use reviewed findings and keep unreviewed actions provisional"
+            },
+            {
+              "path": "tests/premium-priority-projection.test.mjs",
+              "line": 46,
+              "name": "V4 priorities reject changed evidence and never promote unreviewed findings"
+            },
+            {
+              "path": "tests/premium-priority-projection.test.mjs",
+              "line": 58,
+              "name": "V4 priority projection escapes reviewed text and rejects duplicate observations"
             }
           ]
         }
@@ -320,6 +493,10 @@
         "buildReportIntelligence": {
           "callerCandidates": [
             {
+              "path": "dashboard/premium-journey-projection.mjs",
+              "line": 11
+            },
+            {
               "path": "dashboard/premium-report.mjs",
               "line": 55
             },
@@ -336,7 +513,13 @@
               "line": 152
             }
           ],
-          "testCandidates": []
+          "testCandidates": [
+            {
+              "path": "tests/first-client-journey-evidence.test.mjs",
+              "line": 7,
+              "name": "journey evidence retains affected stages and the blocked checkout boundary"
+            }
+          ]
         }
       }
     },
@@ -1025,11 +1208,11 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 646
+              "line": 648
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 652
+              "line": 654
             }
           ],
           "testCandidates": [
@@ -1078,7 +1261,7 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 646
+              "line": 648
             }
           ],
           "testCandidates": []
@@ -1131,11 +1314,11 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 541
+              "line": 543
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 654
+              "line": 656
             }
           ],
           "testCandidates": [
@@ -1431,6 +1614,64 @@
       "exports": [],
       "links": {}
     },
+    "lib/finding-assessment.mjs": {
+      "sha256": "db156c4b4429cef507003f8519672e1c8bfa95a0e37ae82169b01def79ea4740",
+      "exports": [
+        "findingAssessmentDigest",
+        "findingAssessmentSigningBytes",
+        "verifyFindingAssessment"
+      ],
+      "links": {}
+    },
+    "lib/finding-review-desk.mjs": {
+      "sha256": "1385c93866c077712eb9eef33103c7abe5927b206260bc205d72f7048cf6f46c",
+      "exports": [
+        "buildFindingReviewDesk",
+        "renderFindingReviewDesk"
+      ],
+      "links": {
+        "buildFindingReviewDesk": {
+          "callerCandidates": [
+            {
+              "path": "lib/phase-eh-service.mjs",
+              "line": 486
+            }
+          ],
+          "testCandidates": [
+            {
+              "path": "tests/first-client-review-desk.test.mjs",
+              "line": 18,
+              "name": "review desk ranks only approved findings and preserves evidence and action criteria"
+            },
+            {
+              "path": "tests/first-client-review-desk.test.mjs",
+              "line": 43,
+              "name": "private review previews escape text and reject changed capture bytes"
+            },
+            {
+              "path": "tests/premium-priority-projection.test.mjs",
+              "line": 50,
+              "name": "V4 priorities reject changed evidence and never promote unreviewed findings"
+            }
+          ]
+        },
+        "renderFindingReviewDesk": {
+          "callerCandidates": [
+            {
+              "path": "lib/phase-eh-service.mjs",
+              "line": 495
+            }
+          ],
+          "testCandidates": [
+            {
+              "path": "tests/first-client-review-desk.test.mjs",
+              "line": 44,
+              "name": "private review previews escape text and reject changed capture bytes"
+            }
+          ]
+        }
+      }
+    },
     "lib/fixture-batch-budget.mjs": {
       "sha256": "bf7aa4768e23c8e6f7c3796377153bb8f3bb58e3c6bbabc851519da42220e184",
       "exports": [
@@ -1523,7 +1764,7 @@
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 644
+              "line": 646
             },
             {
               "path": "lib/signed-fixture-staging.mjs",
@@ -1646,7 +1887,7 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 427
+              "line": 428
             }
           ],
           "testCandidates": []
@@ -1740,7 +1981,7 @@
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 429
+              "line": 430
             }
           ],
           "testCandidates": [
@@ -1763,7 +2004,7 @@
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 410
+              "line": 411
             }
           ],
           "testCandidates": []
@@ -1792,11 +2033,11 @@
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 426
+              "line": 427
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 627
+              "line": 629
             },
             {
               "path": "scripts/phase-eh-live.mjs",
@@ -1815,7 +2056,7 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 429
+              "line": 430
             }
           ],
           "testCandidates": []
@@ -1838,6 +2079,10 @@
       "links": {
         "classifyLegacyFailure": {
           "callerCandidates": [
+            {
+              "path": "dashboard/journey-evidence.mjs",
+              "line": 53
+            },
             {
               "path": "dashboard/report-intelligence.mjs",
               "line": 32
@@ -2118,7 +2363,7 @@
       "links": {}
     },
     "lib/phase-eh-service.mjs": {
-      "sha256": "b8e12c68788813e4cb6c892cf6f20c5f0412528add9455cd66ddaeed061024eb",
+      "sha256": "fbdf9b53ad14de3b6b2f6d82ae5f043a8f992197c1adcfe6864f2fa85916f855",
       "exports": [
         "assertFixtureAuditIntegrity",
         "assertFixtureOrderAuthorized",
@@ -2195,7 +2440,7 @@
             },
             {
               "path": "tests/phase-eh-browser.test.mjs",
-              "line": 253,
+              "line": 261,
               "name": "H-05 bilingual PDF and screenshot package is staged privately"
             }
           ]
@@ -2260,7 +2505,7 @@
             },
             {
               "path": "tests/phase-eh-browser.test.mjs",
-              "line": 354,
+              "line": 362,
               "name": "H-07 private delivery publishes atomically and completes 20 synthetic orders"
             },
             {
@@ -2278,6 +2523,11 @@
         "prepareFixtureFindingReview": {
           "callerCandidates": [],
           "testCandidates": [
+            {
+              "path": "tests/first-client-review-desk.test.mjs",
+              "line": 37,
+              "name": "finding review desk rejects a fabricated or altered fixture audit"
+            },
             {
               "path": "tests/phase-eh-browser.test.mjs",
               "line": 236,
@@ -2350,12 +2600,12 @@
           "testCandidates": [
             {
               "path": "tests/phase-eh-browser.test.mjs",
-              "line": 302,
+              "line": 310,
               "name": "H-06 publication requires approval bound to the exact package"
             },
             {
               "path": "tests/phase-eh-browser.test.mjs",
-              "line": 326,
+              "line": 334,
               "name": "H-07 private delivery publishes atomically and completes 20 synthetic orders"
             },
             {
@@ -2400,12 +2650,12 @@
           "testCandidates": [
             {
               "path": "tests/phase-eh-browser.test.mjs",
-              "line": 304,
+              "line": 312,
               "name": "H-06 publication requires approval bound to the exact package"
             },
             {
               "path": "tests/phase-eh-browser.test.mjs",
-              "line": 329,
+              "line": 337,
               "name": "H-07 private delivery publishes atomically and completes 20 synthetic orders"
             },
             {
@@ -2435,7 +2685,7 @@
             },
             {
               "path": "tests/phase-eh-browser.test.mjs",
-              "line": 387,
+              "line": 395,
               "name": "H-08 one scoped retest checks fixes after approved delivery"
             }
           ]
@@ -2470,7 +2720,7 @@
             },
             {
               "path": "tests/phase-eh-browser.test.mjs",
-              "line": 361,
+              "line": 369,
               "name": "H-07 private delivery publishes atomically and completes 20 synthetic orders"
             },
             {
@@ -2764,7 +3014,7 @@
       "links": {}
     },
     "lib/product-implementation-trace.mjs": {
-      "sha256": "0f6a54ac47d020bad37350b6c35eacaa14fff7487355469625c998777a9b7f7d",
+      "sha256": "ce9b1725e2430e97ac61bdf6e67225aeb86a686ede43114226d1847a55f6c7f7",
       "exports": [
         "buildImplementationTrace",
         "traceSourcePaths"
@@ -2971,19 +3221,19 @@
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 430
+              "line": 431
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 534
+              "line": 536
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 627
+              "line": 629
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 644
+              "line": 646
             },
             {
               "path": "lib/private-render-stage.mjs",
@@ -3063,15 +3313,15 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 550
+              "line": 552
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 554
+              "line": 556
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 585
+              "line": 587
             },
             {
               "path": "lib/private-fixture-export.mjs",
@@ -3110,12 +3360,12 @@
             },
             {
               "path": "tests/phase-eh-browser.test.mjs",
-              "line": 273,
+              "line": 281,
               "name": "H-05 bilingual PDF and screenshot package is staged privately"
             },
             {
               "path": "tests/phase-eh-browser.test.mjs",
-              "line": 332,
+              "line": 340,
               "name": "H-07 private delivery publishes atomically and completes 20 synthetic orders"
             },
             {
@@ -3164,11 +3414,11 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 607
+              "line": 609
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 621
+              "line": 623
             }
           ],
           "testCandidates": []
@@ -3343,7 +3593,7 @@
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 628
+              "line": 630
             },
             {
               "path": "lib/qa-environment-boundary.mjs",
@@ -4070,23 +4320,23 @@
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 501
+              "line": 502
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 567
+              "line": 569
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 583
+              "line": 585
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 600
+              "line": 602
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 620
+              "line": 622
             },
             {
               "path": "lib/private-artifact-files.mjs",
@@ -4329,6 +4579,10 @@
         },
         "readPrivateTrustJson": {
           "callerCandidates": [
+            {
+              "path": "lib/finding-assessment.mjs",
+              "line": 23
+            },
             {
               "path": "lib/qbe-intake-consent.cjs",
               "line": 13
@@ -5143,7 +5397,7 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 442
+              "line": 443
             }
           ],
           "testCandidates": [
@@ -5294,7 +5548,7 @@
       "links": {}
     },
     "scripts/check-checkout.mjs": {
-      "sha256": "509cdfe0baaf027e69b9936398993b5b4d4ff7a040e76bd4bc40468f127b108b",
+      "sha256": "3a12b2f6e555e0d772f77b94099c16a8cb26faa5fb2cceb5735cb2b6b2543aac",
       "exports": [],
       "links": {}
     },
@@ -5319,7 +5573,7 @@
       "links": {}
     },
     "scripts/check-extra.mjs": {
-      "sha256": "3798e3e966adc246f3d3822c8e76a60c2011b861b02ad660c2d4ae60ab099088",
+      "sha256": "178afc7f831ed20f9da2d58ce8b7d8e7f37ee2acc632a0885b2f136d1fc0ad5d",
       "exports": [],
       "links": {}
     },
@@ -5387,7 +5641,7 @@
       "links": {}
     },
     "scripts/check-pricing.mjs": {
-      "sha256": "0d03f8470762ef4815baa7a296194f1db2003d0e0f23c9947c1185761e7d654b",
+      "sha256": "9913baa16b9e723b1b9b7f4626fce424467a7b18fbfa268439607f386bbc59c8",
       "exports": [],
       "links": {}
     },
@@ -5881,6 +6135,16 @@
       "exports": [],
       "links": {}
     },
+    "tests/first-client-journey-evidence.test.mjs": {
+      "sha256": "e517e2c730b445995935410e1efc9a5debb039d75af525cf3ec09aa6635f3d19",
+      "exports": [],
+      "links": {}
+    },
+    "tests/first-client-review-desk.test.mjs": {
+      "sha256": "d8357dde84439f464d64edc12674bab7e8b8621fe538b304f945b90a99c9262a",
+      "exports": [],
+      "links": {}
+    },
     "tests/fixture-activation-concurrency.test.mjs": {
       "sha256": "8a58efa0efff55170487b1cf5634b3bf752d46a47e953709c7ec277828cfc143",
       "exports": [],
@@ -6060,7 +6324,7 @@
       "links": {}
     },
     "tests/implementation-trace.test.mjs": {
-      "sha256": "3bf9649c711f6b7658b27d9887a14c4ae1e14dfb733bec9b43254ed7509b78e3",
+      "sha256": "d103ae057d0ad0e9c485378285cf2c04eddb5f01af138508ec9b7346466f1961",
       "exports": [
         "run"
       ],
@@ -6145,7 +6409,7 @@
       "links": {}
     },
     "tests/phase-eh-browser.test.mjs": {
-      "sha256": "434d44ce6a8ca2e7bd50759a4670224028ac38d377cd7b0a4f1a156551068694",
+      "sha256": "888701da18c5a3ca4cb32d93b80c9018de974782b33815c997193f5b0209119a",
       "exports": [],
       "links": {}
     },
@@ -6156,6 +6420,16 @@
     },
     "tests/premium-financial-report.test.mjs": {
       "sha256": "35442d9ccfbc71f458f1f3190e350e0ff55792d06b72d5374f74d80e5a701ec4",
+      "exports": [],
+      "links": {}
+    },
+    "tests/premium-journey-projection.test.mjs": {
+      "sha256": "44228eabf5bf9647bcab5d8836b4ec4344c36b4123aa034da4cdc4bd1eb6043f",
+      "exports": [],
+      "links": {}
+    },
+    "tests/premium-priority-projection.test.mjs": {
+      "sha256": "89043e67913d92cdb3d05b2edb647786845317e8e7a2178fa376ab0fb27adaef",
       "exports": [],
       "links": {}
     },
@@ -10500,7 +10774,7 @@
         ]
       },
       "reviewReason": "Reuse performance observations with separate source and budget attribution.",
-      "remaining": "No direct named test call was found in the inspected sources. AC2: Satisfy the original design acceptance: Comparable sample conditions and medians; lab not field INP"
+      "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Comparable sample conditions and medians; lab not field INP"
     },
     {
       "id": "RIE-018",
@@ -10535,7 +10809,7 @@
         ]
       },
       "reviewReason": "Accessibility results require source-specific evidence and explicit coverage gaps.",
-      "remaining": "No direct named test call was found in the inspected sources. AC2: Satisfy the original design acceptance: Rule IDs and affected elements; no compliance certification"
+      "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Rule IDs and affected elements; no compliance certification"
     },
     {
       "id": "RIE-019",
