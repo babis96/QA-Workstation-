@@ -306,3 +306,52 @@ The next implementation turn should create an **implementation branch from this 
 
 Definition of success for autonomous engineering: all implementable features and test harnesses built, synthetic end-to-end dress rehearsal supported, exact source acceptance evidence and review packet prepared, only genuine external gates remain. Definition of business readiness: G1 genuine verification. No agent can create actual merchant consent, actual payment, authentic real receipt, qualified tax/terms approval or trusted review by declaration. If external parties never provide the necessary evidence, NO_GO remains truthful. First pilot and broad launch are separate.
 
+
+## 9. Execution closeout after the first-client CI
+
+The plan remains the controlling scope. Implementation is still awaiting
+acceptance. The baseline wording in section 2 describes the planning date.
+The exact commit and its CI receipt must be checked again after any change.
+
+At ae3f2dfa4781dd3c04b2fa2a1e571f133b9375d3, Actions run 53109155561
+completed both jobs. The fresh runner repeated 42 suites, 126 named tests
+and 20 synthetic orders, with 77 scoped execution bindings. These results
+establish local test execution only. The read-only readiness gate still
+reported G0 and G1 NO_GO, G2 NOT_VERIFIED and G3 NO_GO. Candidate integrity
+does not establish the original acceptance criteria.
+
+### Remaining execution order
+
+1. **QA-0502–0505.** Review the clean runtime and private storage evidence,
+   then reconcile each original acceptance against the exact executed witness.
+   At ae3f2df the candidate set had 46 UNVERIFIED original rows. Resolve feasible
+   local checks first, retain explicit external blockers and re-run impacted
+   privacy and output-path checks. The separate CI job does not enroll a
+   human reviewer or authenticate a particular Windows or WSL machine.
+2. **QA-0506–0513.** Complete scoped authorization, intake, financial, evidence
+   and finding-review checks. Keep low-confidence assessments from approving
+   severity or impact claims. Missing business rules and changed evidence
+   remain blocked. Reviewers must check the original contracts and the
+   actual evidence before signing.
+3. **QA-0514–0519.** Compare all nine V4 report pages against the owner
+   reference on the same fixture and pinned browser. Preserve the locked
+   design. Verify private delivery, retest, dashboard and the 20-order
+   synthetic rehearsal on the exact candidate. Keep visual differences,
+   real recipient acknowledgement and operator time explicitly unverified
+   until their respective evidence exists.
+4. **QA-0520.** Obtain authorized independent and human decisions and owner
+   approval of offer, terms, tax and invoicing, privacy and retention,
+   contact, publication policy and private runtime. Use the existing protected
+   review process. G1 is the decision to accept an inquiry for a pilot.
+5. **QA-0521–0522.** After a separately authorized real pilot, record the
+   actual scope, private delivery, receipt, reproduction and clean retest.
+   Broader release requires the original gates and measured commercial
+   results from at least ten real paid orders. No simulated order counts
+   as a paid order. QA-0523–0524 remain post-pilot work.
+
+For each source change, refresh only affected candidate hashes and logs,
+rerun the mandatory and independent CI on the exact new commit, and keep
+all native acceptance and verification requirements intact. The operator
+checklist and read-only review packets in docs/first-client-operator-gates.md
+and docs/first-client-review-packets.md remain the handoff. No real customer
+operation or publication is authorized by this plan.
