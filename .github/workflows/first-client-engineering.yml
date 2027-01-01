@@ -82,6 +82,10 @@ jobs:
           receipt=$(sha256sum "$RUNNER_TEMP/qa-product-gates/receipt.json" | cut -d ' ' -f 1)
           tree=$(git rev-parse 'HEAD^{tree}')
           printf 'source=%s\nmanifest=%s\ntree=%s\nreceipt=%s\n' "$source" "$manifest" "$tree" "$receipt" >> "$GITHUB_OUTPUT"
+      - name: Verify signed deployment proofs and Git object provenance
+        run: |
+          node --test tests/comparison-proof.test.mjs
+          python3 -m unittest discover -s tests/python -p test_integrated_git_verifier.py -v
       - name: Check first-client records and synthetic portal
         env:
           PYTHONDONTWRITEBYTECODE: '1'
@@ -178,9 +182,24 @@ jobs:
             exit 1
           }
           grep -E '^(LEGACY_OUTPUT_NAMED_TESTS|OUTPUT_EXECUTION_SHA256)' "$RUNNER_TEMP/output-witnesses.log"
+  windows-private-storage:
+    if: github.event.repository.private == false && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/implementation/first-client-completion-20261231'
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Diagnose native Windows private storage
+        run: node scripts/windows-private-storage-probe.cjs
+      - name: Verify Windows DACLs and terminated writer recovery
+        run: node --test tests/windows-private-comparison.test.cjs
   independent:
-    needs: verify
-    if: github.event.repository.private == false && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/implementation/first-client-completion-20261231' && needs.verify.result == 'success'
+    needs: [verify, windows-private-storage]
+    if: github.event.repository.private == false && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/implementation/first-client-completion-20261231' && needs.verify.result == 'success' && needs.windows-private-storage.result == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
