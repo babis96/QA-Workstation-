@@ -2,12 +2,20 @@
   "schema_version": 1,
   "package_id": "QA-0503",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "e9bc136dcc7cab276f62caf7e56365faad5dd82d",
+  "source_commit": "57d0de66a4f3af1e9d1371ca668b35001bb33345",
   "engineering_complete": false,
   "artifacts": [
     {
+      "path": ".backlog/prompter/integration.py",
+      "sha256": "24c7e5cdd78db21988a230ec2eeb00459eda52a15ce501e10a7ff41c69f30cdb"
+    },
+    {
       "path": "certifications/PRODUCT-FIX-COMPLETION-AUDIT.json",
       "sha256": "3bf3a4e33593d3f7da5cafe55b90e01f177c7782f3ba96bd1acd0fd9a2305dcd"
+    },
+    {
+      "path": "config/product-ecja-reuse.json",
+      "sha256": "bbe3dcbe95316b923d514004e1a294b1150b656f652b3d19794076b31497afe3"
     },
     {
       "path": "config/product-implementation-trace.json",
@@ -22,6 +30,10 @@
       "sha256": "bce56dc660775cdf70906c15674e77151730c3f65f3ea3c7742e910a209da7ee"
     },
     {
+      "path": "docs/ecja-code-reuse.md",
+      "sha256": "c03fe353f87ae0b5d8373ac9d5e3c78a37c2e825f3b54ddb0f194f8dc6ea97ac"
+    },
+    {
       "path": "lib/product-gate-diagnostics.mjs",
       "sha256": "5afbcc262bba397072188e157ecadd93bbe9d5ebfe15e4f984af89891e4f5eb5"
     },
@@ -32,6 +44,10 @@
     {
       "path": "lib/product-implementation-trace.mjs",
       "sha256": "6bc838a86f3ac66aab95e7092c0a7d255e74ac479d663a6abd8f54391e670eaa"
+    },
+    {
+      "path": "scripts/audit_ecja_reuse.py",
+      "sha256": "716f70621792cde9f030f3bf483c49bfea3aed9a69e5623ff7894ddaceda9ad7"
     },
     {
       "path": "scripts/verify-product-gates.mjs",
@@ -52,6 +68,10 @@
     {
       "path": "tests/product-gate-verifier.test.mjs",
       "sha256": "5b98ddebf178d7d894bab69ad02bc4e5f931068dac2558faca05158dd740e606"
+    },
+    {
+      "path": "tests/python/test_backlog_prompter_integration.py",
+      "sha256": "fa1979f0c7dbcd6dd7fdb62e3fe39b18767d246c8fe36fce82bd0aecfd85a5ae"
     },
     {
       "path": "tests/python/test_executed_test_evidence.py",
@@ -76,18 +96,6 @@
     {
       "path": "tests/python/test_supplemental_evidence.py",
       "sha256": "95af49c646401254d0f862480b580d023c8b7005093a10128b00cf710062b398"
-    },
-    {
-      "path": "config/product-ecja-reuse.json",
-      "sha256": "bbe3dcbe95316b923d514004e1a294b1150b656f652b3d19794076b31497afe3"
-    },
-    {
-      "path": "scripts/audit_ecja_reuse.py",
-      "sha256": "716f70621792cde9f030f3bf483c49bfea3aed9a69e5623ff7894ddaceda9ad7"
-    },
-    {
-      "path": "docs/ecja-code-reuse.md",
-      "sha256": "c03fe353f87ae0b5d8373ac9d5e3c78a37c2e825f3b54ddb0f194f8dc6ea97ac"
     },
     {
       "path": "tests/qbe-product-gate-diagnostics.test.mjs",
@@ -480,6 +488,21 @@
       "source_commit": "e9bc136dcc7cab276f62caf7e56365faad5dd82d",
       "environment": "Clean source checkout, local Linux and Node 24.",
       "evidence_scope": "Scoped diagnostic and privacy checks only. No independent certification."
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/python -p test_backlog_prompter_integration.py -v",
+      "exit_code": 0,
+      "executed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "test_dispatch_binding",
+        "test_verification_required"
+      ],
+      "log_path": ".backlog/evidence/logs/first-client-57d0de6-0503-focused-0.log",
+      "log_sha256": "c60d06202f975699186c08b598b9e374f8d86a4c209c2daed5feb81480739003",
+      "source_commit": "57d0de66a4f3af1e9d1371ca668b35001bb33345",
+      "evidence_scope": "Local synthetic regression on the pinned source. No independent or external approval."
     }
   ],
   "coverage": [
@@ -690,9 +713,18 @@
       "acceptance": [
         "AC1"
       ],
-      "disposition": "UNVERIFIED",
-      "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. Complete semantic review of every original ID and catalog case, and independently execute and verify every mandatory gate on the exact commit. Static links and selected local checks cannot certify acceptance."
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/python/test_backlog_prompter_integration.py",
+          "namedCheck": "test_dispatch_binding"
+        },
+        {
+          "path": "tests/python/test_backlog_prompter_integration.py",
+          "namedCheck": "test_verification_required"
+        }
+      ],
+      "remaining": "Offline dispatch binding and verification-required integration tests executed. Independent review of the draft remains required."
     },
     {
       "id": "QA-98003",

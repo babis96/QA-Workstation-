@@ -2,9 +2,21 @@
   "schema_version": 1,
   "package_id": "QA-0504",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "7883259147a71bfccfc65fd1c4b6e40207f51ac2",
+  "source_commit": "57d0de66a4f3af1e9d1371ca668b35001bb33345",
   "engineering_complete": false,
   "artifacts": [
+    {
+      "path": ".backlog/prompter/feedback.py",
+      "sha256": "38df5e79a63c9c1f8a6067f4f20e5a01d2beaf3ce93ca12d45bade8b65b6cbf0"
+    },
+    {
+      "path": ".backlog/prompter/profiles.json",
+      "sha256": "095730463a049f49094bc5f94f3a7f8e3c57935eeb53354f8135cdce9e07e9b4"
+    },
+    {
+      "path": ".backlog/prompter/profiles.py",
+      "sha256": "1cc406f3f684fa081b16f79433e7180988c28d6c7878ea6f39623894102d4bc0"
+    },
     {
       "path": ".backlog/verification-handoff.json",
       "sha256": "f5192eb64a410f7d57b6efabbef2b62516e9d2de8abd4b7cf4ced4dd6e61c69b"
@@ -46,8 +58,16 @@
       "sha256": "2ce8dc8d325cdc55d395f20fd30f5e0f378a01046a947fe479f7b9a6ff912689"
     },
     {
+      "path": "tests/python/test_backlog_prompter_feedback.py",
+      "sha256": "04515205462359953e2dd91605ce2630cfed3053da7b0d10f7843ad65cc789d5"
+    },
+    {
       "path": "tests/python/test_backlog_prompter_integration.py",
       "sha256": "fa1979f0c7dbcd6dd7fdb62e3fe39b18767d246c8fe36fce82bd0aecfd85a5ae"
+    },
+    {
+      "path": "tests/python/test_backlog_prompter_profiles.py",
+      "sha256": "3d84933ace09558a817464e1e063288a3b22e4dfd3662883216d7b1e80e64fc9"
     },
     {
       "path": "tests/python/test_backlog_protocol.py",
@@ -448,6 +468,36 @@
       "source_commit": "7883259147a71bfccfc65fd1c4b6e40207f51ac2",
       "environment": "Clean source checkout, local Linux and Node 24. Diagnostic Chromium 158 where used. No independent certification.",
       "evidence_scope": "Local synthetic checks only. Historical runs retain their own source revisions."
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/python -p test_backlog_prompter_profiles.py -v",
+      "exit_code": 0,
+      "executed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "test_profile_eligibility",
+        "test_unknown_model_fallback"
+      ],
+      "log_path": ".backlog/evidence/logs/first-client-57d0de6-0504-focused-0.log",
+      "log_sha256": "dd4d61d31605816bff5ba76d16c329b617d15af7a58db5e4c0fb8f3261a341e0",
+      "source_commit": "57d0de66a4f3af1e9d1371ca668b35001bb33345",
+      "evidence_scope": "Local synthetic regression on the pinned source. No independent or external approval."
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/python -p test_backlog_prompter_feedback.py -v",
+      "exit_code": 0,
+      "executed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "test_feedback_redaction",
+        "test_usage_accounting"
+      ],
+      "log_path": ".backlog/evidence/logs/first-client-57d0de6-0504-focused-1.log",
+      "log_sha256": "10feb6535534174b71b5e9355c535a83a3814e9ba476d4b156aed4c929693070",
+      "source_commit": "57d0de66a4f3af1e9d1371ca668b35001bb33345",
+      "evidence_scope": "Local synthetic regression on the pinned source. No independent or external approval."
     }
   ],
   "coverage": [
@@ -597,9 +647,18 @@
         "AC1",
         "AC2"
       ],
-      "disposition": "UNVERIFIED",
-      "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. Independent reviewer enrollment and actual signed decisions for the original phase and FIX contracts remain required. Synthetic identity and packet tests do not confer trust or establish original acceptance."
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/python/test_backlog_prompter_profiles.py",
+          "namedCheck": "test_profile_eligibility"
+        },
+        {
+          "path": "tests/python/test_backlog_prompter_profiles.py",
+          "namedCheck": "test_unknown_model_fallback"
+        }
+      ],
+      "remaining": "Versioned profile eligibility and unknown-revision fallback tests executed. Independent review remains required."
     },
     {
       "id": "QA-0403",
@@ -622,9 +681,18 @@
         "AC1",
         "AC2"
       ],
-      "disposition": "UNVERIFIED",
-      "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. Independent reviewer enrollment and actual signed decisions for the original phase and FIX contracts remain required. Synthetic identity and packet tests do not confer trust or establish original acceptance."
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/python/test_backlog_prompter_feedback.py",
+          "namedCheck": "test_usage_accounting"
+        },
+        {
+          "path": "tests/python/test_backlog_prompter_feedback.py",
+          "namedCheck": "test_feedback_redaction"
+        }
+      ],
+      "remaining": "Usage accounting, retry and unknown usage, privacy rejection and idempotence tests executed. Independent review remains required."
     },
     {
       "id": "QA-0405",

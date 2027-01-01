@@ -2,7 +2,7 @@
   "schema_version": 1,
   "package_id": "QA-0502",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "4dc991d62689fc3e71535ceb928aa234c40c0631",
+  "source_commit": "57d0de66a4f3af1e9d1371ca668b35001bb33345",
   "engineering_complete": false,
   "artifacts": [
     {
@@ -26,12 +26,24 @@
       "sha256": "f8635eb25245471695c83694673cdbf5c810e0a7153f0cd536aa09aede81f112"
     },
     {
+      "path": "scripts/qa-repair-webkit.sh",
+      "sha256": "a41eb713ec688a759106199b2b4d2f704bd1219ac0e7cd324c4f2d9fe5c6925e"
+    },
+    {
       "path": "scripts/qa-wsl-evidence.mjs",
       "sha256": "f4848bdc875f2830419a85214abba100a0d1c0af3fc0091bfa38530cff199be2"
     },
     {
+      "path": "scripts/verify-p0.mjs",
+      "sha256": "3897c6c40c1a8fd521cca30d1504cb2ecfa1cdb2d0915c1616d3f0497370242b"
+    },
+    {
       "path": "tests/private-export-bundle-recovery.test.mjs",
       "sha256": "10e2dbd1dbfbbef6542068eede44d90abe4046e839d498c1c4a246770222d9d8"
+    },
+    {
+      "path": "tests/private-visual-permissions.test.mjs",
+      "sha256": "111d4523a080a83aff73ad22c04babead3f9ecef5d0909353b45e97fe7992b00"
     },
     {
       "path": "tests/python/test_ci_setup.py",
@@ -50,8 +62,16 @@
       "sha256": "24907848b769f7d9622139015f636e66a519ba327710ac9049cd2de341917515"
     },
     {
+      "path": "tests/qa-repair-webkit.test.mjs",
+      "sha256": "9b29eb2e2df296aa94938eaaf52accc1575c0937937ce4b4ea6ae333a6cf859f"
+    },
+    {
       "path": "tests/qa-runtime-cache.test.mjs",
       "sha256": "3b9768fb824a2a76a638d2cceebc6e599562e1e19fea6f11ad7dce2db9450480"
+    },
+    {
+      "path": "tests/qa-wsl-evidence.test.mjs",
+      "sha256": "e1e736a4cd6dba8264ec6d3c192422975404a19532edac2950de3a013e403d48"
     },
     {
       "path": "tests/qbe-migration-retry.test.cjs",
@@ -170,6 +190,58 @@
       "log_path": ".backlog/evidence/logs/QA-0502-py3.log",
       "log_sha256": "ece723ef5411acc934d8eeb646c0e9bd35f3868607f7642cafb5a587f548336a",
       "environment": "Clean detached source checkout, Python unittest. Synthetic local checks only."
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/private-visual-permissions.test.mjs",
+      "exit_code": 0,
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "visual evidence requires private directories and does not infer a capture from legacy files"
+      ],
+      "log_path": ".backlog/evidence/logs/first-client-57d0de6-0502-focused-0.log",
+      "log_sha256": "a302a9ce95d650e497c9fb8f235c57a2942d49f188504d1471dcac571d909ebf",
+      "source_commit": "57d0de66a4f3af1e9d1371ca668b35001bb33345",
+      "evidence_scope": "Local synthetic regression on the pinned source. No independent or external approval."
+    },
+    {
+      "command": "node scripts/verify-p0.mjs",
+      "exit_code": 0,
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "P0 HTTP, CLI, export, isolation and pixel checks passed"
+      ],
+      "log_path": ".backlog/evidence/logs/first-client-57d0de6-0502-focused-1.log",
+      "log_sha256": "ea07883c3d0b6aa8664793ec8844bb5ae75123ba0c72272bd92a867ba61a208e",
+      "source_commit": "57d0de66a4f3af1e9d1371ca668b35001bb33345",
+      "evidence_scope": "Local synthetic regression on the pinned source. No independent or external approval."
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/qa-repair-webkit.test.mjs tests/qa-wsl-evidence.test.mjs",
+      "exit_code": 0,
+      "executed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "WSL mode rejects a non-WSL kernel before executing any checks",
+        "browser failure categories omit raw paths and distinguish missing dependencies",
+        "different runtime lockfiles are rejected before execution",
+        "each failed observation prevents a successful status",
+        "failure stops the repair before evidence and non-WSL is rejected",
+        "local observations cannot certify checkpoints or claim WSL",
+        "missing pinned Playwright is blocked before installation",
+        "real local CLI exercises clean shells and interrupted SQLite recovery",
+        "registered WSL signatures verify independently and reject altered or stale synthetic evidence",
+        "repair requires explicit consent and check mode never installs",
+        "repair runs pinned system and browser installation before WSL evidence"
+      ],
+      "log_path": ".backlog/evidence/logs/first-client-57d0de6-0502-focused-2.log",
+      "log_sha256": "2b0876e56d1b6ca22de108c6f71483a36f312672a01938c0687271bb9066c13e",
+      "source_commit": "57d0de66a4f3af1e9d1371ca668b35001bb33345",
+      "evidence_scope": "Local synthetic regression on the pinned source. No independent or external approval."
     }
   ],
   "coverage": [
@@ -264,9 +336,14 @@
       "acceptance": [
         "AC1"
       ],
-      "disposition": "UNVERIFIED",
-      "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. Verify the full clean three-browser runtime on the target host, actual WSL or Windows storage evidence and any host-specific repair. Local synthetic recovery and validation do not authenticate a user machine."
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "scripts/verify-p0.mjs",
+          "namedCheck": "P0 HTTP, CLI, export, isolation and pixel checks passed"
+        }
+      ],
+      "remaining": "Local private-directory and isolated P0 HTTP/CLI regression executed. Independent review of the original acceptance remains required."
     },
     {
       "id": "QA-0304",
@@ -311,9 +388,34 @@
         "AC2",
         "AC3"
       ],
-      "disposition": "UNVERIFIED",
-      "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. Verify the full clean three-browser runtime on the target host, actual WSL or Windows storage evidence and any host-specific repair. Local synthetic recovery and validation do not authenticate a user machine."
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qa-repair-webkit.test.mjs",
+          "namedCheck": "repair requires explicit consent and check mode never installs"
+        },
+        {
+          "path": "tests/qa-repair-webkit.test.mjs",
+          "namedCheck": "repair runs pinned system and browser installation before WSL evidence"
+        },
+        {
+          "path": "tests/qa-repair-webkit.test.mjs",
+          "namedCheck": "failure stops the repair before evidence and non-WSL is rejected"
+        },
+        {
+          "path": "tests/qa-repair-webkit.test.mjs",
+          "namedCheck": "missing pinned Playwright is blocked before installation"
+        },
+        {
+          "path": "tests/qa-wsl-evidence.test.mjs",
+          "namedCheck": "browser failure categories omit raw paths and distinguish missing dependencies"
+        },
+        {
+          "path": "tests/qa-wsl-evidence.test.mjs",
+          "namedCheck": "WSL mode rejects a non-WSL kernel before executing any checks"
+        }
+      ],
+      "remaining": "Local opt-in, ordering, failure and browser diagnostic checks executed. Actual WSL host observation and independent review remain required."
     },
     {
       "id": "QA-0309",

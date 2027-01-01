@@ -2,9 +2,13 @@
   "schema_version": 1,
   "package_id": "QA-0510",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "baeb0cadc4f8082e9d7d8b6325d7bcb54479218a",
+  "source_commit": "57d0de66a4f3af1e9d1371ca668b35001bb33345",
   "engineering_complete": false,
   "artifacts": [
+    {
+      "path": ".github/workflows/product-free-verification.yml",
+      "sha256": "795966408e227872e57a8ea4e4442474b022b2f9515e3b933c22a4b635383409"
+    },
     {
       "path": "fixtures/ecja-journey.mjs",
       "sha256": "4dab28c8b5f2a3ac3e39953a3bba9ee4cbe341b82544947f72d0717699a75459"
@@ -66,6 +70,14 @@
       "sha256": "52cdc624897f2ad607a2fc7ee9e97b3124d9206717960be9a2396b764d2ad024"
     },
     {
+      "path": "lib/fixture-order-scope.cjs",
+      "sha256": "5391f814cb67e80324043e80dee36773cc770d860d4a196dedce2c70b8d03f15"
+    },
+    {
+      "path": "scripts/audit_scoped_ci_proofs.py",
+      "sha256": "d1b345ed003fb68af48be740af329918678ffc5d402a8769d715f10ebfafa464"
+    },
+    {
       "path": "tests/ecja-applicability.test.mjs",
       "sha256": "230a78134d9dbaedb2c0671b88c86df337a78d1f66432254075b0469e029c7bf"
     },
@@ -124,6 +136,18 @@
     {
       "path": "tests/ecja-specifications.test.mjs",
       "sha256": "a7f776c347ba3270f48a045d00139d3c37b44861a632b1b32c145505ef464cdb"
+    },
+    {
+      "path": "tests/python/test_ci_setup.py",
+      "sha256": "e9886eeafa77e0a408933608fcfc4d72cd7e21433ede809cf2bd6ac74395bfab"
+    },
+    {
+      "path": "tests/python/test_scoped_ci_proofs.py",
+      "sha256": "a39bb19c7866b72138952fb3ce0caff7e995f5c2ac2870c223e026ac81635f33"
+    },
+    {
+      "path": "tests/qbe-order-scope.test.mjs",
+      "sha256": "aebe6facc320b13bdce5416cceacbe07174c9e91d7b514b422b97c8ae2f5af3e"
     }
   ],
   "verification": [
@@ -211,6 +235,60 @@
       "log_path": ".backlog/evidence/logs/QA-0510-r2.log",
       "log_sha256": "a9634bc2161df86202cf415fde8f502b0a730849d772c42a2635f585f0300ea3",
       "environment": "Clean detached checkout; diagnostic Chromium 158 where used. No independent certification."
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/qbe-order-scope.test.mjs",
+      "exit_code": 0,
+      "executed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "accepted assignment quantities determine the order quote scope",
+        "foreign, changed and oversized accepted assignments are rejected",
+        "unbound loopback harness scope is limited to its synthetic cases"
+      ],
+      "log_path": ".backlog/evidence/logs/first-client-57d0de6-0510-focused-0.log",
+      "log_sha256": "919c0908d16ed0d2a74b8ef5a9e00eb933f9917a60b0db8975413c12d60d5cf8",
+      "source_commit": "57d0de66a4f3af1e9d1371ca668b35001bb33345",
+      "evidence_scope": "Local synthetic regression on the pinned source. No independent or external approval."
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/python -p test_scoped_ci_proofs.py -v",
+      "exit_code": 0,
+      "executed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "test_changed_source_is_rejected",
+        "test_exact_tree_and_named_checks_are_accepted",
+        "test_extended_proofs_require_every_named_check_and_source",
+        "test_missing_checkpoint_and_wrong_register_are_rejected",
+        "test_pending_retest_never_certifies_changed_source",
+        "test_scoped_gates_require_pinned_manifest_and_distinct_receipts",
+        "test_unexecuted_test_is_rejected",
+        "test_wrong_commit_and_missing_receipt_are_rejected"
+      ],
+      "log_path": ".backlog/evidence/logs/first-client-57d0de6-0510-focused-1.log",
+      "log_sha256": "1c5716c419191b74d3157503b6d8ea858697a81c375a464fe8c4a885b63a4f45",
+      "source_commit": "57d0de66a4f3af1e9d1371ca668b35001bb33345",
+      "evidence_scope": "Local synthetic regression on the pinned source. No independent or external approval."
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/python -p test_ci_setup.py -v",
+      "exit_code": 0,
+      "executed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "test_all_stages_use_expected_commands",
+        "test_failure_stops_the_stage",
+        "test_unknown_stage_does_not_run_tools",
+        "test_workflow_requires_all_stages"
+      ],
+      "log_path": ".backlog/evidence/logs/first-client-57d0de6-0510-focused-2.log",
+      "log_sha256": "36239395cc1636d19e3eb32bbb52af8c6a0b4c2521baf002fc227b577273e8b6",
+      "source_commit": "57d0de66a4f3af1e9d1371ca668b35001bb33345",
+      "evidence_scope": "Local synthetic regression on the pinned source. No independent or external approval."
     }
   ],
   "coverage": [
@@ -588,27 +666,50 @@
       "acceptance": [
         "AC1"
       ],
-      "disposition": "UNVERIFIED",
-      "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. Private staging and the complete three-browser and approved visual matrix require independent verification. Local observations cover owned fixtures only."
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qbe-order-scope.test.mjs",
+          "namedCheck": "accepted assignment quantities determine the order quote scope"
+        },
+        {
+          "path": "tests/qbe-order-scope.test.mjs",
+          "namedCheck": "foreign, changed and oversized accepted assignments are rejected"
+        }
+      ],
+      "remaining": "Local accepted-quantity and changed/foreign assignment tests executed. Independent review remains required."
     },
     {
       "id": "QA-0363",
       "acceptance": [
         "AC1"
       ],
-      "disposition": "UNVERIFIED",
-      "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. Private staging and the complete three-browser and approved visual matrix require independent verification. Local observations cover owned fixtures only."
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/python/test_scoped_ci_proofs.py",
+          "namedCheck": "test_changed_source_is_rejected"
+        },
+        {
+          "path": "tests/python/test_scoped_ci_proofs.py",
+          "namedCheck": "test_pending_retest_never_certifies_changed_source"
+        }
+      ],
+      "remaining": "Local changed-source and pending-retest adversarial checks executed. Independent CI evidence and review remain required."
     },
     {
       "id": "QA-0389",
       "acceptance": [
         "AC1"
       ],
-      "disposition": "UNVERIFIED",
-      "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. Private staging and the complete three-browser and approved visual matrix require independent verification. Local observations cover owned fixtures only."
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/python/test_ci_setup.py",
+          "namedCheck": "test_workflow_requires_all_stages"
+        }
+      ],
+      "remaining": "Local workflow configuration regression executed. Independent review of the workflow and real CI remains required."
     },
     {
       "id": "QBE-049",
