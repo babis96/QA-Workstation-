@@ -9,7 +9,7 @@ The readiness command reported G0 NO_GO, G1 NO_GO, G2 NOT_VERIFIED and G3 NO_GO.
 | Package | Remaining evidence |
 | --- | --- |
 | QA-0502 | Complete the pinned three-browser runtime and recovery checks on the target host with authentic host evidence. |
-| QA-0503 | Review every original requirement and catalog case semantically, then verify every mandatory gate on the exact source. The generated FIX inventory was refreshed after the trace changed. |
+| QA-0503 | Review every original requirement and catalog case semantically, then verify every mandatory gate on the exact source. The generated FIX inventory was refreshed after the trace changed. The rehearsal plan also pinned an older staging test. Its hash was updated and the three added credential tests were included in the required names. |
 | QA-0504 | Enroll an independent reviewer and obtain signed decisions for the original phase and FIX contracts. |
 | QA-0505 | Review actual output bytes and scope for every active export route, including native Windows storage evidence. |
 | QA-0506 | Verify authorization and network boundaries for the intended real staging scope. |
@@ -31,7 +31,7 @@ The readiness command reported G0 NO_GO, G1 NO_GO, G2 NOT_VERIFIED and G3 NO_GO.
 
 A draft client without a bug ledger previously appeared to have no open bugs. The dashboard now distinguishes an unavailable ledger from a verified empty ledger and displays an unknown count when no report exists. The client count label also reflects records that may be drafts. The UI test exercises unavailable, empty, populated and failed responses, keyboard selection and a narrow viewport.
 
-The local focused runs passed 15 trace and gate tests, 28 output and boundary tests, 24 dashboard and safety tests, and one browser UI test. The browser UI test ran with an alternate Chromium and with host validation skipped for WebKit. It is diagnostic evidence only. The pinned Chromium was unavailable and the canonical runtime preflight failed.
+The local focused runs passed 15 trace and gate tests, 28 output and boundary tests, 24 dashboard and safety tests, and one browser UI test. The browser UI test ran with an alternate Chromium and with host validation skipped for WebKit. It is diagnostic evidence only. The pinned Chromium was unavailable and the canonical runtime preflight failed. A clean rehearsal initially stopped because the pinned staging suite had changed. The suite pin now includes the three additional credential checks.
 
 A fresh nine-page V4 proof was compared with the locked reference. The page images showed differences in typography, charts and layout. Pixel differences include rasterization and text changes and do not establish visual acceptance.
 
