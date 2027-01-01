@@ -2,7 +2,7 @@
   "schema_version": 1,
   "package_id": "QA-0505",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "2a522a748739ef5cde54c5d34e4206b81ffc2c19",
+  "source_commit": "71e9f0004a1a07b02f8b45e30d00bbc4aa996514",
   "engineering_complete": false,
   "artifacts": [
     {
@@ -11,7 +11,7 @@
     },
     {
       "path": ".github/workflows/first-client-engineering.yml",
-      "sha256": "500731095ace23edbe640946ccc3bef8839c38f5a640c61fc5fbee0cbfb9028e"
+      "sha256": "89e96bc606f744ace61bf54d03ab0595ccb75b97f1ac7b8f6791999f3a23066a"
     },
     {
       "path": "config/first-client-export-inventory.json",
@@ -166,6 +166,10 @@
       "sha256": "b327065bf98566420cbd1f14c9f235b5ca4cabc74e01e3222edf057d96128dc8"
     },
     {
+      "path": "scripts/qa-storefront-diagnostics.py",
+      "sha256": "69b35e7b9b409772227b6f4d39a1b15c8338c2e505c5e665c0d5905b8f99ffeb"
+    },
+    {
       "path": "scripts/qbe-intake-serve.cjs",
       "sha256": "fc4aa3d0136bd49bc3bb3d498c025c1d7e518eb6b833d520dbc29c6d3e5b399c"
     },
@@ -272,6 +276,10 @@
     {
       "path": "tests/python/test_order_receipt_records.py",
       "sha256": "5baf7087a97492fbbf106e0173bdf4467a4e88067b8f4307b7b4c9d9c16e434e"
+    },
+    {
+      "path": "tests/python/test_qa_storefront_diagnostics.py",
+      "sha256": "d26304ca35b983f309e50f6e06f1ad872f1c2ccc974fd902040f0e693cde0efd"
     },
     {
       "path": "tests/qa-hub-private.test.mjs",
@@ -750,6 +758,21 @@
       "source_commit": "b04a2e1c8c0c1109a4f26a11273c059da8f3e21e",
       "job_url": "https://github.com/babis96/QA-Workstation-/actions/runs/53142025691/job/164561736221",
       "evidence_scope": "GitHub-hosted native Windows DACL and SQLite recovery test. User host not observed."
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/python -p test_qa_storefront_diagnostics.py -v",
+      "exit_code": 0,
+      "executed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "test_malformed_and_oversized_input_cannot_leak_values",
+        "test_only_allowed_failure_categories_are_reported"
+      ],
+      "log_path": ".backlog/evidence/logs/first-client-71e9f00-0505-storefront-diagnostics.log",
+      "log_sha256": "fc39b65a433b7b4797028a30a0a31ac6e5aa7c821da0d17e97a1fc4def373690",
+      "source_commit": "71e9f0004a1a07b02f8b45e30d00bbc4aa996514",
+      "evidence_scope": "Local failure diagnostic redaction tests. No independent certification."
     }
   ],
   "coverage": [

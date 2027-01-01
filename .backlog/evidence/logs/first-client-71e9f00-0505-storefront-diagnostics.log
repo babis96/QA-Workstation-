@@ -1,0 +1,5 @@
+Source 71e9f0004a1a07b02f8b45e30d00bbc4aa996514
+Command python3 -m unittest discover -s tests/python -p test_qa_storefront_diagnostics.py -v
+Raw output SHA-256 ee410f250f4ca954ab7b53bc5795f7c8f851a64339af0544ecc7162975845c9f
+✔ test_malformed_and_oversized_input_cannot_leak_values
+✔ test_only_allowed_failure_categories_are_reported
