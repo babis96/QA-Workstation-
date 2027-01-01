@@ -127,7 +127,7 @@
           "callerCandidates": [
             {
               "path": "dashboard/render-localized-premium.mjs",
-              "line": 21
+              "line": 24
             }
           ],
           "testCandidates": [
@@ -155,7 +155,7 @@
           "callerCandidates": [
             {
               "path": "dashboard/render-localized-premium.mjs",
-              "line": 22
+              "line": 25
             }
           ],
           "testCandidates": [
@@ -178,7 +178,7 @@
           "callerCandidates": [
             {
               "path": "dashboard/render-localized-premium.mjs",
-              "line": 21
+              "line": 24
             }
           ],
           "testCandidates": [
@@ -208,6 +208,23 @@
               "name": "bilingual case details preserve source profile and attempt identities"
             }
           ]
+        }
+      }
+    },
+    "dashboard/premium-structured-findings.mjs": {
+      "sha256": "417f53161e11f9e8104031959131f518d3b93157d3e05bc5292819246b825136",
+      "exports": [
+        "projectStructuredFindings"
+      ],
+      "links": {
+        "projectStructuredFindings": {
+          "callerCandidates": [
+            {
+              "path": "dashboard/render-localized-premium.mjs",
+              "line": 24
+            }
+          ],
+          "testCandidates": []
         }
       }
     },
@@ -255,7 +272,7 @@
       }
     },
     "dashboard/render-localized-premium.mjs": {
-      "sha256": "670767ad7eaf2f574203c4231a759c4011adb94d7b8fbd943760fd443355f11d",
+      "sha256": "82e28cba2d19bf5c210cf27bbd490549340d91986102fafb0c166af4b68bf2b6",
       "exports": [
         "renderLocalizedPremium"
       ],
@@ -333,6 +350,16 @@
               "path": "tests/premium-priority-projection.test.mjs",
               "line": 58,
               "name": "V4 priority projection escapes reviewed text and rejects duplicate observations"
+            },
+            {
+              "path": "tests/premium-structured-findings.test.mjs",
+              "line": 39,
+              "name": "structured findings remove duplicate execution groups and retain rejected evidence privately"
+            },
+            {
+              "path": "tests/premium-structured-findings.test.mjs",
+              "line": 63,
+              "name": "structured reviewed findings print without orphaned evidence or sparse pages"
             }
           ]
         }
@@ -3014,7 +3041,7 @@
       "links": {}
     },
     "lib/product-implementation-trace.mjs": {
-      "sha256": "ce9b1725e2430e97ac61bdf6e67225aeb86a686ede43114226d1847a55f6c7f7",
+      "sha256": "6bc838a86f3ac66aab95e7092c0a7d255e74ac479d663a6abd8f54391e670eaa",
       "exports": [
         "buildImplementationTrace",
         "traceSourcePaths"
@@ -6324,7 +6351,7 @@
       "links": {}
     },
     "tests/implementation-trace.test.mjs": {
-      "sha256": "d103ae057d0ad0e9c485378285cf2c04eddb5f01af138508ec9b7346466f1961",
+      "sha256": "032203f3b418158dd081e3e54be506e004cc4d0fb53204244060b124974457a8",
       "exports": [
         "run"
       ],
@@ -6430,6 +6457,11 @@
     },
     "tests/premium-priority-projection.test.mjs": {
       "sha256": "89043e67913d92cdb3d05b2edb647786845317e8e7a2178fa376ab0fb27adaef",
+      "exports": [],
+      "links": {}
+    },
+    "tests/premium-structured-findings.test.mjs": {
+      "sha256": "5bac45d3969a802ef988e228e95aaa00169be0691019bf0bf7860f79ed6fbdb7",
       "exports": [],
       "links": {}
     },

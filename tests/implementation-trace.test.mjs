@@ -26,7 +26,7 @@ function example(){
   'tests/example.test.mjs':"import {run} from '../lib/example.mjs';\ntest('runs',()=>run());"
  }))sources[p]={text,sha256:'a'.repeat(64)};
  for(const p of ['dashboard/render-localized-premium.mjs','dashboard/premium-journey-projection.mjs',
-  'dashboard/premium-priority-projection.mjs','dashboard/journey-evidence.mjs','lib/finding-review-desk.mjs'])
+  'dashboard/premium-priority-projection.mjs','dashboard/premium-structured-findings.mjs','dashboard/journey-evidence.mjs','lib/finding-review-desk.mjs'])
   sources[p]={text:'',sha256:'a'.repeat(64)};
  return {requirements,reviews,tasks,phaseTasks,sources};
 }

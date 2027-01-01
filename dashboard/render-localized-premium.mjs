@@ -2,6 +2,7 @@
 import {renderPremium} from './premium-report.mjs';
 import {projectPremiumJourney} from './premium-journey-projection.mjs';
 import {projectPremiumPriorities} from './premium-priority-projection.mjs';
+import {projectStructuredFindings} from './premium-structured-findings.mjs';
 const narrative=['title','context','steps','expected','actual','impact','location'];
 export function renderLocalizedPremium(data,lang='en',{reviewDesk}={}){
  if(!Array.isArray(data?.manual))throw Error('INVALID_REPORT_MANUAL');
@@ -18,6 +19,8 @@ export function renderLocalizedPremium(data,lang='en',{reviewDesk}={}){
  const projected={...data,manual};
  const rejected=new Set((reviewDesk?.rows??[]).filter(row=>row.state==='rejected').map(row=>row.findingId));
  const reportData=rejected.size?{...projected,observedFindings:projected.observedFindings?.filter(f=>!rejected.has(f.findingId))}:projected;
- const html=projectPremiumJourney(renderPremium(reportData,lang),reportData,lang);
+ const structured=Array.isArray(data.observedFindings)&&data.observedFindings.length>0&&
+  data.observedFindings.every(f=>typeof f.findingId==='string'&&/^[a-f0-9]{64}$/.test(f.findingId))&&data.manual.length===0;
+ const html=projectStructuredFindings(projectPremiumJourney(renderPremium(reportData,lang),reportData,lang),reportData,lang,{structured});
  return reviewDesk?projectPremiumPriorities(html,projected,lang,reviewDesk):html;
 }
