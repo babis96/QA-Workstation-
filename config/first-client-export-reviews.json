@@ -123,13 +123,13 @@
     },
     {
       "path": "lib/product-gate-diagnostics.mjs",
-      "sha256": "557923d4c658255b4073bcf7d2c8b89ac091bf9722ed894195c52f3c54b930a1",
+      "sha256": "5afbcc262bba397072188e157ecadd93bbe9d5ebfe15e4f984af89891e4f5eb5",
       "status": "scoped-review",
       "reason": "Gate diagnostics omit private assertion values. This scoped witness does not authorize production output or replace independent QA-0505 review.",
       "test": {
         "path": "tests/product-gate-safe-diagnostics.test.mjs",
         "name": "gate diagnostics expose only pinned names and fixed categories",
-        "sha256": "0ad36f8c3f1693cc299e5bf89f8180c74b9da1c637f3aa769d4c9cd9ddfb464d"
+        "sha256": "953ed4c418009e8d22c0d90409fab440ca85584e7abdfc6d9ec73bc754f49dc5"
       },
       "reviewId": "CURRENT-OUT-004",
       "executionWitness": {
