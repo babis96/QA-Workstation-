@@ -22,3 +22,17 @@ The current static export inventory records discovery, including paths still
 requiring internal review. Review any new exporter and bind its actual positive
 and negative tests before changing the inventory. Changes to the historical
 register do not constitute independent approval.
+
+The current review overlay can reuse an exact historical witness when the
+source and named test still match. New scoped witnesses record an entrypoint or
+function and are exercised by the same output audit. To run just these new
+witnesses, use the following command.
+
+~~~sh
+node scripts/audit-output-execution.mjs --run-current
+~~~
+
+The full `--run` audit also executes the historical witnesses. These checks
+establish limited execution evidence. Production output and QA-0505 still
+require independent review. Browser-dependent witnesses need the pinned
+Playwright runtime.

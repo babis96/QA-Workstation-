@@ -162,6 +162,8 @@ def audit_export_inventory(root=ROOT):
         dispositions = {}
         pending = []
         scoped_candidates = []
+        legacy_rows, overrides = None, {}
+        current_ids = set()
         for item in overlay["paths"]:
             p = item.get("path")
             require(p in actual and p not in unchanged and p not in dispositions and
@@ -182,6 +184,27 @@ def audit_export_inventory(root=ROOT):
                 require(file.is_file() and not file.is_symlink() and file.resolve().is_relative_to(root.resolve()) and
                         sha(file.read_bytes()) == test["sha256"] and
                         test["name"] in file.read_text(encoding="utf-8"), "CURRENT_EXPORT_TEST_CHANGED " + str(p))
+                if ("legacyId" in item or "executionWitness" in item) and legacy_rows is None:
+                    revalidation = read_json(root / "config/first-client-output-revalidation.json")
+                    overrides = {r["id"]: r["current_sha256"] for r in revalidation["overrides"]}
+                    legacy_rows = {r["id"]: r for group in ("routes", "additional") for r in review[group]}
+                    legacy_rows.update({r["id"]: r for r in revalidation["new_routes"]})
+                if "legacyId" in item:
+                    old = legacy_rows.get(item["legacyId"])
+                    require(old is not None and old["path"] == p and old["test"] == test and
+                            overrides.get(old["id"], old["sha256"]) == item["sha256"] and
+                            "executionWitness" not in item, "CURRENT_EXPORT_LEGACY_BINDING " + str(p))
+                if "executionWitness" in item:
+                    ident, witness = item.get("reviewId"), item["executionWitness"]
+                    require(isinstance(ident, str) and re.fullmatch(r"CURRENT-OUT-\d{3}", ident) and
+                            ident not in current_ids and ident not in legacy_rows and
+                            isinstance(witness, dict) and
+                            (witness == {"kind": "entry"} or
+                             (set(witness) == {"kind", "name"} and witness["kind"] == "function" and
+                              isinstance(witness["name"], str) and
+                              re.fullmatch(r"[A-Za-z_$][A-Za-z0-9_$]*", witness["name"]))),
+                            "CURRENT_EXPORT_WITNESS_INVALID " + str(p))
+                    current_ids.add(ident)
                 scoped_candidates.append(p)
             else:
                 pending.append(p)

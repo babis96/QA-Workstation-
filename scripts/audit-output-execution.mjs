@@ -9,15 +9,22 @@ import {fileURLToPath} from 'node:url';
 import coverage from '../lib/output-execution-coverage.cjs';
 
 const root=fs.realpathSync(fileURLToPath(new URL('../',import.meta.url)));
-if(process.argv.length!==3||process.argv[2]!=='--run')throw Error('Usage: audit-output-execution.mjs --run');
+const mode=process.argv[2];
+if(process.argv.length!==3||!['--run','--run-current'].includes(mode))
+ throw Error('Usage: audit-output-execution.mjs --run|--run-current');
 execFileSync('python3',['scripts/audit_legacy_output_review.py'],{cwd:root,stdio:'inherit'});
 const review=JSON.parse(fs.readFileSync(path.join(root,'config/legacy-output-review.json'),'utf8'));
 const revalidation=JSON.parse(fs.readFileSync(path.join(root,'config/first-client-output-revalidation.json'),'utf8'));
+const currentReview=JSON.parse(fs.readFileSync(path.join(root,'config/first-client-export-reviews.json'),'utf8'));
 const legacyRows=[...review.routes,...review.additional];
 const overrides=new Map(revalidation.overrides.map(r=>[r.id,r.current_sha256]));
-const rows=[...legacyRows,...revalidation.new_routes],groups=coverage.groupOutputTests(rows);
+const proposed=currentReview.paths.filter(r=>r.status==='scoped-review'&&r.executionWitness)
+ .map(r=>({id:r.reviewId,path:r.path,sha256:r.sha256,test:r.test,witness:r.executionWitness}));
+const rows=mode==='--run-current'?proposed:[...legacyRows,...revalidation.new_routes,...proposed];
+const groups=coverage.groupOutputTests(rows);
 const legacyWitnesses=JSON.parse(fs.readFileSync(path.join(root,'config/legacy-output-witnesses.json'),'utf8'));
-const witnesses={...legacyWitnesses,...Object.fromEntries(revalidation.new_routes.map(r=>[r.id,r.witness]))};
+const allWitnesses={...legacyWitnesses,...Object.fromEntries([...revalidation.new_routes,...proposed].map(r=>[r.id,r.witness]))};
+const witnesses=Object.fromEntries(rows.map(r=>[r.id,allWitnesses[r.id]]));
 const preload=path.join(root,'tests/helpers/output-entry-witness.cjs');
 const sha=b=>createHash('sha256').update(b).digest('hex');
 function checkSources(){
@@ -100,6 +107,9 @@ try{
  checkSources();
  const order=new Map(rows.map((r,i)=>[r.id,i]));results.sort((a,b)=>order.get(a.id)-order.get(b.id));
  coverage.requireBehaviorWitnesses(results,rows,witnesses);
+ if(mode==='--run-current'){
+  console.log('CURRENT_OUTPUT_WITNESSES '+JSON.stringify({scope:'scoped execution only',rows:results}));
+ }else{
  const counts={'entry-executed':0,'function-called':0,unobserved:0};
  for(const r of results)counts[r.status]++;
  const legacyIds=new Set(legacyRows.map(r=>r.id));
@@ -115,6 +125,7 @@ try{
  console.log('OUTPUT_EXECUTION_SHA256 '+sha(JSON.stringify(report)));
  const current=results.filter(r=>!legacyIds.has(r.id));
  console.log('FIRST_CLIENT_OUTPUT_WITNESSES '+JSON.stringify({scope:'observed execution only',rows:current}));
+ }
 
 }catch(error){
  const code=/^[A-Z_]+/.test(error.message||'')?error.message.match(/^[A-Z_]+/)[0]:'OUTPUT_AUDIT_FAILED';

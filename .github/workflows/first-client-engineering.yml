@@ -98,6 +98,7 @@ jobs:
           python3 -m unittest discover -s tests/python -p test_ecja_reuse.py -v
           python3 scripts/independent_product_audit.py --check-export-inventory > /dev/null
           python3 -m unittest discover -s tests/python -p test_export_inventory_audit.py
+          node scripts/audit-output-execution.mjs --run-current
           python3 scripts/qa-verification-handoff.py --check
           python3 -m unittest discover -s tests/python -p test_first_client_external_evidence.py -v
           python3 -m unittest discover -s tests/python -p test_first_client_readiness.py -v

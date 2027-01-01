@@ -128,6 +128,40 @@ class ExportInventoryAuditTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "CURRENT_EXPORT_TEST_CHANGED"):
             audit_export_inventory(self.root)
 
+    def test_scoped_execution_and_legacy_bindings_are_checked(self):
+        config = self.root / "config"
+        self.writer.write_text("fs.writeFileSync('out', tenantId);\n", encoding="utf-8")
+        changed = dict(self.row, sha256=sha(self.writer.read_bytes()),
+                       signals={"scope": True, "privacy": False, "approval": False},
+                       findings=["PRIVACY_REVIEW_REQUIRED", "APPROVAL_BINDING_UNCONFIRMED"])
+        (config / "first-client-export-inventory.json").write_text(json.dumps([changed]), encoding="utf-8")
+        (config / "first-client-output-revalidation.json").write_text(
+            json.dumps({"overrides": [], "new_routes": []}), encoding="utf-8")
+        test = self.root / "tests/fixture.test.mjs"
+        test.parent.mkdir()
+        test.write_text("test('scoped observation', () => {});", encoding="utf-8")
+        item = {"path": changed["path"], "sha256": changed["sha256"],
+                "status": "scoped-review", "reason": "Limited synthetic witness.",
+                "test": {"path": "tests/fixture.test.mjs", "name": "scoped observation",
+                         "sha256": sha(test.read_bytes())},
+                "reviewId": "CURRENT-OUT-001", "executionWitness": {"kind": "function", "name": "observe"}}
+        overlay = config / "first-client-export-reviews.json"
+
+        def save():
+            overlay.write_text(json.dumps({"version": 1, "paths": [item]}), encoding="utf-8")
+
+        save()
+        self.assertEqual(audit_export_inventory(self.root)["pendingPathReviews"], [])
+        item["executionWitness"]["name"] = "invalid-name"
+        save()
+        with self.assertRaisesRegex(ValueError, "CURRENT_EXPORT_WITNESS_INVALID"):
+            audit_export_inventory(self.root)
+        del item["executionWitness"]
+        item["legacyId"] = "OUT-999"
+        save()
+        with self.assertRaisesRegex(ValueError, "CURRENT_EXPORT_LEGACY_BINDING"):
+            audit_export_inventory(self.root)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -4,8 +4,15 @@
     {
       "path": "dashboard.mjs",
       "sha256": "7fad6699fb293555e93e71f6ee4bad6e929dc601b786408d781e2e1032b2db4a",
-      "status": "review-required",
-      "reason": "New or changed output path. Independently review scope, privacy, approval and failure behavior before production use."
+      "status": "scoped-review",
+      "reason": "Synthetic dashboard scope and rendering identity. Other report inputs and egress remain unreviewed. Independent QA-0505 review remains required.",
+      "test": {
+        "path": "tests/dashboard-fixture-identities.test.mjs",
+        "sha256": "b9a05ab2de70f76458198197b85657933fc07815dde8cb53b7f7036d7b4203f2",
+        "name": "fixture scopes authorize rendering without changing finding identities",
+        "witness": "dashboard.mjs"
+      },
+      "legacyId": "OUT-001"
     },
     {
       "path": "lib/aster-private-output.mjs",
@@ -21,20 +28,50 @@
     {
       "path": "lib/ecja-local-boundary-worker.mjs",
       "sha256": "87b5f3af4cfcfa0ef95e19b79c7f510e1223d40f2652a04e978c7d0c5f634cdb",
-      "status": "review-required",
-      "reason": "New or changed output path. Independently review scope, privacy, approval and failure behavior before production use."
+      "status": "scoped-review",
+      "reason": "Owned loopback cases exercise canary scrubbing and reject unknown IDs. This scoped witness does not authorize production output or replace independent QA-0505 review.",
+      "test": {
+        "path": "tests/first-client-output-witnesses.test.mjs",
+        "name": "owned boundary worker scrubs canaries and rejects invalid case selection",
+        "sha256": "0118fb95c908738487df748e5343a75fccbf25796de85be1175e594a07e165f5"
+      },
+      "reviewId": "CURRENT-OUT-001",
+      "executionWitness": {
+        "kind": "function",
+        "name": "executeBoundaryCases"
+      }
     },
     {
       "path": "lib/ecja-local-visual-runner.mjs",
       "sha256": "945b7739d61f4287d199757faf18e86007d2dad6e84f8ec63c6fa9b62bac4ae9",
-      "status": "review-required",
-      "reason": "New or changed output path. Independently review scope, privacy, approval and failure behavior before production use."
+      "status": "scoped-review",
+      "reason": "Synthetic baseline decisions are bound to an exact signed reference. This scoped witness does not authorize production output or replace independent QA-0505 review.",
+      "test": {
+        "path": "tests/ecja-local-visual.test.mjs",
+        "name": "visual comparison requires an independently signed exact baseline",
+        "sha256": "91bc2afa1a7ed3ca6c08bc1af78f7422bb00a0c7f62bce80988afbf945198d4b"
+      },
+      "reviewId": "CURRENT-OUT-002",
+      "executionWitness": {
+        "kind": "function",
+        "name": "runLocalVisualCoverage"
+      }
     },
     {
       "path": "lib/first-client-rehearsal.mjs",
       "sha256": "4bb544e8a96facf3a6f23ba227fe0710653123de3dc292b5ea551ad221f60e9f",
-      "status": "review-required",
-      "reason": "Private local rehearsal checkpoints and TAP; verify private directory, source binding and retention independently."
+      "status": "scoped-review",
+      "reason": "Checkpoint changes and source mismatches are rejected. This scoped witness does not authorize production output or replace independent QA-0505 review.",
+      "test": {
+        "path": "tests/first-client-rehearsal.test.mjs",
+        "name": "local rehearsal checkpoints reject modification, wrong source and reordered stages",
+        "sha256": "3d20ad896b23e6dfbc2822e788e6461633a3c575f69c36ac2cc99e0748b376b2"
+      },
+      "reviewId": "CURRENT-OUT-003",
+      "executionWitness": {
+        "kind": "function",
+        "name": "verifyRehearsalCheckpoint"
+      }
     },
     {
       "path": "lib/onboarding-jobs.mjs",
@@ -61,20 +98,47 @@
     {
       "path": "lib/phase-eh-visual.mjs",
       "sha256": "f7867f389d2a579a9da0b6a983e5579b4917d33d3dc5ae405065299c6052a8e9",
-      "status": "review-required",
-      "reason": "New or changed output path. Independently review scope, privacy, approval and failure behavior before production use."
+      "status": "scoped-review",
+      "reason": "Visual output destination refusal. Embedded image content requires separate trusted provenance. Independent QA-0505 review remains required.",
+      "test": {
+        "path": "tests/pdf-visual-boundary.test.mjs",
+        "sha256": "9cb5ec3b454ce46bd3761fe7b8d00bbe9e3a7c5f0c8b29ad1846630ca0218b2c",
+        "name": "visual output cannot target a shared directory or replace existing files",
+        "witness": "phase-eh-visual.mjs"
+      },
+      "legacyId": "OUT-011"
     },
     {
       "path": "lib/product-gate-diagnostics.mjs",
       "sha256": "557923d4c658255b4073bcf7d2c8b89ac091bf9722ed894195c52f3c54b930a1",
-      "status": "review-required",
-      "reason": "New or changed output path. Independently review scope, privacy, approval and failure behavior before production use."
+      "status": "scoped-review",
+      "reason": "Gate diagnostics omit private assertion values. This scoped witness does not authorize production output or replace independent QA-0505 review.",
+      "test": {
+        "path": "tests/product-gate-safe-diagnostics.test.mjs",
+        "name": "gate diagnostics expose only pinned names and fixed categories",
+        "sha256": "0ad36f8c3f1693cc299e5bf89f8180c74b9da1c637f3aa769d4c9cd9ddfb464d"
+      },
+      "reviewId": "CURRENT-OUT-004",
+      "executionWitness": {
+        "kind": "function",
+        "name": "safeGateFailure"
+      }
     },
     {
       "path": "lib/qbe-authorized-staging.cjs",
       "sha256": "4e8c8b1ecbf758d07c56969c4e38674ba150b0a2890808df6e140ccb3dc91c5a",
-      "status": "review-required",
-      "reason": "Private staging grant records; independent review of authority and filesystem boundaries remains required."
+      "status": "scoped-review",
+      "reason": "Synthetic signed grants reject altered scope and expired authority. This scoped witness does not authorize production output or replace independent QA-0505 review.",
+      "test": {
+        "path": "tests/qbe-authorized-staging.test.cjs",
+        "name": "signed staging grant is scope-bound and expires",
+        "sha256": "1ba1d34f05de29e0126754f791c1c7bb418c4f0ade5c2285e85251363c170d46"
+      },
+      "reviewId": "CURRENT-OUT-005",
+      "executionWitness": {
+        "kind": "function",
+        "name": "authorize"
+      }
     },
     {
       "path": "scripts/aster-arena-reporter.mjs",
@@ -145,38 +209,80 @@
     {
       "path": "scripts/check-checkout.mjs",
       "sha256": "509cdfe0baaf027e69b9936398993b5b4d4ff7a040e76bd4bc40468f127b108b",
-      "status": "review-required",
-      "reason": "New or changed output path. Independently review scope, privacy, approval and failure behavior before production use."
+      "status": "scoped-review",
+      "reason": "Synthetic checkout and PDF isolation. Real client checkout and delivery remain unverified. Independent QA-0505 review remains required.",
+      "test": {
+        "path": "tests/legacy-browser-fixture-commands.test.mjs",
+        "sha256": "3f6df6e2e7f1fc33c449e5ee146a702897bbdf728e51ad7f18719652f28a37df",
+        "name": "checkout fixture checks isolated reports",
+        "witness": "check-checkout.mjs"
+      },
+      "legacyId": "OUT-016"
     },
     {
       "path": "scripts/check-delivery.mjs",
       "sha256": "1d13f6203cb103dead12e5f1ca1400e3c359ff21c2c4f36266713271d0cd6d52",
-      "status": "review-required",
-      "reason": "New or changed output path. Independently review scope, privacy, approval and failure behavior before production use."
+      "status": "scoped-review",
+      "reason": "Synthetic PDF interruption and recovery checks. Production delivery requires separate approval. Independent QA-0505 review remains required.",
+      "test": {
+        "path": "tests/legacy-browser-fixture-commands.test.mjs",
+        "sha256": "3f6df6e2e7f1fc33c449e5ee146a702897bbdf728e51ad7f18719652f28a37df",
+        "name": "delivery fixture checks recovery and private PDF output",
+        "witness": "check-delivery.mjs"
+      },
+      "legacyId": "OUT-017"
     },
     {
       "path": "scripts/check-engagement.mjs",
       "sha256": "8e7ba7488559697a998786b11b24e815bef50c187e4982fcc4061ad1d746ba8d",
-      "status": "review-required",
-      "reason": "Synthetic preflight origin binding changed; private output and scope remain subject to independent review."
+      "status": "scoped-review",
+      "reason": "Synthetic engagement and preflight scope validation. Other operator inputs remain unreviewed. Independent QA-0505 review remains required.",
+      "test": {
+        "path": "tests/legacy-fixture-commands.test.mjs",
+        "sha256": "8cec086c2b09073ea76e2782e53cc59857731e77e98e1ab0da807dc6dabd90f3",
+        "name": "engagement checks reject unsafe scope",
+        "witness": "check-engagement.mjs"
+      },
+      "legacyId": "OUT-018"
     },
     {
       "path": "scripts/check-extra.mjs",
       "sha256": "3798e3e966adc246f3d3822c8e76a60c2011b861b02ad660c2d4ae60ab099088",
-      "status": "review-required",
-      "reason": "New or changed output path. Independently review scope, privacy, approval and failure behavior before production use."
+      "status": "scoped-review",
+      "reason": "Synthetic clean and faulty site checks. Other site configurations remain unverified. Independent QA-0505 review remains required.",
+      "test": {
+        "path": "tests/legacy-browser-fixture-commands.test.mjs",
+        "sha256": "3f6df6e2e7f1fc33c449e5ee146a702897bbdf728e51ad7f18719652f28a37df",
+        "name": "extra fixture checks detect defects without false findings",
+        "witness": "check-extra.mjs"
+      },
+      "legacyId": "OUT-019"
     },
     {
       "path": "scripts/check-journey-a11y.mjs",
       "sha256": "015f0357f8ab6569085d86ef724c1a043569dd8058db0f3b8781ecae46e9072d",
-      "status": "review-required",
-      "reason": "New or changed output path. Independently review scope, privacy, approval and failure behavior before production use."
+      "status": "scoped-review",
+      "reason": "Synthetic journey accessibility and performance checks. Actual client measurements remain unverified. Independent QA-0505 review remains required.",
+      "test": {
+        "path": "tests/legacy-browser-fixture-commands.test.mjs",
+        "sha256": "3f6df6e2e7f1fc33c449e5ee146a702897bbdf728e51ad7f18719652f28a37df",
+        "name": "journey fixture checks accessibility and performance",
+        "witness": "check-journey-a11y.mjs"
+      },
+      "legacyId": "OUT-022"
     },
     {
       "path": "scripts/check-launch-onboarding.mjs",
       "sha256": "8f4b830da8be8bc4deb32c39cef27648761a32d8cbdca6c0bf5e442b310cf55f",
-      "status": "review-required",
-      "reason": "Synthetic preflight origin binding changed; private output and scope remain subject to independent review."
+      "status": "scoped-review",
+      "reason": "Synthetic onboarding consent and scope checks. External onboarding remains unverified. Independent QA-0505 review remains required.",
+      "test": {
+        "path": "tests/legacy-fixture-commands.test.mjs",
+        "sha256": "8cec086c2b09073ea76e2782e53cc59857731e77e98e1ab0da807dc6dabd90f3",
+        "name": "launch onboarding rejects incomplete consent",
+        "witness": "check-launch-onboarding.mjs"
+      },
+      "legacyId": "OUT-023"
     },
     {
       "path": "scripts/check-ops.mjs",
@@ -192,8 +298,15 @@
     {
       "path": "scripts/check-pages-fixture.mjs",
       "sha256": "32881c62035bfd214453369b52d194b806680116438c5d44e7eefcf484dde30a",
-      "status": "review-required",
-      "reason": "New or changed output path. Independently review scope, privacy, approval and failure behavior before production use."
+      "status": "scoped-review",
+      "reason": "Synthetic page checks and report export. Other report inputs remain unreviewed. Independent QA-0505 review remains required.",
+      "test": {
+        "path": "tests/legacy-browser-fixture-commands.test.mjs",
+        "sha256": "3f6df6e2e7f1fc33c449e5ee146a702897bbdf728e51ad7f18719652f28a37df",
+        "name": "pages fixture checks clean and faulty reports",
+        "witness": "check-pages-fixture.mjs"
+      },
+      "legacyId": "OUT-026"
     },
     {
       "path": "scripts/check-premium-pdf.mjs",
@@ -209,14 +322,30 @@
     {
       "path": "scripts/check-pricing.mjs",
       "sha256": "0d03f8470762ef4815baa7a296194f1db2003d0e0f23c9947c1185761e7d654b",
-      "status": "review-required",
-      "reason": "New or changed output path. Independently review scope, privacy, approval and failure behavior before production use."
+      "status": "scoped-review",
+      "reason": "Synthetic pricing and PDF reconciliation. Actual merchant pricing rules remain unverified. Independent QA-0505 review remains required.",
+      "test": {
+        "path": "tests/legacy-browser-fixture-commands.test.mjs",
+        "sha256": "3f6df6e2e7f1fc33c449e5ee146a702897bbdf728e51ad7f18719652f28a37df",
+        "name": "pricing fixture checks exact financial rows",
+        "witness": "check-pricing.mjs"
+      },
+      "legacyId": "OUT-029"
     },
     {
       "path": "scripts/check-runtime-offline-reinstall.mjs",
       "sha256": "8aa788ed35db4f1d18ee0f011153e580967ecb7740958d9b66de724f648a3fc5",
-      "status": "review-required",
-      "reason": "Offline reinstall copies package manifests into a temporary directory; review cleanup."
+      "status": "scoped-review",
+      "reason": "Isolated temporary installs are cleaned up and divergent trees are rejected using a synthetic npm stub. This scoped witness does not authorize production output or replace independent QA-0505 review.",
+      "test": {
+        "path": "tests/first-client-output-witnesses.test.mjs",
+        "name": "offline reinstall checks isolated cleanup and rejects divergent trees",
+        "sha256": "0118fb95c908738487df748e5343a75fccbf25796de85be1175e594a07e165f5"
+      },
+      "reviewId": "CURRENT-OUT-006",
+      "executionWitness": {
+        "kind": "entry"
+      }
     },
     {
       "path": "scripts/client-report.mjs",
@@ -254,20 +383,47 @@
     {
       "path": "scripts/qa-runtime-cache.mjs",
       "sha256": "ade92190b54590433d68b794416f154a8e97f97458b0c70ff998b7a3757566f4",
-      "status": "review-required",
-      "reason": "Offline runtime cache writes and renames a local cache; review target path and integrity."
+      "status": "scoped-review",
+      "reason": "A failed runtime claimant preserves an existing private lock. This scoped witness does not authorize production output or replace independent QA-0505 review.",
+      "test": {
+        "path": "tests/qa-runtime-cache.test.mjs",
+        "name": "existing installation lock is never removed by a failed claimant",
+        "sha256": "3b9768fb824a2a76a638d2cceebc6e599562e1e19fea6f11ad7dce2db9450480"
+      },
+      "reviewId": "CURRENT-OUT-007",
+      "executionWitness": {
+        "kind": "entry"
+      }
     },
     {
       "path": "scripts/qbe-authorized-staging.mjs",
       "sha256": "fffba3642d29665e07b1a16b4394ced810a67d814e593319e96bc6342e1b565f",
-      "status": "review-required",
-      "reason": "Staging command writes private observations; review scope and destination controls."
+      "status": "scoped-review",
+      "reason": "The staging command refuses missing input without creating output. This scoped witness does not authorize production output or replace independent QA-0505 review.",
+      "test": {
+        "path": "tests/first-client-output-witnesses.test.mjs",
+        "name": "staging commands refuse missing authority without creating output",
+        "sha256": "0118fb95c908738487df748e5343a75fccbf25796de85be1175e594a07e165f5"
+      },
+      "reviewId": "CURRENT-OUT-008",
+      "executionWitness": {
+        "kind": "entry"
+      }
     },
     {
       "path": "scripts/qbe-staging-grant.mjs",
       "sha256": "712df54f3f9a08ece6db798c90d560e28240418dce59219a4376a3b421370133",
-      "status": "review-required",
-      "reason": "Grant command writes private bundles; review identity, replay and destination controls."
+      "status": "scoped-review",
+      "reason": "The grant command refuses noninteractive approval without creating output. This scoped witness does not authorize production output or replace independent QA-0505 review.",
+      "test": {
+        "path": "tests/first-client-output-witnesses.test.mjs",
+        "name": "staging commands refuse missing authority without creating output",
+        "sha256": "0118fb95c908738487df748e5343a75fccbf25796de85be1175e594a07e165f5"
+      },
+      "reviewId": "CURRENT-OUT-009",
+      "executionWitness": {
+        "kind": "entry"
+      }
     },
     {
       "path": "scripts/render-premium-design-proof.mjs",
@@ -283,8 +439,15 @@
     {
       "path": "scripts/test-premium-v4.mjs",
       "sha256": "04f262fa740b412bc7157258fc977cb160020be1553f852b70535ecb03cfb0a7",
-      "status": "review-required",
-      "reason": "New or changed output path. Independently review scope, privacy, approval and failure behavior before production use."
+      "status": "scoped-review",
+      "reason": "Synthetic premium report content and privacy checks. Visual PDF certification requires separate browser gates. Independent QA-0505 review remains required.",
+      "test": {
+        "path": "tests/legacy-browser-fixture-commands.test.mjs",
+        "sha256": "3f6df6e2e7f1fc33c449e5ee146a702897bbdf728e51ad7f18719652f28a37df",
+        "name": "premium fixture checks complete and escaped evidence",
+        "witness": "test-premium-v4.mjs"
+      },
+      "legacyId": "OUT-056"
     }
   ]
 }
