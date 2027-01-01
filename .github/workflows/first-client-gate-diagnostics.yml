@@ -71,22 +71,9 @@ jobs:
           done
           [[ "$passed" == 1 ]] || { echo 'TLS_OBSERVATION_INCOMPLETE'; exit 1; }
           node -e "const r=require(process.env.RUNNER_TEMP+'/qa-transport-observations.json'); if(!r.complete || r.independentlyCertified || r.releaseAuthorized || r.rows.length!==2) process.exit(1); console.log('LOCAL_TRANSPORT_CASES '+r.rows.length)"
-      - name: Diagnose the original mandatory product gate
+      - name: Classify repeated PDF failures
         shell: bash
         run: |
           set -euo pipefail
-          node scripts/product-gate-inputs.mjs > "$RUNNER_TEMP/qa-product-inputs.json"
-          manifest=$(node -p "require(process.env.RUNNER_TEMP+'/qa-product-inputs.json').manifestSha")
-          source=$(node -p "require(process.env.RUNNER_TEMP+'/qa-product-inputs.json').sourceSha")
           export NODE_OPTIONS="--require=$GITHUB_WORKSPACE/scripts/qa-pdf-context-diagnostic.cjs"
-          log="$RUNNER_TEMP/qa-diagnostic-gates.log"
-          out="$RUNNER_TEMP/qa-diagnostic-gates"
-          trap 'rm -rf -- "$out"; rm -f -- "$log"' EXIT
-          set +e
-          node scripts/verify-product-gates.mjs "$manifest" "$source" "$out" > "$log" 2>&1
-          status=$?
-          set -e
-          echo "ORIGINAL_GATE_DIAGNOSTIC exit=$status"
-          grep -h '^# PDF_DIAG ' "$out"/*.tap "$out"/*.stderr 2>/dev/null || true
-          grep -E '^GATE_FAILURE (tests|scripts)/[A-Za-z0-9._/-]+ (RUN|OUTPUT|SUITE|TAP) [A-Z_]{1,100}$|^GATE_FAILURE_DETAIL ' "$log" || true
-          exit "$status"
+          node scripts/qa-gate-pair-diagnostic.mjs
