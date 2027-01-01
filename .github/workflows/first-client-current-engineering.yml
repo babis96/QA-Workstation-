@@ -79,5 +79,22 @@ jobs:
             printf 'QA_CURRENT_ENGINEERING_REPORT_BASE64 '
             base64 -w0 "$RUNNER_TEMP/qa-current-engineering.json"
             printf '\n'
+            set +e
+            python3 scripts/first-client-readiness.py --engineering-report "$RUNNER_TEMP/qa-current-engineering.json" --engineering-only > "$RUNNER_TEMP/qa-current-readiness.json"
+            readiness_status=$?
+            set -e
+            python3 - "$RUNNER_TEMP/qa-current-readiness.json" <<'PY'
+          import json, sys
+          result = json.load(open(sys.argv[1], encoding='utf-8'))
+          engineering = result.get('engineering', {})
+          print('QA_CURRENT_READINESS ' + json.dumps({
+              'gates': result.get('gates'),
+              'engineeringStatus': engineering.get('status'),
+              'reasons': engineering.get('reasons', []),
+              'invalidCandidates': engineering.get('invalidCandidates', []),
+              'failure': result.get('reason')
+          }, sort_keys=True))
+          PY
+            if [[ "$readiness_status" != 0 ]]; then status="$readiness_status"; fi
           fi
           exit "$status"
