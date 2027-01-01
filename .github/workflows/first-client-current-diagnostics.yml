@@ -44,6 +44,8 @@ jobs:
           PYTHONDONTWRITEBYTECODE: '1'
         run: |
           set -uo pipefail
+          set +e
+          chown "$(id -u):$(id -g)" /github/home
           export QA_CI_ROOT="$(mktemp -d "$RUNNER_TEMP/qa-diag.XXXXXX")"
           export XDG_RUNTIME_DIR="$QA_CI_ROOT/runtime"
           export XDG_CACHE_HOME="$QA_CI_ROOT/cache"
