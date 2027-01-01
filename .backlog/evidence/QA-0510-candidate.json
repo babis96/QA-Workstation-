@@ -2,7 +2,7 @@
   "schema_version": 1,
   "package_id": "QA-0510",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "57d0de66a4f3af1e9d1371ca668b35001bb33345",
+  "source_commit": "51fd995cf60d4e449b62f2b3c417ce6a0e4c413b",
   "engineering_complete": false,
   "artifacts": [
     {
@@ -139,7 +139,7 @@
     },
     {
       "path": "tests/python/test_ci_setup.py",
-      "sha256": "e9886eeafa77e0a408933608fcfc4d72cd7e21433ede809cf2bd6ac74395bfab"
+      "sha256": "179b480a77821f66e415b5cbdf28cfc94df13829a5fd8529ff3537a8db96b91f"
     },
     {
       "path": "tests/python/test_scoped_ci_proofs.py",
@@ -838,5 +838,10 @@
       "exit_code": 2,
       "reason": "Partial browser matrix and unapproved visual baseline; 94 Chromium observations and 26 local-only cases."
     }
-  ]
+  ],
+  "source_reconciliation": {
+    "previous_artifact_source_commit": "57d0de66a4f3af1e9d1371ca668b35001bb33345",
+    "artifact_source_commit": "51fd995cf60d4e449b62f2b3c417ce6a0e4c413b",
+    "reason": "Rebind the changed handoff or CI setup test. Existing run records retain their historical scope; current CI is tracked separately."
+  }
 }

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "package_id": "QA-0519",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "7af0c087f48a2e2bfa968256df2181781ec49adb",
+  "source_commit": "51fd995cf60d4e449b62f2b3c417ce6a0e4c413b",
   "engineering_complete": false,
   "artifacts": [
     {
@@ -31,7 +31,7 @@
     },
     {
       "path": "lib/first_client_engineering.py",
-      "sha256": "b4220a781f3a3422a43fea3089bd4d7121ae8e3db0448f281bf244846e4942a0"
+      "sha256": "42b88fe7363db7248dfca5d7794ac88ae368542b4cb1487015026d0975d69212"
     },
     {
       "path": "lib/first_client_external_evidence.py",
@@ -297,7 +297,8 @@
   "rollback": "Revert scoped changes on the implementation branch while retaining the audit trail.",
   "source_reconciliation": {
     "previous_artifact_source_commit": "dfa23a54e41b59737abd48f5fd86a5979aea9bd3",
-    "artifact_source_commit": "7af0c087f48a2e2bfa968256df2181781ec49adb",
-    "reason": "Rebind only changed artifacts after the PDF parser and runtime changes. Existing historical run records retain their original scope; fresh scoped CI is tracked separately."
+    "artifact_source_commit": "51fd995cf60d4e449b62f2b3c417ce6a0e4c413b",
+    "reason": "Rebind changed runtime and readiness artifacts after adding the source-bound Windows observation. Existing run records retain their historical scope; current CI is tracked separately.",
+    "intermediate_artifact_source_commit": "7af0c087f48a2e2bfa968256df2181781ec49adb"
   }
 }

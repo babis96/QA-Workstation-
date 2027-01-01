@@ -7,7 +7,7 @@
   "title": "Independent verification and minimal operator handoff",
   "outcome": "Independent verification and minimal operator handoff with scoped evidence and preserved original requirements.",
   "status": "awaiting_verification",
-  "revision": 27,
+  "revision": 31,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -65,7 +65,7 @@
   ],
   "limits": {
     "minutes": 120,
-    "attempts": 8,
+    "attempts": 9,
     "max_spend_minor": 0,
     "currency": "EUR"
   },
@@ -101,7 +101,7 @@
       }
     }
   ],
-  "worker": "audit-worker",
+  "worker": "codex",
   "lease": null,
   "result": null,
   "events": [
@@ -264,6 +264,30 @@
     {
       "at": 1798817794,
       "actor": "audit-worker",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798847598,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Refresh the verification handoff after runtime source changes."
+    },
+    {
+      "at": 1798847598,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Allow one targeted refresh of the verification handoff. | before=895f7b9360d19acc0ab32db98ff0a0c3dcccf2c86329f77bfd23ef5e8f9fddbf after=95a9f0e1f8a2d87df3c072fb634ac477d7b39e4ee92c047d96a88114a8a59192"
+    },
+    {
+      "at": 1798847598,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798847599,
+      "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"
     }

@@ -7,7 +7,7 @@
   "title": "Checkout execution and coverage engine",
   "outcome": "Checkout execution and coverage engine with scoped evidence and preserved original requirements.",
   "status": "awaiting_verification",
-  "revision": 3,
+  "revision": 6,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -123,6 +123,24 @@
     },
     {
       "at": 1798708073,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798847599,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Refresh the CI setup test source after PDF parser installation was added."
+    },
+    {
+      "at": 1798847599,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798847599,
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"
