@@ -2,9 +2,17 @@
   "schema_version": 1,
   "package_id": "QA-0517",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "baeb0cadc4f8082e9d7d8b6325d7bcb54479218a",
+  "source_commit": "0fcad0b3f970af3b77b695122ff8e04268c25387",
   "engineering_complete": false,
   "artifacts": [
+    {
+      "path": ".backlog/evidence/observations/QA-0518-synthetic-orders.json",
+      "sha256": "6dd69cca670a8261041bbaccc20768b16c86f0d782f1e47e417821b1adaf5c7d"
+    },
+    {
+      "path": "fixtures/product-order-scenarios.mjs",
+      "sha256": "a75f786fc7c0fb77666a69d0407b0f0b83bd07e6670a5d51bb2526441f66a09d"
+    },
     {
       "path": "lib/first-client-unit-economics.cjs",
       "sha256": "0e6872e6b4dfccad7445303dfe301b952aeb47badd7c20feafd42835261fb5ae"
@@ -18,6 +26,10 @@
       "sha256": "073f692425c25afbb750c56a4f3fd9b117a466579ace0ba75ce5ce3344980e6a"
     },
     {
+      "path": "scripts/verify-order-receipt-records.py",
+      "sha256": "3b02acd0e626ecaeb657a60562bca98e8cac93c8f3acfb99ed4fccf199ab9e9a"
+    },
+    {
       "path": "tests/dashboard-command-privacy.test.mjs",
       "sha256": "f2465d2b992e327d354ccdda47d015161165ed6a24aa4866bf4351bdadaea60a"
     },
@@ -28,6 +40,14 @@
     {
       "path": "tests/dashboard-private-routes.test.mjs",
       "sha256": "a052fe0af3083e5a1222cb5122fcabc3699685102d3b2821d2dd64236719b5f5"
+    },
+    {
+      "path": "tests/helpers/order-receipt-check.mjs",
+      "sha256": "6a351a38b02847a1f616d436f7b9a4ad920dd7ba3c3cb02bcfb85fd678be1964"
+    },
+    {
+      "path": "tests/phase-eh-browser.test.mjs",
+      "sha256": "888701da18c5a3ca4cb32d93b80c9018de974782b33815c997193f5b0209119a"
     },
     {
       "path": "tests/product-dashboard-gates.test.mjs",
@@ -79,6 +99,29 @@
       "log_path": ".backlog/evidence/logs/QA-0517-r1.log",
       "log_sha256": "23c94c415166e5b3e8f325a15f8822c1d35a5d30ad36ca6330f963d07310a433",
       "environment": "Clean detached checkout; diagnostic Chromium 158 where used. No independent certification."
+    },
+    {
+      "command": "PLAYWRIGHT_BROWSERS_PATH=/tmp/qa-diagnostic-playwright PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1 QA_EH_CHROMIUM=/tmp/qa-diagnostic-playwright/chromium-1260/chrome-linux64/chrome node --test --test-reporter=spec --test-concurrency=1 tests/phase-eh-browser.test.mjs",
+      "exit_code": 0,
+      "executed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "E-07 actual EL and EN PDFs pass physical page, font and raster checks",
+        "F-08 ten controlled storefronts are discovered without per-shop code changes",
+        "H-03 Chromium Firefox and WebKit execute scoped UI and API checks",
+        "H-04 dashboard reports measured progress and browser attribution",
+        "H-05 bilingual PDF and screenshot package is staged privately",
+        "H-06 publication requires approval bound to the exact package",
+        "H-07 private delivery publishes atomically and completes 20 synthetic orders",
+        "H-08 one scoped retest checks fixes after approved delivery"
+      ],
+      "log_path": ".backlog/evidence/logs/first-client-bb02eeb-0518-three-browser.log",
+      "log_sha256": "730c480e05d57d12825c250ffef77069b074c4e1f233aa0d196d6b6523afca97",
+      "source_commit": "bb02eeb523978ebb3440cf0b9f4f07eef3306bd4",
+      "stdout_sha256": "6509fb8013bf23aa7cae9f3801fdf6ff5d763392405f3b0bb7f59b31d6b164bb",
+      "environment": "Local Linux, headless WebKit with Playwright host validation disabled; diagnostic Chromium 158, Firefox and WebKit. Synthetic fixtures only.",
+      "evidence_scope": "All eight local browser workflow tests passed, including 20 synthetic orders across three engines. No live customer or independent human approval."
     }
   ],
   "coverage": [
@@ -133,9 +176,14 @@
       "acceptance": [
         "AC1"
       ],
-      "disposition": "UNVERIFIED",
-      "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. The complete clean-build mandatory gates and 20-order dress rehearsal require independent verification. Operator time is measured only when a real operator records it."
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/phase-eh-browser.test.mjs",
+          "namedCheck": "H-07 private delivery publishes atomically and completes 20 synthetic orders"
+        }
+      ],
+      "remaining": "Twenty distinct synthetic orders were checked across three browsers with per-order receipts. Independent review and real operator timing remain required."
     },
     {
       "id": "QA-0364",
@@ -258,5 +306,24 @@
     "Independent native verification of all original acceptance criteria."
   ],
   "risk": "high",
-  "rollback": "Revert scoped changes on the implementation branch while retaining the audit trail."
+  "rollback": "Revert scoped changes on the implementation branch while retaining the audit trail.",
+  "observations": [
+    {
+      "path": ".backlog/evidence/observations/QA-0518-blind.json",
+      "sha256": "4b6c070505dd7ee733e8fc050f2c65831a247a607bd80b3839647cbe4fa3889b",
+      "source_commit": "baeb0cadc4f8082e9d7d8b6325d7bcb54479218a",
+      "command": "PLAYWRIGHT_BROWSERS_PATH=/tmp/qa-diagnostic-playwright node scripts/ecja-blind-benchmark.mjs",
+      "exit_code": 0,
+      "stdout_sha256": "0872f647ba9e32d7f669ca9201ffee64f19f4c2428200f743a2e59a6aeb59874"
+    },
+    {
+      "path": ".backlog/evidence/observations/QA-0518-synthetic-orders.json",
+      "sha256": "6dd69cca670a8261041bbaccc20768b16c86f0d782f1e47e417821b1adaf5c7d",
+      "source_commit": "bb02eeb523978ebb3440cf0b9f4f07eef3306bd4",
+      "command": "PLAYWRIGHT_BROWSERS_PATH=/tmp/qa-diagnostic-playwright PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1 QA_EH_CHROMIUM=/tmp/qa-diagnostic-playwright/chromium-1260/chrome-linux64/chrome node --test --test-reporter=spec --test-concurrency=1 tests/phase-eh-browser.test.mjs",
+      "exit_code": 0,
+      "stdout_sha256": "6509fb8013bf23aa7cae9f3801fdf6ff5d763392405f3b0bb7f59b31d6b164bb",
+      "scope": "20 distinct synthetic orders, three browsers, synthetic private delivery and receipts"
+    }
+  ]
 }
