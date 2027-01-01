@@ -1,0 +1,164 @@
+{
+  "baseCommit": "47632352de6bd47d3893d56815d75bd05cebb5b5",
+  "independentlyCertified": false,
+  "packages": {
+    "QA-0523": {
+      "candidateSha256": "79894381f6db9a90065c52a2740141b9af9890650b13f5ad3ed59a427fca4929",
+      "checks": {
+        "tests/qbe-archive-persistence.test.cjs": {
+          "exit": 0,
+          "outputSha256": "87601109177c920f7f6ea5019927de1ccc3b7d296d783ab70b6341df1af7705d",
+          "status": "PASS",
+          "tests": 1
+        },
+        "tests/qbe-archive-review.test.cjs": {
+          "exit": 0,
+          "outputSha256": "a62f69e209cc00f854d9a554c1e364ea8e330ca8fab2e3826e1ff992c98d5467",
+          "status": "PASS",
+          "tests": 3
+        },
+        "tests/qbe-common-crawl.test.cjs": {
+          "exit": 0,
+          "outputSha256": "93cb6e8699c7616e8c227c9e0ead072c7195f7b70cef2e8564ae5c3e675b771a",
+          "status": "PASS",
+          "tests": 1
+        },
+        "tests/qbe-directory-import.test.cjs": {
+          "exit": 0,
+          "outputSha256": "83e1f876d6c47e73267653474c2e6e227a0bfa99c2bba9beac7f0d94fda2b463",
+          "status": "PASS",
+          "tests": 1
+        },
+        "tests/qbe-discovery-quality.test.cjs": {
+          "exit": 0,
+          "outputSha256": "65f9031963365510ef35fa79c521ff5567fb7a9c5f17ddd7387524a7a3daac57",
+          "status": "PASS",
+          "tests": 1
+        },
+        "tests/qbe-domain-intelligence.test.cjs": {
+          "exit": 0,
+          "outputSha256": "fc69274d3470686b0446003256a882c1b22b0a579ea0dfc86d7de7e85a24a5fc",
+          "status": "PASS",
+          "tests": 1
+        },
+        "tests/qbe-growth-consent.test.mjs": {
+          "exit": 0,
+          "outputSha256": "9220d0a2b6d00dfd2d6c60c7a4b013c40a89cde5312db2205bc190dedd6c9f40",
+          "status": "PASS",
+          "tests": 7
+        },
+        "tests/qbe-http-archive.test.cjs": {
+          "exit": 0,
+          "outputSha256": "a4a93cd5e16b78bfa744df54c18d50a4632a61615ba4d4941fc8dd6f2dfddedc",
+          "status": "PASS",
+          "tests": 1
+        },
+        "tests/qbe-lead-lifecycle.test.cjs": {
+          "exit": 0,
+          "outputSha256": "70e8c4ca0342c3bd30febc7eb1f99f1a555324a8560e67b7726dd0dfa92e46b7",
+          "status": "PASS",
+          "tests": 1
+        },
+        "tests/qbe-lead-policy.test.cjs": {
+          "exit": 0,
+          "outputSha256": "99efaa4d458b51c647c9c0cbae70ff8c85df7eb976aa5626f2cfca83b6a1afc6",
+          "status": "PASS",
+          "tests": 1
+        },
+        "tests/qbe-offer-draft.test.cjs": {
+          "exit": 0,
+          "outputSha256": "79ad40644fdcb6d5c62ece87a2e84bdb69d57162c4293d08a42d5aeebaf6ffa3",
+          "status": "PASS",
+          "tests": 1
+        }
+      },
+      "coverageRows": 23,
+      "incomplete": [],
+      "missing": [],
+      "namedEvidence": 39,
+      "observedNamedEvidence": 39,
+      "status": "LOCAL_WITNESSES_PASS"
+    },
+    "QA-0524": {
+      "candidateSha256": "414fa86ea68a76eaf424020db003fef1cc5d312a4904980617da96b59c00b130",
+      "checks": {
+        "tests/qbe-adapter-private-files.test.cjs": {
+          "exit": 0,
+          "outputSha256": "4a511b7fbc9143cb8bdb1fb90a379541fe0ae1f50614a749ff2557324e506740",
+          "status": "PASS",
+          "tests": 3
+        },
+        "tests/qbe-adapter-sdk.test.mjs": {
+          "exit": 0,
+          "outputSha256": "7cb25bf328f5bb4d2b5ab034212ab2f0900c55804928e3227b8785425008feb3",
+          "status": "PASS",
+          "tests": 3
+        },
+        "tests/qbe-growth-consent.test.mjs": {
+          "exit": 0,
+          "outputSha256": "9220d0a2b6d00dfd2d6c60c7a4b013c40a89cde5312db2205bc190dedd6c9f40",
+          "status": "PASS",
+          "tests": 7
+        },
+        "tests/qbe-recurring-consent.test.mjs": {
+          "exit": 0,
+          "outputSha256": "2c3abcb58c595495e07df7660f7b25e13afe70ffefb7e177c46631e05d5cbf59",
+          "status": "PASS",
+          "tests": 6
+        },
+        "tests/qbe-recurring-guard.test.mjs": {
+          "exit": 0,
+          "outputSha256": "33c4ef2aec0945cd55c290218cb189dd14dd0bef66a96ef433be31dac47d86c0",
+          "status": "PASS",
+          "tests": 5
+        },
+        "tests/qbe-recurring-history.test.mjs": {
+          "exit": 0,
+          "outputSha256": "8d138849dfe2670caa8e4339cceb29e973037544e7dba381c2a7545a12ebbedf",
+          "status": "PASS",
+          "tests": 4
+        },
+        "tests/qbe-recurring-improvements.test.mjs": {
+          "exit": 0,
+          "outputSha256": "ed2db6fc94a01bcc71a537eac020a46750a8e5afd1403c460769e6186a08ed0b",
+          "status": "PASS",
+          "tests": 5
+        },
+        "tests/qbe-recurring.test.cjs": {
+          "exit": 0,
+          "outputSha256": "c8ebf1facd9efd0dc7c9143d0e0f2bfad6349079468c25deb0895ed656d4650c",
+          "status": "PASS",
+          "tests": 2
+        },
+        "tests/selector-healing-browser.test.mjs": {
+          "exit": 0,
+          "outputSha256": "887bc33190acb7bb83aa95bfb41ac086516b3bc53c0217d9002b9986bb4d318b",
+          "status": "PASS",
+          "tests": 2
+        },
+        "tests/selector-healing.test.mjs": {
+          "exit": 0,
+          "outputSha256": "2a73fd06d53111ca79a1854e955cbd09ffe88aa76d6ca51d9118dff6b8796db4",
+          "status": "PASS",
+          "tests": 5
+        }
+      },
+      "coverageRows": 19,
+      "incomplete": [],
+      "missing": [],
+      "namedEvidence": 35,
+      "observedNamedEvidence": 35,
+      "status": "LOCAL_WITNESSES_PASS"
+    }
+  },
+  "releaseAuthorized": false,
+  "schema": 1,
+  "scope": "Local synthetic witnesses only. Independent review and external evidence remain separate.",
+  "testedCommit": "90697afbc5c07339f9d1253ec23793ece7441eff",
+  "provenance": {
+    "kind": "unsigned-github-actions-log",
+    "run": 53186710409,
+    "job": 164702526193,
+    "originalReportSha256": "0bab42bf538f4e7c827aff055fddb5a76a8a413e2db372bf9cce926d29ebd6ad"
+  }
+}
