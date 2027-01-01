@@ -1,0 +1,157 @@
+{
+  "schema": "uqa-local-rehearsal/1",
+  "mode": "full",
+  "sourceDigest": "310132bf47db8edf38f6387d4f86258ba41042b57a8a9d5ed48aefde2a20537f",
+  "scope": "synthetic-local-only",
+  "status": "PASS",
+  "problem": null,
+  "results": [
+    {
+      "id": "api",
+      "expected": "PASS",
+      "actual": "PASS",
+      "reportDigest": "22c58769e02d782616c2d9821ef351d173654de2e6e928baa14b694c4ab3a442",
+      "clean": true,
+      "checks": 1
+    },
+    {
+      "id": "api-negative",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "reportDigest": "42406ea3c35fce508dedeae185b4985e2b0a6bc5782688ab7202addf126b2d3b",
+      "clean": true,
+      "checks": 1
+    },
+    {
+      "id": "web",
+      "expected": "PASS",
+      "actual": "PASS",
+      "reportDigest": "c638062379e417151b28cffa5174e98ef3a26066d2905a42550bb2b702db9d53",
+      "clean": true,
+      "checks": 3
+    },
+    {
+      "id": "quality",
+      "expected": "PASS",
+      "actual": "PASS",
+      "reportDigest": "6047fb07620ada0c3ed74a7e11be0dd2664aae891662b20c1c99dcddf4bd38f2",
+      "clean": true,
+      "checks": 2
+    },
+    {
+      "id": "forms",
+      "expected": "PASS",
+      "actual": "PASS",
+      "reportDigest": "8308a3539f1125a445e70e6389fa0b572234cccb3700ba0293fd3b1af0133664",
+      "clean": true,
+      "checks": 1
+    },
+    {
+      "id": "crud",
+      "expected": "PASS",
+      "actual": "PASS",
+      "reportDigest": "159b38cd8e55d2b95af8cf3dc9052d53b75f295c7e7910a59893b4d2042c03b3",
+      "clean": true,
+      "checks": 6
+    },
+    {
+      "id": "ticket",
+      "expected": "PASS",
+      "actual": "PASS",
+      "reportDigest": "669b3f73c1d468d342c654ed59d3be8614f03521698de2256689841abedb565d",
+      "clean": true,
+      "checks": 1
+    },
+    {
+      "id": "booking",
+      "expected": "PASS",
+      "actual": "PASS",
+      "reportDigest": "b0b455f60d7a6a26d128c4b5fcd40527e7c7f8c6caabe91be4477d3922b0bc6d",
+      "clean": true,
+      "checks": 1
+    },
+    {
+      "id": "cms",
+      "expected": "PASS",
+      "actual": "PASS",
+      "reportDigest": "3a9f303f50bdcd10e11e197d8a8809dc609a958a4a04bf773c25b9e4b7d0b668",
+      "clean": true,
+      "checks": 1
+    },
+    {
+      "id": "lms",
+      "expected": "PASS",
+      "actual": "PASS",
+      "reportDigest": "f416a67fe723185c9bddb5437e76d5ea77c3a40a217903e48759223abc13ca08",
+      "clean": true,
+      "checks": 1
+    },
+    {
+      "id": "lms-failed",
+      "expected": "PASS",
+      "actual": "PASS",
+      "reportDigest": "7ca4f15f49bd84b169e437c92e9d924ff97fce10147e9548e21632fcffee05a1",
+      "clean": true,
+      "checks": 1
+    },
+    {
+      "id": "subscription",
+      "expected": "PASS",
+      "actual": "PASS",
+      "reportDigest": "d0da6d1d4522cfd61a099a71cd31ffe0c743e6ce5fa4b3a0c1ee28f338d48c2b",
+      "clean": true,
+      "checks": 1
+    },
+    {
+      "id": "graphql",
+      "expected": "PASS",
+      "actual": "PASS",
+      "reportDigest": "19c58348aafb76f30e87953cb0a9589eed6e3c5dfcd32b0aef22b2371fb0bc9c",
+      "clean": true,
+      "checks": 1
+    },
+    {
+      "id": "graphql-error",
+      "expected": "PASS",
+      "actual": "PASS",
+      "reportDigest": "97cddb529c13b3fbc436a261951aefd59aa6d29129ed62af2554142cc78e0fb6",
+      "clean": true,
+      "checks": 1
+    },
+    {
+      "id": "events",
+      "expected": "PASS",
+      "actual": "PASS",
+      "reportDigest": "3baf49830ebd694b3f67916c18ecf17c177876573689f0057cce9b379b60fc86",
+      "clean": true,
+      "checks": 1
+    },
+    {
+      "id": "ai",
+      "expected": "PASS",
+      "actual": "PASS",
+      "reportDigest": "e3facda3199d1d071bdb65305d9753e56e77b89d2a4ccb43bd2a77a62427ef27",
+      "clean": true,
+      "checks": 1
+    },
+    {
+      "id": "ai-missing",
+      "expected": "INCONCLUSIVE",
+      "actual": "INCONCLUSIVE",
+      "reportDigest": "b30dfa104d960878df67dc7bb77da232edb108881c1fb2838321f3706c3edbb9",
+      "clean": true,
+      "checks": 1
+    }
+  ],
+  "checks": {
+    "roleSeparation": true,
+    "tenantIsolation": true,
+    "redaction": true,
+    "privateDelivery": true,
+    "exports": true,
+    "revocation": true,
+    "retest": true,
+    "audit": true,
+    "cleanup": true
+  }
+}

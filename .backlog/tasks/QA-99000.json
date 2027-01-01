@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-99000",
+  "project": "QA",
+  "parent_id": "QA-0000",
+  "level": 1,
+  "title": "QA 2.0 pilot-independent local readiness",
+  "outcome": "Coordinate optional pilot-independent QA 2.0 engineering work.",
+  "status": "open",
+  "revision": 1,
+  "priority": 1,
+  "required": false,
+  "required_capability": 2,
+  "risk": "low",
+  "verification": "self",
+  "depends_on": [],
+  "instructions": [
+    "Coordinate optional pilot-independent QA 2.0 engineering work.",
+    "Run scoped positive and negative checks. Preserve original release gates and submit for independent review."
+  ],
+  "scope": {
+    "include": [
+      "Coordinate optional pilot-independent QA 2.0 engineering work."
+    ],
+    "exclude": [
+      "Real customer pilots, original task certification, main, paid services and external publication."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "design/qa-workstation-2.0/BACKLOG.csv",
+      "purpose": "Original UQA design and acceptance boundaries."
+    },
+    {
+      "path": "docs/universal-qa/reuse-map.json",
+      "purpose": "Candidate original requirement and FIX crosswalk; no original certification."
+    }
+  ],
+  "outputs": [],
+  "permissions": [
+    "read"
+  ],
+  "limits": {
+    "minutes": 120,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "All required scoped tasks receive current verification.",
+      "check": {
+        "kind": "children_done"
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798813271,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    }
+  ],
+  "provenance": null
+}

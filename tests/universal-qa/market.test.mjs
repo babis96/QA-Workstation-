@@ -37,6 +37,12 @@ test('prospect qualification uses scoped approved proof, fresh sources and grant
     assert.deepEqual(saved.assessment.gaps,['workflow']);
     assert.equal(saved.assessment.status,'capability-gap');assert.equal(saved.assessment.canSell,false);
     assert.equal(saved.website,'https://example.com/');
+    const draft=store.scopedOffer(operator,saved.id);
+    assert.equal(draft.state,'evidence-needed');
+    assert.deepEqual(draft.demonstratedScope.map(x=>x.capability),['role-checks','saas-crud']);
+    assert.equal(draft.price,'quote-required');
+    assert.equal(draft.externalSend,'not_enabled');
+    assert.throws(()=>store.scopedOffer(token('operator','other','other'),saved.id),/NOT_FOUND/);
     assert.throws(()=>store.saveProspect(operator,p,0),/PROSPECT_CONFLICT/);
     const other=token('operator','other','other');
     assert.deepEqual(store.listProspects(other),[]);
@@ -47,6 +53,7 @@ test('prospect qualification uses scoped approved proof, fresh sources and grant
     const revoked=store.listProspects(operator)[0];
     assert.deepEqual(revoked.assessment.unavailableProofRuns,['proof']);
     assert.equal(revoked.assessment.matched.length,0);
+    assert.equal(store.scopedOffer(operator,saved.id).demonstratedScope.length,0);
     assert.throws(()=>store.enqueue(operator,{id:'again',planDigest:plan.digest}),/GRANT_REVOKED/);
     assert.equal(store.revokeGrant(owner,'g').runs,0);
     now+=91*86400000;
@@ -65,4 +72,17 @@ test('public source input is bounded and search templates contain no invented le
   assert.throws(()=>normalizeProspect({...p,sources:[{url:'https://example.com',kind:'product',
     observedAt:Date.now()+10000,supports:[]}]}),/MARKET_SOURCE/);
   assert.ok(searchQueries('api','Italy').every(q=>q.endsWith('Italy')));
+});
+
+test('scoped drafts require fresh research and matching local proof',async()=>{
+  const {assessProspect,buildScopedOffer}=await import('../../lib/universal-qa/market.mjs');
+  const now=Date.now(),p={id:'p-example',revision:1,name:'Example',segment:'api',needs:[],
+    sources:[{observedAt:now,supports:['rest-read']}]};
+  const proof={id:'run',reportDigest:'a'.repeat(64),expiresAt:now+1000,claims:['rest-read']};
+  const ready=assessProspect(p,[proof],now);
+  assert.equal(ready.status,'local-demo-ready');
+  assert.equal(buildScopedOffer({...p,assessment:ready}).state,'scope-review');
+  assert.equal(buildScopedOffer({...p,assessment:ready}).externalSend,'not_enabled');
+  assert.equal(assessProspect(p,[proof],now+91*86400000).status,'research-needed');
+  assert.equal(buildScopedOffer({...p,assessment:assessProspect(p,[],now)}).state,'evidence-needed');
 });

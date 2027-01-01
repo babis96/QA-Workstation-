@@ -33,7 +33,14 @@ test('local dashboard completes scoped CRUD, independent review and private deli
     await page.click('#market-sample');await page.waitForFunction(()=>document.querySelector('#market-import').value.includes('Contit'));
     await page.click('#market-preview');await page.waitForFunction(()=>!document.querySelector('#market-commit').disabled);
     await page.click('#market-commit');await page.waitForFunction(()=>document.querySelector('#import-output').textContent.includes('created'));
-    assert.equal((await call('/v1/prospects',operator)).body.length,11);
+    const prospects=(await call('/v1/prospects',operator)).body;
+    assert.equal(prospects.length,11);
+    await page.fill('#offer-prospect',prospects[0].id);await page.click('#offer-draft');
+    await page.waitForFunction(()=>document.querySelector('#market-output').textContent.includes('uqa-scoped-offer/1'));
+    const draft=(await call('/v1/prospects/'+prospects[0].id+'/offer',operator)).body;
+    assert.equal(draft.externalSend,'not_enabled');
+    assert.equal((await call('/v1/prospects/'+prospects[0].id+'/offer',token('operator','other','other'))).status,404);
+    assert.equal((await call('/v1/prospects/'+prospects[0].id+'/offer',recipient)).status,401);
     await page.selectOption('#preset','ai');await page.click('#template');
     await page.waitForFunction(()=>document.querySelector('#driver').value==='ai');
     await page.selectOption('#preset','crud');await page.click('#template');

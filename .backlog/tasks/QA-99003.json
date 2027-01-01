@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-99003",
+  "project": "QA",
+  "parent_id": "QA-99000",
+  "level": 2,
+  "title": "Pilot-independent capability decisions",
+  "outcome": "Separate local evidence-based service and toolkit readiness from real customer authorization and original pilot certification.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 1,
+  "required": true,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Separate local evidence-based service and toolkit readiness from real customer authorization and original pilot certification.",
+    "Run scoped positive and negative checks. Preserve original release gates and submit for independent review."
+  ],
+  "scope": {
+    "include": [
+      "Separate local evidence-based service and toolkit readiness from real customer authorization and original pilot certification."
+    ],
+    "exclude": [
+      "Real customer pilots, original task certification, main, paid services and external publication."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "design/qa-workstation-2.0/BACKLOG.csv",
+      "purpose": "Original UQA design and acceptance boundaries."
+    },
+    {
+      "path": "docs/universal-qa/reuse-map.json",
+      "purpose": "Candidate original requirement and FIX crosswalk; no original certification."
+    },
+    {
+      "path": "design/qa-workstation-2.0/RELEASE.md",
+      "purpose": "Release gates and preserved pilot requirements."
+    },
+    {
+      "path": "lib/universal-qa/market.mjs",
+      "purpose": "Existing qualification semantics."
+    }
+  ],
+  "outputs": [
+    "lib/universal-qa/local-readiness.mjs",
+    "tests/universal-qa/local-readiness.test.mjs",
+    "docs/universal-qa/LOCAL-READINESS.md"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 120,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Separate local evidence-based service and toolkit readiness from real customer authorization and original pilot certification.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/universal-qa/local-readiness.mjs",
+        "text": "evaluateLocalReadiness"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798813274,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798813284,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798814124,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}
