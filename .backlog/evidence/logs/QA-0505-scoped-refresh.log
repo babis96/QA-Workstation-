@@ -1,0 +1,32 @@
+✔ local boundary worker observes all fixed API and safety contracts without external authority (752.317508ms)
+✔ owned boundary worker scrubs canaries and rejects invalid case selection (25.53549ms)
+✔ staging commands refuse missing authority without creating output (444.181459ms)
+✔ offline reinstall checks isolated cleanup and rejects divergent trees (2313.051387ms)
+✔ local rehearsal checkpoints reject modification, wrong source and reordered stages (7.193288ms)
+✔ rehearsal refuses a dirty checkout before running any suite (71.483849ms)
+✔ rehearsal rejects relative or worktree output paths (3.01555ms)
+✔ gate diagnostics expose only pinned names and fixed categories (5.827084ms)
+✔ gate diagnostics allow only fixed source locations and error codes (0.701445ms)
+✔ cache verifies pinned bytes and detects file, mode and manifest changes (10.017837ms)
+✔ cache refuses escaping links and hardlinked files (0.591289ms)
+✔ existing installation lock is never removed by a failed claimant (283.466673ms)
+✔ public DNS excludes private, special, mapped and mixed answers (9.656403ms)
+✔ signed staging grant is scope-bound and expires (54.776948ms)
+✔ one-use grant rejects replay and preserves private observations (61.484145ms)
+✔ grant issuance requires an enrolled matching approver and bounded limits (32.961759ms)
+✔ private DNS and denied responses stop remaining requests (24.390397ms)
+✔ revoked approver is checked again after DNS (29.332982ms)
+✔ byte overflow and transport failures cannot become successful observations (27.495578ms)
+✔ access denial stops the run and redirects are never followed (343.387617ms)
+✔ domain verification and representative acceptance require distinct identities and keys (29.019785ms)
+✔ a concurrent stop and resume fences an in-flight staging request (41.706722ms)
+✔ staging cannot start without the durable stop store (9.964456ms)
+✔ the staging approver cannot reuse the representative identity or key (23.173437ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5966.267857

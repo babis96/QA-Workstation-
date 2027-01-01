@@ -2,7 +2,7 @@
   "schema_version": 1,
   "package_id": "QA-0505",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "c4636a7beaa6a1cfb7d957bd4453ba2f65d72dfe",
+  "source_commit": "6e928779e1a64f243b98a8195544a8a4fd4cebbb",
   "engineering_complete": false,
   "artifacts": [
     {
@@ -11,7 +11,7 @@
     },
     {
       "path": "config/first-client-export-reviews.json",
-      "sha256": "a9c24aec2f56250889ce779d65712a4cb969f3e4ecf039b323c5b65cfc4731ff"
+      "sha256": "9c88019c5fe1d4ab3aed6d450ebaaf2b7161bc0914371e129a113babf91a854d"
     },
     {
       "path": "config/first-client-output-revalidation.json",
@@ -103,7 +103,7 @@
     },
     {
       "path": "scripts/independent_product_audit.py",
-      "sha256": "a34f0aaa5ecf3ebedc263ff5a9ead01452a8df18e3a441d823705cd56365eef1"
+      "sha256": "7bac8c4a5f145b2ce0be2993a69b271c3640cd36bafcd306568db5ee3dc84c8f"
     },
     {
       "path": "scripts/notify.mjs",
@@ -187,7 +187,7 @@
     },
     {
       "path": "tests/python/test_export_inventory_audit.py",
-      "sha256": "86ac363dd6326773ea08a4e6a723719048827454f4f1fef31a5fdb5194bb06f3"
+      "sha256": "088051128d3134186db31e872df98b0e778af3e59b8b9b62e4d67862a8f47bac"
     },
     {
       "path": "tests/python/test_independent_product_audit.py",
@@ -236,6 +236,18 @@
     {
       "path": "tests/client-render-environment.test.mjs",
       "sha256": "61346ee5a484898573766d6b8c87254d624dd681f69a287cd60a8800fcdbbb68"
+    },
+    {
+      "path": "scripts/audit-output-execution.mjs",
+      "sha256": "8da23afb680637f4f6d7cc520773e7d77ca67a2097a9555e1331c5c1d6a88e1b"
+    },
+    {
+      "path": "tests/first-client-output-witnesses.test.mjs",
+      "sha256": "0118fb95c908738487df748e5343a75fccbf25796de85be1175e594a07e165f5"
+    },
+    {
+      "path": "docs/first-client-output-audit.md",
+      "sha256": "7601623d3249c6b44549f997d68182bca49ec0ac8f923e2268cbf02a6d44712e"
     }
   ],
   "verification": [
@@ -449,7 +461,45 @@
         "private draft uses the reviewed report as its primary files"
       ],
       "log_path": ".backlog/evidence/logs/QA-0505-source-refresh.log",
-      "log_sha256": "cac2783bb27275188a224bd02c5d747ab793af2930b307d5055573a0f40e9b67"
+      "log_sha256": "cac2783bb27275188a224bd02c5d747ab793af2930b307d5055573a0f40e9b67",
+      "evidence_scope": "Historical local observation at the previous source commit"
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/first-client-output-witnesses.test.mjs tests/ecja-local-boundary.test.mjs tests/first-client-rehearsal.test.mjs tests/product-gate-safe-diagnostics.test.mjs tests/qbe-authorized-staging.test.cjs tests/qa-runtime-cache.test.mjs",
+      "source_commit": "6e928779e1a64f243b98a8195544a8a4fd4cebbb",
+      "environment": "Local Linux, Node 24; no browser certification claimed.",
+      "exit_code": 0,
+      "executed": 24,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "local boundary worker observes all fixed API and safety contracts without external authority",
+        "owned boundary worker scrubs canaries and rejects invalid case selection",
+        "staging commands refuse missing authority without creating output",
+        "offline reinstall checks isolated cleanup and rejects divergent trees",
+        "local rehearsal checkpoints reject modification, wrong source and reordered stages",
+        "rehearsal refuses a dirty checkout before running any suite",
+        "rehearsal rejects relative or worktree output paths",
+        "gate diagnostics expose only pinned names and fixed categories",
+        "gate diagnostics allow only fixed source locations and error codes",
+        "cache verifies pinned bytes and detects file, mode and manifest changes",
+        "cache refuses escaping links and hardlinked files",
+        "existing installation lock is never removed by a failed claimant",
+        "public DNS excludes private, special, mapped and mixed answers",
+        "signed staging grant is scope-bound and expires",
+        "one-use grant rejects replay and preserves private observations",
+        "grant issuance requires an enrolled matching approver and bounded limits",
+        "private DNS and denied responses stop remaining requests",
+        "revoked approver is checked again after DNS",
+        "byte overflow and transport failures cannot become successful observations",
+        "access denial stops the run and redirects are never followed",
+        "domain verification and representative acceptance require distinct identities and keys",
+        "a concurrent stop and resume fences an in-flight staging request",
+        "staging cannot start without the durable stop store",
+        "the staging approver cannot reuse the representative identity or key"
+      ],
+      "log_path": ".backlog/evidence/logs/QA-0505-scoped-refresh.log",
+      "log_sha256": "c141f1fd7a6eb7aa976a7902b50b590e77d7676ee5167374b3692db2c788f4b4"
     }
   ],
   "coverage": [
@@ -1425,5 +1475,12 @@
     "Independent native verification of all original acceptance criteria."
   ],
   "risk": "high",
-  "rollback": "Revert scoped changes on the implementation branch while retaining the audit trail."
+  "rollback": "Revert scoped changes on the implementation branch while retaining the audit trail.",
+  "scoped_output_observation": {
+    "source_commit": "6e928779e1a64f243b98a8195544a8a4fd4cebbb",
+    "scope": "Nine named local execution witnesses only. Alternate Chromium 158 used for the visual test. Independent review remains required.",
+    "log_path": ".backlog/evidence/logs/QA-0505-current-witnesses.log",
+    "log_sha256": "13a6b9c337c1aa33f8b926f7e69ec68df72566542d6880074c69ca8987dc3c8c",
+    "witnesses": 9
+  }
 }

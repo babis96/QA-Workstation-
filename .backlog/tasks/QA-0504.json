@@ -7,7 +7,7 @@
   "title": "Independent verification and minimal operator handoff",
   "outcome": "Independent verification and minimal operator handoff with scoped evidence and preserved original requirements.",
   "status": "awaiting_verification",
-  "revision": 15,
+  "revision": 19,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -65,7 +65,7 @@
   ],
   "limits": {
     "minutes": 120,
-    "attempts": 5,
+    "attempts": 6,
     "max_spend_minor": 0,
     "currency": "EUR"
   },
@@ -191,6 +191,30 @@
     },
     {
       "at": 1798713974,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798789684,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Revalidate the corrected CI snapshots and scoped export witnesses."
+    },
+    {
+      "at": 1798789685,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "One further zero-cost attempt for the new source and CI correction, with unchanged acceptance and independent verification. | before=bc83deb240dc7504fd2e0e0ab072ae1b16c0de6634d2573a357eaa0960825629 after=247acb6414e68149287989ddc2d2fc1673cdd8918910cf59109e72896ba873d3"
+    },
+    {
+      "at": 1798789685,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798789753,
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"

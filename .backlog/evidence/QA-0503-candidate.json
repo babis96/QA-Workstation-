@@ -2,16 +2,16 @@
   "schema_version": 1,
   "package_id": "QA-0503",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "c4636a7beaa6a1cfb7d957bd4453ba2f65d72dfe",
+  "source_commit": "6e928779e1a64f243b98a8195544a8a4fd4cebbb",
   "engineering_complete": false,
   "artifacts": [
     {
       "path": "certifications/PRODUCT-FIX-COMPLETION-AUDIT.json",
-      "sha256": "f8fde33115e1d9b05d68cb38aab4a68cee2c03ce36202fb2ddef75d6cdfa3f9e"
+      "sha256": "48af457dc5b98a3756e6bc1f14631b5cfcf6bd52c533bc572f5bca0eb083373f"
     },
     {
       "path": "config/product-implementation-trace.json",
-      "sha256": "6f1ce7cbbbb8676f60adc1cacc875bb31ec720e3396b68c121c68bfe06c70571"
+      "sha256": "c2913e9c372e8fc9a19e3d9b32d2279408018a37d9baf98fba2e1ec645ce95b8"
     },
     {
       "path": "config/product-mandatory-gates.json",
@@ -244,7 +244,33 @@
         "mandatory suite paths accept both module formats and reject traversal"
       ],
       "log_path": ".backlog/evidence/logs/QA-0503-source-refresh.log",
-      "log_sha256": "45d54690889b34d5446d36cf009339207f99eecb94fad3f375e944dcf0dcb4c4"
+      "log_sha256": "45d54690889b34d5446d36cf009339207f99eecb94fad3f375e944dcf0dcb4c4",
+      "evidence_scope": "Historical local observation at the previous source commit"
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/implementation-trace.test.mjs tests/first-client-trace.test.mjs tests/product-gate-verifier.test.mjs",
+      "source_commit": "6e928779e1a64f243b98a8195544a8a4fd4cebbb",
+      "environment": "Local Linux, Node 24; no browser certification claimed.",
+      "exit_code": 0,
+      "executed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "first-client trace preserves every source ID and never certifies static links",
+        "duplicate IDs, unknown links and duplicate candidate bindings are rejected",
+        "missing or partial independent anchors cannot create executed evidence",
+        "trace records lexical callers and named tests without certifying acceptance",
+        "trace rejects missing requirements and duplicate artifacts",
+        "trace rejects cycles and unknown task dependencies",
+        "source paths reject traversal and missing artifacts",
+        "an unrelated test cannot certify a candidate symbol",
+        "trace retains existing test bindings when additional callers are added",
+        "mandatory verifier rejects missing, duplicate, skipped and forged summaries",
+        "mandatory verifier rejects missing or misplaced TAP plans and truncated trailers",
+        "mandatory suite paths accept both module formats and reject traversal"
+      ],
+      "log_path": ".backlog/evidence/logs/QA-0503-scoped-refresh.log",
+      "log_sha256": "26f5ea700cc0dc23045987951b2db285b9cf4253a8ed89034cffd96abc1fdcc5"
     }
   ],
   "coverage": [
