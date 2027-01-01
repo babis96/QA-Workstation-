@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { startPreview } from '../../scripts/uqa-preview.mjs';
 const pw=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
 
-test('local preview builds and runs web and API cases with protected endpoints',async()=>{
+test('local preview runs web, API, quality, forms and CRUD cases with protected endpoints',async()=>{
   const app=await startPreview();
   let browser;
   try{
@@ -30,6 +30,13 @@ test('local preview builds and runs web and API cases with protected endpoints',
       await page.selectOption('#profile','forms');
       await page.click('#run');
       await page.getByText('PASS 1',{exact:true}).waitFor();
+      await page.selectOption('#profile','crud');
+      await page.click('#run');
+      await page.getByText('PASS 5',{exact:true}).waitFor();
+      await page.locator('#rows .row').first().locator('[data-field="role"]').selectOption('viewer');
+      await page.click('#run');
+      await page.getByText('FAIL 4',{exact:false}).waitFor();
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
     } finally {await page.close();}
   }finally{await browser?.close();await app.close();}
 });

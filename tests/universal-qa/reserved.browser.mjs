@@ -53,6 +53,14 @@ test('real scheduler reserves scope, enforces policy and releases on stop',async
     assert.equal(requests,0);
     const result=await runReservedFixture(args);
     assert.equal(result.results[0].verdict,'PASS');assert.equal(requests,1);
+    const crudGrant={...grant,actions:['read','submit']};
+    const crudPlan=compilePlan({profile:profileFor('saas'),grant:crudGrant,cases:[{
+      id:'crud',path:'/item',capability:'crud',steps:[
+        {action:'submit',target:'status',compare:'equals',expected:201,
+          input:{role:'editor',key:'item',data:{title:'Synthetic',status:'draft'}}},
+        {action:'read',target:'status',compare:'equals',expected:200,input:{role:'viewer',key:'item'}}]}]});
+    const crud=await runReservedFixture({...args,driver:'crud',plan:crudPlan,grant:crudGrant});
+    assert.equal(crud.summary.counts.PASS,2);assert.equal(crud.cleanup.state,'clean');assert.equal(requests,1);
     tamperOnRequest=true;
     await assert.rejects(runReservedFixture(args),/POLICY_CHANGED/);
     tamperOnRequest=false;args.policyDigest=writePolicy();
@@ -64,7 +72,7 @@ test('real scheduler reserves scope, enforces policy and releases on stop',async
       const {DatabaseSync}=require('node:sqlite');const db=new DatabaseSync(storePath);
       try{
         const row=db.prepare('SELECT count(*) AS n,sum(active) AS active,sum(requests) AS requests FROM reservations').get();
-        assert.equal(row.n,3);assert.equal(row.active,0);assert.equal(row.requests,9);
+        assert.equal(row.n,4);assert.equal(row.active,0);assert.equal(row.requests,12);
       }finally{db.close();}
     }finally{store.close();}
     await assert.rejects(runReservedFixture(args),/RESERVATION_DENIED|EXECUTION_STOPPED/);

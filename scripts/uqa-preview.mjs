@@ -8,6 +8,7 @@ import { executeLocalPlan } from '../lib/universal-qa/execute.mjs';
 import { executeLocalApi } from '../lib/universal-qa/api.mjs';
 import { auditLocalQuality } from '../lib/universal-qa/quality.mjs';
 import { auditLocalForms } from '../lib/universal-qa/form-fixture.mjs';
+import { executeLocalCrud } from '../lib/universal-qa/crud-fixture.mjs';
 
 async function listen(server,port) {
   server.listen(port,'127.0.0.1'); await once(server,'listening');
@@ -68,16 +69,17 @@ export async function startPreview({port=0,playwrightModule=process.env.PLAYWRIG
     busy=true;let browser;
     try {
       const body=await readJson(req);
-      if(!['website','api','quality','forms'].includes(body.profile)||!Array.isArray(body.cases)||body.cases.length>20)
+      if(!['website','api','quality','forms','crud'].includes(body.profile)||!Array.isArray(body.cases)||body.cases.length>20)
         throw Error('UQA_PREVIEW_SCOPE');
-      const paths=body.profile==='api'?['/api/items']:['/','/about','/missing'];
+      const paths=body.profile==='api'?['/api/items']:body.profile==='crud'?['/records']:['/','/about','/missing'];
       const grant={id:'local-grant',tenant:'local',project:'preview',build:'fixture-v1',
         environment:'fixture',origin:fixtureOrigin,revision:1,expiresAt:Date.now()+60000,
-        revoked:false,costCents:0,paths,actions:body.profile==='forms'?['validate']:['read']};
-      const plan=compilePlan({profile:profileFor(['quality','forms'].includes(body.profile)?'website':body.profile),grant,cases:body.cases});
+        revoked:false,costCents:0,paths,actions:body.profile==='forms'?['validate']:body.profile==='crud'?['read','submit','update','delete']:['read']};
+      const plan=compilePlan({profile:profileFor(body.profile==='crud'?'saas':['quality','forms'].includes(body.profile)?'website':body.profile),grant,cases:body.cases});
       const run='run-'+randomUUID();
       let result;
-      if(body.profile==='api')result=await executeLocalApi({plan,grant,run});
+      if(body.profile==='crud')result=executeLocalCrud({plan,grant,run});
+      else if(body.profile==='api')result=await executeLocalApi({plan,grant,run});
       else if(['quality','forms'].includes(body.profile)){
         const pw=await import(playwrightModule);
         browser=await pw.chromium.launch({executablePath:chromiumBin,args:['--no-sandbox']});
