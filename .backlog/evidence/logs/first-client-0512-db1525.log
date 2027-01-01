@@ -1,0 +1,28 @@
+✔ local evidence binds scope, source, case outcomes, counts and limitations (64.506548ms)
+✔ same-run browser evidence preserves engine and sorts deterministically (16.9017ms)
+✔ browser evidence does not merge conflicting outcomes for the same identity (0.962117ms)
+✔ separate browser runs require distinct evidence for repeated confidence (0.258369ms)
+✔ a non-reproduced observation alone cannot imply conflicting evidence (0.254713ms)
+✔ legacy malformed JSON is quarantined without leaking its contents (2.419719ms)
+✔ lab comparison recomputes medians and refuses changed conditions or field data (1.566075ms)
+✔ browser and accessibility evidence retain scope without raw selectors or private text (0.927545ms)
+✔ dashboard quarantines optional data and refuses malformed scope and manual notes (446.98228ms)
+✔ browser-specific failures require distinct engines with comparable runtime conditions (0.903479ms)
+✔ exported capture bytes are checked against finding scope and provenance (27.119788ms)
+✔ receipt scope identity fingerprint and capture metadata changes fail closed (53.608732ms)
+✔ replacing image and its file checksum cannot bypass capture provenance (2.804728ms)
+✔ unbound fixture audits are rejected and bilingual reports render real PDFs (1947.567007ms)
+✔ evidence uses strict scope and finding allowlist (3.393514ms)
+✔ mixed and stale evidence cannot enter review or publication (640.165838ms)
+✔ signed screenshot and trace receipts bind scope, revision, browser, time and bytes (61.342709ms)
+✔ fixture evidence hides raw paths and groups duplicate findings (3.593755ms)
+✔ captures bind scope, revision, case, browser, viewport, finding and bytes (11.55544ms)
+✔ tampering with bytes, metadata or signature is rejected (3.287945ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6633.297511

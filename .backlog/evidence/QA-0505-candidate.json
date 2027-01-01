@@ -2,24 +2,40 @@
   "schema_version": 1,
   "package_id": "QA-0505",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "6e928779e1a64f243b98a8195544a8a4fd4cebbb",
+  "source_commit": "4a902a02ae0d697aef3608c549d32de3af4e0cb8",
   "engineering_complete": false,
   "artifacts": [
     {
+      "path": ".github/workflows/first-client-engineering.yml",
+      "sha256": "7358776b635e31e285a009f0ec0bac408b3d80bfc1259b392e340dd0b270faaa"
+    },
+    {
       "path": "config/first-client-export-inventory.json",
-      "sha256": "6500136f138c03a297bc8d65d4805deb00c4a72835f1bc511e7db24027433ed0"
+      "sha256": "1c76586ed731c6351146b1259d78061e44e9d3d07bac62c9d575f1291b2d2b7a"
     },
     {
       "path": "config/first-client-export-reviews.json",
-      "sha256": "9c88019c5fe1d4ab3aed6d450ebaaf2b7161bc0914371e129a113babf91a854d"
+      "sha256": "34e6b999e20a62d5120d8c2b50932f091ec51417a4ca01c008e0403571489c01"
     },
     {
       "path": "config/first-client-output-revalidation.json",
-      "sha256": "d4285bdc7ae7b972fbe236f6c6ead7da263823fe4c50c9647f18f9f00b303864"
+      "sha256": "8a4971e1d40cba6a67bebf1cb8a9e6586a0a79bf8bca924142d1ef0906bcaafa"
+    },
+    {
+      "path": "dashboard.mjs",
+      "sha256": "7a531b562919c7aef8d2eb5763cd6a1449fcf4f5540669b29fe4b023a4dff01f"
+    },
+    {
+      "path": "dashboard.template.html",
+      "sha256": "3d55c35bc1e89a4b0ebfd30a2ce419509291effd472090528dfed1f9c34ed0fb"
     },
     {
       "path": "dashboard/report-view.mjs",
       "sha256": "ac2d01321beb3643522aef3db0e80ee0a58320b47b3272b811b1e814e88c0310"
+    },
+    {
+      "path": "docs/first-client-output-audit.md",
+      "sha256": "7601623d3249c6b44549f997d68182bca49ec0ac8f923e2268cbf02a6d44712e"
     },
     {
       "path": "docs/local-output-privacy.md",
@@ -30,12 +46,20 @@
       "sha256": "b1cc12c335aaffe92e1c9597b8b79c57d589fa0715d2bc3209c95025b2dcea00"
     },
     {
+      "path": "lib/client-render-environment.mjs",
+      "sha256": "3e48c64b914f76b012d0239acae8b0e59ac0985c6d02d7f8ac412e2ccacada13"
+    },
+    {
       "path": "lib/evidence-receipt.cjs",
       "sha256": "686ab8722e7e6e9d27c629e5b179ee36740d26c3344cda06b76d8ee1f3503009"
     },
     {
       "path": "lib/evidence.cjs",
       "sha256": "f3bb5517771ea7137cd487ff0d1313c906b40e7630e46960611333323a33b2c8"
+    },
+    {
+      "path": "lib/legacy-json-ingestion.cjs",
+      "sha256": "0efdd4a0420e9d1554402e7b7cb2278bd31bfb5c52683fc9329c07e7f664901b"
     },
     {
       "path": "lib/notify.cjs",
@@ -66,6 +90,14 @@
       "sha256": "ae38b003abc02659633d57a89769e9b6b4f17f643097671070563e4d2f748d01"
     },
     {
+      "path": "lib/windows-comparison-lock.cjs",
+      "sha256": "4cc7d6ecaa4c1370155a2488650f4117200961b35287ed379556beb2fe5c3074"
+    },
+    {
+      "path": "lib/windows-private-path.cjs",
+      "sha256": "7546f097aaee68a30022c84fea183d65091684fa284be9c02f5b6437512738a0"
+    },
+    {
       "path": "scripts/aster-arena-reporter.mjs",
       "sha256": "3b14ca0257948c3a78e38dc2a00bd9e7e85373cbb8591dd9ae820f8cd00b322a"
     },
@@ -92,6 +124,10 @@
     {
       "path": "scripts/aster-visual-run.mjs",
       "sha256": "6bd1c122f464dc4bc62e8b02858a4fd324f681881be38f8910825503db251def"
+    },
+    {
+      "path": "scripts/audit-output-execution.mjs",
+      "sha256": "8da23afb680637f4f6d7cc520773e7d77ca67a2097a9555e1331c5c1d6a88e1b"
     },
     {
       "path": "scripts/check-phase-b-d.integration.test.mjs",
@@ -146,12 +182,24 @@
       "sha256": "1cca993ccf9555d58072bebb4fa8902327212fedf882567dc1b89ccc139e2ccf"
     },
     {
+      "path": "tests/client-render-environment.test.mjs",
+      "sha256": "61346ee5a484898573766d6b8c87254d624dd681f69a287cd60a8800fcdbbb68"
+    },
+    {
       "path": "tests/dashboard-command-privacy.test.mjs",
       "sha256": "f2465d2b992e327d354ccdda47d015161165ed6a24aa4866bf4351bdadaea60a"
     },
     {
       "path": "tests/evidence-pruning.test.cjs",
       "sha256": "c1b0ca15cb86b3e70d36a27b4d9ad59b774718763f6b47166185f4a1480fc875"
+    },
+    {
+      "path": "tests/first-client-legacy-evidence.test.mjs",
+      "sha256": "7bc5ac9bb6cbae1db615adebb453ecbe072e651cf484eaa2ea602ad7433d70ff"
+    },
+    {
+      "path": "tests/first-client-output-witnesses.test.mjs",
+      "sha256": "0118fb95c908738487df748e5343a75fccbf25796de85be1175e594a07e165f5"
     },
     {
       "path": "tests/legacy-scheduler-boundary.test.mjs",
@@ -230,24 +278,8 @@
       "sha256": "471bf4286f7219f1211c61301fa7611a869ff05e502efb51e3843b1cb3c3ce0f"
     },
     {
-      "path": "lib/client-render-environment.mjs",
-      "sha256": "3e48c64b914f76b012d0239acae8b0e59ac0985c6d02d7f8ac412e2ccacada13"
-    },
-    {
-      "path": "tests/client-render-environment.test.mjs",
-      "sha256": "61346ee5a484898573766d6b8c87254d624dd681f69a287cd60a8800fcdbbb68"
-    },
-    {
-      "path": "scripts/audit-output-execution.mjs",
-      "sha256": "8da23afb680637f4f6d7cc520773e7d77ca67a2097a9555e1331c5c1d6a88e1b"
-    },
-    {
-      "path": "tests/first-client-output-witnesses.test.mjs",
-      "sha256": "0118fb95c908738487df748e5343a75fccbf25796de85be1175e594a07e165f5"
-    },
-    {
-      "path": "docs/first-client-output-audit.md",
-      "sha256": "7601623d3249c6b44549f997d68182bca49ec0ac8f923e2268cbf02a6d44712e"
+      "path": "tests/windows-private-comparison.test.cjs",
+      "sha256": "665b8840f84fb8dcfb39a0acfe137997db215dcbe49319685b93faab3d05a2d7"
     }
   ],
   "verification": [
@@ -499,7 +531,48 @@
         "the staging approver cannot reuse the representative identity or key"
       ],
       "log_path": ".backlog/evidence/logs/QA-0505-scoped-refresh.log",
-      "log_sha256": "c141f1fd7a6eb7aa976a7902b50b590e77d7676ee5167374b3692db2c788f4b4"
+      "log_sha256": "c141f1fd7a6eb7aa976a7902b50b590e77d7676ee5167374b3692db2c788f4b4",
+      "evidence_scope": "Historical local observation at the recorded source commit. Re-evaluation is required for current acceptance."
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/client-artifact-privacy.test.mjs tests/privacy-boundary.test.mjs tests/qa-pdf-privacy-structure.test.mjs tests/private-fixture-export.test.mjs tests/qbe-output-privacy.test.mjs tests/first-client-output-witnesses.test.mjs tests/client-render-environment.test.mjs tests/client-report-draft.test.mjs tests/client-report-diagnostics.test.mjs",
+      "exit_code": 0,
+      "executed": 26,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "client artifact text rejects credentials and personal information",
+        "actual printed client PDFs are scanned before release",
+        "real client rendering ignores inherited report paths, credentials and browser overrides",
+        "synthetic browser overrides require a complete matching loopback fixture",
+        "a real staging report rejects a synthetic override before creating delivery files",
+        "client export returns bounded distinct codes for foreign manual source and run",
+        "private draft uses the reviewed report as its primary files",
+        "owned boundary worker scrubs canaries and rejects invalid case selection",
+        "staging commands refuse missing authority without creating output",
+        "offline reinstall checks isolated cleanup and rejects divergent trees",
+        "nested header names, encoded keys, personal data and unknown URL parameters are removed",
+        "text redacts tokens, credentials and private contact data",
+        "fixture exports require an owned private root before work starts",
+        "fixture exports preserve collisions and reject private PDF content",
+        "invalid visual artifacts leave no partial export",
+        "visual exports are private, bound to the PDF and cannot replace existing output",
+        "synthetic package export verifies scope and digests and preserves existing output",
+        "PDF metadata is checked beyond visible text",
+        "PDF embedded files and JavaScript are refused before delivery",
+        "PDF name encodings and compressed object streams cannot hide actions",
+        "PDF page links reject private parameters and non-web actions",
+        "malformed PDF structures fail closed",
+        "PDF visible text rejects encoded and unknown URL parameters",
+        "private trace, log and temporary outputs reject distinct canaries before writing",
+        "clipboard projection drops private lines and rejects unreviewed content",
+        "real PDF text and screenshot masks protect separate output formats"
+      ],
+      "raw_sha256": "15c90485c7c75483ab1efb51a1ece81f601ef65155191bf5a240791018e8dfd6",
+      "log_path": ".backlog/evidence/logs/first-client-0505-db1525.log",
+      "log_sha256": "15c90485c7c75483ab1efb51a1ece81f601ef65155191bf5a240791018e8dfd6",
+      "source_commit": "db15255aae31bfa080f0834dc3d402ee303ac5e6",
+      "environment": "Clean source checkout, synthetic local tests. Browser-specific full matrix requires CI."
     }
   ],
   "coverage": [
@@ -1469,7 +1542,7 @@
       "remaining": "Selected local checks cover only part of the original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
     }
   ],
-  "environment": "Clean detached checkout. All recorded checks are local synthetic observations.",
+  "environment": "Local synthetic observations with source commits recorded per run. Native Windows and the full pinned three-browser matrix require the branch CI jobs. Historical runs are scoped to their original source.",
   "remaining": [
     "Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output.",
     "Independent native verification of all original acceptance criteria."

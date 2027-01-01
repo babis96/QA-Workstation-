@@ -2,12 +2,12 @@
   "schema_version": 1,
   "package_id": "QA-0504",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "588563b602aa623dcc95886a49a0b07136062265",
+  "source_commit": "4a902a02ae0d697aef3608c549d32de3af4e0cb8",
   "engineering_complete": false,
   "artifacts": [
     {
       "path": ".backlog/verification-handoff.json",
-      "sha256": "c58a302a78901627d60351791fffd50b2e503ef6c0863a001b609ee80946d702"
+      "sha256": "51fa55da4516674e9df372c66e329854fcb6dd9b59d9c8442e4421be161e339b"
     },
     {
       "path": "docs/independent-ci.md",
@@ -320,7 +320,8 @@
         "mandatory suite paths accept both module formats and reject traversal"
       ],
       "log_path": ".backlog/evidence/logs/QA-0504-scoped-refresh.log",
-      "log_sha256": "662801b01d9565ec89fe313437bd8b0047e5a9c74975ea3335f8013b15be46a5"
+      "log_sha256": "662801b01d9565ec89fe313437bd8b0047e5a9c74975ea3335f8013b15be46a5",
+      "evidence_scope": "Historical local observation at the recorded source commit. Re-evaluation is required for current acceptance."
     },
     {
       "command": "node --test --test-reporter=spec --test-concurrency=1 tests/product-gate-attestation.test.mjs tests/product-gate-verifier.test.mjs",
@@ -338,7 +339,43 @@
       "log_path": ".backlog/evidence/logs/QA-0504-rubric-refresh.log",
       "log_sha256": "d6a82a78b8f18f3a5010a5195673a23bfd9ea4397525c4542b5f4f35b68de7c2",
       "source_commit": "588563b602aa623dcc95886a49a0b07136062265",
-      "environment": "Local synthetic checks of the refreshed source-bound handoff."
+      "environment": "Local synthetic checks of the refreshed source-bound handoff.",
+      "evidence_scope": "Historical local observation at the recorded source commit. Re-evaluation is required for current acceptance."
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/product-gate-attestation.test.mjs tests/product-gate-verifier.test.mjs tests/product-gate-safe-diagnostics.test.mjs tests/first-client-review-desk.test.mjs tests/comparison-proof.test.mjs tests/first-client-failure-cause.test.mjs",
+      "exit_code": 0,
+      "executed": 21,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "comparison binds tenant, origin, policy and baseline while allowing a new build",
+        "foreign or same-build retests cannot close or expose a private ledger",
+        "unbound historical ledgers cannot be silently adopted",
+        "a build with a previously observed failure cannot close the finding",
+        "comparison refuses public, linked and oversized input files",
+        "signed build provenance rejects tampering, foreign scope and expired evidence",
+        "comparison CLI binds signed deployments and protects the ledger from untrusted input",
+        "offline build signing binds independently pinned bytes and refuses unsafe files",
+        "financial failure causes retain the asserted field and do not infer a selector failure",
+        "unclassified failures cannot acquire a financial or visibility cause from arbitrary text",
+        "report intelligence retains distinct financial and unknown causes for the original cases",
+        "review desk ranks only approved findings and preserves evidence and action criteria",
+        "finding review rejects a producer using the same signing key",
+        "finding review desk rejects a fabricated or altered fixture audit",
+        "private review previews escape text and reject changed capture bytes",
+        "dashboard and CLI fail closed without independently pinned complete gate evidence",
+        "gate diagnostics expose only pinned names and fixed categories",
+        "gate diagnostics allow only fixed source locations and error codes",
+        "mandatory verifier rejects missing, duplicate, skipped and forged summaries",
+        "mandatory verifier rejects missing or misplaced TAP plans and truncated trailers",
+        "mandatory suite paths accept both module formats and reject traversal"
+      ],
+      "raw_sha256": "3b03c60fab5e1468b5754ac9d4994e5c41550189e9917b54c3987855adafccbb",
+      "log_path": ".backlog/evidence/logs/first-client-4a902a-extra.log",
+      "log_sha256": "3b03c60fab5e1468b5754ac9d4994e5c41550189e9917b54c3987855adafccbb",
+      "source_commit": "4a902a02ae0d697aef3608c549d32de3af4e0cb8",
+      "environment": "Clean source checkout, synthetic local tests."
     }
   ],
   "coverage": [
@@ -552,7 +589,7 @@
       "remaining": "Selected local checks cover only part of the original acceptance. Independent reviewer enrollment and actual signed decisions for the original phase and FIX contracts remain required. Synthetic identity and packet tests do not confer trust or establish original acceptance."
     }
   ],
-  "environment": "Clean detached checkout. All recorded checks are local synthetic observations.",
+  "environment": "Local synthetic observations with source commits recorded per run. Native Windows and the full pinned three-browser matrix require the branch CI jobs. Historical runs are scoped to their original source.",
   "remaining": [
     "Independent reviewer enrollment and actual signed decisions for the original phase and FIX contracts remain required. Synthetic identity and packet tests do not confer trust or establish original acceptance.",
     "Independent native verification of all original acceptance criteria."

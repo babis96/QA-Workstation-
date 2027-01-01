@@ -7,7 +7,7 @@
   "title": "Privacy, tenant isolation and export audit",
   "outcome": "Privacy, tenant isolation and export audit with scoped evidence and preserved original requirements.",
   "status": "awaiting_verification",
-  "revision": 23,
+  "revision": 27,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -77,7 +77,7 @@
   ],
   "limits": {
     "minutes": 120,
-    "attempts": 7,
+    "attempts": 8,
     "max_spend_minor": 0,
     "currency": "EUR"
   },
@@ -251,6 +251,30 @@
     },
     {
       "at": 1798789754,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798797083,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Inspect and improve legacy diagnostics and accessibility evidence for first-client handoff."
+    },
+    {
+      "at": 1798797084,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "One extra zero-cost attempt for scoped evidence diagnostics and accessibility regression. | before=fde34918575ed704d3dee8b278239615033eb36769913ca850baac6396de8b01 after=157876a3701e7d0568adbad639668779bd7743fc7258acd76041f36ab8c4e35a"
+    },
+    {
+      "at": 1798797085,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798799157,
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"

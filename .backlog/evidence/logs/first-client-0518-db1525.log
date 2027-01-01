@@ -1,0 +1,76 @@
+✔ concurrent CLI approval activates exactly once after preflight and exception resolution (6850.571371ms)
+✔ synthetic order catalog contains 20 distinct scoped scenarios (14.017062ms)
+✔ 20 distinct storefront scenarios reproduce their expected browser findings (13004.192208ms)
+ℹ {"kind":"chromium-observation-only","scenario":"product_healthy","scope":{"tenantId":"tenant_a","orderId":"order_product_healthy","runId":"run_a"},"expected":[],"actual":[],"sha256":"1c98b5d42b14586c4af60a9a018343ad3e23026ff464bd4d9ef25e9cb0f783fa"}
+ℹ {"kind":"chromium-observation-only","scenario":"cart_ui_total","scope":{"tenantId":"tenant_a","orderId":"order_cart_ui_total","runId":"run_a"},"expected":["ui:totalMinor"],"actual":[{"source":"ui","field":"totalMinor","expected":2400,"actual":2399,"confirmed":true}],"sha256":"5b569fb6699433635d23e74899bec93b1562126fa2fd7adce302b685928f63d7"}
+ℹ {"kind":"chromium-observation-only","scenario":"checkout_api_total","scope":{"tenantId":"tenant_a","orderId":"order_checkout_api_total","runId":"run_a"},"expected":["api:totalMinor"],"actual":[{"source":"api","field":"totalMinor","expected":2400,"actual":2398,"confirmed":true}],"sha256":"563bfe5f352c13fa4c1d3fb992366d3d3059b74bc5137f6b132dd3c3d488f1af"}
+ℹ {"kind":"chromium-observation-only","scenario":"product_ui_stock","scope":{"tenantId":"tenant_a","orderId":"order_product_ui_stock","runId":"run_a"},"expected":["ui:stock"],"actual":[{"source":"ui","field":"stock","expected":5,"actual":4,"confirmed":true}],"sha256":"bfbcb4e5b7c232031a53164736bcab887f9cae24d706169608fc0eec572c01ae"}
+ℹ {"kind":"chromium-observation-only","scenario":"category_api_stock","scope":{"tenantId":"tenant_a","orderId":"order_category_api_stock","runId":"run_a"},"expected":["api:stock"],"actual":[{"source":"api","field":"stock","expected":5,"actual":4,"confirmed":true}],"sha256":"4ac18409c981a29cf1dddf80c556f60a51d8022509e8b97730b88771744434a7"}
+ℹ {"kind":"chromium-observation-only","scenario":"cart_both_totals","scope":{"tenantId":"tenant_a","orderId":"order_cart_both_totals","runId":"run_a"},"expected":["ui:totalMinor","api:totalMinor"],"actual":[{"source":"ui","field":"totalMinor","expected":2400,"actual":2398,"confirmed":true},{"source":"api","field":"totalMinor","expected":2400,"actual":2398,"confirmed":true}],"sha256":"1d84bba4900c9020a20e68bb17e370c6e35cd07d6c1c34e1d52d3564e9bf79e1"}
+ℹ {"kind":"chromium-observation-only","scenario":"product_both_stock","scope":{"tenantId":"tenant_a","orderId":"order_product_both_stock","runId":"run_a"},"expected":["ui:stock","api:stock"],"actual":[{"source":"ui","field":"stock","expected":5,"actual":4,"confirmed":true},{"source":"api","field":"stock","expected":5,"actual":4,"confirmed":true}],"sha256":"d86762f0cebad23911b01ee9710482339f8aff32cd833f3131782a5475cfcc49"}
+ℹ {"kind":"chromium-observation-only","scenario":"category_healthy","scope":{"tenantId":"tenant_a","orderId":"order_category_healthy","runId":"run_a"},"expected":[],"actual":[],"sha256":"8684e5ad6ed0d813e8e17ae33916fe08081a47a343175304218d19f8de1a009a"}
+ℹ {"kind":"chromium-observation-only","scenario":"checkout_ui_values","scope":{"tenantId":"tenant_a","orderId":"order_checkout_ui_values","runId":"run_a"},"expected":["ui:totalMinor","ui:stock"],"actual":[{"source":"ui","field":"totalMinor","expected":2400,"actual":2300,"confirmed":true},{"source":"ui","field":"stock","expected":5,"actual":3,"confirmed":true}],"sha256":"0b856c85ea0fbef752d795555f52d51b6204f1a0b377f8398c068e056bbe8f87"}
+ℹ {"kind":"chromium-observation-only","scenario":"cart_api_values","scope":{"tenantId":"tenant_a","orderId":"order_cart_api_values","runId":"run_a"},"expected":["api:totalMinor","api:stock"],"actual":[{"source":"api","field":"totalMinor","expected":2400,"actual":2300,"confirmed":true},{"source":"api","field":"stock","expected":5,"actual":3,"confirmed":true}],"sha256":"18db59e405a062046a8f6d88edc1ce686cb613ae586d038c5e68347724d66772"}
+ℹ {"kind":"chromium-observation-only","scenario":"product_split_values","scope":{"tenantId":"tenant_a","orderId":"order_product_split_values","runId":"run_a"},"expected":["ui:totalMinor","api:stock"],"actual":[{"source":"ui","field":"totalMinor","expected":2400,"actual":2390,"confirmed":true},{"source":"api","field":"stock","expected":5,"actual":2,"confirmed":true}],"sha256":"e4982a850156cdbb2527c42b404d37988e4a18587850003e54f09e837300f64d"}
+ℹ {"kind":"chromium-observation-only","scenario":"category_split_values","scope":{"tenantId":"tenant_a","orderId":"order_category_split_values","runId":"run_a"},"expected":["api:totalMinor","ui:stock"],"actual":[{"source":"ui","field":"stock","expected":5,"actual":2,"confirmed":true},{"source":"api","field":"totalMinor","expected":2400,"actual":2390,"confirmed":true}],"sha256":"88b8f21ced4b67236a827e7cf1a8d920bd4e3b95d50043a06430cb49c3fd6178"}
+ℹ {"kind":"chromium-observation-only","scenario":"checkout_healthy","scope":{"tenantId":"tenant_a","orderId":"order_checkout_healthy","runId":"run_a"},"expected":[],"actual":[],"sha256":"a8027278fc2925f307b127067d8a789d024adef96f9d1d8c65750c35037031b5"}
+ℹ {"kind":"chromium-observation-only","scenario":"product_theme_total","scope":{"tenantId":"tenant_a","orderId":"order_product_theme_total","runId":"run_a"},"expected":["ui:totalMinor"],"actual":[{"source":"ui","field":"totalMinor","expected":2400,"actual":2200,"confirmed":true}],"sha256":"1b8a3ff950bf0ad6838c7d953e9b63b7674ddb02e160d849714f8bb7f233d5cf"}
+ℹ {"kind":"chromium-observation-only","scenario":"cart_theme_stock","scope":{"tenantId":"tenant_a","orderId":"order_cart_theme_stock","runId":"run_a"},"expected":["api:stock"],"actual":[{"source":"api","field":"stock","expected":5,"actual":0,"confirmed":true}],"sha256":"9e0e9e97b5f3b0921c1bb0cc034f9233b7a4ccb75bc031c670f7609cf4010d24"}
+ℹ {"kind":"chromium-observation-only","scenario":"checkout_mixed_total","scope":{"tenantId":"tenant_a","orderId":"order_checkout_mixed_total","runId":"run_a"},"expected":["ui:totalMinor","api:totalMinor","ui:stock"],"actual":[{"source":"ui","field":"totalMinor","expected":2400,"actual":2390,"confirmed":true},{"source":"ui","field":"stock","expected":5,"actual":1,"confirmed":true},{"source":"api","field":"totalMinor","expected":2400,"actual":2390,"confirmed":true}],"sha256":"f6f44be8dd51e94c03bc806f06df74182bc4c2a866cba80826890969cf2793f0"}
+ℹ {"kind":"chromium-observation-only","scenario":"category_mixed_stock","scope":{"tenantId":"tenant_a","orderId":"order_category_mixed_stock","runId":"run_a"},"expected":["ui:stock","api:stock","api:totalMinor"],"actual":[{"source":"ui","field":"stock","expected":5,"actual":2,"confirmed":true},{"source":"api","field":"totalMinor","expected":2400,"actual":2100,"confirmed":true},{"source":"api","field":"stock","expected":5,"actual":2,"confirmed":true}],"sha256":"8a5f12e97682aafba74434c5a48141bdd1508ad3bb72f5cac2fcf26d07dfcc59"}
+ℹ {"kind":"chromium-observation-only","scenario":"cart_healthy","scope":{"tenantId":"tenant_a","orderId":"order_cart_healthy","runId":"run_a"},"expected":[],"actual":[],"sha256":"ee66b07e28eb6528baeffcfd0fd02141f761fbbad83ba157d6670a96055b8b80"}
+ℹ {"kind":"chromium-observation-only","scenario":"checkout_distinct_totals","scope":{"tenantId":"tenant_a","orderId":"order_checkout_distinct_totals","runId":"run_a"},"expected":["ui:totalMinor","api:totalMinor"],"actual":[{"source":"ui","field":"totalMinor","expected":2400,"actual":2399,"confirmed":true},{"source":"api","field":"totalMinor","expected":2400,"actual":2397,"confirmed":true}],"sha256":"3433ffb7a75ce5fb80acdc9f9fb5902ad990076ffed1c2549324825294c31273"}
+ℹ {"kind":"chromium-observation-only","scenario":"product_distinct_stock","scope":{"tenantId":"tenant_a","orderId":"order_product_distinct_stock","runId":"run_a"},"expected":["ui:stock","api:stock"],"actual":[{"source":"ui","field":"stock","expected":5,"actual":4,"confirmed":true},{"source":"api","field":"stock","expected":5,"actual":3,"confirmed":true}],"sha256":"50f4d12d69825152b1ddd46a02f72ea0dc0ad80a50c38f89008699367c6d97ca"}
+✔ stop before claim blocks execution and a resumed store retains its generation (59.185204ms)
+✔ a restarted worker cannot claim while the persistent stop is set (277.897387ms)
+✔ a stop and resume in another process aborts an in-flight HTTP response (303.310673ms)
+✔ stopping during browser navigation closes the old context and prevents subsequent requests (1644.60715ms)
+✔ a version 27 store migrates stop generation without losing its stop state (30.185338ms)
+✔ resource limits reject invalid budgets and paid calls before launch (1.352865ms)
+✔ local jobs do not inherit provider credentials (57.07519ms)
+✔ kernel address space limit rejects an oversized allocation (35.5047ms)
+✔ CPU and sampled resident memory limits stop the process group (1149.24344ms)
+✔ wall deadline and cancellation terminate running local jobs (649.408576ms)
+✔ exiting a local job cleans up remaining process group members (152.775523ms)
+✔ rule questionnaire projects a complete reviewed draft (20.54486ms)
+✔ rule observations preserve conflicting provenance (76.848099ms)
+✔ explicit answers resolve conflicting rule observations (3.092271ms)
+✔ rule sources reject credentials query and invalid timestamps (0.704349ms)
+✔ rule inputs reject unknown fields and cross tenant scope errors (0.47227ms)
+✔ disabled rule branches discard irrelevant amounts (2.055682ms)
+✔ contradictory tax rules remain unresolved (1.451543ms)
+✔ altered rule drafts cannot be projected (2.264946ms)
+✔ multilingual controls distinguish buy now from cart (1.325133ms)
+✔ unknown controls abstain and searchbox semantics remain usable (2.368823ms)
+✔ discovery discards raw labels values and markup (3.239062ms)
+✔ discovery rejects foreign links and orphan variants (1.577472ms)
+✔ discovery rejects dangling edges and duplicate nodes (2.608043ms)
+✔ discovery deduplicates edges without inventing products (1.039203ms)
+✔ calibration separates precision and abstention (0.924671ms)
+✔ calibration rejects training leakage and duplicate cases (1.441288ms)
+✔ onboarding integrates local drafts without authorization (5.135754ms)
+✔ onboarding rejects external discovery and malformed drafts (1.759196ms)
+✔ report groups repeated evidence without inventing revenue (4.156892ms)
+✔ report does not count reused evidence as independent (0.698611ms)
+✔ report retains contradictions and separates severity (0.477128ms)
+✔ report rejects foreign scope and conflicting evidence identities (1.658013ms)
+✔ local review keeps blocked coverage separate from passes (1.129609ms)
+✔ tenant limits share the existing reservation ledger (48.912228ms)
+✔ queue rejects paid or unverified requests and collisions (23.950527ms)
+✔ queue retries only explicit safe failures within attempts (26.651633ms)
+✔ queue refuses stale tokens and never retries uncertain work (23.308987ms)
+✔ stop generation blocks claims and completion after stop (17.081671ms)
+✔ orphan reconciliation requires confirmed stopped operator (21.750963ms)
+✔ queue enforces aggregate byte and request budgets across attempts (21.412754ms)
+✔ queue claims are atomic across processes (713.991029ms)
+✔ queued fixture planning binds scope without running a browser (22.054559ms)
+✔ queued fixture planning rejects changed bindings (8.074915ms)
+✔ signed offline events advance only reviewed fixture orders once (26.532956ms)
+ℹ tests 48
+ℹ suites 0
+ℹ pass 48
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 30094.493458

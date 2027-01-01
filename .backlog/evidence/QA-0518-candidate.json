@@ -2,7 +2,7 @@
   "schema_version": 1,
   "package_id": "QA-0518",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "f0ee523e71b64d78c0c43df2d1cfe14109504946",
+  "source_commit": "4a902a02ae0d697aef3608c549d32de3af4e0cb8",
   "engineering_complete": false,
   "artifacts": [
     {
@@ -35,7 +35,7 @@
     },
     {
       "path": "lib/phase-eh-service.mjs",
-      "sha256": "6476f1a3e3d2d683bf2c401b779168b8f259828ca0681f11f6c356e44ce8538e"
+      "sha256": "b8e12c68788813e4cb6c892cf6f20c5f0412528add9455cd66ddaeed061024eb"
     },
     {
       "path": "scripts/ecja-blind-benchmark.mjs",
@@ -129,7 +129,9 @@
         "signed offline events advance only reviewed fixture orders once"
       ],
       "log_path": ".backlog/evidence/logs/QA-0518-f0ee52-r0.log",
-      "log_sha256": "f0a61f6d9b278da39e3d36a33cbdc37d5a6e9c555afb0fe2d78113193dc4e9b3"
+      "log_sha256": "f0a61f6d9b278da39e3d36a33cbdc37d5a6e9c555afb0fe2d78113193dc4e9b3",
+      "source_commit": "f0ee523e71b64d78c0c43df2d1cfe14109504946",
+      "evidence_scope": "Historical local observation at the recorded source commit. Re-evaluation is required for current acceptance."
     },
     {
       "command": "node --test --test-reporter=spec --test-concurrency=1 tests/local-resource-budget.test.mjs",
@@ -146,7 +148,71 @@
         "exiting a local job cleans up remaining process group members"
       ],
       "log_path": ".backlog/evidence/logs/QA-0518-f0ee52-r1.log",
-      "log_sha256": "cb449ec10f43491e8833902c4d21e88b492a15a448b8686dd88c45121985d829"
+      "log_sha256": "cb449ec10f43491e8833902c4d21e88b492a15a448b8686dd88c45121985d829",
+      "source_commit": "f0ee523e71b64d78c0c43df2d1cfe14109504946",
+      "evidence_scope": "Historical local observation at the recorded source commit. Re-evaluation is required for current acceptance."
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/fixture-order-scenarios.test.mjs tests/qbe-order-fixture.test.cjs tests/fixture-activation-concurrency.test.mjs tests/fixture-stop-monitor.test.mjs tests/product-local-workflows.test.mjs tests/local-resource-budget.test.mjs",
+      "exit_code": 0,
+      "executed": 48,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "concurrent CLI approval activates exactly once after preflight and exception resolution",
+        "synthetic order catalog contains 20 distinct scoped scenarios",
+        "20 distinct storefront scenarios reproduce their expected browser findings",
+        "stop before claim blocks execution and a resumed store retains its generation",
+        "a restarted worker cannot claim while the persistent stop is set",
+        "a stop and resume in another process aborts an in-flight HTTP response",
+        "stopping during browser navigation closes the old context and prevents subsequent requests",
+        "a version 27 store migrates stop generation without losing its stop state",
+        "resource limits reject invalid budgets and paid calls before launch",
+        "local jobs do not inherit provider credentials",
+        "kernel address space limit rejects an oversized allocation",
+        "CPU and sampled resident memory limits stop the process group",
+        "wall deadline and cancellation terminate running local jobs",
+        "exiting a local job cleans up remaining process group members",
+        "rule questionnaire projects a complete reviewed draft",
+        "rule observations preserve conflicting provenance",
+        "explicit answers resolve conflicting rule observations",
+        "rule sources reject credentials query and invalid timestamps",
+        "rule inputs reject unknown fields and cross tenant scope errors",
+        "disabled rule branches discard irrelevant amounts",
+        "contradictory tax rules remain unresolved",
+        "altered rule drafts cannot be projected",
+        "multilingual controls distinguish buy now from cart",
+        "unknown controls abstain and searchbox semantics remain usable",
+        "discovery discards raw labels values and markup",
+        "discovery rejects foreign links and orphan variants",
+        "discovery rejects dangling edges and duplicate nodes",
+        "discovery deduplicates edges without inventing products",
+        "calibration separates precision and abstention",
+        "calibration rejects training leakage and duplicate cases",
+        "onboarding integrates local drafts without authorization",
+        "onboarding rejects external discovery and malformed drafts",
+        "report groups repeated evidence without inventing revenue",
+        "report does not count reused evidence as independent",
+        "report retains contradictions and separates severity",
+        "report rejects foreign scope and conflicting evidence identities",
+        "local review keeps blocked coverage separate from passes",
+        "tenant limits share the existing reservation ledger",
+        "queue rejects paid or unverified requests and collisions",
+        "queue retries only explicit safe failures within attempts",
+        "queue refuses stale tokens and never retries uncertain work",
+        "stop generation blocks claims and completion after stop",
+        "orphan reconciliation requires confirmed stopped operator",
+        "queue enforces aggregate byte and request budgets across attempts",
+        "queue claims are atomic across processes",
+        "queued fixture planning binds scope without running a browser",
+        "queued fixture planning rejects changed bindings",
+        "signed offline events advance only reviewed fixture orders once"
+      ],
+      "raw_sha256": "b3b2a2e8e7a0e938b3a43476905fb2b722dafb85ff7b17a00cf79dd7fbae60ea",
+      "log_path": ".backlog/evidence/logs/first-client-0518-db1525.log",
+      "log_sha256": "b3b2a2e8e7a0e938b3a43476905fb2b722dafb85ff7b17a00cf79dd7fbae60ea",
+      "source_commit": "db15255aae31bfa080f0834dc3d402ee303ac5e6",
+      "environment": "Clean source checkout, synthetic local tests. Browser-specific full matrix requires CI."
     }
   ],
   "coverage": [
@@ -330,7 +396,7 @@
       "remaining": "Linux per-process kernel CPU and address-space limits, sampled group CPU and resident memory, deadlines, cancellation and credential removal are exercised. Sampling can miss peaks. Independent acceptance and target-host verification remain required."
     }
   ],
-  "environment": "Clean detached checkout. All recorded checks are local synthetic observations.",
+  "environment": "Local synthetic observations with source commits recorded per run. Native Windows and the full pinned three-browser matrix require the branch CI jobs. Historical runs are scoped to their original source.",
   "remaining": [
     "The 200-case blind lab and 20 Chromium scenarios are synthetic. Full three-browser private delivery, human approval and independent verification remain required.",
     "Independent native verification of all original acceptance criteria."
