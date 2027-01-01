@@ -75,5 +75,5 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          export NODE_OPTIONS="--require=$GITHUB_WORKSPACE/scripts/qa-pdf-context-diagnostic.cjs"
+          export NODE_OPTIONS="--require=$GITHUB_WORKSPACE/scripts/qa-pdf-failure-diagnostic.cjs"
           node scripts/qa-gate-pair-diagnostic.mjs
