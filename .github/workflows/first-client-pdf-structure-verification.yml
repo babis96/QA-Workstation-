@@ -42,9 +42,11 @@ jobs:
             apt-get install -y --no-install-recommends python3 poppler-utils fonts-noto-core fontconfig
           fi
       - name: Check backlog protocol
+        shell: bash
         env:
           PYTHONDONTWRITEBYTECODE: '1'
         run: |
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0="$GITHUB_WORKSPACE"
           python3 .backlog/backlog.py --root . lint
           python3 -m unittest discover -s tests/python -p test_backlog_protocol.py -v
       - name: Install pinned dependencies
