@@ -78,7 +78,7 @@ jobs:
           node scripts/product-gate-inputs.mjs > "$RUNNER_TEMP/qa-product-inputs.json"
           manifest=$(node -p "require(process.env.RUNNER_TEMP+'/qa-product-inputs.json').manifestSha")
           source=$(node -p "require(process.env.RUNNER_TEMP+'/qa-product-inputs.json').sourceSha")
-          export NODE_OPTIONS="--require=$GITHUB_WORKSPACE/scripts/qa-pdf-name-diagnostic.cjs"
+          export NODE_OPTIONS="--require=$GITHUB_WORKSPACE/scripts/qa-pdf-context-diagnostic.cjs"
           log="$RUNNER_TEMP/qa-diagnostic-gates.log"
           out="$RUNNER_TEMP/qa-diagnostic-gates"
           trap 'rm -rf -- "$out"; rm -f -- "$log"' EXIT
