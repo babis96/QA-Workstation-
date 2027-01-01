@@ -7,7 +7,7 @@
   "title": "First-client operator runbook and acceptance preflight",
   "outcome": "First-client operator runbook and acceptance preflight with scoped evidence and preserved original requirements.",
   "status": "awaiting_verification",
-  "revision": 12,
+  "revision": 15,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -177,6 +177,24 @@
     },
     {
       "at": 1798825147,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798827391,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Use the pinned Playwright container after the CI system dependency installation timed out."
+    },
+    {
+      "at": 1798827392,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798827416,
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"
