@@ -66,6 +66,19 @@
 <label for="market-import">Εγγραφές JSON</label><textarea id="market-import" rows="8" spellcheck="false">[]</textarea>
 <button id="market-preview">Προεπισκόπηση</button> <button id="market-commit" disabled>Εισαγωγή</button>
 <button id="market-export">Εξαγωγή CSV</button><pre id="import-output"></pre></section>
+<section><h2>Συμφωνίες έργων</h2>
+<p>Η καταχώριση προσφοράς και έγκρισης παραμένει ιδιωτική. Η εκτέλεση απαιτεί ξεχωριστή άδεια στόχου.</p>
+<label for="engagement-id">Κωδικός έργου</label><input id="engagement-id" autocomplete="off">
+<button id="engagement-template">Πρότυπο προσχεδίου</button>
+<label for="engagement-create-input">Προσφορά JSON</label><textarea id="engagement-create-input" rows="8" spellcheck="false"></textarea>
+<button id="engagement-create">Δημιουργία προσχεδίου</button>
+<button id="engagement-load">Φόρτωση έργου</button>
+<label for="engagement-action">Ενέργεια</label><select id="engagement-action">
+<option value="issue">Καταχώριση έκδοσης</option><option value="authorize">Καταχώριση έγκρισης πελάτη</option>
+<option value="close">Κλείσιμο</option><option value="cancel">Ακύρωση</option><option value="delete">Διαγραφή κλειστού έργου</option></select>
+<button id="engagement-prepare">Προετοιμασία στοιχείων</button>
+<label for="engagement-change-input">Στοιχεία ενέργειας JSON</label><textarea id="engagement-change-input" rows="5" spellcheck="false"></textarea>
+<button id="engagement-change">Καταχώριση ενέργειας</button><pre id="engagement-output"></pre></section>
 <section><h2>Ανάκληση άδειας</h2><label for="grant-id">Αναγνωριστικό άδειας</label>
 <input id="grant-id"><button id="grant-revoke">Ανάκληση άδειας και παραδόσεων</button></section>
 <p id="status" role="status" aria-live="polite"></p>

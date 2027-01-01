@@ -53,3 +53,7 @@ session and its own private configuration.
 This toolkit proves only the synthetic checks it actually runs. Real target
 authorization, data handling, delivery terms and independent certification
 require separate evidence. See LOCAL-READINESS.md.
+
+For managed quote records and authorization references, see
+docs/universal-qa/MANAGED-ENGAGEMENT.md. The workspace records decisions
+locally and does not send offers or collect payments.

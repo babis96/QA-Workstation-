@@ -58,7 +58,29 @@ test('local dashboard completes scoped CRUD, independent review and private deli
     await connect(reviewer);await page.fill('#selected',id);await page.click('#inspect');
     await page.waitForFunction(()=>document.querySelector('#report').textContent.includes('reconciled'));
     await page.click('#approve');await page.waitForFunction(()=>document.querySelector('#report').textContent.includes('"approved"'));
-    await connect(owner);await page.fill('#selected',id);await page.click('#inspect');
+    const prospect=await call('/v1/prospects',operator,{revision:0,prospect:{name:'Synthetic SaaS',
+      website:'https://example.com/',segment:'saas',needs:[],proofRuns:[id],
+      sources:[{kind:'docs',url:'https://example.com/docs',observedAt:Date.now(),supports:['saas-crud']}]}});
+    assert.equal(prospect.status,200);
+    await connect(owner);
+    await page.fill('#offer-prospect',prospect.body.id);await page.click('#engagement-template');
+    const template=JSON.parse(await page.inputValue('#engagement-create-input'));
+    template.scope=['saas-crud'];template.priceCents=5000;
+    await page.fill('#engagement-create-input',JSON.stringify(template));await page.click('#engagement-create');
+    await page.waitForFunction(()=>document.querySelector('#engagement-output').textContent.includes('"draft"'));
+    await page.click('#engagement-prepare');await page.click('#engagement-change');
+    await page.waitForFunction(()=>document.querySelector('#engagement-output').textContent.includes('"issued"'));
+    await page.selectOption('#engagement-action','authorize');await page.click('#engagement-prepare');
+    await page.waitForFunction(()=>document.querySelector('#engagement-change-input').value.includes('quoteDigest'));
+    const approval=JSON.parse(await page.inputValue('#engagement-change-input'));
+    Object.assign(approval,{reference:'test-approval',targetOrigin:'https://staging.example.com',
+      approvedAt:Date.now(),expiresAt:Date.now()+86400000});
+    await page.fill('#engagement-change-input',JSON.stringify(approval));await page.click('#engagement-change');
+    await page.waitForFunction(()=>document.querySelector('#engagement-output').textContent.includes('"authorized"'));
+    await page.selectOption('#engagement-action','close');await page.click('#engagement-prepare');
+    await page.click('#engagement-change');
+    await page.waitForFunction(()=>document.querySelector('#engagement-output').textContent.includes('"closed"'));
+    await page.fill('#selected',id);await page.click('#inspect');
     await page.waitForFunction(()=>document.querySelector('#report').textContent.includes('"approved"'));
     await page.fill('#recipient','client');await page.click('#publish');
     await page.waitForFunction(()=>document.querySelector('#delivery').value.startsWith('d-'));
