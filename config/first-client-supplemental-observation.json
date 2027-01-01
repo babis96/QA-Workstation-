@@ -160,5 +160,25 @@
     "run": 53186710409,
     "job": 164702526193,
     "originalReportSha256": "0bab42bf538f4e7c827aff055fddb5a76a8a413e2db372bf9cce926d29ebd6ad"
-  }
+  },
+  "originalCoverage": {
+    "QA-0523": {
+      "total": 28,
+      "unmapped": [
+        "QBE-015",
+        "QBE-016",
+        "QBE-017",
+        "QBE-018",
+        "QBE-020"
+      ]
+    },
+    "QA-0524": {
+      "total": 19,
+      "unmapped": []
+    }
+  },
+  "scopeLimitations": [
+    "Mapped local witnesses only. Original rows without direct witnesses remain unverified.",
+    "Independent source, legal, manual-label and production promotion decisions are not established."
+  ]
 }
