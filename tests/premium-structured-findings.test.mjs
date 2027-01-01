@@ -45,6 +45,8 @@ test('structured findings remove duplicate execution groups and retain rejected 
  const rejected=fixture(undefined,true);
  const html=renderLocalizedPremium(rejected.data,'en',{reviewDesk:rejected.desk});
  assert.doesNotMatch(section(html,'detail'),/<article class="finding">/);
+ assert.match(section(html,'detail'),/No recorded data/);
+ assert.match(section(html,'detail'),/Original automated logs are retained separately/);
  assert.doesNotMatch(section(html,'findings'),/>A-\d+</);
  assert.equal(rejected.desk.rows.length,6);
 });

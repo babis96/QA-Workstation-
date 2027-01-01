@@ -42,7 +42,9 @@ export function projectStructuredFindings(html,data,lang,{structured=false}={}){
   if(retained!==findings.length)throw Error('STRUCTURED_FINDINGS_DETAIL_INVALID');
   // The appendix already explains private retention of the original logs.
   body=body.replace(/<p>(?:Original automated logs are retained separately|Τα πρωτογενή αυτοματοποιημένα logs διατηρούνται χωριστά)[\s\S]*?<\/p>/,'');
-  return findings.length?body:body+'<p>'+escape(L('No findings available for this report.','Δεν υπάρχουν ευρήματα προς παρουσίαση.'))+'</p>';
+  return findings.length?body:body+'<div class="notice">'+escape(L('No recorded data','Δεν υπάρχουν καταγεγραμμένα δεδομένα'))+'</div><p>'+
+   escape(L('Original automated logs are retained separately for authorized technical review.',
+    'Τα πρωτογενή αυτοματοποιημένα logs διατηρούνται χωριστά για εξουσιοδοτημένο τεχνικό έλεγχο.'))+'</p>';
  });
  section('summary',body=>{
   const heading=/^[\s\S]*?<\/h1>/.exec(body);
