@@ -2,7 +2,7 @@
   "schema_version": 1,
   "package_id": "QA-0503",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "57d0de66a4f3af1e9d1371ca668b35001bb33345",
+  "source_commit": "9f9888a5047f45d5c691ab33d8409a130f4fe4a5",
   "engineering_complete": false,
   "artifacts": [
     {
@@ -11,7 +11,7 @@
     },
     {
       "path": "certifications/PRODUCT-FIX-COMPLETION-AUDIT.json",
-      "sha256": "3bf3a4e33593d3f7da5cafe55b90e01f177c7782f3ba96bd1acd0fd9a2305dcd"
+      "sha256": "0a9681c071e6a1e21bc207d381590b5bb69a9e2a5c7553a2add251c5e1e19381"
     },
     {
       "path": "config/product-ecja-reuse.json",
@@ -19,7 +19,7 @@
     },
     {
       "path": "config/product-implementation-trace.json",
-      "sha256": "24eaca7bb0c82d33cc7bfc9adbc2a3c4d111b46ff5c827e0470bcf5d74ebf603"
+      "sha256": "5441279030cdbbfea758580b8a47c889eb676130ce65cdb1ad8d2d5f290b4080"
     },
     {
       "path": "config/product-mandatory-gates.json",
@@ -502,6 +502,35 @@
       "log_path": ".backlog/evidence/logs/first-client-57d0de6-0503-focused-0.log",
       "log_sha256": "c60d06202f975699186c08b598b9e374f8d86a4c209c2daed5feb81480739003",
       "source_commit": "57d0de66a4f3af1e9d1371ca668b35001bb33345",
+      "evidence_scope": "Local synthetic regression on the pinned source. No independent or external approval."
+    },
+    {
+      "command": "node --test --test-reporter=spec tests/implementation-trace.test.mjs tests/first-client-trace.test.mjs tests/product-gate-verifier.test.mjs tests/product-gate-safe-diagnostics.test.mjs",
+      "exit_code": 0,
+      "executed": 15,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "first-client trace preserves every source ID and never certifies static links",
+        "duplicate IDs, unknown links and duplicate candidate bindings are rejected",
+        "missing or partial independent anchors cannot create executed evidence",
+        "trace records lexical callers and named tests without certifying acceptance",
+        "trace rejects missing requirements and duplicate artifacts",
+        "trace rejects cycles and unknown task dependencies",
+        "source paths reject traversal and missing artifacts",
+        "an unrelated test cannot certify a candidate symbol",
+        "trace retains existing test bindings when additional callers are added",
+        "gate diagnostics expose only pinned names and fixed categories",
+        "gate diagnostics allow only fixed source locations and error codes",
+        "gate diagnostics classify PDF privacy failures without exposing document data",
+        "mandatory verifier rejects missing, duplicate, skipped and forged summaries",
+        "mandatory verifier rejects missing or misplaced TAP plans and truncated trailers",
+        "mandatory suite paths accept both module formats and reject traversal"
+      ],
+      "log_path": ".backlog/evidence/logs/QA-0503-audit-9f9888a.log",
+      "log_sha256": "fe0d7a9f55e27a4b72ea705ec602e203656a655bc757e6c0a1e8f0476fa17a17",
+      "source_commit": "9f9888a5047f45d5c691ab33d8409a130f4fe4a5",
+      "raw_sha256": "67c457ef127db4f060e5f9a36dd90efa0b543da66d9210fc1fc861e0198f8c86",
       "evidence_scope": "Local synthetic regression on the pinned source. No independent or external approval."
     }
   ],

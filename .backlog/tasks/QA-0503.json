@@ -7,7 +7,7 @@
   "title": "Exhaustive traceability and mandatory gates",
   "outcome": "Exhaustive traceability and mandatory gates with scoped evidence and preserved original requirements.",
   "status": "awaiting_verification",
-  "revision": 35,
+  "revision": 39,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -73,7 +73,7 @@
   ],
   "limits": {
     "minutes": 120,
-    "attempts": 10,
+    "attempts": 11,
     "max_spend_minor": 0,
     "currency": "EUR"
   },
@@ -319,6 +319,30 @@
     },
     {
       "at": 1798814655,
+      "actor": "audit-worker",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798815366,
+      "actor": "audit-worker",
+      "action": "reopen",
+      "detail": "Revalidate the refreshed FIX audit and corrected rehearsal suite pin."
+    },
+    {
+      "at": 1798815366,
+      "actor": "audit-worker",
+      "action": "amend",
+      "detail": "Authorize one zero-cost revalidation attempt for the audit and rehearsal pin corrections. Acceptance and risk remain unchanged. | before=a3739e8037c1199f717a15aac5195dd26f589049a19d56ec58514acb279d6144 after=a01d2b5863a0a5c79984cfdf4cba39aa1bc7a139fe7b01c95068c6e3668f831c"
+    },
+    {
+      "at": 1798815367,
+      "actor": "audit-worker",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798815367,
       "actor": "audit-worker",
       "action": "submit",
       "detail": "Submitted for verification"

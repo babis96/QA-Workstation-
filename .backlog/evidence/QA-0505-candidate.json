@@ -2,7 +2,7 @@
   "schema_version": 1,
   "package_id": "QA-0505",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "71e9f0004a1a07b02f8b45e30d00bbc4aa996514",
+  "source_commit": "02055ecfe0510c8069430b7de3d81c841ea957a4",
   "engineering_complete": false,
   "artifacts": [
     {
@@ -11,7 +11,7 @@
     },
     {
       "path": ".github/workflows/first-client-engineering.yml",
-      "sha256": "89e96bc606f744ace61bf54d03ab0595ccb75b97f1ac7b8f6791999f3a23066a"
+      "sha256": "60b13ba4deb11b8844321053b32326e57a59aaa1a16fc9ccbdb1a879d0301a14"
     },
     {
       "path": "config/first-client-export-inventory.json",
@@ -773,6 +773,48 @@
       "log_sha256": "fc39b65a433b7b4797028a30a0a31ac6e5aa7c821da0d17e97a1fc4def373690",
       "source_commit": "71e9f0004a1a07b02f8b45e30d00bbc4aa996514",
       "evidence_scope": "Local failure diagnostic redaction tests. No independent certification."
+    },
+    {
+      "command": "node --test --test-reporter=spec tests/first-client-output-witnesses.test.mjs tests/ecja-local-boundary.test.mjs tests/first-client-rehearsal.test.mjs tests/product-gate-safe-diagnostics.test.mjs tests/qbe-authorized-staging.test.cjs tests/qa-runtime-cache.test.mjs",
+      "exit_code": 0,
+      "executed": 28,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "local boundary worker observes all fixed API and safety contracts without external authority",
+        "owned boundary worker scrubs canaries and rejects invalid case selection",
+        "staging commands refuse missing authority without creating output",
+        "offline reinstall checks isolated cleanup and rejects divergent trees",
+        "local rehearsal checkpoints reject modification, wrong source and reordered stages",
+        "rehearsal refuses a dirty checkout before running any suite",
+        "rehearsal rejects relative or worktree output paths",
+        "gate diagnostics expose only pinned names and fixed categories",
+        "gate diagnostics allow only fixed source locations and error codes",
+        "gate diagnostics classify PDF privacy failures without exposing document data",
+        "cache verifies pinned bytes and detects file, mode and manifest changes",
+        "cache refuses escaping links and hardlinked files",
+        "existing installation lock is never removed by a failed claimant",
+        "public DNS excludes private, special, mapped and mixed answers",
+        "signed staging grant is scope-bound and expires",
+        "one-use grant rejects replay and preserves private observations",
+        "grant issuance requires an enrolled matching approver and bounded limits",
+        "private DNS and denied responses stop remaining requests",
+        "revoked approver is checked again after DNS",
+        "byte overflow and transport failures cannot become successful observations",
+        "access denial stops the run and redirects are never followed",
+        "domain verification and representative acceptance require distinct identities and keys",
+        "a concurrent stop and resume fences an in-flight staging request",
+        "staging cannot start without the durable stop store",
+        "the staging approver cannot reuse the representative identity or key",
+        "signed staging scope uses an encrypted, expiring credential without exporting it",
+        "staging credential scope expiry revocation and changed ciphertext deny transport",
+        "revoking a staging credential during a request discards its result"
+      ],
+      "log_path": ".backlog/evidence/logs/QA-0505-audit-02055ec.log",
+      "log_sha256": "8f55298983af783853e7a80eaafd68d3d25c71efc31e7fb7fe88cd48d63ab4b9",
+      "source_commit": "02055ecfe0510c8069430b7de3d81c841ea957a4",
+      "raw_sha256": "f9d0775459193334131d8d6b8a8bbfc1741c1edf3359c8968185a0dd26edee93",
+      "evidence_scope": "Local synthetic regression on the pinned source. No independent or external approval."
     }
   ],
   "coverage": [

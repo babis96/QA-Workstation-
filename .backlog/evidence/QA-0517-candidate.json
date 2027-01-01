@@ -2,7 +2,7 @@
   "schema_version": 1,
   "package_id": "QA-0517",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "0fcad0b3f970af3b77b695122ff8e04268c25387",
+  "source_commit": "02055ecfe0510c8069430b7de3d81c841ea957a4",
   "engineering_complete": false,
   "artifacts": [
     {
@@ -60,6 +60,18 @@
     {
       "path": "tests/qbe-work-time.test.cjs",
       "sha256": "7acc911486b5339fb3bbd294f5e92c00c8c913ea6771c4741e4697dc307ecbf9"
+    },
+    {
+      "path": "dashboard/index.html",
+      "sha256": "61b716ce62f850c019e6f7a302456ed15151e8571c27a82c15312533e140ea7e"
+    },
+    {
+      "path": "dashboard/server.mjs",
+      "sha256": "aa4a10fbc35ede070951e62fa95f2c12ee275037a5727ccc46405e0191e6d593"
+    },
+    {
+      "path": "tests/dashboard-ledger-ui.test.mjs",
+      "sha256": "74c45817bb5218c40c75132d838b96c3e65bb3daca474080aea8860cf11b8c09"
     }
   ],
   "verification": [
@@ -122,6 +134,59 @@
       "stdout_sha256": "6509fb8013bf23aa7cae9f3801fdf6ff5d763392405f3b0bb7f59b31d6b164bb",
       "environment": "Local Linux, headless WebKit with Playwright host validation disabled; diagnostic Chromium 158, Firefox and WebKit. Synthetic fixtures only.",
       "evidence_scope": "All eight local browser workflow tests passed, including 20 synthetic orders across three engines. No live customer or independent human approval."
+    },
+    {
+      "command": "node --test --test-reporter=spec tests/qbe-live-screen.test.cjs tests/dashboard-private-routes.test.mjs tests/dashboard-command-privacy.test.mjs tests/qbe-work-time.test.cjs tests/dashboard-local-boundary.test.mjs tests/product-dashboard-gates.test.mjs",
+      "exit_code": 0,
+      "executed": 24,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "dashboard streams lifecycle only when output contains split secrets",
+        "dashboard reports failure without exposing command or spawn errors",
+        "clipboard accepts only projected statuses and bounded retest commands",
+        "dashboard routes and clipboard use the reviewed boundaries",
+        "dashboard serves the clipboard boundary as a local JavaScript module",
+        "dashboard rejects nonlocal, cross-origin and unconfirmed actions",
+        "drafts and plans bind tenants, reject private data and preserve manifest hashes",
+        "private paths and contaminated historical records fail closed",
+        "concurrent plan updates serialize and clean interrupted temporary files",
+        "dashboard enforces same-origin requests and saves only unapproved drafts",
+        "private onboarding and handoff routes accept valid scoped drafts only",
+        "the dashboard uses the shared mandatory gate decision and rejects untrusted evidence",
+        "live screen separates failures and skipped steps and clears stale data",
+        "late polling cannot overwrite a newer stop result",
+        "operator pauses exclude idle time and machine time is reported separately",
+        "overlap, stale revisions, wrong actors and wrong scopes fail closed",
+        "interrupted intervals remain incomplete after a clock change",
+        "machine failure is recorded and original error survives",
+        "SQLite persists transitions and prevents event updates or deletes",
+        "schema 28 migrates to 29 without losing existing records",
+        "concurrent processes cannot start overlapping operator sessions",
+        "a killed process leaves an active session that can only be abandoned or closed with a comparable clock",
+        "private CLI records operator transitions and rejects unsafe input",
+        "authorized fixture failures record machine time and rejected requests record nothing"
+      ],
+      "log_path": ".backlog/evidence/logs/QA-0517-audit-02055ec.log",
+      "log_sha256": "6f9eb7e0733b7c67789a2e6c7fcd79e1dc459b6b57b86ee7cef454c0b917d667",
+      "source_commit": "02055ecfe0510c8069430b7de3d81c841ea957a4",
+      "raw_sha256": "e84aba3fddb3f3ca5942533b78db7d2b79257e8c4b7ff87b377d475d4bbe0140",
+      "evidence_scope": "Local synthetic regression on the pinned source. No independent or external approval."
+    },
+    {
+      "command": "QA_EH_CHROMIUM=/tmp/chromium PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1 node --test --test-reporter=spec tests/dashboard-ledger-ui.test.mjs",
+      "exit_code": 0,
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "dashboard distinguishes unavailable ledgers from verified empty results"
+      ],
+      "log_path": ".backlog/evidence/logs/QA-0517-ui-audit-02055ec.log",
+      "log_sha256": "8a39bb075975f2960137172b9a4d23f021e561a780ad2a7b28ff080979ddfa05",
+      "source_commit": "02055ecfe0510c8069430b7de3d81c841ea957a4",
+      "raw_sha256": "dcd8990154c011704f5a05eea813514bd4ef82b80e4ace87ad39763c25014623",
+      "evidence_scope": "Diagnostic only. Chromium is an alternate build and WebKit host validation was skipped. No pinned runtime or independent approval."
     }
   ],
   "coverage": [
