@@ -72,3 +72,25 @@ They only operate on private local fixture directories.
 Local tests use an isolated mock identity provider and generated keys. Real
 enrollment and an independent human decision remain necessary for a real
 delivery.
+
+## Finding review preview
+
+The local fixture service exposes `prepareFixtureFindingReview` and
+`renderFixtureFindingReview` for an already authorized, in-memory audit.
+Pass the independently provisioned evidence trust and any signed finding
+assessments. The preview is read-only and contains private screenshots.
+Keep it in an owner-only workspace. Use the offset and limit options to
+paginate large audits.
+
+The desk identifies each finding, its captured evidence and the digest needed
+for an authenticated review. Only signed approvals enter the top priorities.
+Rejected and unreproduced findings remain separate. The action plan lists an
+owner role, correction and acceptance condition. Effort remains unestimated
+until an operator supplies a real estimate.
+
+Use `createAuthenticatedFindingAssessment` with the exact scope, revision,
+finding ID and evidence digest from the desk. A distinct enrolled QA reviewer
+must complete the identity flow. Supply the resulting proof to staging in the
+same audit session. The service revalidates the capture, scope and signature
+and rejects a reviewer key shared with the evidence producer. A changed
+capture or scope needs a new review. The preview never publishes a package.

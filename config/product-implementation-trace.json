@@ -4,7 +4,7 @@
   "summary": {
     "requirements": 200,
     "blocked": 31,
-    "withStaticCallerAndTest": 159,
+    "withStaticCallerAndTest": 161,
     "independentlyVerified": 0
   },
   "phaseParents": [
@@ -75,7 +75,7 @@
       "links": {}
     },
     "dashboard.mjs": {
-      "sha256": "7fad6699fb293555e93e71f6ee4bad6e929dc601b786408d781e2e1032b2db4a",
+      "sha256": "7a531b562919c7aef8d2eb5763cd6a1449fcf4f5540669b29fe4b023a4dff01f",
       "exports": [],
       "links": {}
     },
@@ -94,7 +94,7 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 480
+              "line": 516
             }
           ],
           "testCandidates": [
@@ -312,7 +312,7 @@
       "links": {}
     },
     "dashboard/report-intelligence.mjs": {
-      "sha256": "050dd2725f0f1cfe104003c8f9431ec5600b4f3a4aeac8098b788ad913630a06",
+      "sha256": "5ebf4dd29518156bbdda92ca8e233d2dde157322ba282a3444d1e0d27e08467c",
       "exports": [
         "buildReportIntelligence"
       ],
@@ -336,7 +336,13 @@
               "line": 152
             }
           ],
-          "testCandidates": []
+          "testCandidates": [
+            {
+              "path": "tests/first-client-journey-evidence.test.mjs",
+              "line": 7,
+              "name": "journey evidence retains affected stages and the blocked checkout boundary"
+            }
+          ]
         }
       }
     },
@@ -618,7 +624,7 @@
       "links": {}
     },
     "lib/competitive-accessibility.mjs": {
-      "sha256": "d5816db188efab983caabe48751746cb8853c8d93d8f32259e97a52e103ba905",
+      "sha256": "69223b80cc9f0f99ccc07b1ac761494f92383d228c59bb6f452acbbee79b07fd",
       "exports": [
         "auditAccessibility"
       ],
@@ -630,7 +636,13 @@
               "line": 171
             }
           ],
-          "testCandidates": []
+          "testCandidates": [
+            {
+              "path": "tests/first-client-browser-runtime.test.mjs",
+              "line": 31,
+              "name": "axe records affected elements without exposing private labels or claiming compliance"
+            }
+          ]
         }
       }
     },
@@ -1025,11 +1037,11 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 610
+              "line": 646
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 616
+              "line": 652
             }
           ],
           "testCandidates": [
@@ -1059,7 +1071,7 @@
           "callerCandidates": [
             {
               "path": "dashboard.mjs",
-              "line": 294
+              "line": 320
             },
             {
               "path": "dashboard/server.mjs",
@@ -1078,7 +1090,7 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 610
+              "line": 646
             }
           ],
           "testCandidates": []
@@ -1087,7 +1099,7 @@
           "callerCandidates": [
             {
               "path": "dashboard.mjs",
-              "line": 292
+              "line": 318
             },
             {
               "path": "dashboard/server.mjs",
@@ -1111,7 +1123,7 @@
           "callerCandidates": [
             {
               "path": "dashboard.mjs",
-              "line": 293
+              "line": 319
             }
           ],
           "testCandidates": [
@@ -1131,11 +1143,11 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 505
+              "line": 541
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 618
+              "line": 654
             }
           ],
           "testCandidates": [
@@ -1453,7 +1465,7 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 344
+              "line": 345
             }
           ],
           "testCandidates": [
@@ -1492,7 +1504,7 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 283
+              "line": 284
             }
           ],
           "testCandidates": [
@@ -1507,23 +1519,23 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 71
+              "line": 72
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 94
+              "line": 95
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 107
+              "line": 108
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 216
+              "line": 217
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 608
+              "line": 644
             },
             {
               "path": "lib/signed-fixture-staging.mjs",
@@ -1583,11 +1595,11 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 137
+              "line": 138
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 220
+              "line": 221
             }
           ],
           "testCandidates": [
@@ -1607,7 +1619,7 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 128
+              "line": 129
             }
           ],
           "testCandidates": [
@@ -1646,7 +1658,7 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 426
+              "line": 427
             }
           ],
           "testCandidates": []
@@ -1655,7 +1667,7 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 355
+              "line": 356
             },
             {
               "path": "lib/qbe-evidence-provenance.cjs",
@@ -1696,7 +1708,7 @@
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 309
+              "line": 310
             }
           ],
           "testCandidates": [
@@ -1732,15 +1744,15 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 247
+              "line": 248
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 332
+              "line": 333
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 428
+              "line": 429
             }
           ],
           "testCandidates": [
@@ -1755,15 +1767,15 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 363
+              "line": 364
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 401
+              "line": 402
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 409
+              "line": 410
             }
           ],
           "testCandidates": []
@@ -1776,27 +1788,27 @@
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 108
+              "line": 109
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 125
+              "line": 126
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 176
+              "line": 177
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 214
+              "line": 215
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 425
+              "line": 426
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 591
+              "line": 627
             },
             {
               "path": "scripts/phase-eh-live.mjs",
@@ -1815,7 +1827,7 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 428
+              "line": 429
             }
           ],
           "testCandidates": []
@@ -1840,7 +1852,7 @@
           "callerCandidates": [
             {
               "path": "dashboard/report-intelligence.mjs",
-              "line": 31
+              "line": 32
             },
             {
               "path": "lib/legacy-result-model.cjs",
@@ -1893,7 +1905,7 @@
           "callerCandidates": [
             {
               "path": "dashboard.mjs",
-              "line": 43
+              "line": 60
             }
           ],
           "testCandidates": []
@@ -1902,7 +1914,7 @@
           "callerCandidates": [
             {
               "path": "dashboard.mjs",
-              "line": 296
+              "line": 322
             }
           ],
           "testCandidates": [
@@ -1983,13 +1995,13 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 263
+              "line": 264
             }
           ],
           "testCandidates": [
             {
               "path": "tests/phase-eh-browser.test.mjs",
-              "line": 165,
+              "line": 166,
               "name": "F-08 ten controlled storefronts are discovered without per-shop code changes"
             }
           ]
@@ -2008,13 +2020,13 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 138
+              "line": 139
             }
           ],
           "testCandidates": [
             {
               "path": "tests/phase-eh-browser.test.mjs",
-              "line": 77,
+              "line": 78,
               "name": "F-08 ten controlled storefronts are discovered without per-shop code changes"
             }
           ]
@@ -2043,7 +2055,7 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 155
+              "line": 156
             }
           ],
           "testCandidates": []
@@ -2072,13 +2084,13 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 266
+              "line": 267
             }
           ],
           "testCandidates": [
             {
               "path": "tests/phase-eh-browser.test.mjs",
-              "line": 163,
+              "line": 164,
               "name": "F-08 ten controlled storefronts are discovered without per-shop code changes"
             },
             {
@@ -2118,16 +2130,18 @@
       "links": {}
     },
     "lib/phase-eh-service.mjs": {
-      "sha256": "6476f1a3e3d2d683bf2c401b779168b8f259828ca0681f11f6c356e44ce8538e",
+      "sha256": "b8e12c68788813e4cb6c892cf6f20c5f0412528add9455cd66ddaeed061024eb",
       "exports": [
         "assertFixtureAuditIntegrity",
         "assertFixtureOrderAuthorized",
         "auditFixture",
         "dashboardSnapshot",
         "executeFixtureOrder",
+        "prepareFixtureFindingReview",
         "prepareFixtureOrder",
         "publishDelivery",
         "recoverPublication",
+        "renderFixtureFindingReview",
         "reviewDelivery",
         "runRetest",
         "stageDelivery"
@@ -2158,7 +2172,7 @@
           "testCandidates": [
             {
               "path": "tests/phase-eh-browser.test.mjs",
-              "line": 120,
+              "line": 121,
               "name": "F-08 ten controlled storefronts are discovered without per-shop code changes"
             }
           ]
@@ -2188,12 +2202,12 @@
             },
             {
               "path": "tests/phase-eh-browser.test.mjs",
-              "line": 201,
+              "line": 202,
               "name": "H-04 dashboard reports measured progress and browser attribution"
             },
             {
               "path": "tests/phase-eh-browser.test.mjs",
-              "line": 244,
+              "line": 253,
               "name": "H-05 bilingual PDF and screenshot package is staged privately"
             }
           ]
@@ -2248,17 +2262,17 @@
             },
             {
               "path": "tests/phase-eh-browser.test.mjs",
-              "line": 139,
+              "line": 140,
               "name": "F-08 ten controlled storefronts are discovered without per-shop code changes"
             },
             {
               "path": "tests/phase-eh-browser.test.mjs",
-              "line": 188,
+              "line": 189,
               "name": "H-03 Chromium Firefox and WebKit execute scoped UI and API checks"
             },
             {
               "path": "tests/phase-eh-browser.test.mjs",
-              "line": 345,
+              "line": 354,
               "name": "H-07 private delivery publishes atomically and completes 20 synthetic orders"
             },
             {
@@ -2270,6 +2284,21 @@
               "path": "tests/signed-fixture-staging-browser.test.mjs",
               "line": 43,
               "name": "attested local delivery binds oracle and output bytes through independent review"
+            }
+          ]
+        },
+        "prepareFixtureFindingReview": {
+          "callerCandidates": [],
+          "testCandidates": [
+            {
+              "path": "tests/first-client-review-desk.test.mjs",
+              "line": 37,
+              "name": "finding review desk rejects a fabricated or altered fixture audit"
+            },
+            {
+              "path": "tests/phase-eh-browser.test.mjs",
+              "line": 236,
+              "name": "H-05 bilingual PDF and screenshot package is staged privately"
             }
           ]
         },
@@ -2338,12 +2367,12 @@
           "testCandidates": [
             {
               "path": "tests/phase-eh-browser.test.mjs",
-              "line": 293,
+              "line": 302,
               "name": "H-06 publication requires approval bound to the exact package"
             },
             {
               "path": "tests/phase-eh-browser.test.mjs",
-              "line": 317,
+              "line": 326,
               "name": "H-07 private delivery publishes atomically and completes 20 synthetic orders"
             },
             {
@@ -2368,6 +2397,16 @@
             }
           ]
         },
+        "renderFixtureFindingReview": {
+          "callerCandidates": [],
+          "testCandidates": [
+            {
+              "path": "tests/phase-eh-browser.test.mjs",
+              "line": 238,
+              "name": "H-05 bilingual PDF and screenshot package is staged privately"
+            }
+          ]
+        },
         "reviewDelivery": {
           "callerCandidates": [
             {
@@ -2378,12 +2417,12 @@
           "testCandidates": [
             {
               "path": "tests/phase-eh-browser.test.mjs",
-              "line": 295,
+              "line": 304,
               "name": "H-06 publication requires approval bound to the exact package"
             },
             {
               "path": "tests/phase-eh-browser.test.mjs",
-              "line": 320,
+              "line": 329,
               "name": "H-07 private delivery publishes atomically and completes 20 synthetic orders"
             },
             {
@@ -2413,7 +2452,7 @@
             },
             {
               "path": "tests/phase-eh-browser.test.mjs",
-              "line": 378,
+              "line": 387,
               "name": "H-08 one scoped retest checks fixes after approved delivery"
             }
           ]
@@ -2443,12 +2482,12 @@
             },
             {
               "path": "tests/phase-eh-browser.test.mjs",
-              "line": 205,
+              "line": 206,
               "name": "H-05 bilingual PDF and screenshot package is staged privately"
             },
             {
               "path": "tests/phase-eh-browser.test.mjs",
-              "line": 352,
+              "line": 361,
               "name": "H-07 private delivery publishes atomically and completes 20 synthetic orders"
             },
             {
@@ -2519,7 +2558,7 @@
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 389
+              "line": 390
             },
             {
               "path": "lib/public-report-text.mjs",
@@ -2551,15 +2590,15 @@
           "callerCandidates": [
             {
               "path": "dashboard.mjs",
-              "line": 301
+              "line": 328
             },
             {
               "path": "dashboard.mjs",
-              "line": 306
+              "line": 333
             },
             {
               "path": "dashboard.mjs",
-              "line": 318
+              "line": 345
             },
             {
               "path": "scripts/compare-runs.mjs",
@@ -2826,7 +2865,7 @@
           "callerCandidates": [
             {
               "path": "dashboard.mjs",
-              "line": 297
+              "line": 323
             },
             {
               "path": "dashboard/premium-report.mjs",
@@ -2933,11 +2972,7 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 108
-            },
-            {
-              "path": "lib/phase-eh-service.mjs",
-              "line": 215
+              "line": 109
             },
             {
               "path": "lib/phase-eh-service.mjs",
@@ -2945,23 +2980,27 @@
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 218
+              "line": 217
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 429
+              "line": 219
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 498
+              "line": 430
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 591
+              "line": 534
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 608
+              "line": 627
+            },
+            {
+              "path": "lib/phase-eh-service.mjs",
+              "line": 644
             },
             {
               "path": "lib/private-render-stage.mjs",
@@ -3041,15 +3080,15 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 514
+              "line": 550
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 518
+              "line": 554
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 549
+              "line": 585
             },
             {
               "path": "lib/private-fixture-export.mjs",
@@ -3088,12 +3127,12 @@
             },
             {
               "path": "tests/phase-eh-browser.test.mjs",
-              "line": 264,
+              "line": 273,
               "name": "H-05 bilingual PDF and screenshot package is staged privately"
             },
             {
               "path": "tests/phase-eh-browser.test.mjs",
-              "line": 323,
+              "line": 332,
               "name": "H-07 private delivery publishes atomically and completes 20 synthetic orders"
             },
             {
@@ -3142,11 +3181,11 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 571
+              "line": 607
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 585
+              "line": 621
             }
           ],
           "testCandidates": []
@@ -3301,27 +3340,27 @@
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 108
+              "line": 109
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 148
+              "line": 149
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 151
+              "line": 152
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 210
+              "line": 211
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 246
+              "line": 247
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 592
+              "line": 628
             },
             {
               "path": "lib/qa-environment-boundary.mjs",
@@ -3837,7 +3876,7 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 161
+              "line": 162
             }
           ],
           "testCandidates": [
@@ -3952,11 +3991,11 @@
           "callerCandidates": [
             {
               "path": "dashboard.mjs",
-              "line": 277
+              "line": 303
             },
             {
               "path": "dashboard.mjs",
-              "line": 313
+              "line": 340
             },
             {
               "path": "lib/client-artifact-privacy.mjs",
@@ -4048,23 +4087,23 @@
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 465
+              "line": 501
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 531
+              "line": 567
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 547
+              "line": 583
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 564
+              "line": 600
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 584
+              "line": 620
             },
             {
               "path": "lib/private-artifact-files.mjs",
@@ -4524,11 +4563,11 @@
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 141
+              "line": 142
             },
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 233
+              "line": 234
             },
             {
               "path": "lib/qbe-selector-verification.mjs",
@@ -4596,7 +4635,7 @@
             },
             {
               "path": "tests/phase-eh-browser.test.mjs",
-              "line": 158,
+              "line": 159,
               "name": "F-08 ten controlled storefronts are discovered without per-shop code changes"
             }
           ]
@@ -5054,7 +5093,7 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 186
+              "line": 187
             }
           ],
           "testCandidates": [
@@ -5086,7 +5125,7 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 311
+              "line": 312
             }
           ],
           "testCandidates": [
@@ -5121,7 +5160,7 @@
           "callerCandidates": [
             {
               "path": "lib/phase-eh-service.mjs",
-              "line": 441
+              "line": 442
             }
           ],
           "testCandidates": [
@@ -5307,7 +5346,7 @@
       "links": {}
     },
     "scripts/check-history.mjs": {
-      "sha256": "faa304dda893ce9bfe431d2baa756a92a74475cbb2eeff1767d59ed97e43e29b",
+      "sha256": "f6b17400d5dea474e26b497eaff8a8a9dcd40072beb5d19e1ca093ed16c30efb",
       "exports": [],
       "links": {}
     },
@@ -5859,6 +5898,26 @@
       "exports": [],
       "links": {}
     },
+    "tests/first-client-browser-runtime.test.mjs": {
+      "sha256": "25606e72bf6d47f7c153500845f088dd8e1389bb6a6997faf798c51f161f65f4",
+      "exports": [],
+      "links": {}
+    },
+    "tests/first-client-journey-evidence.test.mjs": {
+      "sha256": "e517e2c730b445995935410e1efc9a5debb039d75af525cf3ec09aa6635f3d19",
+      "exports": [],
+      "links": {}
+    },
+    "tests/first-client-legacy-evidence.test.mjs": {
+      "sha256": "7bc5ac9bb6cbae1db615adebb453ecbe072e651cf484eaa2ea602ad7433d70ff",
+      "exports": [],
+      "links": {}
+    },
+    "tests/first-client-review-desk.test.mjs": {
+      "sha256": "d8357dde84439f464d64edc12674bab7e8b8621fe538b304f945b90a99c9262a",
+      "exports": [],
+      "links": {}
+    },
     "tests/fixture-activation-concurrency.test.mjs": {
       "sha256": "8a58efa0efff55170487b1cf5634b3bf752d46a47e953709c7ec277828cfc143",
       "exports": [],
@@ -6123,7 +6182,7 @@
       "links": {}
     },
     "tests/phase-eh-browser.test.mjs": {
-      "sha256": "e95e9a3955b253c3a232d3003daa08b0d0ab88a3525add67abb21b684db64734",
+      "sha256": "434d44ce6a8ca2e7bd50759a4670224028ac38d377cd7b0a4f1a156551068694",
       "exports": [],
       "links": {}
     },
@@ -10478,7 +10537,7 @@
         ]
       },
       "reviewReason": "Reuse performance observations with separate source and budget attribution.",
-      "remaining": "No direct named test call was found in the inspected sources. AC2: Satisfy the original design acceptance: Comparable sample conditions and medians; lab not field INP"
+      "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Comparable sample conditions and medians; lab not field INP"
     },
     {
       "id": "RIE-018",
@@ -10513,7 +10572,7 @@
         ]
       },
       "reviewReason": "Accessibility results require source-specific evidence and explicit coverage gaps.",
-      "remaining": "No direct named test call was found in the inspected sources. AC2: Satisfy the original design acceptance: Rule IDs and affected elements; no compliance certification"
+      "remaining": "Static caller and test candidates exist. Independent acceptance remains unverified. AC2: Satisfy the original design acceptance: Rule IDs and affected elements; no compliance certification"
     },
     {
       "id": "RIE-019",

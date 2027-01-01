@@ -1,3 +1,4 @@
+import {recordBrowserEvidence} from './browser-evidence';
 import { expect, test } from '@playwright/test';
 import { loadSites, off } from './helpers';
 
@@ -22,7 +23,8 @@ for (const site of loadSites()) {
   if (!contract || process.env.SITE_URL) continue;
   test.describe(site.name + ' · τιμολόγηση', () => {
     test.skip(off(site, 'pricing'), 'εκτός ανάθεσης');
-    for (const c of contract.cases) test(c.id, async ({ page }, info) => {
+    for (const c of contract.cases) test(c.id, async ({ page, browser }, info) => {
+      recordBrowserEvidence(browser,page,info);
       const uiURL = new URL(c.page, site.baseURL), apiURL = new URL(c.api, site.baseURL);
       const origin = new URL(site.baseURL).origin;
       if (uiURL.origin !== origin || apiURL.origin !== origin) throw Error('Pricing URLs must belong to this site');

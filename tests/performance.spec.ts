@@ -1,3 +1,5 @@
+import {createHash} from 'node:crypto';
+import fs from 'node:fs';
 import { test, expect } from '@playwright/test';
 import { loadSites, off, warn, botBlocked } from './helpers';
 
@@ -22,6 +24,11 @@ for (const S of loadSites()) {
       const use = testInfo.project.use as any;
       const opts = { viewport: use.viewport, userAgent: use.userAgent, deviceScaleFactor: use.deviceScaleFactor, isMobile: use.isMobile, hasTouch: use.hasTouch,
         ...(use.storageState ? { storageState: use.storageState } : {}) };
+      // Bind authentication without putting credentials or storage paths in reports.
+      const state=opts.storageState;
+      const authDigest=state?createHash('sha256').update(typeof state==='string'?fs.readFileSync(state):JSON.stringify(state)).digest('hex'):null;
+      const {storageState: _privateState,...publicOptions}=opts;
+      const reportConfig={...publicOptions,authDigest};
       const runs: { lcp: number; cls: number; ttfb: number }[] = [];
       for (let i = 0; i < n; i++) {
         const ctx = await browser.newContext(opts);
@@ -29,9 +36,14 @@ for (const S of loadSites()) {
         try {
           await page.addInitScript(() => {
             (window as any).__m = { lcp: 0, cls: 0 };
+            let first:number|null=null,last=0,session=0;
             new PerformanceObserver(l => { for (const e of l.getEntries()) (window as any).__m.lcp = e.startTime; })
               .observe({ type: 'largest-contentful-paint', buffered: true });
-            new PerformanceObserver(l => { for (const e of l.getEntries() as any[]) if (!e.hadRecentInput) (window as any).__m.cls += e.value; })
+            new PerformanceObserver(l => { for (const e of l.getEntries() as any[]) {
+              if(e.hadRecentInput)continue;
+              if(first===null||e.startTime-last>=1000||e.startTime-first>=5000){first=e.startTime;session=0;}
+              last=e.startTime;session+=e.value;(window as any).__m.cls=Math.max((window as any).__m.cls,session);
+            } })
               .observe({ type: 'layout-shift', buffered: true });
           });
           await page.goto(targetURL.href, { waitUntil: 'load' });
@@ -50,7 +62,7 @@ for (const S of loadSites()) {
       const m = { lcp: median(runs.map(r => r.lcp)), cls: median(runs.map(r => r.cls)), ttfb: median(runs.map(r => r.ttfb)) };
       const t = { lcp: 4000, cls: 0.25, ttfb: 1800, ...(S.thresholds || {}) };
       testInfo.annotations.push({ type: 'μετρήσεις', description: `LCP ${Math.round(m.lcp)}ms, CLS ${m.cls.toFixed(3)}, TTFB ${Math.round(m.ttfb)}ms (διάμεσος ${runs.length} μετρήσεων)` });
-      testInfo.annotations.push({ type: 'performance-samples', description: JSON.stringify({ target: targetURL.pathname + targetURL.search, origin: targetURL.origin, environment: S.checkoutScope?.environment ?? S.environment ?? null, client: S.checkoutScope?.clientId ?? S.client ?? null, browser: browser.version(), project: testInfo.project.name, config: opts, n, thresholds: {lcp:t.lcp,cls:t.cls,ttfb:t.ttfb}, runs, medians: m }) });
+      testInfo.annotations.push({ type: 'performance-samples', description: JSON.stringify({ target: targetURL.pathname, targetQueryDigest:targetURL.search?createHash('sha256').update(targetURL.search).digest('hex'):null, origin: targetURL.origin, environment: S.checkoutScope?.environment ?? S.environment ?? null, client: S.checkoutScope?.clientId ?? S.client ?? null, engine:browser.browserType().name(), browser: browser.version(), measurementType:'lab', fieldData:false, project: testInfo.project.name, config: reportConfig, n, thresholds: {lcp:t.lcp,cls:t.cls,ttfb:t.ttfb}, runs, medians: m }) });
       expect.soft(m.lcp, `LCP διάμεσος (όριο ${t.lcp}ms)`).toBeLessThan(t.lcp);
       expect.soft(m.cls, `CLS διάμεσος (όριο ${t.cls})`).toBeLessThan(t.cls);
       expect.soft(m.ttfb, `TTFB διάμεσος (όριο ${t.ttfb}ms)`).toBeLessThan(t.ttfb);

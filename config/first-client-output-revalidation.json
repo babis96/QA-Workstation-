@@ -6,10 +6,10 @@
       "id": "OUT-001",
       "path": "dashboard.mjs",
       "historical_sha256": "9d6b739e5c74b5dedd8435a989b81a42a827e9771fbc6fd5e73554edf77e421f",
-      "current_sha256": "7fad6699fb293555e93e71f6ee4bad6e929dc601b786408d781e2e1032b2db4a",
+      "current_sha256": "7a531b562919c7aef8d2eb5763cd6a1449fcf4f5540669b29fe4b023a4dff01f",
       "source_change_commit": null,
-      "change_reference": "first-client engineering and V4 regression revalidation",
-      "reason": "Current source changed for scoped safety or V4 contract regression checks. Historical review remains pinned.",
+      "change_reference": "scoped legacy evidence and authenticated finding review desk",
+      "reason": "Revalidate source after scoped evidence and review changes. Historical acceptance stays pinned.",
       "test": {
         "path": "tests/dashboard-fixture-identities.test.mjs",
         "sha256": "b9a05ab2de70f76458198197b85657933fc07815dde8cb53b7f7036d7b4203f2",
@@ -240,6 +240,36 @@
         "name": "premium fixture checks complete and escaped evidence",
         "witness": "test-premium-v4.mjs"
       }
+    },
+    {
+      "id": "OUT-020",
+      "path": "scripts/check-history.mjs",
+      "historical_sha256": "faa304dda893ce9bfe431d2baa756a92a74475cbb2eeff1767d59ed97e43e29b",
+      "current_sha256": "f6b17400d5dea474e26b497eaff8a8a9dcd40072beb5d19e1ca093ed16c30efb",
+      "source_change_commit": null,
+      "change_reference": "lab comparison evidence schema",
+      "reason": "Revalidate historical identity and comparable lab checks with explicit runtime evidence.",
+      "test": {
+        "path": "tests/legacy-fixture-commands.test.mjs",
+        "sha256": "8cec086c2b09073ea76e2782e53cc59857731e77e98e1ab0da807dc6dabd90f3",
+        "name": "history checks preserve identities and isolation",
+        "witness": "check-history.mjs"
+      }
+    },
+    {
+      "id": "OUT-010",
+      "path": "lib/phase-eh-service.mjs",
+      "historical_sha256": "6476f1a3e3d2d683bf2c401b779168b8f259828ca0681f11f6c356e44ce8538e",
+      "source_change_commit": null,
+      "test": {
+        "path": "tests/fixture-policy-binding.test.mjs",
+        "sha256": "903bf1a7c6ffffe45204792d485551877478f6f6ca14196ab7dc29ddb33368c8",
+        "name": "fixture approval binds the database scope target and exact reservation policy",
+        "witness": "phase-eh-service.mjs"
+      },
+      "current_sha256": "b8e12c68788813e4cb6c892cf6f20c5f0412528add9455cd66ddaeed061024eb",
+      "change_reference": "scoped legacy evidence and authenticated finding review desk",
+      "reason": "Revalidate source after scoped evidence and review changes. Historical acceptance stays pinned."
     }
   ],
   "new_routes": [

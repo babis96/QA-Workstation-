@@ -14,7 +14,7 @@ export function testFindingReviewer(file,tenantId){
   reviewerIdentities:[{issuer:issuerUrl,subject:'test-subject',tenantId,reviewerId:'reviewer_a',role:'qa-reviewer',enabled:true}]
  }),{mode:0o600});
  process.env.QA_FINDING_REVIEW_TRUST_PATH=file;
- return {
+ return {publicKey,
   sign(input){
    const payload={...input,reviewNonce:randomBytes(32).toString('hex')},seconds=Math.floor(payload.issuedAt/1000);
    const claims={iss:issuerUrl,sub:'test-subject',aud:'qa-findings',acr:'urn:qa:test:human',

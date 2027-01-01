@@ -337,6 +337,42 @@
         "discovery plans remain blocked until an authorized execution supplies evidence",
         "private operator records enter the dashboard with scoped unverified evidence"
       ]
+    },
+    {
+      "file": "tests/first-client-legacy-evidence.test.mjs",
+      "requiredNames": [
+        "legacy malformed JSON is quarantined without leaking its contents",
+        "lab comparison recomputes medians and refuses changed conditions or field data",
+        "browser and accessibility evidence retain scope without raw selectors or private text",
+        "dashboard quarantines optional data and refuses malformed scope and manual notes",
+        "browser-specific failures require distinct engines with comparable runtime conditions"
+      ]
+    },
+    {
+      "file": "tests/first-client-browser-runtime.test.mjs",
+      "requiredNames": [
+        "runtime chromium records actual version viewport and emulation",
+        "runtime firefox records actual version viewport and emulation",
+        "runtime webkit records actual version viewport and emulation",
+        "axe records affected elements without exposing private labels or claiming compliance"
+      ]
+    },
+    {
+      "file": "tests/first-client-review-desk.test.mjs",
+      "requiredNames": [
+        "review desk ranks only approved findings and preserves evidence and action criteria",
+        "finding review rejects a producer using the same signing key",
+        "finding review desk rejects a fabricated or altered fixture audit",
+        "private review previews escape text and reject changed capture bytes"
+      ]
+    },
+    {
+      "file": "tests/first-client-journey-evidence.test.mjs",
+      "requiredNames": [
+        "journey evidence retains affected stages and the blocked checkout boundary",
+        "journey evidence never claims a form is blocked when the same scenario and profile reached it",
+        "legacy journey links actual failures to their recorded cases"
+      ]
     }
   ]
 }

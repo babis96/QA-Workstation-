@@ -3,9 +3,9 @@
   "paths": [
     {
       "path": "dashboard.mjs",
-      "sha256": "7fad6699fb293555e93e71f6ee4bad6e929dc601b786408d781e2e1032b2db4a",
+      "sha256": "7a531b562919c7aef8d2eb5763cd6a1449fcf4f5540669b29fe4b023a4dff01f",
       "status": "scoped-review",
-      "reason": "Synthetic dashboard scope and rendering identity. Other report inputs and egress remain unreviewed. Independent QA-0505 review remains required.",
+      "reason": "Synthetic dashboard scope and rendering identity. New ingestion and browser evidence paths have separate scoped tests. Independent QA-0505 review remains required.",
       "test": {
         "path": "tests/dashboard-fixture-identities.test.mjs",
         "sha256": "b9a05ab2de70f76458198197b85657933fc07815dde8cb53b7f7036d7b4203f2",

@@ -36,6 +36,8 @@ jobs:
           bash scripts/qa-ci-setup.sh npm
           bash scripts/qa-ci-setup.sh system
           bash scripts/qa-ci-setup.sh browsers
+      - name: Verify actual browser annotations across configured projects
+        run: npx playwright test tests/browser-evidence.spec.ts --project=desktop --project=Firefox --project=WebKit --project=mobile --reporter=line
       - name: Verify two offline reinstalls and repeated runtime recovery
         shell: bash
         run: |
