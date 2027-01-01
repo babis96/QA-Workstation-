@@ -1,0 +1,49 @@
+name: First-client scoped engineering
+
+on:
+  push:
+    branches:
+      - implementation/first-client-completion-20261231
+
+permissions:
+  contents: read
+
+concurrency:
+  group: first-client-scoped-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  engineering:
+    # Standard runners in public repositories only.
+    if: github.event.repository.private == false && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/implementation/first-client-completion-20261231'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install pinned dependencies
+        run: |
+          bash scripts/qa-ci-setup.sh npm
+          bash scripts/qa-ci-setup.sh system
+          bash scripts/qa-ci-setup.sh browsers
+      - name: Observe scoped engineering checks
+        timeout-minutes: 90
+        shell: bash
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set +e
+          python3 scripts/verify-first-client-engineering.py --output "$RUNNER_TEMP/qa-engineering.json"
+          status=$?
+          set -e
+          if [[ -f "$RUNNER_TEMP/qa-engineering.json" ]]; then
+            printf 'QA_ENGINEERING_REPORT_BASE64 '
+            base64 -w0 "$RUNNER_TEMP/qa-engineering.json"
+            printf '\n'
+          fi
+          exit "$status"
