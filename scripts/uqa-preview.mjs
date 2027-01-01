@@ -6,6 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { compilePlan, profileFor } from '../lib/universal-qa/contracts.mjs';
 import { executeLocalPlan } from '../lib/universal-qa/execute.mjs';
 import { executeLocalApi } from '../lib/universal-qa/api.mjs';
+import { auditLocalQuality } from '../lib/universal-qa/quality.mjs';
 
 async function listen(server,port) {
   server.listen(port,'127.0.0.1'); await once(server,'listening');
@@ -35,7 +36,7 @@ export async function startPreview({port=0,playwrightModule=process.env.PLAYWRIG
       res.setHeader('content-type','application/json');return res.end(JSON.stringify({items:[{id:'sample1',amount:1250,currency:'EUR'}]}));
     }
     res.setHeader('content-type','text/html; charset=utf-8');
-    if(req.url==='/')return res.end('<!doctype html><title>Local fixture</title><a href="/about">About</a><a href="/missing">Broken link</a><form><label>Email<input type="email" required></label></form>');
+    if(req.url==='/')return res.end('<!doctype html><html lang="en"><title>Local fixture</title><main><h1>Local fixture</h1><a href="/about">About</a><a href="/missing">Broken link</a><form><label>Email<input type="email" required></label></form></main></html>');
     if(req.url==='/about')return res.end('<!doctype html><title>About</title><a href="/">Home</a>');
     res.writeHead(404);res.end('Fixture page not found');
   });
@@ -66,17 +67,21 @@ export async function startPreview({port=0,playwrightModule=process.env.PLAYWRIG
     busy=true;let browser;
     try {
       const body=await readJson(req);
-      if(!['website','api'].includes(body.profile)||!Array.isArray(body.cases)||body.cases.length>20)
+      if(!['website','api','quality'].includes(body.profile)||!Array.isArray(body.cases)||body.cases.length>20)
         throw Error('UQA_PREVIEW_SCOPE');
-      const paths=body.profile==='website'?['/','/about','/missing']:['/api/items'];
+      const paths=body.profile==='api'?['/api/items']:['/','/about','/missing'];
       const grant={id:'local-grant',tenant:'local',project:'preview',build:'fixture-v1',
         environment:'fixture',origin:fixtureOrigin,revision:1,expiresAt:Date.now()+60000,
         revoked:false,costCents:0,paths,actions:['read']};
-      const plan=compilePlan({profile:profileFor(body.profile),grant,cases:body.cases});
+      const plan=compilePlan({profile:profileFor(body.profile==='quality'?'website':body.profile),grant,cases:body.cases});
       const run='run-'+randomUUID();
       let result;
       if(body.profile==='api')result=await executeLocalApi({plan,grant,run});
-      else {
+      else if(body.profile==='quality'){
+        const pw=await import(playwrightModule);
+        browser=await pw.chromium.launch({executablePath:chromiumBin,args:['--no-sandbox']});
+        result=await auditLocalQuality({browser,plan,grant,run});
+      }else {
         const pw=await import(playwrightModule);
         browser=await pw.chromium.launch({executablePath:chromiumBin,args:['--no-sandbox']});
         const first=plan.cases.find(c=>c.executable);

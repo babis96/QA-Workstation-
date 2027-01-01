@@ -24,6 +24,9 @@ test('local preview builds and runs web and API cases with protected endpoints',
       await page.locator('#rows input').fill('404');
       await page.click('#run');
       await page.getByText('FAIL 1',{exact:true}).waitFor();
+      await page.selectOption('#profile','quality');
+      await page.click('#run');
+      await page.getByText('PASS 2',{exact:true}).waitFor();
     } finally {await page.close();}
   }finally{await browser?.close();await app.close();}
 });
