@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { compilePlan, assertAdmission, digest, exactPath, profileFor, resolveCapability } from '../../lib/universal-qa/contracts.mjs';
+import { assertBrowserMatrix } from '../../lib/universal-qa/transport.mjs';
 import { observation, summarize, artifactReceipt, verifyArtifact, compare } from '../../lib/universal-qa/results.mjs';
 import { makeDataset, cleanupLedger } from '../../lib/universal-qa/data.mjs';
 import { newRun, transition } from '../../lib/universal-qa/lifecycle.mjs';
@@ -13,6 +14,14 @@ const grant = () => ({ id:'grant1', tenant:'tenant1', project:'project1', build:
 const step = () => ({ action:'read', target:'page', compare:'equals', expected:200 });
 const plan = g => compilePlan({ profile:profileFor('website'), grant:g,
   cases:['/','/about'].map((path,i) => ({ id:'case'+i, capability:'navigation', path, steps:[step()] })) });
+
+test('unsupported browser matrices cannot silently pass using Chromium',()=>{
+  const g=grant(),p=compilePlan({profile:profileFor('website'),grant:g,matrix:['firefox'],
+    cases:[{id:'home',path:'/',capability:'navigation',steps:[step()]}]});
+  assert.equal(p.cases[0].executable,false);
+  assert.equal(p.cases[0].blockedReason,'browser_matrix_unavailable');
+  assert.throws(()=>assertBrowserMatrix(plan(g),{browserType:()=>({name:()=> 'firefox'})}),/BROWSER_MATRIX/);
+});
 const admit = (p,g,over={}) => assertAdmission(p,g,{url:g.origin+'/',action:'read',now:1,...over});
 
 test('canonical snapshots and immutable plans bind profile, scope and budget', () => {

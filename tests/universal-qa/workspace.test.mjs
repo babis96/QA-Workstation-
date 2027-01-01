@@ -140,3 +140,15 @@ test('actual reserved runner completes into the durable workspace',async()=>{
     x.close();
   }
 });
+
+test('maintenance expires abandoned plans and clears retained private scenario data',()=>{
+  const x=setup();
+  try{
+    x.store.savePlan(x.token('operator'),x.plan);
+    x.store.enqueue(x.token('operator'),{id:'abandoned',planDigest:x.plan.digest});
+    x.advance(86400001);x.store.maintain();
+    assert.equal(x.store.getRun(x.token('owner'),'abandoned').state,'expired');
+    assert.throws(()=>x.store.enqueue(x.token('operator'),{id:'new',planDigest:x.plan.digest}),/PLAN_NOT_FOUND/);
+    assert.ok(x.store.verifyAudit(x.token('owner')).events>=3);
+  }finally{x.close();}
+});

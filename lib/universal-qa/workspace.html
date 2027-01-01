@@ -15,15 +15,17 @@
 <option value="cms">CMS workflow</option><option value="lms">LMS passed</option>
 <option value="lms-failed">LMS failed</option><option value="subscription">SaaS subscription</option>
 <option value="graphql">GraphQL</option><option value="graphql-error">GraphQL error</option>
-<option value="events">Webhook retries</option></select>
+<option value="events">Webhook retries</option><option value="ai">AI evaluation</option><option value="ai-missing">AI without reference</option><option value="authorized-rest">Authorized staging API</option></select>
 <button id="template">Φόρτωση προτύπου</button>
+<label for="rest-grant">Εγκεκριμένο staging API</label><select id="rest-grant"></select>
+<button id="rest-load">Φόρτωση εγκεκριμένων αδειών</button>
 <label for="plan">Σχέδιο JSON</label><textarea id="plan" rows="14" spellcheck="false"></textarea>
 <button id="save">Αποθήκευση σχεδίου</button><p id="digest"></p>
 <label for="runid">Αναγνωριστικό εκτέλεσης</label><input id="runid" pattern="[a-z0-9][a-z0-9_-]*">
 <button id="enqueue">Προσθήκη στην ουρά</button></section>
 <section><h2>Εκτελέσεις</h2><button id="refresh">Ανανέωση</button><div id="runs"></div>
 <label for="selected">Εκτέλεση</label><input id="selected">
-<label for="driver">Driver</label><select id="driver"><option>web</option><option>api</option><option>quality</option><option>forms</option><option>crud</option><option>workflow</option><option>graphql</option><option>events</option></select>
+<label for="driver">Driver</label><select id="driver"><option>web</option><option>api</option><option>quality</option><option>forms</option><option>crud</option><option>workflow</option><option>graphql</option><option>events</option><option>ai</option><option>authorized-rest</option></select>
 <button id="inspect">Προβολή</button> <button id="execute">Εκτέλεση</button> <button id="stop">Διακοπή</button> <button id="quarantine">Απομόνωση ληγμένης</button>
 <pre id="report"></pre></section>
 <section><h2>Έλεγχος και παράδοση</h2>
@@ -35,7 +37,13 @@
 <button id="read">Ανάγνωση παράδοσης</button> <button id="revoke">Ανάκληση</button>
 <label for="evidence-id">Αναγνωριστικό τεκμηρίου</label><input id="evidence-id">
 <button id="evidence">Προβολή τεκμηρίου</button>
+<label for="language">Γλώσσα έκθεσης</label><select id="language"><option value="el">Ελληνικά</option><option value="en">English</option></select>
+<button id="export-html">HTML</button> <button id="export-pdf">PDF</button> <button id="export-csv">CSV</button>
 <pre id="output"></pre></section>
+<section><h2>Σύγκριση επανελέγχου</h2>
+<label for="before">Προηγούμενη εγκεκριμένη εκτέλεση</label><input id="before">
+<label for="after">Νέα εγκεκριμένη εκτέλεση</label><input id="after">
+<button id="compare">Σύγκριση</button><pre id="comparison"></pre></section>
 <section><h2>Έρευνα πελατών</h2>
 <p>Καταχώριση δημόσιων εταιρικών πηγών και αξιολόγηση με τις εγκεκριμένες τοπικές δοκιμές. Δεν αποστέλλονται μηνύματα.</p>
 <button id="market-load">Φόρτωση καταλόγου</button>
@@ -47,7 +55,14 @@
 <label for="prospect">Ανάγκες, πηγές και εκτελέσεις JSON</label><textarea id="prospect" rows="8" spellcheck="false">{"needs":[],"sources":[],"proofRuns":[]}</textarea>
 <label for="prospect-rev">Έκδοση εγγραφής</label><input id="prospect-rev" type="number" min="0" value="0">
 <button id="prospect-save">Αποθήκευση και αξιολόγηση</button> <button id="prospect-list">Λίστα</button>
-<pre id="market-output"></pre></section>
+<pre id="market-output"></pre>
+<h3>Μαζική εισαγωγή έρευνας</h3>
+<p>Φόρτωσε δημόσια τεκμηριωμένα στοιχεία, έλεγξε την προεπισκόπηση και επιβεβαίωσε την εισαγωγή. Υπάρχουσες εγγραφές διατηρούνται.</p>
+<label for="market-file">Αρχείο JSON</label><input id="market-file" type="file" accept=".json,application/json">
+<button id="market-sample">Φόρτωση δημόσιου δείγματος Ιταλίας</button>
+<label for="market-import">Εγγραφές JSON</label><textarea id="market-import" rows="8" spellcheck="false">[]</textarea>
+<button id="market-preview">Προεπισκόπηση</button> <button id="market-commit" disabled>Εισαγωγή</button>
+<button id="market-export">Εξαγωγή CSV</button><pre id="import-output"></pre></section>
 <section><h2>Ανάκληση άδειας</h2><label for="grant-id">Αναγνωριστικό άδειας</label>
 <input id="grant-id"><button id="grant-revoke">Ανάκληση άδειας και παραδόσεων</button></section>
 <p id="status" role="status" aria-live="polite"></p>

@@ -30,6 +30,12 @@ test('local dashboard completes scoped CRUD, independent review and private deli
     const connect=async t=>{await page.fill('#token',t);await page.click('#connect');
       await page.waitForFunction(()=>document.querySelector('#identity').textContent!=='Ασύνδετος');};
     await page.goto(app.url);await connect(operator);
+    await page.click('#market-sample');await page.waitForFunction(()=>document.querySelector('#market-import').value.includes('Contit'));
+    await page.click('#market-preview');await page.waitForFunction(()=>!document.querySelector('#market-commit').disabled);
+    await page.click('#market-commit');await page.waitForFunction(()=>document.querySelector('#import-output').textContent.includes('created'));
+    assert.equal((await call('/v1/prospects',operator)).body.length,11);
+    await page.selectOption('#preset','ai');await page.click('#template');
+    await page.waitForFunction(()=>document.querySelector('#driver').value==='ai');
     await page.selectOption('#preset','crud');await page.click('#template');
     await page.click('#save');await page.waitForFunction(()=>document.querySelector('#digest').textContent.startsWith('Plan '));
     const id=await page.inputValue('#runid');await page.click('#enqueue');
@@ -54,9 +60,19 @@ test('local dashboard completes scoped CRUD, independent review and private deli
     assert.equal((await call('/v1/deliveries/'+delivery,token('recipient','wrong'))).status,403);
     await connect(recipient);await page.fill('#delivery',delivery);await page.click('#read');
     await page.waitForFunction(()=>document.querySelector('#output').textContent.includes('reportDigest'));
+    for(const format of ['html','csv','pdf']){
+      const exported=await fetch(app.url+'/v1/deliveries/'+delivery+'/export?format='+format+'&lang=en',
+        {headers:{authorization:'Bearer '+recipient}});
+      assert.equal(exported.status,200);
+      const bytes=Buffer.from(await exported.arrayBuffer());assert.ok(bytes.length>100);
+      if(format==='pdf')assert.equal(bytes.subarray(0,4).toString(),'%PDF');
+      if(format==='html')assert.ok(bytes.toString().includes('No customer system was tested'));
+    }
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
     assert.equal((await call('/v1/deliveries/'+delivery+'/revoke',owner,{})).status,200);
     assert.equal((await call('/v1/deliveries/'+delivery,recipient)).status,403);
+    assert.equal((await fetch(app.url+'/v1/deliveries/'+delivery+'/export?format=pdf',
+      {headers:{authorization:'Bearer '+recipient}})).status,403);
   }finally{await browser?.close();await app?.close();rmSync(dir,{recursive:true,force:true});}
 });
 
