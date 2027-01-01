@@ -78,3 +78,5 @@ jobs:
           python3 scripts/qa-instrument-pdf-guard.py
           trap 'git restore -- lib/client-pdf-structure.mjs' EXIT
           node scripts/qa-gate-pair-diagnostic.mjs
+
+# Repeat with the unmodified inventory-dependent tests excluded.
