@@ -29,12 +29,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Check backlog protocol
-        env:
-          PYTHONDONTWRITEBYTECODE: '1'
-        run: |
-          python3 .backlog/backlog.py --root . lint
-          python3 -m unittest discover -s tests/python -p test_backlog_protocol.py -v
       - name: Install PDF utilities and fonts
         shell: bash
         run: |
@@ -47,6 +41,12 @@ jobs:
             apt-get update -qq
             apt-get install -y --no-install-recommends python3 poppler-utils fonts-noto-core fontconfig
           fi
+      - name: Check backlog protocol
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          python3 .backlog/backlog.py --root . lint
+          python3 -m unittest discover -s tests/python -p test_backlog_protocol.py -v
       - name: Install pinned dependencies
         run: bash scripts/qa-ci-setup.sh npm
       - name: Verify PDF parser and regression cases
