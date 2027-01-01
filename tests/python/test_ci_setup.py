@@ -26,6 +26,10 @@ class CiSetupTests(unittest.TestCase):
         for file in [self.bin / "npm", self.bin / "sudo", playwright]:
             file.write_text(program)
             file.chmod(0o755)
+        parser_setup = self.root / "scripts/qa-pdf-parser-setup.sh"
+        parser_setup.parent.mkdir(parents=True)
+        parser_setup.write_text(program)
+        parser_setup.chmod(0o755)
         self.env = {**os.environ, "PATH": str(self.bin) + ":/usr/bin:/bin", "CALLS": str(self.log)}
 
     def run_stage(self, stage, fail=""):
@@ -37,8 +41,9 @@ class CiSetupTests(unittest.TestCase):
         for stage in ("npm", "system", "browsers"):
             self.assertEqual(self.run_stage(stage).returncode, 0)
         calls = self.log.read_text().splitlines()
-        self.assertEqual(len(calls), 4)
+        self.assertEqual(len(calls), 5)
         self.assertIn("npm ci --ignore-scripts --no-audit --no-fund", calls)
+        self.assertTrue(any(c.strip() == "qa-pdf-parser-setup.sh" for c in calls))
         self.assertTrue(any("playwright install-deps chromium firefox webkit" in c for c in calls))
         self.assertTrue(any("apt-get" in c and "poppler-utils fonts-noto-core" in c for c in calls))
         self.assertTrue(any("playwright install --no-progress chromium firefox webkit" in c for c in calls))
@@ -48,6 +53,11 @@ class CiSetupTests(unittest.TestCase):
         r = self.run_stage("system", fail="playwright")
         self.assertEqual(r.returncode, 37)
         self.assertEqual(len(self.log.read_text().splitlines()), 1)
+
+    def test_parser_setup_failure_stops_npm_stage(self):
+        result = self.run_stage("npm", fail="qa-pdf-parser-setup.sh")
+        self.assertEqual(result.returncode, 37)
+        self.assertEqual(len(self.log.read_text().splitlines()), 2)
 
     def test_unknown_stage_does_not_run_tools(self):
         self.assertEqual(self.run_stage("unknown").returncode, 2)

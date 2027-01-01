@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0526",
+  "project": "QA",
+  "parent_id": "QA-0014",
+  "level": 2,
+  "title": "Reconcile first-client engineering after PDF changes",
+  "outcome": "Repair changed test and export inventory bindings and rerun scoped engineering on the current source.",
+  "status": "open",
+  "revision": 1,
+  "priority": 1,
+  "required": true,
+  "required_capability": 3,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [
+    "QA-0501"
+  ],
+  "instructions": [
+    "Reconcile changed PDF guard source with the active export inventory and its current review binding.",
+    "Repair CI setup tests to exercise the parser installation without network access.",
+    "Rerun the first-client scoped engineering checks and report exact outcomes without claiming external certification."
+  ],
+  "scope": {
+    "include": [
+      "PDF export inventory binding, CI setup regression, current-commit scoped engineering evidence."
+    ],
+    "exclude": [
+      "Main writes, paid services and external customer actions."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "tests/python/test_ci_setup.py",
+      "purpose": "Inspect existing contract and previously recorded evidence."
+    },
+    {
+      "path": "config/first-client-export-inventory.json",
+      "purpose": "Inspect existing contract and previously recorded evidence."
+    },
+    {
+      "path": "config/first-client-export-reviews.json",
+      "purpose": "Inspect existing contract and previously recorded evidence."
+    },
+    {
+      "path": "scripts/verify-first-client-engineering.py",
+      "purpose": "Inspect existing contract and previously recorded evidence."
+    }
+  ],
+  "outputs": [
+    "config/first-client-current-engineering-observation.json"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 120,
+    "attempts": 5,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "The scoped engineering report records the actual test outcomes for this source.",
+      "check": {
+        "kind": "json_equals",
+        "path": "config/first-client-current-engineering-observation.json",
+        "pointer": "/reportRecorded",
+        "value": true
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798846308,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    }
+  ],
+  "provenance": null
+}

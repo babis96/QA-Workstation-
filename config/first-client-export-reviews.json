@@ -2,6 +2,17 @@
   "version": 1,
   "paths": [
     {
+      "path": "lib/client-pdf-structure.mjs",
+      "sha256": "b1e0b92fae8f55b52d1c34ae1736a51f2330759f76e559615227086425de6b6c",
+      "status": "scoped-review",
+      "reason": "The parser-bound PDF guard is exercised by targeted passive and active-content regression tests. This is a local scoped review and does not authorize delivery or replace independent privacy verification.",
+      "test": {
+        "path": "tests/qa-pdf-name-context.test.mjs",
+        "name": "PDF name-like data in strings, comments and streams is passive",
+        "sha256": "491dfb51487f91084f52f616beba78b6a11f1babbc8ee73d4375e689296bf320"
+      }
+    },
+    {
       "path": "dashboard.mjs",
       "sha256": "7a531b562919c7aef8d2eb5763cd6a1449fcf4f5540669b29fe4b023a4dff01f",
       "status": "scoped-review",
