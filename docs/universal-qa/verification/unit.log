@@ -1,22 +1,22 @@
-✔ OpenAPI import is offline and blocks mutations, references and unbound parameters (3.503238ms)
-✔ shape validation distinguishes missing, null, type, bounds and unsupported schemas (1.46343ms)
-✔ local API executes bounded reads, compares responses and refuses redirects (118.767147ms)
-✔ commerce contract and original authorization remain unchanged (4.055519ms)
-✔ new profile does not inherit commerce fields or silently execute checkout (2.575073ms)
-✔ canonical snapshots and immutable plans bind profile, scope and budget (30.924523ms)
-✔ admission denies expiry, revocation, changed build, extra path, action and origin (42.535092ms)
-✔ unsupported capabilities and non-fixture environments never execute (2.552599ms)
-✔ duplicate cases and unauthorized actions fail compilation (0.719262ms)
-✔ results preserve errors, evidence and coverage without double counting (3.786915ms)
-✔ artifact receipts bind tenant, run, bytes and expiry (2.917397ms)
-✔ synthetic data is reproducible and cleanup cannot remove foreign records (8.88479ms)
-✔ lifecycle rejects stale revisions, unclean runs and unverified delivery (3.534195ms)
-✔ discovery deduplicates and bounds links without fetching (0.775286ms)
-✔ native form templates respect declared bounds and reject unsupported numeric rules (4.278614ms)
-✔ all planned IDs have traceable candidate sources and FIX references (263.517143ms)
-✔ studio preserves revisions, traceability and review binding (5.102352ms)
-✔ pixel comparison, scoped masks, corruption and reviewed baseline binding (37.294171ms)
-✔ workflow checks role, observed state, immutable version and terminal transitions (7.060076ms)
+✔ OpenAPI import is offline and blocks mutations, references and unbound parameters (6.080535ms)
+✔ shape validation distinguishes missing, null, type, bounds and unsupported schemas (0.995768ms)
+✔ local API executes bounded reads, compares responses and refuses redirects (92.254012ms)
+✔ commerce contract and original authorization remain unchanged (5.515044ms)
+✔ new profile does not inherit commerce fields or silently execute checkout (3.043197ms)
+✔ canonical snapshots and immutable plans bind profile, scope and budget (4.877146ms)
+✔ admission denies expiry, revocation, changed build, extra path, action and origin (4.019866ms)
+✔ unsupported capabilities and non-fixture environments never execute (1.412314ms)
+✔ duplicate cases and unauthorized actions fail compilation (0.483758ms)
+✔ results preserve errors, evidence and coverage without double counting (1.160455ms)
+✔ artifact receipts bind tenant, run, bytes and expiry (0.755576ms)
+✔ synthetic data is reproducible and cleanup cannot remove foreign records (2.432668ms)
+✔ lifecycle rejects stale revisions, unclean runs and unverified delivery (1.086714ms)
+✔ discovery deduplicates and bounds links without fetching (0.640844ms)
+✔ native form templates respect declared bounds and reject unsupported numeric rules (0.83126ms)
+✔ all planned IDs have traceable candidate sources and FIX references (27.873401ms)
+✔ studio preserves revisions, traceability and review binding (18.454083ms)
+✔ pixel comparison, scoped masks, corruption and reviewed baseline binding (17.42413ms)
+✔ workflow checks role, observed state, immutable version and terminal transitions (4.90688ms)
 ℹ tests 19
 ℹ suites 0
 ℹ pass 19
@@ -24,4 +24,4 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 1598.866305
+ℹ duration_ms 837.267961

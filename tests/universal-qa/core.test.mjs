@@ -111,7 +111,7 @@ test('discovery deduplicates and bounds links without fetching', () => {
 test('native form templates respect declared bounds and reject unsupported numeric rules', () => {
   assert.deepEqual(formCases({type:'checkbox',required:true}).map(c=>c.valid),[false,true]);
   const t=formCases({type:'text',required:true,minLength:3,maxLength:5});
-  assert.deepEqual(t.map(c=>[c.name,c.valid]),[['empty',false],['belowMin',false],['min',true],['max',true],['aboveMax',false]]);
+  assert.deepEqual(t.map(c=>[c.name,c.valid]),[['empty',false],['validText',true],['belowMin',false],['min',true],['max',true],['aboveMax',false]]);
   const n=formCases({type:'number',min:2,max:6,step:2});
   assert.equal(n.find(c=>c.name==='aboveMax').valid,false);
   assert.throws(()=>formCases({type:'number',step:'0.1'}),/NUMBER_RULE/);

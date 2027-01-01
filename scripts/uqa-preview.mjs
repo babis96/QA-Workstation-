@@ -7,6 +7,7 @@ import { compilePlan, profileFor } from '../lib/universal-qa/contracts.mjs';
 import { executeLocalPlan } from '../lib/universal-qa/execute.mjs';
 import { executeLocalApi } from '../lib/universal-qa/api.mjs';
 import { auditLocalQuality } from '../lib/universal-qa/quality.mjs';
+import { auditLocalForms } from '../lib/universal-qa/form-fixture.mjs';
 
 async function listen(server,port) {
   server.listen(port,'127.0.0.1'); await once(server,'listening');
@@ -67,20 +68,20 @@ export async function startPreview({port=0,playwrightModule=process.env.PLAYWRIG
     busy=true;let browser;
     try {
       const body=await readJson(req);
-      if(!['website','api','quality'].includes(body.profile)||!Array.isArray(body.cases)||body.cases.length>20)
+      if(!['website','api','quality','forms'].includes(body.profile)||!Array.isArray(body.cases)||body.cases.length>20)
         throw Error('UQA_PREVIEW_SCOPE');
       const paths=body.profile==='api'?['/api/items']:['/','/about','/missing'];
       const grant={id:'local-grant',tenant:'local',project:'preview',build:'fixture-v1',
         environment:'fixture',origin:fixtureOrigin,revision:1,expiresAt:Date.now()+60000,
-        revoked:false,costCents:0,paths,actions:['read']};
-      const plan=compilePlan({profile:profileFor(body.profile==='quality'?'website':body.profile),grant,cases:body.cases});
+        revoked:false,costCents:0,paths,actions:body.profile==='forms'?['validate']:['read']};
+      const plan=compilePlan({profile:profileFor(['quality','forms'].includes(body.profile)?'website':body.profile),grant,cases:body.cases});
       const run='run-'+randomUUID();
       let result;
       if(body.profile==='api')result=await executeLocalApi({plan,grant,run});
-      else if(body.profile==='quality'){
+      else if(['quality','forms'].includes(body.profile)){
         const pw=await import(playwrightModule);
         browser=await pw.chromium.launch({executablePath:chromiumBin,args:['--no-sandbox']});
-        result=await auditLocalQuality({browser,plan,grant,run});
+        result=await (body.profile==='quality'?auditLocalQuality:auditLocalForms)({browser,plan,grant,run});
       }else {
         const pw=await import(playwrightModule);
         browser=await pw.chromium.launch({executablePath:chromiumBin,args:['--no-sandbox']});
