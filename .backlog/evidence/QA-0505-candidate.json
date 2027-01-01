@@ -2,9 +2,13 @@
   "schema_version": 1,
   "package_id": "QA-0505",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "e9bc136dcc7cab276f62caf7e56365faad5dd82d",
+  "source_commit": "2a522a748739ef5cde54c5d34e4206b81ffc2c19",
   "engineering_complete": false,
   "artifacts": [
+    {
+      "path": ".backlog/evidence/observations/QA-native-windows-b04a2e1.json",
+      "sha256": "583b5bfc13ecff07a488205a59a2fe2da5c72443a3da128a18df4494126de498"
+    },
     {
       "path": ".github/workflows/first-client-engineering.yml",
       "sha256": "500731095ace23edbe640946ccc3bef8839c38f5a640c61fc5fbee0cbfb9028e"
@@ -86,8 +90,16 @@
       "sha256": "26652f3bafa5dddc546d75532723953a40e11a476593e003183f0702ed5b3739"
     },
     {
+      "path": "lib/qbe-authorized-staging.cjs",
+      "sha256": "c7c00903864aa13a9c60853fb8b9e2850e8dd2c4f7e4a3b91b51af15aab14a13"
+    },
+    {
       "path": "lib/signed-private-artifact.mjs",
       "sha256": "ae38b003abc02659633d57a89769e9b6b4f17f643097671070563e4d2f748d01"
+    },
+    {
+      "path": "lib/staging-secret-store.cjs",
+      "sha256": "30c0694c0dce9f87f231b7e0302064b84bbf3e540f7fd147d7f59c722fca1a9c"
     },
     {
       "path": "lib/windows-comparison-lock.cjs",
@@ -170,8 +182,16 @@
       "sha256": "387d1482a42cdd2160e773ad827dc44faf540caca928bddb1570bf8e01f0ddb8"
     },
     {
+      "path": "scripts/staging-secret-store.mjs",
+      "sha256": "c0a151eaae9d98ea72230dad6e3c21412f6276198c5b16c73229139b202aa358"
+    },
+    {
       "path": "scripts/test-plans.mjs",
       "sha256": "ad8153f8a9f4212eadda2a34769015518bafaaa1f3a9876048ebfcb662f0553c"
+    },
+    {
+      "path": "scripts/windows-private-storage-probe.cjs",
+      "sha256": "16e28f6c943560cde6ec0047632bdcc100d52d593539d43d466d21c40b01685e"
     },
     {
       "path": "tests/aster-private-output.test.mjs",
@@ -278,24 +298,12 @@
       "sha256": "471bf4286f7219f1211c61301fa7611a869ff05e502efb51e3843b1cb3c3ce0f"
     },
     {
-      "path": "tests/windows-private-comparison.test.cjs",
-      "sha256": "665b8840f84fb8dcfb39a0acfe137997db215dcbe49319685b93faab3d05a2d7"
-    },
-    {
-      "path": "lib/staging-secret-store.cjs",
-      "sha256": "30c0694c0dce9f87f231b7e0302064b84bbf3e540f7fd147d7f59c722fca1a9c"
-    },
-    {
-      "path": "scripts/staging-secret-store.mjs",
-      "sha256": "c0a151eaae9d98ea72230dad6e3c21412f6276198c5b16c73229139b202aa358"
-    },
-    {
       "path": "tests/staging-secret-store.test.cjs",
       "sha256": "2f309185d5c915dd9c19fab6f799d91446848bbcee886eb0ca6dfa6620b3c50e"
     },
     {
-      "path": "lib/qbe-authorized-staging.cjs",
-      "sha256": "c7c00903864aa13a9c60853fb8b9e2850e8dd2c4f7e4a3b91b51af15aab14a13"
+      "path": "tests/windows-private-comparison.test.cjs",
+      "sha256": "665b8840f84fb8dcfb39a0acfe137997db215dcbe49319685b93faab3d05a2d7"
     }
   ],
   "verification": [
@@ -727,6 +735,21 @@
       "source_commit": "e9bc136dcc7cab276f62caf7e56365faad5dd82d",
       "environment": "Clean source checkout, local Linux and Node 24.",
       "evidence_scope": "Scoped diagnostic and privacy checks only. No independent certification."
+    },
+    {
+      "command": "node --test tests/windows-private-comparison.test.cjs",
+      "exit_code": 0,
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "Windows private comparison enforces DACL and recovers a terminated writer"
+      ],
+      "log_path": ".backlog/evidence/logs/first-client-b04a2e1-native-windows.log",
+      "log_sha256": "ee9a320833c6ef71bf612a302a0848e522546a8ace57361258eceb24ea911aae",
+      "source_commit": "b04a2e1c8c0c1109a4f26a11273c059da8f3e21e",
+      "job_url": "https://github.com/babis96/QA-Workstation-/actions/runs/53142025691/job/164561736221",
+      "evidence_scope": "GitHub-hosted native Windows DACL and SQLite recovery test. User host not observed."
     }
   ],
   "coverage": [
@@ -1547,9 +1570,18 @@
         "AC2",
         "AC3"
       ],
-      "disposition": "UNVERIFIED",
-      "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": ".backlog/evidence/observations/QA-native-windows-b04a2e1.json",
+          "namedCheck": null
+        },
+        {
+          "path": "tests/windows-private-comparison.test.cjs",
+          "namedCheck": "Windows private comparison enforces DACL and recovers a terminated writer"
+        }
+      ],
+      "remaining": "Native GitHub Windows DACL and terminated-writer SQLite recovery test passed. The user host and independent acceptance remain unverified."
     },
     {
       "id": "QBE-003",
@@ -1722,5 +1754,15 @@
     "log_path": ".backlog/evidence/logs/QA-0505-current-witnesses.log",
     "log_sha256": "13a6b9c337c1aa33f8b926f7e69ec68df72566542d6880074c69ca8987dc3c8c",
     "witnesses": 9
-  }
+  },
+  "observations": [
+    {
+      "path": ".backlog/evidence/observations/QA-native-windows-b04a2e1.json",
+      "sha256": "583b5bfc13ecff07a488205a59a2fe2da5c72443a3da128a18df4494126de498",
+      "source_commit": "b04a2e1c8c0c1109a4f26a11273c059da8f3e21e",
+      "command": "node scripts/windows-private-storage-probe.cjs",
+      "exit_code": 0,
+      "job_url": "https://github.com/babis96/QA-Workstation-/actions/runs/53142025691/job/164561736221"
+    }
+  ]
 }

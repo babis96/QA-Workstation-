@@ -2,9 +2,13 @@
   "schema_version": 1,
   "package_id": "QA-0502",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "57d0de66a4f3af1e9d1371ca668b35001bb33345",
+  "source_commit": "2a522a748739ef5cde54c5d34e4206b81ffc2c19",
   "engineering_complete": false,
   "artifacts": [
+    {
+      "path": ".backlog/evidence/observations/QA-native-windows-b04a2e1.json",
+      "sha256": "583b5bfc13ecff07a488205a59a2fe2da5c72443a3da128a18df4494126de498"
+    },
     {
       "path": "docs/qbe-recovery-drill.md",
       "sha256": "227f9fc838952c81ba63530c10f2674a4e44f148f47b271083f29696639793ee"
@@ -22,6 +26,14 @@
       "sha256": "9619b77354c6bee9df827dc16f524e7014ed35bc2bee2cf2524d7140562b86ed"
     },
     {
+      "path": "lib/windows-comparison-lock.cjs",
+      "sha256": "4cc7d6ecaa4c1370155a2488650f4117200961b35287ed379556beb2fe5c3074"
+    },
+    {
+      "path": "lib/windows-private-path.cjs",
+      "sha256": "7546f097aaee68a30022c84fea183d65091684fa284be9c02f5b6437512738a0"
+    },
+    {
       "path": "scripts/qa-ci-setup.sh",
       "sha256": "f8635eb25245471695c83694673cdbf5c810e0a7153f0cd536aa09aede81f112"
     },
@@ -36,6 +48,10 @@
     {
       "path": "scripts/verify-p0.mjs",
       "sha256": "3897c6c40c1a8fd521cca30d1504cb2ecfa1cdb2d0915c1616d3f0497370242b"
+    },
+    {
+      "path": "scripts/windows-private-storage-probe.cjs",
+      "sha256": "16e28f6c943560cde6ec0047632bdcc100d52d593539d43d466d21c40b01685e"
     },
     {
       "path": "tests/private-export-bundle-recovery.test.mjs",
@@ -88,6 +104,10 @@
     {
       "path": "tests/sqlite-recovery.test.mjs",
       "sha256": "3d598ebf7f377e4c1a00a7e8d2bdcde4acffae83179a518cc7d1c63ad686a4e6"
+    },
+    {
+      "path": "tests/windows-private-comparison.test.cjs",
+      "sha256": "665b8840f84fb8dcfb39a0acfe137997db215dcbe49319685b93faab3d05a2d7"
     }
   ],
   "verification": [
@@ -242,6 +262,21 @@
       "log_sha256": "2b0876e56d1b6ca22de108c6f71483a36f312672a01938c0687271bb9066c13e",
       "source_commit": "57d0de66a4f3af1e9d1371ca668b35001bb33345",
       "evidence_scope": "Local synthetic regression on the pinned source. No independent or external approval."
+    },
+    {
+      "command": "node --test tests/windows-private-comparison.test.cjs",
+      "exit_code": 0,
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "Windows private comparison enforces DACL and recovers a terminated writer"
+      ],
+      "log_path": ".backlog/evidence/logs/first-client-b04a2e1-native-windows.log",
+      "log_sha256": "ee9a320833c6ef71bf612a302a0848e522546a8ace57361258eceb24ea911aae",
+      "source_commit": "b04a2e1c8c0c1109a4f26a11273c059da8f3e21e",
+      "job_url": "https://github.com/babis96/QA-Workstation-/actions/runs/53142025691/job/164561736221",
+      "evidence_scope": "GitHub-hosted native Windows DACL and SQLite recovery test. User host not observed."
     }
   ],
   "coverage": [
@@ -568,9 +603,18 @@
         "AC2",
         "AC3"
       ],
-      "disposition": "UNVERIFIED",
-      "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. Verify the full clean three-browser runtime on the target host, actual WSL or Windows storage evidence and any host-specific repair. Local synthetic recovery and validation do not authenticate a user machine."
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": ".backlog/evidence/observations/QA-native-windows-b04a2e1.json",
+          "namedCheck": null
+        },
+        {
+          "path": "tests/windows-private-comparison.test.cjs",
+          "namedCheck": "Windows private comparison enforces DACL and recovers a terminated writer"
+        }
+      ],
+      "remaining": "Native GitHub Windows runner probe and DACL recovery test passed. The retest-hub workflow and the user host were not observed in this run. Independent review remains required."
     },
     {
       "id": "QBE-004",
@@ -617,5 +661,15 @@
     "Independent native verification of all original acceptance criteria."
   ],
   "risk": "high",
-  "rollback": "Revert scoped changes on the implementation branch while retaining the audit trail."
+  "rollback": "Revert scoped changes on the implementation branch while retaining the audit trail.",
+  "observations": [
+    {
+      "path": ".backlog/evidence/observations/QA-native-windows-b04a2e1.json",
+      "sha256": "583b5bfc13ecff07a488205a59a2fe2da5c72443a3da128a18df4494126de498",
+      "source_commit": "b04a2e1c8c0c1109a4f26a11273c059da8f3e21e",
+      "command": "node scripts/windows-private-storage-probe.cjs",
+      "exit_code": 0,
+      "job_url": "https://github.com/babis96/QA-Workstation-/actions/runs/53142025691/job/164561736221"
+    }
+  ]
 }
