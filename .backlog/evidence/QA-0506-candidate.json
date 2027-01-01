@@ -2,7 +2,7 @@
   "schema_version": 1,
   "package_id": "QA-0506",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "2ebf3eb0979f168cb572da681562f0ff8fe2bdaa",
+  "source_commit": "de52fcb710fead4695db40915761d0435408c4c1",
   "artifacts": [
     {
       "path": "lib/onboarding/permission-guard.mjs",
@@ -14,7 +14,7 @@
     },
     {
       "path": "lib/qbe-authorized-staging.cjs",
-      "sha256": "4e8c8b1ecbf758d07c56969c4e38674ba150b0a2890808df6e140ccb3dc91c5a"
+      "sha256": "c7c00903864aa13a9c60853fb8b9e2850e8dd2c4f7e4a3b91b51af15aab14a13"
     },
     {
       "path": "lib/qbe-intake-consent.cjs",
@@ -82,7 +82,7 @@
     },
     {
       "path": "tests/qbe-authorized-staging.test.cjs",
-      "sha256": "1ba1d34f05de29e0126754f791c1c7bb418c4f0ade5c2285e85251363c170d46"
+      "sha256": "2d283829fee5d331202377bf0cc40e7181c80950f8a0ef01ba7f25719d573c34"
     },
     {
       "path": "tests/qbe-cli-preflight-stop.test.mjs",
@@ -115,6 +115,18 @@
     {
       "path": "tests/qbe-owned-cart-lab.test.mjs",
       "sha256": "197b0739e568cfb9596ebd5ea08281a513250f80a84e945b4a43d4d2b9b78cd0"
+    },
+    {
+      "path": "lib/staging-secret-store.cjs",
+      "sha256": "30c0694c0dce9f87f231b7e0302064b84bbf3e540f7fd147d7f59c722fca1a9c"
+    },
+    {
+      "path": "scripts/staging-secret-store.mjs",
+      "sha256": "c0a151eaae9d98ea72230dad6e3c21412f6276198c5b16c73229139b202aa358"
+    },
+    {
+      "path": "tests/staging-secret-store.test.cjs",
+      "sha256": "2f309185d5c915dd9c19fab6f799d91446848bbcee886eb0ca6dfa6620b3c50e"
     }
   ],
   "verification": [
@@ -267,6 +279,37 @@
       ],
       "log_path": ".backlog/evidence/logs/QA-0506-r2-3.log",
       "log_sha256": "6e8e2dd51adc5f89cc114a22391992da00ec762a4345ed5db6db0cdea7ff8f93"
+    },
+    {
+      "command": "node --test --test-reporter=spec tests/staging-secret-store.test.cjs tests/qbe-authorized-staging.test.cjs",
+      "exit_code": 0,
+      "executed": 17,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "public DNS excludes private, special, mapped and mixed answers",
+        "signed staging grant is scope-bound and expires",
+        "one-use grant rejects replay and preserves private observations",
+        "grant issuance requires an enrolled matching approver and bounded limits",
+        "private DNS and denied responses stop remaining requests",
+        "revoked approver is checked again after DNS",
+        "byte overflow and transport failures cannot become successful observations",
+        "access denial stops the run and redirects are never followed",
+        "domain verification and representative acceptance require distinct identities and keys",
+        "a concurrent stop and resume fences an in-flight staging request",
+        "staging cannot start without the durable stop store",
+        "the staging approver cannot reuse the representative identity or key",
+        "signed staging scope uses an encrypted, expiring credential without exporting it",
+        "staging credential scope expiry revocation and changed ciphertext deny transport",
+        "revoking a staging credential during a request discards its result",
+        "staging secret provisioning encrypts stdin and never prints credentials",
+        "staging secret entries reject duplicate scope, invalid permissions and header injection"
+      ],
+      "raw_sha256": "85e0b8e8717471f1b9e35e80e5229ad5e395d3a99853fd00e01ad7d6d840c71f",
+      "log_path": ".backlog/evidence/logs/first-client-de52fc-staging-secret.log",
+      "log_sha256": "85e0b8e8717471f1b9e35e80e5229ad5e395d3a99853fd00e01ad7d6d840c71f",
+      "source_commit": "de52fcb710fead4695db40915761d0435408c4c1",
+      "environment": "Linux Node 24.24.0, isolated synthetic credentials and transport"
     }
   ],
   "coverage": [

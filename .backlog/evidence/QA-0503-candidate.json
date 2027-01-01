@@ -2,20 +2,20 @@
   "schema_version": 1,
   "package_id": "QA-0503",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "4a902a02ae0d697aef3608c549d32de3af4e0cb8",
+  "source_commit": "de52fcb710fead4695db40915761d0435408c4c1",
   "engineering_complete": false,
   "artifacts": [
     {
       "path": "certifications/PRODUCT-FIX-COMPLETION-AUDIT.json",
-      "sha256": "80bba48d2cf7edbbbc8900a190957e87d7440b9eac639735846d7e71108fddcb"
+      "sha256": "539e0df0ceb7086836b99d48a26261e33738560b7c00ad48e1d62a8bd0130e7a"
     },
     {
       "path": "config/product-implementation-trace.json",
-      "sha256": "31d03796e5a57931655c017192d93697d493c52b8366857018c97675a55d306e"
+      "sha256": "a87513082d14017e5e0354211dec8cc63b5a878843cc7d049a59644a7c5c322a"
     },
     {
       "path": "config/product-mandatory-gates.json",
-      "sha256": "e54c72691e70d4770449debb8acb85bca8f4795936a9aae24180613b06dc4d8f"
+      "sha256": "5a447511f3de0fb1a427eda8fc7d940769c6bd6e2c66ffd40674e50404538584"
     },
     {
       "path": "config/product-traceability.json",
@@ -76,6 +76,18 @@
     {
       "path": "tests/python/test_supplemental_evidence.py",
       "sha256": "95af49c646401254d0f862480b580d023c8b7005093a10128b00cf710062b398"
+    },
+    {
+      "path": "config/product-ecja-reuse.json",
+      "sha256": "bbe3dcbe95316b923d514004e1a294b1150b656f652b3d19794076b31497afe3"
+    },
+    {
+      "path": "scripts/audit_ecja_reuse.py",
+      "sha256": "716f70621792cde9f030f3bf483c49bfea3aed9a69e5623ff7894ddaceda9ad7"
+    },
+    {
+      "path": "docs/ecja-code-reuse.md",
+      "sha256": "c03fe353f87ae0b5d8373ac9d5e3c78a37c2e825f3b54ddb0f194f8dc6ea97ac"
     }
   ],
   "verification": [
