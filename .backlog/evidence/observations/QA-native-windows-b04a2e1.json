@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "scope": "GitHub-hosted native Windows runner",
+  "source_commit": "b04a2e1c8c0c1109a4f26a11273c059da8f3e21e",
+  "run_id": 53142025691,
+  "job_id": 164561736221,
+  "job_url": "https://github.com/babis96/QA-Workstation-/actions/runs/53142025691/job/164561736221",
+  "probe_command": "node scripts/windows-private-storage-probe.cjs",
+  "probe": {
+    "platform": "win32",
+    "sqliteLockBlocked": true,
+    "sqliteLockReleased": true,
+    "directoryMode": 438,
+    "fileMode": 438,
+    "hasPosixUid": false,
+    "acl": {
+      "before": {
+        "protected": false,
+        "ownerIsCurrent": false,
+        "otherAllowRules": 2
+      },
+      "after": {
+        "protected": true,
+        "ownerIsCurrent": true,
+        "otherAllowRules": 0
+      },
+      "aclChanged": true,
+      "ownerChanged": true
+    }
+  },
+  "test": {
+    "command": "node --test tests/windows-private-comparison.test.cjs",
+    "name": "Windows private comparison enforces DACL and recovers a terminated writer",
+    "executed": 1,
+    "failed": 0,
+    "skipped": 0
+  },
+  "limitations": [
+    "GitHub-hosted Windows runner only. The user's Windows or WSL machine was not observed.",
+    "Native runner results do not authorize customer activity or establish independent human certification."
+  ]
+}
