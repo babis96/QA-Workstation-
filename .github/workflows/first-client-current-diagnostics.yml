@@ -1,0 +1,70 @@
+name: First-client current failure diagnosis
+
+on:
+  push:
+    branches:
+      - verification/first-client-current-diagnostics-20270102
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    if: github.event.repository.private == false && github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --ipc=host
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install system requirements
+        shell: bash
+        run: |
+          set -euo pipefail
+          missing=0
+          for tool in python3 pdfinfo pdftotext pdftoppm pdffonts pdfimages pdfdetach fc-match; do
+            command -v "$tool" >/dev/null || missing=1
+          done
+          if [[ "$missing" == 1 ]]; then
+            apt-get update -qq
+            apt-get install -y --no-install-recommends python3 poppler-utils fonts-noto-core fontconfig
+          fi
+      - name: Install pinned dependencies
+        run: bash scripts/qa-ci-setup.sh npm
+      - name: Reproduce scoped failures and runtime preflight
+        shell: bash
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -uo pipefail
+          export QA_CI_ROOT="$(mktemp -d "$RUNNER_TEMP/qa-diag.XXXXXX")"
+          export XDG_RUNTIME_DIR="$QA_CI_ROOT/runtime"
+          export XDG_CACHE_HOME="$QA_CI_ROOT/cache"
+          mkdir -m 700 "$XDG_RUNTIME_DIR"
+          mkdir -p "$XDG_CACHE_HOME"
+          ln -s /ms-playwright "$XDG_CACHE_HOME/ms-playwright"
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0="$GITHUB_WORKSPACE"
+          unset NODE_OPTIONS PLAYWRIGHT_BROWSERS_PATH
+          for test in tests/dashboard-ledger-ui.test.mjs tests/ecja-t013.test.mjs tests/first-client-browser-runtime.test.mjs tests/phase-eh-browser.test.mjs; do
+            printf '\nDIAG_TEST %s\n' "$test"
+            node --test --test-reporter=spec --test-concurrency=1 "$test"
+            echo "DIAG_EXIT $?"
+          done
+          for test in test_first_client_engineering.py test_qa_verification_handoff.py; do
+            printf '\nDIAG_TEST %s\n' "$test"
+            python3 -m unittest discover -s tests/python -p "$test" -v
+            echo "DIAG_EXIT $?"
+          done
+          node -e "import('./lib/runtime-preflight.mjs').then(m=>console.log('RUNTIME_DIAG '+JSON.stringify(m.auditRuntime({root:process.cwd()}))))"
+          node scripts/product-gate-inputs.mjs > "$RUNNER_TEMP/qa-inputs.json"
+          manifest=$(node -p "require(process.env.RUNNER_TEMP+'/qa-inputs.json').manifestSha")
+          source=$(node -p "require(process.env.RUNNER_TEMP+'/qa-inputs.json').sourceSha")
+          node scripts/verify-product-gates.mjs "$manifest" "$source" "$RUNNER_TEMP/qa-diagnostic-gates"
+          echo "MANDATORY_DIAG_EXIT $?"
