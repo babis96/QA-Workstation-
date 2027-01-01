@@ -51,7 +51,11 @@ jobs:
           PYTHONDONTWRITEBYTECODE: '1'
         run: |
           set -euo pipefail
-          # The container user owns a different UID from the checkout on the host.
+          # Firefox requires an owned home and runtime directory in the container.
+          export HOME="$(mktemp -d "$RUNNER_TEMP/qa-home.XXXXXX")"
+          export XDG_RUNTIME_DIR="$HOME/runtime"
+          mkdir -m 700 "$XDG_RUNTIME_DIR"
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0="$GITHUB_WORKSPACE"
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           git -C "$GITHUB_WORKSPACE" rev-parse --show-toplevel >/dev/null
           # Use Playwright's default lookup with the browsers in the pinned image.
