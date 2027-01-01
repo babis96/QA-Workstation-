@@ -2,7 +2,7 @@
   "schema_version": 1,
   "package_id": "QA-0512",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "4a902a02ae0d697aef3608c549d32de3af4e0cb8",
+  "source_commit": "e594355b928b8464ad056af1bb6ac17c91869304",
   "engineering_complete": false,
   "artifacts": [
     {
@@ -51,7 +51,7 @@
     },
     {
       "path": "lib/phase-eh-service.mjs",
-      "sha256": "b8e12c68788813e4cb6c892cf6f20c5f0412528add9455cd66ddaeed061024eb"
+      "sha256": "fbdf9b53ad14de3b6b2f6d82ae5f043a8f992197c1adcfe6864f2fa85916f855"
     },
     {
       "path": "lib/product-report-analysis.mjs",
@@ -315,6 +315,55 @@
       "log_sha256": "380e558d1c46a1588728d494707f54fd046be0432ea9bd41cfcd3640796ee682",
       "source_commit": "4a902a02ae0d697aef3608c549d32de3af4e0cb8",
       "environment": "Clean source checkout. Python unittest results normalized to named success lines."
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/phase-eh.test.mjs tests/first-client-network-safety.test.mjs tests/first-client-preflight.test.mjs",
+      "exit_code": 0,
+      "executed": 34,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "HTTP 300 stops queued HTTP and TLS requests",
+        "HTTP 301 stops queued HTTP and TLS requests",
+        "HTTP 302 stops queued HTTP and TLS requests",
+        "HTTP 303 stops queued HTTP and TLS requests",
+        "HTTP 304 stops queued HTTP and TLS requests",
+        "HTTP 307 stops queued HTTP and TLS requests",
+        "HTTP 308 stops queued HTTP and TLS requests",
+        "browser redirects stop the entire queued fixture route",
+        "readiness and HEAD preflight deny missing or foreign scope without contact",
+        "E-01 pinned checkpoint and all 33 decision identifiers",
+        "E-02 private trace and public metadata have separate boundaries",
+        "E-03 binary evidence requires matching tenant, order and run",
+        "E-04 legacy export inventory detects changes and public schema rejects extra fields",
+        "E-05 skipped, todo, duplicate and missing mandatory gates cannot pass",
+        "E-06 independent receipt verification detects output and source tampering",
+        "F-01 detect platform from observed signals and preserve ambiguity",
+        "F-02 discovery graph bounds scope and rejects external links",
+        "F-03 plans derive from observed capabilities and approved oracles",
+        "F-04 selector alternatives are bounded and ambiguous candidates cannot authorize actions",
+        "F-05 missing prerequisites and oracles remain visible in generated plans",
+        "F-06 locale and cookie handling require consent review",
+        "F-07 recovery excludes completed pages and bounds retry queue",
+        "G-01 quantities and integer minor units preserve totals",
+        "G-02 coupons and discount bounds are enforced",
+        "G-03 tax rounding and shipping tax use explicit policies",
+        "G-04 shipping boundaries cover below, at and above threshold",
+        "G-05 UI and API discrepancies are attributed independently",
+        "G-06 stock and quantity mismatches remain distinct",
+        "G-07 duplicate orders and refund limits are detected without real payments",
+        "G-08 replay requires distinct captures and matching scope",
+        "G-09 seeded benchmark measures recall and precision with healthy controls",
+        "G-10 impact avoids claiming a charge or severity without evidence",
+        "H-01 onboarding validates scope and keeps live execution disabled",
+        "H-02 permissions expire and deny other tenants and write actions"
+      ],
+      "raw_sha256": "4b9250160aafa16ab9e7c1dfa765ab30ce67822f81f7fc3e01aa67f3fed4f7dc",
+      "log_path": ".backlog/evidence/logs/first-client-e594355-0512.log",
+      "log_sha256": "4b9250160aafa16ab9e7c1dfa765ab30ce67822f81f7fc3e01aa67f3fed4f7dc",
+      "source_commit": "e594355b928b8464ad056af1bb6ac17c91869304",
+      "environment": "Clean source checkout, local Linux and Node 24. Diagnostic Chromium 158 where used. Pinned browsers and native Windows require CI. No independent certification.",
+      "evidence_scope": "Local synthetic checks only. Historical runs retain their own source revisions."
     }
   ],
   "coverage": [

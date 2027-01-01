@@ -1,0 +1,42 @@
+✔ HTTP 300 stops queued HTTP and TLS requests (83.303816ms)
+✔ HTTP 301 stops queued HTTP and TLS requests (50.046848ms)
+✔ HTTP 302 stops queued HTTP and TLS requests (25.441855ms)
+✔ HTTP 303 stops queued HTTP and TLS requests (25.78463ms)
+✔ HTTP 304 stops queued HTTP and TLS requests (40.263434ms)
+✔ HTTP 307 stops queued HTTP and TLS requests (28.928141ms)
+✔ HTTP 308 stops queued HTTP and TLS requests (29.687936ms)
+✔ browser redirects stop the entire queued fixture route (1.277233ms)
+✔ readiness and HEAD preflight deny missing or foreign scope without contact (599.994139ms)
+✔ E-01 pinned checkpoint and all 33 decision identifiers (2.701307ms)
+✔ E-02 private trace and public metadata have separate boundaries (6719.84309ms)
+✔ E-03 binary evidence requires matching tenant, order and run (4.501697ms)
+✔ E-04 legacy export inventory detects changes and public schema rejects extra fields (76.262334ms)
+✔ E-05 skipped, todo, duplicate and missing mandatory gates cannot pass (437.594553ms)
+✔ E-06 independent receipt verification detects output and source tampering (463.398518ms)
+✔ F-01 detect platform from observed signals and preserve ambiguity (3.672218ms)
+✔ F-02 discovery graph bounds scope and rejects external links (14.925149ms)
+✔ F-03 plans derive from observed capabilities and approved oracles (4.820928ms)
+✔ F-04 selector alternatives are bounded and ambiguous candidates cannot authorize actions (2.455827ms)
+✔ F-05 missing prerequisites and oracles remain visible in generated plans (1.991158ms)
+✔ F-06 locale and cookie handling require consent review (2.036215ms)
+✔ F-07 recovery excludes completed pages and bounds retry queue (315.559405ms)
+✔ G-01 quantities and integer minor units preserve totals (102.475013ms)
+✔ G-02 coupons and discount bounds are enforced (74.246289ms)
+✔ G-03 tax rounding and shipping tax use explicit policies (39.557238ms)
+✔ G-04 shipping boundaries cover below, at and above threshold (75.633918ms)
+✔ G-05 UI and API discrepancies are attributed independently (33.202913ms)
+✔ G-06 stock and quantity mismatches remain distinct (43.228866ms)
+✔ G-07 duplicate orders and refund limits are detected without real payments (667.802142ms)
+✔ G-08 replay requires distinct captures and matching scope (89.817428ms)
+✔ G-09 seeded benchmark measures recall and precision with healthy controls (3739.265066ms)
+✔ G-10 impact avoids claiming a charge or severity without evidence (18.817729ms)
+✔ H-01 onboarding validates scope and keeps live execution disabled (1.132925ms)
+✔ H-02 permissions expire and deny other tenants and write actions (0.767955ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15844.488774

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "package_id": "QA-0513",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "4a902a02ae0d697aef3608c549d32de3af4e0cb8",
+  "source_commit": "e594355b928b8464ad056af1bb6ac17c91869304",
   "engineering_complete": false,
   "artifacts": [
     {
@@ -27,7 +27,7 @@
     },
     {
       "path": "lib/phase-eh-service.mjs",
-      "sha256": "b8e12c68788813e4cb6c892cf6f20c5f0412528add9455cd66ddaeed061024eb"
+      "sha256": "fbdf9b53ad14de3b6b2f6d82ae5f043a8f992197c1adcfe6864f2fa85916f855"
     },
     {
       "path": "lib/qbe-delivery-reviews.cjs",
@@ -84,6 +84,26 @@
     {
       "path": "tests/qbe-workflow-triage.test.mjs",
       "sha256": "16a9f6ae0fd4e5df6dd4179ded217f31fc1be5673eebf6c1271cf1dd3431cdca"
+    },
+    {
+      "path": "dashboard/premium-structured-findings.mjs",
+      "sha256": "cdd2c8e8a20bc096994a8c553c41ca02db43fb4be86f728560ff3bc96bfaadf7"
+    },
+    {
+      "path": "dashboard/render-localized-premium.mjs",
+      "sha256": "82e28cba2d19bf5c210cf27bbd490549340d91986102fafb0c166af4b68bf2b6"
+    },
+    {
+      "path": "tests/premium-structured-findings.test.mjs",
+      "sha256": "52bcbe57898b3b2ce0f23369c428b2bb683ef831621ca8b02be69904d473a23e"
+    },
+    {
+      "path": "dashboard/premium-priority-projection.mjs",
+      "sha256": "72dff467002c0355769eb48e52181c174023d1489bf0e8bff6fdcdb06008fc1e"
+    },
+    {
+      "path": "tests/premium-priority-projection.test.mjs",
+      "sha256": "89043e67913d92cdb3d05b2edb647786845317e8e7a2178fa376ab0fb27adaef"
     }
   ],
   "verification": [
@@ -217,6 +237,45 @@
       "log_sha256": "3b03c60fab5e1468b5754ac9d4994e5c41550189e9917b54c3987855adafccbb",
       "source_commit": "4a902a02ae0d697aef3608c549d32de3af4e0cb8",
       "environment": "Clean source checkout, synthetic local tests."
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/premium-structured-findings.test.mjs tests/premium-journey-projection.test.mjs tests/premium-priority-projection.test.mjs tests/first-client-journey-evidence.test.mjs tests/first-client-review-desk.test.mjs tests/implementation-trace.test.mjs tests/first-client-trace.test.mjs",
+      "exit_code": 0,
+      "executed": 24,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "journey evidence retains affected stages and the blocked checkout boundary",
+        "journey evidence never claims a form is blocked when the same scenario and profile reached it",
+        "legacy journey links actual failures to their recorded cases",
+        "review desk ranks only approved findings and preserves evidence and action criteria",
+        "finding review rejects a producer using the same signing key",
+        "finding review desk rejects a fabricated or altered fixture audit",
+        "private review previews escape text and reject changed capture bytes",
+        "first-client trace preserves every source ID and never certifies static links",
+        "duplicate IDs, unknown links and duplicate candidate bindings are rejected",
+        "missing or partial independent anchors cannot create executed evidence",
+        "trace records lexical callers and named tests without certifying acceptance",
+        "trace rejects missing requirements and duplicate artifacts",
+        "trace rejects cycles and unknown task dependencies",
+        "source paths reject traversal and missing artifacts",
+        "an unrelated test cannot certify a candidate symbol",
+        "trace retains existing test bindings when additional callers are added",
+        "V4 journey shows the blocked form separately from observed form access",
+        "V4 journey does not block a form reached in the same scenario and profile",
+        "projected V4 journey prints in both languages with safe physical page bounds",
+        "V4 priorities use reviewed findings and keep unreviewed actions provisional",
+        "V4 priorities reject changed evidence and never promote unreviewed findings",
+        "V4 priority projection escapes reviewed text and rejects duplicate observations",
+        "structured findings remove duplicate execution groups and retain rejected evidence privately",
+        "structured reviewed findings print without orphaned evidence or sparse pages"
+      ],
+      "raw_sha256": "08cc506c653612449073bd2fe3dd132b8f654003506a5dcaef6e9523257caebc",
+      "log_path": ".backlog/evidence/logs/first-client-e594355-projection.log",
+      "log_sha256": "08cc506c653612449073bd2fe3dd132b8f654003506a5dcaef6e9523257caebc",
+      "source_commit": "e594355b928b8464ad056af1bb6ac17c91869304",
+      "environment": "Clean source checkout, local Linux and Node 24. Diagnostic Chromium 158 where used. Pinned browsers and native Windows require CI. No independent certification.",
+      "evidence_scope": "Local synthetic checks only. Historical runs retain their own source revisions."
     }
   ],
   "coverage": [
@@ -266,14 +325,18 @@
       "acceptance": [
         "AC1"
       ],
-      "disposition": "UNVERIFIED",
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
       "evidence": [
         {
           "path": "tests/first-client-finding-rubric.test.mjs",
           "namedCheck": "finding impact requires scoped bilingual evidence and never infers a charge"
+        },
+        {
+          "path": "tests/premium-priority-projection.test.mjs",
+          "namedCheck": "V4 priorities use reviewed findings and keep unreviewed actions provisional"
         }
       ],
-      "remaining": "Local review and prioritization checks cover the operator model. Locked client report integration and actual authenticated operator decisions remain unverified."
+      "remaining": "The locked report projects scoped review decisions in synthetic tests. Independent semantic review and real authenticated operator decisions remain required."
     },
     {
       "id": "FIX-007-32",
@@ -417,14 +480,18 @@
         "AC1",
         "AC2"
       ],
-      "disposition": "UNVERIFIED",
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
       "evidence": [
         {
           "path": "tests/first-client-review-desk.test.mjs",
           "namedCheck": "review desk ranks only approved findings and preserves evidence and action criteria"
+        },
+        {
+          "path": "tests/premium-priority-projection.test.mjs",
+          "namedCheck": "V4 priorities use reviewed findings and keep unreviewed actions provisional"
         }
       ],
-      "remaining": "Local review and prioritization checks cover the operator model. Locked client report integration and actual authenticated operator decisions remain unverified."
+      "remaining": "The locked report projects scoped review decisions in synthetic tests. Independent semantic review and real authenticated operator decisions remain required."
     },
     {
       "id": "RIE-020",
@@ -432,14 +499,18 @@
         "AC1",
         "AC2"
       ],
-      "disposition": "UNVERIFIED",
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
       "evidence": [
         {
           "path": "tests/first-client-review-desk.test.mjs",
           "namedCheck": "review desk ranks only approved findings and preserves evidence and action criteria"
+        },
+        {
+          "path": "tests/premium-priority-projection.test.mjs",
+          "namedCheck": "V4 priorities use reviewed findings and keep unreviewed actions provisional"
         }
       ],
-      "remaining": "Local review and prioritization checks cover the operator model. Locked client report integration and actual authenticated operator decisions remain unverified."
+      "remaining": "The locked report projects scoped review decisions in synthetic tests. Independent semantic review and real authenticated operator decisions remain required."
     },
     {
       "id": "RIE-028",

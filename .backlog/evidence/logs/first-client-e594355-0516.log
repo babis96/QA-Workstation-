@@ -1,0 +1,28 @@
+✔ a different declared build and identical scoped check are required to close (3.748864ms)
+✔ unscoped historical failures and duplicate check IDs cannot establish a fix (1.957757ms)
+✔ skipped runs retain the original failure and all failing builds (1.722233ms)
+✔ a different tenant never inherits a prior register (0.131448ms)
+✔ legacy incomplete registers cannot be upgraded by assuming the latest build (0.204147ms)
+✔ bounded failure history cannot silently discard a failing build (0.781867ms)
+✔ release decisions require a consistent scoped retest and reject reopened findings (9.429025ms)
+✔ fixture retest compares actual Chromium observations and leaves missing engines unverified (21862.35796ms)
+✔ retest classifies each resolved open and new finding in the same case (20.683136ms)
+✔ retest marks unchanged missing or unrelated versions and observations unverified (5.080174ms)
+✔ retest refuses duplicate or uncertain findings and detects malformed rows (1.556512ms)
+✔ fixture store version is part of the approval digest before traffic (1113.797408ms)
+✔ staging rejects an unbound fixture version before creating a package (7.642093ms)
+✔ incomparable retest does not consume the one available claim (29.948596ms)
+✔ a killed worker after claim resumes once and replays the stored comparison (11188.00337ms)
+✔ a killed worker after starting cannot repeat an uncertain retest (1917.526725ms)
+✔ v22 migration preserves legacy claims and refuses to resume them (32.33608ms)
+✔ saved revisions preserve browser identities across comparisons (558.470278ms)
+✔ revision storage rejects public roots, unsafe files and replacement (28.132287ms)
+✔ export inventory includes modules whose names end in retest (62.506876ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 40337.384681

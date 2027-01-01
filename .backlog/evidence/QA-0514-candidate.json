@@ -2,12 +2,12 @@
   "schema_version": 1,
   "package_id": "QA-0514",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "4a902a02ae0d697aef3608c549d32de3af4e0cb8",
+  "source_commit": "e594355b928b8464ad056af1bb6ac17c91869304",
   "engineering_complete": false,
   "artifacts": [
     {
       "path": "dashboard/journey-evidence.mjs",
-      "sha256": "2b5ec6285ac5b8e3feb6d60f06c271cbc220e008f35f5736d9ad38868ab463f2"
+      "sha256": "9defe7c5f182d7ccf5c003243d708f0b2576c30a56e3af301ee250c7657f0730"
     },
     {
       "path": "dashboard/monetary-value.mjs",
@@ -76,6 +76,26 @@
     {
       "path": "tests/premium-v4-physical.test.mjs",
       "sha256": "51d3d25d9aaac08b3e77e01a72587add5747017e3730d2ec95b8de68f95b6c4c"
+    },
+    {
+      "path": "dashboard/premium-structured-findings.mjs",
+      "sha256": "cdd2c8e8a20bc096994a8c553c41ca02db43fb4be86f728560ff3bc96bfaadf7"
+    },
+    {
+      "path": "dashboard/render-localized-premium.mjs",
+      "sha256": "82e28cba2d19bf5c210cf27bbd490549340d91986102fafb0c166af4b68bf2b6"
+    },
+    {
+      "path": "tests/premium-structured-findings.test.mjs",
+      "sha256": "52bcbe57898b3b2ce0f23369c428b2bb683ef831621ca8b02be69904d473a23e"
+    },
+    {
+      "path": "dashboard/premium-journey-projection.mjs",
+      "sha256": "f477fc52091b331e9b90d0e23f18695ec418d414221490bd3252afeceb48e35a"
+    },
+    {
+      "path": "tests/premium-journey-projection.test.mjs",
+      "sha256": "44228eabf5bf9647bcab5d8836b4ec4344c36b4123aa034da4cdc4bd1eb6043f"
     }
   ],
   "verification": [
@@ -156,6 +176,45 @@
       "log_sha256": "03bc178ef4216354538312484b6290330cd1512f3c1eb4915fc89afed3dcc0e7",
       "source_commit": "db15255aae31bfa080f0834dc3d402ee303ac5e6",
       "environment": "Clean source checkout, synthetic local tests. Browser-specific full matrix requires CI."
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/premium-structured-findings.test.mjs tests/premium-journey-projection.test.mjs tests/premium-priority-projection.test.mjs tests/first-client-journey-evidence.test.mjs tests/first-client-review-desk.test.mjs tests/implementation-trace.test.mjs tests/first-client-trace.test.mjs",
+      "exit_code": 0,
+      "executed": 24,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "journey evidence retains affected stages and the blocked checkout boundary",
+        "journey evidence never claims a form is blocked when the same scenario and profile reached it",
+        "legacy journey links actual failures to their recorded cases",
+        "review desk ranks only approved findings and preserves evidence and action criteria",
+        "finding review rejects a producer using the same signing key",
+        "finding review desk rejects a fabricated or altered fixture audit",
+        "private review previews escape text and reject changed capture bytes",
+        "first-client trace preserves every source ID and never certifies static links",
+        "duplicate IDs, unknown links and duplicate candidate bindings are rejected",
+        "missing or partial independent anchors cannot create executed evidence",
+        "trace records lexical callers and named tests without certifying acceptance",
+        "trace rejects missing requirements and duplicate artifacts",
+        "trace rejects cycles and unknown task dependencies",
+        "source paths reject traversal and missing artifacts",
+        "an unrelated test cannot certify a candidate symbol",
+        "trace retains existing test bindings when additional callers are added",
+        "V4 journey shows the blocked form separately from observed form access",
+        "V4 journey does not block a form reached in the same scenario and profile",
+        "projected V4 journey prints in both languages with safe physical page bounds",
+        "V4 priorities use reviewed findings and keep unreviewed actions provisional",
+        "V4 priorities reject changed evidence and never promote unreviewed findings",
+        "V4 priority projection escapes reviewed text and rejects duplicate observations",
+        "structured findings remove duplicate execution groups and retain rejected evidence privately",
+        "structured reviewed findings print without orphaned evidence or sparse pages"
+      ],
+      "raw_sha256": "08cc506c653612449073bd2fe3dd132b8f654003506a5dcaef6e9523257caebc",
+      "log_path": ".backlog/evidence/logs/first-client-e594355-projection.log",
+      "log_sha256": "08cc506c653612449073bd2fe3dd132b8f654003506a5dcaef6e9523257caebc",
+      "source_commit": "e594355b928b8464ad056af1bb6ac17c91869304",
+      "environment": "Clean source checkout, local Linux and Node 24. Diagnostic Chromium 158 where used. Pinned browsers and native Windows require CI. No independent certification.",
+      "evidence_scope": "Local synthetic checks only. Historical runs retain their own source revisions."
     }
   ],
   "coverage": [
@@ -294,14 +353,18 @@
         "AC1",
         "AC2"
       ],
-      "disposition": "UNVERIFIED",
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
       "evidence": [
         {
           "path": "tests/first-client-journey-evidence.test.mjs",
           "namedCheck": "journey evidence retains affected stages and the blocked checkout boundary"
+        },
+        {
+          "path": "tests/premium-journey-projection.test.mjs",
+          "namedCheck": "V4 journey shows the blocked form separately from observed form access"
         }
       ],
-      "remaining": "The journey evidence model and legacy view were checked locally. Locked V4 presentation and independent visual review remain unverified."
+      "remaining": "The locked V4 projection and bilingual physical PDFs passed synthetic checks. Independent visual review and real-client evidence remain required."
     },
     {
       "id": "RIE-021",

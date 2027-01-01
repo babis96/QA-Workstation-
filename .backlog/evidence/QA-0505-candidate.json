@@ -2,24 +2,24 @@
   "schema_version": 1,
   "package_id": "QA-0505",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "de52fcb710fead4695db40915761d0435408c4c1",
+  "source_commit": "e594355b928b8464ad056af1bb6ac17c91869304",
   "engineering_complete": false,
   "artifacts": [
     {
       "path": ".github/workflows/first-client-engineering.yml",
-      "sha256": "9a87ca3116491b5672e7970aa160ed7b2d0ee1762e881e280e055614526c5295"
+      "sha256": "b3102890c2e458c7a1f87e80edd471947a0038355b588733c24b5a6ab36dc2cd"
     },
     {
       "path": "config/first-client-export-inventory.json",
-      "sha256": "264a77d97261fdc664249cf7aea8646da232aca0aa7c5955b919d9c841145d84"
+      "sha256": "04ca104a1618574ba60ff89accb5ba9012b169278ae20177988ce5060d257c4d"
     },
     {
       "path": "config/first-client-export-reviews.json",
-      "sha256": "19d285902e1a7d89a44e365f5c6cc67f4a8b5925fee7b12f042e0c3cf5f362d9"
+      "sha256": "cf5982b78003926c6bc7fa82aa2ef0f172bdefd79b89537b2ff8ceb50e08a4e7"
     },
     {
       "path": "config/first-client-output-revalidation.json",
-      "sha256": "8a4971e1d40cba6a67bebf1cb8a9e6586a0a79bf8bca924142d1ef0906bcaafa"
+      "sha256": "01f1f72926dc2dd5c77f47d0dc71c8bd11e9a8adc90cc08d9913e84a5b0429d4"
     },
     {
       "path": "dashboard.mjs",
@@ -620,6 +620,38 @@
       "log_sha256": "85e0b8e8717471f1b9e35e80e5229ad5e395d3a99853fd00e01ad7d6d840c71f",
       "source_commit": "de52fcb710fead4695db40915761d0435408c4c1",
       "environment": "Linux Node 24.24.0, isolated synthetic credentials and transport"
+    },
+    {
+      "command": "node --test --test-reporter=spec tests/staging-secret-store.test.cjs tests/qbe-authorized-staging.test.cjs",
+      "exit_code": 0,
+      "executed": 17,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "public DNS excludes private, special, mapped and mixed answers",
+        "signed staging grant is scope-bound and expires",
+        "one-use grant rejects replay and preserves private observations",
+        "grant issuance requires an enrolled matching approver and bounded limits",
+        "private DNS and denied responses stop remaining requests",
+        "revoked approver is checked again after DNS",
+        "byte overflow and transport failures cannot become successful observations",
+        "access denial stops the run and redirects are never followed",
+        "domain verification and representative acceptance require distinct identities and keys",
+        "a concurrent stop and resume fences an in-flight staging request",
+        "staging cannot start without the durable stop store",
+        "the staging approver cannot reuse the representative identity or key",
+        "signed staging scope uses an encrypted, expiring credential without exporting it",
+        "staging credential scope expiry revocation and changed ciphertext deny transport",
+        "revoking a staging credential during a request discards its result",
+        "staging secret provisioning encrypts stdin and never prints credentials",
+        "staging secret entries reject duplicate scope, invalid permissions and header injection"
+      ],
+      "raw_sha256": "0044cee883309173a81a72a89927cabae741af8c340bac8d1d694399385e9228",
+      "log_path": ".backlog/evidence/logs/first-client-e594355-0505.log",
+      "log_sha256": "0044cee883309173a81a72a89927cabae741af8c340bac8d1d694399385e9228",
+      "source_commit": "e594355b928b8464ad056af1bb6ac17c91869304",
+      "environment": "Clean source checkout, local Linux and Node 24. Diagnostic Chromium 158 where used. Pinned browsers and native Windows require CI. No independent certification.",
+      "evidence_scope": "Local synthetic checks only. Historical runs retain their own source revisions."
     }
   ],
   "coverage": [
