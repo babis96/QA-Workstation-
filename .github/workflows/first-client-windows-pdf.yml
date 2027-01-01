@@ -1,0 +1,31 @@
+name: First-client Windows PDF parser verification
+
+on:
+  push:
+    branches:
+      - verification/first-client-windows-pdf-20270102
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.event.repository.private == false && github.event.repository.visibility == 'public'
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned PDF parser
+        shell: bash
+        run: bash scripts/qa-pdf-parser-setup.sh
+      - name: Check parsed names and fail-closed behavior on Windows
+        shell: bash
+        run: node --test --test-name-pattern="real names|parser failure" tests/qa-pdf-name-context.test.mjs
