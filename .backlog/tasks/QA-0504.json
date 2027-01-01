@@ -7,7 +7,7 @@
   "title": "Independent verification and minimal operator handoff",
   "outcome": "Independent verification and minimal operator handoff with scoped evidence and preserved original requirements.",
   "status": "awaiting_verification",
-  "revision": 23,
+  "revision": 27,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -65,7 +65,7 @@
   ],
   "limits": {
     "minutes": 120,
-    "attempts": 7,
+    "attempts": 8,
     "max_spend_minor": 0,
     "currency": "EUR"
   },
@@ -101,7 +101,7 @@
       }
     }
   ],
-  "worker": "codex",
+  "worker": "audit-worker",
   "lease": null,
   "result": null,
   "events": [
@@ -240,6 +240,30 @@
     {
       "at": 1798791982,
       "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798817792,
+      "actor": "audit-worker",
+      "action": "reopen",
+      "detail": "Revalidate the regenerated verification handoff after the source trace changed."
+    },
+    {
+      "at": 1798817793,
+      "actor": "audit-worker",
+      "action": "amend",
+      "detail": "Authorize one zero-cost revalidation attempt for the refreshed handoff. Acceptance and risk remain unchanged. | before=4ebce0b598ee3c4716854b90b2fc2b15712e3548be7dd4678c440412856a8ade after=895f7b9360d19acc0ab32db98ff0a0c3dcccf2c86329f77bfd23ef5e8f9fddbf"
+    },
+    {
+      "at": 1798817793,
+      "actor": "audit-worker",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798817794,
+      "actor": "audit-worker",
       "action": "submit",
       "detail": "Submitted for verification"
     }

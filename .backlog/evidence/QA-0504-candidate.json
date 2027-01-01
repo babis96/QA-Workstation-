@@ -2,7 +2,7 @@
   "schema_version": 1,
   "package_id": "QA-0504",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "57d0de66a4f3af1e9d1371ca668b35001bb33345",
+  "source_commit": "cd8059eff9f4cf9c3a123e320f8889184b2ebc7a",
   "engineering_complete": false,
   "artifacts": [
     {
@@ -19,7 +19,7 @@
     },
     {
       "path": ".backlog/verification-handoff.json",
-      "sha256": "f5192eb64a410f7d57b6efabbef2b62516e9d2de8abd4b7cf4ced4dd6e61c69b"
+      "sha256": "388b3661aff8c50df9379f636b6c1ebd8b8bcd1b77af0dcf6a65c2e9f960a90d"
     },
     {
       "path": "docs/independent-ci.md",
@@ -498,6 +498,31 @@
       "log_sha256": "10feb6535534174b71b5e9355c535a83a3814e9ba476d4b156aed4c929693070",
       "source_commit": "57d0de66a4f3af1e9d1371ca668b35001bb33345",
       "evidence_scope": "Local synthetic regression on the pinned source. No independent or external approval."
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/python -p test_backlog_protocol.py -v",
+      "exit_code": 0,
+      "executed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "test_checkpoint_import_and_mapping",
+        "test_checkpoint_report_uses_reviewed_paths_and_checks",
+        "test_claim_requires_phase_gate_and_blocked_review",
+        "test_import_preserves_ids_and_historical_status",
+        "test_incomplete_review_and_spec_drift_fail",
+        "test_parent_prerequisites_cannot_be_dropped",
+        "test_report_requires_matching_commit_logs_and_runs",
+        "test_signature_and_role_verification",
+        "test_signed_lifecycle_and_stale_evidence",
+        "test_trust_rejects_worktree_and_unsafe_permissions",
+        "test_unsigned_or_skipped_report_never_finishes"
+      ],
+      "log_path": ".backlog/evidence/logs/QA-0504-audit-cd8059e.log",
+      "log_sha256": "6e5b12783dc1f2354a6c590f1d2701781f75b63b0246cd23ea8b682494578610",
+      "source_commit": "cd8059eff9f4cf9c3a123e320f8889184b2ebc7a",
+      "raw_sha256": "68ee0129566d65f6f1a49b6dd9de1261cbaf278d7a806917ba666ac900b2f661",
+      "evidence_scope": "Local protocol regression on the refreshed handoff source. The mechanical handoff check also passed. No trusted signature was created."
     }
   ],
   "coverage": [
