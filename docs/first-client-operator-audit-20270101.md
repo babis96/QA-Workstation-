@@ -37,6 +37,8 @@ A fresh nine-page V4 proof was compared with the locked reference. The page imag
 
 The first CI run passed the Windows storage job and the new browser test, then stopped at the historical OUT-003 source hash. The current source was revalidated in a separate overlay while the historical review and its bounded scope were preserved.
 
+A later CI attempt reported an active-action PDF rejection during the synthetic delivery test. The next attempt passed the mandatory gates and output witnesses before finding a stale verification handoff. The handoff was regenerated. The cause of the intermittent PDF rejection has not been established, and the privacy check was left intact.
+
 ## Verification boundary
 
 The local results and generated inventories do not confer independent approval. The mandatory full runtime and clean rehearsal must be rerun in a supported environment. No signatures, customer evidence or release approvals were created. Preserve the existing acceptance criteria and keep the release gates closed until the required evidence exists.
