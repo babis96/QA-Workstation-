@@ -1,0 +1,39 @@
+name: V4 candidate integrity
+on:
+  push:
+    branches: [verification/v4-candidate-integrity-20270102]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check committed artifact bindings
+        env:
+          QA_TARGET: '883de21ad093263d9c7662bb64a064dc77ca2ca8'
+          PYTHONDONTWRITEBYTECODE: '1'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git checkout --detach "$QA_TARGET"
+          test "$(git rev-parse HEAD)" = "$QA_TARGET"
+          python3 scripts/independent_product_audit.py --check-export-inventory
+          python3 - <<'PY'
+          import json, pathlib
+          from lib.first_client_readiness import PACKAGE_IDS,candidate_integrity
+          root=pathlib.Path('.').resolve()
+          mapping=json.loads((root/'config/first-client-completion.json').read_text())['mapping']
+          results={}
+          for ident in PACKAGE_IDS:
+              expected={r['id'] for r in mapping if r['package']==ident}
+              results[ident]=candidate_integrity(root,ident,None if ident=='QA-0501' else expected)
+          invalid=[k for k,v in results.items() if not v['valid']]
+          print('V4_CANDIDATE_INTEGRITY '+json.dumps({'total':len(results),'invalid':invalid}))
+          if invalid: raise SystemExit(1)
+          PY
