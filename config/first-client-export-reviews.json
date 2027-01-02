@@ -2,17 +2,6 @@
   "version": 1,
   "paths": [
     {
-      "path": "lib/client-pdf-structure.mjs",
-      "sha256": "b1e0b92fae8f55b52d1c34ae1736a51f2330759f76e559615227086425de6b6c",
-      "status": "scoped-review",
-      "reason": "The parser-bound PDF guard is exercised by targeted passive and active-content regression tests. This is a local scoped review and does not authorize delivery or replace independent privacy verification.",
-      "test": {
-        "path": "tests/qa-pdf-name-context.test.mjs",
-        "name": "PDF name-like data in strings, comments and streams is passive",
-        "sha256": "491dfb51487f91084f52f616beba78b6a11f1babbc8ee73d4375e689296bf320"
-      }
-    },
-    {
       "path": "dashboard.mjs",
       "sha256": "7a531b562919c7aef8d2eb5763cd6a1449fcf4f5540669b29fe4b023a4dff01f",
       "status": "scoped-review",
@@ -34,6 +23,17 @@
         "path": "tests/aster-private-output.test.mjs",
         "name": "Aster output rejects public directories links and existing files",
         "sha256": "b49ae808bc9e8d2508325871dc541659c4f644a6de41caa71c89f1aeed0171f1"
+      }
+    },
+    {
+      "path": "lib/client-pdf-structure.mjs",
+      "sha256": "b1e0b92fae8f55b52d1c34ae1736a51f2330759f76e559615227086425de6b6c",
+      "status": "scoped-review",
+      "reason": "The parser-bound PDF guard is exercised by targeted passive and active-content regression tests. This is a local scoped review and does not authorize delivery or replace independent privacy verification.",
+      "test": {
+        "path": "tests/qa-pdf-name-context.test.mjs",
+        "name": "PDF name-like data in strings, comments and streams is passive",
+        "sha256": "491dfb51487f91084f52f616beba78b6a11f1babbc8ee73d4375e689296bf320"
       }
     },
     {
@@ -163,6 +163,18 @@
         "kind": "function",
         "name": "authorize"
       }
+    },
+    {
+      "path": "lib/universal-qa/private-files.mjs",
+      "sha256": "ddf95ed9f9212ed13f0208498b9a93ee0dc060c868b2a71a0f83bd1f6c61d0c4",
+      "status": "review-required",
+      "reason": "Integrated UQA writer. Scoped private output behavior is tested separately; independent review and release authorization remain outstanding."
+    },
+    {
+      "path": "lib/universal-qa/report-export.mjs",
+      "sha256": "dc59c37e9dd4ec98f918aa442f6e6e7f7753f5049cf8886b6c17e414d840c638",
+      "status": "review-required",
+      "reason": "Integrated UQA writer. Scoped private output behavior is tested separately; independent review and release authorization remain outstanding."
     },
     {
       "path": "scripts/aster-arena-reporter.mjs",
