@@ -1,0 +1,80 @@
+name: First-client candidate integrity diagnosis
+
+on:
+  push:
+    branches:
+      - verification/first-client-candidate-diagnostics-20270102
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    if: github.event.repository.private == false && github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Identify stale source or evidence bindings
+        shell: bash
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,subprocess
+          from pathlib import Path
+          from lib.first_client_readiness import candidate_integrity
+          root=Path.cwd()
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          git=lambda *a:subprocess.check_output(['git',*a],stderr=subprocess.DEVNULL)
+          route=json.loads((root/'config/first-client-completion.json').read_text())['mapping']
+          for ident in ('QA-0502','QA-0505'):
+              j=json.loads((root/('.backlog/evidence/'+ident+'-candidate.json')).read_text())
+              expected={r['id'] for r in route if r['package']==ident}
+              print('DIAG_CANDIDATE',ident,candidate_integrity(root,ident,expected),flush=True)
+              source=j['source_commit']
+              print('DIAG_SOURCE',ident,source,flush=True)
+              try:
+                  git('merge-base','--is-ancestor',source,'HEAD')
+              except subprocess.CalledProcessError:
+                  print('DIAG_ANCESTRY_MISMATCH',ident)
+              for item in j['artifacts']:
+                  path=item['path']
+                  try:
+                      current=(root/path).read_bytes()
+                      original=git('show',source+':'+path)
+                      if sha(current)!=item['sha256'] or sha(original)!=item['sha256']:
+                          print('DIAG_ARTIFACT_MISMATCH',ident,path,'current',sha(current),'original',sha(original),'recorded',item['sha256'])
+                  except (OSError,subprocess.CalledProcessError):
+                      print('DIAG_ARTIFACT_MISSING',ident,path)
+              observed=set()
+              for run in j['verification']:
+                  try:
+                      path=run['log_path']; raw=(root/path).read_bytes()
+                      if sha(raw)!=run['log_sha256']:
+                          print('DIAG_LOG_HASH',ident,path)
+                      names=run.get('names')
+                      lines=raw.decode('utf-8').splitlines()
+                      if (not isinstance(names,list) or len(names)!=run['executed'] or
+                          len(set(names))!=len(names) or any(not any(
+                            line.startswith('✔ '+name+' (') or line=='✔ '+name for line in lines) for name in names)):
+                          print('DIAG_LOG_NAMES',ident,path)
+                      else:
+                          observed.update(names)
+                  except (OSError,KeyError,UnicodeError,TypeError):
+                      print('DIAG_LOG_MISSING_OR_INVALID',ident)
+              for row in j['coverage']:
+                  for e in row.get('evidence',[]):
+                      path=e['path']
+                      try:
+                          if (root/path).read_bytes()!=git('show',source+':'+path):
+                              print('DIAG_WITNESS_SOURCE',ident,path)
+                      except (OSError,subprocess.CalledProcessError):
+                          print('DIAG_WITNESS_MISSING',ident,path)
+                      if e.get('namedCheck') is not None and e['namedCheck'] not in observed:
+                          print('DIAG_WITNESS_NAME',ident,row['id'],path)
+          PY
