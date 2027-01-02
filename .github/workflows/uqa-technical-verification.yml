@@ -26,6 +26,7 @@ jobs:
       - name: Install pinned dependencies
         run: bash scripts/qa-ci-setup.sh npm
       - name: Browser and unit tests
+        shell: bash
         env:
           PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
           PYTHONDONTWRITEBYTECODE: '1'
