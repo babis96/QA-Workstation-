@@ -10,11 +10,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: 8a28a4088f42b766e5707403bc5ce23bcff3848d
           fetch-depth: 0
           persist-credentials: false
       - name: Run failed scoped tests
         env:
           PYTHONDONTWRITEBYTECODE: '1'
         run: |
-          python3 -m unittest discover -s tests/python -p test_executed_test_evidence.py -v
-          python3 -m unittest discover -s tests/python -p test_qa_verification_handoff.py -v
+          status=0
+          python3 -m unittest discover -s tests/python -p test_executed_test_evidence.py -v || status=1
+          python3 -m unittest discover -s tests/python -p test_qa_verification_handoff.py -v || status=1
+          exit "$status"
