@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "scope": "GitHub-hosted native Windows runner",
-  "source_commit": "7af0c087f48a2e2bfa968256df2181781ec49adb",
-  "run_id": 53217289683,
-  "job_id": 164799522389,
-  "job_url": "https://github.com/babis96/QA-Workstation-/actions/runs/53217289683/job/164799522389",
+  "source_commit": "c986b9eb78f99e6b39ce589bd7ba36ee3405d332",
+  "run_id": 53255213759,
+  "job_id": 164921402304,
+  "job_url": "https://github.com/babis96/QA-Workstation-/actions/runs/53255213759/job/164921402304",
   "probe_command": "node scripts/windows-private-storage-probe.cjs",
   "probe": {
     "platform": "win32",
@@ -38,5 +38,10 @@
   "limitations": [
     "GitHub-hosted Windows runner only. The user's Windows or WSL machine was not observed.",
     "Native runner results do not authorize customer activity or establish independent human certification."
-  ]
+  ],
+  "supersedes": {
+    "source_commit": "7af0c087f48a2e2bfa968256df2181781ec49adb",
+    "run_id": 53217289683,
+    "reason": "Revalidated native Windows behavior after UQA integration; historical observation remains in Git history."
+  }
 }
