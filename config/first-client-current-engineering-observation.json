@@ -2,31 +2,59 @@
   "schema": 1,
   "reportRecorded": true,
   "scope": "Scoped local CI observations only. This is not a certification or release authorization.",
-  "sourceCommit": "da80eacf7f85da2eca93b41c27b3dd073bc10ba2",
+  "sourceCommit": "06c8c548820e47e7f5326087ba385b679c4bd4ef",
   "ci": {
-    "run": 53216837336,
-    "job": 164798101296,
-    "url": "https://github.com/babis96/QA-Workstation-/actions/runs/53216837336",
+    "run": 53219207648,
+    "job": 164805609219,
+    "url": "https://github.com/babis96/QA-Workstation-/actions/runs/53219207648",
     "conclusion": "failure"
   },
   "counts": {
     "checks": 198,
-    "passed": 190,
-    "incomplete": 8
+    "passed": 198,
+    "incomplete": 0
   },
-  "incomplete": [
-    "node:tests/dashboard-ledger-ui.test.mjs",
-    "node:tests/ecja-t013.test.mjs",
-    "node:tests/first-client-browser-runtime.test.mjs",
-    "node:tests/phase-eh-browser.test.mjs",
-    "python:test_first_client_engineering.py",
-    "python:test_qa_verification_handoff.py",
-    "node:tests/windows-private-comparison.test.cjs",
-    "mandatory-product-gates"
-  ],
+  "incomplete": [],
   "notes": [
-    "The Firefox launch error was reproduced in a separate diagnostic and traced to ownership of the ephemeral container home.",
-    "A later Windows CI observation is recorded separately and was not part of this run.",
-    "The current handoff and changed candidate artifacts require reconciliation."
-  ]
+    "All 198 scoped checks passed. The readiness check failed on two candidate artifact hashes. The subsequent correction is pending independent verification.",
+    "The earlier run identified Firefox home ownership as a container setup issue. A current Windows hosted runner observation is source-bound separately.",
+    "No independent approval, actual pilot or release authorization is implied."
+  ],
+  "previousRuns": [
+    {
+      "sourceCommit": "da80eacf7f85da2eca93b41c27b3dd073bc10ba2",
+      "ci": {
+        "run": 53216837336,
+        "job": 164798101296,
+        "url": "https://github.com/babis96/QA-Workstation-/actions/runs/53216837336",
+        "conclusion": "failure"
+      },
+      "counts": {
+        "checks": 198,
+        "passed": 190,
+        "incomplete": 8
+      },
+      "incomplete": [
+        "node:tests/dashboard-ledger-ui.test.mjs",
+        "node:tests/ecja-t013.test.mjs",
+        "node:tests/first-client-browser-runtime.test.mjs",
+        "node:tests/phase-eh-browser.test.mjs",
+        "python:test_first_client_engineering.py",
+        "python:test_qa_verification_handoff.py",
+        "node:tests/windows-private-comparison.test.cjs",
+        "mandatory-product-gates"
+      ]
+    }
+  ],
+  "readiness": {
+    "G0": "NO_GO",
+    "G1": "WAITING_FOR_ENGINEERING",
+    "G2": "NOT_VERIFIED",
+    "G3": "NOT_VERIFIED",
+    "reason": "CANDIDATE_INTEGRITY_INVALID",
+    "invalidCandidates": [
+      "QA-0502",
+      "QA-0505"
+    ]
+  }
 }

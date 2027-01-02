@@ -19,7 +19,7 @@
     },
     {
       "path": "config/first-client-export-reviews.json",
-      "sha256": "33a2de0d472aabc61dcce6d2d5d6f0984dd1a8dd957a898f33dac9d03127731e"
+      "sha256": "a992b8d4bef8d211cebbf775ec5aa826a1796f26cc8865af96701578c7938ee5"
     },
     {
       "path": "config/first-client-output-revalidation.json",
@@ -1862,6 +1862,6 @@
   "source_reconciliation": {
     "previous_artifact_source_commit": "719af1fbeb5d2be39a82ea1673419ab299ba6a01",
     "artifact_source_commit": "7af0c087f48a2e2bfa968256df2181781ec49adb",
-    "reason": "Rebind only changed artifacts after the PDF parser and runtime changes. Existing historical run records retain their original scope; fresh scoped CI is tracked separately."
+    "reason": "Rebind only changed artifacts after the PDF parser and runtime changes. Existing historical run records retain their original scope; fresh scoped CI is tracked separately. The integrity check also identified and corrected the config/first-client-export-reviews.json hash."
   }
 }

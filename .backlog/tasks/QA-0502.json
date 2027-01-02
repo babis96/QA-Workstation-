@@ -7,7 +7,7 @@
   "title": "Reproducible private runtime and recovery",
   "outcome": "Reproducible private runtime and recovery with scoped evidence and preserved original requirements.",
   "status": "awaiting_verification",
-  "revision": 9,
+  "revision": 12,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -155,6 +155,24 @@
     },
     {
       "at": 1798846929,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798848360,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Correct the CI setup test hash identified by the integrity check."
+    },
+    {
+      "at": 1798848360,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798848361,
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"
