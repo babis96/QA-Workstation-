@@ -16,7 +16,7 @@ jobs:
           persist-credentials: false
       - name: Check committed artifact bindings
         env:
-          QA_TARGET: '883de21ad093263d9c7662bb64a064dc77ca2ca8'
+          QA_TARGET: 'cba4b8e1517db5a85221f85e72faa302975eb1a7'
           PYTHONDONTWRITEBYTECODE: '1'
         shell: bash
         run: |
