@@ -14,10 +14,11 @@ ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = "uqa-offline-package/1"
 VERIFY_SCHEMA = "uqa-offline-package-verification/1"
 SCRIPTS = ["uqa-workspace.mjs", "uqa-rehearse.mjs", "uqa-readiness.mjs",
-           "uqa-data-check.mjs", "uqa-native-check.mjs"]
+           "uqa-data-check.mjs", "uqa-native-check.mjs", "uqa-studio-record.mjs"]
 MARKET = "docs/universal-qa/market/italy-public-research-20270101.json"
 EXTRAS = ["scripts/uqa-package.py", "docs/universal-qa/OFFLINE-RELEASE.md",
-          "docs/universal-qa/LOCAL-READINESS.md", "docs/universal-qa/WORKSPACE.md", "docs/universal-qa/MANAGED-ENGAGEMENT.md"]
+          "docs/universal-qa/LOCAL-READINESS.md", "docs/universal-qa/WORKSPACE.md", "docs/universal-qa/MANAGED-ENGAGEMENT.md",
+          "docs/universal-qa/WEB-API-SAAS-EXTENSIONS.md"]
 EXTENSIONS = {".mjs", ".cjs", ".js", ".css", ".html", ".json"}
 LIMIT = 32 * 1024 * 1024
 PACKAGE_JSON = {

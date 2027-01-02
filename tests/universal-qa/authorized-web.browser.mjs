@@ -1,3 +1,4 @@
+import { inspectHtmlSource as inspectSourceStructure } from '../../lib/universal-qa/authorized-web.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
@@ -39,5 +40,23 @@ test('authorized HTML source checks use an offline inert browser and retain no s
       authorization:{...authorization,purpose:'api'},reserve:()=>{},browser},mock()),/DOCUMENT_SCOPE/);
     const ac=new AbortController();ac.abort();
     await assert.rejects(inspectHtmlSource(browser,html,ac.signal),/DOCUMENT_STOPPED/);
+  }finally{await browser.close();}
+});
+
+test('offline HTML inspection detects structural issues without executing scripts',async()=>{
+  const browser=await pw.chromium.launch({executablePath:process.env.CHROMIUM_BIN||undefined,args:['--no-sandbox']});
+  try{
+    const html='<!doctype html><html lang="en"><title>Sample</title><meta name="viewport" content="width=device-width">'+
+      '<main><h1>Title</h1><h3>Details</h3><div id="dup"></div><div id="dup"></div>'+
+      '<label>Named <input></label><input><input type="hidden"><a href="#missing"></a>'+
+      '<a href="#dup">Jump</a><img src="https://example.test/image"></main>'+
+      '<script>document.title="changed"</script></html>';
+    const r=await inspectSourceStructure(browser,html,AbortSignal.timeout(5000));
+    assert.equal(r.titlePresent,true);assert.equal(r.viewportPresent,true);
+    assert.equal(r.duplicateIds,1);assert.equal(r.missingFieldLabels,1);
+    assert.equal(r.brokenFragmentLinks,1);assert.equal(r.emptyLinks,1);
+    assert.equal(r.headingLevelSkips,1);assert.equal(r.missingImageAlt,1);
+    const stopped=new AbortController();stopped.abort();
+    await assert.rejects(inspectHtmlSource(browser,html,stopped.signal),/STOPPED/);
   }finally{await browser.close();}
 });

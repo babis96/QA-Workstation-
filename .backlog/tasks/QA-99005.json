@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-99005",
+  "project": "QA",
+  "parent_id": "QA-99000",
+  "level": 2,
+  "title": "Local Test Studio interaction and recording",
+  "outcome": "Implement and verify scoped local browser authoring, recording and replay.",
+  "status": "blocked",
+  "revision": 3,
+  "priority": 1,
+  "required": true,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Implement and verify scoped local browser authoring, recording and replay.",
+    "UQA-401–407; local fixture only. Browser execution requires a compatible installed browser.",
+    "Preserve original acceptance and submit candidate evidence for independent review."
+  ],
+  "scope": {
+    "include": [
+      "Implement and verify scoped local browser authoring, recording and replay."
+    ],
+    "exclude": [
+      "Live customer writes, main, paid services and external publication."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "design/qa-workstation-2.0/BACKLOG.csv",
+      "purpose": "Original requirements and boundaries."
+    },
+    {
+      "path": "docs/universal-qa/WORKSPACE.md",
+      "purpose": "Existing workspace and authorization model."
+    }
+  ],
+  "outputs": [
+    "lib/universal-qa/studio-browser.mjs",
+    "lib/universal-qa/studio-scenario.mjs",
+    "scripts/uqa-studio-record.mjs",
+    "tests/universal-qa/studio-scenario.test.mjs",
+    "tests/universal-qa/studio.browser.mjs",
+    "docs/universal-qa/WEB-API-SAAS-EXTENSIONS.md"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 120,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Implement and verify scoped local browser authoring, recording and replay.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/universal-qa/studio-browser.mjs",
+        "text": "executeLocalStudio"
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798865824,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798865996,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798866043,
+      "actor": "codex",
+      "action": "block",
+      "detail": "Real Chromium unavailable in this environment. Browser acceptance tests remain unexecuted; local unit checks are recorded in the extension verification log."
+    }
+  ],
+  "provenance": null
+}

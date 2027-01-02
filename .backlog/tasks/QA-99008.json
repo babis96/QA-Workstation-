@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-99008",
+  "project": "QA",
+  "parent_id": "QA-99000",
+  "level": 2,
+  "title": "Staging HTML structure checks",
+  "outcome": "Inspect scoped inert HTML for structural indicators without executing remote code.",
+  "status": "blocked",
+  "revision": 3,
+  "priority": 1,
+  "required": true,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Inspect scoped inert HTML for structural indicators without executing remote code.",
+    "UQA-201–208 and UQA-604; source-level indicators only.",
+    "Preserve original acceptance and submit candidate evidence for independent review."
+  ],
+  "scope": {
+    "include": [
+      "Inspect scoped inert HTML for structural indicators without executing remote code."
+    ],
+    "exclude": [
+      "Live customer writes, main, paid services and external publication."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "design/qa-workstation-2.0/BACKLOG.csv",
+      "purpose": "Original requirements and boundaries."
+    },
+    {
+      "path": "docs/universal-qa/WORKSPACE.md",
+      "purpose": "Existing workspace and authorization model."
+    }
+  ],
+  "outputs": [
+    "lib/universal-qa/authorized-web.mjs",
+    "lib/universal-qa/contracts.mjs",
+    "tests/universal-qa/document-contract.test.mjs",
+    "tests/universal-qa/authorized-web.browser.mjs",
+    "docs/universal-qa/WEB-API-SAAS-EXTENSIONS.md"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 120,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Inspect scoped inert HTML for structural indicators without executing remote code.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/universal-qa/authorized-web.mjs",
+        "text": "missingFieldLabels"
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798865996,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798865997,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798866043,
+      "actor": "codex",
+      "action": "block",
+      "detail": "Real Chromium unavailable in this environment. Browser acceptance tests remain unexecuted; local unit checks are recorded in the extension verification log."
+    }
+  ],
+  "provenance": null
+}
