@@ -1,7 +1,7 @@
 name: UQA technical verification
 on:
   push:
-    branches: [implementation/uqa-verified-20270102]
+    branches: [implementation/uqa-integrated-20270102]
 permissions:
   contents: read
 concurrency:
@@ -20,21 +20,6 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Inspect integration with first-client branch
-        shell: bash
-        run: |
-          set -euo pipefail
-          git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          git config user.name qa-verification
-          git config user.email qa-verification@example.invalid
-          git fetch origin implementation/v4-reference-alignment-20270102
-          set +e
-          git merge-tree --write-tree --name-only HEAD FETCH_HEAD > /tmp/uqa-merge.txt
-          status=$?
-          set -e
-          echo "UQA_MERGE_STATUS=$status"
-          if [[ "$status" -gt 1 ]]; then exit "$status"; fi
-          head -100 /tmp/uqa-merge.txt
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
