@@ -24,6 +24,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
           git config user.name qa-verification
           git config user.email qa-verification@example.invalid
           git fetch origin implementation/v4-reference-alignment-20270102
