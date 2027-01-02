@@ -1,0 +1,50 @@
+{
+  "base": "a302d638697ba758ee244830ec7fc5a00d497711",
+  "scope_version": "2027-01-02.1",
+  "capabilities": 169,
+  "tasks": 179,
+  "baseline_states": {
+    "DESIGN_ANCHOR": 3,
+    "PARTIAL_TEST_WITNESS": 41,
+    "SOURCE_ANCHOR": 47,
+    "NO_ANCHOR_IDENTIFIED": 78
+  },
+  "domains": {
+    "Quality Planning": 8,
+    "Risk Management": 8,
+    "Static Analysis": 11,
+    "Test Management": 16,
+    "Functional QA": 15,
+    "Performance QA": 10,
+    "Security QA": 12,
+    "Accessibility & UX": 9,
+    "Compatibility QA": 7,
+    "Data & API QA": 15,
+    "Reliability QA": 8,
+    "Infrastructure QA": 8,
+    "Defect Management": 7,
+    "Compliance": 8,
+    "Release Assurance": 6,
+    "Production Quality": 7,
+    "Evidence & Reporting": 7,
+    "Quality Improvement": 7
+  },
+  "verified_full": 0,
+  "full_verification_percent": 0,
+  "source_or_test_candidate_percent": 52.07,
+  "test_witness_percent": 24.26,
+  "note": "Strict full qualification has not been assessed, zero is a lower bound not measured absence; candidate and scoped witness rates are reproducible audit signals, NOT product completeness.",
+  "native_task_count": 475,
+  "native_states": {
+    "open": 229,
+    "blocked": 27,
+    "awaiting_verification": 203,
+    "done": 16
+  },
+  "uqa_design_count": 93,
+  "uqa_unit_observation": {
+    "tests": 99,
+    "pass": 99,
+    "fail": 0
+  }
+}

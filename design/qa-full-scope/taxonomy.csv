@@ -1,0 +1,170 @@
+capability_id,domain,title,access,tool,standard_keys,positive_oracle,negative_oracle,phase
+QCAP-QP-001,Quality Planning,Quality policy & measurable objectives,DOC,QMS templates,ISO9000 SQA SQUARE,"Each objective has owner, measure, target and release",Missing target prevents objective approval,2
+QCAP-QP-002,Quality Planning,Requirements elicitation & acceptance examples,DOC,requirements catalog,ISO9000 SQA SQUARE,Versioned requirement has testable acceptance and owner,Ambiguous or contradictory acceptance flagged,2
+QCAP-QP-003,Quality Planning,Stakeholder and system context mapping,DOC,system context map,ISO9000 SQA SQUARE,"Actors, boundaries and dependencies are inventoried",Unowned external dependency flagged,2
+QCAP-QP-004,Quality Planning,Architecture and design review,SRC,review templates,ISO9000 SQA SQUARE,"Decision, tradeoff and quality attributes linked",Missing failure mode or unresolved constraint flagged,2
+QCAP-QP-005,Quality Planning,Test strategy & scope baseline,DOC,existing planner,ISO9000 SQA SQUARE,"Requirements, methods, environment and exclusions frozen",Unapproved scope expansion stops,2
+QCAP-QP-006,Quality Planning,Quality-in-use objectives,DOC,task observation,ISO9000 SQA SQUARE,Task success and time thresholds defined per context,Undefined user population makes result inconclusive,2
+QCAP-QP-007,Quality Planning,Supplier quality and integration acceptance,DOC,contract registry,ISO9000 SQA SQUARE,Supplier version and acceptance obligations linked,Unversioned dependency does not pass,2
+QCAP-QP-008,Quality Planning,Lifecycle maintenance & retirement plan,DOC,lifecycle review,ISO9000 SQA SQUARE,"Migration, support and deletion obligations recorded",Missing retention or exit criteria flagged,2
+QCAP-RM-001,Risk Management,Risk register and risk-based testing,DOC,risk matrix,SQA TEST OWASP,Impact likelihood and mitigation trace to test,Critical risk without verifying test flagged,2
+QCAP-RM-002,Risk Management,Failure modes and effects analysis,DOC,FMEA worksheet,SQA TEST OWASP,"Failure effect, detection and mitigation trace",Missing critical failure response flagged,2
+QCAP-RM-003,Risk Management,Hazard and misuse analysis of ordinary web workflows,DOC,fault tree and misuse cases,SQA TEST OWASP,Relevant harm cases mapped to safeguards,Uncontrolled high impact case quarantined,2
+QCAP-RM-004,Risk Management,Threat modelling & trust boundaries,SRC,OWASP threat model,SQA TEST OWASP,Data flow identifies assets boundaries and controls,Unmitigated critical threat remains open,2
+QCAP-RM-005,Risk Management,Change impact and dependency selection,SRC,git diff dependency graph,SQA TEST OWASP,Changed dependency selects mapped regression cases,Unmapped changed module triggers explicit gap,2
+QCAP-RM-006,Risk Management,Risk acceptance and exceptions,DOC,exception desk,SQA TEST OWASP,Expiry owner mitigation and scope bound,Expired waiver cannot silently pass,2
+QCAP-RM-007,Risk Management,Business continuity impact analysis,OPS,BIA worksheet,SQA TEST OWASP,Critical workflows have agreed RTO/RPO,Missing recovery requirement reported unknown,2
+QCAP-RM-008,Risk Management,Privacy risk inventory,DOC,data flow inventory,SQA TEST OWASP,PII classes and processing purposes listed,Unknown sensitive destination flagged,2
+QCAP-SA-001,Static Analysis,Source review and walkthrough,SRC,Git review checklists,SWEBOK SSDF SQA,Review binds exact diff and checklist findings,Stale revision cannot approve,3
+QCAP-SA-002,Static Analysis,Lint and coding standards,SRC,ESLint Ruff ShellCheck,SWEBOK SSDF SQA,Seeded style and correctness rule findings normalized,Clean fixture no false critical violation,3
+QCAP-SA-003,Static Analysis,Complexity maintainability and coupling,SRC,Radon ESLint,SWEBOK SSDF SQA,Calibrated cyclomatic metrics per module,Unsupported language tagged not measured,3
+QCAP-SA-004,Static Analysis,Dead code and duplicate detection,SRC,Knip jscpd,SWEBOK SSDF SQA,Seeded duplicate and unused symbol found,Dynamic use marked uncertain,3
+QCAP-SA-005,Static Analysis,Architecture dependency rules,SRC,dependency-cruiser,SWEBOK SSDF SQA,Allowed dependency passes,Forbidden cross-layer cycle found,3
+QCAP-SA-006,Static Analysis,Static security analysis,SRC,Semgrep CE,SWEBOK SSDF SQA,Known unsafe fixture detected with rule and line,False positive control remains clear,3
+QCAP-SA-007,Static Analysis,Secrets and sensitive content scanning,SRC,Gitleaks,SWEBOK SSDF SQA,Synthetic secret pattern flagged and redacted,No secret value in evidence,3
+QCAP-SA-008,Static Analysis,Dependency inventory SBOM and vulnerabilities,SRC,Syft Grype OSV-Scanner,SWEBOK SSDF SQA,Pinned dependency mapped to advisory snapshot,Offline missing advisory database marked stale,3
+QCAP-SA-009,Static Analysis,Infrastructure as code static analysis,SRC,Checkov OPA,SWEBOK SSDF SQA,Insecure fixture policy reports exact resource,Unknown provider marked unsupported,3
+QCAP-SA-010,Static Analysis,Formal specification and model checking,SRC,TLA+ TLC Alloy,SWEBOK SSDF SQA,Bounded invariant proven over recorded model scope,Counterexample trace preserved for seeded violation,3
+QCAP-SA-011,Static Analysis,Symbolic execution and bounded verification,SRC,CBMC KLEE optional,SWEBOK SSDF SQA,Bounded assertion property and assumptions recorded,Timeout or unsupported target is inconclusive,3
+QCAP-TM-001,Test Management,Versioned case library and review,DOC,Test Studio,TEST ISTQB ACTS SQA,Approved revision reconstructs exact assertions,Changed digest invalidates approval,2
+QCAP-TM-002,Test Management,Requirements-to-case-to-run traceability,DOC,requirements catalog,TEST ISTQB ACTS SQA,Exact requirement revision links reviewed case and build,Orphan case and stale evidence do not pass,2
+QCAP-TM-003,Test Management,Test data isolation and generation,STG,seeded fixture factories,TEST ISTQB ACTS SQA,Seed produces reproducible isolated dataset,PII and cross-project data rejected,2
+QCAP-TM-004,Test Management,Environment and execution matrix management,STG,matrix planner,TEST ISTQB ACTS SQA,Each requested environment has independent verdict,Missing engine remains blocked,2
+QCAP-TM-005,Test Management,Equivalence partition and boundary generation,DOC,partition engine,TEST ISTQB ACTS SQA,Valid and invalid partitions include adjacent limits,Missing boundary detected,2
+QCAP-TM-006,Test Management,Decision tables and state transitions,DOC,state machine compiler,TEST ISTQB ACTS SQA,Reachable rules and expected transitions covered,Impossible state or illegal transition denied,2
+QCAP-TM-007,Test Management,Pairwise and higher-order combinations,DOC,NIST ACTS or allpairspy,TEST ISTQB ACTS SQA,All required feasible t-way combinations verified,Uncovered tuple listed,2
+QCAP-TM-008,Test Management,Exploratory session management & error guessing,STG,charters and session recorder,TEST ISTQB ACTS SQA,Session links charter notes and reproducible evidence,Unreproducible observation not confirmed,2
+QCAP-TM-009,Test Management,Test scheduling quarantine retries,STG,existing queue,TEST ISTQB ACTS SQA,Run lease budget cancellation and original attempt preserved,Flaky retry cannot erase first failure,2
+QCAP-TM-010,Test Management,Test suite health & flakiness,CI,JUnit parser,TEST ISTQB ACTS SQA,Repeated same-build results show flake rate,Incomparable build excluded from denominator,2
+QCAP-TM-011,Test Management,Unit integration and system test orchestration,SRC,pytest JUnit TAP adapters,TEST ISTQB ACTS SQA,Run selected native suites and import evidence,Skipped tests never mapped to PASS,2
+QCAP-TM-012,Test Management,Structural statement branch condition path MC/DC,SRC,coverage.py c8 JaCoCo,TEST ISTQB ACTS SQA,Instrumentation maps branch/condition coverage and exclusions,Uncovered branch visible; infeasible path justified,3
+QCAP-TM-013,Test Management,Mutation testing,SRC,Stryker mutmut PIT,TEST ISTQB ACTS SQA,Killed surviving timeout and equivalent mutants distinct,Surviving seeded mutant lowers score,3
+QCAP-TM-014,Test Management,Property-based and model-based testing,SRC,Hypothesis fast-check,TEST ISTQB ACTS SQA,Seeded invariant and generated transition case replay,Shrunk counterexample retained,3
+QCAP-TM-015,Test Management,Metamorphic differential and randomized testing,SRC,Hypothesis custom oracle,TEST ISTQB ACTS SQA,Equivalent transformation or reference output compared,Disagreement recorded without treating reference infallible,3
+QCAP-TM-016,Test Management,Fuzz robustness testing,STG,Schemathesis libFuzzer optional,TEST ISTQB ACTS SQA,Seed and bounded corpus reproduce controlled failure,Crash timeout or scope stop preserved,3
+QCAP-FQ-001,Functional QA,Navigation links content forms media,PUB,Playwright,SQUARE TEST ISTQB,Expected flow and valid form behavior observed,Broken link or invalid form flagged,1
+QCAP-FQ-002,Functional QA,End-to-end workflows business rules,STG,Test Studio,SQUARE TEST ISTQB,Expected user workflow transitions and result,Seeded wrong state produces failure,1
+QCAP-FQ-003,Functional QA,CRUD and optimistic concurrency,STG,fixture transaction driver,SQUARE TEST ISTQB,Create read update delete and version invariants,Stale version or duplicate rejected,1
+QCAP-FQ-004,Functional QA,Authentication account and recovery lifecycle,AUTH,Playwright sandbox,SQUARE TEST ISTQB,Account login recovery rotation expiry tested,Expired reset token rejected,1
+QCAP-FQ-005,Functional QA,Roles and per-tenant business permissions,AUTH,role matrix,SQUARE TEST ISTQB,Allowed role actions and separation confirmed,Forbidden role cannot read/write another tenant,1
+QCAP-FQ-006,Functional QA,Cart catalog search and stock,STG,Aster ECJA,SQUARE TEST ISTQB,Cart and catalog oracle agree,Missing product or stale stock detected,1
+QCAP-FQ-007,Functional QA,Pricing taxes discounts currency rounding,STG,ECJA financial oracle,SQUARE TEST ISTQB,Line tax discount and total reconcile,Cent mismatch fails,1
+QCAP-FQ-008,Functional QA,Checkout payment cancel refund fulfillment,STG,provider test sandbox and ECJA,SQUARE TEST ISTQB,Sandbox order payment ledger and refund agree,Duplicate payment or failure cannot create paid order,1
+QCAP-FQ-009,Functional QA,SaaS billing subscriptions usage and tenant lifecycle,STG,workflow driver,SQUARE TEST ISTQB,Plan transition quota and ledger consistent,Denied plan or duplicate renewal fails,1
+QCAP-FQ-010,Functional QA,ERP/CRM helpdesk booking CMS LMS profiles,STG,scenario adapter,SQUARE TEST ISTQB,Profile specific workflow assertions pass,Invalid status/business transition fails,1
+QCAP-FQ-011,Functional QA,File upload download import export and attachments,STG,Playwright fixtures,SQUARE TEST ISTQB,Valid file round trip and permission verified,Disallowed file or corrupted export rejected,1
+QCAP-FQ-012,Functional QA,Notifications email and scheduled jobs,STG,Mailpit test clock,SQUARE TEST ISTQB,Expected notification is delivered to sink once,Duplicate missing or external delivery blocked,1
+QCAP-FQ-013,Functional QA,Search filters sorting pagination,STG,Playwright fixtures,SQUARE TEST ISTQB,Known result ordering and count match oracle,Missing or repeated record detected,1
+QCAP-FQ-014,Functional QA,Regression smoke sanity confirmation,STG,existing retest engine,SQUARE TEST ISTQB,Known fixed defect rechecked plus mapped regression,Unexecuted rerun cannot close issue,1
+QCAP-FQ-015,Functional QA,Error handling retries and input validation,STG,workflow fixtures,SQUARE TEST ISTQB,Error state and compensation documented,Partial transaction or silent error flagged,1
+QCAP-PE-001,Performance QA,Synthetic web performance & resource budgets,PUB,Playwright Lighthouse,SQUARE SRE ISTQB,TTFB LCP CLS and sample context recorded,Missing metric or over-budget resource not pass,1
+QCAP-PE-002,Performance QA,Load testing expected concurrency,STG,k6 or JMeter,SQUARE SRE ISTQB,Authorized workload meets percentile and throughput target,Threshold breach reported with samples,3
+QCAP-PE-003,Performance QA,Stress and capacity limit testing,STG,k6,SQUARE SRE ISTQB,Saturation point and recovery measured within caps,Stop on safety limit or overload,3
+QCAP-PE-004,Performance QA,Spike and burst testing,STG,k6,SQUARE SRE ISTQB,Burst latency and backlog recovery measured,Lost requests or unbounded queue flagged,3
+QCAP-PE-005,Performance QA,Soak endurance and memory leakage,STG,k6 metrics and process sampler,SQUARE SRE ISTQB,Repeated load measures resource trend and drift,Increasing memory or degraded throughput flagged,3
+QCAP-PE-006,Performance QA,Volume large data and query latency,DB,pgbench EXPLAIN read-only,SQUARE SRE ISTQB,Representative dataset and query percentiles,Slow seeded query or exhausted cap reported,3
+QCAP-PE-007,Performance QA,Scalability and contention,INF,k6 and metrics,SQUARE SRE ISTQB,Scale step and bottleneck recorded,No extrapolation from single instance,3
+QCAP-PE-008,Performance QA,Network conditioning latency jitter bandwidth,STG,Toxiproxy tc in lab,SQUARE SRE ISTQB,Same workload under named network profiles,Timeout or extra retries tracked,3
+QCAP-PE-009,Performance QA,Profiling backend CPU heap IO,SRC,runtime profiler,SQUARE SRE ISTQB,Hot paths and allocation distribution recorded,Unsupported profiler or sample period unknown,3
+QCAP-PE-010,Performance QA,Real user performance monitoring,OPS,web-vitals OpenTelemetry,SQUARE SRE ISTQB,Field percentiles with segment and sample count,Low sample or missing consent inconclusive,4
+QCAP-SE-001,Security QA,Public TLS HTTP headers and transport posture,PUB,bounded passive probes,SEC OWASP SSDF,Certificate and required headers checked,Expired cert or missing header reported,1
+QCAP-SE-002,Security QA,Authentication session cookies and expiry controls,AUTH,OWASP ZAP passive plus assertions,SEC OWASP SSDF,Session rotates and expires per policy,Replay or invalid session denied,3
+QCAP-SE-003,Security QA,Authorization object/function and tenant isolation,STG,controlled role matrix,SEC OWASP SSDF,Authorized principals limited to intended objects,Seeded cross-tenant access failure detected,3
+QCAP-SE-004,Security QA,Input validation injection and output encoding,STG,ZAP sandbox test policy,SEC OWASP SSDF,Known safe fixture passes controls,Seeded vulnerable lab finding detected without public exploitation,3
+QCAP-SE-005,Security QA,CSRF CORS and browser security,STG,browser policy tests,SEC OWASP SSDF,Cross-origin interactions match explicit policy,Unexpected cross-origin access flagged,3
+QCAP-SE-006,Security QA,API security rate limits and authorization,STG,OWASP API checks,SEC OWASP SSDF,Scoped protected endpoint rejects unauthorized test role,Rate cap stops runner; incorrect allow flagged,3
+QCAP-SE-007,Security QA,Secrets crypto configuration and key lifecycle,SRC,Gitleaks config checklist,SEC OWASP SSDF,Synthetic credentials redacted and rotation proof reviewed,Plaintext key exposure or unknown policy flagged,3
+QCAP-SE-008,Security QA,Sensitive data and privacy controls,STG,data minimization assertions,SEC OWASP SSDF,Data exposure and retention match stated contract,Sensitive fixture field leaked in output flagged,3
+QCAP-SE-009,Security QA,Security logging and incident readiness,OPS,log audit OpenTelemetry,SEC OWASP SSDF,Expected event generated without sensitive payload,Missing audit event or data leak flagged,3
+QCAP-SE-010,Security QA,Vulnerability triage authorized independent assessment,STG,ZAP/OSV/manual review,SEC OWASP SSDF,Finding includes evidence scope severity and fix guidance,Unconfirmed scanner warning not labelled exploit,3
+QCAP-SE-011,Security QA,Supply-chain integrity and provenance,CI,SBOM cosign verification,SEC OWASP SSDF,Artifact checksum and signature link build,Untrusted artifact quarantined,3
+QCAP-SE-012,Security QA,Secure development lifecycle gap review,DOC,OWASP SAMM NIST SSDF,SEC OWASP SSDF,Control mapping and evidence reviewed,Unassessed practice remains unknown,3
+QCAP-UX-001,Accessibility & UX,Automated accessibility rules,PUB,axe-core,UX SQUARE TEST,Rule IDs source and manual exclusions recorded,Seeded missing label detected,1
+QCAP-UX-002,Accessibility & UX,Keyboard navigation focus and interaction,STG,Playwright manual rubric,UX SQUARE TEST,Logical focus order and keyboard operation reviewed,Keyboard trap or missing focus flagged,1
+QCAP-UX-003,Accessibility & UX,Screen reader and assistive technology,AUTH,NVDA Orca manual review,UX SQUARE TEST,Critical flow complete with actual assistive technology,Unsupported environment inconclusive,1
+QCAP-UX-004,Accessibility & UX,Contrast typography zoom reflow,PUB,axe and browser matrix,UX SQUARE TEST,Contrast and reflow verified at agreed zoom,Clipped text or insufficient contrast flagged,1
+QCAP-UX-005,Accessibility & UX,Visual regression baseline and diff,STG,PNG diff,UX SQUARE TEST,Approved contextual baseline compared to actual capture,Changed dimensions/context invalidates comparison,1
+QCAP-UX-006,Accessibility & UX,Design fidelity and consistency,DOC,design inventory and screenshot review,UX SQUARE TEST,Token spacing and layout deviation described,Missing design reference marked unknown,1
+QCAP-UX-007,Accessibility & UX,Heuristic evaluation and cognitive walkthrough,DOC,heuristic rubric,UX SQUARE TEST,Task-based observations linked to usability principle,Unverified subjective claim labeled observation,1
+QCAP-UX-008,Accessibility & UX,Usability tasks effectiveness satisfaction,AUTH,structured usability study,UX SQUARE TEST,Task time completion and user feedback captured,Synthetic test not treated as actual user validation,1
+QCAP-UX-009,Accessibility & UX,Accessibility conformance evaluation,DOC,WCAG-EM/manual checks,UX SQUARE TEST,Applicable criteria assessed with evidence and exclusions,Automated scan alone cannot assert conformance,1
+QCAP-CO-001,Compatibility QA,Cross-browser rendering and functional equivalence,STG,Playwright,SQUARE TEST ISTQB,Actual Chromium Firefox WebKit receipts per scenario,Missing browser cannot pass,1
+QCAP-CO-002,Compatibility QA,Responsive orientation viewport and touch,STG,Playwright,SQUARE TEST ISTQB,Relevant sizes zoom and input modes exercised,Horizontal overflow or clipped control flagged,1
+QCAP-CO-003,Compatibility QA,Physical browser/OS matrix where required,AUTH,owned device or approved external budget,SQUARE TEST ISTQB,Exact physical device browser and OS recorded,Emulation never represented as physical device,1
+QCAP-CO-004,Compatibility QA,Localization translation and regional formats,STG,Intl locale fixtures,SQUARE TEST ISTQB,Locale date amount and text direction match expectation,Incorrect format or clipped RTL text flagged,1
+QCAP-CO-005,Compatibility QA,Timezone DST and calendars,STG,controlled clock and locale,SQUARE TEST ISTQB,DST boundary and offset rules verified,Wrong date or duplicate scheduled job flagged,1
+QCAP-CO-006,Compatibility QA,API version backward and forward compatibility,API,OpenAPI diff Pact,SQUARE TEST ISTQB,Supported old client contract remains compatible,Breaking schema or semantic change detected,1
+QCAP-CO-007,Compatibility QA,Network browser feature and integration interoperability,STG,matrix plus service stubs,SQUARE TEST ISTQB,Declared client/service features remain interoperable,Unsupported protocol surfaced,1
+QCAP-DA-001,Data & API QA,REST status headers payload and schema,API,OpenAPI JSON schema,SQUARE TEST OWASP,Scoped allowed endpoint response matches assertion,Schema mismatch or unsupported method not pass,1
+QCAP-DA-002,Data & API QA,OpenAPI and Postman import coverage,API,existing draft importers,SQUARE TEST OWASP,Supported operations enumerate exact inputs,Unsupported keywords or missing expectations blocked,1
+QCAP-DA-003,Data & API QA,GraphQL queries mutations schema and errors,STG,GraphQL local server,SQUARE TEST OWASP,Typed response and error contract verified,Unauthorized mutation or unexpected errors detected,1
+QCAP-DA-004,Data & API QA,SOAP/XML and RPC/gRPC contracts,API,SoapUI CLI grpcurl,SQUARE TEST OWASP,Known request-response contract with safe fixtures,Malformed schema or non-OK status flagged,3
+QCAP-DA-005,Data & API QA,Consumer-driven contract testing,CI,Pact,SQUARE TEST OWASP,Consumer and provider versions verified against pact,Breaking provider change fails gate,3
+QCAP-DA-006,Data & API QA,Queues events webhooks and ordering,STG,local broker and existing event driver,SQUARE TEST OWASP,Signed event idempotency ordering and retries checked,Duplicate missing or out-of-order violation flagged,3
+QCAP-DA-007,Data & API QA,Idempotency pagination rate limits and timeouts,STG,API scenario runner,SQUARE TEST OWASP,Repeat request and bounded page traversal preserve invariant,Double effect or missing page detected,3
+QCAP-DA-008,Data & API QA,WebSocket SSE and streaming APIs,STG,protocol client,SQUARE TEST OWASP,Connection reconnect and ordered messages verified,Lost or malformed message detected,3
+QCAP-DA-009,Data & API QA,Database schema integrity uniqueness and references,DB,SQL read-only adapter,SQUARE TEST OWASP,Typed data and constraints match contract,Seeded orphan duplicate or wrong amount found,3
+QCAP-DA-010,Data & API QA,Database transactions ACID and locking,DB,disposable PostgreSQL SQLite,SQUARE TEST OWASP,Commit rollback and isolation invariants checked,Lost update or partial commit detected,3
+QCAP-DA-011,Data & API QA,Schema migrations and rollback,DB,migration fixture,SQUARE TEST OWASP,Upgrade downgrade or forward restore meets invariant,Migration data loss fails,3
+QCAP-DA-012,Data & API QA,ETL pipeline data quality reconciliation,DB,dbt tests DuckDB Great Expectations,SQUARE TEST OWASP,Source transform target rows reconcile,Missing or duplicate record flagged,3
+QCAP-DA-013,Data & API QA,Cross-layer UI API DB consistency,DB,layer reconciliation,SQUARE TEST OWASP,Same record and time window agree across layers,Stale layer or inconsistent field found,3
+QCAP-DA-014,Data & API QA,Replication lag consistency and backup integrity,DB,database simulator,SQUARE TEST OWASP,Lag threshold and recovery snapshot verified,Stale replica violation captured,3
+QCAP-DA-015,Data & API QA,Data retention archival and deletion,DB,read-only audit disposable fixture,SQUARE TEST OWASP,Retention policy verified with synthetic dates,Deleted data restored unexpectedly flagged,3
+QCAP-RE-001,Reliability QA,Timeout retry backoff and circuit breakers,STG,Toxiproxy fixture,SQUARE SRE SQA,Transient failures recover within budget,Permanent failure not retried indefinitely,3
+QCAP-RE-002,Reliability QA,Fault injection and chaos controlled lab,STG,Toxiproxy Litmus optional,SQUARE SRE SQA,Injected fault has bounded blast radius and recovery oracle,Missing authorization or stop aborts,4
+QCAP-RE-003,Reliability QA,Service failover and graceful degradation,INF,local compose fault harness,SQUARE SRE SQA,Replica failure retains agreed core behavior,Split brain or critical outage flagged,4
+QCAP-RE-004,Reliability QA,Backup restore and disaster recovery,INF,existing SQLite recovery,SQUARE SRE SQA,Restore verifies snapshot checksums and data invariant,Corrupt backup or RPO breach fails,4
+QCAP-RE-005,Reliability QA,Availability reliability and stability metrics,OPS,Prometheus,SQUARE SRE SQA,SLI window and denominator recorded,Missing telemetry not treated as uptime,4
+QCAP-RE-006,Reliability QA,Concurrency races and deadlocks,STG,deterministic race harness,SQUARE SRE SQA,Interleavings maintain transaction invariant,Seeded race or deadlock detected,4
+QCAP-RE-007,Reliability QA,Dependency outage and compensation,STG,service stubs and workflow,SQUARE SRE SQA,Failure leaves correct compensated state,Orphan transaction or lost event flagged,4
+QCAP-RE-008,Reliability QA,Recovery drills observability and postmortem,INF,runbook evaluator,SQUARE SRE SQA,Recovery measured against RTO RPO and tasks,Drill without verified restore not passed,4
+QCAP-IN-001,Infrastructure QA,Environment inventory and configuration drift,INF,IaC inventory OPA,SQA SSDF SRE,Desired observed configuration diff scoped,Unknown resource stays unassessed,4
+QCAP-IN-002,Infrastructure QA,Container build and image policy,CI,Trivy Docker/Podman,SQA SSDF SRE,Pinned image and policy evidence generated,Vulnerable or unpinned test artifact flagged,4
+QCAP-IN-003,Infrastructure QA,Kubernetes policy and health,INF,kind kubeconform OPA,SQA SSDF SRE,Manifest and lab deployment meet policy,Unready service or invalid policy detected,4
+QCAP-IN-004,Infrastructure QA,Cloud identity network storage and policy,INF,read-only config export,SQA SSDF SRE,Allowed resources match stated least privilege,Unapproved public exposure flagged,4
+QCAP-IN-005,Infrastructure QA,CI pipeline integrity and reproducibility,CI,existing GitHub workflow audit,SQA SSDF SRE,Exact SHA build and receipt linked,Skipped job or stale artifact cannot pass,4
+QCAP-IN-006,Infrastructure QA,Infrastructure capacity observability and cost limits,INF,resource reservation,SQA SSDF SRE,Resource cap enforced in disposable job,Exceeding memory or paid budget aborts,4
+QCAP-IN-007,Infrastructure QA,Deployment smoke installation and upgrade,CI,compose staging rollout,SQA SSDF SRE,New version health and critical flows pass,Failed migration or deployment fails gate,4
+QCAP-IN-008,Infrastructure QA,Rollback and release configuration recovery,CI,local rollout harness,SQA SSDF SRE,Prior version and data compatibility restored,Irreversible migration requires explicit stop,4
+QCAP-DM-001,Defect Management,Finding schema severity priority confidence,DOC,existing finding model,TEST ISO9000 SWEBOK,Severity and reproducibility independently recorded,Unverified evidence cannot masquerade as confirmed,2
+QCAP-DM-002,Defect Management,Deduplication and clustering,DOC,existing clusters,TEST ISO9000 SWEBOK,Equivalent observations link without loss,Different root conditions not merged,2
+QCAP-DM-003,Defect Management,Defect lifecycle ownership and SLA,DOC,existing review workflow,TEST ISO9000 SWEBOK,Open assigned fixed retest closed states auditable,Unreviewed closure blocked,2
+QCAP-DM-004,Defect Management,Reproduction and confirmation,STG,retest jobs,TEST ISO9000 SWEBOK,Exact test build expected and actual linked,Cannot reproduce remains unresolved,2
+QCAP-DM-005,Defect Management,Issue tracker integration,CI,GitHub/Jira export adapter,TEST ISO9000 SWEBOK,Idempotent draft export maps stable ID,No duplicate or unauthorized ticket creation,2
+QCAP-DM-006,Defect Management,Root cause and corrective action,DOC,RCA template,TEST ISO9000 SWEBOK,Cause linked to evidence and corrective action,Hypothesis not represented as proven,2
+QCAP-DM-007,Defect Management,Defect trend leakage density and reopen rate,DOC,metrics reducer,TEST ISO9000 SWEBOK,Metrics include denominator period and scope,Zero denominator shown unknown,2
+QCAP-CM-001,Compliance,Standards catalog applicability and versioning,DOC,control registry,ISO9000 SQUARE SEC PCI UX SQA,Each requirement maps applicability and licensed source,Unknown applicability never automatically exempt,5
+QCAP-CM-002,Compliance,ISO 9001/730 process assurance,DOC,audit checklist,ISO9000 SQUARE SEC PCI UX SQA,Process audit evidence and nonconformities linked,No audit evidence means not assessed,5
+QCAP-CM-003,Compliance,ISO 25010 quality attribute evaluation,DOC,quality assessment profile,ISO9000 SQUARE SEC PCI UX SQA,Applicable attributes and measures map to cases,Missing measure or untested characteristic visible,5
+QCAP-CM-004,Compliance,ISO 27001/27034 security control evidence,DOC,ISMS/app security mapping,ISO9000 SQUARE SEC PCI UX SQA,Evidence exists for selected control and scope,Tool scan alone not compliance claim,5
+QCAP-CM-005,Compliance,PCI DSS payment scope mapping,DOC,PCI control tracker,ISO9000 SQUARE SEC PCI UX SQA,Payment data flow and applicable controls documented,Synthetic payment does not certify PCI compliance,5
+QCAP-CM-006,Compliance,Accessibility policy crosswalk,DOC,WCAG versioned registry,ISO9000 SQUARE SEC PCI UX SQA,Criterion linked to manual/automated evidence,Unknown criterion remains unassessed,5
+QCAP-CM-007,Compliance,Privacy/retention/access evidence,DOC,privacy review template,ISO9000 SQUARE SEC PCI UX SQA,Retention and access path evidence documented,Unreviewed export or sensitive field fails,5
+QCAP-CM-008,Compliance,Audit trail and external assessment handoff,DOC,evidence receipt,ISO9000 SQUARE SEC PCI UX SQA,Evidence digest and scope exported with limitations,Unsigned/expired assertion not certification,5
+QCAP-RL-001,Release Assurance,Release baseline requirements and gates,CI,release coverage registry,SQA TEST SRE,Required revision and build have reviewed verdict,Fail blocked or missing evidence stops scoped gate,2
+QCAP-RL-002,Release Assurance,Release smoke regression and change impact,CI,existing gate runner,SQA TEST SRE,Selected critical suites run on release SHA,Skipped critical check blocks release,2
+QCAP-RL-003,Release Assurance,Acceptance and operational readiness,STG,first-client gate evaluator,SQA TEST SRE,Scoped readiness distinguishes technical external factors,No actual acceptance inferred,4
+QCAP-RL-004,Release Assurance,Release artifact signature integrity and provenance,CI,existing receipt,SQA TEST SRE,Digest validates exact artifact and source,Artifact tampering rejected,4
+QCAP-RL-005,Release Assurance,Canary blue-green and rollback decision,INF,local rollout harness,SQA TEST SRE,Canary SLI comparison meets agreed threshold,Breach triggers stop/rollback recommendation,4
+QCAP-RL-006,Release Assurance,Release documentation and handoff,DOC,existing delivery,SQA TEST SRE,Known limitations changes and rollback references included,Inconsistent build receipt flagged,4
+QCAP-PQ-001,Production Quality,Synthetic scheduled health checks,OPS,existing recurring runner,SRE SQUARE,Approved probe and durable time series recorded,Expired consent or endpoint failure stops appropriately,4
+QCAP-PQ-002,Production Quality,Production SLIs SLOs and error budgets,OPS,Prometheus OpenTelemetry,SRE SQUARE,Window burn and denominator reconstructable,No data cannot imply 100 percent uptime,4
+QCAP-PQ-003,Production Quality,Logs metrics distributed tracing and correlation,OPS,OpenTelemetry,SRE SQUARE,Trace ID links authorized logs spans and metrics,PII redacted and missing span visible,4
+QCAP-PQ-004,Production Quality,Alert routing incident triage and runbooks,OPS,Alertmanager local simulator,SRE SQUARE,Synthetic alert reaches correct handler once,Storm duplicated or suppressed alert flagged,4
+QCAP-PQ-005,Production Quality,Real-user monitoring and field quality,OPS,consented telemetry,SRE SQUARE,Privacy-safe task/performance signals segmented,Missing sampling and consent not treated as coverage,4
+QCAP-PQ-006,Production Quality,Continuous regression drift and release comparison,OPS,recurring+baseline,SRE SQUARE,Comparable versions show drift with context,Incomparable environments marked unknown,4
+QCAP-PQ-007,Production Quality,Incident impact root cause and recovery tracking,OPS,incident timeline,SRE SQUARE,Impact window and recovery evidence linked,Unconfirmed causality not asserted,4
+QCAP-EV-001,Evidence & Reporting,Evidence manifest content hashes and provenance,DOC,existing manifest,TEST SQA SQUARE,Exact source run and file digest verified,Tampered evidence rejected,1
+QCAP-EV-002,Evidence & Reporting,Screenshots traces logs and redaction,STG,existing capture,TEST SQA SQUARE,Private artifact sanitized and scoped,Sensitive seeded value absent from output,1
+QCAP-EV-003,Evidence & Reporting,Result taxonomy machine-readable export,DOC,existing result contract,TEST SQA SQUARE,PASS FAIL BLOCKED ERROR INCONCLUSIVE distinguished,Unknown verdict cannot count as pass,1
+QCAP-EV-004,Evidence & Reporting,Client PDF HTML JSON report and attachments,DOC,V4 export,TEST SQA SQUARE,Report includes scope evidence and limits,Unapproved or wrong tenant export denied,1
+QCAP-EV-005,Evidence & Reporting,Coverage matrix and visual evidence comparison,DOC,existing coverage registry,TEST SQA SQUARE,Report denominators and missing evidence visible,Retries cannot inflate coverage,1
+QCAP-EV-006,Evidence & Reporting,Retention deletion and private delivery,DOC,existing lifecycle,TEST SQA SQUARE,Expiry revocation and recipient enforced,Wrong recipient or expired link rejected,1
+QCAP-EV-007,Evidence & Reporting,Independent reproducibility and audit packet,DOC,backlog evidence protocol,TEST SQA SQUARE,Reviewer can replay exact scope from manifest,Unbound historical PASS not accepted,1
+QCAP-QI-001,Quality Improvement,Quality KPI dashboard and trend definitions,DOC,existing dashboard,ISO9000 CMMI SQUARE,Metrics have period source denominator and direction,Missing data shown unknown,5
+QCAP-QI-002,Quality Improvement,Cost of quality prevention appraisal failures,DOC,unit economics baseline,ISO9000 CMMI SQUARE,Actual cost categories and assumptions traceable,No invented financial savings,5
+QCAP-QI-003,Quality Improvement,Retrospectives continuous improvement and CAPA,DOC,existing improvement,ISO9000 CMMI SQUARE,Corrective preventive action tracked with outcome,No closure without effectiveness measure,5
+QCAP-QI-004,Quality Improvement,Process maturity assessment,DOC,CMMI-inspired rubric,ISO9000 CMMI SQUARE,Practices mapped to evidence and gaps,No maturity certification implied,5
+QCAP-QI-005,Quality Improvement,Test effectiveness seeded fault benchmark,STG,ECJA benchmark,ISO9000 CMMI SQUARE,TP FP FN against frozen hidden truth,Missing truth not counted as true negative,5
+QCAP-QI-006,Quality Improvement,Measurement calibration and repeatability,STG,repeat-run fixture,ISO9000 CMMI SQUARE,Baseline variance and measurement uncertainty recorded,Nonrepeatable metric marked uncertain,5
+QCAP-QI-007,Quality Improvement,Knowledge base and reusable improvement patterns,DOC,versioned case library,ISO9000 CMMI SQUARE,Validated improvement maps case and defect family,Unapproved pattern cannot mutate existing cases,5

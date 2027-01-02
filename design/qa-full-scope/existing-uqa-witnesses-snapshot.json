@@ -1,0 +1,118 @@
+{
+  "UQA-103": [
+    "workspace",
+    "signed scoped identities reject forgery, expiry, wrong roles and unsafe key files"
+  ],
+  "UQA-108": [
+    "workspace",
+    "stop and expired leases quarantine uncertain work; missing cleanup cannot be published"
+  ],
+  "UQA-109": [
+    "workspace",
+    "persistent lifecycle enforces leases, independent review, recipient and retention"
+  ],
+  "UQA-111": [
+    "rehearsal",
+    "actual isolated workers, negative outcomes and private delivery pass core rehearsal"
+  ],
+  "UQA-304": [
+    "crud",
+    "pinned CRUD scenario exercises permissions, optimistic revisions and cleanup"
+  ],
+  "UQA-306": [
+    "workflow",
+    "workflow checks role, observed state, immutable version and terminal transitions"
+  ],
+  "UQA-307": [
+    "rehearsal",
+    "actual isolated workers, negative outcomes and private delivery pass core rehearsal"
+  ],
+  "UQA-308": [
+    "crud",
+    "pinned CRUD scenario exercises permissions, optimistic revisions and cleanup"
+  ],
+  "UQA-309": [
+    "rehearsal",
+    "actual isolated workers, negative outcomes and private delivery pass core rehearsal"
+  ],
+  "UQA-310": [
+    "rehearsal",
+    "actual isolated workers, negative outcomes and private delivery pass core rehearsal"
+  ],
+  "UQA-311": [
+    "business",
+    "custom rules enforce ownership, guards, revisions and idempotency"
+  ],
+  "UQA-312": [
+    "workflow",
+    "workflow checks role, observed state, immutable version and terminal transitions"
+  ],
+  "UQA-401": [
+    "studio",
+    "studio preserves revisions, traceability and review binding"
+  ],
+  "UQA-402": [
+    "studio",
+    "studio preserves revisions, traceability and review binding"
+  ],
+  "UQA-403": [
+    "studio-scenario",
+    "studio plan binds its initial path, expected result and fixture environment"
+  ],
+  "UQA-404": [
+    "studio-driver",
+    "studio driver isolates cases, detects mismatches and closes every context"
+  ],
+  "UQA-405": [
+    "studio-scenario",
+    "studio requires scoped paths, stable IDs, declared variables and an assertion"
+  ],
+  "UQA-501": [
+    "openapi-draft",
+    "offline OpenAPI drafts bind explicit paths and resolve local response schemas"
+  ],
+  "UQA-502": [
+    "api",
+    "local API executes bounded reads, compares responses and refuses redirects"
+  ],
+  "UQA-503": [
+    "graphql",
+    "structured GraphQL operations validate transport, errors and partial data on a real local endpoint"
+  ],
+  "UQA-504": [
+    "events",
+    "signed synthetic webhook retries, deduplicates and rejects invalid versions"
+  ],
+  "UQA-602": [
+    "visual",
+    "pixel comparison, scoped masks, corruption and reviewed baseline binding"
+  ],
+  "UQA-702": [
+    "workspace",
+    "actual reserved runner completes into the durable workspace"
+  ],
+  "UQA-706": [
+    "workspace",
+    "persistent lifecycle enforces leases, independent review, recipient and retention"
+  ],
+  "UQA-712": [
+    "workspace",
+    "maintenance expires abandoned plans and clears retained private scenario data"
+  ],
+  "UQA-713": [
+    "rehearsal",
+    "actual isolated workers, negative outcomes and private delivery pass core rehearsal"
+  ],
+  "UQA-902": [
+    "ai",
+    "AI fixture evidence is plan-bound and missing references are inconclusive"
+  ],
+  "UQA-904": [
+    "ai",
+    "AI evaluation scores supplied outputs, slices, variance, latency and unknown cost"
+  ],
+  "UQA-905": [
+    "ai",
+    "AI reference gaps, malformed schema and incomparable datasets fail closed"
+  ]
+}

@@ -1,0 +1,2 @@
+# Full-scope QA Workstation design
+Start at [MASTER-PLAN.md](MASTER-PLAN.md). This is an additive independent design namespace, not an operational backlog replacement or commercial blocker. The 169 capabilities and 179 proposed work items are explicitly scoped to web/backend/data/cloud QA. For reproducible coverage generation run `python3 design/qa-full-scope/generate.py` from repository checkout, then `python3 design/qa-full-scope/validate.py`. The generator reads pinned Git source and exact baseline, so a future implementation HEAD does not grant itself coverage.

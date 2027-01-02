@@ -1,0 +1,8 @@
+# Gap analysis
+See coverage-matrix.csv for row-level source/partial-witness/status/oracles and master-backlog.csv for the owner tasks. A candidate anchor is not an implemented entire capability; no anchor identified means the initial inspection did not establish a reusable implementation, not proof of absence. Prioritize semantic reuse of exact existing QBE/APQA/UEA/RIE/ECJA/FIX/UQA IDs before development.
+- **Near-term:** qualify real browser engines and approved staging journeys; extend OpenAPI/Postman unsupported operations only after permission and oracle design; maintain V4 private output boundary. Existing UQA fixture/account/workflow/data drivers are a base, not general customer adapters.
+- **Engineering foundation:** requirement revision, risk/traceability, test library, suite selection, independent review, test health and coverage semantics. Extend existing contracts, no duplicate dashboard data store.
+- **Deep QA:** source lint/static security/SBOM, structural coverage, mutation and property/model-based methods; scoped API security, supported DBs and pipeline reconciliation; load/stress/soak with measurable limits.
+- **Operational QA:** telemetry connectors, SLOs, continuous checks, fault and recovery labs, deployment rollback and cloud configuration audit. Production observability read only unless separately approved.
+- **Governance:** QMS process audit, standard applicability, manual quality-in-use, controls mappings, supplier lifecycle, RCA/CAPA and evidence retention. Licensed clause text and independent assessor needed where applicable.
+- No native device laboratory, AI evaluator, special safety-sector certification or external engagement required to finish technical fixture qualification within defined envelope.
