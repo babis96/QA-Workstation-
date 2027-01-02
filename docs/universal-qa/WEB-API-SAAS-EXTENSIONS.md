@@ -33,6 +33,16 @@ values. Password inputs are excluded. Review the draft, including any
 navigation events, before using it. It requires a graphical browser and a
 terminal. The output must be a new file in a private directory.
 
+## Versioned case library
+
+Save a named case with requirement IDs and synthetic variables. Each save
+creates an immutable revision. The author submits the revision and a distinct
+reviewer approves or rejects its digest. An approved revision can be applied
+to a plan. The workspace verifies its project scope, digest and exact scenario
+again when the plan is saved or executed. The report binds the revision to its
+expectation digest. Drafts can also be applied manually without claiming an
+approved source. The local list displays at most 200 revisions.
+
 ## OpenAPI drafts
 
 Load a registered staging API grant and paste an OpenAPI 3 JSON document
@@ -45,6 +55,17 @@ external references, unsupported schema keywords and missing responses are
 reported as blocked. No network request occurs during drafting. Applying a
 draft does not execute it. The existing grant, budget, approval, runner and
 review controls still apply.
+
+## Postman drafts
+
+Paste a Postman 2.1 collection and select requests by their zero-based index
+path, for example `[{"item":"0.1","variables":{"baseUrl":"https://staging.example.com","id":"2"},"status":200}]`.
+Only explicit GET requests within a registered API grant can become drafts.
+Variables must be supplied explicitly. Collection scripts, authentication,
+examples and disabled headers are never executed or copied. Active query
+parameters, bodies, unsupported headers and other origins are blocked.
+The generated checks cover status only. Use OpenAPI for supported JSON schemas.
+Do not paste secrets into either importer.
 
 ## Custom SaaS rules
 

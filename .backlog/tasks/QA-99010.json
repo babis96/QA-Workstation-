@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-99010",
+  "project": "QA",
+  "parent_id": "QA-99000",
+  "level": 2,
+  "title": "Scoped Postman import",
+  "outcome": "Draft explicitly selected granted GET requests from Postman collections without executing scripts.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 1,
+  "required": true,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Draft explicitly selected granted GET requests from Postman collections without executing scripts.",
+    "Preserve original acceptance and submit candidate evidence for independent review."
+  ],
+  "scope": {
+    "include": [
+      "Draft explicitly selected granted GET requests from Postman collections without executing scripts."
+    ],
+    "exclude": [
+      "Live customer writes, main, paid services and external publication."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "design/qa-workstation-2.0/BACKLOG.csv",
+      "purpose": "Original requirements and boundaries."
+    },
+    {
+      "path": "docs/universal-qa/WORKSPACE.md",
+      "purpose": "Existing workspace and authorization model."
+    }
+  ],
+  "outputs": [
+    "lib/universal-qa/postman-draft.mjs",
+    "tests/universal-qa/postman-draft.test.mjs",
+    "tests/universal-qa/extensions-workspace.test.mjs",
+    "docs/universal-qa/WEB-API-SAAS-EXTENSIONS.md"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 120,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Draft explicitly selected granted GET requests from Postman collections without executing scripts.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/universal-qa/postman-draft.mjs",
+        "text": "draftPostmanReads"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798866539,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798866540,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798866571,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

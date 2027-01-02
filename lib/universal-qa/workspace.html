@@ -32,11 +32,28 @@
 <button id="openapi-draft">Προεπισκόπηση προσχεδίου</button>
 <button id="openapi-apply" disabled>Εφαρμογή στο σχέδιο</button><pre id="openapi-output"></pre>
 </section>
+<section><h2>Postman</h2>
+<p>Εισαγωγή GET από συλλογή 2.1 με ρητές τιμές και εγκεκριμένη άδεια staging. Τα scripts και τα διαπιστευτήρια της συλλογής αγνοούνται.</p>
+<label for="postman-grant">Άδεια API</label><select id="postman-grant"></select>
+<button id="postman-grants">Φόρτωση αδειών</button>
+<label for="postman-collection">Συλλογή JSON</label><textarea id="postman-collection" rows="6" spellcheck="false"></textarea>
+<label for="postman-selections">Επιλογές JSON</label><textarea id="postman-selections" rows="4" spellcheck="false">[{"item":"0","variables":{"baseUrl":"https://staging.example.com","id":"2"},"status":200}]</textarea>
+<button id="postman-draft">Προεπισκόπηση</button> <button id="postman-apply" disabled>Εφαρμογή στο σχέδιο</button>
+<pre id="postman-output"></pre></section>
 <section><h2>Test Studio</h2>
 <p>Σύνταξη βημάτων για το τοπικό δοκιμαστικό περιβάλλον με σταθερά test IDs. Χρησιμοποίησε μόνο συνθετικές τιμές.</p>
 <label for="studio-variables">Μεταβλητές JSON</label><textarea id="studio-variables" rows="3" spellcheck="false">{"name":"Sample User","team":"support"}</textarea>
 <div id="studio-steps"></div>
 <button id="studio-add">Προσθήκη βήματος</button> <button id="studio-apply">Εφαρμογή στο σχέδιο</button>
+<h3>Βιβλιοθήκη test cases</h3>
+<label for="studio-id">Κωδικός</label><input id="studio-id" value="case1">
+<label for="studio-title">Τίτλος</label><input id="studio-title">
+<label for="studio-requirements">Απαιτήσεις, χωρισμένες με κόμμα</label><input id="studio-requirements">
+<button id="studio-save">Νέα έκδοση</button> <button id="studio-list">Λίστα</button>
+<label for="studio-version-list">Αποθηκευμένη έκδοση</label><select id="studio-version-list"></select>
+<button id="studio-load">Φόρτωση</button> <button id="studio-submit">Υποβολή</button>
+<button id="studio-approve">Έγκριση</button> <button id="studio-reject">Απόρριψη</button>
+<button id="studio-use">Χρήση εγκεκριμένης έκδοσης</button><pre id="studio-output"></pre>
 </section>
 <section><h2>Εκτελέσεις</h2><button id="refresh">Ανανέωση</button><div id="runs"></div>
 <label for="selected">Εκτέλεση</label><input id="selected">
