@@ -10,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 22fa0775fcea9e7a70b47fd9d8ab9ac6cdd7c577
+          ref: 7f286deecfd9f850afba4d7b2d77dbbf45d82b9e
           fetch-depth: 0
           persist-credentials: false
       - name: Check completion inventory and candidates
