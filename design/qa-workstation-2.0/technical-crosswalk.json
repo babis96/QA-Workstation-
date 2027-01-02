@@ -1,0 +1,1299 @@
+{
+  "schema": 1,
+  "scope": "Source-bound partial witnesses only. Test execution is recorded by CI; full acceptance requires criterion review.",
+  "items": [
+    {
+      "id": "UQA-101",
+      "title": "Reuse map",
+      "acceptance": "One row per capability with reuse, extend or new and rationale",
+      "candidateSources": [
+        "QBE-001",
+        "UEA-001"
+      ],
+      "candidateFix": "FIX-001-01",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-102",
+      "title": "Project profiles",
+      "acceptance": "Load two profiles together without cross-project defaults",
+      "candidateSources": [
+        "QBE-004",
+        "APQA-003"
+      ],
+      "candidateFix": "FIX-003-07",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-103",
+      "title": "Scope contract",
+      "acceptance": "Plan hash binds scope, recipient, version and budget",
+      "candidateSources": [
+        "QBE-041",
+        "APQA-003"
+      ],
+      "candidateFix": "FIX-003-04",
+      "technicalDisposition": "PARTIAL_WITNESS",
+      "witness": {
+        "path": "tests/universal-qa/workspace.test.mjs",
+        "name": "signed scoped identities reject forgery, expiry, wrong roles and unsafe key files",
+        "sha256": "e2adf46adb0137f34c580c141c55fea638dfc879c30fd173e33ae1736a87caa4"
+      },
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-104",
+      "title": "Capability registry",
+      "acceptance": "List exact supported actions and device requirements",
+      "candidateSources": [
+        "QBE-043",
+        "UEA-033"
+      ],
+      "candidateFix": "FIX-007-08",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-105",
+      "title": "Universal case schema",
+      "acceptance": "Round-trip reviewed case without loss of ordering or units",
+      "candidateSources": [
+        "APQA-019",
+        "UEA-021"
+      ],
+      "candidateFix": "FIX-004-02",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-106",
+      "title": "Result contracts",
+      "acceptance": "Preserve raw IDs, retries and all seven verdicts",
+      "candidateSources": [
+        "RIE-002",
+        "RIE-003"
+      ],
+      "candidateFix": "FIX-006-01",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-107",
+      "title": "Test data factory",
+      "acceptance": "Replay seed in separate tenants with distinct identifiers",
+      "candidateSources": [
+        "UEA-035",
+        "ECJA-006"
+      ],
+      "candidateFix": "FIX-002-10",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-108",
+      "title": "Execution lifecycle",
+      "acceptance": "Crash recovery resumes safe reads and reconciles mutations",
+      "candidateSources": [
+        "QBE-048",
+        "QBE-070"
+      ],
+      "candidateFix": "FIX-002-08",
+      "technicalDisposition": "PARTIAL_WITNESS",
+      "witness": {
+        "path": "tests/universal-qa/workspace.test.mjs",
+        "name": "stop and expired leases quarantine uncertain work; missing cleanup cannot be published",
+        "sha256": "e2adf46adb0137f34c580c141c55fea638dfc879c30fd173e33ae1736a87caa4"
+      },
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-109",
+      "title": "Evidence and tenancy",
+      "acceptance": "Verify private export and deletion with two synthetic tenants",
+      "candidateSources": [
+        "RIE-005",
+        "RIE-006"
+      ],
+      "candidateFix": "FIX-002-06",
+      "technicalDisposition": "PARTIAL_WITNESS",
+      "witness": {
+        "path": "tests/universal-qa/workspace.test.mjs",
+        "name": "persistent lifecycle enforces leases, independent review, recipient and retention",
+        "sha256": "e2adf46adb0137f34c580c141c55fea638dfc879c30fd173e33ae1736a87caa4"
+      },
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-110",
+      "title": "Commerce compatibility",
+      "acceptance": "Replay agreed basket on frozen baseline and compare case IDs, amounts and outputs",
+      "candidateSources": [
+        "ECJA-008",
+        "QBE-050"
+      ],
+      "candidateFix": "FIX-004-01",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-111",
+      "title": "Core gate",
+      "acceptance": "Both runs isolated with accurate ledgers and reproducible rollback",
+      "candidateSources": [
+        "QBE-068",
+        "APQA-022"
+      ],
+      "candidateFix": "FIX-008-01",
+      "technicalDisposition": "PARTIAL_WITNESS",
+      "witness": {
+        "path": "tests/universal-qa/rehearsal.test.mjs",
+        "name": "actual isolated workers, negative outcomes and private delivery pass core rehearsal",
+        "sha256": "ac431329f6fdd6ebc4b496e6b51272fb691b808e57d1a69fb415d73a3f63303a"
+      },
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-201",
+      "title": "Site discovery",
+      "acceptance": "Cyclic multilingual fixture yields expected unique pages",
+      "candidateSources": [
+        "UEA-014",
+        "UEA-004"
+      ],
+      "candidateFix": "FIX-007-09",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-202",
+      "title": "Navigation",
+      "acceptance": "Compare target, browser history and visible selection",
+      "candidateSources": [
+        "QBE-017",
+        "UEA-016"
+      ],
+      "candidateFix": "FIX-007-09",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-203",
+      "title": "Content and media",
+      "acceptance": "Match expected assets and text on CMS and landing fixtures",
+      "candidateSources": [
+        "QBE-017",
+        "RIE-006"
+      ],
+      "candidateFix": "FIX-005-05",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-204",
+      "title": "Interactive UI",
+      "acceptance": "Verify keyboard close, scroll and state restoration",
+      "candidateSources": [
+        "QBE-018",
+        "RIE-027"
+      ],
+      "candidateFix": "FIX-007-11",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-205",
+      "title": "Form model",
+      "acceptance": "Generate reviewable field map including hidden steps",
+      "candidateSources": [
+        "QBE-043",
+        "UEA-011"
+      ],
+      "candidateFix": "FIX-003-05",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-206",
+      "title": "Boundary cases",
+      "acceptance": "Compare min, max and adjacent results with supplied rules",
+      "candidateSources": [
+        "APQA-016",
+        "APQA-017"
+      ],
+      "candidateFix": "FIX-005-06",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-207",
+      "title": "Submission lifecycle",
+      "acceptance": "Validate persistence, error recovery and one recorded submit",
+      "candidateSources": [
+        "APQA-006",
+        "UEA-016"
+      ],
+      "candidateFix": "FIX-005-01",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-208",
+      "title": "Web gate",
+      "acceptance": "Verify consent, broken media, form errors and a clean control across declared browsers",
+      "candidateSources": [
+        "APQA-022",
+        "QBE-068"
+      ],
+      "candidateFix": "FIX-008-02",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-301",
+      "title": "Account lifecycle",
+      "acceptance": "Synthetic mailbox confirms lifecycle and cleanup",
+      "candidateSources": [
+        "QBE-040",
+        "QBE-045"
+      ],
+      "candidateFix": "FIX-003-03",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-302",
+      "title": "Session rules",
+      "acceptance": "Show session transition and redacted timeline",
+      "candidateSources": [
+        "APQA-018",
+        "QBE-045"
+      ],
+      "candidateFix": "FIX-003-04",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-303",
+      "title": "Role matrix",
+      "acceptance": "Compare allowed UI states with supplied matrix for each fixture role",
+      "candidateSources": [
+        "APQA-002",
+        "APQA-006"
+      ],
+      "candidateFix": "FIX-003-08",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-304",
+      "title": "CRUD",
+      "acceptance": "Record ID, before and after values and verified cleanup",
+      "candidateSources": [
+        "UEA-016",
+        "UEA-017"
+      ],
+      "candidateFix": "FIX-005-01",
+      "technicalDisposition": "PARTIAL_WITNESS",
+      "witness": {
+        "path": "tests/universal-qa/crud.test.mjs",
+        "name": "pinned CRUD scenario exercises permissions, optimistic revisions and cleanup",
+        "sha256": "77d66eae81190107b2108be4e98fed0a5fe6fd85564f46960547d1e33c67ab63"
+      },
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-305",
+      "title": "Data grids",
+      "acceptance": "Compare row identities and totals with seed across pages",
+      "candidateSources": [
+        "UEA-008",
+        "UEA-017"
+      ],
+      "candidateFix": "FIX-007-20",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-306",
+      "title": "Workflow model",
+      "acceptance": "Replay normal and alternate branches on fixed clock",
+      "candidateSources": [
+        "UEA-015",
+        "UEA-021"
+      ],
+      "candidateFix": "FIX-007-12",
+      "technicalDisposition": "PARTIAL_WITNESS",
+      "witness": {
+        "path": "tests/universal-qa/workflow.test.mjs",
+        "name": "workflow checks role, observed state, immutable version and terminal transitions",
+        "sha256": "2a2a2cb7603f7fe5e8e2a3d3d859662ac488110812ab4c37e43d8a45cfad08ea"
+      },
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-307",
+      "title": "CRM and helpdesk",
+      "acceptance": "Verify ownership, history and terminal state",
+      "candidateSources": [
+        "QBE-058",
+        "RIE-008"
+      ],
+      "candidateFix": "FIX-007-14",
+      "technicalDisposition": "PARTIAL_WITNESS",
+      "witness": {
+        "path": "tests/universal-qa/rehearsal.test.mjs",
+        "name": "actual isolated workers, negative outcomes and private delivery pass core rehearsal",
+        "sha256": "ac431329f6fdd6ebc4b496e6b51272fb691b808e57d1a69fb415d73a3f63303a"
+      },
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-308",
+      "title": "HR and projects",
+      "acceptance": "Validate reviewer and task history across roles",
+      "candidateSources": [
+        "UEA-015"
+      ],
+      "candidateFix": "FIX-007-14",
+      "technicalDisposition": "PARTIAL_WITNESS",
+      "witness": {
+        "path": "tests/universal-qa/crud.test.mjs",
+        "name": "pinned CRUD scenario exercises permissions, optimistic revisions and cleanup",
+        "sha256": "77d66eae81190107b2108be4e98fed0a5fe6fd85564f46960547d1e33c67ab63"
+      },
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-309",
+      "title": "Bookings and marketplaces",
+      "acceptance": "Two controlled users competing for one slot produce one reservation",
+      "candidateSources": [
+        "ECJA-009",
+        "APQA-006"
+      ],
+      "candidateFix": "FIX-007-21",
+      "technicalDisposition": "PARTIAL_WITNESS",
+      "witness": {
+        "path": "tests/universal-qa/rehearsal.test.mjs",
+        "name": "actual isolated workers, negative outcomes and private delivery pass core rehearsal",
+        "sha256": "ac431329f6fdd6ebc4b496e6b51272fb691b808e57d1a69fb415d73a3f63303a"
+      },
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-310",
+      "title": "CMS and LMS",
+      "acceptance": "Verify visibility and completion against fixed rubric",
+      "candidateSources": [
+        "RIE-003"
+      ],
+      "candidateFix": "FIX-007-12",
+      "technicalDisposition": "PARTIAL_WITNESS",
+      "witness": {
+        "path": "tests/universal-qa/rehearsal.test.mjs",
+        "name": "actual isolated workers, negative outcomes and private delivery pass core rehearsal",
+        "sha256": "ac431329f6fdd6ebc4b496e6b51272fb691b808e57d1a69fb415d73a3f63303a"
+      },
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-311",
+      "title": "SaaS lifecycle",
+      "acceptance": "Verify features and dates with fake clock and billing stub",
+      "candidateSources": [
+        "QBE-060",
+        "QBE-061"
+      ],
+      "candidateFix": "FIX-003-12",
+      "technicalDisposition": "PARTIAL_WITNESS",
+      "witness": {
+        "path": "tests/universal-qa/business.test.mjs",
+        "name": "custom rules enforce ownership, guards, revisions and idempotency",
+        "sha256": "b2ac0fa1f1a1080a8d5d8ad0dfee7d1e719f96eb87e80cbd9b9cd9506dd35ca1"
+      },
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-312",
+      "title": "Workflow gate",
+      "acceptance": "Reconcile state, timestamps, role, outputs and cleanup on every transition",
+      "candidateSources": [
+        "APQA-022"
+      ],
+      "candidateFix": "FIX-008-02",
+      "technicalDisposition": "PARTIAL_WITNESS",
+      "witness": {
+        "path": "tests/universal-qa/workflow.test.mjs",
+        "name": "workflow checks role, observed state, immutable version and terminal transitions",
+        "sha256": "2a2a2cb7603f7fe5e8e2a3d3d859662ac488110812ab4c37e43d8a45cfad08ea"
+      },
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-401",
+      "title": "Requirements model",
+      "acceptance": "Trace each required outcome to tests, defects and run",
+      "candidateSources": [
+        "APQA-019",
+        "RIE-001"
+      ],
+      "candidateFix": "FIX-004-01",
+      "technicalDisposition": "PARTIAL_WITNESS",
+      "witness": {
+        "path": "tests/universal-qa/studio.test.mjs",
+        "name": "studio preserves revisions, traceability and review binding",
+        "sha256": "4fd9243d622568bd03bf0fcf8d93531e7d496979fdc05085cda69cfd744ded7d"
+      },
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-402",
+      "title": "Case library",
+      "acceptance": "Plan pins exact suite and data revisions",
+      "candidateSources": [
+        "UEA-021",
+        "RIE-004"
+      ],
+      "candidateFix": "FIX-004-03",
+      "technicalDisposition": "PARTIAL_WITNESS",
+      "witness": {
+        "path": "tests/universal-qa/studio.test.mjs",
+        "name": "studio preserves revisions, traceability and review binding",
+        "sha256": "4fd9243d622568bd03bf0fcf8d93531e7d496979fdc05085cda69cfd744ded7d"
+      },
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-403",
+      "title": "No-code editor",
+      "acceptance": "Save, reopen and run equivalent case through existing planner",
+      "candidateSources": [
+        "UEA-021"
+      ],
+      "candidateFix": "FIX-004-05",
+      "technicalDisposition": "PARTIAL_WITNESS",
+      "witness": {
+        "path": "tests/universal-qa/studio-scenario.test.mjs",
+        "name": "studio plan binds its initial path, expected result and fixture environment",
+        "sha256": "b2977e735c36f5ce72a590b67c2cee2127f2ad822319d018d378c55840d8bd1b"
+      },
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-404",
+      "title": "Record and replay",
+      "acceptance": "Replay edited recording in fresh context with stable selectors",
+      "candidateSources": [
+        "UEA-016",
+        "UEA-011"
+      ],
+      "candidateFix": "FIX-003-05",
+      "technicalDisposition": "PARTIAL_WITNESS",
+      "witness": {
+        "path": "tests/universal-qa/studio-driver.test.mjs",
+        "name": "studio driver isolates cases, detects mismatches and closes every context",
+        "sha256": "6725700392cfdce7d7f726280aef68cc080b172bf5751077203c4931ebdae35c"
+      },
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-405",
+      "title": "Selector maintenance",
+      "acceptance": "Review selector change on two builds and roll back",
+      "candidateSources": [
+        "UEA-026",
+        "UEA-028"
+      ],
+      "candidateFix": "FIX-007-11",
+      "technicalDisposition": "PARTIAL_WITNESS",
+      "witness": {
+        "path": "tests/universal-qa/studio-scenario.test.mjs",
+        "name": "studio requires scoped paths, stable IDs, declared variables and an assertion",
+        "sha256": "b2977e735c36f5ce72a590b67c2cee2127f2ad822319d018d378c55840d8bd1b"
+      },
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-406",
+      "title": "Exploratory sessions",
+      "acceptance": "Turn session into defect and reviewed regression draft",
+      "candidateSources": [
+        "RIE-008",
+        "RIE-030"
+      ],
+      "candidateFix": "FIX-006-04",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-407",
+      "title": "Studio gate",
+      "acceptance": "Comparable steps, evidence and outcomes with full traceability",
+      "candidateSources": [
+        "APQA-022"
+      ],
+      "candidateFix": "FIX-008-02",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-501",
+      "title": "API import",
+      "acceptance": "Preserve examples, required fields and operation IDs",
+      "candidateSources": [
+        "UEA-020",
+        "QBE-049"
+      ],
+      "candidateFix": "FIX-005-03",
+      "technicalDisposition": "PARTIAL_WITNESS",
+      "witness": {
+        "path": "tests/universal-qa/openapi-draft.test.mjs",
+        "name": "offline OpenAPI drafts bind explicit paths and resolve local response schemas",
+        "sha256": "e5c24c8f0c7df626a7111f4f5340cbfa2b6c53f73d43dcac1ae4ee7384982204"
+      },
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-502",
+      "title": "REST contracts",
+      "acceptance": "Compare exact field paths, values and timing budgets",
+      "candidateSources": [
+        "APQA-013",
+        "UEA-020"
+      ],
+      "candidateFix": "FIX-005-06",
+      "technicalDisposition": "PARTIAL_WITNESS",
+      "witness": {
+        "path": "tests/universal-qa/api.test.mjs",
+        "name": "local API executes bounded reads, compares responses and refuses redirects",
+        "sha256": "fe6d469d44248ead076eecd5dcad916f4a852ebb1bd121c5488d4c653b1a31a7"
+      },
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-503",
+      "title": "GraphQL",
+      "acceptance": "Separate transport success, partial data and operation errors",
+      "candidateSources": [
+        "UEA-020"
+      ],
+      "candidateFix": "FIX-005-03",
+      "technicalDisposition": "PARTIAL_WITNESS",
+      "witness": {
+        "path": "tests/universal-qa/graphql.test.mjs",
+        "name": "structured GraphQL operations validate transport, errors and partial data on a real local endpoint",
+        "sha256": "82ce9c07e73e9f406b83c57d492bc8efb9b1bb322f8ff8b066cf4fc26e9bc069"
+      },
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-504",
+      "title": "Events and versions",
+      "acceptance": "Track event ID, retries, version compatibility and expected final state",
+      "candidateSources": [
+        "QBE-038",
+        "QBE-058"
+      ],
+      "candidateFix": "FIX-005-04",
+      "technicalDisposition": "PARTIAL_WITNESS",
+      "witness": {
+        "path": "tests/universal-qa/events.test.mjs",
+        "name": "signed synthetic webhook retries, deduplicates and rejects invalid versions",
+        "sha256": "a38b1d5d1437c12f7ea18ed4e8031fa356ae8815c8575159eceb7b19910b9efa"
+      },
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-505",
+      "title": "Relational adapters",
+      "acceptance": "Run typed fixture suite independently for each advertised engine",
+      "candidateSources": [
+        "QBE-004"
+      ],
+      "candidateFix": "FIX-002-10",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-506",
+      "title": "Document adapter",
+      "acceptance": "Distinguish null, absent, array order and exact decimal",
+      "candidateSources": [
+        "QBE-004"
+      ],
+      "candidateFix": "FIX-002-10",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-507",
+      "title": "Integrity and migrations",
+      "acceptance": "Reconcile before and after counts and references",
+      "candidateSources": [
+        "RIE-003",
+        "RIE-004"
+      ],
+      "candidateFix": "FIX-002-10",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-508",
+      "title": "Full-stack gate",
+      "acceptance": "Match one record across all three layers and report divergent source",
+      "candidateSources": [
+        "UEA-017",
+        "RIE-002"
+      ],
+      "candidateFix": "FIX-007-20",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-601",
+      "title": "Viewport matrix",
+      "acceptance": "Generate risk-based matrix with explicit skipped combinations",
+      "candidateSources": [
+        "QBE-052",
+        "RIE-016"
+      ],
+      "candidateFix": "FIX-005-07",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-602",
+      "title": "Visual baselines",
+      "acceptance": "Show before, after, overlay, heatmap and changed area",
+      "candidateSources": [
+        "RIE-027"
+      ],
+      "candidateFix": "FIX-007-30",
+      "technicalDisposition": "PARTIAL_WITNESS",
+      "witness": {
+        "path": "tests/universal-qa/visual.test.mjs",
+        "name": "pixel comparison, scoped masks, corruption and reviewed baseline binding",
+        "sha256": "520a72732725918beb0f2e94d1210083173213a914bf2ff6921078c16883a321"
+      },
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-603",
+      "title": "Design comparison",
+      "acceptance": "Spot overflow, overlap, spacing, font, colour, missing controls and layout drift",
+      "candidateSources": [
+        "RIE-027"
+      ],
+      "candidateFix": "FIX-007-30",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-604",
+      "title": "Accessibility automation",
+      "acceptance": "Deduplicate by component and map rule to applicable WCAG reference",
+      "candidateSources": [
+        "RIE-018"
+      ],
+      "candidateFix": "FIX-007-13",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-605",
+      "title": "Guided accessibility",
+      "acceptance": "Record manual environment and observed outcome per item",
+      "candidateSources": [
+        "RIE-018"
+      ],
+      "candidateFix": "FIX-007-13",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-606",
+      "title": "Frontend performance",
+      "acceptance": "Separate warm and cold distributions and compare aligned profiles",
+      "candidateSources": [
+        "RIE-017"
+      ],
+      "candidateFix": "FIX-005-04",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-607",
+      "title": "Capacity testing",
+      "acceptance": "Record throughput, error ratio and p50, p95, p99 against approved profile",
+      "candidateSources": [
+        "APQA-014",
+        "QBE-005"
+      ],
+      "candidateFix": "FIX-005-04",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-608",
+      "title": "Internationalization",
+      "acceptance": "Verify locale switch, formatting and retained data",
+      "candidateSources": [
+        "UEA-006"
+      ],
+      "candidateFix": "FIX-007-13",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-609",
+      "title": "File workflows",
+      "acceptance": "Compare decoded cells, MIME, contents and filename to seed",
+      "candidateSources": [
+        "RIE-003"
+      ],
+      "candidateFix": "FIX-006-06",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-610",
+      "title": "Notifications",
+      "acceptance": "Assert recipient, content, locale, preferences and count",
+      "candidateSources": [
+        "QBE-057"
+      ],
+      "candidateFix": "FIX-006-04",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-611",
+      "title": "Recovery",
+      "acceptance": "Confirm draft state and exactly one committed action after recovery",
+      "candidateSources": [
+        "QBE-070"
+      ],
+      "candidateFix": "FIX-002-03",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-612",
+      "title": "Commerce extension",
+      "acceptance": "Preserve disposition of 121 source cases and document delta to 200 templates",
+      "candidateSources": [
+        "ECJA-011",
+        "QBE-051"
+      ],
+      "candidateFix": "FIX-007-18",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-613",
+      "title": "Quality gate",
+      "acceptance": "Clean and seeded fixtures tested with all supported profile exclusions",
+      "candidateSources": [
+        "APQA-022"
+      ],
+      "candidateFix": "FIX-008-01",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-701",
+      "title": "Project setup",
+      "acceptance": "Preview offer and plan with no commerce fields on editorial project",
+      "candidateSources": [
+        "QBE-042",
+        "APQA-017"
+      ],
+      "candidateFix": "FIX-003-01",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-702",
+      "title": "Execution center",
+      "acceptance": "UI and source agree during reconnect and stale state",
+      "candidateSources": [
+        "QBE-048",
+        "QBE-070"
+      ],
+      "candidateFix": "FIX-007-29",
+      "technicalDisposition": "PARTIAL_WITNESS",
+      "witness": {
+        "path": "tests/universal-qa/workspace.test.mjs",
+        "name": "actual reserved runner completes into the durable workspace",
+        "sha256": "e2adf46adb0137f34c580c141c55fea638dfc879c30fd173e33ae1736a87caa4"
+      },
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-703",
+      "title": "Defect center",
+      "acceptance": "Merge duplicates with reversible audit and manual adjudication",
+      "candidateSources": [
+        "RIE-007",
+        "RIE-009"
+      ],
+      "candidateFix": "FIX-006-04",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-704",
+      "title": "Evidence center",
+      "acceptance": "Open exact evidence revision from finding and delete on schedule",
+      "candidateSources": [
+        "RIE-005",
+        "RIE-006"
+      ],
+      "candidateFix": "FIX-002-06",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-705",
+      "title": "Reporting",
+      "acceptance": "Counts match source across exports, V4 commerce visual lock unchanged",
+      "candidateSources": [
+        "RIE-019",
+        "RIE-026"
+      ],
+      "candidateFix": "FIX-006-07",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-706",
+      "title": "Delivery and retest",
+      "acceptance": "Record fixed, partial, remaining, regression, new, blocked or incomparable",
+      "candidateSources": [
+        "QBE-057",
+        "QBE-058"
+      ],
+      "candidateFix": "FIX-006-11",
+      "technicalDisposition": "PARTIAL_WITNESS",
+      "witness": {
+        "path": "tests/universal-qa/workspace.test.mjs",
+        "name": "persistent lifecycle enforces leases, independent review, recipient and retention",
+        "sha256": "e2adf46adb0137f34c580c141c55fea638dfc879c30fd173e33ae1736a87caa4"
+      },
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-707",
+      "title": "Analytics",
+      "acceptance": "Recompute dashboard metrics from immutable event sample",
+      "candidateSources": [
+        "RIE-042",
+        "QBE-071"
+      ],
+      "candidateFix": "FIX-006-02",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-708",
+      "title": "Git integrations",
+      "acceptance": "Replay synthetic event idempotently and bind result to exact commit",
+      "candidateSources": [
+        "QBE-049"
+      ],
+      "candidateFix": "FIX-005-02",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-709",
+      "title": "Issue integrations",
+      "acceptance": "Round-trip synthetic defect with duplicate suppression",
+      "candidateSources": [
+        "RIE-007"
+      ],
+      "candidateFix": "FIX-006-04",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-710",
+      "title": "Collaboration integrations",
+      "acceptance": "Dry run shows sanitized payload, recipients and retry state",
+      "candidateSources": [
+        "QBE-025"
+      ],
+      "candidateFix": "FIX-006-08",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-711",
+      "title": "Design and diagnostics",
+      "acceptance": "Verify scoped deep link, timestamp and trace match",
+      "candidateSources": [
+        "RIE-015",
+        "RIE-029"
+      ],
+      "candidateFix": "FIX-006-05",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-712",
+      "title": "Recurring operation",
+      "acceptance": "Renew eligible plan once and compare prior run",
+      "candidateSources": [
+        "QBE-061",
+        "QBE-064"
+      ],
+      "candidateFix": "FIX-003-12",
+      "technicalDisposition": "PARTIAL_WITNESS",
+      "witness": {
+        "path": "tests/universal-qa/workspace.test.mjs",
+        "name": "maintenance expires abandoned plans and clears retained private scenario data",
+        "sha256": "e2adf46adb0137f34c580c141c55fea638dfc879c30fd173e33ae1736a87caa4"
+      },
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-713",
+      "title": "Operations gate",
+      "acceptance": "Trace all 12 screens through success, denied, offline, retry and empty states",
+      "candidateSources": [
+        "ECJA-019",
+        "QBE-072"
+      ],
+      "candidateFix": "FIX-008-01",
+      "technicalDisposition": "PARTIAL_WITNESS",
+      "witness": {
+        "path": "tests/universal-qa/rehearsal.test.mjs",
+        "name": "actual isolated workers, negative outcomes and private delivery pass core rehearsal",
+        "sha256": "ac431329f6fdd6ebc4b496e6b51272fb691b808e57d1a69fb415d73a3f63303a"
+      },
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-801",
+      "title": "Device inventory",
+      "acceptance": "Distinguish physical, emulator and remote device receipts",
+      "candidateSources": [
+        "QBE-005",
+        "APQA-007"
+      ],
+      "candidateFix": "FIX-002-02",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-802",
+      "title": "Android driver",
+      "acceptance": "Install, update, launch, enter data and remove fixture",
+      "candidateSources": [
+        "UEA-016"
+      ],
+      "candidateFix": "FIX-005-07",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-803",
+      "title": "Physical Android",
+      "acceptance": "Repeat orientation, keyboard, notification, deep link, background, offline and crash recovery",
+      "candidateSources": [
+        "QBE-052"
+      ],
+      "candidateFix": "FIX-005-07",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-804",
+      "title": "iOS qualification",
+      "acceptance": "Record simulator and device lifecycle, permissions, background and links independently",
+      "candidateSources": [
+        "QBE-052"
+      ],
+      "candidateFix": "FIX-005-07",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-805",
+      "title": "Mobile gate",
+      "acceptance": "Publish only qualified build and device pairs",
+      "candidateSources": [
+        "APQA-022"
+      ],
+      "candidateFix": "FIX-008-02",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-901",
+      "title": "QA assistant",
+      "acceptance": "Each suggestion cites source and requires review",
+      "candidateSources": [
+        "QBE-067",
+        "RIE-024"
+      ],
+      "candidateFix": "FIX-007-25",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-902",
+      "title": "Finding assistant",
+      "acceptance": "Human compares source IDs, numbers and severity",
+      "candidateSources": [
+        "RIE-011",
+        "RIE-024"
+      ],
+      "candidateFix": "FIX-007-25",
+      "technicalDisposition": "PARTIAL_WITNESS",
+      "witness": {
+        "path": "tests/universal-qa/ai.test.mjs",
+        "name": "AI fixture evidence is plan-bound and missing references are inconclusive",
+        "sha256": "810e06cf9923605f8f03b638c62357ae452f6fe74cb967b8305d5c4d5340a79a"
+      },
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-903",
+      "title": "Provider policy",
+      "acceptance": "Local deterministic path works without provider",
+      "candidateSources": [
+        "APQA-015",
+        "QBE-005"
+      ],
+      "candidateFix": "FIX-002-04",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-904",
+      "title": "Evaluation datasets",
+      "acceptance": "Hold out reviewed evaluation examples with tracked provenance",
+      "candidateSources": [
+        "RIE-040"
+      ],
+      "candidateFix": "FIX-007-24",
+      "technicalDisposition": "PARTIAL_WITNESS",
+      "witness": {
+        "path": "tests/universal-qa/ai.test.mjs",
+        "name": "AI evaluation scores supplied outputs, slices, variance, latency and unknown cost",
+        "sha256": "810e06cf9923605f8f03b638c62357ae452f6fe74cb967b8305d5c4d5340a79a"
+      },
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-905",
+      "title": "AI app runner",
+      "acceptance": "Log repeated trials, model, settings, latency, token and cost data",
+      "candidateSources": [
+        "RIE-028"
+      ],
+      "candidateFix": "FIX-007-24",
+      "technicalDisposition": "PARTIAL_WITNESS",
+      "witness": {
+        "path": "tests/universal-qa/ai.test.mjs",
+        "name": "AI reference gaps, malformed schema and incomparable datasets fail closed",
+        "sha256": "810e06cf9923605f8f03b638c62357ae452f6fe74cb967b8305d5c4d5340a79a"
+      },
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-906",
+      "title": "AI gate",
+      "acceptance": "Report per-slice distributions, variance, reviewer disagreements and regressions",
+      "candidateSources": [
+        "APQA-022",
+        "RIE-040"
+      ],
+      "candidateFix": "FIX-008-03",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-1001",
+      "title": "Electron",
+      "acceptance": "Verify startup, menus, windows, settings and restart",
+      "candidateSources": [
+        "UEA-016"
+      ],
+      "candidateFix": "FIX-002-01",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-1002",
+      "title": "Windows",
+      "acceptance": "Verify shortcuts, clipboard, resize, files, update and uninstall",
+      "candidateSources": [
+        "QBE-070"
+      ],
+      "candidateFix": "FIX-002-02",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-1003",
+      "title": "Linux",
+      "acceptance": "Verify desktop integration, permissions and restart persistence",
+      "candidateSources": [
+        "QBE-070"
+      ],
+      "candidateFix": "FIX-002-03",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-1004",
+      "title": "macOS",
+      "acceptance": "Record window focus, file handling, settings and recovery",
+      "candidateSources": [
+        "QBE-070"
+      ],
+      "candidateFix": "FIX-002-03",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-1005",
+      "title": "Desktop gate",
+      "acceptance": "Compare equivalent workflow on each supported OS",
+      "candidateSources": [
+        "APQA-022"
+      ],
+      "candidateFix": "FIX-008-01",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-1101",
+      "title": "Managed QA",
+      "acceptance": "Rehearse web, SaaS and API orders with independent review",
+      "candidateSources": [
+        "QBE-002",
+        "ECJA-001"
+      ],
+      "candidateFix": "FIX-003-02",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-1102",
+      "title": "Digital products",
+      "acceptance": "For each map dependencies, supported claims, distribution and cost assumptions to go or hold",
+      "candidateSources": [
+        "QBE-035",
+        "QBE-072"
+      ],
+      "candidateFix": "FIX-008-03",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-1103",
+      "title": "Hosted platform",
+      "acceptance": "Two-tenant rehearsal reconciles entitlements and deletion",
+      "candidateSources": [
+        "QBE-004",
+        "QBE-036"
+      ],
+      "candidateFix": "FIX-003-12",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-1104",
+      "title": "Web release review",
+      "acceptance": "Explicit signed capability list with known exclusions and pilot metrics",
+      "candidateSources": [
+        "QBE-072",
+        "APQA-025"
+      ],
+      "candidateFix": "FIX-008-01",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    },
+    {
+      "id": "UQA-1105",
+      "title": "Portfolio review",
+      "acceptance": "Trace each marketed claim to review, evidence, cost and expiry",
+      "candidateSources": [
+        "QBE-072",
+        "RIE-043"
+      ],
+      "candidateFix": "FIX-008-05",
+      "technicalDisposition": "UNASSESSED",
+      "witness": null,
+      "fullAcceptanceVerified": false
+    }
+  ]
+}
