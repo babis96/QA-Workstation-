@@ -2,7 +2,7 @@
   "schema_version": 1,
   "package_id": "QA-0505",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "a7d381a10cb76d0b1c71914417533044372fbcb7",
+  "source_commit": "f70a90dd26bab29757766a5b40b610fbdd6d894b",
   "engineering_complete": false,
   "artifacts": [
     {
@@ -15,11 +15,11 @@
     },
     {
       "path": "config/first-client-export-inventory.json",
-      "sha256": "5b272916218a9ad6c8110b8e178418e76633e4e722ca8d597c1d81b2e498eb3d"
+      "sha256": "1367f86cc45e851cc369f02b4cd73dc700ff3160e25ce634835647fa66d7dc73"
     },
     {
       "path": "config/first-client-export-reviews.json",
-      "sha256": "d584cba44c60aeff59fafb5600b03e79a76ee4c28c919f424c94f70402d15059"
+      "sha256": "1a7e4face6edacc8b6a080712a0248b8ceef9039adac3fba6066f578744ec4bf"
     },
     {
       "path": "config/first-client-output-revalidation.json",
@@ -1860,8 +1860,8 @@
     }
   ],
   "source_reconciliation": {
-    "previous_artifact_source_commit": "7af0c087f48a2e2bfa968256df2181781ec49adb",
-    "artifact_source_commit": "a7d381a10cb76d0b1c71914417533044372fbcb7",
-    "reason": "All current artifact bytes are bound to the committed V4 source and export inventory. Historical execution records retain their original scope; fresh CI is assessed separately."
+    "previous_artifact_source_commit": "a7d381a10cb76d0b1c71914417533044372fbcb7",
+    "artifact_source_commit": "f70a90dd26bab29757766a5b40b610fbdd6d894b",
+    "reason": "Rebind integrated export inventory and pending reviews. Historical runs retain their original scope."
   }
 }
