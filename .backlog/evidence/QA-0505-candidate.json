@@ -15,11 +15,11 @@
     },
     {
       "path": "config/first-client-export-inventory.json",
-      "sha256": "b751976525a4311989a649f3b309c786631e4fc9acbd16a6d0828684b63b7732"
+      "sha256": "5b272916218a9ad6c8110b8e178418e76633e4e722ca8d597c1d81b2e498eb3d"
     },
     {
       "path": "config/first-client-export-reviews.json",
-      "sha256": "a992b8d4bef8d211cebbf775ec5aa826a1796f26cc8865af96701578c7938ee5"
+      "sha256": "d584cba44c60aeff59fafb5600b03e79a76ee4c28c919f424c94f70402d15059"
     },
     {
       "path": "config/first-client-output-revalidation.json",
@@ -179,7 +179,7 @@
     },
     {
       "path": "scripts/render-premium-design-proof.mjs",
-      "sha256": "748f1fafb94df470ab215305b3f41217b423a0a373a63032638b60056c75dac0"
+      "sha256": "07b4ef51c0136ee65d8a808ddbdd5d3620742110998af3d49be57d5c9c44422a"
     },
     {
       "path": "scripts/run-scheduler.mjs",
@@ -1860,8 +1860,8 @@
     }
   ],
   "source_reconciliation": {
-    "previous_artifact_source_commit": "719af1fbeb5d2be39a82ea1673419ab299ba6a01",
-    "artifact_source_commit": "7af0c087f48a2e2bfa968256df2181781ec49adb",
-    "reason": "Rebind only changed artifacts after the PDF parser and runtime changes. Existing historical run records retain their original scope; fresh scoped CI is tracked separately. The integrity check also identified and corrected the config/first-client-export-reviews.json hash."
+    "previous_artifact_source_commit": "7af0c087f48a2e2bfa968256df2181781ec49adb",
+    "artifact_source_commit": "0567dcb14787081dfc264992be38180469105fa1",
+    "reason": "Rebound the modified synthetic proof renderer and its current export inventory and scoped review. Historical executions retain their original scope. The updated bindings are included in this change."
   }
 }
