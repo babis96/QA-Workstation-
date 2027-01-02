@@ -284,6 +284,10 @@ html[lang="el"] .kpi-label{white-space:normal}
 #findings .chart-row{grid-template-columns:116px minmax(0,1fr)}
 #findings .chart-row>span:first-child{white-space:nowrap;overflow-wrap:normal}
 #findings .chart-axis{margin-left:124px}
+#findings .chart-axis,#coverage .chart-axis{position:relative;display:block;height:1.45em}
+#findings .chart-axis span,#coverage .chart-axis span{position:absolute;transform:translateX(-50%)}
+#findings .chart-axis span:first-child,#coverage .chart-axis span:first-child{transform:none}
+#findings .chart-axis span:last-child,#coverage .chart-axis span:last-child{transform:translateX(-100%)}
 #coverage .chart-row{grid-template-columns:76px minmax(0,1fr)}
 #coverage .chart-axis{margin-left:84px}
 #financial>table:first-of-type th:nth-child(1){width:19.5%}

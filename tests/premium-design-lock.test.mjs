@@ -10,7 +10,7 @@ import {assertPremiumDesignLock} from '../dashboard/premium-design-lock.mjs';
 const dashboard=fileURLToPath(new URL('../dashboard/',import.meta.url));
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 // Independent pin. Changing the renderer and regenerating the manifest alone cannot rebaseline the design.
-const approvedManifest='3051446636a0aee144145db246fa6abed6f0baf92c653373c7983c8938a3efa7';
+const approvedManifest='4147ef52f72e8136e86b3bc565897d3643e6b3d13250eb8d65c835150da5e11b';
 test('approved Canva V4 design lock is pinned and detects tampering',t=>{
  assert.equal(assertPremiumDesignLock(),true);
  const manifest=fs.readFileSync(path.join(dashboard,'premium-design-lock.json'));

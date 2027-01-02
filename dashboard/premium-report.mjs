@@ -213,7 +213,12 @@ export function renderPremium(data,lang='en'){
  const severity=L('Not assessed','Δεν αξιολογήθηκε');
  const groupOrder=code=>{const i=groups.findIndex(g=>g.code===code);return i<0?null:i+1;};
  const suggestedOrder=(item,index=0)=>{const n=item.group?groupOrder(item.group.code):groupOrder(item.code);return n?String(n):String(groups.length+index+1);};
- const chartAxis=max=>'<div class="chart-axis" aria-hidden="true">'+Array.from({length:Math.min(max,10)+1},(_,i)=>'<span>'+Math.round(i*max/Math.max(1,Math.min(max,10)))+'</span>').join('')+'</div>';
+ const chartAxis=max=>{
+  const steps=Math.max(1,Math.min(max,10));
+  const values=[...new Set(Array.from({length:steps+1},(_,i)=>Math.round(i*max/steps)))];
+  return '<div class="chart-axis" aria-hidden="true">'+values.map(n=>
+   '<span style="left:'+fraction(n,max)+'%">'+n+'</span>').join('')+'</div>';
+ };
  add('findings',L('Findings overview','Επισκόπηση ευρημάτων'),
   (groups.length||manual.length?table([L('ID','Κωδικός'),L('Finding','Εύρημα'),L('Type','Τύπος'),L('Profiles','Προφίλ'),L('Severity','Σοβαρότητα')],
    [...manual.map(b=>[b.id,manualField(b,'title'),b.kind==='automated'?L('Automated','Αυτοματοποιημένο'):L('Manual','Χειροκίνητο'),manualField(b,'context'),severity]),
