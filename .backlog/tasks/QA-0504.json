@@ -7,7 +7,7 @@
   "title": "Independent verification and minimal operator handoff",
   "outcome": "Independent verification and minimal operator handoff with scoped evidence and preserved original requirements.",
   "status": "awaiting_verification",
-  "revision": 31,
+  "revision": 35,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -65,7 +65,7 @@
   ],
   "limits": {
     "minutes": 120,
-    "attempts": 9,
+    "attempts": 10,
     "max_spend_minor": 0,
     "currency": "EUR"
   },
@@ -287,6 +287,30 @@
     },
     {
       "at": 1798847599,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798863540,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "V4 trace and handoff changed; rebind verified source."
+    },
+    {
+      "at": 1798863549,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Allow one zero-cost revalidation of the corrected V4 trace or handoff. Acceptance and risk unchanged. | before=95a9f0e1f8a2d87df3c072fb634ac477d7b39e4ee92c047d96a88114a8a59192 after=cdbd82b49d24ef0abf85cee956f72ffd686edeb5095cfb7940e76a3b8794c1f3"
+    },
+    {
+      "at": 1798863549,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798863549,
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"
