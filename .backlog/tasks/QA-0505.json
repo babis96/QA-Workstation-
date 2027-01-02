@@ -7,7 +7,7 @@
   "title": "Privacy, tenant isolation and export audit",
   "outcome": "Privacy, tenant isolation and export audit with scoped evidence and preserved original requirements.",
   "status": "awaiting_verification",
-  "revision": 51,
+  "revision": 55,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -77,7 +77,7 @@
   ],
   "limits": {
     "minutes": 120,
-    "attempts": 14,
+    "attempts": 15,
     "max_spend_minor": 0,
     "currency": "EUR"
   },
@@ -419,6 +419,30 @@
     },
     {
       "at": 1798867487,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798868424,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Revalidate the integrated native Windows observation."
+    },
+    {
+      "at": 1798868425,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Allow one zero-cost revalidation of the new native observation. Acceptance unchanged. | before=903bcc858584ae9ed353dd4100369a0bd4b1847833d9ce67af234e27b5d0813e after=18ad55966a292dbc1bda9316a0e59922a29d04d0b20ba6985be4874e425939ce"
+    },
+    {
+      "at": 1798868425,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798868425,
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"
