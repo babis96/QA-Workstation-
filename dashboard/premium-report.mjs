@@ -73,7 +73,7 @@ export function renderPremium(data,lang='en'){
  const brand='<span class="brand-lockup"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>QA WORKSTATION</span></span>';
  const count=(arr)=>statuses.map(s=>arr.filter(c=>c.status===s).length);
  const bar=(ns,max)=>'<div class="bar" aria-hidden="true">'+ns.map((n,i)=>'<span style="width:'+fraction(n,max)+'%;background:var(--'+color[i]+')"></span>').join('')+'</div>';
- const legend=ns=>'<div class="legend">'+ns.map((n,i)=>'<span><i class="swatch" style="background:var(--'+color[i]+')"></i>'+esc(n+' '+labels[i])+'</span>').join('')+'</div>';
+ const legend=ns=>'<div class="legend">'+ns.map((n,i)=>n?'<span><i class="swatch" style="background:var(--'+color[i]+')"></i>'+esc([L('Passed','Επιτυχία'),L('Failed','Αποτυχία'),L('Skipped','Παράλειψη'),L('Flaky','Ασταθές')][i])+'</span>':'').join('')+'</div>';
  const h=(x)=>'<h2>'+esc(x)+'</h2>';
  const metric=(title,n,d,col,description)=>'<div class="metric"><div><span class="metric-name">'+esc(title)+'</span><span class="metric-detail">'+esc(description)+'</span><strong style="color:var(--'+col+')">'+percent(n,d)+'</strong></div><div class="bar"><span style="background:var(--'+col+');width:'+fraction(n,d)+'%"></span></div></div>';
  const impact=g=>({
@@ -344,7 +344,7 @@ export function renderPremium(data,lang='en'){
   const id=JSON.stringify(fields);
   if(!financialGroups.has(id))financialGroups.set(id,{fields,profiles:[]});
   const names=financialGroups.get(id).profiles;
-  if(!names.includes(profile(f.profile)))names.push(profile(f.profile));
+  if(!names.includes(shortProfile(f.profile)))names.push(shortProfile(f.profile));
  }
  const fin=[...financialGroups.values()].map(({fields:[code,scenario,expected,actual,difference,currency,result],profiles:names})=>
   [code,scenario,names.join(', '),expected,actual,difference,currency,result]);

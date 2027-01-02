@@ -28,5 +28,5 @@ test('identical financial observations retain all contributing profiles in one r
  const rows=firstTable.match(/<tr>[\s\S]*?<\/tr>/g)||[];
  const subtotal=rows.filter(row=>row.includes('CART-SUBTOTAL'));
  assert.equal(subtotal.length,1);
- for(const name of ['Chromium desktop','Firefox','WebKit','Chromium Pixel 7'])assert.ok(subtotal[0].includes(name),name);
+ for(const name of ['desktop','Firefox','WebKit','mobile'])assert.ok(subtotal[0].includes(name),name);
 });
