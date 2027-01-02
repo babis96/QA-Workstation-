@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-99013",
+  "project": "QA",
+  "parent_id": "QA-99000",
+  "level": 2,
+  "title": "Responsive layout checks",
+  "outcome": "Measure horizontal overflow and clipped controls at pinned fixture viewports.",
+  "status": "blocked",
+  "revision": 3,
+  "priority": 1,
+  "required": true,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Measure horizontal overflow and clipped controls at pinned fixture viewports.",
+    "Real-browser verification requires installed Playwright engines."
+  ],
+  "scope": {
+    "include": [
+      "Measure horizontal overflow and clipped controls at pinned fixture viewports."
+    ],
+    "exclude": [
+      "Live customer writes, main, paid services and external publication."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "design/qa-workstation-2.0/BACKLOG.csv",
+      "purpose": "Original requirements and boundaries."
+    },
+    {
+      "path": "docs/universal-qa/WORKSPACE.md",
+      "purpose": "Existing workspace and authorization model."
+    }
+  ],
+  "outputs": [
+    "lib/universal-qa/responsive-fixture.mjs",
+    "lib/universal-qa/responsive-spec.mjs",
+    "tests/universal-qa/responsive.test.mjs",
+    "tests/universal-qa/responsive.browser.mjs",
+    "docs/universal-qa/WEB-API-SAAS-EXTENSIONS.md"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 120,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Measure horizontal overflow and clipped controls at pinned fixture viewports.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/universal-qa/responsive-fixture.mjs",
+        "text": "executeLocalResponsive"
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798867187,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798867187,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798867240,
+      "actor": "codex",
+      "action": "block",
+      "detail": "Real Playwright engines unavailable. Browser acceptance tests are written but could not be executed; unit and guarded test-double checks do not certify browser behavior."
+    }
+  ],
+  "provenance": null
+}

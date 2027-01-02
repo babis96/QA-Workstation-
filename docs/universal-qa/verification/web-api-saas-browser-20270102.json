@@ -1,0 +1,25 @@
+{
+  "schema": "uqa-browser-observation/1",
+  "date": "2027-01-02",
+  "status": "BLOCKED",
+  "scope": "Local Playwright browser checks",
+  "attempted": [
+    "authorized-web.browser.mjs",
+    "browser-matrix.browser.mjs",
+    "responsive.browser.mjs",
+    "studio.browser.mjs"
+  ],
+  "observedTests": 5,
+  "passed": 0,
+  "failed": 5,
+  "reason": "Playwright Chromium executable is not installed.",
+  "otherLimits": [
+    "Firefox and WebKit execution remains unverified.",
+    "Browser test doubles do not certify rendered behavior."
+  ],
+  "legacyRegression": {
+    "passed": 8,
+    "failed": 3,
+    "reason": "Three checks required the missing Chromium executable."
+  }
+}

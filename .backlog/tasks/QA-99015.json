@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-99015",
+  "project": "QA",
+  "parent_id": "QA-99000",
+  "level": 2,
+  "title": "Synthetic account lifecycle and roles",
+  "outcome": "Exercise scoped account sessions, token expiry, rotation, removal and role matrices.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 1,
+  "required": true,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Exercise scoped account sessions, token expiry, rotation, removal and role matrices.",
+    "Preserve original acceptance and submit candidate evidence for independent review."
+  ],
+  "scope": {
+    "include": [
+      "Exercise scoped account sessions, token expiry, rotation, removal and role matrices."
+    ],
+    "exclude": [
+      "Live customer writes, main, paid services and external publication."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "design/qa-workstation-2.0/BACKLOG.csv",
+      "purpose": "Original requirements and boundaries."
+    },
+    {
+      "path": "docs/universal-qa/WORKSPACE.md",
+      "purpose": "Existing workspace and authorization model."
+    }
+  ],
+  "outputs": [
+    "lib/universal-qa/identity-spec.mjs",
+    "lib/universal-qa/identity-fixture.mjs",
+    "tests/universal-qa/identity-fixture.test.mjs",
+    "docs/universal-qa/WEB-API-SAAS-EXTENSIONS.md"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 120,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Exercise scoped account sessions, token expiry, rotation, removal and role matrices.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/universal-qa/identity-fixture.mjs",
+        "text": "runIdentityScenario"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798867680,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798867680,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798867966,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

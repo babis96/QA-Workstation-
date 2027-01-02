@@ -31,7 +31,7 @@ README = """# QA Workstation 2.0 offline toolkit
 Requires Node.js 24 and Python 3. Read docs/universal-qa/OFFLINE-RELEASE.md.
 Verify with python3 scripts/uqa-package.py --verify ARCHIVE.zip.
 Run node scripts/uqa-rehearse.mjs --mode core for synthetic local checks.
-Full checks require Playwright, Chromium and axe-core. No customer is contacted.
+Browser checks require Playwright, the selected browser engines and axe-core. No customer is contacted.
 """
 
 def require(value, message="UQA_PACKAGE_INVALID"):

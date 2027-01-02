@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-99016",
+  "project": "QA",
+  "parent_id": "QA-99000",
+  "level": 2,
+  "title": "Local full-stack reconciliation",
+  "outcome": "Compare correlated HTML, API and SQLite projections with bounded retries.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 1,
+  "required": true,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Compare correlated HTML, API and SQLite projections with bounded retries.",
+    "Preserve original acceptance and submit candidate evidence for independent review."
+  ],
+  "scope": {
+    "include": [
+      "Compare correlated HTML, API and SQLite projections with bounded retries."
+    ],
+    "exclude": [
+      "Live customer writes, main, paid services and external publication."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "design/qa-workstation-2.0/BACKLOG.csv",
+      "purpose": "Original requirements and boundaries."
+    },
+    {
+      "path": "docs/universal-qa/WORKSPACE.md",
+      "purpose": "Existing workspace and authorization model."
+    }
+  ],
+  "outputs": [
+    "lib/universal-qa/stack-spec.mjs",
+    "lib/universal-qa/stack-fixture.mjs",
+    "tests/universal-qa/stack-fixture.test.mjs",
+    "docs/universal-qa/WEB-API-SAAS-EXTENSIONS.md"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 120,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Compare correlated HTML, API and SQLite projections with bounded retries.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/universal-qa/stack-fixture.mjs",
+        "text": "executeLocalStack"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798867680,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798867681,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798867966,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

@@ -15,12 +15,16 @@ const step = () => ({ action:'read', target:'page', compare:'equals', expected:2
 const plan = g => compilePlan({ profile:profileFor('website'), grant:g,
   cases:['/','/about'].map((path,i) => ({ id:'case'+i, capability:'navigation', path, steps:[step()] })) });
 
-test('unsupported browser matrices cannot silently pass using Chromium',()=>{
+test('browser matrices require the matching engine and cannot silently use Chromium',()=>{
   const g=grant(),p=compilePlan({profile:profileFor('website'),grant:g,matrix:['firefox'],
     cases:[{id:'home',path:'/',capability:'navigation',steps:[step()]}]});
-  assert.equal(p.cases[0].executable,false);
-  assert.equal(p.cases[0].blockedReason,'browser_matrix_unavailable');
-  assert.throws(()=>assertBrowserMatrix(plan(g),{browserType:()=>({name:()=> 'firefox'})}),/BROWSER_MATRIX/);
+  assert.equal(p.cases[0].executable,true);
+  assert.throws(()=>assertBrowserMatrix(p,{browserType:()=>({name:()=> 'chromium'})}),/BROWSER_MATRIX/);
+  assert.doesNotThrow(()=>assertBrowserMatrix(p,{browserType:()=>({name:()=> 'firefox'})}));
+  const multi=compilePlan({profile:profileFor('website'),grant:g,matrix:['chromium','firefox'],
+    cases:[{id:'home',path:'/',capability:'navigation',steps:[step()]}]});
+  assert.throws(()=>assertBrowserMatrix(multi,{browserType:()=>({name:()=> 'chromium'})}),/BROWSER_MATRIX/);
+  assert.doesNotThrow(()=>assertBrowserMatrix(multi,{browserType:()=>({name:()=> 'firefox'})},'firefox'));
 });
 const admit = (p,g,over={}) => assertAdmission(p,g,{url:g.origin+'/',action:'read',now:1,...over});
 
@@ -50,8 +54,8 @@ test('admission denies expiry, revocation, changed build, extra path, action and
 test('unsupported capabilities and non-fixture environments never execute', () => {
   assert.equal(resolveCapability('saas','roles','read').available,false);
   const g=grant();
-  const p=compilePlan({profile:profileFor('saas'),grant:g,cases:[
-    {id:'roles',capability:'roles',path:'/',steps:[step()]}]});
+  const p=compilePlan({profile:profileFor('mobile'),grant:g,cases:[
+    {id:'native',capability:'native-device',path:'/',steps:[step()]}]});
   assert.equal(p.cases[0].blockedReason,'driver_unavailable');
   assert.throws(()=>admit(p,g),/PLAN_SCOPE/);
   const live={...g,environment:'staging'}, q=plan(live);

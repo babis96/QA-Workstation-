@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { createKeyFile,loadKey,issueToken } from '../../lib/universal-qa/auth.mjs';
 import { openWorkspaceStore } from '../../lib/universal-qa/workspace-store.mjs';
 import { startWorkspaceServer } from '../../lib/universal-qa/workspace-server.mjs';
+import { encodePng } from '../../lib/universal-qa/visual.mjs';
 
 test('workspace executes custom SaaS rules and drafts OpenAPI without contacting a target',async()=>{
   const dir=mkdtempSync(join(tmpdir(),'uqa-extensions-'));let app,store;
@@ -27,6 +28,38 @@ test('workspace executes custom SaaS rules and drafts OpenAPI without contacting
         ...(data===undefined?{}:{body:JSON.stringify(data)})});
       return {status:r.status,body:await r.json()};
     };
+    const stack=await call(operator,'/v1/examples/stack');
+    assert.equal(stack.status,200);
+    const stackPlan=await call(operator,'/v1/plans',{profile:stack.body.profile,
+      grant:{id:'stack-grant',tenant:'tenant',project:'project',build:'fixture',origin:app.fixtureOrigin,
+        environment:'fixture',revision:1,expiresAt:Date.now()+600000,revoked:false,costCents:0,
+        paths:stack.body.paths,actions:stack.body.actions},cases:stack.body.cases});
+    assert.equal(stackPlan.status,200);
+    assert.equal((await call(operator,'/v1/runs',{id:'stack-run',planDigest:stackPlan.body.planDigest})).status,200);
+    assert.equal((await call(runner,'/v1/runs/stack-run/execute',{revision:1,driver:'stack'})).status,202);
+    let stackRun;
+    for(let i=0;i<100;i++){
+      stackRun=await call(operator,'/v1/runs/stack-run');
+      if(!['queued','running'].includes(stackRun.body.state))break;
+      await new Promise(resolve=>setTimeout(resolve,50));
+    }
+    assert.equal(stackRun.body.state,'reconciled');assert.equal(stackRun.body.report.summary.counts.PASS,1);
+    const dataExample=await call(operator,'/v1/examples/data');
+    assert.equal(dataExample.status,200);assert.equal(dataExample.body.driver,'data');
+    const dataPlan=await call(operator,'/v1/plans',{profile:dataExample.body.profile,
+      grant:{id:'data-grant',tenant:'tenant',project:'project',build:'fixture',origin:app.fixtureOrigin,
+        environment:'fixture',revision:1,expiresAt:Date.now()+600000,revoked:false,costCents:0,
+        paths:dataExample.body.paths,actions:dataExample.body.actions},cases:dataExample.body.cases});
+    assert.equal(dataPlan.status,200);
+    assert.equal((await call(operator,'/v1/runs',{id:'data-run',planDigest:dataPlan.body.planDigest})).status,200);
+    assert.equal((await call(runner,'/v1/runs/data-run/execute',{revision:1,driver:'data'})).status,202);
+    let dataRun;
+    for(let i=0;i<100;i++){
+      dataRun=await call(operator,'/v1/runs/data-run');
+      if(!['queued','running'].includes(dataRun.body.state))break;
+      await new Promise(resolve=>setTimeout(resolve,50));
+    }
+    assert.equal(dataRun.body.state,'reconciled');assert.equal(dataRun.body.report.summary.counts.PASS,1);
     const example=await call(operator,'/v1/examples/business');assert.equal(example.status,200);
     const e=example.body,fixtureGrant={id:'fixture-grant',tenant:'tenant',project:'project',build:'fixture',
       origin:app.fixtureOrigin,environment:'fixture',revision:1,expiresAt:Date.now()+600000,revoked:false,
@@ -74,6 +107,17 @@ test('studio library HTTP endpoints enforce roles and bind approved plans',async
         ...(data===undefined?{}:{body:JSON.stringify(data)})});
       return {status:r.status,body:await r.json()};
     };
+    const png=encodePng(1,1,Buffer.from([1,2,3,255])).toString('base64');
+    const context={browser:'chromium',browserVersion:'v1',fontRevision:'f1',frame:'home',scale:1,
+      theme:'light',viewportHeight:1,viewportWidth:1};
+    const visual=await call(operator,'/v1/visual/baselines',{expectedRevision:0,
+      input:{id:'home',context,policy:{threshold:0,masks:[],maxRatio:0},png}});
+    assert.equal(visual.status,200);
+    assert.equal((await call(reviewer,'/v1/visual/baselines/home/1')).body.png,png);
+    assert.equal((await call(reviewer,'/v1/visual/baselines/home/1/approve',{digest:visual.body.proposal.digest})).status,200);
+    const compared=await call(operator,'/v1/visual/baselines/home/1/compare',{input:{context,png}});
+    assert.equal(compared.body.receipt.metrics.verdict,'PASS');
+    assert.equal((await call(operator,'/v1/visual/comparisons/'+compared.body.receipt.id)).body.png,png);
     const input={id:'form1',title:'Form',requirements:['REQ-1'],scenario:{version:1,
       variables:{name:'Sample'},steps:[{op:'goto',path:'/studio'},{op:'fill',target:'name',variable:'name'},
         {op:'expectValue',target:'name',variable:'name'}]}};

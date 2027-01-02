@@ -152,3 +152,67 @@ test('maintenance expires abandoned plans and clears retained private scenario d
     assert.ok(x.store.verifyAudit(x.token('owner')).events>=3);
   }finally{x.close();}
 });
+
+test('reserved browser matrix reports unavailable engines without a false pass',async()=>{
+  const x=setup(),old=process.env.QBE_LOCAL_POLICY;
+  try{
+    const policyFile=join(x.dir,'policy.json'),policy={scope:{tenantId:'tenant',orderId:'project',runId:'matrix-run'},
+      targetOrigin:x.grant.origin,storePath:join(x.dir,'scheduler.sqlite'),
+      request:{requests:3,bytes:10000,pages:3,durationMs:10000,costCents:0,freeVerified:true},
+      limits:{requests:20,bytes:100000,active:1}};
+    const bytes=JSON.stringify(policy);writeFileSync(policyFile,bytes,{mode:0o600});process.env.QBE_LOCAL_POLICY=policyFile;
+    const policyDigest=createHash('sha256').update(bytes).digest('hex');
+    const grant={...x.grant,actions:['read']};
+    const plan=compilePlan({profile:profileFor('website'),grant,matrix:['chromium','firefox'],
+      cases:[{id:'home',path:'/records',capability:'navigation',
+        steps:[{action:'read',target:'page',compare:'equals',expected:200}]}]});
+    x.store.savePlan(x.token('operator'),plan);
+    const q=x.store.enqueue(x.token('operator'),{id:'matrix-run',planDigest:plan.digest});
+    assert.deepEqual(x.store.executionMatrix(x.token('runner'),'matrix-run',q.revision),['chromium','firefox']);
+    const result=await executeWorkspaceRun({store:x.store,token:x.token('runner'),id:'matrix-run',
+      revision:q.revision,driver:'web',policyDigest,browsers:{chromium:null,firefox:null}});
+    assert.equal(result.report.summary.counts.PASS,0);assert.equal(result.report.summary.counts.BLOCKED,1);
+  }finally{
+    if(old===undefined)delete process.env.QBE_LOCAL_POLICY;else process.env.QBE_LOCAL_POLICY=old;
+    x.close();
+  }
+});
+
+test('reserved browser contexts share the page budget across engines',async()=>{
+  const x=setup(),old=process.env.QBE_LOCAL_POLICY;
+  try{
+    const policyFile=join(x.dir,'policy.json'),policy={scope:{tenantId:'tenant',orderId:'project',runId:'budget-run'},
+      targetOrigin:x.grant.origin,storePath:join(x.dir,'scheduler.sqlite'),
+      request:{requests:10,bytes:10000,pages:3,durationMs:10000,costCents:0,freeVerified:true},
+      limits:{requests:20,bytes:100000,active:1}};
+    const bytes=JSON.stringify(policy);writeFileSync(policyFile,bytes,{mode:0o600});process.env.QBE_LOCAL_POLICY=policyFile;
+    const policyDigest=createHash('sha256').update(bytes).digest('hex');
+    const grant={...x.grant,actions:['validate']};
+    const plan=compilePlan({profile:profileFor('website'),grant,matrix:['chromium','firefox'],
+      cases:[{id:'layout',path:'/records',capability:'responsive',
+        steps:[{action:'validate',target:'responsiveMismatches',compare:'equals',expected:0}],
+        scenario:{version:1,viewports:[375,1440].map(width=>({width,height:900,maxHorizontalOverflow:0,maxClippedControls:0}))}}]});
+    const browser=engine=>({browserType:()=>({name:()=>engine}),async newContext(){
+      let handler;const context={async routeWebSocket(){},async route(_pattern,fn){handler=fn;},
+        async close(){},async newPage(){return {async setViewportSize(){},async close(){},
+          async evaluate(){return {horizontalOverflow:0,clippedControls:0};},
+          async goto(url){
+            let fulfilled=false;
+            await handler({request:()=>({url:()=>url,method:()=> 'GET',isNavigationRequest:()=>true}),
+              async fetch(){return {status:()=>200,body:async()=>Buffer.from('ok'),dispose:async()=>{}};},
+              async fulfill(){fulfilled=true;},async abort(){}});
+            if(!fulfilled)throw Error('blocked');return {status:()=>200};
+          }};}};
+      return context;
+    }});
+    x.store.savePlan(x.token('operator'),plan);
+    const q=x.store.enqueue(x.token('operator'),{id:'budget-run',planDigest:plan.digest});
+    const result=await executeWorkspaceRun({store:x.store,token:x.token('runner'),id:'budget-run',revision:q.revision,
+      driver:'responsive',policyDigest,browsers:{chromium:browser('chromium'),firefox:browser('firefox')}});
+    assert.equal(result.report.summary.counts.PASS,0);
+    assert.equal(result.report.summary.counts.INCONCLUSIVE,1);
+  }finally{
+    if(old===undefined)delete process.env.QBE_LOCAL_POLICY;else process.env.QBE_LOCAL_POLICY=old;
+    x.close();
+  }
+});

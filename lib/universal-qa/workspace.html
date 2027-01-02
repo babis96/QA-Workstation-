@@ -11,7 +11,7 @@
 <label for="preset">Πρότυπο</label><select id="preset">
 <option value="web">Website</option><option value="api">API</option><option value="quality">Accessibility &amp; Performance</option>
 <option value="studio">Test Studio</option><option value="forms">Form validation</option><option value="crud">SaaS CRUD</option>
-<option value="business">Custom SaaS rules</option><option value="ticket">Helpdesk workflow</option><option value="booking">Booking workflow</option>
+<option value="stack">Full-stack reconciliation</option><option value="account">Account lifecycle</option><option value="roles">Role matrix</option><option value="responsive">Responsive layout</option><option value="data">Data integrity and layers</option><option value="business">Custom SaaS rules</option><option value="ticket">Helpdesk workflow</option><option value="booking">Booking workflow</option>
 <option value="cms">CMS workflow</option><option value="lms">LMS passed</option>
 <option value="lms-failed">LMS failed</option><option value="subscription">SaaS subscription</option>
 <option value="graphql">GraphQL</option><option value="graphql-error">GraphQL error</option>
@@ -19,6 +19,11 @@
 <button id="template">Φόρτωση προτύπου</button>
 <label for="rest-grant">Εγκεκριμένο staging</label><select id="rest-grant"></select>
 <button id="rest-load">Φόρτωση εγκεκριμένων αδειών</button>
+<fieldset><legend>Browsers για τοπικά web tests</legend>
+<label><input id="matrix-chromium" type="checkbox" checked> Chromium</label>
+<label><input id="matrix-firefox" type="checkbox"> Firefox</label>
+<label><input id="matrix-webkit" type="checkbox"> WebKit</label>
+<button id="matrix-apply">Εφαρμογή στο σχέδιο</button></fieldset>
 <label for="plan">Σχέδιο JSON</label><textarea id="plan" rows="14" spellcheck="false"></textarea>
 <button id="save">Αποθήκευση σχεδίου</button><p id="digest"></p>
 <label for="runid">Αναγνωριστικό εκτέλεσης</label><input id="runid" pattern="[a-z0-9][a-z0-9_-]*">
@@ -40,6 +45,28 @@
 <label for="postman-selections">Επιλογές JSON</label><textarea id="postman-selections" rows="4" spellcheck="false">[{"item":"0","variables":{"baseUrl":"https://staging.example.com","id":"2"},"status":200}]</textarea>
 <button id="postman-draft">Προεπισκόπηση</button> <button id="postman-apply" disabled>Εφαρμογή στο σχέδιο</button>
 <pre id="postman-output"></pre></section>
+<section><h2>Οπτικές συγκρίσεις</h2>
+<p>Χρησιμοποίησε ιδιωτικά PNG έως 700 KB, με ίδια διάσταση και πλαίσιο. Η βάση χρειάζεται έγκριση διακριτού reviewer.</p>
+<label for="visual-id">Κωδικός βάσης</label><input id="visual-id" value="frame1">
+<label for="visual-context">Πλαίσιο JSON</label><textarea id="visual-context" rows="4">{"browser":"chromium","browserVersion":"v1","fontRevision":"fonts1","frame":"home","scale":1,"theme":"light","viewportWidth":1280,"viewportHeight":720}</textarea>
+<label for="visual-policy">Πολιτική JSON</label><textarea id="visual-policy" rows="3">{"threshold":0,"masks":[],"maxRatio":0}</textarea>
+<label for="visual-file">PNG βάσης ή σύγκρισης</label><input id="visual-file" type="file" accept="image/png">
+<label for="visual-revision">Προηγούμενη έκδοση βάσης</label><input id="visual-revision" type="number" min="0" value="0">
+<button id="visual-propose">Πρόταση βάσης</button> <button id="visual-list">Λίστα</button>
+<label for="visual-selected">Έκδοση βάσης</label><select id="visual-selected"></select>
+<button id="visual-load">Προβολή</button> <button id="visual-approve">Έγκριση</button>
+<button id="visual-reject">Απόρριψη</button> <button id="visual-compare">Σύγκριση</button>
+<pre id="visual-output"></pre><img id="visual-image" alt="Βάση ή χάρτης διαφορών" hidden>
+<img id="visual-overlay" alt="Επικάλυψη" hidden></section>
+<section><h2>Απαιτήσεις και κάλυψη</h2>
+<p>Αποθήκευσε έκδοση απαίτησης και χρησιμοποίησε το αναγνωριστικό της, π.χ. REQ-1.r1, σε εγκεκριμένο test case.</p>
+<label for="requirement-input">Απαίτηση JSON</label><textarea id="requirement-input" rows="6" spellcheck="false">{"id":"REQ-1","release":"release1","risk":"critical","outcome":"The user can submit a request","examples":[{"given":"A valid request","when":"The user submits","then":"The request is accepted"}]}</textarea>
+<label for="requirement-revision">Προηγούμενη έκδοση</label><input id="requirement-revision" type="number" min="0" value="0">
+<button id="requirement-save">Αποθήκευση έκδοσης</button> <button id="requirement-list">Λίστα</button>
+<label for="requirement-release">Release</label><input id="requirement-release" value="release1">
+<label for="requirement-build">Build</label><input id="requirement-build" value="fixture-v1">
+<button id="requirement-trace">Έλεγχος κάλυψης</button><pre id="requirement-output"></pre>
+</section>
 <section><h2>Test Studio</h2>
 <p>Σύνταξη βημάτων για το τοπικό δοκιμαστικό περιβάλλον με σταθερά test IDs. Χρησιμοποίησε μόνο συνθετικές τιμές.</p>
 <label for="studio-variables">Μεταβλητές JSON</label><textarea id="studio-variables" rows="3" spellcheck="false">{"name":"Sample User","team":"support"}</textarea>
@@ -57,7 +84,7 @@
 </section>
 <section><h2>Εκτελέσεις</h2><button id="refresh">Ανανέωση</button><div id="runs"></div>
 <label for="selected">Εκτέλεση</label><input id="selected">
-<label for="driver">Driver</label><select id="driver"><option>web</option><option>api</option><option>quality</option><option>forms</option><option>studio</option><option>crud</option><option>workflow</option><option>business</option><option>graphql</option><option>events</option><option>ai</option><option>authorized-rest</option><option>authorized-web</option></select>
+<label for="driver">Driver</label><select id="driver"><option>web</option><option>api</option><option>quality</option><option>forms</option><option>studio</option><option>responsive</option><option>identity</option><option>stack</option><option>data</option><option>crud</option><option>workflow</option><option>business</option><option>graphql</option><option>events</option><option>ai</option><option>authorized-rest</option><option>authorized-web</option></select>
 <button id="inspect">Προβολή</button> <button id="execute">Εκτέλεση</button> <button id="stop">Διακοπή</button> <button id="quarantine">Απομόνωση ληγμένης</button>
 <pre id="report"></pre></section>
 <section><h2>Έλεγχος και παράδοση</h2>

@@ -33,6 +33,42 @@ values. Password inputs are excluded. Review the draft, including any
 navigation events, before using it. It requires a graphical browser and a
 terminal. The output must be a new file in a private directory.
 
+## Visual baselines and design comparisons
+
+Upload an owned PNG or a supplied design export up to 700 KB. Pin the frame,
+browser and version, font revision, theme, scale and viewport in the context.
+The PNG dimensions must match that context. A distinct reviewer loads and
+approves or rejects the proposed revision. Compare a current PNG against an
+approved revision to obtain changed area, bounds, a heatmap and an overlay.
+Context mismatches and invalid masks stop comparison. Comparison screenshots
+are private to the project and expire after 24 hours. Baselines remain until
+the workspace is offboarded. The tool does not verify the provenance of an
+uploaded design export or capture a browser screenshot automatically.
+
+## Browser matrix and responsive layout
+
+For local browser tests, select Chromium, Firefox and WebKit in the workspace
+and apply the matrix to the plan. Each engine runs independently against the
+same scoped fixture. A missing engine cannot pass the matrix. The reserved
+runner shares request, page, byte and time limits across browser contexts.
+Responsive checks measure horizontal overflow and horizontally clipped controls
+at explicitly configured viewport sizes. They do not emulate mobile devices.
+
+The browser matrix, responsive and Studio browser tests require installed
+Playwright browsers. Their real-browser checks could not run in this environment
+because Chromium was missing. Unit tests exercise the matrix with test doubles.
+Run the browser suite on a machine with the requested engines and axe-core.
+
+## Requirements and release coverage
+
+Save requirements with release, risk, outcome and given/when/then examples.
+Each save creates an immutable revision. Link its reference, such as
+`REQ-1.r1`, in the Studio case. The coverage view selects the latest
+requirement and approved case revisions for the specified release and build.
+It requires a reviewed passing run bound to each exact case revision.
+Missing, unreviewed, failed and expired evidence cannot produce a passing gate.
+The view is a local coverage calculation and does not certify the product.
+
 ## Versioned case library
 
 Save a named case with requirement IDs and synthetic variables. Each save
@@ -75,6 +111,34 @@ expectations in the plan. Each event supplies its operation ID and expected
 revision. The fixture checks authorization, optimistic concurrency and
 idempotent replay in a disposable SQLite database. It cannot change a
 customer application. The original predefined workflows remain available.
+
+## Account lifecycle and role matrix
+
+Load the Account lifecycle or Role matrix example. The local account fixture
+uses symbolic credentials and tokens, a controllable clock, one-use verification
+and reset tokens, session expiry, password rotation and account removal.
+SSO and MFA return a handoff requirement. No external provider is contacted.
+Role checks compare explicit policy entries with expected permissions.
+An unspecified role is rejected.
+
+## Full-stack reconciliation
+
+Load Full-stack reconciliation to compare the owned fixture's rendered HTML
+source, JSON API response and SQLite projection for the same record ID.
+The plan pins all three paths and can retry up to three times within the
+configured delay. The stale UI and API routes support negative checks.
+This is source-level validation. It does not establish rendered browser
+behavior or access to a customer's database.
+
+## Data integrity and layer reconciliation
+
+Load the Data integrity and layers example in the workspace. The fixture
+uses a disposable in-memory SQLite database and fixed typed columns. It
+checks required keys, duplicate keys, owner references, amounts and statuses.
+Migration mode applies explicit changes in a transaction and can simulate
+rollback. Layer mode compares the database with supplied API and UI snapshots.
+The snapshots are synthetic inputs. No live database, UI or API is queried.
+Arbitrary SQL and file paths are rejected.
 
 ## Verification limits
 
