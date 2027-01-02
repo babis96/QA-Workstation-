@@ -27,9 +27,9 @@ test('local dashboard completes scoped CRUD, independent review and private deli
     assert.equal((await call('/v1/runs',recipient)).status,401);
     browser=await pw.chromium.launch({executablePath:process.env.CHROMIUM_BIN||undefined,args:['--no-sandbox']});
     const page=await browser.newPage({viewport:{width:390,height:844}});
-    const connect=async t=>{await page.fill('#token',t);await page.click('#connect');
-      await page.waitForFunction(()=>document.querySelector('#identity').textContent!=='Ασύνδετος');};
-    await page.goto(app.url);await connect(operator);
+    const connect=async (t,role)=>{await page.fill('#token',t);await page.click('#connect');
+      await page.waitForFunction(role=>document.querySelector('#identity').textContent.endsWith(' · '+role),role);};
+    await page.goto(app.url);await connect(operator,'operator');
     await page.click('#market-sample');await page.waitForFunction(()=>document.querySelector('#market-import').value.includes('Contit'));
     await page.click('#market-preview');await page.waitForFunction(()=>!document.querySelector('#market-commit').disabled);
     await page.click('#market-commit');await page.waitForFunction(()=>document.querySelector('#import-output').textContent.includes('created'));
@@ -47,7 +47,7 @@ test('local dashboard completes scoped CRUD, independent review and private deli
     await page.click('#save');await page.waitForFunction(()=>document.querySelector('#digest').textContent.startsWith('Plan '));
     const id=await page.inputValue('#runid');await page.click('#enqueue');
     await page.waitForFunction(()=>document.querySelector('#selected').value.startsWith('run-'));
-    await connect(runner);await page.fill('#selected',id);await page.selectOption('#driver','crud');
+    await connect(runner,'runner');await page.fill('#selected',id);await page.selectOption('#driver','crud');
     await page.click('#inspect');await page.waitForFunction(()=>document.querySelector('#report').textContent.includes('queued'));
     await page.click('#execute');
     let run;
@@ -55,14 +55,14 @@ test('local dashboard completes scoped CRUD, independent review and private deli
     assert.equal(run.body.state,'reconciled',JSON.stringify(run));
     assert.equal(run.body.report.summary.counts.PASS,5);
     assert.equal((await call('/v1/runs/'+id,token('operator','other','other'))).status,404);
-    await connect(reviewer);await page.fill('#selected',id);await page.click('#inspect');
+    await connect(reviewer,'reviewer');await page.fill('#selected',id);await page.click('#inspect');
     await page.waitForFunction(()=>document.querySelector('#report').textContent.includes('reconciled'));
     await page.click('#approve');await page.waitForFunction(()=>document.querySelector('#report').textContent.includes('"approved"'));
     const prospect=await call('/v1/prospects',operator,{revision:0,prospect:{name:'Synthetic SaaS',
       website:'https://example.com/',segment:'saas',needs:[],proofRuns:[id],
       sources:[{kind:'docs',url:'https://example.com/docs',observedAt:Date.now(),supports:['saas-crud']}]}});
     assert.equal(prospect.status,200);
-    await connect(owner);
+    await connect(owner,'owner');
     await page.fill('#offer-prospect',prospect.body.id);await page.click('#engagement-template');
     const template=JSON.parse(await page.inputValue('#engagement-create-input'));
     template.scope=['saas-crud'];template.priceCents=5000;
@@ -87,7 +87,7 @@ test('local dashboard completes scoped CRUD, independent review and private deli
     const delivery=await page.inputValue('#delivery');
     assert.equal((await call('/v1/deliveries/'+delivery,recipient)).status,200);
     assert.equal((await call('/v1/deliveries/'+delivery,token('recipient','wrong'))).status,403);
-    await connect(recipient);await page.fill('#delivery',delivery);await page.click('#read');
+    await connect(recipient,'recipient');await page.fill('#delivery',delivery);await page.click('#read');
     await page.waitForFunction(()=>document.querySelector('#output').textContent.includes('reportDigest'));
     for(const format of ['html','csv','pdf']){
       const exported=await fetch(app.url+'/v1/deliveries/'+delivery+'/export?format='+format+'&lang=en',
