@@ -38,6 +38,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - name: Install Python for offline packaging checks
+        shell: bash
+        run: |
+          if ! command -v python3 >/dev/null; then
+            apt-get update -qq
+            apt-get install -y --no-install-recommends python3
+          fi
       - name: Install pinned dependencies
         run: bash scripts/qa-ci-setup.sh npm
       - name: Browser and unit tests
