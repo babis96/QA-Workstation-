@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "id": "QAFS-010",
+  "project": "QA",
+  "parent_id": "QAFS-000",
+  "level": 1,
+  "title": "SYS: Full-scope release review",
+  "outcome": "Run capability inventory, proof validation, independent review, exclusion registry and legacy regression",
+  "status": "open",
+  "revision": 1,
+  "priority": 2,
+  "required": true,
+  "required_capability": 3,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [
+    "QAFS-009"
+  ],
+  "instructions": [
+    "Run capability inventory, proof validation, independent review, exclusion registry and legacy regression",
+    "Positive acceptance: All in-scope capabilities assessed with required technical evidence; unresolved external access separately recorded",
+    "Negative acceptance: Any unmet technical oracle or unreviewed exception prevents full-scope claim",
+    "Run and bind evidence for: QAFS-010:positive; QAFS-010:negative; QAFS-010:missing-prerequisite; QAFS-010:scope-stop; QAFS-010:legacy-regression",
+    "Inspect the pinned baseline and semantically map existing requirements before changing or duplicating implementation.",
+    "Do not change existing sales or first-client gates; never treat missing customer authorization as a software defect.",
+    "Commit no credentials, customer data, private artifacts or unredacted logs."
+  ],
+  "scope": {
+    "include": [
+      "Run capability inventory, proof validation, independent review, exclusion registry and legacy regression",
+      "Capability ID: QAFS-010. Stage 5.",
+      "Required execution access: Authorized requirements/process/docs/design/records; local fixture; zero spend ceiling"
+    ],
+    "exclude": [
+      "main and the existing commercial-ready workstream",
+      "unapproved external targets, live production writes, unsafe load or security actions",
+      "paid services or external publishing"
+    ]
+  },
+  "inputs": [
+    {
+      "path": "design/qa-full-scope/MASTER-PLAN.md",
+      "purpose": "Full scope and sales-independence rule."
+    },
+    {
+      "path": "design/qa-full-scope/coverage-matrix.csv",
+      "purpose": "Pinned capability contract, source anchor, limits and oracles."
+    }
+  ],
+  "outputs": [
+    ".backlog/evidence/QAFS-010.json"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 120,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "All in-scope capabilities assessed with required technical evidence; unresolved external access separately recorded",
+      "check": {
+        "kind": "file_exists",
+        "path": ".backlog/evidence/QAFS-010.json"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "The negative oracle and missing-prerequisite/scope-stop checks are executed and documented; evidence is source- and version-bound.",
+      "check": {
+        "kind": "file_exists",
+        "path": ".backlog/evidence/QAFS-010.json"
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798869592,
+      "actor": "codex-implementation",
+      "action": "add",
+      "detail": "Task created"
+    }
+  ],
+  "provenance": null
+}

@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "id": "QF-080",
+  "project": "QA",
+  "parent_id": "QAFS-000",
+  "level": 1,
+  "title": "SE: Secure development lifecycle gap review",
+  "outcome": "Implement and qualify a pluggable adapter; Secure development lifecycle gap review. Bind explicit expected oracle, profile, access grant, tool/runtime version and result to reviewed evidence. Access: Authorized requirements/process/docs/design/records. Use OWASP SAMM NIST SSDF where suitable; qualify licensing and offline availability.",
+  "status": "open",
+  "revision": 1,
+  "priority": 2,
+  "required": true,
+  "required_capability": 2,
+  "risk": "high",
+  "verification": "human",
+  "depends_on": [
+    "QAFS-008",
+    "QF-012",
+    "QF-024"
+  ],
+  "instructions": [
+    "Implement and qualify a pluggable adapter; Secure development lifecycle gap review. Bind explicit expected oracle, profile, access grant, tool/runtime version and result to reviewed evidence. Access: Authorized requirements/process/docs/design/records. Use OWASP SAMM NIST SSDF where suitable; qualify licensing and offline availability.",
+    "Positive acceptance: Control mapping and evidence reviewed",
+    "Negative acceptance: Unassessed practice remains unknown",
+    "Run and bind evidence for: QF-080:positive; QF-080:negative; QF-080:missing-prerequisite; QF-080:scope-stop; QF-080:legacy-regression",
+    "Inspect the pinned baseline and semantically map existing requirements before changing or duplicating implementation.",
+    "Do not change existing sales or first-client gates; never treat missing customer authorization as a software defect.",
+    "Commit no credentials, customer data, private artifacts or unredacted logs."
+  ],
+  "scope": {
+    "include": [
+      "Implement and qualify a pluggable adapter; Secure development lifecycle gap review. Bind explicit expected oracle, profile, access grant, tool/runtime version and result to reviewed evidence. Access: Authorized requirements/process/docs/design/records. Use OWASP SAMM NIST SSDF where suitable; qualify licensing and offline availability.",
+      "Capability ID: QCAP-SE-012. Stage 3.",
+      "Required execution access: Authorized requirements/process/docs/design/records; local fixture; zero spend ceiling"
+    ],
+    "exclude": [
+      "main and the existing commercial-ready workstream",
+      "unapproved external targets, live production writes, unsafe load or security actions",
+      "paid services or external publishing"
+    ]
+  },
+  "inputs": [
+    {
+      "path": "design/qa-full-scope/MASTER-PLAN.md",
+      "purpose": "Full scope and sales-independence rule."
+    },
+    {
+      "path": "design/qa-full-scope/coverage-matrix.csv",
+      "purpose": "Pinned capability contract, source anchor, limits and oracles."
+    }
+  ],
+  "outputs": [
+    ".backlog/evidence/QF-080.json"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 120,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Control mapping and evidence reviewed",
+      "check": {
+        "kind": "file_exists",
+        "path": ".backlog/evidence/QF-080.json"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "The negative oracle and missing-prerequisite/scope-stop checks are executed and documented; evidence is source- and version-bound.",
+      "check": {
+        "kind": "file_exists",
+        "path": ".backlog/evidence/QF-080.json"
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798869510,
+      "actor": "codex-implementation",
+      "action": "add",
+      "detail": "Task created"
+    }
+  ],
+  "provenance": null
+}

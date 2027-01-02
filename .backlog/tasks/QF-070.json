@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "id": "QF-070",
+  "project": "QA",
+  "parent_id": "QAFS-000",
+  "level": 1,
+  "title": "SE: Authentication session cookies and expiry controls",
+  "outcome": "Inspect and extend current anchor only if gap remains; Authentication session cookies and expiry controls. Bind explicit expected oracle, profile, access grant, tool/runtime version and result to reviewed evidence. Access: Authorized dedicated test account; exact roles. Use OWASP ZAP passive plus assertions where suitable; qualify licensing and offline availability.",
+  "status": "open",
+  "revision": 1,
+  "priority": 2,
+  "required": true,
+  "required_capability": 2,
+  "risk": "high",
+  "verification": "human",
+  "depends_on": [
+    "QAFS-008",
+    "QF-047"
+  ],
+  "instructions": [
+    "Inspect and extend current anchor only if gap remains; Authentication session cookies and expiry controls. Bind explicit expected oracle, profile, access grant, tool/runtime version and result to reviewed evidence. Access: Authorized dedicated test account; exact roles. Use OWASP ZAP passive plus assertions where suitable; qualify licensing and offline availability.",
+    "Positive acceptance: Session rotates and expires per policy",
+    "Negative acceptance: Replay or invalid session denied",
+    "Run and bind evidence for: QF-070:positive; QF-070:negative; QF-070:missing-prerequisite; QF-070:scope-stop; QF-070:legacy-regression",
+    "Inspect the pinned baseline and semantically map existing requirements before changing or duplicating implementation.",
+    "Do not change existing sales or first-client gates; never treat missing customer authorization as a software defect.",
+    "Commit no credentials, customer data, private artifacts or unredacted logs."
+  ],
+  "scope": {
+    "include": [
+      "Inspect and extend current anchor only if gap remains; Authentication session cookies and expiry controls. Bind explicit expected oracle, profile, access grant, tool/runtime version and result to reviewed evidence. Access: Authorized dedicated test account; exact roles. Use OWASP ZAP passive plus assertions where suitable; qualify licensing and offline availability.",
+      "Capability ID: QCAP-SE-002. Stage 3.",
+      "Required execution access: Authorized dedicated test account; exact roles; local fixture; zero spend ceiling"
+    ],
+    "exclude": [
+      "main and the existing commercial-ready workstream",
+      "unapproved external targets, live production writes, unsafe load or security actions",
+      "paid services or external publishing"
+    ]
+  },
+  "inputs": [
+    {
+      "path": "design/qa-full-scope/MASTER-PLAN.md",
+      "purpose": "Full scope and sales-independence rule."
+    },
+    {
+      "path": "design/qa-full-scope/coverage-matrix.csv",
+      "purpose": "Pinned capability contract, source anchor, limits and oracles."
+    },
+    {
+      "path": "lib/universal-qa/identity-fixture.mjs",
+      "purpose": "Existing source candidate to review before extending; do not assume complete coverage."
+    },
+    {
+      "path": "tests/universal-qa/identity-fixture.test.mjs",
+      "purpose": "Candidate partial unit witness; run and extend only as the scoped contract requires."
+    }
+  ],
+  "outputs": [
+    ".backlog/evidence/QF-070.json"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 120,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Session rotates and expires per policy",
+      "check": {
+        "kind": "file_exists",
+        "path": ".backlog/evidence/QF-070.json"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "The negative oracle and missing-prerequisite/scope-stop checks are executed and documented; evidence is source- and version-bound.",
+      "check": {
+        "kind": "file_exists",
+        "path": ".backlog/evidence/QF-070.json"
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798869495,
+      "actor": "codex-implementation",
+      "action": "add",
+      "detail": "Task created"
+    }
+  ],
+  "provenance": null
+}

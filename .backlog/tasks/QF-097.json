@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "id": "QF-097",
+  "project": "QA",
+  "parent_id": "QAFS-000",
+  "level": 1,
+  "title": "DA: REST status headers payload and schema",
+  "outcome": "Inspect and extend current anchor only if gap remains; REST status headers payload and schema. Bind explicit expected oracle, profile, access grant, tool/runtime version and result to reviewed evidence. Access: Approved endpoint/method/auth grant. Use OpenAPI JSON schema where suitable; qualify licensing and offline availability.",
+  "status": "open",
+  "revision": 1,
+  "priority": 1,
+  "required": true,
+  "required_capability": 1,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [
+    "QAFS-005"
+  ],
+  "instructions": [
+    "Inspect and extend current anchor only if gap remains; REST status headers payload and schema. Bind explicit expected oracle, profile, access grant, tool/runtime version and result to reviewed evidence. Access: Approved endpoint/method/auth grant. Use OpenAPI JSON schema where suitable; qualify licensing and offline availability.",
+    "Positive acceptance: Scoped allowed endpoint response matches assertion",
+    "Negative acceptance: Schema mismatch or unsupported method not pass",
+    "Run and bind evidence for: QF-097:positive; QF-097:negative; QF-097:missing-prerequisite; QF-097:scope-stop; QF-097:legacy-regression",
+    "Inspect the pinned baseline and semantically map existing requirements before changing or duplicating implementation.",
+    "Do not change existing sales or first-client gates; never treat missing customer authorization as a software defect.",
+    "Commit no credentials, customer data, private artifacts or unredacted logs."
+  ],
+  "scope": {
+    "include": [
+      "Inspect and extend current anchor only if gap remains; REST status headers payload and schema. Bind explicit expected oracle, profile, access grant, tool/runtime version and result to reviewed evidence. Access: Approved endpoint/method/auth grant. Use OpenAPI JSON schema where suitable; qualify licensing and offline availability.",
+      "Capability ID: QCAP-DA-001. Stage 1.",
+      "Required execution access: Approved endpoint/method/auth grant; local fixture; zero spend ceiling"
+    ],
+    "exclude": [
+      "main and the existing commercial-ready workstream",
+      "unapproved external targets, live production writes, unsafe load or security actions",
+      "paid services or external publishing"
+    ]
+  },
+  "inputs": [
+    {
+      "path": "design/qa-full-scope/MASTER-PLAN.md",
+      "purpose": "Full scope and sales-independence rule."
+    },
+    {
+      "path": "design/qa-full-scope/coverage-matrix.csv",
+      "purpose": "Pinned capability contract, source anchor, limits and oracles."
+    },
+    {
+      "path": "lib/universal-qa/authorized-rest.mjs",
+      "purpose": "Existing source candidate to review before extending; do not assume complete coverage."
+    },
+    {
+      "path": "tests/universal-qa/authorized-rest.test.mjs",
+      "purpose": "Candidate partial unit witness; run and extend only as the scoped contract requires."
+    }
+  ],
+  "outputs": [
+    ".backlog/evidence/QF-097.json"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 120,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Scoped allowed endpoint response matches assertion",
+      "check": {
+        "kind": "file_exists",
+        "path": ".backlog/evidence/QF-097.json"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "The negative oracle and missing-prerequisite/scope-stop checks are executed and documented; evidence is source- and version-bound.",
+      "check": {
+        "kind": "file_exists",
+        "path": ".backlog/evidence/QF-097.json"
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798869480,
+      "actor": "codex-implementation",
+      "action": "add",
+      "detail": "Task created"
+    }
+  ],
+  "provenance": null
+}

@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0",
+  "id": "QF-121",
+  "project": "QA",
+  "parent_id": "QAFS-000",
+  "level": 1,
+  "title": "IN: Container build and image policy",
+  "outcome": "Implement and qualify a pluggable adapter; Container build and image policy. Bind explicit expected oracle, profile, access grant, tool/runtime version and result to reviewed evidence. Access: Approved CI metadata and isolated test job. Use Trivy Docker/Podman where suitable; qualify licensing and offline availability.",
+  "status": "open",
+  "revision": 1,
+  "priority": 2,
+  "required": true,
+  "required_capability": 3,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [
+    "QAFS-009",
+    "QF-120"
+  ],
+  "instructions": [
+    "Implement and qualify a pluggable adapter; Container build and image policy. Bind explicit expected oracle, profile, access grant, tool/runtime version and result to reviewed evidence. Access: Approved CI metadata and isolated test job. Use Trivy Docker/Podman where suitable; qualify licensing and offline availability.",
+    "Positive acceptance: Pinned image and policy evidence generated",
+    "Negative acceptance: Vulnerable or unpinned test artifact flagged",
+    "Run and bind evidence for: QF-121:positive; QF-121:negative; QF-121:missing-prerequisite; QF-121:scope-stop; QF-121:legacy-regression",
+    "Inspect the pinned baseline and semantically map existing requirements before changing or duplicating implementation.",
+    "Do not change existing sales or first-client gates; never treat missing customer authorization as a software defect.",
+    "Commit no credentials, customer data, private artifacts or unredacted logs."
+  ],
+  "scope": {
+    "include": [
+      "Implement and qualify a pluggable adapter; Container build and image policy. Bind explicit expected oracle, profile, access grant, tool/runtime version and result to reviewed evidence. Access: Approved CI metadata and isolated test job. Use Trivy Docker/Podman where suitable; qualify licensing and offline availability.",
+      "Capability ID: QCAP-IN-002. Stage 4.",
+      "Required execution access: Approved CI metadata and isolated test job; local fixture; zero spend ceiling"
+    ],
+    "exclude": [
+      "main and the existing commercial-ready workstream",
+      "unapproved external targets, live production writes, unsafe load or security actions",
+      "paid services or external publishing"
+    ]
+  },
+  "inputs": [
+    {
+      "path": "design/qa-full-scope/MASTER-PLAN.md",
+      "purpose": "Full scope and sales-independence rule."
+    },
+    {
+      "path": "design/qa-full-scope/coverage-matrix.csv",
+      "purpose": "Pinned capability contract, source anchor, limits and oracles."
+    }
+  ],
+  "outputs": [
+    ".backlog/evidence/QF-121.json"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 120,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Pinned image and policy evidence generated",
+      "check": {
+        "kind": "file_exists",
+        "path": ".backlog/evidence/QF-121.json"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "The negative oracle and missing-prerequisite/scope-stop checks are executed and documented; evidence is source- and version-bound.",
+      "check": {
+        "kind": "file_exists",
+        "path": ".backlog/evidence/QF-121.json"
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798869512,
+      "actor": "codex-implementation",
+      "action": "add",
+      "detail": "Task created"
+    }
+  ],
+  "provenance": null
+}

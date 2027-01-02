@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0",
+  "id": "QF-065",
+  "project": "QA",
+  "parent_id": "QAFS-000",
+  "level": 1,
+  "title": "PE: Scalability and contention",
+  "outcome": "Implement and qualify a pluggable adapter; Scalability and contention. Bind explicit expected oracle, profile, access grant, tool/runtime version and result to reviewed evidence. Access: Approved read-only infrastructure snapshot or isolated lab. Use k6 and metrics where suitable; qualify licensing and offline availability.",
+  "status": "open",
+  "revision": 1,
+  "priority": 2,
+  "required": true,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [
+    "QAFS-008",
+    "QF-060"
+  ],
+  "instructions": [
+    "Implement and qualify a pluggable adapter; Scalability and contention. Bind explicit expected oracle, profile, access grant, tool/runtime version and result to reviewed evidence. Access: Approved read-only infrastructure snapshot or isolated lab. Use k6 and metrics where suitable; qualify licensing and offline availability.",
+    "Positive acceptance: Scale step and bottleneck recorded",
+    "Negative acceptance: No extrapolation from single instance",
+    "Run and bind evidence for: QF-065:positive; QF-065:negative; QF-065:missing-prerequisite; QF-065:scope-stop; QF-065:legacy-regression",
+    "Inspect the pinned baseline and semantically map existing requirements before changing or duplicating implementation.",
+    "Do not change existing sales or first-client gates; never treat missing customer authorization as a software defect.",
+    "Commit no credentials, customer data, private artifacts or unredacted logs."
+  ],
+  "scope": {
+    "include": [
+      "Implement and qualify a pluggable adapter; Scalability and contention. Bind explicit expected oracle, profile, access grant, tool/runtime version and result to reviewed evidence. Access: Approved read-only infrastructure snapshot or isolated lab. Use k6 and metrics where suitable; qualify licensing and offline availability.",
+      "Capability ID: QCAP-PE-007. Stage 3.",
+      "Required execution access: Approved read-only infrastructure snapshot or isolated lab; local fixture; zero spend ceiling"
+    ],
+    "exclude": [
+      "main and the existing commercial-ready workstream",
+      "unapproved external targets, live production writes, unsafe load or security actions",
+      "paid services or external publishing"
+    ]
+  },
+  "inputs": [
+    {
+      "path": "design/qa-full-scope/MASTER-PLAN.md",
+      "purpose": "Full scope and sales-independence rule."
+    },
+    {
+      "path": "design/qa-full-scope/coverage-matrix.csv",
+      "purpose": "Pinned capability contract, source anchor, limits and oracles."
+    }
+  ],
+  "outputs": [
+    ".backlog/evidence/QF-065.json"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 120,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Scale step and bottleneck recorded",
+      "check": {
+        "kind": "file_exists",
+        "path": ".backlog/evidence/QF-065.json"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "The negative oracle and missing-prerequisite/scope-stop checks are executed and documented; evidence is source- and version-bound.",
+      "check": {
+        "kind": "file_exists",
+        "path": ".backlog/evidence/QF-065.json"
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798869502,
+      "actor": "codex-implementation",
+      "action": "add",
+      "detail": "Task created"
+    }
+  ],
+  "provenance": null
+}

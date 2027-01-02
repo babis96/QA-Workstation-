@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "id": "QF-146",
+  "project": "QA",
+  "parent_id": "QAFS-000",
+  "level": 1,
+  "title": "RL: Release artifact signature integrity and provenance",
+  "outcome": "Inspect and extend current anchor only if gap remains; Release artifact signature integrity and provenance. Bind explicit expected oracle, profile, access grant, tool/runtime version and result to reviewed evidence. Access: Approved CI metadata and isolated test job. Use existing receipt where suitable; qualify licensing and offline availability.",
+  "status": "open",
+  "revision": 1,
+  "priority": 2,
+  "required": true,
+  "required_capability": 3,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [
+    "QAFS-009",
+    "QF-124",
+    "QF-156"
+  ],
+  "instructions": [
+    "Inspect and extend current anchor only if gap remains; Release artifact signature integrity and provenance. Bind explicit expected oracle, profile, access grant, tool/runtime version and result to reviewed evidence. Access: Approved CI metadata and isolated test job. Use existing receipt where suitable; qualify licensing and offline availability.",
+    "Positive acceptance: Digest validates exact artifact and source",
+    "Negative acceptance: Artifact tampering rejected",
+    "Run and bind evidence for: QF-146:positive; QF-146:negative; QF-146:missing-prerequisite; QF-146:scope-stop; QF-146:legacy-regression",
+    "Inspect the pinned baseline and semantically map existing requirements before changing or duplicating implementation.",
+    "Do not change existing sales or first-client gates; never treat missing customer authorization as a software defect.",
+    "Commit no credentials, customer data, private artifacts or unredacted logs."
+  ],
+  "scope": {
+    "include": [
+      "Inspect and extend current anchor only if gap remains; Release artifact signature integrity and provenance. Bind explicit expected oracle, profile, access grant, tool/runtime version and result to reviewed evidence. Access: Approved CI metadata and isolated test job. Use existing receipt where suitable; qualify licensing and offline availability.",
+      "Capability ID: QCAP-RL-004. Stage 4.",
+      "Required execution access: Approved CI metadata and isolated test job; local fixture; zero spend ceiling"
+    ],
+    "exclude": [
+      "main and the existing commercial-ready workstream",
+      "unapproved external targets, live production writes, unsafe load or security actions",
+      "paid services or external publishing"
+    ]
+  },
+  "inputs": [
+    {
+      "path": "design/qa-full-scope/MASTER-PLAN.md",
+      "purpose": "Full scope and sales-independence rule."
+    },
+    {
+      "path": "design/qa-full-scope/coverage-matrix.csv",
+      "purpose": "Pinned capability contract, source anchor, limits and oracles."
+    },
+    {
+      "path": "lib/evidence-receipt.cjs",
+      "purpose": "Existing source candidate to review before extending; do not assume complete coverage."
+    }
+  ],
+  "outputs": [
+    ".backlog/evidence/QF-146.json"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 120,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Digest validates exact artifact and source",
+      "check": {
+        "kind": "file_exists",
+        "path": ".backlog/evidence/QF-146.json"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "The negative oracle and missing-prerequisite/scope-stop checks are executed and documented; evidence is source- and version-bound.",
+      "check": {
+        "kind": "file_exists",
+        "path": ".backlog/evidence/QF-146.json"
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798869515,
+      "actor": "codex-implementation",
+      "action": "add",
+      "detail": "Task created"
+    }
+  ],
+  "provenance": null
+}

@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "id": "QAFS-004",
+  "project": "QA",
+  "parent_id": "QAFS-000",
+  "level": 1,
+  "title": "SYS: Evidence and test environment isolation",
+  "outcome": "Use existing private files, reserved runner, artifact receipts, retention and egress guards",
+  "status": "open",
+  "revision": 1,
+  "priority": 1,
+  "required": true,
+  "required_capability": 1,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [
+    "QAFS-003"
+  ],
+  "instructions": [
+    "Use existing private files, reserved runner, artifact receipts, retention and egress guards",
+    "Positive acceptance: Dual-tenant isolated lab, deterministic cleanup and sanitized manifest",
+    "Negative acceptance: Cross-tenant access, budget breach and missing cleanup stop delivery",
+    "Run and bind evidence for: QAFS-004:positive; QAFS-004:negative; QAFS-004:missing-prerequisite; QAFS-004:scope-stop; QAFS-004:legacy-regression",
+    "Inspect the pinned baseline and semantically map existing requirements before changing or duplicating implementation.",
+    "Do not change existing sales or first-client gates; never treat missing customer authorization as a software defect.",
+    "Commit no credentials, customer data, private artifacts or unredacted logs."
+  ],
+  "scope": {
+    "include": [
+      "Use existing private files, reserved runner, artifact receipts, retention and egress guards",
+      "Capability ID: QAFS-004. Stage 1.",
+      "Required execution access: Owned lab or approved staging with explicit actions and cleanup; local fixture; zero spend ceiling"
+    ],
+    "exclude": [
+      "main and the existing commercial-ready workstream",
+      "unapproved external targets, live production writes, unsafe load or security actions",
+      "paid services or external publishing"
+    ]
+  },
+  "inputs": [
+    {
+      "path": "design/qa-full-scope/MASTER-PLAN.md",
+      "purpose": "Full scope and sales-independence rule."
+    },
+    {
+      "path": "design/qa-full-scope/coverage-matrix.csv",
+      "purpose": "Pinned capability contract, source anchor, limits and oracles."
+    }
+  ],
+  "outputs": [
+    ".backlog/evidence/QAFS-004.json"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 120,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Dual-tenant isolated lab, deterministic cleanup and sanitized manifest",
+      "check": {
+        "kind": "file_exists",
+        "path": ".backlog/evidence/QAFS-004.json"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "The negative oracle and missing-prerequisite/scope-stop checks are executed and documented; evidence is source- and version-bound.",
+      "check": {
+        "kind": "file_exists",
+        "path": ".backlog/evidence/QAFS-004.json"
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798869476,
+      "actor": "codex-implementation",
+      "action": "add",
+      "detail": "Task created"
+    }
+  ],
+  "provenance": null
+}

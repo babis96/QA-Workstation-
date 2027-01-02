@@ -19,7 +19,9 @@ def visit(x,active,done):
 done=set()
 for x in m:visit(x,set(),done)
 assert len(done)==len(t)
-assert all(r['id']=='SYS-010' or 'SYS-010' not in r['depends_on'].split() for r in t)
+assert all(r['id']=='QAFS-010' or 'QAFS-010' not in r['depends_on'].split() for r in t)
+assert {r['id'] for r in t[:10]}=={f'QAFS-{i:03}' for i in range(1,11)}
+assert {r['id'] for r in t[10:]}=={f'QF-{i:03}' for i in range(1,170)}
 assert all(r['standard_keys'] for r in c)
 required=['MASTER-PLAN.md','CURRENT-STATE-AUDIT.md','ARCHITECTURE.md','COMMERCIAL-ROADMAP.md','GAP-ANALYSIS.md','VERIFICATION.md','RESOURCE-COST.md','standards-traceability.csv','tool-inventory.csv','service-capability-matrix.csv','branch-inventory.csv']
 assert all((D/p).is_file() for p in required)

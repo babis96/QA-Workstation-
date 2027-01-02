@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "id": "QF-120",
+  "project": "QA",
+  "parent_id": "QAFS-000",
+  "level": 1,
+  "title": "IN: Environment inventory and configuration drift",
+  "outcome": "Implement and qualify a pluggable adapter; Environment inventory and configuration drift. Bind explicit expected oracle, profile, access grant, tool/runtime version and result to reviewed evidence. Access: Approved read-only infrastructure snapshot or isolated lab. Use IaC inventory OPA where suitable; qualify licensing and offline availability.",
+  "status": "open",
+  "revision": 1,
+  "priority": 2,
+  "required": true,
+  "required_capability": 3,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [
+    "QAFS-009"
+  ],
+  "instructions": [
+    "Implement and qualify a pluggable adapter; Environment inventory and configuration drift. Bind explicit expected oracle, profile, access grant, tool/runtime version and result to reviewed evidence. Access: Approved read-only infrastructure snapshot or isolated lab. Use IaC inventory OPA where suitable; qualify licensing and offline availability.",
+    "Positive acceptance: Desired observed configuration diff scoped",
+    "Negative acceptance: Unknown resource stays unassessed",
+    "Run and bind evidence for: QF-120:positive; QF-120:negative; QF-120:missing-prerequisite; QF-120:scope-stop; QF-120:legacy-regression",
+    "Inspect the pinned baseline and semantically map existing requirements before changing or duplicating implementation.",
+    "Do not change existing sales or first-client gates; never treat missing customer authorization as a software defect.",
+    "Commit no credentials, customer data, private artifacts or unredacted logs."
+  ],
+  "scope": {
+    "include": [
+      "Implement and qualify a pluggable adapter; Environment inventory and configuration drift. Bind explicit expected oracle, profile, access grant, tool/runtime version and result to reviewed evidence. Access: Approved read-only infrastructure snapshot or isolated lab. Use IaC inventory OPA where suitable; qualify licensing and offline availability.",
+      "Capability ID: QCAP-IN-001. Stage 4.",
+      "Required execution access: Approved read-only infrastructure snapshot or isolated lab; local fixture; zero spend ceiling"
+    ],
+    "exclude": [
+      "main and the existing commercial-ready workstream",
+      "unapproved external targets, live production writes, unsafe load or security actions",
+      "paid services or external publishing"
+    ]
+  },
+  "inputs": [
+    {
+      "path": "design/qa-full-scope/MASTER-PLAN.md",
+      "purpose": "Full scope and sales-independence rule."
+    },
+    {
+      "path": "design/qa-full-scope/coverage-matrix.csv",
+      "purpose": "Pinned capability contract, source anchor, limits and oracles."
+    }
+  ],
+  "outputs": [
+    ".backlog/evidence/QF-120.json"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 120,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Desired observed configuration diff scoped",
+      "check": {
+        "kind": "file_exists",
+        "path": ".backlog/evidence/QF-120.json"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "The negative oracle and missing-prerequisite/scope-stop checks are executed and documented; evidence is source- and version-bound.",
+      "check": {
+        "kind": "file_exists",
+        "path": ".backlog/evidence/QF-120.json"
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798869506,
+      "actor": "codex-implementation",
+      "action": "add",
+      "detail": "Task created"
+    }
+  ],
+  "provenance": null
+}

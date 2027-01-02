@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "id": "QF-009",
+  "project": "QA",
+  "parent_id": "QAFS-000",
+  "level": 1,
+  "title": "RM: Risk register and risk-based testing",
+  "outcome": "Inspect and extend current anchor only if gap remains; Risk register and risk-based testing. Bind explicit expected oracle, profile, access grant, tool/runtime version and result to reviewed evidence. Access: Authorized requirements/process/docs/design/records. Use risk matrix where suitable; qualify licensing and offline availability.",
+  "status": "open",
+  "revision": 1,
+  "priority": 1,
+  "required": true,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [
+    "QAFS-007"
+  ],
+  "instructions": [
+    "Inspect and extend current anchor only if gap remains; Risk register and risk-based testing. Bind explicit expected oracle, profile, access grant, tool/runtime version and result to reviewed evidence. Access: Authorized requirements/process/docs/design/records. Use risk matrix where suitable; qualify licensing and offline availability.",
+    "Positive acceptance: Impact likelihood and mitigation trace to test",
+    "Negative acceptance: Critical risk without verifying test flagged",
+    "Run and bind evidence for: QF-009:positive; QF-009:negative; QF-009:missing-prerequisite; QF-009:scope-stop; QF-009:legacy-regression",
+    "Inspect the pinned baseline and semantically map existing requirements before changing or duplicating implementation.",
+    "Do not change existing sales or first-client gates; never treat missing customer authorization as a software defect.",
+    "Commit no credentials, customer data, private artifacts or unredacted logs."
+  ],
+  "scope": {
+    "include": [
+      "Inspect and extend current anchor only if gap remains; Risk register and risk-based testing. Bind explicit expected oracle, profile, access grant, tool/runtime version and result to reviewed evidence. Access: Authorized requirements/process/docs/design/records. Use risk matrix where suitable; qualify licensing and offline availability.",
+      "Capability ID: QCAP-RM-001. Stage 2.",
+      "Required execution access: Authorized requirements/process/docs/design/records; local fixture; zero spend ceiling"
+    ],
+    "exclude": [
+      "main and the existing commercial-ready workstream",
+      "unapproved external targets, live production writes, unsafe load or security actions",
+      "paid services or external publishing"
+    ]
+  },
+  "inputs": [
+    {
+      "path": "design/qa-full-scope/MASTER-PLAN.md",
+      "purpose": "Full scope and sales-independence rule."
+    },
+    {
+      "path": "design/qa-full-scope/coverage-matrix.csv",
+      "purpose": "Pinned capability contract, source anchor, limits and oracles."
+    },
+    {
+      "path": "lib/universal-qa/requirements-catalog.mjs",
+      "purpose": "Existing source candidate to review before extending; do not assume complete coverage."
+    },
+    {
+      "path": "tests/universal-qa/requirements-catalog.test.mjs",
+      "purpose": "Candidate partial unit witness; run and extend only as the scoped contract requires."
+    }
+  ],
+  "outputs": [
+    ".backlog/evidence/QF-009.json"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 120,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Impact likelihood and mitigation trace to test",
+      "check": {
+        "kind": "file_exists",
+        "path": ".backlog/evidence/QF-009.json"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "The negative oracle and missing-prerequisite/scope-stop checks are executed and documented; evidence is source- and version-bound.",
+      "check": {
+        "kind": "file_exists",
+        "path": ".backlog/evidence/QF-009.json"
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798869486,
+      "actor": "codex-implementation",
+      "action": "add",
+      "detail": "Task created"
+    }
+  ],
+  "provenance": null
+}

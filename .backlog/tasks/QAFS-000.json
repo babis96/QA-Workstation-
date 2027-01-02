@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "id": "QAFS-000",
+  "project": "QA",
+  "parent_id": null,
+  "level": 0,
+  "title": "Full-scope QA engineering programme",
+  "outcome": "Complete the independent 169-capability web, backend, data and cloud QA programme while keeping existing commercial readiness independent.",
+  "status": "open",
+  "revision": 1,
+  "priority": 1,
+  "required": true,
+  "required_capability": 3,
+  "risk": "low",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Deliver each approved full-scope work item with implementation and its specified positive, negative, missing-prerequisite, cancellation and regression evidence.",
+    "Maintain the independent plan boundary. Do not create a dependency from current commercial release gates to full-scope completion.",
+    "Apply backlog protocol with exact revision, current lease and independent evidence review."
+  ],
+  "scope": {
+    "include": [
+      "design/qa-full-scope/master-backlog.csv and its 179 work items",
+      "Web, API, backend, SaaS, database, data pipeline and cloud applications within explicit authorization"
+    ],
+    "exclude": [
+      "Native Android/iOS/macOS/Windows desktop and gaming/embedded/IoT/safety-critical specialist platforms",
+      "Changes to the existing first-client or commercial release gates",
+      "Main branch, paid actions, publication and live customer changes without a separate approved scope"
+    ]
+  },
+  "inputs": [
+    {
+      "path": "design/qa-full-scope/MASTER-PLAN.md",
+      "purpose": "Scope, stages and explicit sales independence."
+    },
+    {
+      "path": "design/qa-full-scope/master-backlog.csv",
+      "purpose": "179 frozen work specifications."
+    },
+    {
+      "path": "design/qa-full-scope/coverage-matrix.csv",
+      "purpose": "Capability and baseline mapping."
+    }
+  ],
+  "outputs": [
+    ".backlog/evidence/QAFS-000.json"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 1440,
+    "attempts": 100,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Every child full-scope work item is completed and independently verified with no unmet technical acceptance criteria.",
+      "check": {
+        "kind": "children_done"
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798869444,
+      "actor": "codex-implementation",
+      "action": "add",
+      "detail": "Task created"
+    }
+  ],
+  "provenance": null
+}

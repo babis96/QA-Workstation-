@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "id": "QF-128",
+  "project": "QA",
+  "parent_id": "QAFS-000",
+  "level": 1,
+  "title": "DM: Finding schema severity priority confidence",
+  "outcome": "Inspect and extend current anchor only if gap remains; Finding schema severity priority confidence. Bind explicit expected oracle, profile, access grant, tool/runtime version and result to reviewed evidence. Access: Authorized requirements/process/docs/design/records. Use existing finding model where suitable; qualify licensing and offline availability.",
+  "status": "open",
+  "revision": 1,
+  "priority": 1,
+  "required": true,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [
+    "QAFS-007"
+  ],
+  "instructions": [
+    "Inspect and extend current anchor only if gap remains; Finding schema severity priority confidence. Bind explicit expected oracle, profile, access grant, tool/runtime version and result to reviewed evidence. Access: Authorized requirements/process/docs/design/records. Use existing finding model where suitable; qualify licensing and offline availability.",
+    "Positive acceptance: Severity and reproducibility independently recorded",
+    "Negative acceptance: Unverified evidence cannot masquerade as confirmed",
+    "Run and bind evidence for: QF-128:positive; QF-128:negative; QF-128:missing-prerequisite; QF-128:scope-stop; QF-128:legacy-regression",
+    "Inspect the pinned baseline and semantically map existing requirements before changing or duplicating implementation.",
+    "Do not change existing sales or first-client gates; never treat missing customer authorization as a software defect.",
+    "Commit no credentials, customer data, private artifacts or unredacted logs."
+  ],
+  "scope": {
+    "include": [
+      "Inspect and extend current anchor only if gap remains; Finding schema severity priority confidence. Bind explicit expected oracle, profile, access grant, tool/runtime version and result to reviewed evidence. Access: Authorized requirements/process/docs/design/records. Use existing finding model where suitable; qualify licensing and offline availability.",
+      "Capability ID: QCAP-DM-001. Stage 2.",
+      "Required execution access: Authorized requirements/process/docs/design/records; local fixture; zero spend ceiling"
+    ],
+    "exclude": [
+      "main and the existing commercial-ready workstream",
+      "unapproved external targets, live production writes, unsafe load or security actions",
+      "paid services or external publishing"
+    ]
+  },
+  "inputs": [
+    {
+      "path": "design/qa-full-scope/MASTER-PLAN.md",
+      "purpose": "Full scope and sales-independence rule."
+    },
+    {
+      "path": "design/qa-full-scope/coverage-matrix.csv",
+      "purpose": "Pinned capability contract, source anchor, limits and oracles."
+    },
+    {
+      "path": "lib/finding-assessment.mjs",
+      "purpose": "Existing source candidate to review before extending; do not assume complete coverage."
+    }
+  ],
+  "outputs": [
+    ".backlog/evidence/QF-128.json"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 120,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Severity and reproducibility independently recorded",
+      "check": {
+        "kind": "file_exists",
+        "path": ".backlog/evidence/QF-128.json"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "The negative oracle and missing-prerequisite/scope-stop checks are executed and documented; evidence is source- and version-bound.",
+      "check": {
+        "kind": "file_exists",
+        "path": ".backlog/evidence/QF-128.json"
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798869489,
+      "actor": "codex-implementation",
+      "action": "add",
+      "detail": "Task created"
+    }
+  ],
+  "provenance": null
+}

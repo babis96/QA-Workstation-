@@ -1,0 +1,857 @@
+{
+  "baseline_commit": "a302d638697ba758ee244830ec7fc5a00d497711",
+  "branch": "implementation/qa-full-scope-20270102",
+  "capability_count": 169,
+  "changed_path_count": 198,
+  "changed_path_samples": [
+    ".backlog/evidence/QAFS-001.json",
+    ".backlog/evidence/QAFS-001/backlog-lint.log",
+    ".backlog/evidence/QAFS-001/backlog-protocol-tests.log",
+    ".backlog/evidence/QAFS-001/reuse-audit.log",
+    ".backlog/evidence/QAFS-001/reuse-unit.log",
+    ".backlog/evidence/QAFS-001/scope-validation.log",
+    ".backlog/tasks/QAFS-000.json",
+    ".backlog/tasks/QAFS-001.json",
+    ".backlog/tasks/QAFS-002.json",
+    ".backlog/tasks/QAFS-003.json",
+    ".backlog/tasks/QAFS-004.json",
+    ".backlog/tasks/QAFS-005.json"
+  ],
+  "confirmed_implementation_owners": 0,
+  "confirmed_owner_duplicates": {},
+  "head": "39346d432a5a3bad63a9adde72ee1448a28dfc8a",
+  "interpretation": "Shortlists only; semantic review and historical proof inspection are still required before assigning ownership or claiming reuse.",
+  "missing_native_candidates": [],
+  "missing_uqa_candidates": [],
+  "native_candidate_id_count": 195,
+  "native_candidate_overlaps": {
+    "APQA-021": [
+      "QCAP-PQ-004",
+      "QCAP-SE-009"
+    ],
+    "APQA-023": [
+      "QCAP-PE-010",
+      "QCAP-PQ-005"
+    ],
+    "FIX-002-05": [
+      "QCAP-EV-002",
+      "QCAP-PQ-003"
+    ],
+    "FIX-002-06": [
+      "QCAP-TM-002",
+      "QCAP-TM-007"
+    ],
+    "FIX-003-01": [
+      "QCAP-DA-005",
+      "QCAP-IN-006"
+    ],
+    "FIX-008-02": [
+      "QCAP-FQ-006",
+      "QCAP-TM-007"
+    ],
+    "QA-0012": [
+      "QCAP-EV-004",
+      "QCAP-QP-004",
+      "QCAP-UX-006"
+    ],
+    "QA-0013": [
+      "QCAP-EV-004",
+      "QCAP-QP-004",
+      "QCAP-UX-006"
+    ],
+    "QA-0305": [
+      "QCAP-RE-007",
+      "QCAP-RM-005",
+      "QCAP-SA-005",
+      "QCAP-SA-008"
+    ],
+    "QA-0306": [
+      "QCAP-FQ-001",
+      "QCAP-SA-007"
+    ],
+    "QA-0309": [
+      "QCAP-DA-013",
+      "QCAP-UX-006"
+    ],
+    "QA-0316": [
+      "QCAP-RL-003",
+      "QCAP-SE-009"
+    ],
+    "QA-0329": [
+      "QCAP-FQ-002",
+      "QCAP-RM-007"
+    ],
+    "QA-0335": [
+      "QCAP-IN-004",
+      "QCAP-PE-008",
+      "QCAP-TM-005"
+    ],
+    "QA-0356": [
+      "QCAP-PQ-002",
+      "QCAP-RM-004"
+    ],
+    "QA-0357": [
+      "QCAP-FQ-001",
+      "QCAP-SA-007"
+    ],
+    "QA-0358": [
+      "QCAP-CM-001",
+      "QCAP-FQ-006"
+    ],
+    "QA-0369": [
+      "QCAP-PE-003",
+      "QCAP-QI-001"
+    ],
+    "QA-0370": [
+      "QCAP-DA-014",
+      "QCAP-RE-004"
+    ],
+    "QA-0371": [
+      "QCAP-FQ-001",
+      "QCAP-UX-002",
+      "QCAP-UX-009"
+    ],
+    "QA-0375": [
+      "QCAP-RM-002",
+      "QCAP-UX-003"
+    ],
+    "QA-0387": [
+      "QCAP-DM-007",
+      "QCAP-PE-003",
+      "QCAP-SE-001",
+      "QCAP-SE-006"
+    ],
+    "QA-0403": [
+      "QCAP-PQ-002",
+      "QCAP-QP-003",
+      "QCAP-RM-004"
+    ],
+    "QA-0502": [
+      "QCAP-RE-004",
+      "QCAP-RE-008"
+    ],
+    "QA-0505": [
+      "QCAP-CM-008",
+      "QCAP-EV-003",
+      "QCAP-SE-003"
+    ],
+    "QA-0516": [
+      "QCAP-FQ-014",
+      "QCAP-PQ-006"
+    ],
+    "QA-0517": [
+      "QCAP-DM-005",
+      "QCAP-QI-001",
+      "QCAP-QP-007",
+      "QCAP-TM-011"
+    ],
+    "QA-0519": [
+      "QCAP-QP-002",
+      "QCAP-QP-007",
+      "QCAP-RL-003",
+      "QCAP-RM-006"
+    ],
+    "QA-0521": [
+      "QCAP-PE-010",
+      "QCAP-PQ-005"
+    ],
+    "QA-98001": [
+      "QCAP-IN-001",
+      "QCAP-PE-001",
+      "QCAP-SE-007"
+    ],
+    "QA-98012": [
+      "QCAP-DA-009",
+      "QCAP-DA-014",
+      "QCAP-IN-005",
+      "QCAP-SE-011"
+    ],
+    "QA-99000": [
+      "QCAP-EV-007",
+      "QCAP-RL-003",
+      "QCAP-SE-009",
+      "QCAP-SE-010"
+    ],
+    "QA-99003": [
+      "QCAP-EV-007",
+      "QCAP-SE-010"
+    ],
+    "QA-99004": [
+      "QCAP-DM-003",
+      "QCAP-FQ-004",
+      "QCAP-QP-008",
+      "QCAP-SE-007",
+      "QCAP-SE-012"
+    ],
+    "QA-99011": [
+      "QCAP-DA-009",
+      "QCAP-DA-012",
+      "QCAP-DA-013",
+      "QCAP-DA-014",
+      "QCAP-IN-005",
+      "QCAP-PE-006",
+      "QCAP-SE-008",
+      "QCAP-SE-011"
+    ],
+    "QA-99014": [
+      "QCAP-CO-003",
+      "QCAP-SE-005",
+      "QCAP-TM-004"
+    ],
+    "QA-99015": [
+      "QCAP-DM-003",
+      "QCAP-FQ-004",
+      "QCAP-PE-001",
+      "QCAP-QP-008",
+      "QCAP-SE-007",
+      "QCAP-SE-012"
+    ],
+    "QBE-001": [
+      "QCAP-IN-001",
+      "QCAP-QP-004",
+      "QCAP-SA-008",
+      "QCAP-TM-004",
+      "QCAP-UX-006"
+    ],
+    "QBE-003": [
+      "QCAP-QP-004",
+      "QCAP-RM-004",
+      "QCAP-SA-005",
+      "QCAP-SA-010"
+    ],
+    "QBE-004": [
+      "QCAP-DA-012",
+      "QCAP-DA-015",
+      "QCAP-FQ-009",
+      "QCAP-PE-006",
+      "QCAP-SA-010",
+      "QCAP-SE-003",
+      "QCAP-SE-008",
+      "QCAP-TM-003"
+    ],
+    "QBE-005": [
+      "QCAP-DA-007",
+      "QCAP-IN-006",
+      "QCAP-PE-003",
+      "QCAP-SE-006"
+    ],
+    "QBE-006": [
+      "QCAP-EV-001",
+      "QCAP-FQ-011",
+      "QCAP-SE-011"
+    ],
+    "QBE-007": [
+      "QCAP-PE-006",
+      "QCAP-SE-001",
+      "QCAP-UX-003"
+    ],
+    "QBE-008": [
+      "QCAP-FQ-011",
+      "QCAP-PQ-001"
+    ],
+    "QBE-013": [
+      "QCAP-QI-005",
+      "QCAP-QP-002"
+    ],
+    "QBE-014": [
+      "QCAP-RM-002",
+      "QCAP-RM-003",
+      "QCAP-RM-007",
+      "QCAP-SA-006",
+      "QCAP-SA-009",
+      "QCAP-SE-010"
+    ],
+    "QBE-016": [
+      "QCAP-SA-011",
+      "QCAP-SE-001"
+    ],
+    "QBE-017": [
+      "QCAP-FQ-001",
+      "QCAP-QI-002"
+    ],
+    "QBE-018": [
+      "QCAP-SE-001",
+      "QCAP-UX-001",
+      "QCAP-UX-009"
+    ],
+    "QBE-020": [
+      "QCAP-DM-002",
+      "QCAP-SA-004",
+      "QCAP-SA-011"
+    ],
+    "QBE-022": [
+      "QCAP-IN-002",
+      "QCAP-IN-003",
+      "QCAP-QP-001",
+      "QCAP-SA-001"
+    ],
+    "QBE-025": [
+      "QCAP-CM-007",
+      "QCAP-DA-012",
+      "QCAP-DA-015",
+      "QCAP-IN-001",
+      "QCAP-PE-006",
+      "QCAP-RM-008",
+      "QCAP-SA-008",
+      "QCAP-SE-008",
+      "QCAP-TM-003"
+    ],
+    "QBE-026": [
+      "QCAP-RL-005",
+      "QCAP-TM-006"
+    ],
+    "QBE-027": [
+      "QCAP-PQ-001",
+      "QCAP-RM-001"
+    ],
+    "QBE-029": [
+      "QCAP-CM-006",
+      "QCAP-FQ-014",
+      "QCAP-IN-002",
+      "QCAP-IN-003",
+      "QCAP-QP-001",
+      "QCAP-SE-002"
+    ],
+    "QBE-030": [
+      "QCAP-DM-003",
+      "QCAP-EV-001",
+      "QCAP-FQ-004",
+      "QCAP-FQ-009",
+      "QCAP-QP-008",
+      "QCAP-RL-004",
+      "QCAP-SA-001",
+      "QCAP-SE-007",
+      "QCAP-SE-011",
+      "QCAP-SE-012"
+    ],
+    "QBE-033": [
+      "QCAP-CM-008",
+      "QCAP-EV-007"
+    ],
+    "QBE-035": [
+      "QCAP-CO-006",
+      "QCAP-TM-003",
+      "QCAP-TM-005"
+    ],
+    "QBE-036": [
+      "QCAP-CM-006",
+      "QCAP-EV-003",
+      "QCAP-IN-002",
+      "QCAP-IN-003",
+      "QCAP-QP-001",
+      "QCAP-TM-006",
+      "QCAP-TM-007"
+    ],
+    "QBE-037": [
+      "QCAP-CM-005",
+      "QCAP-FQ-008"
+    ],
+    "QBE-038": [
+      "QCAP-DA-007",
+      "QCAP-SA-011"
+    ],
+    "QBE-039": [
+      "QCAP-EV-003",
+      "QCAP-FQ-011"
+    ],
+    "QBE-044": [
+      "QCAP-FQ-002",
+      "QCAP-FQ-007",
+      "QCAP-RM-007"
+    ],
+    "QBE-045": [
+      "QCAP-DA-009",
+      "QCAP-SE-002"
+    ],
+    "QBE-046": [
+      "QCAP-FQ-007",
+      "QCAP-FQ-010",
+      "QCAP-TM-001"
+    ],
+    "QBE-048": [
+      "QCAP-DA-007",
+      "QCAP-FQ-005",
+      "QCAP-FQ-009",
+      "QCAP-FQ-015",
+      "QCAP-IN-006",
+      "QCAP-SE-003",
+      "QCAP-SE-006",
+      "QCAP-TM-009"
+    ],
+    "QBE-050": [
+      "QCAP-DA-002",
+      "QCAP-EV-001",
+      "QCAP-RM-001",
+      "QCAP-RM-005",
+      "QCAP-RM-006",
+      "QCAP-RM-008",
+      "QCAP-TM-014"
+    ],
+    "QBE-051": [
+      "QCAP-FQ-002",
+      "QCAP-SA-005",
+      "QCAP-UX-001"
+    ],
+    "QBE-052": [
+      "QCAP-CO-001",
+      "QCAP-CO-003",
+      "QCAP-DA-013",
+      "QCAP-EV-007",
+      "QCAP-IN-005",
+      "QCAP-PQ-001",
+      "QCAP-SE-005",
+      "QCAP-TM-004"
+    ],
+    "QBE-053": [
+      "QCAP-CM-005",
+      "QCAP-FQ-008",
+      "QCAP-SE-010"
+    ],
+    "QBE-061": [
+      "QCAP-FQ-012",
+      "QCAP-FQ-014",
+      "QCAP-PQ-001",
+      "QCAP-SE-002"
+    ],
+    "QBE-062": [
+      "QCAP-CM-001",
+      "QCAP-QP-005",
+      "QCAP-RM-005",
+      "QCAP-SA-004"
+    ],
+    "QBE-063": [
+      "QCAP-DM-002",
+      "QCAP-PQ-004"
+    ],
+    "QBE-064": [
+      "QCAP-CM-005",
+      "QCAP-FQ-008",
+      "QCAP-RM-002"
+    ],
+    "QBE-065": [
+      "QCAP-CM-007",
+      "QCAP-DA-015"
+    ],
+    "QBE-066": [
+      "QCAP-IN-006",
+      "QCAP-PE-003",
+      "QCAP-PQ-007",
+      "QCAP-TM-011"
+    ],
+    "QBE-067": [
+      "QCAP-QI-003",
+      "QCAP-QI-007",
+      "QCAP-RM-001",
+      "QCAP-RM-006",
+      "QCAP-TM-014"
+    ],
+    "QBE-068": [
+      "QCAP-CM-005",
+      "QCAP-FQ-008"
+    ],
+    "QBE-069": [
+      "QCAP-CM-007",
+      "QCAP-DA-013",
+      "QCAP-FQ-005",
+      "QCAP-FQ-009",
+      "QCAP-RM-008",
+      "QCAP-SE-003",
+      "QCAP-SE-008"
+    ],
+    "QBE-070": [
+      "QCAP-DA-014",
+      "QCAP-FQ-004",
+      "QCAP-IN-008",
+      "QCAP-PQ-007",
+      "QCAP-RE-004",
+      "QCAP-RE-008"
+    ],
+    "QBE-072": [
+      "QCAP-IN-008",
+      "QCAP-RL-002",
+      "QCAP-RL-004",
+      "QCAP-RL-006"
+    ],
+    "RIE-001": [
+      "QCAP-QP-005",
+      "QCAP-RL-001",
+      "QCAP-SA-001",
+      "QCAP-UX-005"
+    ],
+    "RIE-002": [
+      "QCAP-SA-010",
+      "QCAP-TM-014"
+    ],
+    "RIE-004": [
+      "QCAP-TM-001",
+      "QCAP-TM-002"
+    ],
+    "RIE-012": [
+      "QCAP-FQ-002",
+      "QCAP-FQ-005",
+      "QCAP-PQ-007",
+      "QCAP-RL-002",
+      "QCAP-RM-005",
+      "QCAP-RM-007"
+    ],
+    "RIE-016": [
+      "QCAP-CO-001",
+      "QCAP-CO-003",
+      "QCAP-CO-007",
+      "QCAP-EV-005",
+      "QCAP-SE-005",
+      "QCAP-TM-004"
+    ],
+    "RIE-017": [
+      "QCAP-PE-001",
+      "QCAP-PE-010"
+    ],
+    "RIE-018": [
+      "QCAP-CM-006",
+      "QCAP-UX-001",
+      "QCAP-UX-009"
+    ],
+    "RIE-020": [
+      "QCAP-DM-006",
+      "QCAP-QP-008"
+    ],
+    "RIE-024": [
+      "QCAP-TM-003",
+      "QCAP-TM-005"
+    ],
+    "RIE-027": [
+      "QCAP-EV-005",
+      "QCAP-UX-005"
+    ],
+    "RIE-029": [
+      "QCAP-CM-004",
+      "QCAP-SA-006",
+      "QCAP-SE-005",
+      "QCAP-SE-006",
+      "QCAP-SE-009"
+    ],
+    "RIE-032": [
+      "QCAP-EV-003",
+      "QCAP-FQ-011"
+    ],
+    "RIE-036": [
+      "QCAP-EV-005",
+      "QCAP-PQ-006"
+    ],
+    "RIE-038": [
+      "QCAP-DA-007",
+      "QCAP-EV-006"
+    ],
+    "RIE-039": [
+      "QCAP-CM-007",
+      "QCAP-DA-015",
+      "QCAP-EV-006"
+    ],
+    "RIE-041": [
+      "QCAP-FQ-015",
+      "QCAP-SE-004"
+    ],
+    "RIE-043": [
+      "QCAP-IN-008",
+      "QCAP-PQ-006",
+      "QCAP-RL-001",
+      "QCAP-RL-002",
+      "QCAP-RL-004",
+      "QCAP-RL-006"
+    ],
+    "UEA-001": [
+      "QCAP-IN-001",
+      "QCAP-QP-005",
+      "QCAP-RL-001",
+      "QCAP-RM-008",
+      "QCAP-SA-008",
+      "QCAP-UX-005"
+    ],
+    "UEA-002": [
+      "QCAP-CM-006",
+      "QCAP-IN-002",
+      "QCAP-IN-003",
+      "QCAP-IN-004",
+      "QCAP-QP-001",
+      "QCAP-SA-010",
+      "QCAP-TM-014"
+    ],
+    "UEA-003": [
+      "QCAP-CO-007",
+      "QCAP-IN-004",
+      "QCAP-PE-008",
+      "QCAP-TM-005"
+    ],
+    "UEA-013": [
+      "QCAP-DM-001",
+      "QCAP-QI-006"
+    ],
+    "UEA-022": [
+      "QCAP-DA-002",
+      "QCAP-EV-005"
+    ],
+    "UEA-024": [
+      "QCAP-CO-007",
+      "QCAP-DM-005",
+      "QCAP-QP-007",
+      "QCAP-TM-011"
+    ],
+    "UEA-028": [
+      "QCAP-FQ-015",
+      "QCAP-SE-004"
+    ],
+    "UEA-034": [
+      "QCAP-CO-007",
+      "QCAP-DM-005",
+      "QCAP-QP-007",
+      "QCAP-TM-011"
+    ],
+    "UEA-036": [
+      "QCAP-QI-005",
+      "QCAP-RE-002",
+      "QCAP-SE-004"
+    ],
+    "UEA-039": [
+      "QCAP-IN-008",
+      "QCAP-PQ-006",
+      "QCAP-RL-001",
+      "QCAP-RL-002",
+      "QCAP-RL-004",
+      "QCAP-RL-006"
+    ]
+  },
+  "native_id_count": 475,
+  "origin_main_sha": "9dc9f106490da7b9ad35a6261adcc9af5a7f3278",
+  "protected_file_baseline_sha256": {
+    ".backlog/tasks/QA-0000.json": "0704f684fa2cc2c8026a2b6ac9532804f8f796f40941cb2d2b29f6d01e80cf60",
+    ".backlog/tasks/QA-0014.json": "0c26ab98d8d886ee3d1cb7c7e43a535bd313abf776cd6c27b936b23b806068f0",
+    ".backlog/tasks/QA-0507.json": "f175de6589ac62ef71bdc31865af65720cd1c839cc2380a3bd4d83c384f72e95",
+    ".backlog/tasks/QA-0519.json": "b678116e48a3159b67441320b2fac8d1da833a4f8aeac802f301512e7ed6ddad",
+    ".backlog/tasks/QA-0521.json": "decb8e90a43332d8b39efb390ca3a5e6e7811b78de6348363ed9e9696bcf9845",
+    ".backlog/tasks/QA-0522.json": "510045b46cb707d12b9e604c0587e8c200f50a11e3be05564c0659a786262d46",
+    "design/FIRST_CLIENT_COMPLETION_MASTER_PLAN.md": "8642b2f48f0eb204021ccb350bb0e25f3bab4efe9d058de4a767f121744aca15",
+    "design/FIRST_CLIENT_COMPLETION_PLAN_VALIDATION.md": "ba5d86fd2791bb4024d82e7ec0a654f3672a40c8d23c647ec8dbc59d458f3b2a",
+    "design/QA_COMMERCIAL_READINESS_TB021_028.md": "7774bae4f5aee249c10a9bcaf444da08392b8a16e2ad1e90e9b4bf6ea79070a5"
+  },
+  "protected_file_differences": [],
+  "protected_file_worktree_sha256": {
+    ".backlog/tasks/QA-0000.json": "0704f684fa2cc2c8026a2b6ac9532804f8f796f40941cb2d2b29f6d01e80cf60",
+    ".backlog/tasks/QA-0014.json": "0c26ab98d8d886ee3d1cb7c7e43a535bd313abf776cd6c27b936b23b806068f0",
+    ".backlog/tasks/QA-0507.json": "f175de6589ac62ef71bdc31865af65720cd1c839cc2380a3bd4d83c384f72e95",
+    ".backlog/tasks/QA-0519.json": "b678116e48a3159b67441320b2fac8d1da833a4f8aeac802f301512e7ed6ddad",
+    ".backlog/tasks/QA-0521.json": "decb8e90a43332d8b39efb390ca3a5e6e7811b78de6348363ed9e9696bcf9845",
+    ".backlog/tasks/QA-0522.json": "510045b46cb707d12b9e604c0587e8c200f50a11e3be05564c0659a786262d46",
+    "design/FIRST_CLIENT_COMPLETION_MASTER_PLAN.md": "8642b2f48f0eb204021ccb350bb0e25f3bab4efe9d058de4a767f121744aca15",
+    "design/FIRST_CLIENT_COMPLETION_PLAN_VALIDATION.md": "ba5d86fd2791bb4024d82e7ec0a654f3672a40c8d23c647ec8dbc59d458f3b2a",
+    "design/QA_COMMERCIAL_READINESS_TB021_028.md": "7774bae4f5aee249c10a9bcaf444da08392b8a16e2ad1e90e9b4bf6ea79070a5"
+  },
+  "schema_version": "1.0",
+  "scope": "QA full-scope web/API/SaaS and backend capability inventory; candidate links are not ownership",
+  "scope_violations": [],
+  "source_hash_mismatches": [],
+  "starting_head": "39346d432a5a3bad63a9adde72ee1448a28dfc8a",
+  "status": "PASS_WITH_SEMANTIC_REVIEW_PENDING",
+  "uqa_candidate_id_count": 51,
+  "uqa_candidate_overlaps": {
+    "UQA-105": [
+      "QCAP-DA-001",
+      "QCAP-DA-003",
+      "QCAP-DA-009",
+      "QCAP-DA-011",
+      "QCAP-DM-001",
+      "QCAP-TM-001",
+      "QCAP-TM-002"
+    ],
+    "UQA-106": [
+      "QCAP-DA-004",
+      "QCAP-EV-003"
+    ],
+    "UQA-107": [
+      "QCAP-DA-012",
+      "QCAP-DA-015",
+      "QCAP-PE-006",
+      "QCAP-SE-008",
+      "QCAP-TM-003"
+    ],
+    "UQA-108": [
+      "QCAP-FQ-009",
+      "QCAP-SA-011",
+      "QCAP-SE-007",
+      "QCAP-SE-012",
+      "QCAP-TM-004"
+    ],
+    "UQA-1104": [
+      "QCAP-IN-008",
+      "QCAP-PQ-006",
+      "QCAP-RL-001",
+      "QCAP-RL-002",
+      "QCAP-RL-004",
+      "QCAP-RL-006"
+    ],
+    "UQA-202": [
+      "QCAP-FQ-001",
+      "QCAP-UX-002"
+    ],
+    "UQA-203": [
+      "QCAP-EV-001",
+      "QCAP-FQ-001",
+      "QCAP-SA-007"
+    ],
+    "UQA-205": [
+      "QCAP-SA-010",
+      "QCAP-TM-014"
+    ],
+    "UQA-207": [
+      "QCAP-DM-003",
+      "QCAP-FQ-004",
+      "QCAP-FQ-009",
+      "QCAP-QP-008",
+      "QCAP-SE-007",
+      "QCAP-SE-012"
+    ],
+    "UQA-301": [
+      "QCAP-DM-003",
+      "QCAP-FQ-004",
+      "QCAP-FQ-009",
+      "QCAP-QP-008",
+      "QCAP-SE-007",
+      "QCAP-SE-012"
+    ],
+    "UQA-302": [
+      "QCAP-FQ-002",
+      "QCAP-SA-005",
+      "QCAP-SE-002",
+      "QCAP-TM-008",
+      "QCAP-UX-001"
+    ],
+    "UQA-303": [
+      "QCAP-CO-003",
+      "QCAP-EV-005",
+      "QCAP-TM-004"
+    ],
+    "UQA-305": [
+      "QCAP-DA-012",
+      "QCAP-DA-015",
+      "QCAP-PE-006",
+      "QCAP-SE-008",
+      "QCAP-TM-003"
+    ],
+    "UQA-306": [
+      "QCAP-SA-010",
+      "QCAP-TM-014"
+    ],
+    "UQA-311": [
+      "QCAP-DM-003",
+      "QCAP-FQ-004",
+      "QCAP-FQ-009",
+      "QCAP-QP-008",
+      "QCAP-SE-007",
+      "QCAP-SE-012"
+    ],
+    "UQA-401": [
+      "QCAP-SA-010",
+      "QCAP-TM-014"
+    ],
+    "UQA-402": [
+      "QCAP-TM-001",
+      "QCAP-TM-002"
+    ],
+    "UQA-403": [
+      "QCAP-SA-004",
+      "QCAP-SA-009"
+    ],
+    "UQA-501": [
+      "QCAP-DA-002",
+      "QCAP-FQ-011"
+    ],
+    "UQA-502": [
+      "QCAP-DA-001",
+      "QCAP-DA-004"
+    ],
+    "UQA-507": [
+      "QCAP-DA-009",
+      "QCAP-DA-011",
+      "QCAP-DA-014",
+      "QCAP-IN-005",
+      "QCAP-RL-004",
+      "QCAP-SE-011"
+    ],
+    "UQA-601": [
+      "QCAP-CO-002",
+      "QCAP-CO-003",
+      "QCAP-EV-005",
+      "QCAP-TM-004"
+    ],
+    "UQA-602": [
+      "QCAP-EV-005",
+      "QCAP-UX-005"
+    ],
+    "UQA-603": [
+      "QCAP-EV-005",
+      "QCAP-PQ-006",
+      "QCAP-QP-004",
+      "QCAP-UX-006"
+    ],
+    "UQA-604": [
+      "QCAP-CM-006",
+      "QCAP-UX-001",
+      "QCAP-UX-009"
+    ],
+    "UQA-605": [
+      "QCAP-CM-006",
+      "QCAP-UX-001",
+      "QCAP-UX-009"
+    ],
+    "UQA-606": [
+      "QCAP-PE-001",
+      "QCAP-PE-010"
+    ],
+    "UQA-607": [
+      "QCAP-IN-006",
+      "QCAP-PE-003"
+    ],
+    "UQA-609": [
+      "QCAP-FQ-002",
+      "QCAP-FQ-011",
+      "QCAP-RM-003"
+    ],
+    "UQA-611": [
+      "QCAP-FQ-004",
+      "QCAP-IN-008",
+      "QCAP-PQ-007",
+      "QCAP-RE-004",
+      "QCAP-RE-008"
+    ],
+    "UQA-702": [
+      "QCAP-SA-011",
+      "QCAP-TM-004"
+    ],
+    "UQA-703": [
+      "QCAP-DM-003",
+      "QCAP-DM-007"
+    ],
+    "UQA-711": [
+      "QCAP-QP-004",
+      "QCAP-UX-006"
+    ],
+    "UQA-801": [
+      "QCAP-IN-001",
+      "QCAP-RM-008",
+      "QCAP-SA-008"
+    ],
+    "UQA-903": [
+      "QCAP-CM-006",
+      "QCAP-IN-002",
+      "QCAP-IN-003",
+      "QCAP-IN-004",
+      "QCAP-QP-001"
+    ],
+    "UQA-904": [
+      "QCAP-CM-003",
+      "QCAP-UX-007",
+      "QCAP-UX-009"
+    ]
+  },
+  "uqa_id_count": 93,
+  "verified_semantic_mappings": 0
+}

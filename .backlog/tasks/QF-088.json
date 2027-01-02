@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0",
+  "id": "QF-088",
+  "project": "QA",
+  "parent_id": "QAFS-000",
+  "level": 1,
+  "title": "UX: Usability tasks effectiveness satisfaction",
+  "outcome": "Implement and qualify a pluggable adapter; Usability tasks effectiveness satisfaction. Bind explicit expected oracle, profile, access grant, tool/runtime version and result to reviewed evidence. Access: Authorized dedicated test account; exact roles. Use structured usability study where suitable; qualify licensing and offline availability.",
+  "status": "open",
+  "revision": 1,
+  "priority": 1,
+  "required": true,
+  "required_capability": 1,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [
+    "QAFS-005",
+    "QF-087"
+  ],
+  "instructions": [
+    "Implement and qualify a pluggable adapter; Usability tasks effectiveness satisfaction. Bind explicit expected oracle, profile, access grant, tool/runtime version and result to reviewed evidence. Access: Authorized dedicated test account; exact roles. Use structured usability study where suitable; qualify licensing and offline availability.",
+    "Positive acceptance: Task time completion and user feedback captured",
+    "Negative acceptance: Synthetic test not treated as actual user validation",
+    "Run and bind evidence for: QF-088:positive; QF-088:negative; QF-088:missing-prerequisite; QF-088:scope-stop; QF-088:legacy-regression",
+    "Inspect the pinned baseline and semantically map existing requirements before changing or duplicating implementation.",
+    "Do not change existing sales or first-client gates; never treat missing customer authorization as a software defect.",
+    "Commit no credentials, customer data, private artifacts or unredacted logs."
+  ],
+  "scope": {
+    "include": [
+      "Implement and qualify a pluggable adapter; Usability tasks effectiveness satisfaction. Bind explicit expected oracle, profile, access grant, tool/runtime version and result to reviewed evidence. Access: Authorized dedicated test account; exact roles. Use structured usability study where suitable; qualify licensing and offline availability.",
+      "Capability ID: QCAP-UX-008. Stage 1.",
+      "Required execution access: Authorized dedicated test account; exact roles; local fixture; zero spend ceiling"
+    ],
+    "exclude": [
+      "main and the existing commercial-ready workstream",
+      "unapproved external targets, live production writes, unsafe load or security actions",
+      "paid services or external publishing"
+    ]
+  },
+  "inputs": [
+    {
+      "path": "design/qa-full-scope/MASTER-PLAN.md",
+      "purpose": "Full scope and sales-independence rule."
+    },
+    {
+      "path": "design/qa-full-scope/coverage-matrix.csv",
+      "purpose": "Pinned capability contract, source anchor, limits and oracles."
+    }
+  ],
+  "outputs": [
+    ".backlog/evidence/QF-088.json"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 120,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Task time completion and user feedback captured",
+      "check": {
+        "kind": "file_exists",
+        "path": ".backlog/evidence/QF-088.json"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "The negative oracle and missing-prerequisite/scope-stop checks are executed and documented; evidence is source- and version-bound.",
+      "check": {
+        "kind": "file_exists",
+        "path": ".backlog/evidence/QF-088.json"
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798869483,
+      "actor": "codex-implementation",
+      "action": "add",
+      "detail": "Task created"
+    }
+  ],
+  "provenance": null
+}

@@ -1,5 +1,5 @@
 # QA Workstation — Full-scope Quality Engineering & Management
-**Design baseline:** 2027-01-02. Scope v2027-01-02.1. Planning only; no operational task or existing release gate modified.
+**Design baseline:** 2027-01-02. Scope v2027-01-02.1. Implemented on `implementation/qa-full-scope-20270102`; 179 full-scope work items are registered under the separate `QAFS-000` root. Existing sales and first-client task records remain unchanged.
 
 ## Decision
 Develop the local managed QA workbench into a lifecycle quality platform with independently shippable service packages. Traditional deterministic QA is the core; native mobile/desktop applications, game engines, embedded/IoT, aerospace/automotive/safety-critical certification and AI-specific evaluation are outside this expansion. Web compatibility across operating systems and mobile browsers is included. ERP/CRM only when delivered through supported web/API/database surfaces. Cloud/third-party integration testing is included within authorized access. Specialist regulatory certification is not a product feature; evidence preparation is.
@@ -19,13 +19,13 @@ Develop the local managed QA workbench into a lifecycle quality platform with in
 | 4 | Runtime reliability and infrastructure | Local failure/recovery, CI and telemetry adapters, measured SLO/RTO/RPO, rollback | Reliability, integration, deployment checks, opt-in continuous monitoring |
 | 5 | Quality management | Process/evaluation controls, quality metrics and improvement workflow; all catalog rows qualified or explicit scope revision | Lifecycle quality management and evidence readiness, not accreditation |
 
-These stages prioritize commercial utility but are not serial release locks. Individual capabilities can progress as soon as their own prerequisites are met. Release review SYS-010 depends on all new capabilities; no other existing or new commercial offer depends on SYS-010.
+These stages prioritize commercial utility but are not serial release locks. Individual capabilities can progress as soon as their own prerequisites are met. The native backlog caps direct prerequisites at 100, so SYS-010 depends on the SYS foundation chain while `QAFS-000` is the aggregate completion gate over all 179 required children. No existing or new commercial offer depends on SYS-010.
 
 ## Engineering execution
 1. Freeze the exact repo/branch baseline. Use current UQA/QBE drivers and legacy evidence before writing new code. Search existing native backlog by semantic acceptance, not title alone. Link each new capability to existing native task if equivalent; extend through a scoped child only if substantive gap remains. Do not duplicate work.
 2. Adopt the capability and grant contract, then adapter contract and evidence isolation. Qualify new adapters against owned synthetic clean/seeded-fault/negative/blocked fixtures.
 3. Add application profiles with explicit operations, supported language/stack/versions and safe defaults. Unsupported systems are reported, not silently passed.
-4. Implement work by ready dependency order. For each task: read input, add/link native task after approved design activation, claim lease/revision, implement, run positive/negative/blocked/stop/legacy checks, submit evidence, independently verify as required. Original native task criteria and trust policy remain unchanged.
+4. Implement work by ready dependency order. Full-scope tasks are registered under the independent `QAFS-000` root. For each task: read input, claim lease/revision, implement, run positive/negative/blocked/stop/legacy checks, submit evidence, independently verify as required. Original commercial task criteria and trust policy remain unchanged.
 5. Produce current coverage metrics from source-bound evidence, not from number of tests or planned rows. Run scoped plus legacy regression. Compare exact build, report and evidence manifests. Roll back via isolated branch and versioned projection, never history rewrite.
 6. Add service package only when scoped qualification and proof are recorded. Keep deployment/authorization/client-specific claims and external assessments separate. Do not publish, message customers or bill in this design phase.
 
@@ -40,7 +40,8 @@ Metrics: structural source candidates / 169; partial tested witness / 169; full 
 - ARCHITECTURE.md, VERIFICATION.md, RESOURCE-COST.md.
 - master-backlog.csv, dependency-graph.csv, generate.py, validate.py.
 - COMMERCIAL-ROADMAP.md, service-capability-matrix.csv, tool-inventory.csv, standards-traceability.csv, standards.psv.
-- All are planning artifacts; no existing operational .backlog state changed. The 179 records are design proposals, not native claimed tasks or certification.
+- `reuse_audit.py`, `reuse-ledger.csv`, `existing-id-crosswalk.csv`, `baseline.json` and `reuse-audit.json` implement SYS-001's source-bound inventory. The current audit validates 169 capability rows, 475 existing native IDs, 93 UQA design IDs, pinned source hashes and protected commercial files. Candidate links remain unreviewed shortlists; no semantic reuse or owner has been confirmed.
+- The 179 work items are native records under `QAFS-000`, separate from existing commercial gates. Registration and SYS-001 implementation do not certify any capability or claim full-scope completion.
 
 ## Standards
 Use public official summaries and open frameworks, pinned source links in standards-traceability.csv. ISO/IEEE paid full-text clause audits not performed; no standards conformance assertion. Before each applicable compliance project independently verify the edition, legal/contract applicability, license and exact control text. ISO 25010:2023 supersedes 2011 model, with 25019:2023 quality-in-use separate; retain the historical taxonomy as a crosswalk, do not mislabel 2016 measures as automatically updated. Quality management and software lifecycle span requirements through retirement, not only running tests.

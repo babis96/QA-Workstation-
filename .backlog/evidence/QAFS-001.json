@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0",
+  "task_id": "QAFS-001",
+  "task_revision": 2,
+  "work_state": "IN_PROGRESS",
+  "source_baseline_commit": "a302d638697ba758ee244830ec7fc5a00d497711",
+  "artifacts": [
+    {
+      "path": "design/qa-full-scope/reuse_audit.py",
+      "sha256": "59abe7ec25de246f0ed428e80b0923e3aa361ecaee0c32fbc4b9735805f8618f"
+    },
+    {
+      "path": "design/qa-full-scope/reuse-ledger.csv",
+      "sha256": "d1f10814459ae867144255ca9b88299c460e608ae5dbb1f55b40411d1f168390"
+    },
+    {
+      "path": "design/qa-full-scope/existing-id-crosswalk.csv",
+      "sha256": "7945ba0aae46a6665496d865f3f99dc45c3648c83ae2663a114b5e274e43819e"
+    },
+    {
+      "path": "design/qa-full-scope/baseline.json",
+      "sha256": "2a739455061c7243ba836d4a4962972adcb61cfe02b555888a4330571997ef47"
+    },
+    {
+      "path": "design/qa-full-scope/reuse-audit.json",
+      "sha256": "1e06943aabc37ab363c06ae0a2ff04085a1d3a108ba8e33ca1f523edd465e179"
+    },
+    {
+      "path": "tests/qa-full-scope/test_reuse_audit.py",
+      "sha256": "cd9221627a16077cc92cba3cf274777e3670449a32953023db9738f4f5fa656b"
+    },
+    {
+      "path": "design/qa-full-scope/MASTER-PLAN.md",
+      "sha256": "faad4bb58ae5fcf32f6359541a8d47285c86e7f7c734dc578bb9ecbe952c6111"
+    }
+  ],
+  "observations": {
+    "capabilities_in_ledger": 169,
+    "existing_native_ids_crosswalked": 475,
+    "existing_uqa_design_ids_crosswalked": 93,
+    "pinned_source_hash_mismatches": 0,
+    "protected_commercial_file_differences": 0,
+    "out_of_scope_changes": 0,
+    "confirmed_duplicate_owners": 0,
+    "verified_semantic_mappings": 0,
+    "candidate_links_are_ownership": false
+  },
+  "checks": [
+    {
+      "name": "positive_source_bound_inventory",
+      "command": "python3 design/qa-full-scope/reuse_audit.py",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/QAFS-001/reuse-audit.log",
+      "log_sha256": "af1b2bc80c733d917cd2e26280f90250c202ba4b70980d5aa6012d2d5e9eff84",
+      "result": "169 capabilities and 568 existing IDs inventoried; 0 source-hash mismatches"
+    },
+    {
+      "name": "negative_duplicate_owner_and_stale_hash",
+      "command": "python3 -m unittest discover -s tests/qa-full-scope -v",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/QAFS-001/reuse-unit.log",
+      "log_sha256": "5c2e97a20a65c11cd0dc32a1946f125e07cac0b6851fb7de3394f5bd52292ba0",
+      "result": "duplicate confirmed owner and stale source hash rejected"
+    },
+    {
+      "name": "missing_prerequisite_and_scope_stop",
+      "command": "python3 -m unittest discover -s tests/qa-full-scope -v",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/QAFS-001/reuse-unit.log",
+      "log_sha256": "5c2e97a20a65c11cd0dc32a1946f125e07cac0b6851fb7de3394f5bd52292ba0",
+      "result": "missing source reported; out-of-scope paths rejected"
+    },
+    {
+      "name": "legacy_commercial_regression",
+      "command": "python3 -m unittest discover -s tests/qa-full-scope -v",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/QAFS-001/reuse-unit.log",
+      "log_sha256": "5c2e97a20a65c11cd0dc32a1946f125e07cac0b6851fb7de3394f5bd52292ba0",
+      "result": "protected commercial files match pinned hashes"
+    },
+    {
+      "name": "native_backlog_structure",
+      "command": "python3 .backlog/backlog.py lint",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/QAFS-001/backlog-lint.log",
+      "log_sha256": "3c40c16859ded320e4ce348dcc32f2b222827500e7c3bb7a0f21cc9a5848b9dd",
+      "result": "655 native records validate"
+    },
+    {
+      "name": "full_scope_design_invariants",
+      "command": "python3 design/qa-full-scope/validate.py",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/QAFS-001/scope-validation.log",
+      "log_sha256": "3b4f01c2039c8c3c788214a61389e22373e1245db0f852863b11ebcdb902b124",
+      "result": "169 capabilities and 179 tasks validate"
+    },
+    {
+      "name": "legacy_backlog_protocol_regression",
+      "command": "python3 -m unittest tests.python.test_backlog_protocol -v",
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": ".backlog/evidence/QAFS-001/backlog-protocol-tests.log",
+      "log_sha256": "273a0bafa0ccb04cb06738a22892c3852d5c749a087e72fae9db96d2f8f555ca",
+      "result": "11 protocol tests pass"
+    }
+  ],
+  "unmet_acceptance": [
+    "Candidate ID mapping is a lexical shortlist and remains semantically unreviewed; no existing capability owner or no-equivalent conclusion has been confirmed."
+  ],
+  "verification": "Independent verification pending; do not mark done."
+}

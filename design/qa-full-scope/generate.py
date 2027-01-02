@@ -5,11 +5,12 @@ D=pathlib.Path(__file__).resolve().parent
 R=D.parent.parent
 BASE='a302d638697ba758ee244830ec7fc5a00d497711'
 def git(*a): return subprocess.check_output(['git','-C',str(R),*a],text=True).strip()
+def gitraw(*a): return subprocess.check_output(['git','-C',str(R),*a])
 def rows(p): return [s.split('|') for s in p.read_text().splitlines() if s and not s.startswith('#')]
 def write(name,items):
     with (D/name).open('w',newline='') as f:
         w=csv.DictWriter(f,fieldnames=list(items[0])); w.writeheader();w.writerows(items)
-def sha(s): return hashlib.sha256(s.encode()).hexdigest()
+def sha(s): return hashlib.sha256(s if isinstance(s,bytes) else s.encode()).hexdigest()
 names=dict(QP='Quality Planning',RM='Risk Management',SA='Static Analysis',TM='Test Management',FQ='Functional QA',PE='Performance QA',SE='Security QA',UX='Accessibility & UX',CO='Compatibility QA',DA='Data & API QA',RE='Reliability QA',IN='Infrastructure QA',DM='Defect Management',CM='Compliance',RL='Release Assurance',PQ='Production Quality',EV='Evidence & Reporting',QI='Quality Improvement')
 standards=dict(QP='ISO9000 SQA SQUARE',RM='SQA TEST OWASP',SA='SWEBOK SSDF SQA',TM='TEST ISTQB ACTS SQA',FQ='SQUARE TEST ISTQB',PE='SQUARE SRE ISTQB',SE='SEC OWASP SSDF',UX='UX SQUARE TEST',CO='SQUARE TEST ISTQB',DA='SQUARE TEST OWASP',RE='SQUARE SRE SQA',IN='SQA SSDF SRE',DM='TEST ISO9000 SWEBOK',CM='ISO9000 SQUARE SEC PCI UX SQA',RL='SQA TEST SRE',PQ='SRE SQUARE',EV='TEST SQA SQUARE',QI='ISO9000 CMMI SQUARE')
 access=dict(PUB='Public URL; bounded non-invasive readings only',DOC='Authorized requirements/process/docs/design/records',AUTH='Authorized dedicated test account; exact roles',STG='Owned lab or approved staging with explicit actions and cleanup',API='Approved endpoint/method/auth grant',SRC='Read-only source snapshot; isolated build/test if approved',DB='Read-only export/test database; writes only in disposable lab',INF='Approved read-only infrastructure snapshot or isolated lab',CI='Approved CI metadata and isolated test job',OPS='Approved production observability read/probe; no fault/load by default')
@@ -34,16 +35,17 @@ foundation=[
 ('SYS-010','5','Full-scope release review','Run capability inventory, proof validation, independent review, exclusion registry and legacy regression','All in-scope capabilities assessed with required technical evidence; unresolved external access separately recorded','Any unmet technical oracle or unreviewed exception prevents full-scope claim','DOC')]
 def t(id,phase,domain,title,objective,positive,negative,ac,dep,tool,anchor,baseline,cap):
     return dict(id=id,revision=1,state='PLANNED',phase=phase,priority='P1' if int(phase)<=2 else 'P2',domain=domain,capability_id=cap,owner='unassigned',purpose=title,technical_spec=objective,depends_on=' '.join(dep),acceptance=positive,negative_test=negative,tests=f'{id}:positive; {id}:negative; {id}:missing-prerequisite; {id}:scope-stop; {id}:legacy-regression',evidence=f'{id}/manifest.json + normalized result + command log + fixture/version digest + review receipt',verification='Independent replay against exact SHA; no synthetic-to-live promotion',complexity='M' if ac in ['DOC','PUB','AUTH'] else 'L',resources=access[ac]+'; local fixture; zero spend ceiling',budget_eur=0,standards=standards.get(domain,'SQA TEST'),tool_candidate=tool,reuse_anchor=anchor,baseline=baseline,commercial_value=stage_names[int(phase)],activation='Review existing native/UQA acceptance; reuse or link existing owner before native registration. No effect on first-client gates.')
-for i,(id,ph,title,obj,pos,neg,ac) in enumerate(foundation):
-    dep=[foundation[i-1][0]] if i else []
-    if id=='SYS-010': dep=['SYS-009'] # actual capability edges added below
+for i,(source_id,ph,title,obj,pos,neg,ac) in enumerate(foundation):
+    id='QAFS-'+source_id[-3:]
+    dep=['QAFS-'+foundation[i-1][0][-3:]] if i else []
+    if source_id=='SYS-010': dep=['QAFS-009'] # release review follows the distinct service/telemetry foundation
     tasks.append(t(id,ph,'SYS',title,obj,pos,neg,ac,dep,'existing UQA/QBE','', 'NEW_DESIGN',''))
 for line in rows(D/'capabilities.psv'):
     d,title,ac,tool,anchor,pos,neg=map(str.strip,line); cats[d]+=1; cid=f'QCAP-{d}-{cats[d]:03}'
     assert cid not in ids; ids.add(cid); anchor='' if anchor=='-' else anchor
     stat='NO_ANCHOR_IDENTIFIED'; digest=''; symbols=''; test=''; found=''
     if anchor:
-        s=git('show',f'{BASE}:{anchor}'); digest=sha(s)
+        raw=gitraw('show',f'{BASE}:{anchor}'); digest=sha(raw); s=raw.decode('utf-8')
         stat='DESIGN_ANCHOR' if anchor.startswith('design/') else 'SOURCE_ANCHOR'
         symbols='; '.join(re.findall(r'(?m)^\s*(?:export\s+)?(?:async\s+)?(?:function|class|def)\s+(\w+)',s)[:8])
         basename=pathlib.Path(anchor).name
@@ -61,15 +63,18 @@ for line in rows(D/'capabilities.psv'):
     if d=='SE' and cats[d]==1: phase=1
     if d=='RE' and cats[d]==1: phase=3
     if d=='RL' and cats[d]<=2: phase=2
-    dep=['SYS-005' if phase==1 else 'SYS-007' if phase==2 else 'SYS-008' if phase==3 else 'SYS-009']
-    if d=='CM' or d=='QI': dep=['SYS-009','SYS-006']
-    if d=='FQ' and ac in ['AUTH','STG']: dep+=['SYS-004']
-    tid=cid.replace('QCAP','QFULL')
+    dep=['QAFS-005' if phase==1 else 'QAFS-007' if phase==2 else 'QAFS-008' if phase==3 else 'QAFS-009']
+    if d=='CM' or d=='QI': dep=['QAFS-009','QAFS-006']
+    if d=='FQ' and ac in ['AUTH','STG']: dep+=['QAFS-004']
+    tid=f'QF-{len(coverage)+1:03}'
     scope='Inspect and extend current anchor only if gap remains; ' if anchor else 'Implement and qualify a pluggable adapter; '
     objective=scope+f'{title}. Bind explicit expected oracle, profile, access grant, tool/runtime version and result to reviewed evidence. '+f'Access: {access[ac]}. Use {tool} where suitable; qualify licensing and offline availability.'
     coverage.append(dict(capability_id=cid,domain=names[d],title=title,access=ac,tool=tool,standard_keys=standards[d],baseline_state=stat,source_commit=BASE if anchor else '',source_path=anchor,source_text_sha256=digest,source_symbols=symbols,test_file=test,observed_named_tests=found,full_acceptance_verified='false',positive_oracle=pos,negative_oracle=neg,remaining_gap='Qualify complete oracle and all applicable target variations; anchor/test is limited' if anchor else 'Locate equivalent existing implementation or create adapter and qualify',implementation_task=tid,phase=phase))
     tasks.append(t(tid,str(phase),d,title,objective,pos,neg,ac,dep,tool,anchor,stat,cid))
-tasks[9]['depends_on']=' '.join(['SYS-009']+[r['id'] for r in tasks[10:]])
+# The native backlog caps direct prerequisites at 100.  The full-scope root is
+# the completion gate for all 179 required children; SYS-010 remains a review
+# of the whole programme but depends only on the SYS foundation chain.
+tasks[9]['depends_on']='QAFS-009'
 # Specific capability prerequisites, not release-wide locks. Foundation for stage 1 stays independent of stage 2+.
 links={
 'QP-002':'QP-001','QP-004':'QP-003','QP-005':'QP-002 RM-001','QP-006':'QP-002','QP-007':'QP-003','QP-008':'QP-003',
@@ -90,10 +95,11 @@ links={
 'PQ-002':'PQ-003','PQ-004':'PQ-003','PQ-005':'PQ-003','PQ-006':'PQ-001 RL-002','PQ-007':'PQ-004 RE-005',
 'EV-002':'EV-001','EV-003':'EV-001','EV-004':'EV-002 EV-003','EV-005':'EV-003','EV-006':'EV-001','EV-007':'EV-001 EV-006',
 'QI-001':'DM-007 PQ-002','QI-002':'QP-001','QI-003':'DM-006','QI-004':'CM-002','QI-005':'TM-011','QI-006':'QI-005','QI-007':'QI-003 TM-001'}
+capability_ids={r['capability_id'].replace('QCAP-',''):r['id'] for r in tasks[10:]}
 for task in tasks:
-    suffix=task['id'].removeprefix('QFULL-')
+    suffix=task.get('capability_id','').replace('QCAP-','')
     if suffix in links:
-        task['depends_on']+=' '+' '.join('QFULL-'+x for x in links[suffix].split())
+        task['depends_on']+=' '+' '.join(capability_ids[x] for x in links[suffix].split())
 
 # topological release review last; linked original backlog searchable candidate titles, not semantic equivalence.
 uqa=list(csv.DictReader(git('show',f'{BASE}:design/qa-workstation-2.0/BACKLOG.csv').splitlines()))

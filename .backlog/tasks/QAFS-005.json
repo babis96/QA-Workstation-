@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "id": "QAFS-005",
+  "project": "QA",
+  "parent_id": "QAFS-000",
+  "level": 1,
+  "title": "SYS: Service qualification and commercial claims registry",
+  "outcome": "Bind support claim to exact build, service envelope, benchmark and current proof; leave original commercial gates unchanged",
+  "status": "open",
+  "revision": 1,
+  "priority": 1,
+  "required": true,
+  "required_capability": 1,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [
+    "QAFS-004"
+  ],
+  "instructions": [
+    "Bind support claim to exact build, service envelope, benchmark and current proof; leave original commercial gates unchanged",
+    "Positive acceptance: Each scoped offer produces human-readable allow/hold with reasons",
+    "Negative acceptance: Future scope or synthetic-only evidence cannot certify actual customer",
+    "Run and bind evidence for: QAFS-005:positive; QAFS-005:negative; QAFS-005:missing-prerequisite; QAFS-005:scope-stop; QAFS-005:legacy-regression",
+    "Inspect the pinned baseline and semantically map existing requirements before changing or duplicating implementation.",
+    "Do not change existing sales or first-client gates; never treat missing customer authorization as a software defect.",
+    "Commit no credentials, customer data, private artifacts or unredacted logs."
+  ],
+  "scope": {
+    "include": [
+      "Bind support claim to exact build, service envelope, benchmark and current proof; leave original commercial gates unchanged",
+      "Capability ID: QAFS-005. Stage 1.",
+      "Required execution access: Authorized requirements/process/docs/design/records; local fixture; zero spend ceiling"
+    ],
+    "exclude": [
+      "main and the existing commercial-ready workstream",
+      "unapproved external targets, live production writes, unsafe load or security actions",
+      "paid services or external publishing"
+    ]
+  },
+  "inputs": [
+    {
+      "path": "design/qa-full-scope/MASTER-PLAN.md",
+      "purpose": "Full scope and sales-independence rule."
+    },
+    {
+      "path": "design/qa-full-scope/coverage-matrix.csv",
+      "purpose": "Pinned capability contract, source anchor, limits and oracles."
+    }
+  ],
+  "outputs": [
+    ".backlog/evidence/QAFS-005.json"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 120,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Each scoped offer produces human-readable allow/hold with reasons",
+      "check": {
+        "kind": "file_exists",
+        "path": ".backlog/evidence/QAFS-005.json"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "The negative oracle and missing-prerequisite/scope-stop checks are executed and documented; evidence is source- and version-bound.",
+      "check": {
+        "kind": "file_exists",
+        "path": ".backlog/evidence/QAFS-005.json"
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798869477,
+      "actor": "codex-implementation",
+      "action": "add",
+      "detail": "Task created"
+    }
+  ],
+  "provenance": null
+}

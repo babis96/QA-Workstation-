@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "id": "QF-162",
+  "project": "QA",
+  "parent_id": "QAFS-000",
+  "level": 1,
+  "title": "EV: Independent reproducibility and audit packet",
+  "outcome": "Inspect and extend current anchor only if gap remains; Independent reproducibility and audit packet. Bind explicit expected oracle, profile, access grant, tool/runtime version and result to reviewed evidence. Access: Authorized requirements/process/docs/design/records. Use backlog evidence protocol where suitable; qualify licensing and offline availability.",
+  "status": "open",
+  "revision": 1,
+  "priority": 1,
+  "required": true,
+  "required_capability": 1,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [
+    "QAFS-005",
+    "QF-156",
+    "QF-161"
+  ],
+  "instructions": [
+    "Inspect and extend current anchor only if gap remains; Independent reproducibility and audit packet. Bind explicit expected oracle, profile, access grant, tool/runtime version and result to reviewed evidence. Access: Authorized requirements/process/docs/design/records. Use backlog evidence protocol where suitable; qualify licensing and offline availability.",
+    "Positive acceptance: Reviewer can replay exact scope from manifest",
+    "Negative acceptance: Unbound historical PASS not accepted",
+    "Run and bind evidence for: QF-162:positive; QF-162:negative; QF-162:missing-prerequisite; QF-162:scope-stop; QF-162:legacy-regression",
+    "Inspect the pinned baseline and semantically map existing requirements before changing or duplicating implementation.",
+    "Do not change existing sales or first-client gates; never treat missing customer authorization as a software defect.",
+    "Commit no credentials, customer data, private artifacts or unredacted logs."
+  ],
+  "scope": {
+    "include": [
+      "Inspect and extend current anchor only if gap remains; Independent reproducibility and audit packet. Bind explicit expected oracle, profile, access grant, tool/runtime version and result to reviewed evidence. Access: Authorized requirements/process/docs/design/records. Use backlog evidence protocol where suitable; qualify licensing and offline availability.",
+      "Capability ID: QCAP-EV-007. Stage 1.",
+      "Required execution access: Authorized requirements/process/docs/design/records; local fixture; zero spend ceiling"
+    ],
+    "exclude": [
+      "main and the existing commercial-ready workstream",
+      "unapproved external targets, live production writes, unsafe load or security actions",
+      "paid services or external publishing"
+    ]
+  },
+  "inputs": [
+    {
+      "path": "design/qa-full-scope/MASTER-PLAN.md",
+      "purpose": "Full scope and sales-independence rule."
+    },
+    {
+      "path": "design/qa-full-scope/coverage-matrix.csv",
+      "purpose": "Pinned capability contract, source anchor, limits and oracles."
+    },
+    {
+      "path": ".backlog/backlog.py",
+      "purpose": "Existing source candidate to review before extending; do not assume complete coverage."
+    }
+  ],
+  "outputs": [
+    ".backlog/evidence/QF-162.json"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 120,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Reviewer can replay exact scope from manifest",
+      "check": {
+        "kind": "file_exists",
+        "path": ".backlog/evidence/QF-162.json"
+      }
+    },
+    {
+      "id": "AC2",
+      "statement": "The negative oracle and missing-prerequisite/scope-stop checks are executed and documented; evidence is source- and version-bound.",
+      "check": {
+        "kind": "file_exists",
+        "path": ".backlog/evidence/QF-162.json"
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798869489,
+      "actor": "codex-implementation",
+      "action": "add",
+      "detail": "Task created"
+    }
+  ],
+  "provenance": null
+}
