@@ -2,7 +2,7 @@
   "schema_version": 1,
   "package_id": "QA-0504",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "51fd995cf60d4e449b62f2b3c417ce6a0e4c413b",
+  "source_commit": "6a4b250f2ec8610740fb56b06213de09dd57bca8",
   "engineering_complete": false,
   "artifacts": [
     {
@@ -19,7 +19,7 @@
     },
     {
       "path": ".backlog/verification-handoff.json",
-      "sha256": "e712b7ba6169f1af5d7f28c85ed735c9e2325e18419d5a144564bc1a05db7169"
+      "sha256": "a7af7386e936d1f60b29f5b822db4b8306467d2feac502a179a40d34ddeab099"
     },
     {
       "path": "docs/independent-ci.md",
@@ -762,8 +762,8 @@
   "risk": "high",
   "rollback": "Revert scoped changes on the implementation branch while retaining the audit trail.",
   "source_reconciliation": {
-    "previous_artifact_source_commit": "cd8059eff9f4cf9c3a123e320f8889184b2ebc7a",
-    "artifact_source_commit": "51fd995cf60d4e449b62f2b3c417ce6a0e4c413b",
-    "reason": "Rebind the changed handoff or CI setup test. Existing run records retain their historical scope; current CI is tracked separately."
+    "previous_artifact_source_commit": "51fd995cf60d4e449b62f2b3c417ce6a0e4c413b",
+    "artifact_source_commit": "6a4b250f2ec8610740fb56b06213de09dd57bca8",
+    "reason": "Rebind the V4 source trace or verification handoff after the executed evidence and handoff tests passed. Historical run records retain their original scope; current CI is tracked separately."
   }
 }
