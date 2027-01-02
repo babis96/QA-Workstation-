@@ -7,7 +7,7 @@
   "title": "Exhaustive traceability and mandatory gates",
   "outcome": "Exhaustive traceability and mandatory gates with scoped evidence and preserved original requirements.",
   "status": "awaiting_verification",
-  "revision": 39,
+  "revision": 43,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -73,7 +73,7 @@
   ],
   "limits": {
     "minutes": 120,
-    "attempts": 11,
+    "attempts": 12,
     "max_spend_minor": 0,
     "currency": "EUR"
   },
@@ -109,7 +109,7 @@
       }
     }
   ],
-  "worker": "audit-worker",
+  "worker": "codex",
   "lease": null,
   "result": null,
   "events": [
@@ -344,6 +344,30 @@
     {
       "at": 1798815367,
       "actor": "audit-worker",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798863539,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "V4 trace and handoff changed; rebind verified source."
+    },
+    {
+      "at": 1798863548,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Allow one zero-cost revalidation of the corrected V4 trace or handoff. Acceptance and risk unchanged. | before=a01d2b5863a0a5c79984cfdf4cba39aa1bc7a139fe7b01c95068c6e3668f831c after=c71fd0ed93752878f906cef3d5a04d3e8c1afe898e5e861a097f99de9c7d469c"
+    },
+    {
+      "at": 1798863548,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798863549,
+      "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"
     }
