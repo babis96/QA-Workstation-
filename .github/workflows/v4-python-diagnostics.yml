@@ -30,3 +30,22 @@ jobs:
           printf 'QA_HANDOFF_BASE64 '
           base64 -w0 .backlog/verification-handoff.json
           printf '\n'
+      - name: Check candidate bindings and export inventory
+        if: always()
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          python3 scripts/independent_product_audit.py --check-export-inventory
+          python3 - <<'PY'
+          import json, pathlib
+          from lib.first_client_readiness import PACKAGE_IDS,candidate_integrity
+          root=pathlib.Path('.').resolve()
+          mapping=json.loads((root/'config/first-client-completion.json').read_text())['mapping']
+          results={}
+          for ident in PACKAGE_IDS:
+              expected={r['id'] for r in mapping if r['package']==ident}
+              results[ident]=candidate_integrity(root,ident,None if ident=='QA-0501' else expected)
+          invalid=[k for k,v in results.items() if not v['valid']]
+          print('V4_CANDIDATE_INTEGRITY '+json.dumps({'total':len(results),'invalid':invalid}))
+          if invalid: raise SystemExit(1)
+          PY
