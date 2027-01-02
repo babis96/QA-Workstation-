@@ -49,3 +49,5 @@ jobs:
           print('V4_CANDIDATE_INTEGRITY '+json.dumps({'total':len(results),'invalid':invalid}))
           if invalid: raise SystemExit(1)
           PY
+
+# Recheck current candidate bindings.
