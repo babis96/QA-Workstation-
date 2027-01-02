@@ -2,10 +2,11 @@
   "schema": 1,
   "reportRecorded": true,
   "referenceSha256": "e13bf6b1456a74122585f22e6fe1ac3856284888843727430a01f2fbbb740746",
-  "observedCandidateSha256": "5a46de5ca6e753706caa35210a6e751661989047a8cd3a609dfb863b472c6da9",
-  "observedCommit": "a37f04dc508e602c124f9fb47210c3780bc9fc88",
-  "workflowRun": 53243893435,
-  "scope": "Synthetic English proof, nine report pages. Specification pages excluded.",
+  "observedCandidateSha256": "1726d95c2e5f27cdf9349711958521f7ff507a6fbb9e50b724ca0860c344d7b7",
+  "observedCommit": "883de21ad093263d9c7662bb64a064dc77ca2ca8",
+  "workflowRun": 53244851945,
+  "artifactId": 18444126968,
+  "scope": "Synthetic English proof, nine report pages. Specification pages excluded. Subsequent commits changed evidence files only.",
   "pages": [
     {
       "page": 1,
@@ -22,7 +23,7 @@
     {
       "page": 3,
       "changedFraction": 0.206247,
-      "meanAbsoluteChannelDifference": 19.0542,
+      "meanAbsoluteChannelDifference": 19.0539,
       "exactPixelMatch": false
     },
     {
@@ -45,8 +46,8 @@
     },
     {
       "page": 7,
-      "changedFraction": 0.253376,
-      "meanAbsoluteChannelDifference": 24.4085,
+      "changedFraction": 0.238347,
+      "meanAbsoluteChannelDifference": 21.2367,
       "exactPixelMatch": false
     },
     {
@@ -63,8 +64,8 @@
     }
   ],
   "limitations": [
-    "Pixel differences include text, rasterization and antialiasing. They do not establish visual approval.",
-    "The observed financial profile column wrapped excessively. The subsequent revision adjusts column widths and shortens profile labels.",
+    "Pixel differences include text, rasterization and antialiasing and do not establish visual approval.",
+    "The corrected proof retains factual report text and recorded values. Exact visual parity has not been established.",
     "No real customer evidence or release authorization is included."
   ],
   "releaseAuthorized": false
