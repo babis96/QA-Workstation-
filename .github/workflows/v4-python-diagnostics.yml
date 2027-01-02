@@ -10,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 8a28a4088f42b766e5707403bc5ce23bcff3848d
+          ref: 6a4b250f2ec8610740fb56b06213de09dd57bca8
           fetch-depth: 0
           persist-credentials: false
       - name: Run failed scoped tests
