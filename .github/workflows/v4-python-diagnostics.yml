@@ -1,0 +1,20 @@
+name: V4 Python diagnostics
+on:
+  push:
+    branches: [verification/v4-python-diagnostics-20270102]
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Run failed scoped tests
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          python3 -m unittest discover -s tests/python -p test_executed_test_evidence.py -v
+          python3 -m unittest discover -s tests/python -p test_qa_verification_handoff.py -v
