@@ -10,23 +10,26 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 9faa61bae863c01a128d92853b2771751a43c882
+          ref: 22fa0775fcea9e7a70b47fd9d8ab9ac6cdd7c577
           fetch-depth: 0
           persist-credentials: false
-      - name: Compare completion inventory
+      - name: Check completion inventory and candidates
         env:
           PYTHONDONTWRITEBYTECODE: '1'
         run: |
-          python3 -m unittest discover -s tests/python -p test_fix_completion_audit.py -v || true
+          python3 -m unittest discover -s tests/python -p test_fix_completion_audit.py -v
+          python3 scripts/independent_product_audit.py --check-export-inventory
+          python3 .backlog/backlog.py --root . lint
           python3 - <<'PY'
           import json, pathlib
-          from scripts.audit_fix_completion import build, REPORT
-          old=json.loads(pathlib.Path(REPORT).read_text())
-          new=build()
-          for k in old:
-              if old[k]!=new[k]:
-                  if k=='checkpoints':
-                      for a,b in zip(old[k],new[k]):
-                          if a!=b: print('DIFF_ROW', a['id'], [(f,a[f],b[f]) for f in a if a[f]!=b[f]])
-                  else: print('DIFF_KEY',k)
+          from lib.first_client_readiness import PACKAGE_IDS,candidate_integrity
+          root=pathlib.Path('.').resolve()
+          mapping=json.loads((root/'config/first-client-completion.json').read_text())['mapping']
+          results={}
+          for ident in PACKAGE_IDS:
+              expected={r['id'] for r in mapping if r['package']==ident}
+              results[ident]=candidate_integrity(root,ident,None if ident=='QA-0501' else expected)
+          invalid=[k for k,v in results.items() if not v['valid']]
+          print('V4_CANDIDATE_INTEGRITY '+json.dumps({'total':len(results),'invalid':invalid}))
+          if invalid: raise SystemExit(1)
           PY
