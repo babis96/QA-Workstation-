@@ -25,8 +25,11 @@ try{
  const slot='<figure class="evidence proof-slot"><div class="caption"><strong>E-001 · M-001 · Chromium desktop · Cart</strong><span>Original browser evidence · 640 × 320 px</span></div>'+
   '<div class="frame"><div>EVIDENCE IMAGE SLOT<small>Full content width, 2:1 as the original, scaled 1.07× and never cropped.</small></div></div>'+
   '<figcaption>Figure E-001. Cart after selecting size M and adding T42. The cart row reads T42 · S · 2 · 24.00 EUR: expected size M, actual size S. Evidence supports M-001 and the related automated failure CART-VARIANT.</figcaption></figure>';
- const proof=html.replace('</head>','<style>.proof-slot .frame{aspect-ratio:2 / 1;display:grid;place-items:center;text-align:center;color:#4B5565;font-size:12px;font-weight:700;letter-spacing:.08em}.proof-slot small{display:block;font-weight:400;letter-spacing:0;font-size:11.33px;margin-top:8px}</style></head>')
+ let proof=html.replace('</head>','<style>.proof-slot .frame{aspect-ratio:2 / 1;display:grid;place-items:center;text-align:center;color:#4B5565;font-size:12px;font-weight:700;letter-spacing:.08em}.proof-slot small{display:block;font-weight:400;letter-spacing:0;font-size:11.33px;margin-top:8px}</style></head>')
   .replace(/(<article class="finding">[\s\S]*?)(<\/article>)/,(_,a,b)=>a+slot+b);
+ // The synthetic evidence slot occupies the same space as approved evidence.
+ let findingIndex=0;
+ proof=proof.replace(/<article class="finding">/g,match=>++findingIndex===3?'<h2 class="finding-continuation">Automated findings (continued)</h2>'+match:match);
  if(proof===html)throw Error('No reference finding');
  await page.setContent(proof,{waitUntil:'load'});
  await page.evaluate(()=>document.fonts.ready);
