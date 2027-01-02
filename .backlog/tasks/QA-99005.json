@@ -6,8 +6,8 @@
   "level": 2,
   "title": "Local Test Studio interaction and recording",
   "outcome": "Implement and verify scoped local browser authoring, recording and replay.",
-  "status": "blocked",
-  "revision": 3,
+  "status": "awaiting_verification",
+  "revision": 6,
   "priority": 1,
   "required": true,
   "required_capability": 2,
@@ -67,7 +67,7 @@
       }
     }
   ],
-  "worker": null,
+  "worker": "codex",
   "lease": null,
   "result": null,
   "events": [
@@ -88,6 +88,24 @@
       "actor": "codex",
       "action": "block",
       "detail": "Real Chromium unavailable in this environment. Browser acceptance tests remain unexecuted; local unit checks are recorded in the extension verification log."
+    },
+    {
+      "at": 1798867476,
+      "actor": "codex",
+      "action": "unblock",
+      "detail": "Chromium acceptance tests executed successfully in pinned public CI run 53253534166."
+    },
+    {
+      "at": 1798867476,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798867476,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
     }
   ],
   "provenance": null
