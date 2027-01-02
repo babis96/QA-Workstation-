@@ -1,0 +1,85 @@
+name: Current supplemental witness verification
+
+on:
+  push:
+    branches:
+      - verification/first-client-supplemental-current-20270102
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.event.repository.private == false && github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --ipc=host
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install runtime dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v python3 >/dev/null; then
+            apt-get update -qq
+            apt-get install -y --no-install-recommends python3
+          fi
+          bash scripts/qa-ci-setup.sh npm
+      - name: Verify source bindings and execute named witnesses
+        shell: bash
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          chown "$(id -u):$(id -g)" /github/home
+          export QA_CI_ROOT="$(mktemp -d "$RUNNER_TEMP/qa-supplemental.XXXXXX")"
+          export XDG_RUNTIME_DIR="$QA_CI_ROOT/runtime"
+          export XDG_CACHE_HOME="$QA_CI_ROOT/cache"
+          mkdir -m 700 "$XDG_RUNTIME_DIR"
+          mkdir -p "$XDG_CACHE_HOME"
+          ln -s /ms-playwright "$XDG_CACHE_HOME/ms-playwright"
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0="$GITHUB_WORKSPACE"
+          unset NODE_OPTIONS PLAYWRIGHT_BROWSERS_PATH
+          python3 - <<'PY'
+          import hashlib, importlib.util, json, os, re, subprocess, sys
+          from pathlib import Path
+          root = Path.cwd()
+          head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          if head != os.environ['GITHUB_SHA']:
+              raise ValueError('HEAD_MISMATCH')
+          for ident in ('QA-0523', 'QA-0524'):
+              candidate = json.loads((root / ('.backlog/evidence/' + ident + '-candidate.json')).read_text())
+              source = candidate['source_commit']
+              if not re.fullmatch(r'[a-f0-9]{40}', source):
+                  raise ValueError('SOURCE_INVALID')
+              subprocess.run(['git', 'merge-base', '--is-ancestor', source, head], check=True)
+              entries = {item['path']: item['sha256'] for item in candidate['artifacts']}
+              for row in candidate['coverage']:
+                  for witness in row.get('evidence', []):
+                      entries.setdefault(witness['path'], None)
+              for path, digest in entries.items():
+                  if not re.fullmatch(r'[A-Za-z0-9._/-]+', path) or '..' in path.split('/'):
+                      raise ValueError('PATH_INVALID')
+                  file = root / path
+                  if file.is_symlink() or not file.is_file():
+                      raise ValueError('FILE_INVALID')
+                  current = file.read_bytes()
+                  original = subprocess.check_output(['git', 'show', source + ':' + path])
+                  if current != original or (digest and hashlib.sha256(current).hexdigest() != digest):
+                      raise ValueError('SOURCE_CHANGED ' + path)
+              print('SUPPLEMENTAL_SOURCE_BOUND ' + ident, flush=True)
+          spec = importlib.util.spec_from_file_location('supplemental', root / 'scripts/verify-first-client-supplemental.py')
+          module = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(module)
+          module.BASE = head
+          module.ALLOWED = set()
+          sys.exit(module.main())
+          PY
