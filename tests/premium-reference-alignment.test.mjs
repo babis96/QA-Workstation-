@@ -20,3 +20,13 @@ test('approved evidence with linked findings gets a continuation heading',()=>{
  assert.equal((html.match(/<h2 class="finding-continuation">/g)||[]).length,1);
  assert.match(html,/Automated findings \(continued\)/);
 });
+
+test('identical financial observations retain all contributing profiles in one row',()=>{
+ const html=renderPremium(checkoutDesignFixture(),'en');
+ const financial=html.split('<section id="financial"')[1].split('</section>')[0];
+ const firstTable=financial.split('</table>')[0];
+ const rows=firstTable.match(/<tr>[\s\S]*?<\/tr>/g)||[];
+ const subtotal=rows.filter(row=>row.includes('CART-SUBTOTAL'));
+ assert.equal(subtotal.length,1);
+ for(const name of ['Chromium desktop','Firefox','WebKit','Chromium Pixel 7'])assert.ok(subtotal[0].includes(name),name);
+});
