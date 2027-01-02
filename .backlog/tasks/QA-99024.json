@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-99024",
+  "project": "QA",
+  "parent_id": "QA-99000",
+  "level": 2,
+  "title": "Real database adapter qualification",
+  "outcome": "Qualify each advertised engine using dedicated read-only identities and typed fixture databases.",
+  "status": "blocked",
+  "revision": 2,
+  "priority": 1,
+  "required": true,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Qualify each advertised engine using dedicated read-only identities and typed fixture databases.",
+    "Preserve original acceptance and submit candidate evidence for independent review."
+  ],
+  "scope": {
+    "include": [
+      "Qualify each advertised engine using dedicated read-only identities and typed fixture databases."
+    ],
+    "exclude": [
+      "Live customer writes, main, paid services and external publication."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "design/qa-workstation-2.0/BACKLOG.csv",
+      "purpose": "Original requirements and boundaries."
+    },
+    {
+      "path": "docs/universal-qa/WORKSPACE.md",
+      "purpose": "Existing workspace and authorization model."
+    }
+  ],
+  "outputs": [
+    "lib/universal-qa/engine-check.mjs",
+    "docs/universal-qa/WEB-API-SAAS-EXTENSIONS.md"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 120,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Qualify each advertised engine using dedicated read-only identities and typed fixture databases.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/universal-qa/engine-check.mjs",
+        "text": "checkEngineSnapshots"
+      }
+    }
+  ],
+  "worker": null,
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798868965,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798868965,
+      "actor": "codex",
+      "action": "block",
+      "detail": "Real read-only database instances and independent engine qualification are unavailable in this environment."
+    }
+  ],
+  "provenance": null
+}

@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-99022",
+  "project": "QA",
+  "parent_id": "QA-99000",
+  "level": 2,
+  "title": "Localization snapshot checks",
+  "outcome": "Compare supplied locale snapshots against explicit timezone, currency, plural and direction rules.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 1,
+  "required": true,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Compare supplied locale snapshots against explicit timezone, currency, plural and direction rules.",
+    "Preserve original acceptance and submit candidate evidence for independent review."
+  ],
+  "scope": {
+    "include": [
+      "Compare supplied locale snapshots against explicit timezone, currency, plural and direction rules."
+    ],
+    "exclude": [
+      "Live customer writes, main, paid services and external publication."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "design/qa-workstation-2.0/BACKLOG.csv",
+      "purpose": "Original requirements and boundaries."
+    },
+    {
+      "path": "docs/universal-qa/WORKSPACE.md",
+      "purpose": "Existing workspace and authorization model."
+    }
+  ],
+  "outputs": [
+    "lib/universal-qa/localization.mjs",
+    "lib/universal-qa/localization-spec.mjs",
+    "tests/universal-qa/localization.test.mjs",
+    "docs/universal-qa/WEB-API-SAAS-EXTENSIONS.md"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 120,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Compare supplied locale snapshots against explicit timezone, currency, plural and direction rules.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/universal-qa/localization.mjs",
+        "text": "checkLocalization"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798868963,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798868964,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798868964,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

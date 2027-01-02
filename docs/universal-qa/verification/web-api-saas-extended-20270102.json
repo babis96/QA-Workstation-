@@ -1,0 +1,48 @@
+{
+  "schema": "uqa-extension-observation/1",
+  "date": "2027-01-02",
+  "scope": "local synthetic and supplied fixtures",
+  "runtimeDigest": "c90b857752e1e583a92fd7d83900358c06b6bf28bd59b98113fe07df354d0682",
+  "unit": {
+    "executed": 110,
+    "passed": 110,
+    "failed": 0,
+    "skipped": 0
+  },
+  "python": {
+    "backlog": {
+      "passed": 31
+    },
+    "privateFileChecks": {
+      "passed": 3
+    }
+  },
+  "core": {
+    "status": "PASS",
+    "scenarios": 14
+  },
+  "package": {
+    "status": "PASS",
+    "files": 142
+  },
+  "backlog": {
+    "tasks": 482
+  },
+  "browser": {
+    "status": "BLOCKED",
+    "attemptedTests": 4,
+    "passed": 0,
+    "reason": "Playwright Chromium executable unavailable; Firefox and WebKit remain unverified."
+  },
+  "databases": {
+    "status": "UNVERIFIED",
+    "reason": "Driver doubles tested; no actual PostgreSQL, MySQL, SQL Server or MongoDB instances qualified."
+  },
+  "limitations": [
+    "No independent review or customer pilot",
+    "Localization and selector inventories use supplied snapshots",
+    "File checks do not exercise browser file workflows",
+    "Capacity is limited to owned local GET requests",
+    "No original UQA release gate certified"
+  ]
+}

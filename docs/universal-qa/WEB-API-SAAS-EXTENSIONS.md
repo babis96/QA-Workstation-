@@ -155,3 +155,84 @@ The authorized HTML source driver also reports duplicate IDs, missing form
 labels, broken same-document fragments, empty links, heading level skips and
 viewport metadata. These are source-level indicators. They do not establish
 rendered accessibility, dynamic behavior or visual correctness.
+
+## Exploratory and guided accessibility sessions
+
+Use the workspace session form to start a timed charter for a named build.
+The author can pause, resume, record observations and finish. Guided accessibility
+checks remain unverified until manually recorded. A finished failed observation
+can produce a defect draft. A regression draft requires a valid Studio scenario
+and still needs the ordinary Studio review before use. Drafts do not create
+findings or execute tests automatically. Do not enter credentials or personal
+data in notes.
+
+## Selector change review
+
+Load an approved Studio version and propose a replacement for one step using
+two explicitly supplied element inventories from distinct builds. Each inventory
+identifies the intended element and lists its role, label and test ID. Candidates
+are checked for uniqueness in both inventories. Only a unique test ID is
+executable by the current Studio driver. A distinct reviewer must approve the
+proposal. The change and rollback actions return drafts; the original published
+case remains unchanged. Inventories are supplied observations and are not
+independently verified browser captures.
+
+## Optional read-only database comparisons
+
+The local CLI can compare explicit typed projections for PostgreSQL, MySQL,
+SQL Server and MongoDB. SQLite remains available through `uqa-data-check.mjs`.
+Install the appropriate driver in the local environment when needed. Use a
+dedicated database identity with read-only permissions. The confirmation field
+records operator attestation and cannot enforce server-side permissions.
+
+Create a private JSON file with `before`, `after`, `key` and `fields`.
+Each side contains `engine` (postgres, mysql, mssql or mongodb), `connectionEnv`
+(an environment variable name starting with UQA_DB_), `expectedHost`,
+`readOnlyIdentityConfirmed`, `tables`, `table`, `fields`, `where` and `limit`.
+For example, the table schema can be
+`{"items":{"key":["id"],"columns":{"id":{"type":"text","nullable":false},"amount":{"type":"decimal","nullable":false}}}}`.
+The connection variable contains a URL with the database name as its path.
+Use the corresponding scheme postgres, mysql, sqlserver or mongodb. Remote
+connections require TLS. Credentials are never written to the result. The
+configuration must name the exact host and the CLI requires explicit execution.
+
+```sh
+node scripts/uqa-engine-check.mjs --config "$PRIVATE/config.json" --execute-readonly
+```
+
+The check issues only generated parameterized SELECT or MongoDB find operations.
+It limits each projection to 1,000 records and marks truncated results
+inconclusive. MongoDB fields can specify a dotted `path`. Compare exact types
+on both sides. A successful mock-driver test does not qualify a real engine.
+Read-only identities and actual engine integration must be verified separately.
+
+## Local capacity sampling
+
+Select Local capacity to build a bounded GET-only plan against the owned
+fixture. The scenario specifies warmup, sample count, concurrency, per-request
+timeout, total duration and an error stop threshold. The reserved runner caps
+parallel HTTP requests at eight and enforces its request and byte budgets.
+Results include p50, p95, p99, throughput and error counts. Incomplete samples
+are inconclusive. This is a local sample and does not qualify production load
+or endurance.
+
+## Localization snapshots
+
+The workspace compares supplied observations for Greek, English, Italian and
+Arabic with explicit timezone, Gregorian date, currency, plural and text rules.
+The example crosses the Rome daylight-saving transition and includes RTL.
+The local ICU version determines formatting. Record that version when collecting
+real observations. This check does not navigate a localized website.
+
+## Private file checks
+
+Compare a private local file with explicit expected content using
+`python3 scripts/uqa-file-check.py --config /absolute/private/config.json`.
+Both files must be owned by the operator and private on POSIX. The configuration
+has `path`, `kind`, `options` and `expected`. CSV uses
+`{"delimiter":","}` and an array of rows. XLSX uses `{"sheet":1}` and
+an array of rows of `{"ref":"A1","value":"text"}` cells. Formula cells and
+external worksheet references are rejected. PDF uses empty options and an
+array of page text. PDF extraction requires the optional Python pypdf package.
+The command returns content digests and a verdict without printing file content.
+It checks local content, not a browser upload, preview or download lifecycle.

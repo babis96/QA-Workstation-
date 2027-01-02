@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-99020",
+  "project": "QA",
+  "parent_id": "QA-99000",
+  "level": 2,
+  "title": "Read-only engine adapters",
+  "outcome": "Implement bounded typed read-only projections for PostgreSQL, MySQL, SQL Server and MongoDB.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 1,
+  "required": true,
+  "required_capability": 2,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [],
+  "instructions": [
+    "Implement bounded typed read-only projections for PostgreSQL, MySQL, SQL Server and MongoDB.",
+    "Preserve original acceptance and submit candidate evidence for independent review."
+  ],
+  "scope": {
+    "include": [
+      "Implement bounded typed read-only projections for PostgreSQL, MySQL, SQL Server and MongoDB."
+    ],
+    "exclude": [
+      "Live customer writes, main, paid services and external publication."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "design/qa-workstation-2.0/BACKLOG.csv",
+      "purpose": "Original requirements and boundaries."
+    },
+    {
+      "path": "docs/universal-qa/WORKSPACE.md",
+      "purpose": "Existing workspace and authorization model."
+    }
+  ],
+  "outputs": [
+    "lib/universal-qa/engine-projection.mjs",
+    "lib/universal-qa/engine-check.mjs",
+    "scripts/uqa-engine-check.mjs",
+    "tests/universal-qa/engine-projection.test.mjs",
+    "tests/universal-qa/engine-check.test.mjs",
+    "docs/universal-qa/WEB-API-SAAS-EXTENSIONS.md"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 120,
+    "attempts": 3,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "Implement bounded typed read-only projections for PostgreSQL, MySQL, SQL Server and MongoDB.",
+      "check": {
+        "kind": "file_contains",
+        "path": "lib/universal-qa/engine-projection.mjs",
+        "text": "openEngineProjection"
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798868962,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798868962,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 2, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798868963,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}
