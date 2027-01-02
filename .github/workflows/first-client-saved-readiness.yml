@@ -21,7 +21,7 @@ jobs:
       - name: Evaluate the saved report on the exact target checkout
         shell: bash
         env:
-          QA_INSPECT_COMMIT: '5a7acaf5b7f2e9ef9685876215061ef8250e3c3e'
+          QA_INSPECT_COMMIT: 'bc9de62a7ed4385e1ea3b3ef69c85dea95e0caeb'
           PYTHONDONTWRITEBYTECODE: '1'
         run: |
           set -euo pipefail
