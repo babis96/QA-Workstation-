@@ -488,6 +488,36 @@
     "disposition": "internal-review-required"
   },
   {
+    "path": "lib/universal-qa/private-files.mjs",
+    "sha256": "ddf95ed9f9212ed13f0208498b9a93ee0dc060c868b2a71a0f83bd1f6c61d0c4",
+    "assessment": "static",
+    "signals": {
+      "scope": false,
+      "privacy": false,
+      "approval": false
+    },
+    "findings": [
+      "SCOPE_BINDING_UNCONFIRMED",
+      "PRIVACY_REVIEW_REQUIRED",
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
+    "path": "lib/universal-qa/report-export.mjs",
+    "sha256": "dc59c37e9dd4ec98f918aa442f6e6e7f7753f5049cf8886b6c17e414d840c638",
+    "assessment": "static",
+    "signals": {
+      "scope": true,
+      "privacy": true,
+      "approval": false
+    },
+    "findings": [
+      "APPROVAL_BINDING_UNCONFIRMED"
+    ],
+    "disposition": "internal-review-required"
+  },
+  {
     "path": "lib/verified-pdf-visuals.mjs",
     "sha256": "502b6de8f2c6e52d5a5687a1a2d42730deec6c3877514ded4d9ce35d6a8ebe7b",
     "assessment": "static",
