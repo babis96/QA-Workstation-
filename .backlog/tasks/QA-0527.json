@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0527",
+  "project": "QA",
+  "parent_id": "QA-0014",
+  "level": 2,
+  "title": "Supplemental discovery and finding witness coverage",
+  "outcome": "Exercise missing discovery and finding witnesses and avoid changing query-bearing resource identities.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 2,
+  "required": true,
+  "required_capability": 3,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [
+    "QA-0501"
+  ],
+  "instructions": [
+    "Inspect original tasks QBE-015, QBE-016, QBE-017, QBE-018 and QBE-020 and the phase F review before adding witnesses.",
+    "Exercise permission denial, scoped read-only requests, broken resources, accessibility signals and duplicate clustering using local fixtures.",
+    "Skip query-bearing resources instead of probing a different URL after stripping its parameters.",
+    "Record partial coverage, actual run provenance and outstanding original acceptance. Do not mark live public access or independent review verified."
+  ],
+  "scope": {
+    "include": [
+      "Local fixture finding collection and supplemental original-row witnesses."
+    ],
+    "exclude": [
+      "Live external access, third-party sites, approval and certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": ".backlog/reviews/F.json",
+      "purpose": "Inspect the original requirement and reviewed integration anchor."
+    },
+    {
+      "path": ".backlog/tasks/QBE-015.json",
+      "purpose": "Inspect the original requirement and reviewed integration anchor."
+    },
+    {
+      "path": ".backlog/tasks/QBE-016.json",
+      "purpose": "Inspect the original requirement and reviewed integration anchor."
+    },
+    {
+      "path": ".backlog/tasks/QBE-017.json",
+      "purpose": "Inspect the original requirement and reviewed integration anchor."
+    },
+    {
+      "path": ".backlog/tasks/QBE-018.json",
+      "purpose": "Inspect the original requirement and reviewed integration anchor."
+    },
+    {
+      "path": ".backlog/tasks/QBE-020.json",
+      "purpose": "Inspect the original requirement and reviewed integration anchor."
+    },
+    {
+      "path": "lib/qbe-fixture-findings.mjs",
+      "purpose": "Inspect the original requirement and reviewed integration anchor."
+    }
+  ],
+  "outputs": [
+    "config/first-client-supplemental-gap-observation.json"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 120,
+    "attempts": 5,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "The supplemental fixture checks and their limitations are recorded.",
+      "check": {
+        "kind": "json_equals",
+        "path": "config/first-client-supplemental-gap-observation.json",
+        "pointer": "/reportRecorded",
+        "value": true
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798846481,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798846481,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798846930,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

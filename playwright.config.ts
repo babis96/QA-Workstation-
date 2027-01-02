@@ -13,8 +13,8 @@ export default defineConfig({
   use: { trace: 'off', video: 'retain-on-failure', screenshot: 'only-on-failure' },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
-    { name: 'Firefox', testMatch: ['**/checkout.spec.ts', '**/pricing.spec.ts'], use: { ...devices['Desktop Firefox'] } },
-    { name: 'WebKit', testMatch: ['**/checkout.spec.ts', '**/pricing.spec.ts'], use: { ...devices['Desktop Safari'] } },
+    { name: 'Firefox', testMatch: ['**/checkout.spec.ts', '**/pricing.spec.ts', '**/browser-evidence.spec.ts'], use: { ...devices['Desktop Firefox'] } },
+    { name: 'WebKit', testMatch: ['**/checkout.spec.ts', '**/pricing.spec.ts', '**/browser-evidence.spec.ts'], use: { ...devices['Desktop Safari'] } },
     { name: 'mobile', use: { ...devices['Pixel 7'] } },
   ],
 });

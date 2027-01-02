@@ -2,24 +2,48 @@
   "schema_version": 1,
   "package_id": "QA-0514",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "c4636a7beaa6a1cfb7d957bd4453ba2f65d72dfe",
+  "source_commit": "883de21ad093263d9c7662bb64a064dc77ca2ca8",
   "engineering_complete": false,
   "artifacts": [
+    {
+      "path": "dashboard/journey-evidence.mjs",
+      "sha256": "9defe7c5f182d7ccf5c003243d708f0b2576c30a56e3af301ee250c7657f0730"
+    },
     {
       "path": "dashboard/monetary-value.mjs",
       "sha256": "d7e856c213ec4065df4091c68f341708fc0badc4e1f4165e9ba79baff2717c35"
     },
     {
       "path": "dashboard/premium-report.mjs",
-      "sha256": "4210fe9a67ea5a6a6c3f71f978d7ef6650f67f7bcece7fbe030b827c9ddadfce"
+      "sha256": "c38fba92f46e9f297775b4eb748a2253003f160a9200ec88bde6fd2aa5fb5c92"
+    },
+    {
+      "path": "dashboard/report-intelligence.mjs",
+      "sha256": "5ebf4dd29518156bbdda92ca8e233d2dde157322ba282a3444d1e0d27e08467c"
+    },
+    {
+      "path": "docs/first-client-v4-visual-review.md",
+      "sha256": "d6d2ddd01cd514a5f13badba75625cf2d2cd8658d0b5b026887b43737ed69ae9"
     },
     {
       "path": "lib/phase-eh-visual.mjs",
       "sha256": "f7867f389d2a579a9da0b6a983e5579b4917d33d3dc5ae405065299c6052a8e9"
     },
     {
+      "path": "lib/premium-reference-comparison.mjs",
+      "sha256": "389ccd141a8f8cc84dc35bb8f233914aa8802cc54fd22fd727cff09d3e5d209b"
+    },
+    {
+      "path": "scripts/compare-premium-v4-reference.mjs",
+      "sha256": "8647536d90d6a0aefec0c82a8c9411d965fd848e26d2931c0372ae9e00fdbad8"
+    },
+    {
       "path": "tests/client-report-premium-render.test.mjs",
       "sha256": "d26320747fc1b1e405396220a45105db1d2934fe53b3157b87b082c4529af6e2"
+    },
+    {
+      "path": "tests/first-client-journey-evidence.test.mjs",
+      "sha256": "e517e2c730b445995935410e1efc9a5debb039d75af525cf3ec09aa6635f3d19"
     },
     {
       "path": "tests/pdf-visual-boundary.test.mjs",
@@ -31,7 +55,7 @@
     },
     {
       "path": "tests/premium-design-lock.test.mjs",
-      "sha256": "031b33bd680701b4c0b76e2d4e304d6950846c9840ac199532805f799b19aeb9"
+      "sha256": "c29e7bae72f39140cb8f86ca8b5fd89fcd45b349d5975c00dec779f5b9551b3c"
     },
     {
       "path": "tests/premium-editorial-layout.test.mjs",
@@ -46,24 +70,32 @@
       "sha256": "eea10f9134da6b3f9f5074555234a8160576b4ebb05b3ad63bce5d7f8d1fdd41"
     },
     {
-      "path": "tests/premium-v4-physical.test.mjs",
-      "sha256": "51d3d25d9aaac08b3e77e01a72587add5747017e3730d2ec95b8de68f95b6c4c"
-    },
-    {
-      "path": "lib/premium-reference-comparison.mjs",
-      "sha256": "389ccd141a8f8cc84dc35bb8f233914aa8802cc54fd22fd727cff09d3e5d209b"
-    },
-    {
-      "path": "scripts/compare-premium-v4-reference.mjs",
-      "sha256": "8647536d90d6a0aefec0c82a8c9411d965fd848e26d2931c0372ae9e00fdbad8"
-    },
-    {
       "path": "tests/premium-reference-comparison.test.mjs",
       "sha256": "f9b942f220bc733170ab897337aee0f988eeccf89974be5126d0585a4373f250"
     },
     {
-      "path": "docs/first-client-v4-visual-review.md",
-      "sha256": "d6d2ddd01cd514a5f13badba75625cf2d2cd8658d0b5b026887b43737ed69ae9"
+      "path": "tests/premium-v4-physical.test.mjs",
+      "sha256": "51d3d25d9aaac08b3e77e01a72587add5747017e3730d2ec95b8de68f95b6c4c"
+    },
+    {
+      "path": "dashboard/premium-structured-findings.mjs",
+      "sha256": "cdd2c8e8a20bc096994a8c553c41ca02db43fb4be86f728560ff3bc96bfaadf7"
+    },
+    {
+      "path": "dashboard/render-localized-premium.mjs",
+      "sha256": "82e28cba2d19bf5c210cf27bbd490549340d91986102fafb0c166af4b68bf2b6"
+    },
+    {
+      "path": "tests/premium-structured-findings.test.mjs",
+      "sha256": "52bcbe57898b3b2ce0f23369c428b2bb683ef831621ca8b02be69904d473a23e"
+    },
+    {
+      "path": "dashboard/premium-journey-projection.mjs",
+      "sha256": "f477fc52091b331e9b90d0e23f18695ec418d414221490bd3252afeceb48e35a"
+    },
+    {
+      "path": "tests/premium-journey-projection.test.mjs",
+      "sha256": "44228eabf5bf9647bcab5d8836b4ec4344c36b4123aa034da4cdc4bd1eb6043f"
     }
   ],
   "verification": [
@@ -117,7 +149,72 @@
         "physical Canva V4 PDFs have embedded fonts, page numbers and safe text bounds"
       ],
       "log_path": ".backlog/evidence/logs/QA-0514-source-refresh.log",
-      "log_sha256": "c5488bdc03eca22ee9e24d10169f7e56798b3bb1848356db44896c817432e38e"
+      "log_sha256": "c5488bdc03eca22ee9e24d10169f7e56798b3bb1848356db44896c817432e38e",
+      "evidence_scope": "Historical local observation at the recorded source commit. Re-evaluation is required for current acceptance."
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/premium-design-lock.test.mjs tests/premium-editorial-layout.test.mjs tests/client-report-premium-render.test.mjs tests/premium-financial-report.test.mjs tests/premium-v4-physical.test.mjs tests/first-client-journey-evidence.test.mjs",
+      "exit_code": 0,
+      "executed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "localized primary reports render and pass the existing PDF privacy gate",
+        "journey evidence retains affected stages and the blocked checkout boundary",
+        "journey evidence never claims a form is blocked when the same scenario and profile reached it",
+        "legacy journey links actual failures to their recorded cases",
+        "approved Canva V4 design lock is pinned and detects tampering",
+        "Canva V4 layout, evidence policy and bilingual print remain safe",
+        "minor units use observed currency precision without guessing missing currency",
+        "fixture observations retain separate expected and observed monetary contexts",
+        "bilingual printed reports preserve monetary units and the matching evidence image",
+        "bilingual report variants retain evidence and monetary states in physical PDFs",
+        "physical Canva V4 PDFs have embedded fonts, page numbers and safe text bounds"
+      ],
+      "raw_sha256": "03bc178ef4216354538312484b6290330cd1512f3c1eb4915fc89afed3dcc0e7",
+      "log_path": ".backlog/evidence/logs/first-client-0514-db1525.log",
+      "log_sha256": "03bc178ef4216354538312484b6290330cd1512f3c1eb4915fc89afed3dcc0e7",
+      "source_commit": "db15255aae31bfa080f0834dc3d402ee303ac5e6",
+      "environment": "Clean source checkout, synthetic local tests. Browser-specific full matrix requires CI."
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/premium-structured-findings.test.mjs tests/premium-journey-projection.test.mjs tests/premium-priority-projection.test.mjs tests/first-client-journey-evidence.test.mjs tests/first-client-review-desk.test.mjs tests/implementation-trace.test.mjs tests/first-client-trace.test.mjs",
+      "exit_code": 0,
+      "executed": 24,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "journey evidence retains affected stages and the blocked checkout boundary",
+        "journey evidence never claims a form is blocked when the same scenario and profile reached it",
+        "legacy journey links actual failures to their recorded cases",
+        "review desk ranks only approved findings and preserves evidence and action criteria",
+        "finding review rejects a producer using the same signing key",
+        "finding review desk rejects a fabricated or altered fixture audit",
+        "private review previews escape text and reject changed capture bytes",
+        "first-client trace preserves every source ID and never certifies static links",
+        "duplicate IDs, unknown links and duplicate candidate bindings are rejected",
+        "missing or partial independent anchors cannot create executed evidence",
+        "trace records lexical callers and named tests without certifying acceptance",
+        "trace rejects missing requirements and duplicate artifacts",
+        "trace rejects cycles and unknown task dependencies",
+        "source paths reject traversal and missing artifacts",
+        "an unrelated test cannot certify a candidate symbol",
+        "trace retains existing test bindings when additional callers are added",
+        "V4 journey shows the blocked form separately from observed form access",
+        "V4 journey does not block a form reached in the same scenario and profile",
+        "projected V4 journey prints in both languages with safe physical page bounds",
+        "V4 priorities use reviewed findings and keep unreviewed actions provisional",
+        "V4 priorities reject changed evidence and never promote unreviewed findings",
+        "V4 priority projection escapes reviewed text and rejects duplicate observations",
+        "structured findings remove duplicate execution groups and retain rejected evidence privately",
+        "structured reviewed findings print without orphaned evidence or sparse pages"
+      ],
+      "raw_sha256": "08cc506c653612449073bd2fe3dd132b8f654003506a5dcaef6e9523257caebc",
+      "log_path": ".backlog/evidence/logs/first-client-e594355-projection.log",
+      "log_sha256": "08cc506c653612449073bd2fe3dd132b8f654003506a5dcaef6e9523257caebc",
+      "source_commit": "e594355b928b8464ad056af1bb6ac17c91869304",
+      "environment": "Clean source checkout, local Linux and Node 24. Diagnostic Chromium 158 where used. Pinned browsers and native Windows require CI. No independent certification.",
+      "evidence_scope": "Local synthetic checks only. Historical runs retain their own source revisions."
     }
   ],
   "coverage": [
@@ -256,9 +353,18 @@
         "AC1",
         "AC2"
       ],
-      "disposition": "UNVERIFIED",
-      "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. The locked V4 synthetic renders were tested locally. Full independent visual and real-client privacy review remain required."
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/first-client-journey-evidence.test.mjs",
+          "namedCheck": "journey evidence retains affected stages and the blocked checkout boundary"
+        },
+        {
+          "path": "tests/premium-journey-projection.test.mjs",
+          "namedCheck": "V4 journey shows the blocked form separately from observed form access"
+        }
+      ],
+      "remaining": "The locked V4 projection and bilingual physical PDFs passed synthetic checks. Independent visual review and real-client evidence remain required."
     },
     {
       "id": "RIE-021",
@@ -382,11 +488,16 @@
       "remaining": "Original acceptance requires independent review. The locked V4 synthetic renders were tested locally. Full independent visual and real-client privacy review remain required."
     }
   ],
-  "environment": "Clean detached checkout. All recorded checks are local synthetic observations.",
+  "environment": "Local synthetic observations with source commits recorded per run. Native Windows and the full pinned three-browser matrix require the branch CI jobs. Historical runs are scoped to their original source.",
   "remaining": [
     "The locked V4 synthetic renders were tested locally. Full independent visual and real-client privacy review remain required.",
     "Independent native verification of all original acceptance criteria."
   ],
   "risk": "high",
-  "rollback": "Revert scoped changes on the implementation branch while retaining the audit trail."
+  "rollback": "Revert scoped changes on the implementation branch while retaining the audit trail.",
+  "source_reconciliation": {
+    "previous_artifact_source_commit": "e594355b928b8464ad056af1bb6ac17c91869304",
+    "artifact_source_commit": "883de21ad093263d9c7662bb64a064dc77ca2ca8",
+    "reason": "Rebound V4 renderer and lock test to the committed correction. Historical run evidence retains its original scope."
+  }
 }

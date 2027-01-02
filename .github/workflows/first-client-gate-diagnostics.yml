@@ -1,0 +1,82 @@
+name: First-client mandatory gate diagnosis
+
+on:
+  push:
+    branches:
+      - verification/first-client-supplemental-20270101
+    paths:
+      - .github/workflows/first-client-gate-diagnostics.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: first-client-engineering-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    # Only the standard runner in a public repository is eligible.
+    if: github.event.repository.private == false && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/verification/first-client-supplemental-20270101'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Validate source links and diagnostics before browser execution
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          python3 -m unittest discover -s tests/python -p test_executed_test_evidence.py -v
+          python3 -m unittest discover -s tests/python -p test_supplemental_evidence.py -v
+          python3 -m unittest discover -s tests/python -p test_qa_storefront_diagnostics.py -v
+          node --test tests/product-gate-safe-diagnostics.test.mjs tests/qbe-product-gate-diagnostics.test.mjs
+      - name: Install pinned dependencies
+        run: |
+          bash scripts/qa-ci-setup.sh npm
+          bash scripts/qa-ci-setup.sh system
+          bash scripts/qa-ci-setup.sh browsers
+      - name: Verify actual browser annotations across configured projects
+        run: npx playwright test tests/browser-evidence.spec.ts --project=desktop --project=Firefox --project=WebKit --project=mobile --reporter=line
+      - name: Verify two offline reinstalls and repeated runtime recovery
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/check-runtime-offline-reinstall.mjs > "$RUNNER_TEMP/qa-offline-reinstall.json"
+          for attempt in 1 2; do
+            node scripts/qa-runtime-probe.mjs "$GITHUB_WORKSPACE" > "$RUNNER_TEMP/qa-runtime-$attempt.json"
+          done
+          node -e "const fs=require('fs');const base=process.env.RUNNER_TEMP;const a=JSON.parse(fs.readFileSync(base+'/qa-offline-reinstall.json'));const probes=[1,2].map(n=>JSON.parse(fs.readFileSync(base+'/qa-runtime-'+n+'.json')));if(a.installs!==2 || a.status!=='PASS' || probes.some(p=>p.status!=='LOCAL_PASS'||Object.values(p.browsers).some(v=>v!=='PASS')))process.exit(1);console.log('OFFLINE_INSTALLS 2 RUNTIME_PROBES 2')"
+      - name: Observe loopback TLS and mixed-content behavior in three browsers
+        shell: bash
+        run: |
+          set -euo pipefail
+          report="$RUNNER_TEMP/qa-transport-observations.json"
+          passed=0
+          for attempt in 1 2 3; do
+            if node scripts/ecja-local-transport.mjs > "$report"; then
+              passed=1
+              break
+            fi
+            # A browser can return an unclassified navigation error. Retry the
+            # entire observation with fresh browsers and certificates. Every
+            # case must pass together in one attempt. Other failures stop.
+            node -e "const fs=require('fs');let r;try{r=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/qa-transport-observations.json'))}catch{process.exit(1)};const p=Array.isArray(r.rows)?r.rows.flatMap(x=>x.projects||[]):[];const bad=p.filter(x=>x.status!=='observed');if(!bad.length||bad.some(x=>x.status!=='failed'||x.reason!=='TLS_ERROR_UNCLASSIFIED'))process.exit(1)"
+            echo "RETRY_UNCLASSIFIED_TLS $attempt"
+          done
+          [[ "$passed" == 1 ]] || { echo 'TLS_OBSERVATION_INCOMPLETE'; exit 1; }
+          node -e "const r=require(process.env.RUNNER_TEMP+'/qa-transport-observations.json'); if(!r.complete || r.independentlyCertified || r.releaseAuthorized || r.rows.length!==2) process.exit(1); console.log('LOCAL_TRANSPORT_CASES '+r.rows.length)"
+      - name: Classify repeated PDF failures
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/qa-instrument-pdf-guard.py
+          trap 'git restore -- lib/client-pdf-structure.mjs' EXIT
+          node scripts/qa-gate-pair-diagnostic.mjs
+
+# Repeat with the unmodified inventory-dependent tests excluded.

@@ -1,0 +1,12 @@
+Source bb02eeb523978ebb3440cf0b9f4f07eef3306bd4
+Command PLAYWRIGHT_BROWSERS_PATH=/tmp/qa-diagnostic-playwright PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1 QA_EH_CHROMIUM=/tmp/qa-diagnostic-playwright/chromium-1260/chrome-linux64/chrome node --test --test-reporter=spec --test-concurrency=1 tests/phase-eh-browser.test.mjs
+Raw output SHA-256 6509fb8013bf23aa7cae9f3801fdf6ff5d763392405f3b0bb7f59b31d6b164bb
+✔ E-07 actual EL and EN PDFs pass physical page, font and raster checks
+✔ F-08 ten controlled storefronts are discovered without per-shop code changes
+✔ H-03 Chromium Firefox and WebKit execute scoped UI and API checks
+✔ H-04 dashboard reports measured progress and browser attribution
+✔ H-05 bilingual PDF and screenshot package is staged privately
+✔ H-06 publication requires approval bound to the exact package
+✔ H-07 private delivery publishes atomically and completes 20 synthetic orders
+✔ H-08 one scoped retest checks fixes after approved delivery
+Synthetic orders 20/20; operator time unmeasured

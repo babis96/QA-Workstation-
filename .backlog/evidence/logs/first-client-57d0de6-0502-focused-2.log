@@ -1,0 +1,14 @@
+Source 57d0de66a4f3af1e9d1371ca668b35001bb33345
+Command node --test --test-reporter=spec --test-concurrency=1 tests/qa-repair-webkit.test.mjs tests/qa-wsl-evidence.test.mjs
+Raw output SHA-256 bac88ac6d12d554c4e7f384f5e8b302f9031bd6ab0ad597da8e16f1f5ab8fd8f
+✔ WSL mode rejects a non-WSL kernel before executing any checks
+✔ browser failure categories omit raw paths and distinguish missing dependencies
+✔ different runtime lockfiles are rejected before execution
+✔ each failed observation prevents a successful status
+✔ failure stops the repair before evidence and non-WSL is rejected
+✔ local observations cannot certify checkpoints or claim WSL
+✔ missing pinned Playwright is blocked before installation
+✔ real local CLI exercises clean shells and interrupted SQLite recovery
+✔ registered WSL signatures verify independently and reject altered or stale synthetic evidence
+✔ repair requires explicit consent and check mode never installs
+✔ repair runs pinned system and browser installation before WSL evidence

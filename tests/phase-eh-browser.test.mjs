@@ -16,6 +16,7 @@ import {createShop,shopThemes} from '../fixtures/phase-eh-shops.mjs';
 import {createPlatformBenchmark,platformSamples} from '../fixtures/platform-benchmark.mjs';
 import {createDiscoveryCatalog} from '../fixtures/discovery-catalog.mjs';
 import {createOnboardingSample,onboardingSamples} from '../fixtures/onboarding-benchmark.mjs';
+import {prepareFixtureFindingReview,renderFixtureFindingReview} from '../lib/phase-eh-service.mjs';
 import {findingAssessmentDigest} from '../lib/finding-assessment.mjs';
 import {testFindingReviewer} from './helpers/finding-review.mjs';
 import {testDeliveryReviewer} from './helpers/delivery-review.mjs';
@@ -232,10 +233,26 @@ test('H-05 bilingual PDF and screenshot package is staged privately',{timeout:30
    findingId:actualId,evidenceSha256,reviewerId:'reviewer_a',decision:'approved',severity:'high',confidence:'high',
    impact:{en:'Reviewed displayed total mismatch.',el:'Ελεγμένη διαφορά εμφανιζόμενου συνόλου.'},
    issuedAt:now-1000,expiresAt:now+60000});
+  const pendingDesk=prepareFixtureFindingReview(audit,{evidenceTrust,requireSignedEvidence:true});
+  assert.equal(pendingDesk.topPriorities.length,0);
+  const preview=renderFixtureFindingReview(audit,{evidenceTrust,requireSignedEvidence:true,limit:1});
+  assert.match(preview,/Private finding review/);assert.match(preview,/data:image\/png;base64,/);
+  assert.ok(pendingDesk.rows.some(r=>r.findingId===actualId&&r.evidenceSha256===evidenceSha256));
+  const approvedDesk=prepareFixtureFindingReview(audit,{evidenceTrust,requireSignedEvidence:true,assessments:[assessment]});
+  assert.equal(approvedDesk.topPriorities[0].findingId,actualId);
+  assert.equal(approvedDesk.topPriorities[0].severity,'high');
   await assert.rejects(stageDelivery(audit,{directory:path.join(root,'forged-review.pending'),executablePath,evidenceTrust,requireSignedEvidence:true,
    assessments:[{...assessment,payload:{...assessment.payload,severity:'critical'}}]}),/SIGNATURE_INVALID/);
   stage=await stageDelivery(audit,{directory:path.join(root,'order.pending'),site:'Controlled shop',executablePath,evidenceTrust,requireSignedEvidence:true,
    assessments:[assessment]});
+  for(const [lang,impact] of [['en','Reviewed displayed total mismatch.'],['el','Ελεγμένη διαφορά εμφανιζόμενου συνόλου.']]){
+   const html=fs.readFileSync(path.join(stage.directory,'premium-'+lang+'.html'),'utf8');
+   const cover=html.match(/<section id="cover"[\s\S]*?<\/section>/)?.[0];
+   const roadmap=html.match(/<section id="remediation"[\s\S]*?<\/section>/)?.[0];
+   assert.ok(cover?.includes(impact),'signed finding impact must appear on the cover');
+   assert.match(cover,/A-\d{3} · /,'cover links to the reviewed finding');
+   assert.ok(roadmap?.includes(lang==='en'?'Effort not estimated':'Χωρίς εκτίμηση προσπάθειας'));
+  }
  }finally{reviewer.restore();}
  const receipt=JSON.parse(fs.readFileSync(path.join(stage.directory,'receipt.json')));
  const provenance=receipt.captureProvenance;

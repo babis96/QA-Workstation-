@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "task": "QA-0525",
+  "status": "LOCAL_GATE_PASS",
+  "sourceCommit": "3574b024823d05736b28ef3c46c5685e7644acef",
+  "observedAt": "2027-01-01T22:09:06.712Z",
+  "scope": "Synthetic CI verification of PDF structural inspection and mandatory local product gate only.",
+  "ci": {
+    "run": 53205687645,
+    "job": 164762754089,
+    "url": "https://github.com/babis96/QA-Workstation-/actions/runs/53205687645",
+    "conclusion": "success"
+  },
+  "checks": {
+    "targetedPassed": true,
+    "targetedTests": 14,
+    "backlogProtocolTests": 11,
+    "mandatoryPassed": true,
+    "mandatorySuites": 42,
+    "mandatoryNamedTests": 126,
+    "browserRepetitions": 2
+  },
+  "sourceArtifacts": {
+    "lib/client-pdf-structure.mjs": "b1e0b92fae8f55b52d1c34ae1736a51f2330759f76e559615227086425de6b6c",
+    "lib/client-pdf-names.py": "64242c3cae4932b519aaff4fec993f70194d0ef0bc1466acb5f4daec9dfd2d3f",
+    "lib/client-pdf-parser-runtime.mjs": "bd75ad93bd1f569419026252524e49310492ec7410a6937bb65d323baaf7202d",
+    "lib/runtime-preflight.mjs": "53b53f425ff84c5387b1f39dc85498edbc1341bea5b0ec2905129006833aa59e",
+    "scripts/qa-pdf-parser-setup.sh": "faf2ecb8bb33d6b4f9d67e2e02f68447a54bc63158fbca48251b905fd7c23f7a",
+    "scripts/qa-ci-setup.sh": "4c300a6ab63579f3d653f56eb75eaee081b329ec762acfc0935164002404d5a2",
+    "requirements-pdf.txt": "6b9d3af92e9bdb2317e9ac845c8349f4b6a44b7d05e628ea717938589b583fc2",
+    "tests/qa-pdf-name-context.test.mjs": "491dfb51487f91084f52f616beba78b6a11f1babbc8ee73d4375e689296bf320",
+    "config/first-client-export-inventory.json": "b751976525a4311989a649f3b309c786631e4fc9acbd16a6d0828684b63b7732"
+  },
+  "affectedPriorCandidates": [
+    "QA-0502",
+    "QA-0505",
+    "QA-0519"
+  ],
+  "limitations": [
+    "The reviewed diagnostic evidence did not establish the syntactic context of the historical AA match.",
+    "Prior candidate receipts remain scoped to their original commits; the current source and supplemental checks require independent review.",
+    "No independent certification, real pilot, commercial approval or release authorization is established."
+  ],
+  "independentlyCertified": false,
+  "releaseAuthorized": false
+}

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "package_id": "QA-0516",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "baeb0cadc4f8082e9d7d8b6325d7bcb54479218a",
+  "source_commit": "e594355b928b8464ad056af1bb6ac17c91869304",
   "engineering_complete": false,
   "artifacts": [
     {
@@ -15,7 +15,7 @@
     },
     {
       "path": "lib/phase-eh-service.mjs",
-      "sha256": "6476f1a3e3d2d683bf2c401b779168b8f259828ca0681f11f6c356e44ce8538e"
+      "sha256": "fbdf9b53ad14de3b6b2f6d82ae5f043a8f992197c1adcfe6864f2fa85916f855"
     },
     {
       "path": "tests/dashboard-retest-proof.test.mjs",
@@ -70,7 +70,78 @@
       "raw_sha256": "2a7361376145a29818b8756471cf743b5cc1387ab86e3bd9bb78b3637ca4b1dc",
       "log_path": ".backlog/evidence/logs/QA-0516-r1.log",
       "log_sha256": "4558f7f13fa2dc439c8f96a023d51d96cccc7257d136b00d5312633e4cee1409",
-      "environment": "Clean detached checkout; diagnostic Chromium 158 where used. No independent certification."
+      "environment": "Clean detached checkout; diagnostic Chromium 158 where used. No independent certification.",
+      "source_commit": "baeb0cadc4f8082e9d7d8b6325d7bcb54479218a",
+      "evidence_scope": "Historical local observation at the recorded source commit. Re-evaluation is required for current acceptance."
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/fixture-retest-recovery.test.mjs tests/fixture-retest-chromium.test.mjs tests/fixture-retest-findings.test.mjs tests/private-retest-revisions.test.mjs tests/dashboard-retest-proof.test.mjs",
+      "exit_code": 0,
+      "executed": 20,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "a different declared build and identical scoped check are required to close",
+        "unscoped historical failures and duplicate check IDs cannot establish a fix",
+        "skipped runs retain the original failure and all failing builds",
+        "a different tenant never inherits a prior register",
+        "legacy incomplete registers cannot be upgraded by assuming the latest build",
+        "bounded failure history cannot silently discard a failing build",
+        "release decisions require a consistent scoped retest and reject reopened findings",
+        "fixture retest compares actual Chromium observations and leaves missing engines unverified",
+        "retest classifies each resolved open and new finding in the same case",
+        "retest marks unchanged missing or unrelated versions and observations unverified",
+        "retest refuses duplicate or uncertain findings and detects malformed rows",
+        "fixture store version is part of the approval digest before traffic",
+        "staging rejects an unbound fixture version before creating a package",
+        "incomparable retest does not consume the one available claim",
+        "a killed worker after claim resumes once and replays the stored comparison",
+        "a killed worker after starting cannot repeat an uncertain retest",
+        "v22 migration preserves legacy claims and refuses to resume them",
+        "saved revisions preserve browser identities across comparisons",
+        "revision storage rejects public roots, unsafe files and replacement",
+        "export inventory includes modules whose names end in retest"
+      ],
+      "raw_sha256": "89f59675b6abcff7c27bf0acab830cd949f29b82291c2efe5286c1c68e662e76",
+      "log_path": ".backlog/evidence/logs/first-client-0516-db1525.log",
+      "log_sha256": "89f59675b6abcff7c27bf0acab830cd949f29b82291c2efe5286c1c68e662e76",
+      "source_commit": "db15255aae31bfa080f0834dc3d402ee303ac5e6",
+      "environment": "Clean source checkout, synthetic local tests. Browser-specific full matrix requires CI."
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/fixture-retest-recovery.test.mjs tests/fixture-retest-chromium.test.mjs tests/fixture-retest-findings.test.mjs tests/private-retest-revisions.test.mjs tests/dashboard-retest-proof.test.mjs",
+      "exit_code": 0,
+      "executed": 20,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "a different declared build and identical scoped check are required to close",
+        "unscoped historical failures and duplicate check IDs cannot establish a fix",
+        "skipped runs retain the original failure and all failing builds",
+        "a different tenant never inherits a prior register",
+        "legacy incomplete registers cannot be upgraded by assuming the latest build",
+        "bounded failure history cannot silently discard a failing build",
+        "release decisions require a consistent scoped retest and reject reopened findings",
+        "fixture retest compares actual Chromium observations and leaves missing engines unverified",
+        "retest classifies each resolved open and new finding in the same case",
+        "retest marks unchanged missing or unrelated versions and observations unverified",
+        "retest refuses duplicate or uncertain findings and detects malformed rows",
+        "fixture store version is part of the approval digest before traffic",
+        "staging rejects an unbound fixture version before creating a package",
+        "incomparable retest does not consume the one available claim",
+        "a killed worker after claim resumes once and replays the stored comparison",
+        "a killed worker after starting cannot repeat an uncertain retest",
+        "v22 migration preserves legacy claims and refuses to resume them",
+        "saved revisions preserve browser identities across comparisons",
+        "revision storage rejects public roots, unsafe files and replacement",
+        "export inventory includes modules whose names end in retest"
+      ],
+      "raw_sha256": "d82ba4279d05d8eaacdac5b8784e168ae5611ce4f6c9dce971387c59d6402bc4",
+      "log_path": ".backlog/evidence/logs/first-client-e594355-0516.log",
+      "log_sha256": "d82ba4279d05d8eaacdac5b8784e168ae5611ce4f6c9dce971387c59d6402bc4",
+      "source_commit": "e594355b928b8464ad056af1bb6ac17c91869304",
+      "environment": "Clean source checkout, local Linux and Node 24. Diagnostic Chromium 158 where used. Pinned browsers and native Windows require CI. No independent certification.",
+      "evidence_scope": "Local synthetic checks only. Historical runs retain their own source revisions."
     }
   ],
   "coverage": [
@@ -242,7 +313,7 @@
       "remaining": "Original acceptance requires independent review. A real developer reproduction and a matching authorized clean retest remain unverified. Uncomparable builds stay unverified."
     }
   ],
-  "environment": "Clean detached checkout. All recorded checks are local synthetic observations.",
+  "environment": "Local synthetic observations with source commits recorded per run. Native Windows and the full pinned three-browser matrix require the branch CI jobs. Historical runs are scoped to their original source.",
   "remaining": [
     "A real developer reproduction and a matching authorized clean retest remain unverified. Uncomparable builds stay unverified.",
     "Independent native verification of all original acceptance criteria."

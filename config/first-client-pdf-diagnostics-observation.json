@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "baselineCommit": "47632352de6bd47d3893d56815d75bd05cebb5b5",
+  "scope": "CI observations only. No independent certification or release authorization.",
+  "engineering": {
+    "run": 53184849026,
+    "conclusion": "success",
+    "packagesPassed": 18,
+    "requiredChecksPassed": 198
+  },
+  "originalFullWorkflow": {
+    "run": 53184849004,
+    "attempts": [
+      {
+        "job": 164696632768,
+        "conclusion": "failure"
+      },
+      {
+        "job": 164700518130,
+        "conclusion": "failure"
+      }
+    ],
+    "failedSuite": "tests/phase-eh-browser.test.mjs",
+    "failedTest": "H-07",
+    "code": "PDF_ACTIVE_ACTION",
+    "independentJob": "skipped"
+  },
+  "diagnostics": [
+    {
+      "run": 53189221930,
+      "job": 164710462159,
+      "conclusion": "failure",
+      "observed": {
+        "name": "AA",
+        "location": "outside-stream-approximate",
+        "context": "not determined"
+      }
+    },
+    {
+      "run": 53190016792,
+      "conclusion": "success",
+      "scope": "Full mandatory gate with diagnostic preload on supplemental branch"
+    },
+    {
+      "run": 53191892773,
+      "conclusion": "success",
+      "scope": "Four browser suite repetitions with diagnostic preload"
+    },
+    {
+      "run": 53198080613,
+      "conclusion": "success",
+      "scope": "Four browser suite repetitions with disposable source instrumentation"
+    }
+  ],
+  "limitations": [
+    "The original failure has not been resolved. The diagnostic success does not establish stable behavior.",
+    "The exact PDF syntactic context of the AA match is unknown.",
+    "Original independent reviews, authorized real-pilot evidence and commercial approval remain external."
+  ]
+}

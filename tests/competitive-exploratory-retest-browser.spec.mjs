@@ -13,7 +13,7 @@ test('private baseline and retest report render in Chromium PDF',async()=>{
  fs.copyFileSync(path.join(repo,'dashboard.template.html'),path.join(root,'dashboard.template.html'));
  function run(status,baseline){
  const scope={client:'alpha',environment:'fixture',origin:'http://127.0.0.1',id:'checkout',variant:'standard'};
- const results=JSON.stringify({stats:{startTime:'2026-01-01T00:00:00Z',expected:status==='passed'?1:0,unexpected:status==='failed'?1:0},suites:[{title:'alpha',specs:[{title:'checkout',tests:[{projectName:'desktop',status:status==='passed'?'expected':'unexpected',annotations:[{type:'checkout-scope',description:JSON.stringify(scope)}],results:[{status}]}]}]}]});
+ const results=JSON.stringify({stats:{startTime:'2026-01-01T00:00:00Z',expected:status==='passed'?1:0,unexpected:status==='failed'?1:0},suites:[{title:'alpha',specs:[{title:'checkout',tests:[{projectName:'desktop',status:status==='passed'?'expected':'unexpected',annotations:[{type:'checkout-scope',description:JSON.stringify(scope)},{type:'browser-evidence',description:JSON.stringify({engine:'chromium',version:'synthetic-fixture',viewport:{width:1280,height:720},context:'desktop-context'})}],results:[{status}]}]}]}]});
  const key=createHash('sha256').update(results).digest('hex');
  fs.writeFileSync(path.join(root,'results.json'),results);
  const env={...process.env,QA_REPORT_SITE:'alpha',QA_EXPLORATORY_REPORT_ROOT:reportRoot,QA_EXPLORATORY_PRIVATE_ROOT:path.join(root,'observations'),QA_EXPLORATORY_TENANT:'alpha',QA_EXPLORATORY_ORDER:'order-a',QA_EXPLORATORY_RUN:key,QA_RETEST_ROOT:path.join(root,'history'),QA_RETEST_BASELINE:baseline||''};

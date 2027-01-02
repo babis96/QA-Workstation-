@@ -2,20 +2,56 @@
   "schema_version": 1,
   "package_id": "QA-0512",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "1ed6e33c70bb42e04a3218a17bc9d5ce1b5d294f",
+  "source_commit": "e594355b928b8464ad056af1bb6ac17c91869304",
   "engineering_complete": false,
   "artifacts": [
     {
+      "path": "lib/accessibility-evidence.cjs",
+      "sha256": "4326b1900193c191bd96cd95189346d318148858448122c83b98bb33ebac99dd"
+    },
+    {
+      "path": "lib/browser-evidence.cjs",
+      "sha256": "c6d0908bb6e5ee84fc1464a3b978073f51a3edda80e11546353c808ca5db09ed"
+    },
+    {
+      "path": "lib/browser-matrix.cjs",
+      "sha256": "88ce9bce29ddd87a05b81c1539df49d60ba3eb2d55cf99268cb94f731672e39a"
+    },
+    {
       "path": "lib/client-artifact-privacy.mjs",
       "sha256": "401df390cbc03daa288c966dd4ff378e28fb5185bd03d42358c44f6d9f27778a"
+    },
+    {
+      "path": "lib/comparison-proof.mjs",
+      "sha256": "e2bcb905093b1e379b0ba001dad176f4a971d18daa5c443befede740fe382ce6"
+    },
+    {
+      "path": "lib/competitive-accessibility.mjs",
+      "sha256": "69223b80cc9f0f99ccc07b1ac761494f92383d228c59bb6f452acbbee79b07fd"
     },
     {
       "path": "lib/fixture-result-model.cjs",
       "sha256": "d1d21f5bcc2d65f8539868578ea3d2c73d43b82da45789fa4ec01fc48a737079"
     },
     {
+      "path": "lib/integrated_git_verifier.py",
+      "sha256": "f9158279e67071cfcb4233d59524d827cd05e111ed5da70ab841e7d3014f183e"
+    },
+    {
+      "path": "lib/lab-comparison.cjs",
+      "sha256": "ac40f91bd6ac3e29212f3e85c063b9b4fbd6762ff9335bfa7324901fa9d71575"
+    },
+    {
+      "path": "lib/legacy-failure-cause.cjs",
+      "sha256": "f71d88ac1f7978ee63eacc029ce7f33c8bfd686c76dbee41636a469777c1428d"
+    },
+    {
+      "path": "lib/legacy-json-ingestion.cjs",
+      "sha256": "0efdd4a0420e9d1554402e7b7cb2278bd31bfb5c52683fc9329c07e7f664901b"
+    },
+    {
       "path": "lib/phase-eh-service.mjs",
-      "sha256": "6476f1a3e3d2d683bf2c401b779168b8f259828ca0681f11f6c356e44ce8538e"
+      "sha256": "fbdf9b53ad14de3b6b2f6d82ae5f043a8f992197c1adcfe6864f2fa85916f855"
     },
     {
       "path": "lib/product-report-analysis.mjs",
@@ -34,12 +70,40 @@
       "sha256": "dd9fb5369d519485b3910ce4c9dfd6ce1eec633fa063230a9887db87868d52ba"
     },
     {
+      "path": "scripts/attest-store-build.mjs",
+      "sha256": "0b85d401c80fcb4145f0c6224f5750db2993264d2fc40f43c4bd838168737073"
+    },
+    {
+      "path": "tests/browser-evidence.spec.ts",
+      "sha256": "eb1a1acb879742c76ce9b8fbf8219434b8dbf86b2135c942bd53d4ab8dc8fca8"
+    },
+    {
+      "path": "tests/comparison-proof.test.mjs",
+      "sha256": "98edaa0d862a240b040d6140817520fcfc01d6d2707c6e4066cd43524f14585b"
+    },
+    {
       "path": "tests/ecja-local-ledger.test.mjs",
       "sha256": "aa3ba331d306bbb64ebcdeafbaf744196f35f11e508a89fe4983191869a4b6f6"
     },
     {
       "path": "tests/first-client-browser-evidence.test.mjs",
       "sha256": "530f9d73debca83e4e42ce65607949ace45b6899ef5a42f6c3f2d01b0c55b91e"
+    },
+    {
+      "path": "tests/first-client-browser-runtime.test.mjs",
+      "sha256": "25606e72bf6d47f7c153500845f088dd8e1389bb6a6997faf798c51f161f65f4"
+    },
+    {
+      "path": "tests/first-client-failure-cause.test.mjs",
+      "sha256": "e7b7f674dc1e2a39fa4905ca7c2f8300bf6be89681c95c08595f8e7952da86c1"
+    },
+    {
+      "path": "tests/first-client-legacy-evidence.test.mjs",
+      "sha256": "7bc5ac9bb6cbae1db615adebb453ecbe072e651cf484eaa2ea602ad7433d70ff"
+    },
+    {
+      "path": "tests/python/test_integrated_git_verifier.py",
+      "sha256": "bc25b19297dec2d5e0ea80cd66c0b28da5a6a6ba12e941491d6189ebb3b5d83f"
     },
     {
       "path": "tests/qbe-evidence-provenance.test.cjs",
@@ -89,7 +153,9 @@
       "raw_sha256": "a0e18f6c9b5787a16ab3f786e81fa48ab05d496935a79af099d89dc4aba81c4c",
       "log_path": ".backlog/evidence/logs/QA-0512-r1.log",
       "log_sha256": "8aa00a9aa043916c2dcb868001e590bbcdc303d368cdd8a48c6403de8ada455f",
-      "environment": "Clean detached checkout; diagnostic Chromium 158 where used. No independent certification."
+      "environment": "Clean detached checkout; diagnostic Chromium 158 where used. No independent certification.",
+      "source_commit": "1ed6e33c70bb42e04a3218a17bc9d5ce1b5d294f",
+      "evidence_scope": "Historical local observation at the recorded source commit. Re-evaluation is required for current acceptance."
     },
     {
       "command": "node --test --test-reporter=spec --test-concurrency=1 tests/first-client-browser-evidence.test.mjs tests/product-local-workflows.test.mjs",
@@ -140,7 +206,164 @@
       "log_path": ".backlog/evidence/logs/QA-0512-browser-1ed6e33-r0.log",
       "log_sha256": "145d9648ea088dbfc70502dbf0e2f6b6fa48cfc5a6887ca4f2f8af77be640624",
       "environment": "Clean source-bound local synthetic checks. No independent certification.",
-      "source_commit": "1ed6e33c70bb42e04a3218a17bc9d5ce1b5d294f"
+      "source_commit": "1ed6e33c70bb42e04a3218a17bc9d5ce1b5d294f",
+      "evidence_scope": "Historical local observation at the recorded source commit. Re-evaluation is required for current acceptance."
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/qbe-evidence-provenance.test.cjs tests/qbe-fixture-evidence.test.cjs tests/scoped-evidence.test.mjs tests/qbe-evidence-sanitization.test.cjs tests/qbe-evidence-scope-boundary.test.cjs tests/qbe-evidence-rendering.test.mjs tests/ecja-local-ledger.test.mjs tests/first-client-legacy-evidence.test.mjs tests/first-client-browser-evidence.test.mjs",
+      "exit_code": 0,
+      "executed": 20,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "local evidence binds scope, source, case outcomes, counts and limitations",
+        "same-run browser evidence preserves engine and sorts deterministically",
+        "browser evidence does not merge conflicting outcomes for the same identity",
+        "separate browser runs require distinct evidence for repeated confidence",
+        "a non-reproduced observation alone cannot imply conflicting evidence",
+        "legacy malformed JSON is quarantined without leaking its contents",
+        "lab comparison recomputes medians and refuses changed conditions or field data",
+        "browser and accessibility evidence retain scope without raw selectors or private text",
+        "dashboard quarantines optional data and refuses malformed scope and manual notes",
+        "browser-specific failures require distinct engines with comparable runtime conditions",
+        "exported capture bytes are checked against finding scope and provenance",
+        "receipt scope identity fingerprint and capture metadata changes fail closed",
+        "replacing image and its file checksum cannot bypass capture provenance",
+        "unbound fixture audits are rejected and bilingual reports render real PDFs",
+        "evidence uses strict scope and finding allowlist",
+        "mixed and stale evidence cannot enter review or publication",
+        "signed screenshot and trace receipts bind scope, revision, browser, time and bytes",
+        "fixture evidence hides raw paths and groups duplicate findings",
+        "captures bind scope, revision, case, browser, viewport, finding and bytes",
+        "tampering with bytes, metadata or signature is rejected"
+      ],
+      "raw_sha256": "72dd6878c842a0ad6a2477176f88bd7a5eccea6b8b7eac018b92df6486a3e67c",
+      "log_path": ".backlog/evidence/logs/first-client-0512-db1525.log",
+      "log_sha256": "72dd6878c842a0ad6a2477176f88bd7a5eccea6b8b7eac018b92df6486a3e67c",
+      "source_commit": "db15255aae31bfa080f0834dc3d402ee303ac5e6",
+      "environment": "Clean source checkout, synthetic local tests. Browser-specific full matrix requires CI."
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/product-gate-attestation.test.mjs tests/product-gate-verifier.test.mjs tests/product-gate-safe-diagnostics.test.mjs tests/first-client-review-desk.test.mjs tests/comparison-proof.test.mjs tests/first-client-failure-cause.test.mjs",
+      "exit_code": 0,
+      "executed": 21,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "comparison binds tenant, origin, policy and baseline while allowing a new build",
+        "foreign or same-build retests cannot close or expose a private ledger",
+        "unbound historical ledgers cannot be silently adopted",
+        "a build with a previously observed failure cannot close the finding",
+        "comparison refuses public, linked and oversized input files",
+        "signed build provenance rejects tampering, foreign scope and expired evidence",
+        "comparison CLI binds signed deployments and protects the ledger from untrusted input",
+        "offline build signing binds independently pinned bytes and refuses unsafe files",
+        "financial failure causes retain the asserted field and do not infer a selector failure",
+        "unclassified failures cannot acquire a financial or visibility cause from arbitrary text",
+        "report intelligence retains distinct financial and unknown causes for the original cases",
+        "review desk ranks only approved findings and preserves evidence and action criteria",
+        "finding review rejects a producer using the same signing key",
+        "finding review desk rejects a fabricated or altered fixture audit",
+        "private review previews escape text and reject changed capture bytes",
+        "dashboard and CLI fail closed without independently pinned complete gate evidence",
+        "gate diagnostics expose only pinned names and fixed categories",
+        "gate diagnostics allow only fixed source locations and error codes",
+        "mandatory verifier rejects missing, duplicate, skipped and forged summaries",
+        "mandatory verifier rejects missing or misplaced TAP plans and truncated trailers",
+        "mandatory suite paths accept both module formats and reject traversal"
+      ],
+      "raw_sha256": "3b03c60fab5e1468b5754ac9d4994e5c41550189e9917b54c3987855adafccbb",
+      "log_path": ".backlog/evidence/logs/first-client-4a902a-extra.log",
+      "log_sha256": "3b03c60fab5e1468b5754ac9d4994e5c41550189e9917b54c3987855adafccbb",
+      "source_commit": "4a902a02ae0d697aef3608c549d32de3af4e0cb8",
+      "environment": "Clean source checkout, synthetic local tests."
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-name-pattern='runtime (chromium|firefox)|axe records' tests/first-client-browser-runtime.test.mjs",
+      "exit_code": 0,
+      "executed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "runtime chromium records actual version viewport and emulation",
+        "runtime firefox records actual version viewport and emulation",
+        "axe records affected elements without exposing private labels or claiming compliance"
+      ],
+      "raw_sha256": "419fd99b66b3e0774ec3ff14f4b00d62e87ac4f9eeed9c0b56f24f214b0aebd1",
+      "log_path": ".backlog/evidence/logs/first-client-4a902a-browser-local.log",
+      "log_sha256": "419fd99b66b3e0774ec3ff14f4b00d62e87ac4f9eeed9c0b56f24f214b0aebd1",
+      "source_commit": "4a902a02ae0d697aef3608c549d32de3af4e0cb8",
+      "environment": "Clean source checkout. Chromium diagnostic binary and Firefox; WebKit not exercised locally."
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/python -p test_integrated_git_verifier.py -v",
+      "exit_code": 0,
+      "executed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "test_changed_manifest_is_rejected_before_parsing",
+        "test_cli_requires_explicit_trust_anchor",
+        "test_duplicate_json_keys_and_corrupt_git_objects_fail_closed",
+        "test_forged_manifest_with_matching_digest_still_fails_object_comparison",
+        "test_nested_binary_add_delete_and_mode_changes",
+        "test_pinned_git_objects_match_manifest",
+        "test_valid_but_different_commit_is_rejected"
+      ],
+      "raw_sha256": "380e558d1c46a1588728d494707f54fd046be0432ea9bd41cfcd3640796ee682",
+      "log_path": ".backlog/evidence/logs/first-client-4a902a-git-proof.log",
+      "log_sha256": "380e558d1c46a1588728d494707f54fd046be0432ea9bd41cfcd3640796ee682",
+      "source_commit": "4a902a02ae0d697aef3608c549d32de3af4e0cb8",
+      "environment": "Clean source checkout. Python unittest results normalized to named success lines."
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/phase-eh.test.mjs tests/first-client-network-safety.test.mjs tests/first-client-preflight.test.mjs",
+      "exit_code": 0,
+      "executed": 34,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "HTTP 300 stops queued HTTP and TLS requests",
+        "HTTP 301 stops queued HTTP and TLS requests",
+        "HTTP 302 stops queued HTTP and TLS requests",
+        "HTTP 303 stops queued HTTP and TLS requests",
+        "HTTP 304 stops queued HTTP and TLS requests",
+        "HTTP 307 stops queued HTTP and TLS requests",
+        "HTTP 308 stops queued HTTP and TLS requests",
+        "browser redirects stop the entire queued fixture route",
+        "readiness and HEAD preflight deny missing or foreign scope without contact",
+        "E-01 pinned checkpoint and all 33 decision identifiers",
+        "E-02 private trace and public metadata have separate boundaries",
+        "E-03 binary evidence requires matching tenant, order and run",
+        "E-04 legacy export inventory detects changes and public schema rejects extra fields",
+        "E-05 skipped, todo, duplicate and missing mandatory gates cannot pass",
+        "E-06 independent receipt verification detects output and source tampering",
+        "F-01 detect platform from observed signals and preserve ambiguity",
+        "F-02 discovery graph bounds scope and rejects external links",
+        "F-03 plans derive from observed capabilities and approved oracles",
+        "F-04 selector alternatives are bounded and ambiguous candidates cannot authorize actions",
+        "F-05 missing prerequisites and oracles remain visible in generated plans",
+        "F-06 locale and cookie handling require consent review",
+        "F-07 recovery excludes completed pages and bounds retry queue",
+        "G-01 quantities and integer minor units preserve totals",
+        "G-02 coupons and discount bounds are enforced",
+        "G-03 tax rounding and shipping tax use explicit policies",
+        "G-04 shipping boundaries cover below, at and above threshold",
+        "G-05 UI and API discrepancies are attributed independently",
+        "G-06 stock and quantity mismatches remain distinct",
+        "G-07 duplicate orders and refund limits are detected without real payments",
+        "G-08 replay requires distinct captures and matching scope",
+        "G-09 seeded benchmark measures recall and precision with healthy controls",
+        "G-10 impact avoids claiming a charge or severity without evidence",
+        "H-01 onboarding validates scope and keeps live execution disabled",
+        "H-02 permissions expire and deny other tenants and write actions"
+      ],
+      "raw_sha256": "4b9250160aafa16ab9e7c1dfa765ab30ce67822f81f7fc3e01aa67f3fed4f7dc",
+      "log_path": ".backlog/evidence/logs/first-client-e594355-0512.log",
+      "log_sha256": "4b9250160aafa16ab9e7c1dfa765ab30ce67822f81f7fc3e01aa67f3fed4f7dc",
+      "source_commit": "e594355b928b8464ad056af1bb6ac17c91869304",
+      "environment": "Clean source checkout, local Linux and Node 24. Diagnostic Chromium 158 where used. Pinned browsers and native Windows require CI. No independent certification.",
+      "evidence_scope": "Local synthetic checks only. Historical runs retain their own source revisions."
     }
   ],
   "coverage": [
@@ -219,9 +442,14 @@
       "acceptance": [
         "AC1"
       ],
-      "disposition": "UNVERIFIED",
-      "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. Independent review of every original evidence contract and complete report/receipt reconciliation remains required. Signed test keys are synthetic."
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/first-client-failure-cause.test.mjs",
+          "namedCheck": "financial failure causes retain the asserted field and do not infer a selector failure"
+        }
+      ],
+      "remaining": "The asserted financial fields are preserved in local tests. Independent semantic review remains required."
     },
     {
       "id": "FIX-006-04",
@@ -243,8 +471,13 @@
         "AC1"
       ],
       "disposition": "UNVERIFIED",
-      "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. Independent review of every original evidence contract and complete report/receipt reconciliation remains required. Signed test keys are synthetic."
+      "evidence": [
+        {
+          "path": "tests/python/test_integrated_git_verifier.py",
+          "namedCheck": "test_forged_manifest_with_matching_digest_still_fails_object_comparison"
+        }
+      ],
+      "remaining": "The pinned historical manifest and adversarial tests passed. An independently supplied digest for a new integration remains required."
     },
     {
       "id": "FIX-007-31",
@@ -324,9 +557,14 @@
         "AC2",
         "AC3"
       ],
-      "disposition": "UNVERIFIED",
-      "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. Independent review of every original evidence contract and complete report/receipt reconciliation remains required. Signed test keys are synthetic."
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/comparison-proof.test.mjs",
+          "namedCheck": "signed build provenance rejects tampering, foreign scope and expired evidence"
+        }
+      ],
+      "remaining": "Synthetic signing tests passed. Real independently supplied operator trust and review remain required."
     },
     {
       "id": "QA-0350",
@@ -335,9 +573,14 @@
         "AC2",
         "AC3"
       ],
-      "disposition": "UNVERIFIED",
-      "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. Independent review of every original evidence contract and complete report/receipt reconciliation remains required. Signed test keys are synthetic."
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/comparison-proof.test.mjs",
+          "namedCheck": "offline build signing binds independently pinned bytes and refuses unsafe files"
+        }
+      ],
+      "remaining": "Synthetic offline signing tests passed. Independently pinned real deployment digests remain external."
     },
     {
       "id": "QBE-019",
@@ -383,9 +626,14 @@
         "AC1",
         "AC2"
       ],
-      "disposition": "UNVERIFIED",
-      "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. Independent review of every original evidence contract and complete report/receipt reconciliation remains required. Signed test keys are synthetic."
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/first-client-legacy-evidence.test.mjs",
+          "namedCheck": "dashboard quarantines optional data and refuses malformed scope and manual notes"
+        }
+      ],
+      "remaining": "Synthetic legacy ingestion checks passed. Independent review of all inputs remains required."
     },
     {
       "id": "RIE-004",
@@ -472,9 +720,14 @@
         "AC1",
         "AC2"
       ],
-      "disposition": "UNVERIFIED",
-      "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. Independent review of every original evidence contract and complete report/receipt reconciliation remains required. Signed test keys are synthetic."
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/first-client-browser-runtime.test.mjs",
+          "namedCheck": "runtime chromium records actual version viewport and emulation"
+        }
+      ],
+      "remaining": "Chromium and Firefox were observed locally. WebKit and the complete pinned matrix require CI and independent review."
     },
     {
       "id": "RIE-017",
@@ -482,9 +735,14 @@
         "AC1",
         "AC2"
       ],
-      "disposition": "UNVERIFIED",
-      "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. Independent review of every original evidence contract and complete report/receipt reconciliation remains required. Signed test keys are synthetic."
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/first-client-legacy-evidence.test.mjs",
+          "namedCheck": "lab comparison recomputes medians and refuses changed conditions or field data"
+        }
+      ],
+      "remaining": "Synthetic lab comparisons passed. Independent review of measurement scope remains required."
     },
     {
       "id": "RIE-018",
@@ -492,9 +750,14 @@
         "AC1",
         "AC2"
       ],
-      "disposition": "UNVERIFIED",
-      "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. Independent review of every original evidence contract and complete report/receipt reconciliation remains required. Signed test keys are synthetic."
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/first-client-browser-runtime.test.mjs",
+          "namedCheck": "axe records affected elements without exposing private labels or claiming compliance"
+        }
+      ],
+      "remaining": "Synthetic axe observations passed. Manual accessibility review and independent verification remain required."
     },
     {
       "id": "UEA-034",
@@ -516,7 +779,7 @@
       "remaining": "Original acceptance requires independent review. Independent review of every original evidence contract and complete report/receipt reconciliation remains required. Signed test keys are synthetic."
     }
   ],
-  "environment": "Clean detached checkout. All recorded checks are local synthetic observations.",
+  "environment": "Local synthetic observations with source commits recorded per run. Native Windows and the full pinned three-browser matrix require the branch CI jobs. Historical runs are scoped to their original source.",
   "remaining": [
     "Independent review of every original evidence contract and complete report/receipt reconciliation remains required. Signed test keys are synthetic.",
     "Independent native verification of all original acceptance criteria."

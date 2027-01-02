@@ -1,0 +1,1821 @@
+{
+  "schema": 1,
+  "sourceFingerprint": "06e821fea9a05807e98efac97ac676043ff572a8f28e8e906d6f9ac442b8fe27",
+  "scopeSha256": "55be1e5b9e1b7fe01c1a0b922ef5f66c893e7bcd2e0e4ad0aa17a576d48ddfa5",
+  "environment": "pinned",
+  "checks": {
+    "node:scripts/check-phase-b-d.integration.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 3,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "64263417f35f8189a68fe30f2395254a58591134913c0ad4e4152324f5b7a435",
+      "witnesses": []
+    },
+    "node:scripts/verify-p0.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "78d268765bdbb46ec4a9c31b200f2ad16223c13976d3a8c090c35e62640a1e37",
+      "witnesses": []
+    },
+    "node:tests/aster-arena.unit.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 5,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "d4cdbd5fce4096435cd0e0c37bd6fda9c8fdbb728bb1a9441d405e17888a3416",
+      "witnesses": [
+        "checkout discovery blockers are explicit and unknown failures remain failures"
+      ]
+    },
+    "node:tests/aster-private-output.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 5,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "a14e5ffc10d49dbec86b161f554bb91b2dddeab986ad3487fdd0d5afde6c07e8",
+      "witnesses": []
+    },
+    "node:tests/browser/customer-onboarding.ui.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "4175852be5707c343bcc09930c41f1eac122b739fc0eae44108c1a86ec092dfd",
+      "witnesses": []
+    },
+    "node:tests/client-artifact-privacy.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 2,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "d3d4261114f7da23d778402dc6a6dd52032dababc83e1984ed00c7a805db4ef6",
+      "witnesses": []
+    },
+    "node:tests/client-render-environment.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 3,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "fc16081550b5afe82a9f24360363449c218cfa22d9e945617f80019d41d43e8a",
+      "witnesses": []
+    },
+    "node:tests/client-report-diagnostics.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "84c4b020e36850693ce6129d7ce8cbf9c289470ed1f3f197fda648ed5c76c676",
+      "witnesses": []
+    },
+    "node:tests/client-report-draft.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "70798ac9649f524dbc27d293f30241a99f2d46aa007d82c76a5276d2966923a5",
+      "witnesses": []
+    },
+    "node:tests/client-report-premium-render.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "5a405bc9bfb23c0d0dfecbd33c53254e4b0c0c96302832645e0f0460aecfe678",
+      "witnesses": []
+    },
+    "node:tests/comparison-proof.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 8,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "7811d3b8f95eeebbc65def7885fdad6e1b3ced42b92ab59271e2782d766e0003",
+      "witnesses": []
+    },
+    "node:tests/dashboard-command-privacy.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 5,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "559c38bf7079e5c7aadbdb0c5980ff035b53faeab2292ff7d3b6c3902fc23e58",
+      "witnesses": []
+    },
+    "node:tests/dashboard-ledger-ui.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "f8e84171979a09a754ba227f739efd2985f9155372c2c65e202a21e4f0715bec",
+      "witnesses": []
+    },
+    "node:tests/dashboard-local-boundary.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 5,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "eba4adb4f7b52f886a03d895638e5b34ccc668f9574d53d38fe9ccd976173a28",
+      "witnesses": []
+    },
+    "node:tests/dashboard-private-routes.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "fb83b93aebf5933b8317d5d51bfbf0cf8024491f6f307d7dcbdb03a94c8fe5a9",
+      "witnesses": []
+    },
+    "node:tests/dashboard-retest-proof.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 7,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "028503aa823e96aae04fa986e81a7f6bbc91fc5096ce8bdbaa19dce3f7c260dd",
+      "witnesses": []
+    },
+    "node:tests/discovery-family-corpus-browser.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 2,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "e7d95ad155efde586223c43691870f89f32c7da4c79e8a523a0ebdff1381169b",
+      "witnesses": []
+    },
+    "node:tests/domain-control.test.cjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 4,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "b3a91278646f420d7db00b6f9b2bf6790a05e3a865c498461dfa3d000c19adbf",
+      "witnesses": []
+    },
+    "node:tests/ecja-api-sandbox-boundaries.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 3,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "a849e4a97fe41aa7d8147a11f6481854b4835d8e40a5a4a26a8dcb823ec70f21",
+      "witnesses": []
+    },
+    "node:tests/ecja-applicability.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "d2006b9bcc6add9e2a6c118f170017c5ac362cdaf95457b1a77f33816ada61c7",
+      "witnesses": []
+    },
+    "node:tests/ecja-batches.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 3,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "1a3f03f033c1269e6cb92b20cb18ad530c56878b3d40d8609ca805e98bcb306e",
+      "witnesses": []
+    },
+    "node:tests/ecja-blind-benchmark.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 3,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "60beea270ad9d7f9109a0362994b4145c8f50b4c99bb8de071b0abbfdfd4e7cc",
+      "witnesses": []
+    },
+    "node:tests/ecja-execution-plan.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 2,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "ac9069fb813df437d657685ee69530ead86b2fc9d79cff810fc6b54437c7f53b",
+      "witnesses": []
+    },
+    "node:tests/ecja-financial-mutation-boundaries.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 3,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "0f6ed62d08a86488de72ea023350f0f5efef299a8344922780f64073d18b25b6",
+      "witnesses": []
+    },
+    "node:tests/ecja-local-boundary.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "d772f6a8e0ea9385d5b7feaec9f8c751e99ddbfb988bcf90b202f2ecb59ff9d0",
+      "witnesses": []
+    },
+    "node:tests/ecja-local-checkout-runner.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 14,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "d92a5c976b00c9154de28873a2c9e67db54b9de7ecfe4f6a8e1a012e2ed9b4d4",
+      "witnesses": []
+    },
+    "node:tests/ecja-local-coverage.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 2,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "c332ff9b6ec84277de6d3388b9f3cff0344793e45e9ec915bd05e2ba1adc6346",
+      "witnesses": []
+    },
+    "node:tests/ecja-local-financial-runner.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 21,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "6b27f727d384481befb5288f80daed9a16272de1d2deebac999c5fc9641393f1",
+      "witnesses": []
+    },
+    "node:tests/ecja-local-journey.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 2,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "694cdf88d155935897a31c3a9a72e8731f9526aeca2f6e63006e296efc86415b",
+      "witnesses": []
+    },
+    "node:tests/ecja-local-ledger.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "c0f518b10c12ca033b3b0ac6fa74e5545613e3860804ca0af9c30d6a584ec273",
+      "witnesses": []
+    },
+    "node:tests/ecja-local-payment.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 3,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "0ff571aa51d4743d7417a95671390b52c61a59569d0d0509aadf70d3bdfebf57",
+      "witnesses": []
+    },
+    "node:tests/ecja-local-storefront-runner.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 3,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "b7c1de4170163b48ed0e0a72ebfd9799b0a1532e28c8dcabe0ca44526fe86498",
+      "witnesses": []
+    },
+    "node:tests/ecja-local-transport.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "3c245eb4e5ab8114ed5a42cdece4dc4e7cec17ac75df75807f5e170387298b94",
+      "witnesses": []
+    },
+    "node:tests/ecja-local-visual.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "8c7688a8fffce8b13a1452ea0724738a749e7ea8e20b92ef95cec7cfd889a9a2",
+      "witnesses": []
+    },
+    "node:tests/ecja-review-evidence.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 2,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "0f76e2b8591765a43c173ddb82e0fb3bdf8b252d5fc0596c2d425c870058a802",
+      "witnesses": []
+    },
+    "node:tests/ecja-specifications.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 2,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "d557358258b600d451847b861e892cba2703df3327d270b6a4ece007171d6dbc",
+      "witnesses": []
+    },
+    "node:tests/ecja-t013.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "f6b798a32273efca88f02b582031c0182c7d4d2887763c7fbfbb2b11cea2605f",
+      "witnesses": [
+        "T013 verifies title and EUR24, reports missing price and denies unapproved access"
+      ]
+    },
+    "node:tests/evidence-pruning.test.cjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 4,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "189ce02a46b579f31f916fa920881d6ecf7a87f2266634699ffce11bcc02a1ea",
+      "witnesses": []
+    },
+    "node:tests/first-client-browser-evidence.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 4,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "c2cdc0f95e3f37cb4cc9d405cbd48121d38f4762176a0d514b175ca5b6521f79",
+      "witnesses": []
+    },
+    "node:tests/first-client-browser-runtime.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 4,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "9ddbc5453463579d22adc2e150bcbf27be02d680ae3267a98229fa173ea16b51",
+      "witnesses": []
+    },
+    "node:tests/first-client-commercial.test.cjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 5,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "60da2b0d69e8a8392f43eb66069f62750d86f2caf95120102f95a8d2e33a138d",
+      "witnesses": []
+    },
+    "node:tests/first-client-engineering-contracts.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 2,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "8ce2f759e6ca4bea16799ea989a0964fc92e7f15ac09cf05343f4ba61ed1ae8e",
+      "witnesses": [
+        "premium report handles empty and large synthetic finding sets without inventing evidence",
+        "tenant queue bounds retries and never repeats an uncertain operation"
+      ]
+    },
+    "node:tests/first-client-failure-cause.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 3,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "3976dddfd61165392ebe0ba630f93dda28a06915423eb70df2589da8b9c34954",
+      "witnesses": []
+    },
+    "node:tests/first-client-finding-rubric.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 5,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "2198d82afb952bb5f46aa7276892a5bb8547419d23f4c38fc7178709a3287f8c",
+      "witnesses": []
+    },
+    "node:tests/first-client-journey-evidence.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 3,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "262e736d7e33a7084496c2e49d5ae162a3918098ccac30ce1fe518dfd81d0fbe",
+      "witnesses": []
+    },
+    "node:tests/first-client-legacy-evidence.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 5,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "11068913345ecd2316173d84ac7fa0d7bc5e34a4790481ca9611d0cd58fbe4e0",
+      "witnesses": []
+    },
+    "node:tests/first-client-network-safety.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 8,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "4d38feadcfd65c41cbdd58b3c483e8b40b435e2a8b1745d0a018d5167f5fde4c",
+      "witnesses": []
+    },
+    "node:tests/first-client-output-witnesses.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 3,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "cf17a3c2a6a2b801f086df1d6847429651442eee850b502366e8b430c35c181b",
+      "witnesses": []
+    },
+    "node:tests/first-client-preflight.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "5a8fa896a8efdbb67fef9a5527a01cf91f6cee00cab34742a452777ee50fd606",
+      "witnesses": []
+    },
+    "node:tests/first-client-rehearsal.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 3,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "de9db03c51d60cb6bef8278eac05d6a32ccf14a463cf57558d69d8c226f0af1b",
+      "witnesses": []
+    },
+    "node:tests/first-client-review-desk.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 4,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "ccc7d187ba10ec559a961e03f71d12db363b3e950ab17e26be0d84132fdb1c42",
+      "witnesses": []
+    },
+    "node:tests/first-client-trace.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 3,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "0be33056f0690c52356d04dfb26997b9e4d6b5795e33dce89d15c4b13ec13771",
+      "witnesses": []
+    },
+    "node:tests/first-client-unit-economics.test.cjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 3,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "98c427979dfde9cd13b94700bb39ea47251163d2647c6165bd7a9bcfc4dab9ff",
+      "witnesses": []
+    },
+    "node:tests/fixture-activation-concurrency.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "4bdd3e205b33a138c06fc3d90d6d8c9c437981392566bbb97131e1f5d03a7834",
+      "witnesses": []
+    },
+    "node:tests/fixture-authorization.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "9acc11b4062b1300339d88ce0de0e49c81b1d41690de2bf9aab4c49b61806a9b",
+      "witnesses": []
+    },
+    "node:tests/fixture-business-oracle.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 2,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "3fcf870b8957d98b5270b11e50becd156022b3e747b07651427d866a007e1f11",
+      "witnesses": []
+    },
+    "node:tests/fixture-order-scenarios.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 2,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "f7a8119c6f38d75a8c39e4cd1f16f0cdc73dce9d8a3c1cde33f3652bcf1ff9e5",
+      "witnesses": []
+    },
+    "node:tests/fixture-policy-binding.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 2,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "cc22f5b21bb5255d34d7654ef0deba222c8dbafd3102fa944ebdcc4b7287dbae",
+      "witnesses": []
+    },
+    "node:tests/fixture-policy-matrix.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "12a0706c6eefe8d74a5fe3e62d968ac3cfdb7d3a45d8288ce3288807975c0b1f",
+      "witnesses": []
+    },
+    "node:tests/fixture-resource-grants.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "51aa457f37a18e4cddc642c64428271a3e40e4f7b29e1d4ac282c8ce84574e78",
+      "witnesses": []
+    },
+    "node:tests/fixture-retest-chromium.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "b00a920b06c41fd08e03ccd89a5761df55ca7f7dcaa463cb0ffc44c8f5387660",
+      "witnesses": []
+    },
+    "node:tests/fixture-retest-findings.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 6,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "6b7b4e8c670fa2763c8e973e534729132e2457ee57e573f12192cabb7e8b0414",
+      "witnesses": []
+    },
+    "node:tests/fixture-retest-recovery.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 3,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "7c2dfa8e923237410020d0d511669a290e30ba690abc845b2f856599c977f656",
+      "witnesses": []
+    },
+    "node:tests/fixture-rule-confirmation.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "cfa731db9efa86c7be8c8a3b1c20bb51c9c11eaffdbe18f264f904cd9553a8f5",
+      "witnesses": []
+    },
+    "node:tests/fixture-selector-preflight.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "01a29bd65b35af2cfa4564d1f3b8cd10adb48f66ea3b1ab52f88b049e979df4e",
+      "witnesses": []
+    },
+    "node:tests/fixture-stop-monitor.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 5,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "78ad211225c15ee16224b10f1bb42e87ef54884aa1f25a0f16e05d155db1b53c",
+      "witnesses": []
+    },
+    "node:tests/implementation-trace.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 6,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "e794a793851f8dbc0994fbb80a98757b4754a548d49a8ea3159b7311c04a7cd1",
+      "witnesses": []
+    },
+    "node:tests/intake-client-scope.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "a27f9aa74e22245ad3c11b289c465395f61cf96f82f161fe99c45a59c75336a4",
+      "witnesses": []
+    },
+    "node:tests/legacy-onboarding-boundary.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 4,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "82c2cc7683a1bbdaf670ead0c52ec1971344b46a3c62af0085f3f5286b3877ee",
+      "witnesses": []
+    },
+    "node:tests/legacy-scheduler-boundary.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 3,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "b9dcdc27b10efeddaa7264b1ed39d8ef3c7810cb92db3694f403d35411efaacf",
+      "witnesses": []
+    },
+    "node:tests/legacy-test-plans.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 4,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "fdf0c7ce97e5e4a902f178c77f67c8ea8c7117e188aa097788e83307ede1cbf6",
+      "witnesses": []
+    },
+    "node:tests/local-resource-budget.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 6,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "bfdf87ceaedb9f20330ac01290eebff69fa670192fe7d90a8f9e29da437f4dc3",
+      "witnesses": []
+    },
+    "node:tests/manual-qa-privacy.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 6,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "d1900f1517f58087b7fd8cfb015e05c3e69e55c091978d16a1988d385196558e",
+      "witnesses": []
+    },
+    "node:tests/node/customer-onboarding.node.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 11,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "9c46a86a34a9e8febbfe680005c7ca1846ec2074eab94c7052944522431d8eb4",
+      "witnesses": []
+    },
+    "node:tests/notification-boundary.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 2,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "bf66cc199a87587cc771d08cf85d87f4a3a590e02660eae7d3c2f2fb257c034f",
+      "witnesses": []
+    },
+    "node:tests/pdf-visual-boundary.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 3,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "4ec3a34e311c29b224fd78a812f8bc03b24082022634f8dde21ee07892edfa55",
+      "witnesses": []
+    },
+    "node:tests/pdf-visual-empty-state.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "1203707a70893e4771b1d4d854375ffe5f2d725e113ac7de088b52d73b9385da",
+      "witnesses": []
+    },
+    "node:tests/phase-eh-browser.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 8,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "b20114e2bcdd0392974b3b0e43ab946db278a91b7787f984961f57b650cf4746",
+      "witnesses": []
+    },
+    "node:tests/phase-eh.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 25,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "1853f6e614ddc17854dca25354e6cab07d920d3f0d8826958748f15cb44a67f7",
+      "witnesses": [
+        "G-02 coupons and discount bounds are enforced",
+        "G-03 tax rounding and shipping tax use explicit policies",
+        "G-04 shipping boundaries cover below, at and above threshold"
+      ]
+    },
+    "node:tests/premium-design-lock.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "5c5848ae467f0d9036ef0b02c65b56d032a69aa9cf64ecd6add8b00886ccb16f",
+      "witnesses": []
+    },
+    "node:tests/premium-editorial-layout.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "ba21b00d447af3d6e6b24b807fb24fdde7a677bc317b52e169ce5ab5a4ba8f8e",
+      "witnesses": []
+    },
+    "node:tests/premium-financial-report.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 4,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "a2534d623d10da290bfc24f5a082b5e1c3eaa04ffc75b635bfbf73ddcdb12c38",
+      "witnesses": []
+    },
+    "node:tests/premium-journey-projection.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 3,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "3b4a808996ef889c796a539062bf28e7a6399f7a65cce7c631cabcc6ad175288",
+      "witnesses": []
+    },
+    "node:tests/premium-localization-projection.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "dca4fc2691d865172c5bae186904b39b3ea76bdc426634ebb02c8ae97a5e909a",
+      "witnesses": []
+    },
+    "node:tests/premium-priority-projection.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 3,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "f608546381167205901137291ee316b60376d8dce6decca3f21d442996ba860d",
+      "witnesses": []
+    },
+    "node:tests/premium-reference-comparison.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 3,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "bb180dad61baac8f298ab2b4642ad451b7c1e4201ee5427824c3a39ab37935bf",
+      "witnesses": []
+    },
+    "node:tests/premium-structured-findings.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 2,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "eced428d7c6a3e224e0deace2fd89509d88209d3f9c323c031fa7f69c2da5eea",
+      "witnesses": []
+    },
+    "node:tests/premium-v4-physical.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "5d9de71bc3dcd0a54bf47e9ae0a1ff5896654330d760253ccff4e810931e63ee",
+      "witnesses": []
+    },
+    "node:tests/privacy-boundary.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 2,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "6d31d697e9ba4950eb0278dad8064d1477c4360c3223d9145e7c48dde9880c78",
+      "witnesses": []
+    },
+    "node:tests/private-client-delivery-review.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "4e49da99febdd4460b2f2202f774a613448c92876cfe2815ab9e89b75fecbf96",
+      "witnesses": []
+    },
+    "node:tests/private-client-reports.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 5,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "a2fd2bd51b627f5f5cf005976c68cbdebaf36186c8bc5ec02f103b1564867ff9",
+      "witnesses": []
+    },
+    "node:tests/private-export-bundle-recovery.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 3,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "30bf0e073a573dc52816b43dbe787fe062f1ac2681b0209c47e9c8ae602e9c5e",
+      "witnesses": []
+    },
+    "node:tests/private-export-transaction.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 3,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "a98a4ab698e9764bd194ecd83ade91acfd369e5580e1537cb253419c14fb99a5",
+      "witnesses": []
+    },
+    "node:tests/private-fixture-export.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 5,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "7d5cbeb038446ee4a36ba069c1dbb1d2b361008bc584d82bdae980d80b241e9d",
+      "witnesses": []
+    },
+    "node:tests/private-report-pdf.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 6,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "53855946fe4a3a7a2e385d971c832e4bdf8d3eefcd21d0bfb85a68cf1bf00fa7",
+      "witnesses": []
+    },
+    "node:tests/private-retest-revisions.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 3,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "b7ebe0e163776c7c2caa584ed523ab33fc6c73df1a57a3c64782ce5213e9013d",
+      "witnesses": []
+    },
+    "node:tests/private-signed-package-trust.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "5c9b14431a88bb2df14291da758a6e9503a392461cef47f7d53ad26072585700",
+      "witnesses": []
+    },
+    "node:tests/private-visual-permissions.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "e761c76c5ce081fbd9d5eab16618e3793d8c5fc462d29b6de7e360147dee3a9b",
+      "witnesses": []
+    },
+    "node:tests/product-dashboard-gates.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "2a9ef0e64d86f0fb7e1a8fd5f267dddbd6aa14022f4190fd23607509c86d3b54",
+      "witnesses": []
+    },
+    "node:tests/product-gate-attestation.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "3f8c801f381b5fbf2b827c8c089fbe9054d361b670738e4fb7dd8d882e5b56d0",
+      "witnesses": []
+    },
+    "node:tests/product-gate-safe-diagnostics.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 3,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "8b6c01b807c5c653dc842aec5f5a773a372234ef6f709f7fcee768f544dc6869",
+      "witnesses": []
+    },
+    "node:tests/product-gate-verifier.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 3,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "3342edd7f08fcb199f403a538ff3b14cf34c2fa9dbc1d0caed8849b2f62e4127",
+      "witnesses": []
+    },
+    "node:tests/product-local-workflows.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 33,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "f8f723ac2c73ebf238900f10d08dd4799564194f0f06b3ea4da9fd84b82ea816",
+      "witnesses": []
+    },
+    "node:tests/qa-hub-private.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "c847aad50d8678b0c1aef7eb57f6ab216f6b5cc23499abf2899f0445d98ac6fd",
+      "witnesses": []
+    },
+    "node:tests/qa-pdf-privacy-structure.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 6,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "1f48a08c4b315a78d4e4835589c3474c063689b7ee042531746d434a2e45c6f8",
+      "witnesses": []
+    },
+    "node:tests/qa-repair-webkit.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 4,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "9299c97e9587e5f37e7ed36ea63fc14e7de627c3480505cc3774264250585ee3",
+      "witnesses": []
+    },
+    "node:tests/qa-runtime-cache.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 3,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "36eb20224c2e62bbac06ca429ba7dde835a855ee3556372a7c2eeb488d258e60",
+      "witnesses": []
+    },
+    "node:tests/qa-wsl-evidence.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 7,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "faeadeb3657292c90c25ae94670257b9ee802522a6588cc30e15df1933313364",
+      "witnesses": []
+    },
+    "node:tests/qbe-active-stop.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "dbae5591fa124e104c6829401b09f5cfc64e714105c14b9e15235376cddcf64c",
+      "witnesses": []
+    },
+    "node:tests/qbe-authorized-staging.test.cjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 15,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "fca47c5e22baf461b53f0300c02ad5707ee0c7ce02818272ab8315c59a45b268",
+      "witnesses": []
+    },
+    "node:tests/qbe-browser-stop.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 3,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "d7b1e26f487733ea5d467f739d1b45b940eebc6c5812542ddaa9674a2dfacb2e",
+      "witnesses": []
+    },
+    "node:tests/qbe-cli-preflight-stop.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "d7aca1dfffc93d50bbf7ad3c319d0425ef6936fa11f455299a273e2568a3b8f7",
+      "witnesses": []
+    },
+    "node:tests/qbe-client-summary-fields.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 4,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "90fadba55df5ccdab0a9baad0c799b40096794c7a96e7165aa20755eb7154acd",
+      "witnesses": []
+    },
+    "node:tests/qbe-delivery-boundaries.test.cjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 2,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "d9cebd5e6e0115c087d48b614d8ac462e77c92c2706b72c46e4a74df6ba77cf3",
+      "witnesses": []
+    },
+    "node:tests/qbe-delivery.test.cjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 2,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "1dc58e7166b77c8c41983b0905fe9400ddde7a9968262346291f23a3a5776609",
+      "witnesses": []
+    },
+    "node:tests/qbe-discovery-admission.test.cjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "12f8c64a5e0c47479707172dc113d668afc4a93b5ba27e13d05cfe2312362003",
+      "witnesses": []
+    },
+    "node:tests/qbe-discovery-quality.test.cjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "5fe4c546b9648d8c1b71a4b5d3948874800de49ef9f1c268ffae54c020a3e897",
+      "witnesses": []
+    },
+    "node:tests/qbe-discovery-wiring.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 2,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "821f07c99c5fd81e40d6b51bc17426d37934394dee0a2da5ccbc29b516449875",
+      "witnesses": []
+    },
+    "node:tests/qbe-domain-intelligence.test.cjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "cd57c690f623f0d771991a3ebb978a325b6c17c05f640fe6f96e0daa8239cd35",
+      "witnesses": []
+    },
+    "node:tests/qbe-ecja-api-fixture.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 5,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "0e8124e2f2aadfae0f933d933fadc1ea5e2d42843677d617677f0d05872785f5",
+      "witnesses": []
+    },
+    "node:tests/qbe-ecja-safety-cases.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 11,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "fed5df9c69530d0c9d78e77548c0d1dceb2b0478ea034bfb89c126b1975efb48",
+      "witnesses": []
+    },
+    "node:tests/qbe-environment-boundary.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 4,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "b4864e399c49db7e7b7baeec8e58fd41ba6ad58471cb2485d22f0a14e6e80b31",
+      "witnesses": []
+    },
+    "node:tests/qbe-evidence-provenance.test.cjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 3,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "3c8bda25de7a0598d5b8aa040c000cea01ce8448c85f5e65f9cec7ad4a1c3484",
+      "witnesses": []
+    },
+    "node:tests/qbe-evidence-rendering.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "44fa24956ca261ff607856fa6b4aa65c934a5fe6a1e29c640dde6cbbc9bb76d4",
+      "witnesses": []
+    },
+    "node:tests/qbe-evidence-retention.test.cjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "9bb8b0c76695c100a7e30ac216470ec750c86eb262ced2b91a34765108b271e2",
+      "witnesses": []
+    },
+    "node:tests/qbe-evidence-sanitization.test.cjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "3fe1694bcbd53652cebbec870bcad8a3aeca611783512238e75ac881c1e01788",
+      "witnesses": []
+    },
+    "node:tests/qbe-evidence-scope-boundary.test.cjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 2,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "b37783791e4222cc7ce95700e23478362c002601ba7cccca21c76caef723889f",
+      "witnesses": []
+    },
+    "node:tests/qbe-execution-stop.test.cjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "7c1d37c9e3db57a0adce1f21940fad0ef6c2d75b084811455df348878d60434b",
+      "witnesses": []
+    },
+    "node:tests/qbe-exporter-live.test.cjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "1f9182beed956649e674024f21062318fb4c314b3537500ce73479e7f30e010c",
+      "witnesses": []
+    },
+    "node:tests/qbe-finding-clusters.test.cjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "22705ad8aa7c68cfbc5047b077ac2b8499d9d271a00205b85f2c2d1acd95fe2c",
+      "witnesses": []
+    },
+    "node:tests/qbe-finding-review-identity.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "3aaa7b51f6de111a4c7236c163f1ec5d7dfd0dfb281234f20a8457d47b232794",
+      "witnesses": []
+    },
+    "node:tests/qbe-fixture-evidence.test.cjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "2be8d78fefc16ea196644ed05f40169e12d97cf84ffce091ed6e9bb1fa34a7ac",
+      "witnesses": []
+    },
+    "node:tests/qbe-fixture-findings.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "2ebde20b4c7b17c6ce650d472b0166fd312caccda8c289c919511673f3dc1225",
+      "witnesses": []
+    },
+    "node:tests/qbe-host-stop-browser.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "ba782d9a1bf2b3220136b0d7c766f4bbe7e7f5165de196e131022862d194fe3a",
+      "witnesses": []
+    },
+    "node:tests/qbe-host-stop.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 3,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "da744e3fddc6446f468b2ddc4b667e3039daf467ab6168e13fc5171e8c770ffa",
+      "witnesses": []
+    },
+    "node:tests/qbe-http-stop.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 3,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "24995b2f72bd75b85de783ffc95ce1d84bceb787f5db244bd74c8bdfcd07df0a",
+      "witnesses": []
+    },
+    "node:tests/qbe-intake-draft.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 3,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "66701750b1891ad3da91e76aeb8a90b13b27a6e8bf42d5ff858671fe6d1d064d",
+      "witnesses": []
+    },
+    "node:tests/qbe-intake-history.test.cjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 2,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "20549db2420b1cd8abca11f86c79ba342509528c633efae738dcc1e829ae51df",
+      "witnesses": []
+    },
+    "node:tests/qbe-intake-preparation.test.cjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 3,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "5ffbece19f3caf47d7fd32e8a1f02631a537e2ec5cc94f1cba12e8f4ed22e402",
+      "witnesses": []
+    },
+    "node:tests/qbe-intake-server.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 3,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "1b1510780b9121d1580f6136b3c9cb2d9a1551ee0e990a1eb5caf9aeb3a115ea",
+      "witnesses": []
+    },
+    "node:tests/qbe-intake-session-files.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 3,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "33392dcba8edbca66b65930fd44884def7715c30a6c6758402b1865101cd73b8",
+      "witnesses": []
+    },
+    "node:tests/qbe-live-screen.test.cjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 2,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "ff223981f22a71c4d6c9b4416f9497a846f5de5588b2fab698f3a5e9fe4a41d8",
+      "witnesses": []
+    },
+    "node:tests/qbe-migration-retry.test.cjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "c8c83b0c0d436606d9ad16aa45ff9f842880e08c1f9f5e7b71d1c20934ed4aa2",
+      "witnesses": []
+    },
+    "node:tests/qbe-multiprocess-stop.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "cb6d7c7f1674c6a0ecd98ff90496402ab94ed6e06c551c3a685ed2bb5b08b604",
+      "witnesses": []
+    },
+    "node:tests/qbe-offer-draft.test.cjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "5aa1a63c97d963a4810d79b4f038aab4e9b9975effd335c2cf97ae28ab117dd6",
+      "witnesses": []
+    },
+    "node:tests/qbe-onboarding-discovery.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 4,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "20b8bcdc6dcb203a52e30e51384b1c57f30c294fca4cfcff9c7d66a8ded8403b",
+      "witnesses": []
+    },
+    "node:tests/qbe-onboarding-live.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "88a9f920c510e33722d024397bb0e558daf12c7f4b7286a845a91654696859cd",
+      "witnesses": []
+    },
+    "node:tests/qbe-onboarding.test.cjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "6370c523dcde286e3d2be1cb901e1f6d56ade799068f42e56bf47d51d194c873",
+      "witnesses": []
+    },
+    "node:tests/qbe-order-fixture.test.cjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "f61f2da86ea9593e0ceef2dc88a31ba776d19a759895716e524697410ad5c27b",
+      "witnesses": []
+    },
+    "node:tests/qbe-order-scope.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 3,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "5b6eebfda94f8415992040694fa8f88c0ff7a668684610e796c514b0d9d6884c",
+      "witnesses": []
+    },
+    "node:tests/qbe-output-privacy.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 3,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "0eef5828a212bcf3c34111ff064ac38eef202a1421ee39d2a944710528eba674",
+      "witnesses": []
+    },
+    "node:tests/qbe-owned-cart-lab.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 9,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "43462efdf6b0be6ed67fbeece056d6ea22ca901b7dc4e4e62d7ee89e4462fbf0",
+      "witnesses": [
+        "owned cart verifies exact quantity and checkout preview, then removes only its line"
+      ]
+    },
+    "node:tests/qbe-preflight-reservation.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "6c72d87ddea68d7b0947109ca553c3de356e86466b8cd0d510a1ddd3556ced15",
+      "witnesses": []
+    },
+    "node:tests/qbe-preflight-sqlite.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "f39117dc4f178361a53edf667595aabeca869ce01ce67737102463800db88a58",
+      "witnesses": []
+    },
+    "node:tests/qbe-product-contract.test.cjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 2,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "70f0a52082a8f14be446adbda008531cffbe7f306c49cc66098dab5ecbcea766",
+      "witnesses": []
+    },
+    "node:tests/qbe-product-gate-diagnostics.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 2,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "df4b2e58dd06a047fff1ee9cb7e5b2326e02c9b3311e4b7a86dd248c7f390694",
+      "witnesses": []
+    },
+    "node:tests/qbe-recovery-drill.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 4,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "93f28b006bd0f6f7ed1b736c9cc29ab1dd256cde97e11f99370b26bd80a53b63",
+      "witnesses": []
+    },
+    "node:tests/qbe-recurring-guard.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 5,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "64a9f499e7c6c48b9ab06beb3857f02ab9de9f5de6f649d45b531c64b9736a64",
+      "witnesses": []
+    },
+    "node:tests/qbe-review-auth-cli.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 2,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "714cc9f775d1ca65dc98af3b52dcaac48ae3a6a845bf0f9710708ea46236d453",
+      "witnesses": []
+    },
+    "node:tests/qbe-review-identity.test.cjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 6,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "3e199f445ef2bf014b71cbc957d772e4d1b29b8339b69f096e3506fc89f60b68",
+      "witnesses": []
+    },
+    "node:tests/qbe-review-oidc.test.cjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 3,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "fa31a89eefd8462be632a0dc740a26cc5756f05fb7c8b76427c03dc60bfc806a",
+      "witnesses": []
+    },
+    "node:tests/qbe-work-time.test.cjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 10,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "6766e04e61815c44e8dcc4f7384192a43f546b40998eac0a20ab1b2bae2151de",
+      "witnesses": []
+    },
+    "node:tests/qbe-workflow-triage.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "cb9bc5ccedd18bb649388b61dbc292b88b648fc60dc96a2bd6911494536b2099",
+      "witnesses": []
+    },
+    "node:tests/runtime-preflight.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 4,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "af5c65563ca6e2f3e8ce81e07629dea43af05afc35be0e582c83c769df48efbb",
+      "witnesses": []
+    },
+    "node:tests/scoped-evidence.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 2,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "4300079e561aabad6da6a004c9717460f96e8803b8d3425008500189cc9d76f9",
+      "witnesses": []
+    },
+    "node:tests/sqlite-recovery.test.mjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "bde2874bf23f2fe77c4751fa10c27bd8fb0847baf86f8e819188856ba8e65451",
+      "witnesses": []
+    },
+    "node:tests/staging-secret-store.test.cjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 2,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "9d66842d6dfc5b6b54247b5136a2635bf21aefa7cbd5f17119ccab6bbd92178e",
+      "witnesses": []
+    },
+    "python:test_backlog_prompter_compiler.py": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 4,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "6df59a67f926e8c366d5c17ef6aab1ef649a9eefeb3eb330e7405c939614a12f",
+      "witnesses": []
+    },
+    "python:test_backlog_prompter_feedback.py": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 2,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "46921da185306102b4515b5dfcdacc642a9601a6b346068b518b48ce8d79a5ad",
+      "witnesses": []
+    },
+    "python:test_backlog_prompter_integration.py": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 2,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "623bd5973c97a97cdbf1e79d04707fd4503da2e5a66c9bfa92dc314e5eabdca1",
+      "witnesses": []
+    },
+    "python:test_backlog_prompter_profiles.py": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 2,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "a8505cdf668aa9ea68ad93f12753245c756fed5bcf712f169bafa7ba9e1aa0ef",
+      "witnesses": []
+    },
+    "python:test_backlog_protocol.py": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 11,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "bed29ba70748c81e127a49c80fa828b641acf61abbf807caca8d260276fa28f7",
+      "witnesses": []
+    },
+    "python:test_ci_setup.py": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 5,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "3c37881d90612012905f82f9264b826d466f9a447ba3c203a8e7ed99cc78c66a",
+      "witnesses": []
+    },
+    "python:test_executed_test_evidence.py": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 4,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "8f5556a335a148211e3ede4186a816e04a743bfd490d573f62056741a87ac8c0",
+      "witnesses": []
+    },
+    "python:test_export_inventory_audit.py": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 8,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "55889b2269c115dd2ca74b7cb7ba4d781e1e3b05a4de56780b6e34d00b2b9a4f",
+      "witnesses": []
+    },
+    "python:test_first_client_engineering.py": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 4,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "5f1076b7cb80fef46deab87c084e524b1359bdfe69fcabf68a5806b089b8abd8",
+      "witnesses": [
+        "test_review_contracts_are_complete_for_all_groups"
+      ]
+    },
+    "python:test_first_client_external_evidence.py": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 5,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "9efb5ccedafef32300a31affb129504eaed9c27853bf577711c66e9bf6152a4f",
+      "witnesses": []
+    },
+    "python:test_first_client_readiness.py": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 3,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "a27864ee521325ac7b1ad1fe3f7ad3b26d4b61d8b6aa19e6ae14ad725928d4e1",
+      "witnesses": []
+    },
+    "python:test_first_client_review.py": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 3,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "370eed5917a65d2eae904e4619a1374d681f4a796f22fedf4e5eb8393dc6ef82",
+      "witnesses": []
+    },
+    "python:test_first_client_review_packets.py": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 4,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "9bef1868e73510936101c58f87939e57e008bf9f61b19e064660898fa8cceb96",
+      "witnesses": []
+    },
+    "python:test_fix_completion_audit.py": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 9,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "c1109711fa66e8a51a7993da50d591d601586408239cfd14b42fbb4c535e07a5",
+      "witnesses": []
+    },
+    "python:test_independent_ci.py": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 8,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "ef3d2a43993cfbf5f57ead14e3b5ac19ed4f3b8961cd55f7a5784e9f35865046",
+      "witnesses": []
+    },
+    "python:test_independent_product_audit.py": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 11,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "0d1a126b24ab234b0ed99e5cbb6159418b0e1acc8a458a0f3d5cb939d89ed336",
+      "witnesses": []
+    },
+    "python:test_integrated_git_verifier.py": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 7,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "034b3e18977715a3535c6966fc17465100beaafecd03981213572fd1b9b85766",
+      "witnesses": [
+        "test_forged_manifest_with_matching_digest_still_fails_object_comparison"
+      ]
+    },
+    "python:test_legacy_implementation_audit.py": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 3,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "f1f15279b75a515cc387d3f012ed469ff5e63ba8f45bb57ce6f1baa872b4022d",
+      "witnesses": []
+    },
+    "python:test_legacy_resolution.py": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 3,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "bc644efe52a91cfdd4fda697f68f058725f7fea9c3fdccff9f231048ab84e653",
+      "witnesses": []
+    },
+    "python:test_order_receipt_records.py": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 3,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "d37ccd54bffa5c2b176dbd2ee6163a766fcdf85b151fd65b2bbe933713a48aa3",
+      "witnesses": []
+    },
+    "python:test_product_traceability.py": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 5,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "10439217bc797c966a89bd8cb250edd6e37b8063eb45aa307d31f2ac0cf0387b",
+      "witnesses": []
+    },
+    "python:test_qa_closeout_wsl.py": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 4,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "888c02c64795539af1edf496d585b4f384da6f4e774283d54a685783c72c9d22",
+      "witnesses": []
+    },
+    "python:test_qa_review_batch.py": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 12,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "98688d50311aca178156f3733bf6a4b584207ad5af757638d3049a8fbc838679",
+      "witnesses": []
+    },
+    "python:test_qa_storefront_diagnostics.py": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 2,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "5680787f0fb346decb29801313c8693d0804aa90a5d22dfd32b20753b406fe95",
+      "witnesses": []
+    },
+    "python:test_qa_verification_handoff.py": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 3,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "4e7e6787bac5864760676ea26ec225cc97ca016c376ca04d8546f5443c037062",
+      "witnesses": []
+    },
+    "python:test_qa_workflow_automation.py": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 2,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "71c5755d5de1fe0b2dbf55bb53b0bb7fd5183e37759a9b16865d1750b16c5c94",
+      "witnesses": []
+    },
+    "python:test_scoped_ci_proofs.py": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 8,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "0357138ad8818354a3ba2ddae170534eefbe63c3f8f763ff7ffe6fa6f776031e",
+      "witnesses": []
+    },
+    "python:test_supplemental_evidence.py": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 3,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "5ee095446762f1149e2617688ebfc33806c0769ce8e85163407f222518ca6b3e",
+      "witnesses": []
+    },
+    "python:test_wsl_observation_validation.py": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 9,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "27c200a91faef68e0f78fd88e0775213eabdd7e01b32083a6a4866dc0277040a",
+      "witnesses": []
+    },
+    "node:tests/windows-private-comparison.test.cjs": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 1,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "eeb707b2226bac6ceab936f5eed3e6fbbda49b47ccb80ee430c475543ab79f22",
+      "witnesses": [
+        "Windows private comparison enforces DACL and recovers a terminated writer"
+      ],
+      "provenance": "SOURCE_BOUND_NATIVE_OBSERVATION"
+    },
+    "mandatory-product-gates": {
+      "status": "PASS",
+      "exit": 0,
+      "tests": 126,
+      "skipped": 0,
+      "todo": 0,
+      "outputSha256": "7588711c5be3130fb8b8814beb47f790adb6956a08857bef0f6e1eb740786572",
+      "witnesses": [
+        "Local gate decision GO. Release authorization remains separate."
+      ]
+    }
+  },
+  "observationProvenance": {
+    "kind": "unsigned-github-actions-log",
+    "repository": "babis96/QA-Workstation-",
+    "testedCommit": "7f286deecfd9f850afba4d7b2d77dbbf45d82b9e",
+    "workflowRun": 53248759280,
+    "attempt": 1,
+    "job": 164900895213,
+    "reportSha256": "7b99d4e14ee75ebfc993ff4b0ba10487fc028fc613265a06546d19a293b1f0f2"
+  }
+}

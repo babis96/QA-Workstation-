@@ -1,0 +1,25 @@
+✔ public DNS excludes private, special, mapped and mixed answers (9.441285ms)
+✔ signed staging grant is scope-bound and expires (49.788827ms)
+✔ one-use grant rejects replay and preserves private observations (65.901336ms)
+✔ grant issuance requires an enrolled matching approver and bounded limits (43.436935ms)
+✔ private DNS and denied responses stop remaining requests (22.238099ms)
+✔ revoked approver is checked again after DNS (32.226558ms)
+✔ byte overflow and transport failures cannot become successful observations (30.044616ms)
+✔ access denial stops the run and redirects are never followed (237.45231ms)
+✔ domain verification and representative acceptance require distinct identities and keys (14.186775ms)
+✔ a concurrent stop and resume fences an in-flight staging request (40.14972ms)
+✔ staging cannot start without the durable stop store (16.118792ms)
+✔ the staging approver cannot reuse the representative identity or key (36.446708ms)
+✔ signed staging scope uses an encrypted, expiring credential without exporting it (61.79749ms)
+✔ staging credential scope expiry revocation and changed ciphertext deny transport (120.004344ms)
+✔ revoking a staging credential during a request discards its result (15.95776ms)
+✔ staging secret provisioning encrypts stdin and never prints credentials (650.166178ms)
+✔ staging secret entries reject duplicate scope, invalid permissions and header injection (2.927896ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 978.325791

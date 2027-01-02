@@ -1,0 +1,29 @@
+✔ finding severity requires signed adjudication for each of the four levels (20.55159ms)
+✔ finding confidence stays separate from severity and low confidence cannot approve (14.390712ms)
+✔ finding impact requires scoped bilingual evidence and never infers a charge (13.402732ms)
+✔ finding guidance uses recorded causes and labels unclassified failures (22.69565ms)
+✔ finding review binds exact evidence and missing oracles block observations (2.543736ms)
+✔ review desk ranks only approved findings and preserves evidence and action criteria (4.764156ms)
+✔ finding review rejects a producer using the same signing key (13.558272ms)
+✔ finding review desk rejects a fabricated or altered fixture audit (0.556978ms)
+✔ private review previews escape text and reject changed capture bytes (2.502874ms)
+✔ clusters preserve evidence and isolate tenant order and run (4.037763ms)
+✔ finding assessments require a current tenant-scoped human reviewer identity (27.624342ms)
+✔ delivery review requires a separately signed identity bound to the exact decision (20.823939ms)
+✔ identity rejects foreign issuer, audience, tenant, subject, role and machine authentication (258.329102ms)
+✔ identity rejects invalid keys, algorithms, duplicate trust and token tampering (42.405958ms)
+✔ identity validates authentication freshness and expiry at the review time (16.056178ms)
+✔ revoking the trusted human identity invalidates a previously signed decision (11.51617ms)
+✔ the durable review store refuses old submissions and rechecks revocation before publication (48.568621ms)
+✔ OIDC authorization code with PKCE authenticates the exact review (108.430718ms)
+✔ OIDC rejects insecure endpoints by default and failed exchanges (30.710799ms)
+✔ OIDC times out and releases its loopback listener without a response (107.556819ms)
+✔ demo workflow triage writes only to the selected private directory (440.661823ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3289.757992

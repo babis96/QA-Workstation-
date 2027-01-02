@@ -1,0 +1,19 @@
+✔ first-client trace preserves every source ID and never certifies static links
+✔ duplicate IDs, unknown links and duplicate candidate bindings are rejected
+✔ missing or partial independent anchors cannot create executed evidence
+✔ trace records lexical callers and named tests without certifying acceptance
+✔ trace rejects missing requirements and duplicate artifacts
+✔ trace rejects cycles and unknown task dependencies
+✔ source paths reject traversal and missing artifacts
+✔ an unrelated test cannot certify a candidate symbol
+✔ trace retains existing test bindings when additional callers are added
+✔ gate diagnostics expose only pinned names and fixed categories
+✔ gate diagnostics allow only fixed source locations and error codes
+✔ gate diagnostics classify PDF privacy failures without exposing document data
+✔ mandatory verifier rejects missing, duplicate, skipped and forged summaries
+✔ mandatory verifier rejects missing or misplaced TAP plans and truncated trailers
+✔ mandatory suite paths accept both module formats and reject traversal
+ℹ tests 15
+ℹ pass 15
+ℹ fail 0
+ℹ skipped 0

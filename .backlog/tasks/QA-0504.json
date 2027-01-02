@@ -7,7 +7,7 @@
   "title": "Independent verification and minimal operator handoff",
   "outcome": "Independent verification and minimal operator handoff with scoped evidence and preserved original requirements.",
   "status": "awaiting_verification",
-  "revision": 23,
+  "revision": 35,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -65,7 +65,7 @@
   ],
   "limits": {
     "minutes": 120,
-    "attempts": 7,
+    "attempts": 10,
     "max_spend_minor": 0,
     "currency": "EUR"
   },
@@ -239,6 +239,78 @@
     },
     {
       "at": 1798791982,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798817792,
+      "actor": "audit-worker",
+      "action": "reopen",
+      "detail": "Revalidate the regenerated verification handoff after the source trace changed."
+    },
+    {
+      "at": 1798817793,
+      "actor": "audit-worker",
+      "action": "amend",
+      "detail": "Authorize one zero-cost revalidation attempt for the refreshed handoff. Acceptance and risk remain unchanged. | before=4ebce0b598ee3c4716854b90b2fc2b15712e3548be7dd4678c440412856a8ade after=895f7b9360d19acc0ab32db98ff0a0c3dcccf2c86329f77bfd23ef5e8f9fddbf"
+    },
+    {
+      "at": 1798817793,
+      "actor": "audit-worker",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798817794,
+      "actor": "audit-worker",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798847598,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Refresh the verification handoff after runtime source changes."
+    },
+    {
+      "at": 1798847598,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Allow one targeted refresh of the verification handoff. | before=895f7b9360d19acc0ab32db98ff0a0c3dcccf2c86329f77bfd23ef5e8f9fddbf after=95a9f0e1f8a2d87df3c072fb634ac477d7b39e4ee92c047d96a88114a8a59192"
+    },
+    {
+      "at": 1798847598,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798847599,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798863540,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "V4 trace and handoff changed; rebind verified source."
+    },
+    {
+      "at": 1798863549,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Allow one zero-cost revalidation of the corrected V4 trace or handoff. Acceptance and risk unchanged. | before=95a9f0e1f8a2d87df3c072fb634ac477d7b39e4ee92c047d96a88114a8a59192 after=cdbd82b49d24ef0abf85cee956f72ffd686edeb5095cfb7940e76a3b8794c1f3"
+    },
+    {
+      "at": 1798863549,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798863549,
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"

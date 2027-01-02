@@ -1,0 +1,79 @@
+name: First-client PDF structure verification
+
+on:
+  push:
+    branches:
+      - fix/first-client-pdf-structure-20270101
+
+permissions:
+  contents: read
+
+concurrency:
+  group: first-client-pdf-structure-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    # Use standard hosted runners only for a public repository.
+    if: github.event.repository.private == false && github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --ipc=host
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install PDF utilities and fonts
+        shell: bash
+        run: |
+          set -euo pipefail
+          missing=0
+          for tool in python3 pdfinfo pdftotext pdftoppm pdffonts pdfimages pdfdetach fc-match; do
+            command -v "$tool" >/dev/null || missing=1
+          done
+          if [[ "$missing" == 1 ]]; then
+            apt-get update -qq
+            apt-get install -y --no-install-recommends python3 poppler-utils fonts-noto-core fontconfig
+          fi
+      - name: Check backlog protocol
+        shell: bash
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0="$GITHUB_WORKSPACE"
+          python3 .backlog/backlog.py --root . lint
+          python3 -m unittest discover -s tests/python -p test_backlog_protocol.py -v
+      - name: Install pinned dependencies
+        run: bash scripts/qa-ci-setup.sh npm
+      - name: Verify PDF parser and regression cases
+        run: node --test tests/qa-pdf-name-context.test.mjs tests/qa-pdf-privacy-structure.test.mjs tests/qa-ci-setup.test.mjs tests/runtime-preflight.test.mjs
+      - name: Run mandatory product gate and repeat browser suite
+        shell: bash
+        run: |
+          set -euo pipefail
+          export HOME="$(mktemp -d "$RUNNER_TEMP/qa-home.XXXXXX")"
+          export XDG_RUNTIME_DIR="$HOME/runtime"
+          mkdir -m 700 "$XDG_RUNTIME_DIR"
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0="$GITHUB_WORKSPACE"
+          unset NODE_OPTIONS PLAYWRIGHT_BROWSERS_PATH
+          mkdir -p "$HOME/.cache"
+          ln -s /ms-playwright "$HOME/.cache/ms-playwright"
+          node scripts/product-gate-inputs.mjs > "$RUNNER_TEMP/qa-inputs.json"
+          manifest=$(node -p "require(process.env.RUNNER_TEMP+'/qa-inputs.json').manifestSha")
+          source=$(node -p "require(process.env.RUNNER_TEMP+'/qa-inputs.json').sourceSha")
+          log="$RUNNER_TEMP/qa-gates.log"
+          if ! node scripts/verify-product-gates.mjs "$manifest" "$source" "$RUNNER_TEMP/qa-gates" > "$log" 2>&1; then
+            grep -E '^GATE_FAILURE (tests|scripts)/[A-Za-z0-9._/-]+ (RUN|OUTPUT|SUITE|TAP) [A-Z_]{1,100}$|^GATE_FAILURE_DETAIL ' "$log" || true
+            exit 1
+          fi
+          grep -E '^Local gate decision ' "$log"
+          for attempt in 1 2; do
+            node --test --test-reporter=tap --test-concurrency=1 tests/phase-eh-browser.test.mjs > "$RUNNER_TEMP/qa-browser-$attempt.tap" 2>&1
+            echo "BROWSER_SUITE_PASS $attempt"
+          done

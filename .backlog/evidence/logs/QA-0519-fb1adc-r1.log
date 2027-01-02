@@ -1,0 +1,8 @@
+Source fb1adc85ca785bf504cf21789a1ae8caea1e4c4e
+Command python3 -m unittest discover -s tests/python -p test_first_client_external_evidence.py -v
+Raw output SHA-256 13e0d5ba954f2f6bb8f11fb13d117485e2c8cac3acbade3396495cd32ac7fd33
+✔ test_commercial_counts_duplicates_and_measured_targets_fail_closed
+✔ test_modified_signature_evidence_and_private_paths_fail_closed
+✔ test_pilot_requires_matching_reproduction_and_receipt
+✔ test_signed_private_evidence_and_targets_are_checked
+✔ test_trust_role_and_evidence_permissions_are_enforced

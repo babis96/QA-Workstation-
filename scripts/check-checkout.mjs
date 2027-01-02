@@ -66,7 +66,9 @@ async function run(args, expectedError) {
 try {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   fs.mkdirSync(path.join(dir, 'tests'));
-  for (const file of ['tests/checkout.spec.ts', 'tests/checkout-contract.ts', 'tests/helpers.ts', 'playwright.config.ts', 'dashboard.template.html']) {
+  fs.mkdirSync(path.join(dir, 'lib'));
+  for (const file of ['tests/checkout.spec.ts', 'tests/checkout-contract.ts', 'tests/browser-evidence.ts',
+    'lib/browser-evidence.cjs', 'tests/helpers.ts', 'playwright.config.ts', 'dashboard.template.html']) {
     fs.copyFileSync(path.join(root, file), path.join(dir, file));
   }
   const baseURL = 'http://127.0.0.1:' + server.address().port;

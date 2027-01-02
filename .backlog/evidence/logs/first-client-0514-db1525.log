@@ -1,0 +1,21 @@
+✔ localized primary reports render and pass the existing PDF privacy gate (2439.122229ms)
+✔ journey evidence retains affected stages and the blocked checkout boundary (20.045248ms)
+✔ journey evidence never claims a form is blocked when the same scenario and profile reached it (4.814341ms)
+✔ legacy journey links actual failures to their recorded cases (4.050486ms)
+✔ approved Canva V4 design lock is pinned and detects tampering (15.500107ms)
+✔ Canva V4 layout, evidence policy and bilingual print remain safe (3438.917879ms)
+✔ minor units use observed currency precision without guessing missing currency (28.009562ms)
+✔ fixture observations retain separate expected and observed monetary contexts (2678.407613ms)
+✔ bilingual printed reports preserve monetary units and the matching evidence image (2866.781859ms)
+✔ bilingual report variants retain evidence and monetary states in physical PDFs (5981.899306ms)
+PREMIUM-V4 en pages=9; Noto Sans embedded; physical page numbers, image, text bounds and raster checks PASS
+PREMIUM-V4 el pages=9; Noto Sans embedded; physical page numbers, image, text bounds and raster checks PASS
+✔ physical Canva V4 PDFs have embedded fonts, page numbers and safe text bounds (5640.360896ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 28518.663486

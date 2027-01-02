@@ -2,9 +2,17 @@
   "schema_version": 1,
   "package_id": "QA-0517",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "baeb0cadc4f8082e9d7d8b6325d7bcb54479218a",
+  "source_commit": "02055ecfe0510c8069430b7de3d81c841ea957a4",
   "engineering_complete": false,
   "artifacts": [
+    {
+      "path": ".backlog/evidence/observations/QA-0518-synthetic-orders.json",
+      "sha256": "6dd69cca670a8261041bbaccc20768b16c86f0d782f1e47e417821b1adaf5c7d"
+    },
+    {
+      "path": "fixtures/product-order-scenarios.mjs",
+      "sha256": "a75f786fc7c0fb77666a69d0407b0f0b83bd07e6670a5d51bb2526441f66a09d"
+    },
     {
       "path": "lib/first-client-unit-economics.cjs",
       "sha256": "0e6872e6b4dfccad7445303dfe301b952aeb47badd7c20feafd42835261fb5ae"
@@ -16,6 +24,10 @@
     {
       "path": "lib/qbe-work-time.cjs",
       "sha256": "073f692425c25afbb750c56a4f3fd9b117a466579ace0ba75ce5ce3344980e6a"
+    },
+    {
+      "path": "scripts/verify-order-receipt-records.py",
+      "sha256": "3b02acd0e626ecaeb657a60562bca98e8cac93c8f3acfb99ed4fccf199ab9e9a"
     },
     {
       "path": "tests/dashboard-command-privacy.test.mjs",
@@ -30,6 +42,14 @@
       "sha256": "a052fe0af3083e5a1222cb5122fcabc3699685102d3b2821d2dd64236719b5f5"
     },
     {
+      "path": "tests/helpers/order-receipt-check.mjs",
+      "sha256": "6a351a38b02847a1f616d436f7b9a4ad920dd7ba3c3cb02bcfb85fd678be1964"
+    },
+    {
+      "path": "tests/phase-eh-browser.test.mjs",
+      "sha256": "888701da18c5a3ca4cb32d93b80c9018de974782b33815c997193f5b0209119a"
+    },
+    {
       "path": "tests/product-dashboard-gates.test.mjs",
       "sha256": "88ce761b6880289435c950aff2cfccf94b3308fcdf7cd907f435caf5713dc691"
     },
@@ -40,6 +60,18 @@
     {
       "path": "tests/qbe-work-time.test.cjs",
       "sha256": "7acc911486b5339fb3bbd294f5e92c00c8c913ea6771c4741e4697dc307ecbf9"
+    },
+    {
+      "path": "dashboard/index.html",
+      "sha256": "61b716ce62f850c019e6f7a302456ed15151e8571c27a82c15312533e140ea7e"
+    },
+    {
+      "path": "dashboard/server.mjs",
+      "sha256": "aa4a10fbc35ede070951e62fa95f2c12ee275037a5727ccc46405e0191e6d593"
+    },
+    {
+      "path": "tests/dashboard-ledger-ui.test.mjs",
+      "sha256": "74c45817bb5218c40c75132d838b96c3e65bb3daca474080aea8860cf11b8c09"
     }
   ],
   "verification": [
@@ -79,6 +111,82 @@
       "log_path": ".backlog/evidence/logs/QA-0517-r1.log",
       "log_sha256": "23c94c415166e5b3e8f325a15f8822c1d35a5d30ad36ca6330f963d07310a433",
       "environment": "Clean detached checkout; diagnostic Chromium 158 where used. No independent certification."
+    },
+    {
+      "command": "PLAYWRIGHT_BROWSERS_PATH=/tmp/qa-diagnostic-playwright PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1 QA_EH_CHROMIUM=/tmp/qa-diagnostic-playwright/chromium-1260/chrome-linux64/chrome node --test --test-reporter=spec --test-concurrency=1 tests/phase-eh-browser.test.mjs",
+      "exit_code": 0,
+      "executed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "E-07 actual EL and EN PDFs pass physical page, font and raster checks",
+        "F-08 ten controlled storefronts are discovered without per-shop code changes",
+        "H-03 Chromium Firefox and WebKit execute scoped UI and API checks",
+        "H-04 dashboard reports measured progress and browser attribution",
+        "H-05 bilingual PDF and screenshot package is staged privately",
+        "H-06 publication requires approval bound to the exact package",
+        "H-07 private delivery publishes atomically and completes 20 synthetic orders",
+        "H-08 one scoped retest checks fixes after approved delivery"
+      ],
+      "log_path": ".backlog/evidence/logs/first-client-bb02eeb-0518-three-browser.log",
+      "log_sha256": "730c480e05d57d12825c250ffef77069b074c4e1f233aa0d196d6b6523afca97",
+      "source_commit": "bb02eeb523978ebb3440cf0b9f4f07eef3306bd4",
+      "stdout_sha256": "6509fb8013bf23aa7cae9f3801fdf6ff5d763392405f3b0bb7f59b31d6b164bb",
+      "environment": "Local Linux, headless WebKit with Playwright host validation disabled; diagnostic Chromium 158, Firefox and WebKit. Synthetic fixtures only.",
+      "evidence_scope": "All eight local browser workflow tests passed, including 20 synthetic orders across three engines. No live customer or independent human approval."
+    },
+    {
+      "command": "node --test --test-reporter=spec tests/qbe-live-screen.test.cjs tests/dashboard-private-routes.test.mjs tests/dashboard-command-privacy.test.mjs tests/qbe-work-time.test.cjs tests/dashboard-local-boundary.test.mjs tests/product-dashboard-gates.test.mjs",
+      "exit_code": 0,
+      "executed": 24,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "dashboard streams lifecycle only when output contains split secrets",
+        "dashboard reports failure without exposing command or spawn errors",
+        "clipboard accepts only projected statuses and bounded retest commands",
+        "dashboard routes and clipboard use the reviewed boundaries",
+        "dashboard serves the clipboard boundary as a local JavaScript module",
+        "dashboard rejects nonlocal, cross-origin and unconfirmed actions",
+        "drafts and plans bind tenants, reject private data and preserve manifest hashes",
+        "private paths and contaminated historical records fail closed",
+        "concurrent plan updates serialize and clean interrupted temporary files",
+        "dashboard enforces same-origin requests and saves only unapproved drafts",
+        "private onboarding and handoff routes accept valid scoped drafts only",
+        "the dashboard uses the shared mandatory gate decision and rejects untrusted evidence",
+        "live screen separates failures and skipped steps and clears stale data",
+        "late polling cannot overwrite a newer stop result",
+        "operator pauses exclude idle time and machine time is reported separately",
+        "overlap, stale revisions, wrong actors and wrong scopes fail closed",
+        "interrupted intervals remain incomplete after a clock change",
+        "machine failure is recorded and original error survives",
+        "SQLite persists transitions and prevents event updates or deletes",
+        "schema 28 migrates to 29 without losing existing records",
+        "concurrent processes cannot start overlapping operator sessions",
+        "a killed process leaves an active session that can only be abandoned or closed with a comparable clock",
+        "private CLI records operator transitions and rejects unsafe input",
+        "authorized fixture failures record machine time and rejected requests record nothing"
+      ],
+      "log_path": ".backlog/evidence/logs/QA-0517-audit-02055ec.log",
+      "log_sha256": "6f9eb7e0733b7c67789a2e6c7fcd79e1dc459b6b57b86ee7cef454c0b917d667",
+      "source_commit": "02055ecfe0510c8069430b7de3d81c841ea957a4",
+      "raw_sha256": "e84aba3fddb3f3ca5942533b78db7d2b79257e8c4b7ff87b377d475d4bbe0140",
+      "evidence_scope": "Local synthetic regression on the pinned source. No independent or external approval."
+    },
+    {
+      "command": "QA_EH_CHROMIUM=/tmp/chromium PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1 node --test --test-reporter=spec tests/dashboard-ledger-ui.test.mjs",
+      "exit_code": 0,
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "dashboard distinguishes unavailable ledgers from verified empty results"
+      ],
+      "log_path": ".backlog/evidence/logs/QA-0517-ui-audit-02055ec.log",
+      "log_sha256": "8a39bb075975f2960137172b9a4d23f021e561a780ad2a7b28ff080979ddfa05",
+      "source_commit": "02055ecfe0510c8069430b7de3d81c841ea957a4",
+      "raw_sha256": "dcd8990154c011704f5a05eea813514bd4ef82b80e4ace87ad39763c25014623",
+      "evidence_scope": "Diagnostic only. Chromium is an alternate build and WebKit host validation was skipped. No pinned runtime or independent approval."
     }
   ],
   "coverage": [
@@ -133,9 +241,14 @@
       "acceptance": [
         "AC1"
       ],
-      "disposition": "UNVERIFIED",
-      "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. The complete clean-build mandatory gates and 20-order dress rehearsal require independent verification. Operator time is measured only when a real operator records it."
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/phase-eh-browser.test.mjs",
+          "namedCheck": "H-07 private delivery publishes atomically and completes 20 synthetic orders"
+        }
+      ],
+      "remaining": "Twenty distinct synthetic orders were checked across three browsers with per-order receipts. Independent review and real operator timing remain required."
     },
     {
       "id": "QA-0364",
@@ -258,5 +371,24 @@
     "Independent native verification of all original acceptance criteria."
   ],
   "risk": "high",
-  "rollback": "Revert scoped changes on the implementation branch while retaining the audit trail."
+  "rollback": "Revert scoped changes on the implementation branch while retaining the audit trail.",
+  "observations": [
+    {
+      "path": ".backlog/evidence/observations/QA-0518-blind.json",
+      "sha256": "4b6c070505dd7ee733e8fc050f2c65831a247a607bd80b3839647cbe4fa3889b",
+      "source_commit": "baeb0cadc4f8082e9d7d8b6325d7bcb54479218a",
+      "command": "PLAYWRIGHT_BROWSERS_PATH=/tmp/qa-diagnostic-playwright node scripts/ecja-blind-benchmark.mjs",
+      "exit_code": 0,
+      "stdout_sha256": "0872f647ba9e32d7f669ca9201ffee64f19f4c2428200f743a2e59a6aeb59874"
+    },
+    {
+      "path": ".backlog/evidence/observations/QA-0518-synthetic-orders.json",
+      "sha256": "6dd69cca670a8261041bbaccc20768b16c86f0d782f1e47e417821b1adaf5c7d",
+      "source_commit": "bb02eeb523978ebb3440cf0b9f4f07eef3306bd4",
+      "command": "PLAYWRIGHT_BROWSERS_PATH=/tmp/qa-diagnostic-playwright PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1 QA_EH_CHROMIUM=/tmp/qa-diagnostic-playwright/chromium-1260/chrome-linux64/chrome node --test --test-reporter=spec --test-concurrency=1 tests/phase-eh-browser.test.mjs",
+      "exit_code": 0,
+      "stdout_sha256": "6509fb8013bf23aa7cae9f3801fdf6ff5d763392405f3b0bb7f59b31d6b164bb",
+      "scope": "20 distinct synthetic orders, three browsers, synthetic private delivery and receipts"
+    }
+  ]
 }

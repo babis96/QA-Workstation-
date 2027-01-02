@@ -2,12 +2,32 @@
   "schema_version": 1,
   "package_id": "QA-0513",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "588563b602aa623dcc95886a49a0b07136062265",
+  "source_commit": "e594355b928b8464ad056af1bb6ac17c91869304",
   "engineering_complete": false,
   "artifacts": [
     {
+      "path": "dashboard/report-intelligence.mjs",
+      "sha256": "5ebf4dd29518156bbdda92ca8e233d2dde157322ba282a3444d1e0d27e08467c"
+    },
+    {
       "path": "lib/finding-assessment.mjs",
-      "sha256": "3d10b7057564e9fdec19ec288461e4c5fbb8992500b0c6b168c4e09272f2e48c"
+      "sha256": "db156c4b4429cef507003f8519672e1c8bfa95a0e37ae82169b01def79ea4740"
+    },
+    {
+      "path": "lib/finding-review-desk.mjs",
+      "sha256": "1385c93866c077712eb9eef33103c7abe5927b206260bc205d72f7048cf6f46c"
+    },
+    {
+      "path": "lib/fixture-business-oracle.mjs",
+      "sha256": "7baa4f1ab18bae9aad1568d0275f226b09a34c6defe5ffb5f4db71ab148d0a0e"
+    },
+    {
+      "path": "lib/phase-eh-business.mjs",
+      "sha256": "e7a3713e5af8682ab515e83b59f8a4b6471a9deb99eaabe77e89f7ccdddc18d5"
+    },
+    {
+      "path": "lib/phase-eh-service.mjs",
+      "sha256": "fbdf9b53ad14de3b6b2f6d82ae5f043a8f992197c1adcfe6864f2fa85916f855"
     },
     {
       "path": "lib/qbe-delivery-reviews.cjs",
@@ -24,6 +44,22 @@
     {
       "path": "lib/qbe-review-oidc.cjs",
       "sha256": "9d698e4b2475e99c185fc9022baae6678f86f2b719539d05da0bc138057e59bd"
+    },
+    {
+      "path": "tests/first-client-finding-rubric.test.mjs",
+      "sha256": "cab78fb7ff0e19892c0e4271d3d85c3e8e9b6d55c875bae1f668430bbbbe8345"
+    },
+    {
+      "path": "tests/first-client-review-desk.test.mjs",
+      "sha256": "d8357dde84439f464d64edc12674bab7e8b8621fe538b304f945b90a99c9262a"
+    },
+    {
+      "path": "tests/fixtures/premium-v4-checkout.mjs",
+      "sha256": "39306481c0d71fa54aeb723b3b852090ff412fa0252b163ca045fe5ed81bc08e"
+    },
+    {
+      "path": "tests/helpers/finding-review.mjs",
+      "sha256": "ca56fed4f97d26d04cbcb5fdfcffaa253678c5571e5c8b2d601a8e0bae10515e"
     },
     {
       "path": "tests/qbe-finding-clusters.test.cjs",
@@ -50,28 +86,24 @@
       "sha256": "16a9f6ae0fd4e5df6dd4179ded217f31fc1be5673eebf6c1271cf1dd3431cdca"
     },
     {
-      "path": "tests/first-client-finding-rubric.test.mjs",
-      "sha256": "cab78fb7ff0e19892c0e4271d3d85c3e8e9b6d55c875bae1f668430bbbbe8345"
+      "path": "dashboard/premium-structured-findings.mjs",
+      "sha256": "cdd2c8e8a20bc096994a8c553c41ca02db43fb4be86f728560ff3bc96bfaadf7"
     },
     {
-      "path": "lib/phase-eh-business.mjs",
-      "sha256": "e7a3713e5af8682ab515e83b59f8a4b6471a9deb99eaabe77e89f7ccdddc18d5"
+      "path": "dashboard/render-localized-premium.mjs",
+      "sha256": "82e28cba2d19bf5c210cf27bbd490549340d91986102fafb0c166af4b68bf2b6"
     },
     {
-      "path": "lib/fixture-business-oracle.mjs",
-      "sha256": "7baa4f1ab18bae9aad1568d0275f226b09a34c6defe5ffb5f4db71ab148d0a0e"
+      "path": "tests/premium-structured-findings.test.mjs",
+      "sha256": "52bcbe57898b3b2ce0f23369c428b2bb683ef831621ca8b02be69904d473a23e"
     },
     {
-      "path": "dashboard/report-intelligence.mjs",
-      "sha256": "050dd2725f0f1cfe104003c8f9431ec5600b4f3a4aeac8098b788ad913630a06"
+      "path": "dashboard/premium-priority-projection.mjs",
+      "sha256": "72dff467002c0355769eb48e52181c174023d1489bf0e8bff6fdcdb06008fc1e"
     },
     {
-      "path": "tests/fixtures/premium-v4-checkout.mjs",
-      "sha256": "39306481c0d71fa54aeb723b3b852090ff412fa0252b163ca045fe5ed81bc08e"
-    },
-    {
-      "path": "tests/helpers/finding-review.mjs",
-      "sha256": "c6983041c92bb6f083ca16832a6f7cb2d2e85f7491fdb8dfba88de24fe664c99"
+      "path": "tests/premium-priority-projection.test.mjs",
+      "sha256": "89043e67913d92cdb3d05b2edb647786845317e8e7a2178fa376ab0fb27adaef"
     }
   ],
   "verification": [
@@ -100,7 +132,8 @@
       "log_path": ".backlog/evidence/logs/QA-0513-r1.log",
       "log_sha256": "b32c0598cd0c5a154a20f41f5c2a917de928f3926a18789b9e7a40b54a23ca14",
       "environment": "Clean detached checkout; diagnostic Chromium 158 where used. No independent certification.",
-      "source_commit": "baeb0cadc4f8082e9d7d8b6325d7bcb54479218a"
+      "source_commit": "baeb0cadc4f8082e9d7d8b6325d7bcb54479218a",
+      "evidence_scope": "Historical local observation at the recorded source commit. Re-evaluation is required for current acceptance."
     },
     {
       "command": "node --test --test-reporter=spec --test-concurrency=1 tests/qbe-finding-review-identity.test.mjs tests/qbe-review-identity.test.cjs tests/qbe-review-oidc.test.cjs tests/qbe-workflow-triage.test.mjs tests/qbe-finding-clusters.test.cjs tests/qbe-fixture-findings.test.mjs tests/first-client-finding-rubric.test.mjs",
@@ -132,7 +165,117 @@
       "log_path": ".backlog/evidence/logs/QA-0513-rubric-refresh.log",
       "log_sha256": "1f5501994177795c164e2390eedcb66f9fb5c93dd4b104162033a75eb78ab577",
       "source_commit": "588563b602aa623dcc95886a49a0b07136062265",
-      "environment": "Local synthetic checks; browser test used diagnostic Chromium 158. The pinned browser is rechecked in CI."
+      "environment": "Local synthetic checks; browser test used diagnostic Chromium 158. The pinned browser is rechecked in CI.",
+      "evidence_scope": "Historical local observation at the recorded source commit. Re-evaluation is required for current acceptance."
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/qbe-finding-review-identity.test.mjs tests/qbe-review-identity.test.cjs tests/qbe-review-oidc.test.cjs tests/qbe-workflow-triage.test.mjs tests/qbe-finding-clusters.test.cjs tests/first-client-finding-rubric.test.mjs tests/first-client-review-desk.test.mjs",
+      "exit_code": 0,
+      "executed": 21,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "finding severity requires signed adjudication for each of the four levels",
+        "finding confidence stays separate from severity and low confidence cannot approve",
+        "finding impact requires scoped bilingual evidence and never infers a charge",
+        "finding guidance uses recorded causes and labels unclassified failures",
+        "finding review binds exact evidence and missing oracles block observations",
+        "review desk ranks only approved findings and preserves evidence and action criteria",
+        "finding review rejects a producer using the same signing key",
+        "finding review desk rejects a fabricated or altered fixture audit",
+        "private review previews escape text and reject changed capture bytes",
+        "clusters preserve evidence and isolate tenant order and run",
+        "finding assessments require a current tenant-scoped human reviewer identity",
+        "delivery review requires a separately signed identity bound to the exact decision",
+        "identity rejects foreign issuer, audience, tenant, subject, role and machine authentication",
+        "identity rejects invalid keys, algorithms, duplicate trust and token tampering",
+        "identity validates authentication freshness and expiry at the review time",
+        "revoking the trusted human identity invalidates a previously signed decision",
+        "the durable review store refuses old submissions and rechecks revocation before publication",
+        "OIDC authorization code with PKCE authenticates the exact review",
+        "OIDC rejects insecure endpoints by default and failed exchanges",
+        "OIDC times out and releases its loopback listener without a response",
+        "demo workflow triage writes only to the selected private directory"
+      ],
+      "raw_sha256": "a3b4d1227ea6da391d22b8e6f1cac3603ef2d47e9c919ff2f1348d3f0f81ae3a",
+      "log_path": ".backlog/evidence/logs/first-client-0513-db1525.log",
+      "log_sha256": "a3b4d1227ea6da391d22b8e6f1cac3603ef2d47e9c919ff2f1348d3f0f81ae3a",
+      "source_commit": "db15255aae31bfa080f0834dc3d402ee303ac5e6",
+      "environment": "Clean source checkout, synthetic local tests. Browser-specific full matrix requires CI."
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/product-gate-attestation.test.mjs tests/product-gate-verifier.test.mjs tests/product-gate-safe-diagnostics.test.mjs tests/first-client-review-desk.test.mjs tests/comparison-proof.test.mjs tests/first-client-failure-cause.test.mjs",
+      "exit_code": 0,
+      "executed": 21,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "comparison binds tenant, origin, policy and baseline while allowing a new build",
+        "foreign or same-build retests cannot close or expose a private ledger",
+        "unbound historical ledgers cannot be silently adopted",
+        "a build with a previously observed failure cannot close the finding",
+        "comparison refuses public, linked and oversized input files",
+        "signed build provenance rejects tampering, foreign scope and expired evidence",
+        "comparison CLI binds signed deployments and protects the ledger from untrusted input",
+        "offline build signing binds independently pinned bytes and refuses unsafe files",
+        "financial failure causes retain the asserted field and do not infer a selector failure",
+        "unclassified failures cannot acquire a financial or visibility cause from arbitrary text",
+        "report intelligence retains distinct financial and unknown causes for the original cases",
+        "review desk ranks only approved findings and preserves evidence and action criteria",
+        "finding review rejects a producer using the same signing key",
+        "finding review desk rejects a fabricated or altered fixture audit",
+        "private review previews escape text and reject changed capture bytes",
+        "dashboard and CLI fail closed without independently pinned complete gate evidence",
+        "gate diagnostics expose only pinned names and fixed categories",
+        "gate diagnostics allow only fixed source locations and error codes",
+        "mandatory verifier rejects missing, duplicate, skipped and forged summaries",
+        "mandatory verifier rejects missing or misplaced TAP plans and truncated trailers",
+        "mandatory suite paths accept both module formats and reject traversal"
+      ],
+      "raw_sha256": "3b03c60fab5e1468b5754ac9d4994e5c41550189e9917b54c3987855adafccbb",
+      "log_path": ".backlog/evidence/logs/first-client-4a902a-extra.log",
+      "log_sha256": "3b03c60fab5e1468b5754ac9d4994e5c41550189e9917b54c3987855adafccbb",
+      "source_commit": "4a902a02ae0d697aef3608c549d32de3af4e0cb8",
+      "environment": "Clean source checkout, synthetic local tests."
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/premium-structured-findings.test.mjs tests/premium-journey-projection.test.mjs tests/premium-priority-projection.test.mjs tests/first-client-journey-evidence.test.mjs tests/first-client-review-desk.test.mjs tests/implementation-trace.test.mjs tests/first-client-trace.test.mjs",
+      "exit_code": 0,
+      "executed": 24,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "journey evidence retains affected stages and the blocked checkout boundary",
+        "journey evidence never claims a form is blocked when the same scenario and profile reached it",
+        "legacy journey links actual failures to their recorded cases",
+        "review desk ranks only approved findings and preserves evidence and action criteria",
+        "finding review rejects a producer using the same signing key",
+        "finding review desk rejects a fabricated or altered fixture audit",
+        "private review previews escape text and reject changed capture bytes",
+        "first-client trace preserves every source ID and never certifies static links",
+        "duplicate IDs, unknown links and duplicate candidate bindings are rejected",
+        "missing or partial independent anchors cannot create executed evidence",
+        "trace records lexical callers and named tests without certifying acceptance",
+        "trace rejects missing requirements and duplicate artifacts",
+        "trace rejects cycles and unknown task dependencies",
+        "source paths reject traversal and missing artifacts",
+        "an unrelated test cannot certify a candidate symbol",
+        "trace retains existing test bindings when additional callers are added",
+        "V4 journey shows the blocked form separately from observed form access",
+        "V4 journey does not block a form reached in the same scenario and profile",
+        "projected V4 journey prints in both languages with safe physical page bounds",
+        "V4 priorities use reviewed findings and keep unreviewed actions provisional",
+        "V4 priorities reject changed evidence and never promote unreviewed findings",
+        "V4 priority projection escapes reviewed text and rejects duplicate observations",
+        "structured findings remove duplicate execution groups and retain rejected evidence privately",
+        "structured reviewed findings print without orphaned evidence or sparse pages"
+      ],
+      "raw_sha256": "08cc506c653612449073bd2fe3dd132b8f654003506a5dcaef6e9523257caebc",
+      "log_path": ".backlog/evidence/logs/first-client-e594355-projection.log",
+      "log_sha256": "08cc506c653612449073bd2fe3dd132b8f654003506a5dcaef6e9523257caebc",
+      "source_commit": "e594355b928b8464ad056af1bb6ac17c91869304",
+      "environment": "Clean source checkout, local Linux and Node 24. Diagnostic Chromium 158 where used. Pinned browsers and native Windows require CI. No independent certification.",
+      "evidence_scope": "Local synthetic checks only. Historical runs retain their own source revisions."
     }
   ],
   "coverage": [
@@ -182,9 +325,18 @@
       "acceptance": [
         "AC1"
       ],
-      "disposition": "UNVERIFIED",
-      "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. Human identity, role enrollment and actual review decisions remain external. Local test identities do not authorize delivery."
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/first-client-finding-rubric.test.mjs",
+          "namedCheck": "finding impact requires scoped bilingual evidence and never infers a charge"
+        },
+        {
+          "path": "tests/premium-priority-projection.test.mjs",
+          "namedCheck": "V4 priorities use reviewed findings and keep unreviewed actions provisional"
+        }
+      ],
+      "remaining": "The locked report projects scoped review decisions in synthetic tests. Independent semantic review and real authenticated operator decisions remain required."
     },
     {
       "id": "FIX-007-32",
@@ -328,9 +480,18 @@
         "AC1",
         "AC2"
       ],
-      "disposition": "UNVERIFIED",
-      "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. Human identity, role enrollment and actual review decisions remain external. Local test identities do not authorize delivery."
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/first-client-review-desk.test.mjs",
+          "namedCheck": "review desk ranks only approved findings and preserves evidence and action criteria"
+        },
+        {
+          "path": "tests/premium-priority-projection.test.mjs",
+          "namedCheck": "V4 priorities use reviewed findings and keep unreviewed actions provisional"
+        }
+      ],
+      "remaining": "The locked report projects scoped review decisions in synthetic tests. Independent semantic review and real authenticated operator decisions remain required."
     },
     {
       "id": "RIE-020",
@@ -338,9 +499,18 @@
         "AC1",
         "AC2"
       ],
-      "disposition": "UNVERIFIED",
-      "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. Human identity, role enrollment and actual review decisions remain external. Local test identities do not authorize delivery."
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/first-client-review-desk.test.mjs",
+          "namedCheck": "review desk ranks only approved findings and preserves evidence and action criteria"
+        },
+        {
+          "path": "tests/premium-priority-projection.test.mjs",
+          "namedCheck": "V4 priorities use reviewed findings and keep unreviewed actions provisional"
+        }
+      ],
+      "remaining": "The locked report projects scoped review decisions in synthetic tests. Independent semantic review and real authenticated operator decisions remain required."
     },
     {
       "id": "RIE-028",
@@ -400,7 +570,7 @@
       "remaining": "Original acceptance requires independent review. Human identity, role enrollment and actual review decisions remain external. Local test identities do not authorize delivery."
     }
   ],
-  "environment": "Clean detached checkout. All recorded checks are local synthetic observations.",
+  "environment": "Local synthetic observations with source commits recorded per run. Native Windows and the full pinned three-browser matrix require the branch CI jobs. Historical runs are scoped to their original source.",
   "remaining": [
     "Human identity, role enrollment and actual review decisions remain external. Local test identities do not authorize delivery.",
     "Independent native verification of all original acceptance criteria."

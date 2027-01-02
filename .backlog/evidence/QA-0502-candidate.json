@@ -2,9 +2,13 @@
   "schema_version": 1,
   "package_id": "QA-0502",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "4dc991d62689fc3e71535ceb928aa234c40c0631",
+  "source_commit": "7af0c087f48a2e2bfa968256df2181781ec49adb",
   "engineering_complete": false,
   "artifacts": [
+    {
+      "path": ".backlog/evidence/observations/QA-native-windows-b04a2e1.json",
+      "sha256": "583b5bfc13ecff07a488205a59a2fe2da5c72443a3da128a18df4494126de498"
+    },
     {
       "path": "docs/qbe-recovery-drill.md",
       "sha256": "227f9fc838952c81ba63530c10f2674a4e44f148f47b271083f29696639793ee"
@@ -19,23 +23,47 @@
     },
     {
       "path": "lib/runtime-preflight.mjs",
-      "sha256": "9619b77354c6bee9df827dc16f524e7014ed35bc2bee2cf2524d7140562b86ed"
+      "sha256": "53b53f425ff84c5387b1f39dc85498edbc1341bea5b0ec2905129006833aa59e"
+    },
+    {
+      "path": "lib/windows-comparison-lock.cjs",
+      "sha256": "4cc7d6ecaa4c1370155a2488650f4117200961b35287ed379556beb2fe5c3074"
+    },
+    {
+      "path": "lib/windows-private-path.cjs",
+      "sha256": "7546f097aaee68a30022c84fea183d65091684fa284be9c02f5b6437512738a0"
     },
     {
       "path": "scripts/qa-ci-setup.sh",
-      "sha256": "f8635eb25245471695c83694673cdbf5c810e0a7153f0cd536aa09aede81f112"
+      "sha256": "4c300a6ab63579f3d653f56eb75eaee081b329ec762acfc0935164002404d5a2"
+    },
+    {
+      "path": "scripts/qa-repair-webkit.sh",
+      "sha256": "a41eb713ec688a759106199b2b4d2f704bd1219ac0e7cd324c4f2d9fe5c6925e"
     },
     {
       "path": "scripts/qa-wsl-evidence.mjs",
       "sha256": "f4848bdc875f2830419a85214abba100a0d1c0af3fc0091bfa38530cff199be2"
     },
     {
+      "path": "scripts/verify-p0.mjs",
+      "sha256": "3897c6c40c1a8fd521cca30d1504cb2ecfa1cdb2d0915c1616d3f0497370242b"
+    },
+    {
+      "path": "scripts/windows-private-storage-probe.cjs",
+      "sha256": "16e28f6c943560cde6ec0047632bdcc100d52d593539d43d466d21c40b01685e"
+    },
+    {
       "path": "tests/private-export-bundle-recovery.test.mjs",
       "sha256": "10e2dbd1dbfbbef6542068eede44d90abe4046e839d498c1c4a246770222d9d8"
     },
     {
+      "path": "tests/private-visual-permissions.test.mjs",
+      "sha256": "111d4523a080a83aff73ad22c04babead3f9ecef5d0909353b45e97fe7992b00"
+    },
+    {
       "path": "tests/python/test_ci_setup.py",
-      "sha256": "e9886eeafa77e0a408933608fcfc4d72cd7e21433ede809cf2bd6ac74395bfab"
+      "sha256": "179b480a77821f66e415b5cbdf28cfc94df13829a5fd8529ff3537a8db96b91f"
     },
     {
       "path": "tests/python/test_qa_closeout_wsl.py",
@@ -50,8 +78,16 @@
       "sha256": "24907848b769f7d9622139015f636e66a519ba327710ac9049cd2de341917515"
     },
     {
+      "path": "tests/qa-repair-webkit.test.mjs",
+      "sha256": "9b29eb2e2df296aa94938eaaf52accc1575c0937937ce4b4ea6ae333a6cf859f"
+    },
+    {
       "path": "tests/qa-runtime-cache.test.mjs",
       "sha256": "3b9768fb824a2a76a638d2cceebc6e599562e1e19fea6f11ad7dce2db9450480"
+    },
+    {
+      "path": "tests/qa-wsl-evidence.test.mjs",
+      "sha256": "e1e736a4cd6dba8264ec6d3c192422975404a19532edac2950de3a013e403d48"
     },
     {
       "path": "tests/qbe-migration-retry.test.cjs",
@@ -63,11 +99,15 @@
     },
     {
       "path": "tests/runtime-preflight.test.mjs",
-      "sha256": "81ad01fd1326dab30dc557fccf68d5244ecd13e7bc69da9f4c0fc47e3435d0fb"
+      "sha256": "e6227c6c4ec1aa1495b4fb549fa7c2970a126fbef46951637a28e802db52f009"
     },
     {
       "path": "tests/sqlite-recovery.test.mjs",
       "sha256": "3d598ebf7f377e4c1a00a7e8d2bdcde4acffae83179a518cc7d1c63ad686a4e6"
+    },
+    {
+      "path": "tests/windows-private-comparison.test.cjs",
+      "sha256": "665b8840f84fb8dcfb39a0acfe137997db215dcbe49319685b93faab3d05a2d7"
     }
   ],
   "verification": [
@@ -170,6 +210,73 @@
       "log_path": ".backlog/evidence/logs/QA-0502-py3.log",
       "log_sha256": "ece723ef5411acc934d8eeb646c0e9bd35f3868607f7642cafb5a587f548336a",
       "environment": "Clean detached source checkout, Python unittest. Synthetic local checks only."
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/private-visual-permissions.test.mjs",
+      "exit_code": 0,
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "visual evidence requires private directories and does not infer a capture from legacy files"
+      ],
+      "log_path": ".backlog/evidence/logs/first-client-57d0de6-0502-focused-0.log",
+      "log_sha256": "a302a9ce95d650e497c9fb8f235c57a2942d49f188504d1471dcac571d909ebf",
+      "source_commit": "57d0de66a4f3af1e9d1371ca668b35001bb33345",
+      "evidence_scope": "Local synthetic regression on the pinned source. No independent or external approval."
+    },
+    {
+      "command": "node scripts/verify-p0.mjs",
+      "exit_code": 0,
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "P0 HTTP, CLI, export, isolation and pixel checks passed"
+      ],
+      "log_path": ".backlog/evidence/logs/first-client-57d0de6-0502-focused-1.log",
+      "log_sha256": "ea07883c3d0b6aa8664793ec8844bb5ae75123ba0c72272bd92a867ba61a208e",
+      "source_commit": "57d0de66a4f3af1e9d1371ca668b35001bb33345",
+      "evidence_scope": "Local synthetic regression on the pinned source. No independent or external approval."
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/qa-repair-webkit.test.mjs tests/qa-wsl-evidence.test.mjs",
+      "exit_code": 0,
+      "executed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "WSL mode rejects a non-WSL kernel before executing any checks",
+        "browser failure categories omit raw paths and distinguish missing dependencies",
+        "different runtime lockfiles are rejected before execution",
+        "each failed observation prevents a successful status",
+        "failure stops the repair before evidence and non-WSL is rejected",
+        "local observations cannot certify checkpoints or claim WSL",
+        "missing pinned Playwright is blocked before installation",
+        "real local CLI exercises clean shells and interrupted SQLite recovery",
+        "registered WSL signatures verify independently and reject altered or stale synthetic evidence",
+        "repair requires explicit consent and check mode never installs",
+        "repair runs pinned system and browser installation before WSL evidence"
+      ],
+      "log_path": ".backlog/evidence/logs/first-client-57d0de6-0502-focused-2.log",
+      "log_sha256": "2b0876e56d1b6ca22de108c6f71483a36f312672a01938c0687271bb9066c13e",
+      "source_commit": "57d0de66a4f3af1e9d1371ca668b35001bb33345",
+      "evidence_scope": "Local synthetic regression on the pinned source. No independent or external approval."
+    },
+    {
+      "command": "node --test tests/windows-private-comparison.test.cjs",
+      "exit_code": 0,
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "Windows private comparison enforces DACL and recovers a terminated writer"
+      ],
+      "log_path": ".backlog/evidence/logs/first-client-b04a2e1-native-windows.log",
+      "log_sha256": "ee9a320833c6ef71bf612a302a0848e522546a8ace57361258eceb24ea911aae",
+      "source_commit": "b04a2e1c8c0c1109a4f26a11273c059da8f3e21e",
+      "job_url": "https://github.com/babis96/QA-Workstation-/actions/runs/53142025691/job/164561736221",
+      "evidence_scope": "GitHub-hosted native Windows DACL and SQLite recovery test. User host not observed."
     }
   ],
   "coverage": [
@@ -264,9 +371,14 @@
       "acceptance": [
         "AC1"
       ],
-      "disposition": "UNVERIFIED",
-      "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. Verify the full clean three-browser runtime on the target host, actual WSL or Windows storage evidence and any host-specific repair. Local synthetic recovery and validation do not authenticate a user machine."
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "scripts/verify-p0.mjs",
+          "namedCheck": "P0 HTTP, CLI, export, isolation and pixel checks passed"
+        }
+      ],
+      "remaining": "Local private-directory and isolated P0 HTTP/CLI regression executed. Independent review of the original acceptance remains required."
     },
     {
       "id": "QA-0304",
@@ -311,9 +423,34 @@
         "AC2",
         "AC3"
       ],
-      "disposition": "UNVERIFIED",
-      "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. Verify the full clean three-browser runtime on the target host, actual WSL or Windows storage evidence and any host-specific repair. Local synthetic recovery and validation do not authenticate a user machine."
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/qa-repair-webkit.test.mjs",
+          "namedCheck": "repair requires explicit consent and check mode never installs"
+        },
+        {
+          "path": "tests/qa-repair-webkit.test.mjs",
+          "namedCheck": "repair runs pinned system and browser installation before WSL evidence"
+        },
+        {
+          "path": "tests/qa-repair-webkit.test.mjs",
+          "namedCheck": "failure stops the repair before evidence and non-WSL is rejected"
+        },
+        {
+          "path": "tests/qa-repair-webkit.test.mjs",
+          "namedCheck": "missing pinned Playwright is blocked before installation"
+        },
+        {
+          "path": "tests/qa-wsl-evidence.test.mjs",
+          "namedCheck": "browser failure categories omit raw paths and distinguish missing dependencies"
+        },
+        {
+          "path": "tests/qa-wsl-evidence.test.mjs",
+          "namedCheck": "WSL mode rejects a non-WSL kernel before executing any checks"
+        }
+      ],
+      "remaining": "Local opt-in, ordering, failure and browser diagnostic checks executed. Actual WSL host observation and independent review remain required."
     },
     {
       "id": "QA-0309",
@@ -466,9 +603,18 @@
         "AC2",
         "AC3"
       ],
-      "disposition": "UNVERIFIED",
-      "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. Verify the full clean three-browser runtime on the target host, actual WSL or Windows storage evidence and any host-specific repair. Local synthetic recovery and validation do not authenticate a user machine."
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": ".backlog/evidence/observations/QA-native-windows-b04a2e1.json",
+          "namedCheck": null
+        },
+        {
+          "path": "tests/windows-private-comparison.test.cjs",
+          "namedCheck": "Windows private comparison enforces DACL and recovers a terminated writer"
+        }
+      ],
+      "remaining": "Native GitHub Windows runner probe and DACL recovery test passed. The retest-hub workflow and the user host were not observed in this run. Independent review remains required."
     },
     {
       "id": "QBE-004",
@@ -515,5 +661,24 @@
     "Independent native verification of all original acceptance criteria."
   ],
   "risk": "high",
-  "rollback": "Revert scoped changes on the implementation branch while retaining the audit trail."
+  "rollback": "Revert scoped changes on the implementation branch while retaining the audit trail.",
+  "observations": [
+    {
+      "path": ".backlog/evidence/observations/QA-native-windows-b04a2e1.json",
+      "sha256": "583b5bfc13ecff07a488205a59a2fe2da5c72443a3da128a18df4494126de498",
+      "source_commit": "b04a2e1c8c0c1109a4f26a11273c059da8f3e21e",
+      "command": "node scripts/windows-private-storage-probe.cjs",
+      "exit_code": 0,
+      "job_url": "https://github.com/babis96/QA-Workstation-/actions/runs/53142025691/job/164561736221"
+    },
+    {
+      "path": ".backlog/evidence/observations/QA-native-windows-7af0c08.json",
+      "sha256": "eeb707b2226bac6ceab936f5eed3e6fbbda49b47ccb80ee430c475543ab79f22"
+    }
+  ],
+  "source_reconciliation": {
+    "previous_artifact_source_commit": "2a522a748739ef5cde54c5d34e4206b81ffc2c19",
+    "artifact_source_commit": "7af0c087f48a2e2bfa968256df2181781ec49adb",
+    "reason": "Rebind only changed artifacts after the PDF parser and runtime changes. Existing historical run records retain their original scope; fresh scoped CI is tracked separately. The integrity check also identified and corrected the tests/python/test_ci_setup.py hash."
+  }
 }

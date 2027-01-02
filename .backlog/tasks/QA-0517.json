@@ -7,7 +7,7 @@
   "title": "Operator dashboard and live project integration",
   "outcome": "Operator dashboard and live project integration with scoped evidence and preserved original requirements.",
   "status": "awaiting_verification",
-  "revision": 3,
+  "revision": 6,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -105,7 +105,7 @@
       }
     }
   ],
-  "worker": "codex",
+  "worker": "audit-worker",
   "lease": null,
   "result": null,
   "events": [
@@ -124,6 +124,24 @@
     {
       "at": 1798708085,
       "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798814132,
+      "actor": "audit-worker",
+      "action": "reopen",
+      "detail": "Interactive audit reproduced a draft showing no open bugs after a blocked report response."
+    },
+    {
+      "at": 1798814132,
+      "actor": "audit-worker",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798814660,
+      "actor": "audit-worker",
       "action": "submit",
       "detail": "Submitted for verification"
     }

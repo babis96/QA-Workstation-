@@ -2,12 +2,24 @@
   "schema_version": 1,
   "package_id": "QA-0519",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "f0ee523e71b64d78c0c43df2d1cfe14109504946",
+  "source_commit": "51fd995cf60d4e449b62f2b3c417ce6a0e4c413b",
   "engineering_complete": false,
   "artifacts": [
     {
+      "path": ".github/workflows/first-client-scoped-engineering.yml",
+      "sha256": "439359e54fd9f3d16ca7a57e5c2b719cd72fcbebb094351f92fb66740c358e82"
+    },
+    {
+      "path": "config/first-client-engineering-scope.json",
+      "sha256": "55be1e5b9e1b7fe01c1a0b922ef5f66c893e7bcd2e0e4ad0aa17a576d48ddfa5"
+    },
+    {
+      "path": "docs/first-client-engineering-review.md",
+      "sha256": "5682bc9acc6c83370c020091be588a6b6b247f52c2a4a66d68ee30bd9118fd9e"
+    },
+    {
       "path": "docs/first-client-operator-gates.md",
-      "sha256": "5532f3c788140e0ddca15e79be77ff5a365d7c2c3125e9f40edd5fd5ef43398c"
+      "sha256": "f733ef52a7d267699c4e9a77df60583221ddce52f0e9904fa32e1577f9a13117"
     },
     {
       "path": "lib/first-client-rehearsal.mjs",
@@ -18,20 +30,32 @@
       "sha256": "0e6872e6b4dfccad7445303dfe301b952aeb47badd7c20feafd42835261fb5ae"
     },
     {
+      "path": "lib/first_client_engineering.py",
+      "sha256": "42b88fe7363db7248dfca5d7794ac88ae368542b4cb1487015026d0975d69212"
+    },
+    {
       "path": "lib/first_client_external_evidence.py",
       "sha256": "9fa94ab99fc4a05ce99b63a473d04be3cf0c3758a9c7d39ab8adbfc9aee3845b"
     },
     {
       "path": "lib/first_client_readiness.py",
-      "sha256": "c539aa592265acb6df7efb18e23ae4a7fb301d18640c00ca2108f57c08035d29"
+      "sha256": "d07f99601d08c070b8ed6f3e15b162898338e672933cc269b8fa57554728e785"
     },
     {
       "path": "scripts/first-client-readiness.py",
-      "sha256": "47a6b5e96fe776befed46dac481dc4d15fe01f669db5cfa32c8cbf8281d535ed"
+      "sha256": "b91cb29e5fbdd2afdd848bde8417451a5f957394b81bd2be27f39e1b242e46ca"
     },
     {
       "path": "scripts/first-client-rehearsal.mjs",
       "sha256": "e63138570d54e036c592c70cdeaccee70bf3792ccddffb58d3a66b4efb9ee0c1"
+    },
+    {
+      "path": "scripts/verify-first-client-engineering.py",
+      "sha256": "9a198bf254ed2e0b7fa3459150976d663362334e8659cc837274df35a2da0ca7"
+    },
+    {
+      "path": "tests/first-client-engineering-contracts.test.mjs",
+      "sha256": "cda993b6bda85ba8b9fe8a1ee560547fd95b030288730654276fdc2745bcb69e"
     },
     {
       "path": "tests/first-client-preflight.test.mjs",
@@ -46,12 +70,16 @@
       "sha256": "e70d829e8c1a38d40f41662b3b24b20673affbc15a55c171d15cc50a028f96ff"
     },
     {
+      "path": "tests/python/test_first_client_engineering.py",
+      "sha256": "eb9c123e6ac605bbd63dcee31c24d491a56ff938299d77373a0528da2aa3eec9"
+    },
+    {
       "path": "tests/python/test_first_client_external_evidence.py",
       "sha256": "f9872871c3314f43451222076b0ed17ddbd006e1ec3d8ccdb282bb0692caead1"
     },
     {
       "path": "tests/python/test_first_client_readiness.py",
-      "sha256": "ed899c032da998daa2b208f8b89591bfcbfbf82332a1ba0bbf2bfd596f758cbf"
+      "sha256": "c3454d3163430f742fe2a920cd96a9f9767c6f684c73f79c181e7f17c88295ac"
     },
     {
       "path": "tests/qbe-work-time.test.cjs",
@@ -59,7 +87,7 @@
     },
     {
       "path": "tests/runtime-preflight.test.mjs",
-      "sha256": "81ad01fd1326dab30dc557fccf68d5244ecd13e7bc69da9f4c0fc47e3435d0fb"
+      "sha256": "e6227c6c4ec1aa1495b4fb549fa7c2970a126fbef46951637a28e802db52f009"
     }
   ],
   "verification": [
@@ -92,8 +120,8 @@
         "runtime audit records lockfile tools and browser presence without claiming launches",
         "runtime audit blocks mismatched versions missing tools browsers and fonts"
       ],
-      "log_path": ".backlog/evidence/logs/QA-0519-f0ee52-r0.log",
-      "log_sha256": "e945a960302263535d9b3148ec73d239dad0f1bc967a6c0c298815d4c49da0c8"
+      "log_path": ".backlog/evidence/logs/QA-0519-dfa23a-r0.log",
+      "log_sha256": "2dc52e8c497bfe709d8b0b5b575c7928e0fa975229409844f8b3321955c1e05a"
     },
     {
       "command": "python3 -m unittest discover -s tests/python -p test_first_client_external_evidence.py -v",
@@ -108,21 +136,38 @@
         "test_signed_private_evidence_and_targets_are_checked",
         "test_trust_role_and_evidence_permissions_are_enforced"
       ],
-      "log_path": ".backlog/evidence/logs/QA-0519-f0ee52-r1.log",
-      "log_sha256": "da5fc1c1cdf8ba693914eb6cf122e536c5d14f64707f820f5e339592dbcc4558"
+      "log_path": ".backlog/evidence/logs/QA-0519-dfa23a-r1.log",
+      "log_sha256": "0658cf212181b87ab08d1305c3aee434b1a08c999ec56c1103dcb7f111e7d304"
     },
     {
       "command": "python3 -m unittest discover -s tests/python -p test_first_client_readiness.py -v",
       "exit_code": 0,
-      "executed": 2,
+      "executed": 3,
       "failed": 0,
       "skipped": 0,
       "names": [
         "test_candidate_rejects_changed_artifacts_logs_and_unobserved_names",
+        "test_done_receipt_cannot_override_incomplete_or_stale_evidence",
         "test_gate_order_and_unverified_approvals"
       ],
-      "log_path": ".backlog/evidence/logs/QA-0519-f0ee52-r2.log",
-      "log_sha256": "ff9a2bd29a7eecd4814b29c20f4ddef900744d5f579dc2b1efcd455c90858232"
+      "log_path": ".backlog/evidence/logs/QA-0519-dfa23a-r2.log",
+      "log_sha256": "a616893c38acdc1ba0a111a390e9df5ad287d3ace3e1236aa976a29ec004165b"
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/python -p test_first_client_readiness.py -v",
+      "exit_code": 0,
+      "executed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "test_candidate_rejects_changed_artifacts_logs_and_unobserved_names",
+        "test_done_receipt_cannot_override_incomplete_or_stale_evidence",
+        "test_gate_order_and_unverified_approvals"
+      ],
+      "log_path": ".backlog/evidence/logs/QA-0519-dfa23a-r3.log",
+      "log_sha256": "d6cc60b7bc921d470d023481c8d73625d8d3f28ca5a6503fe4b4d4dba8ddb66c",
+      "source_commit": "dfa23a54e41b59737abd48f5fd86a5979aea9bd3",
+      "evidence_scope": "Local gate and stale-witness regression. No external approval."
     }
   ],
   "coverage": [
@@ -177,6 +222,10 @@
         {
           "path": "tests/python/test_first_client_external_evidence.py",
           "namedCheck": "test_signed_private_evidence_and_targets_are_checked"
+        },
+        {
+          "path": "tests/python/test_first_client_readiness.py",
+          "namedCheck": "test_done_receipt_cannot_override_incomplete_or_stale_evidence"
         }
       ],
       "remaining": "Private signed gate fixtures passed. Actual owner, human reviewer and customer evidence remain unavailable."
@@ -239,11 +288,17 @@
       "remaining": "Original acceptance requires independent review. A clean complete mandatory rehearsal, verified external prerequisites and owner approval remain required. No real pilot or release is authorized."
     }
   ],
-  "environment": "Clean detached checkout. All recorded checks are local synthetic observations.",
+  "environment": "Clean source checkout. Recorded checks are local synthetic observations.",
   "remaining": [
     "A clean complete mandatory rehearsal, verified external prerequisites and owner approval remain required. No real pilot or release is authorized.",
     "Independent native verification of all original acceptance criteria."
   ],
   "risk": "high",
-  "rollback": "Revert scoped changes on the implementation branch while retaining the audit trail."
+  "rollback": "Revert scoped changes on the implementation branch while retaining the audit trail.",
+  "source_reconciliation": {
+    "previous_artifact_source_commit": "dfa23a54e41b59737abd48f5fd86a5979aea9bd3",
+    "artifact_source_commit": "51fd995cf60d4e449b62f2b3c417ce6a0e4c413b",
+    "reason": "Rebind changed runtime and readiness artifacts after adding the source-bound Windows observation. Existing run records retain their historical scope; current CI is tracked separately.",
+    "intermediate_artifact_source_commit": "7af0c087f48a2e2bfa968256df2181781ec49adb"
+  }
 }

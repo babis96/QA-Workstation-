@@ -12,6 +12,7 @@ bounded() {
 case "$stage" in
   npm)
     bounded 360 npm ci --ignore-scripts --no-audit --no-fund
+    bounded 600 bash scripts/qa-pdf-parser-setup.sh
     ;;
   system)
     bounded 1800 ./node_modules/.bin/playwright install-deps chromium firefox webkit

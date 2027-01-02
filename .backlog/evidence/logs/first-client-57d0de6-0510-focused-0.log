@@ -1,0 +1,6 @@
+Source 57d0de66a4f3af1e9d1371ca668b35001bb33345
+Command node --test --test-reporter=spec --test-concurrency=1 tests/qbe-order-scope.test.mjs
+Raw output SHA-256 012778cc0f2876c5a075ccc234e3854d2085128873a8ef000a8e6fb69e2c1904
+✔ accepted assignment quantities determine the order quote scope
+✔ foreign, changed and oversized accepted assignments are rejected
+✔ unbound loopback harness scope is limited to its synthetic cases

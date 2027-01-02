@@ -2,12 +2,24 @@
   "schema_version": 1,
   "package_id": "QA-0504",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "588563b602aa623dcc95886a49a0b07136062265",
+  "source_commit": "6a4b250f2ec8610740fb56b06213de09dd57bca8",
   "engineering_complete": false,
   "artifacts": [
     {
+      "path": ".backlog/prompter/feedback.py",
+      "sha256": "38df5e79a63c9c1f8a6067f4f20e5a01d2beaf3ce93ca12d45bade8b65b6cbf0"
+    },
+    {
+      "path": ".backlog/prompter/profiles.json",
+      "sha256": "095730463a049f49094bc5f94f3a7f8e3c57935eeb53354f8135cdce9e07e9b4"
+    },
+    {
+      "path": ".backlog/prompter/profiles.py",
+      "sha256": "1cc406f3f684fa081b16f79433e7180988c28d6c7878ea6f39623894102d4bc0"
+    },
+    {
       "path": ".backlog/verification-handoff.json",
-      "sha256": "c58a302a78901627d60351791fffd50b2e503ef6c0863a001b609ee80946d702"
+      "sha256": "a7af7386e936d1f60b29f5b822db4b8306467d2feac502a179a40d34ddeab099"
     },
     {
       "path": "docs/independent-ci.md",
@@ -46,8 +58,16 @@
       "sha256": "2ce8dc8d325cdc55d395f20fd30f5e0f378a01046a947fe479f7b9a6ff912689"
     },
     {
+      "path": "tests/python/test_backlog_prompter_feedback.py",
+      "sha256": "04515205462359953e2dd91605ce2630cfed3053da7b0d10f7843ad65cc789d5"
+    },
+    {
       "path": "tests/python/test_backlog_prompter_integration.py",
       "sha256": "fa1979f0c7dbcd6dd7fdb62e3fe39b18767d246c8fe36fce82bd0aecfd85a5ae"
+    },
+    {
+      "path": "tests/python/test_backlog_prompter_profiles.py",
+      "sha256": "3d84933ace09558a817464e1e063288a3b22e4dfd3662883216d7b1e80e64fc9"
     },
     {
       "path": "tests/python/test_backlog_protocol.py",
@@ -320,7 +340,8 @@
         "mandatory suite paths accept both module formats and reject traversal"
       ],
       "log_path": ".backlog/evidence/logs/QA-0504-scoped-refresh.log",
-      "log_sha256": "662801b01d9565ec89fe313437bd8b0047e5a9c74975ea3335f8013b15be46a5"
+      "log_sha256": "662801b01d9565ec89fe313437bd8b0047e5a9c74975ea3335f8013b15be46a5",
+      "evidence_scope": "Historical local observation at the recorded source commit. Re-evaluation is required for current acceptance."
     },
     {
       "command": "node --test --test-reporter=spec --test-concurrency=1 tests/product-gate-attestation.test.mjs tests/product-gate-verifier.test.mjs",
@@ -338,7 +359,170 @@
       "log_path": ".backlog/evidence/logs/QA-0504-rubric-refresh.log",
       "log_sha256": "d6a82a78b8f18f3a5010a5195673a23bfd9ea4397525c4542b5f4f35b68de7c2",
       "source_commit": "588563b602aa623dcc95886a49a0b07136062265",
-      "environment": "Local synthetic checks of the refreshed source-bound handoff."
+      "environment": "Local synthetic checks of the refreshed source-bound handoff.",
+      "evidence_scope": "Historical local observation at the recorded source commit. Re-evaluation is required for current acceptance."
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/product-gate-attestation.test.mjs tests/product-gate-verifier.test.mjs tests/product-gate-safe-diagnostics.test.mjs tests/first-client-review-desk.test.mjs tests/comparison-proof.test.mjs tests/first-client-failure-cause.test.mjs",
+      "exit_code": 0,
+      "executed": 21,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "comparison binds tenant, origin, policy and baseline while allowing a new build",
+        "foreign or same-build retests cannot close or expose a private ledger",
+        "unbound historical ledgers cannot be silently adopted",
+        "a build with a previously observed failure cannot close the finding",
+        "comparison refuses public, linked and oversized input files",
+        "signed build provenance rejects tampering, foreign scope and expired evidence",
+        "comparison CLI binds signed deployments and protects the ledger from untrusted input",
+        "offline build signing binds independently pinned bytes and refuses unsafe files",
+        "financial failure causes retain the asserted field and do not infer a selector failure",
+        "unclassified failures cannot acquire a financial or visibility cause from arbitrary text",
+        "report intelligence retains distinct financial and unknown causes for the original cases",
+        "review desk ranks only approved findings and preserves evidence and action criteria",
+        "finding review rejects a producer using the same signing key",
+        "finding review desk rejects a fabricated or altered fixture audit",
+        "private review previews escape text and reject changed capture bytes",
+        "dashboard and CLI fail closed without independently pinned complete gate evidence",
+        "gate diagnostics expose only pinned names and fixed categories",
+        "gate diagnostics allow only fixed source locations and error codes",
+        "mandatory verifier rejects missing, duplicate, skipped and forged summaries",
+        "mandatory verifier rejects missing or misplaced TAP plans and truncated trailers",
+        "mandatory suite paths accept both module formats and reject traversal"
+      ],
+      "raw_sha256": "3b03c60fab5e1468b5754ac9d4994e5c41550189e9917b54c3987855adafccbb",
+      "log_path": ".backlog/evidence/logs/first-client-4a902a-extra.log",
+      "log_sha256": "3b03c60fab5e1468b5754ac9d4994e5c41550189e9917b54c3987855adafccbb",
+      "source_commit": "4a902a02ae0d697aef3608c549d32de3af4e0cb8",
+      "environment": "Clean source checkout, synthetic local tests."
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/product-gate-attestation.test.mjs tests/product-gate-verifier.test.mjs tests/product-gate-safe-diagnostics.test.mjs tests/first-client-review-desk.test.mjs tests/comparison-proof.test.mjs tests/first-client-failure-cause.test.mjs",
+      "exit_code": 0,
+      "executed": 21,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "comparison binds tenant, origin, policy and baseline while allowing a new build",
+        "foreign or same-build retests cannot close or expose a private ledger",
+        "unbound historical ledgers cannot be silently adopted",
+        "a build with a previously observed failure cannot close the finding",
+        "comparison refuses public, linked and oversized input files",
+        "signed build provenance rejects tampering, foreign scope and expired evidence",
+        "comparison CLI binds signed deployments and protects the ledger from untrusted input",
+        "offline build signing binds independently pinned bytes and refuses unsafe files",
+        "financial failure causes retain the asserted field and do not infer a selector failure",
+        "unclassified failures cannot acquire a financial or visibility cause from arbitrary text",
+        "report intelligence retains distinct financial and unknown causes for the original cases",
+        "review desk ranks only approved findings and preserves evidence and action criteria",
+        "finding review rejects a producer using the same signing key",
+        "finding review desk rejects a fabricated or altered fixture audit",
+        "private review previews escape text and reject changed capture bytes",
+        "dashboard and CLI fail closed without independently pinned complete gate evidence",
+        "gate diagnostics expose only pinned names and fixed categories",
+        "gate diagnostics allow only fixed source locations and error codes",
+        "mandatory verifier rejects missing, duplicate, skipped and forged summaries",
+        "mandatory verifier rejects missing or misplaced TAP plans and truncated trailers",
+        "mandatory suite paths accept both module formats and reject traversal"
+      ],
+      "raw_sha256": "abc1086f23d83bf1fdfcc81c27c282eda2d42500b138c20f5cbaea26f27c6910",
+      "log_path": ".backlog/evidence/logs/first-client-e594355-0504.log",
+      "log_sha256": "abc1086f23d83bf1fdfcc81c27c282eda2d42500b138c20f5cbaea26f27c6910",
+      "source_commit": "e594355b928b8464ad056af1bb6ac17c91869304",
+      "environment": "Clean source checkout, local Linux and Node 24. Diagnostic Chromium 158 where used. Pinned browsers and native Windows require CI. No independent certification.",
+      "evidence_scope": "Local synthetic checks only. Historical runs retain their own source revisions."
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/product-gate-attestation.test.mjs tests/product-gate-verifier.test.mjs tests/product-gate-safe-diagnostics.test.mjs tests/first-client-review-desk.test.mjs tests/comparison-proof.test.mjs tests/first-client-failure-cause.test.mjs",
+      "exit_code": 0,
+      "executed": 21,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "comparison binds tenant, origin, policy and baseline while allowing a new build",
+        "foreign or same-build retests cannot close or expose a private ledger",
+        "unbound historical ledgers cannot be silently adopted",
+        "a build with a previously observed failure cannot close the finding",
+        "comparison refuses public, linked and oversized input files",
+        "signed build provenance rejects tampering, foreign scope and expired evidence",
+        "comparison CLI binds signed deployments and protects the ledger from untrusted input",
+        "offline build signing binds independently pinned bytes and refuses unsafe files",
+        "financial failure causes retain the asserted field and do not infer a selector failure",
+        "unclassified failures cannot acquire a financial or visibility cause from arbitrary text",
+        "report intelligence retains distinct financial and unknown causes for the original cases",
+        "review desk ranks only approved findings and preserves evidence and action criteria",
+        "finding review rejects a producer using the same signing key",
+        "finding review desk rejects a fabricated or altered fixture audit",
+        "private review previews escape text and reject changed capture bytes",
+        "dashboard and CLI fail closed without independently pinned complete gate evidence",
+        "gate diagnostics expose only pinned names and fixed categories",
+        "gate diagnostics allow only fixed source locations and error codes",
+        "mandatory verifier rejects missing, duplicate, skipped and forged summaries",
+        "mandatory verifier rejects missing or misplaced TAP plans and truncated trailers",
+        "mandatory suite paths accept both module formats and reject traversal"
+      ],
+      "raw_sha256": "d1fba05c6e3a2b5ec2c78b00afadf96e9d8c5c08aad1243d507a9da1c80e3253",
+      "log_path": ".backlog/evidence/logs/first-client-7883259-0504.log",
+      "log_sha256": "d1fba05c6e3a2b5ec2c78b00afadf96e9d8c5c08aad1243d507a9da1c80e3253",
+      "source_commit": "7883259147a71bfccfc65fd1c4b6e40207f51ac2",
+      "environment": "Clean source checkout, local Linux and Node 24. Diagnostic Chromium 158 where used. No independent certification.",
+      "evidence_scope": "Local synthetic checks only. Historical runs retain their own source revisions."
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/python -p test_backlog_prompter_profiles.py -v",
+      "exit_code": 0,
+      "executed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "test_profile_eligibility",
+        "test_unknown_model_fallback"
+      ],
+      "log_path": ".backlog/evidence/logs/first-client-57d0de6-0504-focused-0.log",
+      "log_sha256": "dd4d61d31605816bff5ba76d16c329b617d15af7a58db5e4c0fb8f3261a341e0",
+      "source_commit": "57d0de66a4f3af1e9d1371ca668b35001bb33345",
+      "evidence_scope": "Local synthetic regression on the pinned source. No independent or external approval."
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/python -p test_backlog_prompter_feedback.py -v",
+      "exit_code": 0,
+      "executed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "test_feedback_redaction",
+        "test_usage_accounting"
+      ],
+      "log_path": ".backlog/evidence/logs/first-client-57d0de6-0504-focused-1.log",
+      "log_sha256": "10feb6535534174b71b5e9355c535a83a3814e9ba476d4b156aed4c929693070",
+      "source_commit": "57d0de66a4f3af1e9d1371ca668b35001bb33345",
+      "evidence_scope": "Local synthetic regression on the pinned source. No independent or external approval."
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/python -p test_backlog_protocol.py -v",
+      "exit_code": 0,
+      "executed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "test_checkpoint_import_and_mapping",
+        "test_checkpoint_report_uses_reviewed_paths_and_checks",
+        "test_claim_requires_phase_gate_and_blocked_review",
+        "test_import_preserves_ids_and_historical_status",
+        "test_incomplete_review_and_spec_drift_fail",
+        "test_parent_prerequisites_cannot_be_dropped",
+        "test_report_requires_matching_commit_logs_and_runs",
+        "test_signature_and_role_verification",
+        "test_signed_lifecycle_and_stale_evidence",
+        "test_trust_rejects_worktree_and_unsafe_permissions",
+        "test_unsigned_or_skipped_report_never_finishes"
+      ],
+      "log_path": ".backlog/evidence/logs/QA-0504-audit-cd8059e.log",
+      "log_sha256": "6e5b12783dc1f2354a6c590f1d2701781f75b63b0246cd23ea8b682494578610",
+      "source_commit": "cd8059eff9f4cf9c3a123e320f8889184b2ebc7a",
+      "raw_sha256": "68ee0129566d65f6f1a49b6dd9de1261cbaf278d7a806917ba666ac900b2f661",
+      "evidence_scope": "Local protocol regression on the refreshed handoff source. The mechanical handoff check also passed. No trusted signature was created."
     }
   ],
   "coverage": [
@@ -488,9 +672,18 @@
         "AC1",
         "AC2"
       ],
-      "disposition": "UNVERIFIED",
-      "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. Independent reviewer enrollment and actual signed decisions for the original phase and FIX contracts remain required. Synthetic identity and packet tests do not confer trust or establish original acceptance."
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/python/test_backlog_prompter_profiles.py",
+          "namedCheck": "test_profile_eligibility"
+        },
+        {
+          "path": "tests/python/test_backlog_prompter_profiles.py",
+          "namedCheck": "test_unknown_model_fallback"
+        }
+      ],
+      "remaining": "Versioned profile eligibility and unknown-revision fallback tests executed. Independent review remains required."
     },
     {
       "id": "QA-0403",
@@ -513,9 +706,18 @@
         "AC1",
         "AC2"
       ],
-      "disposition": "UNVERIFIED",
-      "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. Independent reviewer enrollment and actual signed decisions for the original phase and FIX contracts remain required. Synthetic identity and packet tests do not confer trust or establish original acceptance."
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/python/test_backlog_prompter_feedback.py",
+          "namedCheck": "test_usage_accounting"
+        },
+        {
+          "path": "tests/python/test_backlog_prompter_feedback.py",
+          "namedCheck": "test_feedback_redaction"
+        }
+      ],
+      "remaining": "Usage accounting, retry and unknown usage, privacy rejection and idempotence tests executed. Independent review remains required."
     },
     {
       "id": "QA-0405",
@@ -552,11 +754,16 @@
       "remaining": "Selected local checks cover only part of the original acceptance. Independent reviewer enrollment and actual signed decisions for the original phase and FIX contracts remain required. Synthetic identity and packet tests do not confer trust or establish original acceptance."
     }
   ],
-  "environment": "Clean detached checkout. All recorded checks are local synthetic observations.",
+  "environment": "Local synthetic observations with source commits recorded per run. Native Windows and the full pinned three-browser matrix require the branch CI jobs. Historical runs are scoped to their original source.",
   "remaining": [
     "Independent reviewer enrollment and actual signed decisions for the original phase and FIX contracts remain required. Synthetic identity and packet tests do not confer trust or establish original acceptance.",
     "Independent native verification of all original acceptance criteria."
   ],
   "risk": "high",
-  "rollback": "Revert scoped changes on the implementation branch while retaining the audit trail."
+  "rollback": "Revert scoped changes on the implementation branch while retaining the audit trail.",
+  "source_reconciliation": {
+    "previous_artifact_source_commit": "51fd995cf60d4e449b62f2b3c417ce6a0e4c413b",
+    "artifact_source_commit": "6a4b250f2ec8610740fb56b06213de09dd57bca8",
+    "reason": "Rebind the V4 source trace or verification handoff after the executed evidence and handoff tests passed. Historical run records retain their original scope; current CI is tracked separately."
+  }
 }

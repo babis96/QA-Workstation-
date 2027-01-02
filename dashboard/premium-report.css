@@ -280,3 +280,36 @@ html[lang="el"] .kpi-label{white-space:normal}
  #appendix,#conclusion{margin-bottom:18px}
  #delivery{margin-bottom:0}
 }
+/* Align the existing V4 components with the reference geometry. */
+#findings .chart-row{grid-template-columns:116px minmax(0,1fr)}
+#findings .chart-row>span:first-child{white-space:nowrap;overflow-wrap:normal}
+#findings .chart-axis{margin-left:124px}
+#findings .chart-axis,#coverage .chart-axis{position:relative;display:block;height:1.45em}
+#findings .chart-axis span,#coverage .chart-axis span{position:absolute;transform:translateX(-50%)}
+#findings .chart-axis span:first-child,#coverage .chart-axis span:first-child{transform:none}
+#findings .chart-axis span:last-child,#coverage .chart-axis span:last-child{transform:translateX(-100%)}
+#coverage .chart-row{grid-template-columns:76px minmax(0,1fr)}
+#coverage .chart-axis{margin-left:84px}
+#financial>table:first-of-type th:nth-child(1){width:19.5%}
+#financial>table:first-of-type th:nth-child(2){width:13.2%}
+#financial>table:first-of-type th:nth-child(3){width:18.4%}
+#financial>table:first-of-type th:nth-child(4),#financial>table:first-of-type th:nth-child(5){width:9.2%}
+#financial>table:first-of-type th:nth-child(6){width:10.3%}
+#financial>table:first-of-type th:nth-child(7){width:7.5%}
+#financial>table:first-of-type th:nth-child(8){width:12.7%}
+#compatibility th.num,#compatibility td.num{text-align:center}
+#compatibility th:nth-child(1){width:18%}
+#compatibility th:nth-child(2){width:15%}
+#compatibility th:nth-child(3),#compatibility th:nth-child(4){width:13%}
+#compatibility th:nth-child(5){width:17%}
+#compatibility th:last-child{width:24%}
+#journey th:nth-child(1){width:23%}
+#journey th:nth-child(2){width:42%}
+#journey th:nth-child(3){width:19%}
+#journey th:nth-child(4){width:16%}
+.finding-continuation{font-size:12.67px;line-height:1.45;color:var(--muted);margin:0 0 8px}
+#detail .finding-continuation+.finding{margin-top:0}
+@media print{
+ #compatibility{margin-bottom:88px}
+ .finding-continuation{break-before:page}
+}

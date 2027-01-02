@@ -2,24 +2,44 @@
   "schema_version": 1,
   "package_id": "QA-0505",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "6e928779e1a64f243b98a8195544a8a4fd4cebbb",
+  "source_commit": "a7d381a10cb76d0b1c71914417533044372fbcb7",
   "engineering_complete": false,
   "artifacts": [
     {
+      "path": ".backlog/evidence/observations/QA-native-windows-b04a2e1.json",
+      "sha256": "583b5bfc13ecff07a488205a59a2fe2da5c72443a3da128a18df4494126de498"
+    },
+    {
+      "path": ".github/workflows/first-client-engineering.yml",
+      "sha256": "60b13ba4deb11b8844321053b32326e57a59aaa1a16fc9ccbdb1a879d0301a14"
+    },
+    {
       "path": "config/first-client-export-inventory.json",
-      "sha256": "6500136f138c03a297bc8d65d4805deb00c4a72835f1bc511e7db24027433ed0"
+      "sha256": "5b272916218a9ad6c8110b8e178418e76633e4e722ca8d597c1d81b2e498eb3d"
     },
     {
       "path": "config/first-client-export-reviews.json",
-      "sha256": "9c88019c5fe1d4ab3aed6d450ebaaf2b7161bc0914371e129a113babf91a854d"
+      "sha256": "d584cba44c60aeff59fafb5600b03e79a76ee4c28c919f424c94f70402d15059"
     },
     {
       "path": "config/first-client-output-revalidation.json",
-      "sha256": "d4285bdc7ae7b972fbe236f6c6ead7da263823fe4c50c9647f18f9f00b303864"
+      "sha256": "5133d9d4fa0fa2adf2567098cc4eb902cbf01e15ccffaaea79846457693a5d3e"
+    },
+    {
+      "path": "dashboard.mjs",
+      "sha256": "7a531b562919c7aef8d2eb5763cd6a1449fcf4f5540669b29fe4b023a4dff01f"
+    },
+    {
+      "path": "dashboard.template.html",
+      "sha256": "3d55c35bc1e89a4b0ebfd30a2ce419509291effd472090528dfed1f9c34ed0fb"
     },
     {
       "path": "dashboard/report-view.mjs",
       "sha256": "ac2d01321beb3643522aef3db0e80ee0a58320b47b3272b811b1e814e88c0310"
+    },
+    {
+      "path": "docs/first-client-output-audit.md",
+      "sha256": "7601623d3249c6b44549f997d68182bca49ec0ac8f923e2268cbf02a6d44712e"
     },
     {
       "path": "docs/local-output-privacy.md",
@@ -30,12 +50,20 @@
       "sha256": "b1cc12c335aaffe92e1c9597b8b79c57d589fa0715d2bc3209c95025b2dcea00"
     },
     {
+      "path": "lib/client-render-environment.mjs",
+      "sha256": "3e48c64b914f76b012d0239acae8b0e59ac0985c6d02d7f8ac412e2ccacada13"
+    },
+    {
       "path": "lib/evidence-receipt.cjs",
       "sha256": "686ab8722e7e6e9d27c629e5b179ee36740d26c3344cda06b76d8ee1f3503009"
     },
     {
       "path": "lib/evidence.cjs",
       "sha256": "f3bb5517771ea7137cd487ff0d1313c906b40e7630e46960611333323a33b2c8"
+    },
+    {
+      "path": "lib/legacy-json-ingestion.cjs",
+      "sha256": "0efdd4a0420e9d1554402e7b7cb2278bd31bfb5c52683fc9329c07e7f664901b"
     },
     {
       "path": "lib/notify.cjs",
@@ -62,8 +90,24 @@
       "sha256": "26652f3bafa5dddc546d75532723953a40e11a476593e003183f0702ed5b3739"
     },
     {
+      "path": "lib/qbe-authorized-staging.cjs",
+      "sha256": "c7c00903864aa13a9c60853fb8b9e2850e8dd2c4f7e4a3b91b51af15aab14a13"
+    },
+    {
       "path": "lib/signed-private-artifact.mjs",
       "sha256": "ae38b003abc02659633d57a89769e9b6b4f17f643097671070563e4d2f748d01"
+    },
+    {
+      "path": "lib/staging-secret-store.cjs",
+      "sha256": "30c0694c0dce9f87f231b7e0302064b84bbf3e540f7fd147d7f59c722fca1a9c"
+    },
+    {
+      "path": "lib/windows-comparison-lock.cjs",
+      "sha256": "4cc7d6ecaa4c1370155a2488650f4117200961b35287ed379556beb2fe5c3074"
+    },
+    {
+      "path": "lib/windows-private-path.cjs",
+      "sha256": "7546f097aaee68a30022c84fea183d65091684fa284be9c02f5b6437512738a0"
     },
     {
       "path": "scripts/aster-arena-reporter.mjs",
@@ -94,6 +138,10 @@
       "sha256": "6bd1c122f464dc4bc62e8b02858a4fd324f681881be38f8910825503db251def"
     },
     {
+      "path": "scripts/audit-output-execution.mjs",
+      "sha256": "8da23afb680637f4f6d7cc520773e7d77ca67a2097a9555e1331c5c1d6a88e1b"
+    },
+    {
       "path": "scripts/check-phase-b-d.integration.test.mjs",
       "sha256": "8b204e66b87794e05bc075f8f281578260d3a3c2c4c7c08756c6d51b5fd120cb"
     },
@@ -118,6 +166,10 @@
       "sha256": "b327065bf98566420cbd1f14c9f235b5ca4cabc74e01e3222edf057d96128dc8"
     },
     {
+      "path": "scripts/qa-storefront-diagnostics.py",
+      "sha256": "69b35e7b9b409772227b6f4d39a1b15c8338c2e505c5e665c0d5905b8f99ffeb"
+    },
+    {
       "path": "scripts/qbe-intake-serve.cjs",
       "sha256": "fc4aa3d0136bd49bc3bb3d498c025c1d7e518eb6b833d520dbc29c6d3e5b399c"
     },
@@ -127,15 +179,23 @@
     },
     {
       "path": "scripts/render-premium-design-proof.mjs",
-      "sha256": "748f1fafb94df470ab215305b3f41217b423a0a373a63032638b60056c75dac0"
+      "sha256": "07b4ef51c0136ee65d8a808ddbdd5d3620742110998af3d49be57d5c9c44422a"
     },
     {
       "path": "scripts/run-scheduler.mjs",
       "sha256": "387d1482a42cdd2160e773ad827dc44faf540caca928bddb1570bf8e01f0ddb8"
     },
     {
+      "path": "scripts/staging-secret-store.mjs",
+      "sha256": "c0a151eaae9d98ea72230dad6e3c21412f6276198c5b16c73229139b202aa358"
+    },
+    {
       "path": "scripts/test-plans.mjs",
       "sha256": "ad8153f8a9f4212eadda2a34769015518bafaaa1f3a9876048ebfcb662f0553c"
+    },
+    {
+      "path": "scripts/windows-private-storage-probe.cjs",
+      "sha256": "16e28f6c943560cde6ec0047632bdcc100d52d593539d43d466d21c40b01685e"
     },
     {
       "path": "tests/aster-private-output.test.mjs",
@@ -146,12 +206,24 @@
       "sha256": "1cca993ccf9555d58072bebb4fa8902327212fedf882567dc1b89ccc139e2ccf"
     },
     {
+      "path": "tests/client-render-environment.test.mjs",
+      "sha256": "61346ee5a484898573766d6b8c87254d624dd681f69a287cd60a8800fcdbbb68"
+    },
+    {
       "path": "tests/dashboard-command-privacy.test.mjs",
       "sha256": "f2465d2b992e327d354ccdda47d015161165ed6a24aa4866bf4351bdadaea60a"
     },
     {
       "path": "tests/evidence-pruning.test.cjs",
       "sha256": "c1b0ca15cb86b3e70d36a27b4d9ad59b774718763f6b47166185f4a1480fc875"
+    },
+    {
+      "path": "tests/first-client-legacy-evidence.test.mjs",
+      "sha256": "7bc5ac9bb6cbae1db615adebb453ecbe072e651cf484eaa2ea602ad7433d70ff"
+    },
+    {
+      "path": "tests/first-client-output-witnesses.test.mjs",
+      "sha256": "0118fb95c908738487df748e5343a75fccbf25796de85be1175e594a07e165f5"
     },
     {
       "path": "tests/legacy-scheduler-boundary.test.mjs",
@@ -206,6 +278,10 @@
       "sha256": "5baf7087a97492fbbf106e0173bdf4467a4e88067b8f4307b7b4c9d9c16e434e"
     },
     {
+      "path": "tests/python/test_qa_storefront_diagnostics.py",
+      "sha256": "d26304ca35b983f309e50f6e06f1ad872f1c2ccc974fd902040f0e693cde0efd"
+    },
+    {
       "path": "tests/qa-hub-private.test.mjs",
       "sha256": "9e3ffc65392bf057b1783f649270ff2877af5fc4edc7cf7a94bd41472b5c21c1"
     },
@@ -230,24 +306,12 @@
       "sha256": "471bf4286f7219f1211c61301fa7611a869ff05e502efb51e3843b1cb3c3ce0f"
     },
     {
-      "path": "lib/client-render-environment.mjs",
-      "sha256": "3e48c64b914f76b012d0239acae8b0e59ac0985c6d02d7f8ac412e2ccacada13"
+      "path": "tests/staging-secret-store.test.cjs",
+      "sha256": "2f309185d5c915dd9c19fab6f799d91446848bbcee886eb0ca6dfa6620b3c50e"
     },
     {
-      "path": "tests/client-render-environment.test.mjs",
-      "sha256": "61346ee5a484898573766d6b8c87254d624dd681f69a287cd60a8800fcdbbb68"
-    },
-    {
-      "path": "scripts/audit-output-execution.mjs",
-      "sha256": "8da23afb680637f4f6d7cc520773e7d77ca67a2097a9555e1331c5c1d6a88e1b"
-    },
-    {
-      "path": "tests/first-client-output-witnesses.test.mjs",
-      "sha256": "0118fb95c908738487df748e5343a75fccbf25796de85be1175e594a07e165f5"
-    },
-    {
-      "path": "docs/first-client-output-audit.md",
-      "sha256": "7601623d3249c6b44549f997d68182bca49ec0ac8f923e2268cbf02a6d44712e"
+      "path": "tests/windows-private-comparison.test.cjs",
+      "sha256": "665b8840f84fb8dcfb39a0acfe137997db215dcbe49319685b93faab3d05a2d7"
     }
   ],
   "verification": [
@@ -499,7 +563,283 @@
         "the staging approver cannot reuse the representative identity or key"
       ],
       "log_path": ".backlog/evidence/logs/QA-0505-scoped-refresh.log",
-      "log_sha256": "c141f1fd7a6eb7aa976a7902b50b590e77d7676ee5167374b3692db2c788f4b4"
+      "log_sha256": "c141f1fd7a6eb7aa976a7902b50b590e77d7676ee5167374b3692db2c788f4b4",
+      "evidence_scope": "Historical local observation at the recorded source commit. Re-evaluation is required for current acceptance."
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/client-artifact-privacy.test.mjs tests/privacy-boundary.test.mjs tests/qa-pdf-privacy-structure.test.mjs tests/private-fixture-export.test.mjs tests/qbe-output-privacy.test.mjs tests/first-client-output-witnesses.test.mjs tests/client-render-environment.test.mjs tests/client-report-draft.test.mjs tests/client-report-diagnostics.test.mjs",
+      "exit_code": 0,
+      "executed": 26,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "client artifact text rejects credentials and personal information",
+        "actual printed client PDFs are scanned before release",
+        "real client rendering ignores inherited report paths, credentials and browser overrides",
+        "synthetic browser overrides require a complete matching loopback fixture",
+        "a real staging report rejects a synthetic override before creating delivery files",
+        "client export returns bounded distinct codes for foreign manual source and run",
+        "private draft uses the reviewed report as its primary files",
+        "owned boundary worker scrubs canaries and rejects invalid case selection",
+        "staging commands refuse missing authority without creating output",
+        "offline reinstall checks isolated cleanup and rejects divergent trees",
+        "nested header names, encoded keys, personal data and unknown URL parameters are removed",
+        "text redacts tokens, credentials and private contact data",
+        "fixture exports require an owned private root before work starts",
+        "fixture exports preserve collisions and reject private PDF content",
+        "invalid visual artifacts leave no partial export",
+        "visual exports are private, bound to the PDF and cannot replace existing output",
+        "synthetic package export verifies scope and digests and preserves existing output",
+        "PDF metadata is checked beyond visible text",
+        "PDF embedded files and JavaScript are refused before delivery",
+        "PDF name encodings and compressed object streams cannot hide actions",
+        "PDF page links reject private parameters and non-web actions",
+        "malformed PDF structures fail closed",
+        "PDF visible text rejects encoded and unknown URL parameters",
+        "private trace, log and temporary outputs reject distinct canaries before writing",
+        "clipboard projection drops private lines and rejects unreviewed content",
+        "real PDF text and screenshot masks protect separate output formats"
+      ],
+      "raw_sha256": "15c90485c7c75483ab1efb51a1ece81f601ef65155191bf5a240791018e8dfd6",
+      "log_path": ".backlog/evidence/logs/first-client-0505-db1525.log",
+      "log_sha256": "15c90485c7c75483ab1efb51a1ece81f601ef65155191bf5a240791018e8dfd6",
+      "source_commit": "db15255aae31bfa080f0834dc3d402ee303ac5e6",
+      "environment": "Clean source checkout, synthetic local tests. Browser-specific full matrix requires CI."
+    },
+    {
+      "command": "node --test --test-reporter=spec tests/staging-secret-store.test.cjs tests/qbe-authorized-staging.test.cjs",
+      "exit_code": 0,
+      "executed": 17,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "public DNS excludes private, special, mapped and mixed answers",
+        "signed staging grant is scope-bound and expires",
+        "one-use grant rejects replay and preserves private observations",
+        "grant issuance requires an enrolled matching approver and bounded limits",
+        "private DNS and denied responses stop remaining requests",
+        "revoked approver is checked again after DNS",
+        "byte overflow and transport failures cannot become successful observations",
+        "access denial stops the run and redirects are never followed",
+        "domain verification and representative acceptance require distinct identities and keys",
+        "a concurrent stop and resume fences an in-flight staging request",
+        "staging cannot start without the durable stop store",
+        "the staging approver cannot reuse the representative identity or key",
+        "signed staging scope uses an encrypted, expiring credential without exporting it",
+        "staging credential scope expiry revocation and changed ciphertext deny transport",
+        "revoking a staging credential during a request discards its result",
+        "staging secret provisioning encrypts stdin and never prints credentials",
+        "staging secret entries reject duplicate scope, invalid permissions and header injection"
+      ],
+      "raw_sha256": "85e0b8e8717471f1b9e35e80e5229ad5e395d3a99853fd00e01ad7d6d840c71f",
+      "log_path": ".backlog/evidence/logs/first-client-de52fc-staging-secret.log",
+      "log_sha256": "85e0b8e8717471f1b9e35e80e5229ad5e395d3a99853fd00e01ad7d6d840c71f",
+      "source_commit": "de52fcb710fead4695db40915761d0435408c4c1",
+      "environment": "Linux Node 24.24.0, isolated synthetic credentials and transport"
+    },
+    {
+      "command": "node --test --test-reporter=spec tests/staging-secret-store.test.cjs tests/qbe-authorized-staging.test.cjs",
+      "exit_code": 0,
+      "executed": 17,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "public DNS excludes private, special, mapped and mixed answers",
+        "signed staging grant is scope-bound and expires",
+        "one-use grant rejects replay and preserves private observations",
+        "grant issuance requires an enrolled matching approver and bounded limits",
+        "private DNS and denied responses stop remaining requests",
+        "revoked approver is checked again after DNS",
+        "byte overflow and transport failures cannot become successful observations",
+        "access denial stops the run and redirects are never followed",
+        "domain verification and representative acceptance require distinct identities and keys",
+        "a concurrent stop and resume fences an in-flight staging request",
+        "staging cannot start without the durable stop store",
+        "the staging approver cannot reuse the representative identity or key",
+        "signed staging scope uses an encrypted, expiring credential without exporting it",
+        "staging credential scope expiry revocation and changed ciphertext deny transport",
+        "revoking a staging credential during a request discards its result",
+        "staging secret provisioning encrypts stdin and never prints credentials",
+        "staging secret entries reject duplicate scope, invalid permissions and header injection"
+      ],
+      "raw_sha256": "0044cee883309173a81a72a89927cabae741af8c340bac8d1d694399385e9228",
+      "log_path": ".backlog/evidence/logs/first-client-e594355-0505.log",
+      "log_sha256": "0044cee883309173a81a72a89927cabae741af8c340bac8d1d694399385e9228",
+      "source_commit": "e594355b928b8464ad056af1bb6ac17c91869304",
+      "environment": "Clean source checkout, local Linux and Node 24. Diagnostic Chromium 158 where used. Pinned browsers and native Windows require CI. No independent certification.",
+      "evidence_scope": "Local synthetic checks only. Historical runs retain their own source revisions."
+    },
+    {
+      "command": "node --test --test-reporter=spec tests/staging-secret-store.test.cjs tests/qbe-authorized-staging.test.cjs",
+      "exit_code": 0,
+      "executed": 17,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "public DNS excludes private, special, mapped and mixed answers",
+        "signed staging grant is scope-bound and expires",
+        "one-use grant rejects replay and preserves private observations",
+        "grant issuance requires an enrolled matching approver and bounded limits",
+        "private DNS and denied responses stop remaining requests",
+        "revoked approver is checked again after DNS",
+        "byte overflow and transport failures cannot become successful observations",
+        "access denial stops the run and redirects are never followed",
+        "domain verification and representative acceptance require distinct identities and keys",
+        "a concurrent stop and resume fences an in-flight staging request",
+        "staging cannot start without the durable stop store",
+        "the staging approver cannot reuse the representative identity or key",
+        "signed staging scope uses an encrypted, expiring credential without exporting it",
+        "staging credential scope expiry revocation and changed ciphertext deny transport",
+        "revoking a staging credential during a request discards its result",
+        "staging secret provisioning encrypts stdin and never prints credentials",
+        "staging secret entries reject duplicate scope, invalid permissions and header injection"
+      ],
+      "raw_sha256": "f1cb764ba8e6a066ada19c1e6a08dc1bf8a13a5c2ef2c1c09dfbb300222601d7",
+      "log_path": ".backlog/evidence/logs/first-client-7883259-0505.log",
+      "log_sha256": "f1cb764ba8e6a066ada19c1e6a08dc1bf8a13a5c2ef2c1c09dfbb300222601d7",
+      "source_commit": "7883259147a71bfccfc65fd1c4b6e40207f51ac2",
+      "environment": "Clean source checkout, local Linux and Node 24. Diagnostic Chromium 158 where used. No independent certification.",
+      "evidence_scope": "Local synthetic checks only. Historical runs retain their own source revisions."
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/first-client-output-witnesses.test.mjs tests/ecja-local-boundary.test.mjs tests/first-client-rehearsal.test.mjs tests/product-gate-safe-diagnostics.test.mjs tests/qbe-authorized-staging.test.cjs tests/qa-runtime-cache.test.mjs",
+      "exit_code": 0,
+      "executed": 28,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "local boundary worker observes all fixed API and safety contracts without external authority",
+        "owned boundary worker scrubs canaries and rejects invalid case selection",
+        "staging commands refuse missing authority without creating output",
+        "offline reinstall checks isolated cleanup and rejects divergent trees",
+        "local rehearsal checkpoints reject modification, wrong source and reordered stages",
+        "rehearsal refuses a dirty checkout before running any suite",
+        "rehearsal rejects relative or worktree output paths",
+        "gate diagnostics expose only pinned names and fixed categories",
+        "gate diagnostics allow only fixed source locations and error codes",
+        "gate diagnostics classify PDF privacy failures without exposing document data",
+        "cache verifies pinned bytes and detects file, mode and manifest changes",
+        "cache refuses escaping links and hardlinked files",
+        "existing installation lock is never removed by a failed claimant",
+        "public DNS excludes private, special, mapped and mixed answers",
+        "signed staging grant is scope-bound and expires",
+        "one-use grant rejects replay and preserves private observations",
+        "grant issuance requires an enrolled matching approver and bounded limits",
+        "private DNS and denied responses stop remaining requests",
+        "revoked approver is checked again after DNS",
+        "byte overflow and transport failures cannot become successful observations",
+        "access denial stops the run and redirects are never followed",
+        "domain verification and representative acceptance require distinct identities and keys",
+        "a concurrent stop and resume fences an in-flight staging request",
+        "staging cannot start without the durable stop store",
+        "the staging approver cannot reuse the representative identity or key",
+        "signed staging scope uses an encrypted, expiring credential without exporting it",
+        "staging credential scope expiry revocation and changed ciphertext deny transport",
+        "revoking a staging credential during a request discards its result"
+      ],
+      "raw_sha256": "a432a19384a3886ecd0933fbc94fbb555ddc841c960d8b318881750e8cb5a915",
+      "log_path": ".backlog/evidence/logs/first-client-e9bc136-0505.log",
+      "log_sha256": "a432a19384a3886ecd0933fbc94fbb555ddc841c960d8b318881750e8cb5a915",
+      "source_commit": "e9bc136dcc7cab276f62caf7e56365faad5dd82d",
+      "environment": "Clean source checkout, local Linux and Node 24.",
+      "evidence_scope": "Scoped diagnostic and privacy checks only. No independent certification."
+    },
+    {
+      "command": "node --test tests/windows-private-comparison.test.cjs",
+      "exit_code": 0,
+      "executed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "Windows private comparison enforces DACL and recovers a terminated writer"
+      ],
+      "log_path": ".backlog/evidence/logs/first-client-b04a2e1-native-windows.log",
+      "log_sha256": "ee9a320833c6ef71bf612a302a0848e522546a8ace57361258eceb24ea911aae",
+      "source_commit": "b04a2e1c8c0c1109a4f26a11273c059da8f3e21e",
+      "job_url": "https://github.com/babis96/QA-Workstation-/actions/runs/53142025691/job/164561736221",
+      "evidence_scope": "GitHub-hosted native Windows DACL and SQLite recovery test. User host not observed."
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/python -p test_qa_storefront_diagnostics.py -v",
+      "exit_code": 0,
+      "executed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "test_malformed_and_oversized_input_cannot_leak_values",
+        "test_only_allowed_failure_categories_are_reported"
+      ],
+      "log_path": ".backlog/evidence/logs/first-client-71e9f00-0505-storefront-diagnostics.log",
+      "log_sha256": "fc39b65a433b7b4797028a30a0a31ac6e5aa7c821da0d17e97a1fc4def373690",
+      "source_commit": "71e9f0004a1a07b02f8b45e30d00bbc4aa996514",
+      "evidence_scope": "Local failure diagnostic redaction tests. No independent certification."
+    },
+    {
+      "command": "node --test --test-reporter=spec tests/first-client-output-witnesses.test.mjs tests/ecja-local-boundary.test.mjs tests/first-client-rehearsal.test.mjs tests/product-gate-safe-diagnostics.test.mjs tests/qbe-authorized-staging.test.cjs tests/qa-runtime-cache.test.mjs",
+      "exit_code": 0,
+      "executed": 28,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "local boundary worker observes all fixed API and safety contracts without external authority",
+        "owned boundary worker scrubs canaries and rejects invalid case selection",
+        "staging commands refuse missing authority without creating output",
+        "offline reinstall checks isolated cleanup and rejects divergent trees",
+        "local rehearsal checkpoints reject modification, wrong source and reordered stages",
+        "rehearsal refuses a dirty checkout before running any suite",
+        "rehearsal rejects relative or worktree output paths",
+        "gate diagnostics expose only pinned names and fixed categories",
+        "gate diagnostics allow only fixed source locations and error codes",
+        "gate diagnostics classify PDF privacy failures without exposing document data",
+        "cache verifies pinned bytes and detects file, mode and manifest changes",
+        "cache refuses escaping links and hardlinked files",
+        "existing installation lock is never removed by a failed claimant",
+        "public DNS excludes private, special, mapped and mixed answers",
+        "signed staging grant is scope-bound and expires",
+        "one-use grant rejects replay and preserves private observations",
+        "grant issuance requires an enrolled matching approver and bounded limits",
+        "private DNS and denied responses stop remaining requests",
+        "revoked approver is checked again after DNS",
+        "byte overflow and transport failures cannot become successful observations",
+        "access denial stops the run and redirects are never followed",
+        "domain verification and representative acceptance require distinct identities and keys",
+        "a concurrent stop and resume fences an in-flight staging request",
+        "staging cannot start without the durable stop store",
+        "the staging approver cannot reuse the representative identity or key",
+        "signed staging scope uses an encrypted, expiring credential without exporting it",
+        "staging credential scope expiry revocation and changed ciphertext deny transport",
+        "revoking a staging credential during a request discards its result"
+      ],
+      "log_path": ".backlog/evidence/logs/QA-0505-audit-02055ec.log",
+      "log_sha256": "8f55298983af783853e7a80eaafd68d3d25c71efc31e7fb7fe88cd48d63ab4b9",
+      "source_commit": "02055ecfe0510c8069430b7de3d81c841ea957a4",
+      "raw_sha256": "f9d0775459193334131d8d6b8a8bbfc1741c1edf3359c8968185a0dd26edee93",
+      "evidence_scope": "Local synthetic regression on the pinned source. No independent or external approval."
+    },
+    {
+      "command": "node --test --test-reporter=spec tests/dashboard-private-routes.test.mjs tests/dashboard-command-privacy.test.mjs tests/dashboard-local-boundary.test.mjs",
+      "exit_code": 0,
+      "executed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "dashboard streams lifecycle only when output contains split secrets",
+        "dashboard reports failure without exposing command or spawn errors",
+        "clipboard accepts only projected statuses and bounded retest commands",
+        "dashboard routes and clipboard use the reviewed boundaries",
+        "dashboard serves the clipboard boundary as a local JavaScript module",
+        "dashboard rejects nonlocal, cross-origin and unconfirmed actions",
+        "drafts and plans bind tenants, reject private data and preserve manifest hashes",
+        "private paths and contaminated historical records fail closed",
+        "concurrent plan updates serialize and clean interrupted temporary files",
+        "dashboard enforces same-origin requests and saves only unapproved drafts",
+        "private onboarding and handoff routes accept valid scoped drafts only"
+      ],
+      "log_path": ".backlog/evidence/logs/QA-0505-audit-out003-719af1f.log",
+      "log_sha256": "96b17667693bfea94d68055504cf6095f56cd59627f854250b4dfc0b966f094f",
+      "source_commit": "719af1fbeb5d2be39a82ea1673419ab299ba6a01",
+      "raw_sha256": "368eb9afc9b019bd8b09b391f8349a2b4db515269c95d3c0e0c9f1e1a3a630bb",
+      "evidence_scope": "Local synthetic private-route and dashboard boundary checks after the OUT-003 source change. No independent approval."
     }
   ],
   "coverage": [
@@ -1320,9 +1660,18 @@
         "AC2",
         "AC3"
       ],
-      "disposition": "UNVERIFIED",
-      "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": ".backlog/evidence/observations/QA-native-windows-b04a2e1.json",
+          "namedCheck": null
+        },
+        {
+          "path": "tests/windows-private-comparison.test.cjs",
+          "namedCheck": "Windows private comparison enforces DACL and recovers a terminated writer"
+        }
+      ],
+      "remaining": "Native GitHub Windows DACL and terminated-writer SQLite recovery test passed. The user host and independent acceptance remain unverified."
     },
     {
       "id": "QBE-003",
@@ -1349,9 +1698,22 @@
         "AC1",
         "AC2"
       ],
-      "disposition": "UNVERIFIED",
-      "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
+      "disposition": "LOCAL_CANDIDATE_REVIEW_REQUIRED",
+      "evidence": [
+        {
+          "path": "tests/staging-secret-store.test.cjs",
+          "namedCheck": "staging secret provisioning encrypts stdin and never prints credentials"
+        },
+        {
+          "path": "tests/staging-secret-store.test.cjs",
+          "namedCheck": "staging secret entries reject duplicate scope, invalid permissions and header injection"
+        },
+        {
+          "path": "tests/qbe-authorized-staging.test.cjs",
+          "namedCheck": "staging credential scope expiry revocation and changed ciphertext deny transport"
+        }
+      ],
+      "remaining": "Synthetic scoped encrypted staging credentials, expiry and revocation are exercised. An authorized operator must review actual output and blocked cases before original acceptance."
     },
     {
       "id": "QBE-054",
@@ -1469,7 +1831,7 @@
       "remaining": "Selected local checks cover only part of the original acceptance. Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output."
     }
   ],
-  "environment": "Clean detached checkout. All recorded checks are local synthetic observations.",
+  "environment": "Local synthetic observations with source commits recorded per run. Native Windows and the full pinned three-browser matrix require the branch CI jobs. Historical runs are scoped to their original source.",
   "remaining": [
     "Review every active output route individually against its actual bytes, scope and platform. Complete canary coverage and native Windows storage proof remain unverified. Inventory and selected local tests cannot approve an output.",
     "Independent native verification of all original acceptance criteria."
@@ -1482,5 +1844,24 @@
     "log_path": ".backlog/evidence/logs/QA-0505-current-witnesses.log",
     "log_sha256": "13a6b9c337c1aa33f8b926f7e69ec68df72566542d6880074c69ca8987dc3c8c",
     "witnesses": 9
+  },
+  "observations": [
+    {
+      "path": ".backlog/evidence/observations/QA-native-windows-b04a2e1.json",
+      "sha256": "583b5bfc13ecff07a488205a59a2fe2da5c72443a3da128a18df4494126de498",
+      "source_commit": "b04a2e1c8c0c1109a4f26a11273c059da8f3e21e",
+      "command": "node scripts/windows-private-storage-probe.cjs",
+      "exit_code": 0,
+      "job_url": "https://github.com/babis96/QA-Workstation-/actions/runs/53142025691/job/164561736221"
+    },
+    {
+      "path": ".backlog/evidence/observations/QA-native-windows-7af0c08.json",
+      "sha256": "eeb707b2226bac6ceab936f5eed3e6fbbda49b47ccb80ee430c475543ab79f22"
+    }
+  ],
+  "source_reconciliation": {
+    "previous_artifact_source_commit": "7af0c087f48a2e2bfa968256df2181781ec49adb",
+    "artifact_source_commit": "a7d381a10cb76d0b1c71914417533044372fbcb7",
+    "reason": "All current artifact bytes are bound to the committed V4 source and export inventory. Historical execution records retain their original scope; fresh CI is assessed separately."
   }
 }

@@ -1,3 +1,4 @@
+import {buildJourneyEvidence} from './journey-evidence.mjs';
 import failureCause from '../lib/legacy-failure-cause.cjs';
 // Deterministic interpretation; unknown failures remain unknown.
 const definitions={
@@ -44,6 +45,6 @@ export function buildReportIntelligence(data,lang){
  const counts={expected:run.passed,unexpected:run.failed,skipped:run.skipped,flaky:run.flaky};
  for(const [status,n] of Object.entries(counts))if(data.coverage.filter(c=>c.status===status).length!==n)throw Error('Coverage count mismatch: '+status);
  if(seen.size!==run.failed+run.flaky)throw Error('Failure count mismatch');
- return {groups:[...groups.values()],financial,rawEvidence:data.failures.map(f=>({id:key(f),error:f.error})),synthetic:data.synthetic===true,decision:run.failed||run.flaky?'NO-GO':'REVIEW',language:lang};
+ return {groups:[...groups.values()],financial,journey:buildJourneyEvidence([...groups.values()],data.coverage),rawEvidence:data.failures.map(f=>({id:key(f),error:f.error})),synthetic:data.synthetic===true,decision:run.failed||run.flaky?'NO-GO':'REVIEW',language:lang};
 }
 

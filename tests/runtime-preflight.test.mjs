@@ -27,7 +27,7 @@ function metadata(dir){
  fs.writeFileSync(path.join(dir,'package-lock.json'),JSON.stringify({lockfileVersion:3,packages:{'node_modules/playwright':{version:'1.66.1'}}}));
 }
 const browsers=version=>({version,...Object.fromEntries(['chromium','firefox','webkit'].map(n=>[n,{executablePath:()=>'/browser/'+n}]))});
-const probe=(name)=>({ok:true,output:name==='npm'?'11.2.0':name==='fc-match'?'Noto Sans':'version 25.0.0'});
+const probe=(name)=>({ok:true,output:name==='npm'?'11.2.0':name==='fc-match'?'Noto Sans':name.includes('python')?'pypdf 6.21.4':'version 25.0.0'});
 
 test('a clean shell resolves the newest existing Node 24 twice without installation',t=>{
  const home=temp(t);
@@ -51,6 +51,7 @@ test('runtime audit records lockfile tools and browser presence without claiming
  assert.equal(r.ready,true);assert.deepEqual(r.issues,[]);
  assert.equal(r.playwright.browsers.chromium.launchVerified,false);
  assert.equal(r.npm.pinned,'11.2.0');
+ assert.equal(r.pdfParser.present,true);
  assert.equal(r.pdfTools.pdfinfo.version,'25.0.0');
 });
 test('runtime audit blocks mismatched versions missing tools browsers and fonts',t=>{

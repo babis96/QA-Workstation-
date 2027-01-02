@@ -1,3 +1,4 @@
+import {recordBrowserEvidence} from './browser-evidence';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { botBlocked } from './helpers';
@@ -26,8 +27,9 @@ export function registerCheckout(site: { name: string; baseURL: string }, scope:
     const metadata = { client: scope.clientId, environment: scope.environment, revision: scope.revision,
       id: j.id, required: j.required, origin: url.origin, path: j.path, sku: j.sku, variant: j.variant,
       quantity: j.quantity, subtotal: j.subtotal, currency: j.currency, approvedOn: j.approvedOn };
-    test(j.id, { annotation: { type: 'checkout-scope', description: JSON.stringify(metadata) } }, async ({ page }) => {
+    test(j.id, { annotation: { type: 'checkout-scope', description: JSON.stringify(metadata) } }, async ({ page, browser }, info) => {
       test.skip(!j.required, 'OUT-OF-SCOPE · εκτός ανάθεσης');
+      recordBrowserEvidence(browser,page,info);
       const s = j.selectors;
       async function guard(page: Page) {
         if (await botBlocked(page)) test.skip(true, 'BLOCKED · φραγή πρόσβασης');

@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "reportRecorded": true,
+  "scope": "Synthetic local fixtures only. The original task acceptance and independent verification remain separate.",
+  "sourceCommit": "06c8c548820e47e7f5326087ba385b679c4bd4ef",
+  "ci": {
+    "run": 53219199032,
+    "job": 164805565497,
+    "url": "https://github.com/babis96/QA-Workstation-/actions/runs/53219199032/job/164805565497",
+    "tests": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0
+  },
+  "rows": [
+    {
+      "id": "QBE-015",
+      "witness": "QBE-015 admission denies absent authority, unsafe methods and replay",
+      "scope": "Admission is default-deny. Live access and actual robots policy evaluation remain unverified."
+    },
+    {
+      "id": "QBE-016",
+      "witness": "QBE-016 fixture guard bounds methods, origin and stops after denial",
+      "scope": "Mocked fixture guard and stop statuses. Actual permitted public-page access and operator review remain unverified."
+    },
+    {
+      "id": "QBE-017",
+      "witness": "QBE-017 broken links and images keep origin, query and duplicate boundaries",
+      "browserWitness": "fixture browser skips query-bearing links without probing another resource",
+      "scope": "Synthetic link and image responses. Query-bearing URLs are skipped and therefore remain untested."
+    },
+    {
+      "id": "QBE-018",
+      "witness": "QBE-018 overflow and missing-alt controls replay and reject invalid limits",
+      "browserWitness": "fixture browser detects clean and faulty overflow and image alternatives",
+      "scope": "Fixture overflow and missing-alt signals. Automated axe fixture tests also passed, without certifying accessibility."
+    },
+    {
+      "id": "QBE-020",
+      "witness": "QBE-020 clustering retains separate evidence and always requires review",
+      "scope": "Duplicate evidence clustering and review-required boundary. Actual human false-positive decisions remain unverified."
+    }
+  ],
+  "independentlyCertified": false,
+  "releaseAuthorized": false
+}

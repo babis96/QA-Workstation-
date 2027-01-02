@@ -7,7 +7,7 @@
   "title": "Exhaustive traceability and mandatory gates",
   "outcome": "Exhaustive traceability and mandatory gates with scoped evidence and preserved original requirements.",
   "status": "awaiting_verification",
-  "revision": 31,
+  "revision": 47,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -73,7 +73,7 @@
   ],
   "limits": {
     "minutes": 120,
-    "attempts": 9,
+    "attempts": 13,
     "max_spend_minor": 0,
     "currency": "EUR"
   },
@@ -295,6 +295,102 @@
     },
     {
       "at": 1798794918,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798814596,
+      "actor": "audit-worker",
+      "action": "reopen",
+      "detail": "Revalidate source trace after dashboard ledger correction and regenerated line bindings."
+    },
+    {
+      "at": 1798814653,
+      "actor": "audit-worker",
+      "action": "amend",
+      "detail": "Revalidate the regenerated source trace after the dashboard correction. Authorize one additional zero-cost engineering attempt for this new correction. | before=9a11cde88c46e84f1f0d9bc0a9e2381ddb5067ab6de1cada617ff9e6f08c782b after=a3739e8037c1199f717a15aac5195dd26f589049a19d56ec58514acb279d6144"
+    },
+    {
+      "at": 1798814654,
+      "actor": "audit-worker",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798814655,
+      "actor": "audit-worker",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798815366,
+      "actor": "audit-worker",
+      "action": "reopen",
+      "detail": "Revalidate the refreshed FIX audit and corrected rehearsal suite pin."
+    },
+    {
+      "at": 1798815366,
+      "actor": "audit-worker",
+      "action": "amend",
+      "detail": "Authorize one zero-cost revalidation attempt for the audit and rehearsal pin corrections. Acceptance and risk remain unchanged. | before=a3739e8037c1199f717a15aac5195dd26f589049a19d56ec58514acb279d6144 after=a01d2b5863a0a5c79984cfdf4cba39aa1bc7a139fe7b01c95068c6e3668f831c"
+    },
+    {
+      "at": 1798815367,
+      "actor": "audit-worker",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798815367,
+      "actor": "audit-worker",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798863539,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "V4 trace and handoff changed; rebind verified source."
+    },
+    {
+      "at": 1798863548,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Allow one zero-cost revalidation of the corrected V4 trace or handoff. Acceptance and risk unchanged. | before=a01d2b5863a0a5c79984cfdf4cba39aa1bc7a139fe7b01c95068c6e3668f831c after=c71fd0ed93752878f906cef3d5a04d3e8c1afe898e5e861a097f99de9c7d469c"
+    },
+    {
+      "at": 1798863548,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798863549,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798864399,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Revalidate the updated completion inventory."
+    },
+    {
+      "at": 1798864399,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Allow one zero-cost revalidation of the corrected completion inventory. Acceptance and risk unchanged. | before=c71fd0ed93752878f906cef3d5a04d3e8c1afe898e5e861a097f99de9c7d469c after=28b46852fe89cd1674792c7926f7f229338d4da0957ef096ae92c3bcd5cf9a46"
+    },
+    {
+      "at": 1798864400,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798864400,
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"

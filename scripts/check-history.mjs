@@ -39,7 +39,7 @@ try {
   assert.throws(()=>dashboard({QA_REPORT_SITE:'Same Shop'}),/Ανάμειξη/);
   // New report with comparable performance observations; changed browser version forbids comparison.
   function perf(browser,ttfb,stamp) {
-    const sample={target:'/product',origin:'http://127.0.0.1',client:'A',environment:'fixture',browser,project:'desktop',config:{},n:3,thresholds:{lcp:4000,cls:.25,ttfb:500},runs:[1,2,3].map(()=>({lcp:100,cls:0,ttfb})),medians:{lcp:100,cls:0,ttfb}};
+    const sample={target:'/product',origin:'http://127.0.0.1',client:'A',environment:'fixture',engine:'chromium',browser,measurementType:'lab',fieldData:false,project:'desktop',config:{},n:3,thresholds:{lcp:4000,cls:.25,ttfb:500},runs:[1,2,3].map(()=>({lcp:100,cls:0,ttfb})),medians:{lcp:100,cls:0,ttfb}};
     write([{title:'perf',tests:[{projectName:'desktop',status:'expected',results:[{status:'passed'}],annotations:[{type:'checkout-scope',description:JSON.stringify(scope('A'))},{type:'performance-samples',description:JSON.stringify(sample)}]}]}],stamp);
     dashboard(); return history().at(-1).performance[0];
   }

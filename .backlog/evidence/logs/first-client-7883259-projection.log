@@ -1,0 +1,36 @@
+✔ journey evidence retains affected stages and the blocked checkout boundary (21.661645ms)
+✔ journey evidence never claims a form is blocked when the same scenario and profile reached it (2.887024ms)
+✔ legacy journey links actual failures to their recorded cases (2.368835ms)
+✔ review desk ranks only approved findings and preserves evidence and action criteria (6.593692ms)
+✔ finding review rejects a producer using the same signing key (14.322286ms)
+✔ finding review desk rejects a fabricated or altered fixture audit (0.534054ms)
+✔ private review previews escape text and reject changed capture bytes (1.849133ms)
+✔ first-client trace preserves every source ID and never certifies static links (108.647337ms)
+✔ duplicate IDs, unknown links and duplicate candidate bindings are rejected (100.663414ms)
+✔ missing or partial independent anchors cannot create executed evidence (2.015392ms)
+✔ trace records lexical callers and named tests without certifying acceptance (11.358511ms)
+✔ trace rejects missing requirements and duplicate artifacts (4.01385ms)
+✔ trace rejects cycles and unknown task dependencies (4.427182ms)
+✔ source paths reject traversal and missing artifacts (2.762868ms)
+✔ an unrelated test cannot certify a candidate symbol (2.449516ms)
+✔ trace retains existing test bindings when additional callers are added (2.994426ms)
+✔ V4 journey shows the blocked form separately from observed form access (184.687369ms)
+✔ V4 journey does not block a form reached in the same scenario and profile (33.265015ms)
+PREMIUM-V4 en pages=9; Noto Sans embedded; physical page numbers, image, text bounds and raster checks PASS
+PREMIUM-V4 el pages=9; Noto Sans embedded; physical page numbers, image, text bounds and raster checks PASS
+✔ projected V4 journey prints in both languages with safe physical page bounds (3514.339306ms)
+✔ V4 priorities use reviewed findings and keep unreviewed actions provisional (81.246312ms)
+✔ V4 priorities reject changed evidence and never promote unreviewed findings (25.81142ms)
+✔ V4 priority projection escapes reviewed text and rejects duplicate observations (19.339734ms)
+✔ structured findings remove duplicate execution groups and retain rejected evidence privately (81.385393ms)
+PREMIUM-V4 en pages=14; Noto Sans embedded; physical page numbers, image, text bounds and raster checks PASS
+PREMIUM-V4 el pages=14; Noto Sans embedded; physical page numbers, image, text bounds and raster checks PASS
+✔ structured reviewed findings print without orphaned evidence or sparse pages (3181.649509ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11912.643007

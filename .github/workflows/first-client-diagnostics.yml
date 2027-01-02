@@ -1,0 +1,102 @@
+name: First-client failure diagnostics
+
+on:
+  push:
+    branches:
+      - implementation/first-client-completion-20261231
+    paths:
+      - .github/workflows/first-client-diagnostics.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: first-client-diagnostics-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  engineering:
+    # Standard runners in public repositories only.
+    if: github.event.repository.private == false && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/implementation/first-client-completion-20261231'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --ipc=host
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install PDF tools and Python when missing
+        shell: bash
+        run: |
+          set -euo pipefail
+          missing=0
+          for tool in python3 pdfinfo pdftotext pdftoppm pdffonts pdfimages pdfdetach fc-match; do
+            command -v "$tool" >/dev/null || missing=1
+          done
+          if [[ "$missing" == 1 ]]; then
+            apt-get update -qq
+            apt-get install -y --no-install-recommends python3 poppler-utils fonts-noto-core fontconfig
+          fi
+      - name: Install locked Node dependencies
+        shell: bash
+        run: bash scripts/qa-ci-setup.sh npm
+      - name: Diagnose incomplete synthetic checks
+        shell: bash
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          export HOME="$(mktemp -d "$RUNNER_TEMP/qa-home.XXXXXX")"
+          export XDG_RUNTIME_DIR="$HOME/runtime"
+          mkdir -m 700 "$XDG_RUNTIME_DIR"
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0="$GITHUB_WORKSPACE"
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          unset PLAYWRIGHT_BROWSERS_PATH
+          cache_root="${XDG_CACHE_HOME:-$HOME/.cache}"
+          mkdir -p "$cache_root"
+          if [[ ! -e "$cache_root/ms-playwright" ]]; then ln -s /ms-playwright "$cache_root/ms-playwright"; fi
+          python3 - <<'PYTHON'
+          import json, os, re, subprocess, tempfile
+          from concurrent.futures import ThreadPoolExecutor
+          files = [
+              'tests/dashboard-ledger-ui.test.mjs', 'tests/ecja-t013.test.mjs',
+              'tests/first-client-browser-runtime.test.mjs', 'tests/phase-eh-browser.test.mjs',
+              'tests/qa-wsl-evidence.test.mjs'
+          ]
+          env = {**os.environ, 'PYTHONDONTWRITEBYTECODE': '1'}
+          env.pop('NODE_TEST_CONTEXT', None)
+          def clean(line):
+              line = re.sub(r'https?://[^\s)]+', '<url>', line)
+              line = re.sub(r'/(?:[A-Za-z0-9._@+-]+/)*[A-Za-z0-9._@+-]+', '<path>', line)
+              line = re.sub(r'[A-Za-z0-9_+/=-]{48,}', '<redacted>', line)
+              return line[:300]
+          def run(file):
+              p = subprocess.run(['node','--test','--test-reporter=tap','--test-concurrency=1',file],
+                  env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=600)
+              lines=p.stdout.splitlines()
+              out=[f'DIAG {file} exit={p.returncode}']
+              for i,line in enumerate(lines):
+                  if re.match(r'^not ok \d+ - ',line) or re.match(r'^\s*(code|name): ',line):
+                      out.append(clean(line))
+                  if re.match(r'^\s*error: \|-?$',line):
+                      out.extend(clean(x) for x in lines[i+1:i+5] if not re.match(r'^\s*(code|name|stack):',x))
+                  if re.search(r'Running .*root|XDG_RUNTIME_DIR|XAUTHORITY|Permission denied|EACCES|EPERM|not supported|No such file',line):
+                      out.append(clean(line))
+              return out[:35]
+          with ThreadPoolExecutor(max_workers=2) as pool:
+              for result in pool.map(run, files): print('\n'.join(result),flush=True)
+          inputs=json.loads(subprocess.check_output(['node','scripts/product-gate-inputs.mjs'],env=env))
+          with tempfile.TemporaryDirectory() as d:
+              p=subprocess.run(['node','scripts/verify-product-gates.mjs',inputs['manifestSha'],inputs['sourceSha'],d+'/gates'],
+                  env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=1800)
+              print('DIAG mandatory exit='+str(p.returncode),flush=True)
+              for line in p.stdout.splitlines():
+                  if re.match(r'^(GATE_FAILURE |GATE_FAILURE_DETAIL |FIRST_SUITE_FAILURE |Error: RUNTIME_PREFLIGHT_FAILED)',line):
+                      print(clean(line),flush=True)
+          PYTHON

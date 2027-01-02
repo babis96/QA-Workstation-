@@ -2,12 +2,16 @@
   "schema_version": 1,
   "package_id": "QA-0518",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "f0ee523e71b64d78c0c43df2d1cfe14109504946",
+  "source_commit": "252a450d43a77a523bc85a6dfd110c796057261e",
   "engineering_complete": false,
   "artifacts": [
     {
+      "path": ".backlog/evidence/observations/QA-0518-synthetic-orders.json",
+      "sha256": "6dd69cca670a8261041bbaccc20768b16c86f0d782f1e47e417821b1adaf5c7d"
+    },
+    {
       "path": "docs/first-client-operator-gates.md",
-      "sha256": "5532f3c788140e0ddca15e79be77ff5a365d7c2c3125e9f40edd5fd5ef43398c"
+      "sha256": "f733ef52a7d267699c4e9a77df60583221ddce52f0e9904fa32e1577f9a13117"
     },
     {
       "path": "fixtures/ecja-blind-benchmark.mjs",
@@ -35,7 +39,7 @@
     },
     {
       "path": "lib/phase-eh-service.mjs",
-      "sha256": "6476f1a3e3d2d683bf2c401b779168b8f259828ca0681f11f6c356e44ce8538e"
+      "sha256": "fbdf9b53ad14de3b6b2f6d82ae5f043a8f992197c1adcfe6864f2fa85916f855"
     },
     {
       "path": "scripts/ecja-blind-benchmark.mjs",
@@ -44,6 +48,10 @@
     {
       "path": "scripts/qa-hub.mjs",
       "sha256": "b327065bf98566420cbd1f14c9f235b5ca4cabc74e01e3222edf057d96128dc8"
+    },
+    {
+      "path": "scripts/verify-order-receipt-records.py",
+      "sha256": "3b02acd0e626ecaeb657a60562bca98e8cac93c8f3acfb99ed4fccf199ab9e9a"
     },
     {
       "path": "tests/ecja-blind-benchmark.test.mjs",
@@ -62,8 +70,20 @@
       "sha256": "17d3bd26f784dcd3379f78dd2cb5f97ab486588b8280647e870e296dd0accd5d"
     },
     {
+      "path": "tests/helpers/order-receipt-check.mjs",
+      "sha256": "6a351a38b02847a1f616d436f7b9a4ad920dd7ba3c3cb02bcfb85fd678be1964"
+    },
+    {
+      "path": "tests/helpers/pdf-capture-check.mjs",
+      "sha256": "c011c531ff1cbdb0fb9d0c8246d5901e0ce1d8d7de06eee479ebe7edf8c3b60d"
+    },
+    {
       "path": "tests/local-resource-budget.test.mjs",
       "sha256": "54cd54f30102be225a4416ef2958adfa6d7a7c6cd54a68802ef10f68bd3714f8"
+    },
+    {
+      "path": "tests/phase-eh-browser.test.mjs",
+      "sha256": "888701da18c5a3ca4cb32d93b80c9018de974782b33815c997193f5b0209119a"
     },
     {
       "path": "tests/product-local-workflows.test.mjs",
@@ -129,7 +149,9 @@
         "signed offline events advance only reviewed fixture orders once"
       ],
       "log_path": ".backlog/evidence/logs/QA-0518-f0ee52-r0.log",
-      "log_sha256": "f0a61f6d9b278da39e3d36a33cbdc37d5a6e9c555afb0fe2d78113193dc4e9b3"
+      "log_sha256": "f0a61f6d9b278da39e3d36a33cbdc37d5a6e9c555afb0fe2d78113193dc4e9b3",
+      "source_commit": "f0ee523e71b64d78c0c43df2d1cfe14109504946",
+      "evidence_scope": "Historical local observation at the recorded source commit. Re-evaluation is required for current acceptance."
     },
     {
       "command": "node --test --test-reporter=spec --test-concurrency=1 tests/local-resource-budget.test.mjs",
@@ -146,7 +168,157 @@
         "exiting a local job cleans up remaining process group members"
       ],
       "log_path": ".backlog/evidence/logs/QA-0518-f0ee52-r1.log",
-      "log_sha256": "cb449ec10f43491e8833902c4d21e88b492a15a448b8686dd88c45121985d829"
+      "log_sha256": "cb449ec10f43491e8833902c4d21e88b492a15a448b8686dd88c45121985d829",
+      "source_commit": "f0ee523e71b64d78c0c43df2d1cfe14109504946",
+      "evidence_scope": "Historical local observation at the recorded source commit. Re-evaluation is required for current acceptance."
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/fixture-order-scenarios.test.mjs tests/qbe-order-fixture.test.cjs tests/fixture-activation-concurrency.test.mjs tests/fixture-stop-monitor.test.mjs tests/product-local-workflows.test.mjs tests/local-resource-budget.test.mjs",
+      "exit_code": 0,
+      "executed": 48,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "concurrent CLI approval activates exactly once after preflight and exception resolution",
+        "synthetic order catalog contains 20 distinct scoped scenarios",
+        "20 distinct storefront scenarios reproduce their expected browser findings",
+        "stop before claim blocks execution and a resumed store retains its generation",
+        "a restarted worker cannot claim while the persistent stop is set",
+        "a stop and resume in another process aborts an in-flight HTTP response",
+        "stopping during browser navigation closes the old context and prevents subsequent requests",
+        "a version 27 store migrates stop generation without losing its stop state",
+        "resource limits reject invalid budgets and paid calls before launch",
+        "local jobs do not inherit provider credentials",
+        "kernel address space limit rejects an oversized allocation",
+        "CPU and sampled resident memory limits stop the process group",
+        "wall deadline and cancellation terminate running local jobs",
+        "exiting a local job cleans up remaining process group members",
+        "rule questionnaire projects a complete reviewed draft",
+        "rule observations preserve conflicting provenance",
+        "explicit answers resolve conflicting rule observations",
+        "rule sources reject credentials query and invalid timestamps",
+        "rule inputs reject unknown fields and cross tenant scope errors",
+        "disabled rule branches discard irrelevant amounts",
+        "contradictory tax rules remain unresolved",
+        "altered rule drafts cannot be projected",
+        "multilingual controls distinguish buy now from cart",
+        "unknown controls abstain and searchbox semantics remain usable",
+        "discovery discards raw labels values and markup",
+        "discovery rejects foreign links and orphan variants",
+        "discovery rejects dangling edges and duplicate nodes",
+        "discovery deduplicates edges without inventing products",
+        "calibration separates precision and abstention",
+        "calibration rejects training leakage and duplicate cases",
+        "onboarding integrates local drafts without authorization",
+        "onboarding rejects external discovery and malformed drafts",
+        "report groups repeated evidence without inventing revenue",
+        "report does not count reused evidence as independent",
+        "report retains contradictions and separates severity",
+        "report rejects foreign scope and conflicting evidence identities",
+        "local review keeps blocked coverage separate from passes",
+        "tenant limits share the existing reservation ledger",
+        "queue rejects paid or unverified requests and collisions",
+        "queue retries only explicit safe failures within attempts",
+        "queue refuses stale tokens and never retries uncertain work",
+        "stop generation blocks claims and completion after stop",
+        "orphan reconciliation requires confirmed stopped operator",
+        "queue enforces aggregate byte and request budgets across attempts",
+        "queue claims are atomic across processes",
+        "queued fixture planning binds scope without running a browser",
+        "queued fixture planning rejects changed bindings",
+        "signed offline events advance only reviewed fixture orders once"
+      ],
+      "raw_sha256": "b3b2a2e8e7a0e938b3a43476905fb2b722dafb85ff7b17a00cf79dd7fbae60ea",
+      "log_path": ".backlog/evidence/logs/first-client-0518-db1525.log",
+      "log_sha256": "b3b2a2e8e7a0e938b3a43476905fb2b722dafb85ff7b17a00cf79dd7fbae60ea",
+      "source_commit": "db15255aae31bfa080f0834dc3d402ee303ac5e6",
+      "environment": "Clean source checkout, synthetic local tests. Browser-specific full matrix requires CI."
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/fixture-order-scenarios.test.mjs tests/qbe-order-fixture.test.cjs tests/fixture-activation-concurrency.test.mjs tests/fixture-stop-monitor.test.mjs tests/product-local-workflows.test.mjs tests/local-resource-budget.test.mjs",
+      "exit_code": 0,
+      "executed": 48,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "concurrent CLI approval activates exactly once after preflight and exception resolution",
+        "synthetic order catalog contains 20 distinct scoped scenarios",
+        "20 distinct storefront scenarios reproduce their expected browser findings",
+        "stop before claim blocks execution and a resumed store retains its generation",
+        "a restarted worker cannot claim while the persistent stop is set",
+        "a stop and resume in another process aborts an in-flight HTTP response",
+        "stopping during browser navigation closes the old context and prevents subsequent requests",
+        "a version 27 store migrates stop generation without losing its stop state",
+        "resource limits reject invalid budgets and paid calls before launch",
+        "local jobs do not inherit provider credentials",
+        "kernel address space limit rejects an oversized allocation",
+        "CPU and sampled resident memory limits stop the process group",
+        "wall deadline and cancellation terminate running local jobs",
+        "exiting a local job cleans up remaining process group members",
+        "rule questionnaire projects a complete reviewed draft",
+        "rule observations preserve conflicting provenance",
+        "explicit answers resolve conflicting rule observations",
+        "rule sources reject credentials query and invalid timestamps",
+        "rule inputs reject unknown fields and cross tenant scope errors",
+        "disabled rule branches discard irrelevant amounts",
+        "contradictory tax rules remain unresolved",
+        "altered rule drafts cannot be projected",
+        "multilingual controls distinguish buy now from cart",
+        "unknown controls abstain and searchbox semantics remain usable",
+        "discovery discards raw labels values and markup",
+        "discovery rejects foreign links and orphan variants",
+        "discovery rejects dangling edges and duplicate nodes",
+        "discovery deduplicates edges without inventing products",
+        "calibration separates precision and abstention",
+        "calibration rejects training leakage and duplicate cases",
+        "onboarding integrates local drafts without authorization",
+        "onboarding rejects external discovery and malformed drafts",
+        "report groups repeated evidence without inventing revenue",
+        "report does not count reused evidence as independent",
+        "report retains contradictions and separates severity",
+        "report rejects foreign scope and conflicting evidence identities",
+        "local review keeps blocked coverage separate from passes",
+        "tenant limits share the existing reservation ledger",
+        "queue rejects paid or unverified requests and collisions",
+        "queue retries only explicit safe failures within attempts",
+        "queue refuses stale tokens and never retries uncertain work",
+        "stop generation blocks claims and completion after stop",
+        "orphan reconciliation requires confirmed stopped operator",
+        "queue enforces aggregate byte and request budgets across attempts",
+        "queue claims are atomic across processes",
+        "queued fixture planning binds scope without running a browser",
+        "queued fixture planning rejects changed bindings",
+        "signed offline events advance only reviewed fixture orders once"
+      ],
+      "raw_sha256": "ea65adb9b3fa02f2bb139c7cb604f75f8eb5ddb157b5625916915a95833ba292",
+      "log_path": ".backlog/evidence/logs/first-client-e594355-0518.log",
+      "log_sha256": "ea65adb9b3fa02f2bb139c7cb604f75f8eb5ddb157b5625916915a95833ba292",
+      "source_commit": "e594355b928b8464ad056af1bb6ac17c91869304",
+      "environment": "Clean source checkout, local Linux and Node 24. Diagnostic Chromium 158 where used. Pinned browsers and native Windows require CI. No independent certification.",
+      "evidence_scope": "Local synthetic checks only. Historical runs retain their own source revisions."
+    },
+    {
+      "command": "PLAYWRIGHT_BROWSERS_PATH=/tmp/qa-diagnostic-playwright PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1 QA_EH_CHROMIUM=/tmp/qa-diagnostic-playwright/chromium-1260/chrome-linux64/chrome node --test --test-reporter=spec --test-concurrency=1 tests/phase-eh-browser.test.mjs",
+      "exit_code": 0,
+      "executed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "names": [
+        "E-07 actual EL and EN PDFs pass physical page, font and raster checks",
+        "F-08 ten controlled storefronts are discovered without per-shop code changes",
+        "H-03 Chromium Firefox and WebKit execute scoped UI and API checks",
+        "H-04 dashboard reports measured progress and browser attribution",
+        "H-05 bilingual PDF and screenshot package is staged privately",
+        "H-06 publication requires approval bound to the exact package",
+        "H-07 private delivery publishes atomically and completes 20 synthetic orders",
+        "H-08 one scoped retest checks fixes after approved delivery"
+      ],
+      "log_path": ".backlog/evidence/logs/first-client-bb02eeb-0518-three-browser.log",
+      "log_sha256": "730c480e05d57d12825c250ffef77069b074c4e1f233aa0d196d6b6523afca97",
+      "source_commit": "bb02eeb523978ebb3440cf0b9f4f07eef3306bd4",
+      "stdout_sha256": "6509fb8013bf23aa7cae9f3801fdf6ff5d763392405f3b0bb7f59b31d6b164bb",
+      "environment": "Local Linux, headless WebKit with Playwright host validation disabled; diagnostic Chromium 158, Firefox and WebKit. Synthetic fixtures only.",
+      "evidence_scope": "All eight local browser workflow tests passed, including 20 synthetic orders across three engines. No live customer or independent human approval."
     }
   ],
   "coverage": [
@@ -169,9 +341,13 @@
         {
           "path": "tests/ecja-blind-benchmark.test.mjs",
           "namedCheck": "owned blind observations cannot certify a partial run"
+        },
+        {
+          "path": "tests/phase-eh-browser.test.mjs",
+          "namedCheck": "H-07 private delivery publishes atomically and completes 20 synthetic orders"
         }
       ],
-      "remaining": "Original acceptance requires independent review. The 200-case blind lab and 20 Chromium scenarios are synthetic. Full three-browser private delivery, human approval and independent verification remain required."
+      "remaining": "Original acceptance requires independent review. The 200-case blind lab and 20 three-browser order rehearsals use synthetic fixtures and test reviewers. Real recipient acknowledgement, human approval and independent verification remain required."
     },
     {
       "id": "FIX-007-24",
@@ -193,7 +369,7 @@
           "namedCheck": "owned blind observations cannot certify a partial run"
         }
       ],
-      "remaining": "Original acceptance requires independent review. The 200-case blind lab and 20 Chromium scenarios are synthetic. Full three-browser private delivery, human approval and independent verification remain required."
+      "remaining": "Original acceptance requires independent review. The 200-case blind lab and 20 three-browser order rehearsals use synthetic fixtures and test reviewers. Real recipient acknowledgement, human approval and independent verification remain required."
     },
     {
       "id": "QA-0011",
@@ -203,7 +379,7 @@
       ],
       "disposition": "UNVERIFIED",
       "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. The 200-case blind lab and 20 Chromium scenarios are synthetic. Full three-browser private delivery, human approval and independent verification remain required."
+      "remaining": "No directly matched executed witness for this original acceptance. The 200-case blind lab and 20 three-browser order rehearsals use synthetic fixtures and test reviewers. Real recipient acknowledgement, human approval and independent verification remain required."
     },
     {
       "id": "QA-0392",
@@ -221,7 +397,7 @@
           "namedCheck": "20 distinct storefront scenarios reproduce their expected browser findings"
         }
       ],
-      "remaining": "Original acceptance requires independent review. The 200-case blind lab and 20 Chromium scenarios are synthetic. Full three-browser private delivery, human approval and independent verification remain required."
+      "remaining": "Original acceptance requires independent review. The 200-case blind lab and 20 three-browser order rehearsals use synthetic fixtures and test reviewers. Real recipient acknowledgement, human approval and independent verification remain required."
     },
     {
       "id": "QBE-068",
@@ -242,9 +418,13 @@
         {
           "path": "tests/qbe-order-fixture.test.cjs",
           "namedCheck": "signed offline events advance only reviewed fixture orders once"
+        },
+        {
+          "path": "tests/phase-eh-browser.test.mjs",
+          "namedCheck": "H-07 private delivery publishes atomically and completes 20 synthetic orders"
         }
       ],
-      "remaining": "Original acceptance requires independent review. The 200-case blind lab and 20 Chromium scenarios are synthetic. Full three-browser private delivery, human approval and independent verification remain required."
+      "remaining": "Original acceptance requires independent review. The 200-case blind lab and 20 three-browser order rehearsals use synthetic fixtures and test reviewers. Real recipient acknowledgement, human approval and independent verification remain required."
     },
     {
       "id": "RIE-040",
@@ -254,7 +434,7 @@
       ],
       "disposition": "UNVERIFIED",
       "evidence": [],
-      "remaining": "No directly matched executed witness for this original acceptance. The 200-case blind lab and 20 Chromium scenarios are synthetic. Full three-browser private delivery, human approval and independent verification remain required."
+      "remaining": "No directly matched executed witness for this original acceptance. The 200-case blind lab and 20 three-browser order rehearsals use synthetic fixtures and test reviewers. Real recipient acknowledgement, human approval and independent verification remain required."
     },
     {
       "id": "UEA-035",
@@ -273,7 +453,7 @@
           "namedCheck": "synthetic order catalog contains 20 distinct scoped scenarios"
         }
       ],
-      "remaining": "Original acceptance requires independent review. The 200-case blind lab and 20 Chromium scenarios are synthetic. Full three-browser private delivery, human approval and independent verification remain required."
+      "remaining": "Original acceptance requires independent review. The 200-case blind lab and 20 three-browser order rehearsals use synthetic fixtures and test reviewers. Real recipient acknowledgement, human approval and independent verification remain required."
     },
     {
       "id": "UEA-036",
@@ -292,7 +472,7 @@
           "namedCheck": "20 distinct storefront scenarios reproduce their expected browser findings"
         }
       ],
-      "remaining": "Original acceptance requires independent review. The 200-case blind lab and 20 Chromium scenarios are synthetic. Full three-browser private delivery, human approval and independent verification remain required."
+      "remaining": "Original acceptance requires independent review. The 200-case blind lab and 20 three-browser order rehearsals use synthetic fixtures and test reviewers. Real recipient acknowledgement, human approval and independent verification remain required."
     },
     {
       "id": "UEA-037",
@@ -330,9 +510,9 @@
       "remaining": "Linux per-process kernel CPU and address-space limits, sampled group CPU and resident memory, deadlines, cancellation and credential removal are exercised. Sampling can miss peaks. Independent acceptance and target-host verification remain required."
     }
   ],
-  "environment": "Clean detached checkout. All recorded checks are local synthetic observations.",
+  "environment": "Local synthetic observations with source commits recorded per run. Native Windows and the full pinned three-browser matrix require the branch CI jobs. Historical runs are scoped to their original source.",
   "remaining": [
-    "The 200-case blind lab and 20 Chromium scenarios are synthetic. Full three-browser private delivery, human approval and independent verification remain required.",
+    "The 200-case blind lab and 20 three-browser order rehearsals use synthetic fixtures and test reviewers. Real recipient acknowledgement, human approval and independent verification remain required.",
     "Independent native verification of all original acceptance criteria."
   ],
   "risk": "high",
@@ -345,6 +525,15 @@
       "command": "PLAYWRIGHT_BROWSERS_PATH=/tmp/qa-diagnostic-playwright node scripts/ecja-blind-benchmark.mjs",
       "exit_code": 0,
       "stdout_sha256": "0872f647ba9e32d7f669ca9201ffee64f19f4c2428200f743a2e59a6aeb59874"
+    },
+    {
+      "path": ".backlog/evidence/observations/QA-0518-synthetic-orders.json",
+      "sha256": "6dd69cca670a8261041bbaccc20768b16c86f0d782f1e47e417821b1adaf5c7d",
+      "source_commit": "bb02eeb523978ebb3440cf0b9f4f07eef3306bd4",
+      "command": "PLAYWRIGHT_BROWSERS_PATH=/tmp/qa-diagnostic-playwright PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1 QA_EH_CHROMIUM=/tmp/qa-diagnostic-playwright/chromium-1260/chrome-linux64/chrome node --test --test-reporter=spec --test-concurrency=1 tests/phase-eh-browser.test.mjs",
+      "exit_code": 0,
+      "stdout_sha256": "6509fb8013bf23aa7cae9f3801fdf6ff5d763392405f3b0bb7f59b31d6b164bb",
+      "scope": "20 distinct synthetic orders, three browsers, synthetic private delivery and receipts"
     }
   ]
 }

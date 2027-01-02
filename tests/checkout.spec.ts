@@ -1,3 +1,4 @@
+import {recordBrowserEvidence} from './browser-evidence';
 import { test, expect } from '@playwright/test';
 import { loadSites, off, originOf, openFirstProduct, gotoGuarded, botBlocked, warn } from './helpers';
 
@@ -12,7 +13,8 @@ for (const S of loadSites()) {
   test.describe(`${S.name} · checkout`, () => {
     test.skip(off(S, 'checkout'), 'απενεργοποιημένο στο sites.json');
 
-    test('καλάθι → φόρμα checkout', async ({ page }) => {
+    test('καλάθι → φόρμα checkout', async ({ page, browser }, info) => {
+      recordBrowserEvidence(browser,page,info);
       const title = await openFirstProduct(page, S);
       if (await botBlocked(page)) { warn(test.info(), 'προϊόν: η σελίδα έδειξε έλεγχο ασφαλείας (bot protection)'); test.skip(true, 'bot protection'); }
       test.skip(title === null, 'δεν βρέθηκε προϊόν');

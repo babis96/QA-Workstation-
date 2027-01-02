@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "id": "QA-0528",
+  "project": "QA",
+  "parent_id": "QA-0014",
+  "level": 2,
+  "title": "Correct V4 report alignment against the pinned reference",
+  "outcome": "Align report geometry and continuation with the existing reference and record the rendered comparison.",
+  "status": "awaiting_verification",
+  "revision": 3,
+  "priority": 1,
+  "required": true,
+  "required_capability": 3,
+  "risk": "medium",
+  "verification": "independent",
+  "depends_on": [
+    "QA-0501"
+  ],
+  "instructions": [
+    "Preserve the reference PDF hash and existing design version while correcting geometry.",
+    "Verify the changed renderer, lock, bilingual layout and synthetic printed proof.",
+    "Record visual differences and CI evidence without granting release authorization."
+  ],
+  "scope": {
+    "include": [
+      "V4 renderer geometry, layout checks and synthetic proof."
+    ],
+    "exclude": [
+      "Main writes, paid services, publication of customer data, external certification."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "dashboard/premium-report.mjs",
+      "purpose": "Inspect the existing reference contract before editing."
+    },
+    {
+      "path": "dashboard/premium-report.css",
+      "purpose": "Inspect the existing reference contract before editing."
+    },
+    {
+      "path": "dashboard/premium-design-lock.json",
+      "purpose": "Inspect the existing reference contract before editing."
+    },
+    {
+      "path": "lib/premium-reference-comparison.mjs",
+      "purpose": "Inspect the existing reference contract before editing."
+    }
+  ],
+  "outputs": [
+    "config/v4-reference-alignment-observation.json"
+  ],
+  "permissions": [
+    "read",
+    "edit",
+    "test"
+  ],
+  "limits": {
+    "minutes": 120,
+    "attempts": 5,
+    "max_spend_minor": 0,
+    "currency": "EUR"
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "statement": "The rendered comparison and remaining visual differences are recorded.",
+      "check": {
+        "kind": "json_equals",
+        "path": "config/v4-reference-alignment-observation.json",
+        "pointer": "/reportRecorded",
+        "value": true
+      }
+    }
+  ],
+  "worker": "codex",
+  "lease": null,
+  "result": null,
+  "events": [
+    {
+      "at": 1798861488,
+      "actor": "codex",
+      "action": "add",
+      "detail": "Task created"
+    },
+    {
+      "at": 1798861493,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798861497,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    }
+  ],
+  "provenance": null
+}

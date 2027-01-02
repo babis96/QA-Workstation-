@@ -7,7 +7,7 @@
   "title": "Privacy, tenant isolation and export audit",
   "outcome": "Privacy, tenant isolation and export audit with scoped evidence and preserved original requirements.",
   "status": "awaiting_verification",
-  "revision": 23,
+  "revision": 47,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -77,7 +77,7 @@
   ],
   "limits": {
     "minutes": 120,
-    "attempts": 7,
+    "attempts": 13,
     "max_spend_minor": 0,
     "currency": "EUR"
   },
@@ -251,6 +251,150 @@
     },
     {
       "at": 1798789754,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798797083,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Inspect and improve legacy diagnostics and accessibility evidence for first-client handoff."
+    },
+    {
+      "at": 1798797084,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "One extra zero-cost attempt for scoped evidence diagnostics and accessibility regression. | before=fde34918575ed704d3dee8b278239615033eb36769913ca850baac6396de8b01 after=157876a3701e7d0568adbad639668779bd7743fc7258acd76041f36ab8c4e35a"
+    },
+    {
+      "at": 1798797085,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798799157,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798814656,
+      "actor": "audit-worker",
+      "action": "reopen",
+      "detail": "Revalidate the added dashboard regression workflow."
+    },
+    {
+      "at": 1798814657,
+      "actor": "audit-worker",
+      "action": "amend",
+      "detail": "Revalidate the added dashboard regression workflow. Authorize one additional zero-cost engineering attempt for this new correction. | before=157876a3701e7d0568adbad639668779bd7743fc7258acd76041f36ab8c4e35a after=6b479dff18fbfaaddc133a0d824f8ab69022dbd1e57c9b7c919d0ee9cbcac5ca"
+    },
+    {
+      "at": 1798814658,
+      "actor": "audit-worker",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798814659,
+      "actor": "audit-worker",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798816047,
+      "actor": "audit-worker",
+      "action": "reopen",
+      "detail": "Revalidate the dashboard private output overlay after the CI hash failure."
+    },
+    {
+      "at": 1798816048,
+      "actor": "audit-worker",
+      "action": "amend",
+      "detail": "Authorize one zero-cost revalidation attempt for the bounded OUT-003 source correction. Acceptance and risk remain unchanged. | before=6b479dff18fbfaaddc133a0d824f8ab69022dbd1e57c9b7c919d0ee9cbcac5ca after=2f2ac6e1e0346980467c6b6ee4a307307b4acd2128d924be3dea9b09aee4d288"
+    },
+    {
+      "at": 1798816049,
+      "actor": "audit-worker",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798816050,
+      "actor": "audit-worker",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798846827,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Reconcile changed PDF privacy inventory and fresh native Windows evidence."
+    },
+    {
+      "at": 1798846849,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Allow one reconciliation attempt after the current PDF source changed. | before=2f2ac6e1e0346980467c6b6ee4a307307b4acd2128d924be3dea9b09aee4d288 after=1a5247dbd444f807e5c651aa3f4722cf3f1efde031e862e505ef5db3fa608093"
+    },
+    {
+      "at": 1798846850,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798846930,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798848360,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Correct the export review hash identified by the integrity check."
+    },
+    {
+      "at": 1798848361,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Allow one targeted correction to a stale export review hash. | before=1a5247dbd444f807e5c651aa3f4722cf3f1efde031e862e505ef5db3fa608093 after=033672884e769cea6cde9ab2a26bf719069934b91beb6612b48a01c46914272b"
+    },
+    {
+      "at": 1798848361,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798848361,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798861898,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Reconcile the changed V4 synthetic proof and export inventory bindings."
+    },
+    {
+      "at": 1798861898,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Allow one additional claim for the new V4 source change. | before=033672884e769cea6cde9ab2a26bf719069934b91beb6612b48a01c46914272b after=7523e2dcd8adaa4cfc1a8b32e25a57883f45c2d8f5da0a25af9345d846b99a19"
+    },
+    {
+      "at": 1798861898,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798861899,
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"

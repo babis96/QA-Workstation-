@@ -240,10 +240,26 @@ if(D.performanceLab?.length){
  for(const a of D.performanceLab){const p=document.createElement('p');p.textContent=a.route+' | '+a.profile+' | '+a.sampleCount+' μετρήσεις | LCP '+Math.round(a.medians.lcp)+' ms | CLS '+a.medians.cls.toFixed(3)+' | TTFB '+Math.round(a.medians.ttfb)+' ms';section.appendChild(p);for(const f of a.findings){const warning=document.createElement('p');warning.textContent='Υπέρβαση ορίου: '+f.metric.toUpperCase()+' '+f.median.toFixed(3)+' / '+f.threshold;section.appendChild(warning);}}
  const note=document.createElement('p');note.textContent='Ίδιο browser context, απενεργοποιημένη cache. Ελεγχόμενη καθυστέρηση απόκρισης, χωρίς περιορισμό εύρους ζώνης upstream. Δεν είναι δεδομένα πραγματικών χρηστών.';section.appendChild(note);document.getElementById('app').prepend(section);
 }
+if(D.journeyEvidence?.rows?.length){
+ const section=document.createElement('section');section.id='recorded-journey';
+ const h=document.createElement('h2');h.textContent='Καταγεγραμμένη διαδρομή αγοράς';section.appendChild(h);
+ for(const r of D.journeyEvidence.rows){const p=document.createElement('p');p.textContent=[r.stage,r.scenario,r.profile,r.status].join(' | ');section.appendChild(p);}
+ const note=document.createElement('p');note.textContent='Η φραγή πριν τη φόρμα αφορά τη συγκεκριμένη δοκιμή. Οι μη καταγεγραμμένες φάσεις παραμένουν ανεπιβεβαίωτες.';section.appendChild(note);document.getElementById('app').prepend(section);
+}
+const observedBrowsers=D.history?.at(-1)?.browserMatrix;
+if(observedBrowsers?.observations?.length){
+ const section=document.createElement('section');section.id='observed-browsers';
+ const h=document.createElement('h2');h.textContent='Εκτελεσμένα περιβάλλοντα browser';section.appendChild(h);
+ for(const b of observedBrowsers.observations){const p=document.createElement('p');p.textContent=b.caseId.slice(0,12)+' | '+b.engine+' '+b.version+' | '+b.viewport.width+' × '+b.viewport.height+' | '+b.context+' | '+b.status;section.appendChild(p);}
+ const note=document.createElement('p');note.textContent='Η εξομοίωση δεν επιβεβαιώνει φυσική συσκευή. Χωρίς στοιχεία περιβάλλοντος '+observedBrowsers.unattributedCount+'.';section.appendChild(note);document.getElementById('app').prepend(section);
+}
 if(D.accessibilityAudits?.length){
  const section=document.createElement('section');section.id='competitive-accessibility';
  const h=document.createElement('h2');h.textContent='Προσβασιμότητα — αυτοματοποιημένοι έλεγχοι';section.appendChild(h);
- for(const a of D.accessibilityAudits){const p=document.createElement('p');p.textContent=a.route+' | Αποτυχίες πληκτρολογίου: '+a.keyboardFailures+'/'+a.keyboardChecks+' | '+a.violations.map(v=>v.id+' ('+v.count+')').join(', ');section.appendChild(p);}
+ for(const a of D.accessibilityAudits){
+  const p=document.createElement('p');p.textContent=a.route+' | Αποτυχίες πληκτρολογίου: '+a.keyboardFailures+'/'+a.keyboardChecks+' | '+a.violations.map(v=>v.id+' ('+v.count+')').join(', ');section.appendChild(p);
+  for(const v of a.violations)for(const e of v.elements||[]){const item=document.createElement('p');item.textContent=v.id+' | '+(e.path||('Μη εντοπισμένο στοιχείο '+e.targetSha256));section.appendChild(item);}
+ }
  const note=document.createElement('p');note.textContent='Απαιτείται χειροκίνητος έλεγχος. Δεν αποτελεί πιστοποίηση WCAG.';section.appendChild(note);document.getElementById('app').prepend(section);
 }
 if(D.evidenceMetadata?.length){

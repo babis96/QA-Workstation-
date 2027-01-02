@@ -73,7 +73,7 @@ export function renderPremium(data,lang='en'){
  const brand='<span class="brand-lockup"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>QA WORKSTATION</span></span>';
  const count=(arr)=>statuses.map(s=>arr.filter(c=>c.status===s).length);
  const bar=(ns,max)=>'<div class="bar" aria-hidden="true">'+ns.map((n,i)=>'<span style="width:'+fraction(n,max)+'%;background:var(--'+color[i]+')"></span>').join('')+'</div>';
- const legend=ns=>'<div class="legend">'+ns.map((n,i)=>'<span><i class="swatch" style="background:var(--'+color[i]+')"></i>'+esc(n+' '+labels[i])+'</span>').join('')+'</div>';
+ const legend=ns=>'<div class="legend">'+ns.map((n,i)=>n?'<span><i class="swatch" style="background:var(--'+color[i]+')"></i>'+esc([L('Passed','Επιτυχία'),L('Failed','Αποτυχία'),L('Skipped','Παράλειψη'),L('Flaky','Ασταθές')][i])+'</span>':'').join('')+'</div>';
  const h=(x)=>'<h2>'+esc(x)+'</h2>';
  const metric=(title,n,d,col,description)=>'<div class="metric"><div><span class="metric-name">'+esc(title)+'</span><span class="metric-detail">'+esc(description)+'</span><strong style="color:var(--'+col+')">'+percent(n,d)+'</strong></div><div class="bar"><span style="background:var(--'+col+');width:'+fraction(n,d)+'%"></span></div></div>';
  const impact=g=>({
@@ -213,14 +213,19 @@ export function renderPremium(data,lang='en'){
  const severity=L('Not assessed','Δεν αξιολογήθηκε');
  const groupOrder=code=>{const i=groups.findIndex(g=>g.code===code);return i<0?null:i+1;};
  const suggestedOrder=(item,index=0)=>{const n=item.group?groupOrder(item.group.code):groupOrder(item.code);return n?String(n):String(groups.length+index+1);};
- const chartAxis=max=>'<div class="chart-axis" aria-hidden="true">'+Array.from({length:Math.min(max,10)+1},(_,i)=>'<span>'+i+'</span>').join('')+'</div>';
+ const chartAxis=max=>{
+  const steps=Math.max(1,Math.min(max,10));
+  const values=[...new Set(Array.from({length:steps+1},(_,i)=>Math.round(i*max/steps)))];
+  return '<div class="chart-axis" aria-hidden="true">'+values.map(n=>
+   '<span style="left:'+fraction(n,max)+'%">'+n+'</span>').join('')+'</div>';
+ };
  add('findings',L('Findings overview','Επισκόπηση ευρημάτων'),
   (groups.length||manual.length?table([L('ID','Κωδικός'),L('Finding','Εύρημα'),L('Type','Τύπος'),L('Profiles','Προφίλ'),L('Severity','Σοβαρότητα')],
    [...manual.map(b=>[b.id,manualField(b,'title'),b.kind==='automated'?L('Automated','Αυτοματοποιημένο'):L('Manual','Χειροκίνητο'),manualField(b,'context'),severity]),
     ...groups.map(g=>[g.code,g.title,L('Automated','Αυτοματοποιημένο'),g.profiles.length+'/'+profiles.length,severity])]):empty())+
   P(L('Severity is shown only when it has been assessed. Groups combine failing cases with the same check and are not verified unique root causes.',
    'Η σοβαρότητα εμφανίζεται μόνο μετά από αξιολόγηση. Οι ομάδες συνδυάζουν αποτυχίες του ίδιου ελέγχου και δεν αποτελούν επαληθευμένες μοναδικές αιτίες.'))+
-  (chartGroups.length?label(L('Failing profiles per automated issue group','Προφίλ με αποτυχία ανά αυτοματοποιημένη ομάδα'))+
+  (chartGroups.length?label(L('Failing profiles per automated issue group','Προφίλ με αποτυχία ανά αυτοματοποιημένη ομάδα')+' ('+L('of ','από ')+profiles.length+')')+
    '<div class="chart">'+chartGroups.map(g=>'<div class="chart-row"><span>'+esc(g.code)+'</span><div class="bar"><span style="background:var(--fail);width:'+fraction(g.profiles.length,profiles.length)+'%"></span></div><span class="value">'+g.profiles.length+'/'+profiles.length+'</span></div>').join('')+
    chartAxis(profiles.length)+'<p class="chart-source">'+esc(L('Source: QA Workstation run, ','Πηγή: εκτέλεση QA Workstation, ')+auditDate)+'</p></div>':''));
 
@@ -256,7 +261,13 @@ export function renderPremium(data,lang='en'){
   const repeated=new Set(g.cases.map(c=>c.profile)).size!==g.cases.length;
   const hidden=v=>['hidden','Hidden','Κρυφό'].includes(v);
   const displayActual=c=>g.code==='CHECKOUT-ENTRY'&&hidden(c.actual)?L('unavailable','μη διαθέσιμο'):c.actual??status(c.status);
-  const profilesText=g.cases.map(c=>[shortProfile(c.profile),repeated?c.scenario:'',displayActual(c)].filter(Boolean).join(' ')).join('    ·    ');
+  const observationsByValue=new Map();
+  for(const c of g.cases){
+   const value=displayActual(c),name=[shortProfile(c.profile),repeated?c.scenario:''].filter(Boolean).join(' ');
+   if(!observationsByValue.has(value))observationsByValue.set(value,[]);
+   observationsByValue.get(value).push(name);
+  }
+  const profilesText=[...observationsByValue].map(([value,names])=>names.join(', ')+' '+value).join(' · ');
   const observations=g.cases.map(c=>[c.scenario,c.expected,c.actual??L('Observation unavailable','Χωρίς καταγεγραμμένη τιμή'),profile(c.profile),status(c.status)]);
   const extra=repeated?label(L('Results by scenario','Αποτελέσματα ανά σενάριο'))+table([L('Scenario','Σενάριο'),L('Expected','Αναμενόμενο'),L('Actual','Πραγματικό'),L('Profile','Προφίλ'),L('Status','Κατάσταση')],observations):'';
   const first=g.cases[0],expected=first?.expected,actual=first?.actual;
@@ -284,24 +295,29 @@ export function renderPremium(data,lang='en'){
  };
  const unique=xs=>[...new Set(xs.map(x=>x===''?L('(empty value)','(κενή τιμή)'):x??'—'))].join(' · ');
  const linked=new Set(manual.map(b=>b.group).filter(Boolean));
- add('detail',L('Findings in detail','Αναλυτικά ευρήματα'),(manual.map((b,i)=>detail(b,i)).join('')+[...linked,...groups.filter(g=>!linked.has(g))].map(automatic).join('')||empty())+P(L('Original automated logs are retained separately for authorized technical review. Screenshots appear only with verified evidence.','Τα πρωτογενή αυτοματοποιημένα logs διατηρούνται χωριστά για εξουσιοδοτημένο τεχνικό έλεγχο. Στιγμιότυπα εμφανίζονται μόνο με επαληθευμένα στοιχεία.')));
+ const orderedGroups=[...linked,...groups.filter(g=>!linked.has(g))];
+ const hasEvidence=manual.some(b=>b.evidenceApproved===true&&/^data:image\/(png|jpeg);base64,[A-Za-z0-9+/]+=*$/.test(b.image||''));
+ const continuedHeading='<h2 class="finding-continuation">'+esc(L('Automated findings (continued)','Αυτοματοποιημένα ευρήματα (συνέχεια)'))+'</h2>';
+ const detailCards=orderedGroups.map((g,i)=>
+  (hasEvidence&&linked.size>0&&i===linked.size?continuedHeading:'')+automatic(g)).join('');
+ add('detail',L('Findings in detail','Αναλυτικά ευρήματα'),(manual.map((b,i)=>detail(b,i)).join('')+detailCards||empty())+P(L('Original automated logs are retained separately for authorized technical review. Screenshots appear only with verified evidence.','Τα πρωτογενή αυτοματοποιημένα logs διατηρούνται χωριστά για εξουσιοδοτημένο τεχνικό έλεγχο. Στιγμιότυπα εμφανίζονται μόνο με επαληθευμένα στοιχεία.')));
  const matrix=scenarios.map(id=>{const cs=data.coverage.filter(c=>scenario(c)===id);const linked=[...new Set(cs.map(c=>groupFor(key(c))?.code|| (c.status==='skipped'?reason(c):'')).filter(Boolean))].join(', ');
   return[id,...profiles.map(p=>cs.filter(c=>c.project===p).map(c=>status(c.status)).join(' / ')||'—'),
    linked||(cs.every(c=>c.status==='expected')&&id==='healthy'?L('Baseline','Βάση'):'—')];});
  const matrixProfile=p=>({desktop:L('Desktop','Desktop'),mobile:L('Mobile (emulated)','Mobile (εξομοίωση)')}[p]||profile(p));
- const matrixTables=profiles.length?Array.from({length:Math.ceil(profiles.length/4)},(_,i)=>{const pp=profiles.slice(i*4,i*4+4);return table([L('Scenario','Σενάριο'),...pp.map(matrixProfile),L('Linked group / reason','Ομάδα / αιτία')],matrix.map(r=>[r[0],...r.slice(i*4+1,i*4+1+pp.length),r.at(-1)]));}).join(''):empty();
+ const matrixTables=profiles.length?Array.from({length:Math.ceil(profiles.length/4)},(_,i)=>{const pp=profiles.slice(i*4,i*4+4);return table([L('Scenario','Σενάριο'),...pp.map(matrixProfile),L('Linked group / reason','Ομάδα / αιτία')],matrix.map(r=>[r[0],...r.slice(i*4+1,i*4+1+pp.length),r.at(-1)]),pp.map((_,j)=>j+1));}).join(''):empty();
  const interpretation=[];
  const common=groups.filter(g=>g.profiles.length===profiles.length&&profiles.length);
  const limited=groups.filter(g=>g.profiles.length<profiles.length);
- if(common.length)interpretation.push(L('Failures on all profiles: ','Αποτυχίες σε όλα τα προφίλ: ')+common.map(g=>g.code).join(', ')+L('. The pattern requires application-level review.','. Το μοτίβο απαιτεί έλεγχο της εφαρμογής.'));
- if(limited.length)interpretation.push(L('Profile-specific failures: ','Αποτυχίες ανά προφίλ: ')+limited.map(g=>g.code+' ('+g.profiles.map(profile).join(', ')+')').join('; ')+'.');
+ if(common.length)interpretation.push([L('Failures on all profiles.','Αποτυχίες σε όλα τα προφίλ.'),common.map(g=>g.code).join(', ')+L(' require application-level review.',' απαιτούν έλεγχο της εφαρμογής.')]);
+ if(limited.length)interpretation.push([L('Profile-specific failures.','Αποτυχίες ανά προφίλ.'),limited.map(g=>g.code+' ('+g.profiles.map(profile).join(', ')+')').join(' · ')+'.']);
  if(scenarios.includes('healthy')&&data.coverage.filter(c=>scenario(c)==='healthy').every(c=>c.status==='expected')&&data.coverage.filter(c=>scenario(c)==='healthy').length===profiles.length)
-  interpretation.push(L('The healthy baseline passed on all tested profiles.','Η βασική δοκιμή πέρασε σε όλα τα προφίλ.'));
+  interpretation.push([L('The healthy baseline passed.','Η βασική δοκιμή πέρασε.'),L('All tested profiles passed.','Όλα τα δοκιμασμένα προφίλ πέρασαν.')]);
  const skippedCount=data.coverage.filter(c=>c.status==='skipped').length;
- if(skippedCount)interpretation.push(L(skippedCount+' skipped cases remain unverified.',skippedCount+' δοκιμές παραλείφθηκαν και παραμένουν ανεπιβεβαίωτες.'));
+ if(skippedCount)interpretation.push([L(skippedCount+' cases remain unverified.',skippedCount+' δοκιμές παραμένουν ανεπιβεβαίωτες.'),L('They were skipped.','Παραλείφθηκαν.')]);
  add('compatibility',L('Browser and device compatibility','Συμβατότητα browsers και συσκευών'),matrixTables+
   P(L('PASS, FAIL and SKIP are shown. Emulation is not a physical device test.','Εμφανίζονται ΕΠΙΤΥΧΙΑ, ΑΠΟΤΥΧΙΑ και ΠΑΡΑΛΕΙΨΗ. Η εξομοίωση δεν είναι δοκιμή φυσικής συσκευής.'))+
-  (interpretation.length?label(L('Interpretation','Ερμηνεία'))+'<ul class="interpretation">'+interpretation.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':''));
+  (interpretation.length?label(L('Interpretation','Ερμηνεία'))+'<ul class="interpretation">'+interpretation.map(([title,body])=>'<li><strong>'+esc(title)+'</strong> '+esc(body)+'</li>').join('')+'</ul>':''));
  const journeyRows=[];
  const stageGroups=[
   {codes:['CART-SKU','CART-VARIANT'],stage:L('Cart line','Γραμμή καλαθιού'),check:L('Product (SKU) and variant','Προϊόν (SKU) και παραλλαγή')},
@@ -315,7 +331,7 @@ export function renderPremium(data,lang='en'){
   const found=groups.filter(g=>sg.codes.includes(g.code));if(!found.length)continue;
   found.forEach(g=>staged.add(g));
   const affected=new Set(found.flatMap(g=>g.profiles)),s=found.some(g=>g.cases.some(c=>c.status==='unexpected'))?'unexpected':'flaky';
-  journeyRows.push([sg.stage,sg.check,status(s),affected.size+'/'+profiles.length]);
+  journeyRows.push([sg.stage,sg.check,status(s),affected.size+L(' of ',' από ')+profiles.length+(affected.size===1?' ('+[...affected].map(profile).join(', ')+')':'')]);
  }
  for(const g of groups.filter(g=>!staged.has(g)))journeyRows.push([g.code,g.title,status(g.cases.some(c=>c.status==='unexpected')?'unexpected':'flaky'),g.profiles.length+'/'+profiles.length]);
  const formEvidence=data.coverage.filter(c=>c.scope?.journeyStage==='checkout-form'&&c.status==='expected');
@@ -324,7 +340,8 @@ export function renderPremium(data,lang='en'){
   P(L('Recorded stages are shown in purchase order. Unrecorded stages are not assumed to have passed.','Οι καταγεγραμμένες φάσεις εμφανίζονται με τη σειρά αγοράς. Δεν θεωρούνται επιτυχείς οι φάσεις χωρίς στοιχεία.'))+
   (journeyRows.length?table([L('Stage','Φάση'),L('Checks','Έλεγχοι'),L('Result','Αποτέλεσμα'),L('Profiles','Προφίλ')],journeyRows):empty())+
   (checkoutGroup&&checkoutGroup.profiles.length===profiles.length?P(L('Checkout entry failed on every tested profile. Review the cart and entry before retesting the form.','Η είσοδος checkout απέτυχε σε όλα τα προφίλ. Ελέγξτε το καλάθι και την είσοδο πριν τον επανέλεγχο της φόρμας.')):''));
- const fin=intelligence.financial.map(f=>[f.code,f.scenario,profile(f.profile),f.expected,f.actual,
+ // Keep each recorded financial observation on its own row for review.
+ const fin=intelligence.financial.map(f=>[f.code,f.scenario,shortProfile(f.profile),f.expected,f.actual,
   f.code==='CART-SUBTOTAL'?decimalDifference(f.actual,f.expected):f.actual!=null&&f.expected!=null?(f.actual===f.expected?'0':L('Mismatch','Διαφορά')):null,
   f.currency,status(f.status)]);
  const pricingRows=(data.pricing||[]).flatMap(c=>{

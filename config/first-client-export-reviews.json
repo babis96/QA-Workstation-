@@ -2,10 +2,21 @@
   "version": 1,
   "paths": [
     {
-      "path": "dashboard.mjs",
-      "sha256": "7fad6699fb293555e93e71f6ee4bad6e929dc601b786408d781e2e1032b2db4a",
+      "path": "lib/client-pdf-structure.mjs",
+      "sha256": "b1e0b92fae8f55b52d1c34ae1736a51f2330759f76e559615227086425de6b6c",
       "status": "scoped-review",
-      "reason": "Synthetic dashboard scope and rendering identity. Other report inputs and egress remain unreviewed. Independent QA-0505 review remains required.",
+      "reason": "The parser-bound PDF guard is exercised by targeted passive and active-content regression tests. This is a local scoped review and does not authorize delivery or replace independent privacy verification.",
+      "test": {
+        "path": "tests/qa-pdf-name-context.test.mjs",
+        "name": "PDF name-like data in strings, comments and streams is passive",
+        "sha256": "491dfb51487f91084f52f616beba78b6a11f1babbc8ee73d4375e689296bf320"
+      }
+    },
+    {
+      "path": "dashboard.mjs",
+      "sha256": "7a531b562919c7aef8d2eb5763cd6a1449fcf4f5540669b29fe4b023a4dff01f",
+      "status": "scoped-review",
+      "reason": "Synthetic dashboard scope and rendering identity. New ingestion and browser evidence paths have separate scoped tests. Independent QA-0505 review remains required.",
       "test": {
         "path": "tests/dashboard-fixture-identities.test.mjs",
         "sha256": "b9a05ab2de70f76458198197b85657933fc07815dde8cb53b7f7036d7b4203f2",
@@ -96,6 +107,19 @@
       }
     },
     {
+      "path": "lib/phase-eh-service.mjs",
+      "sha256": "fbdf9b53ad14de3b6b2f6d82ae5f043a8f992197c1adcfe6864f2fa85916f855",
+      "status": "scoped-review",
+      "reason": "Current guarded source retains the scoped private output witness. The V4 journey projection has separate bilingual print tests. Independent output review remains required.",
+      "test": {
+        "path": "tests/fixture-policy-binding.test.mjs",
+        "sha256": "903bf1a7c6ffffe45204792d485551877478f6f6ca14196ab7dc29ddb33368c8",
+        "name": "fixture approval binds the database scope target and exact reservation policy",
+        "witness": "phase-eh-service.mjs"
+      },
+      "legacyId": "OUT-010"
+    },
+    {
       "path": "lib/phase-eh-visual.mjs",
       "sha256": "f7867f389d2a579a9da0b6a983e5579b4917d33d3dc5ae405065299c6052a8e9",
       "status": "scoped-review",
@@ -110,13 +134,13 @@
     },
     {
       "path": "lib/product-gate-diagnostics.mjs",
-      "sha256": "557923d4c658255b4073bcf7d2c8b89ac091bf9722ed894195c52f3c54b930a1",
+      "sha256": "5afbcc262bba397072188e157ecadd93bbe9d5ebfe15e4f984af89891e4f5eb5",
       "status": "scoped-review",
       "reason": "Gate diagnostics omit private assertion values. This scoped witness does not authorize production output or replace independent QA-0505 review.",
       "test": {
         "path": "tests/product-gate-safe-diagnostics.test.mjs",
         "name": "gate diagnostics expose only pinned names and fixed categories",
-        "sha256": "0ad36f8c3f1693cc299e5bf89f8180c74b9da1c637f3aa769d4c9cd9ddfb464d"
+        "sha256": "953ed4c418009e8d22c0d90409fab440ca85584e7abdfc6d9ec73bc754f49dc5"
       },
       "reviewId": "CURRENT-OUT-004",
       "executionWitness": {
@@ -126,13 +150,13 @@
     },
     {
       "path": "lib/qbe-authorized-staging.cjs",
-      "sha256": "4e8c8b1ecbf758d07c56969c4e38674ba150b0a2890808df6e140ccb3dc91c5a",
+      "sha256": "c7c00903864aa13a9c60853fb8b9e2850e8dd2c4f7e4a3b91b51af15aab14a13",
       "status": "scoped-review",
-      "reason": "Synthetic signed grants reject altered scope and expired authority. This scoped witness does not authorize production output or replace independent QA-0505 review.",
+      "reason": "Synthetic signed grants bind scope and expiry. Encrypted staging credentials have separate scoped tests. Independent QA-0505 review remains required.",
       "test": {
         "path": "tests/qbe-authorized-staging.test.cjs",
         "name": "signed staging grant is scope-bound and expires",
-        "sha256": "1ba1d34f05de29e0126754f791c1c7bb418c4f0ade5c2285e85251363c170d46"
+        "sha256": "2d283829fee5d331202377bf0cc40e7181c80950f8a0ef01ba7f25719d573c34"
       },
       "reviewId": "CURRENT-OUT-005",
       "executionWitness": {
@@ -208,9 +232,9 @@
     },
     {
       "path": "scripts/check-checkout.mjs",
-      "sha256": "509cdfe0baaf027e69b9936398993b5b4d4ff7a040e76bd4bc40468f127b108b",
+      "sha256": "3a12b2f6e555e0d772f77b94099c16a8cb26faa5fb2cceb5735cb2b6b2543aac",
       "status": "scoped-review",
-      "reason": "Synthetic checkout and PDF isolation. Real client checkout and delivery remain unverified. Independent QA-0505 review remains required.",
+      "reason": "Isolated synthetic browser fixtures include the evidence modules used by current test specifications. Real client verification remains open.",
       "test": {
         "path": "tests/legacy-browser-fixture-commands.test.mjs",
         "sha256": "3f6df6e2e7f1fc33c449e5ee146a702897bbdf728e51ad7f18719652f28a37df",
@@ -247,9 +271,9 @@
     },
     {
       "path": "scripts/check-extra.mjs",
-      "sha256": "3798e3e966adc246f3d3822c8e76a60c2011b861b02ad660c2d4ae60ab099088",
+      "sha256": "178afc7f831ed20f9da2d58ce8b7d8e7f37ee2acc632a0885b2f136d1fc0ad5d",
       "status": "scoped-review",
-      "reason": "Synthetic clean and faulty site checks. Other site configurations remain unverified. Independent QA-0505 review remains required.",
+      "reason": "Isolated synthetic browser fixtures include the evidence modules used by current test specifications. Real client verification remains open.",
       "test": {
         "path": "tests/legacy-browser-fixture-commands.test.mjs",
         "sha256": "3f6df6e2e7f1fc33c449e5ee146a702897bbdf728e51ad7f18719652f28a37df",
@@ -257,6 +281,19 @@
         "witness": "check-extra.mjs"
       },
       "legacyId": "OUT-019"
+    },
+    {
+      "path": "scripts/check-history.mjs",
+      "sha256": "f6b17400d5dea474e26b497eaff8a8a9dcd40072beb5d19e1ca093ed16c30efb",
+      "status": "scoped-review",
+      "reason": "Current source bound to the historical scoped witness. Independent output review remains required.",
+      "test": {
+        "path": "tests/legacy-fixture-commands.test.mjs",
+        "sha256": "8cec086c2b09073ea76e2782e53cc59857731e77e98e1ab0da807dc6dabd90f3",
+        "name": "history checks preserve identities and isolation",
+        "witness": "check-history.mjs"
+      },
+      "legacyId": "OUT-020"
     },
     {
       "path": "scripts/check-journey-a11y.mjs",
@@ -321,9 +358,9 @@
     },
     {
       "path": "scripts/check-pricing.mjs",
-      "sha256": "0d03f8470762ef4815baa7a296194f1db2003d0e0f23c9947c1185761e7d654b",
+      "sha256": "9913baa16b9e723b1b9b7f4626fce424467a7b18fbfa268439607f386bbc59c8",
       "status": "scoped-review",
-      "reason": "Synthetic pricing and PDF reconciliation. Actual merchant pricing rules remain unverified. Independent QA-0505 review remains required.",
+      "reason": "Isolated synthetic browser fixtures include the evidence modules used by current test specifications. Real client verification remains open.",
       "test": {
         "path": "tests/legacy-browser-fixture-commands.test.mjs",
         "sha256": "3f6df6e2e7f1fc33c449e5ee146a702897bbdf728e51ad7f18719652f28a37df",
@@ -427,13 +464,28 @@
     },
     {
       "path": "scripts/render-premium-design-proof.mjs",
-      "sha256": "748f1fafb94df470ab215305b3f41217b423a0a373a63032638b60056c75dac0",
+      "sha256": "07b4ef51c0136ee65d8a808ddbdd5d3620742110998af3d49be57d5c9c44422a",
       "status": "scoped-review",
       "reason": "Private destination or inventory boundary is covered by the named local test. Independent review of the complete output and retention policy remains required.",
       "test": {
         "path": "tests/aster-private-output.test.mjs",
         "name": "design proof rejects a public destination before starting a browser",
         "sha256": "b49ae808bc9e8d2508325871dc541659c4f644a6de41caa71c89f1aeed0171f1"
+      }
+    },
+    {
+      "path": "scripts/staging-secret-store.mjs",
+      "sha256": "c0a151eaae9d98ea72230dad6e3c21412f6276198c5b16c73229139b202aa358",
+      "status": "scoped-review",
+      "reason": "Private encrypted provisioning accepts credential entries only on standard input and refuses existing output. Scoped synthetic tests exercise both commands. Independent review remains required.",
+      "test": {
+        "path": "tests/staging-secret-store.test.cjs",
+        "name": "staging secret provisioning encrypts stdin and never prints credentials",
+        "sha256": "2f309185d5c915dd9c19fab6f799d91446848bbcee886eb0ca6dfa6620b3c50e"
+      },
+      "reviewId": "CURRENT-OUT-010",
+      "executionWitness": {
+        "kind": "entry"
       }
     },
     {

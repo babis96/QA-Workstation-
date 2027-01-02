@@ -1,0 +1,47 @@
+name: V4 reference alignment
+on:
+  push:
+    branches: [implementation/v4-reference-alignment-20270102]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.event.repository.private == false && github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --ipc=host
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install dependencies
+        shell: bash
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends poppler-utils
+          bash scripts/qa-ci-setup.sh npm
+      - name: Check V4 contracts and render synthetic proof
+        shell: bash
+        run: |
+          set -euo pipefail
+          chown "$(id -u):$(id -g)" /github/home
+          export XDG_RUNTIME_DIR="$RUNNER_TEMP/qa-v4-runtime"
+          mkdir -m 700 "$XDG_RUNTIME_DIR"
+          node --test tests/premium-design-lock.test.mjs tests/premium-reference-alignment.test.mjs tests/premium-reference-comparison.test.mjs tests/premium-editorial-layout.test.mjs
+          mkdir -m 700 "$RUNNER_TEMP/qa-v4-proof"
+          node scripts/render-premium-design-proof.mjs "$RUNNER_TEMP/qa-v4-proof/synthetic-v4.pdf"
+          pdfinfo "$RUNNER_TEMP/qa-v4-proof/synthetic-v4.pdf" | grep '^Pages:'
+          cp "$RUNNER_TEMP/qa-v4-proof/synthetic-v4.pdf" "$GITHUB_WORKSPACE/synthetic-v4.pdf"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-v4-proof
+          path: synthetic-v4.pdf
+          if-no-files-found: error
+          retention-days: 7

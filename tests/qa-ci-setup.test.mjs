@@ -15,11 +15,12 @@ test('CI setup bounds each install stage and propagates failures',t=>{
  function run(args,extra={}){return spawnSync('bash',[script,...args],{env:{...env,...extra},encoding:'utf8'});}
  for(const stage of ['npm','system','browsers'])assert.equal(run([stage]).status,0);
  const calls=fs.readFileSync(log,'utf8').trim().split('\n');
- assert.equal(calls.length,4);
+ assert.equal(calls.length,5);
  assert.match(calls[0],/360 npm ci/);
- assert.match(calls[1],/1800 .*playwright install-deps chromium firefox webkit/);
- assert.match(calls[2],/300 sudo apt-get .*poppler-utils fonts-noto-core/);
- assert.match(calls[3],/600 .*playwright install --no-progress chromium firefox webkit/);
+ assert.match(calls[1],/600 bash scripts\/qa-pdf-parser-setup.sh/);
+ assert.match(calls[2],/1800 .*playwright install-deps chromium firefox webkit/);
+ assert.match(calls[3],/300 sudo apt-get .*poppler-utils fonts-noto-core/);
+ assert.match(calls[4],/600 .*playwright install --no-progress chromium firefox webkit/);
  assert.equal(run(['system'],{MOCK_FAIL:'1'}).status,1);
  assert.equal(run(['invalid']).status,2);assert.equal(run([]).status,2);
 });

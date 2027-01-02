@@ -1,0 +1,22 @@
+✔ first-client trace preserves every source ID and never certifies static links (198.243222ms)
+✔ duplicate IDs, unknown links and duplicate candidate bindings are rejected (111.07515ms)
+✔ missing or partial independent anchors cannot create executed evidence (3.378581ms)
+✔ trace records lexical callers and named tests without certifying acceptance (24.358566ms)
+✔ trace rejects missing requirements and duplicate artifacts (17.82504ms)
+✔ trace rejects cycles and unknown task dependencies (10.791651ms)
+✔ source paths reject traversal and missing artifacts (6.654679ms)
+✔ an unrelated test cannot certify a candidate symbol (7.387952ms)
+✔ trace retains existing test bindings when additional callers are added (5.669377ms)
+✔ gate diagnostics expose only pinned names and fixed categories (4.807591ms)
+✔ gate diagnostics allow only fixed source locations and error codes (3.767215ms)
+✔ mandatory verifier rejects missing, duplicate, skipped and forged summaries (5.371459ms)
+✔ mandatory verifier rejects missing or misplaced TAP plans and truncated trailers (0.292731ms)
+✔ mandatory suite paths accept both module formats and reject traversal (1.136249ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1668.169924

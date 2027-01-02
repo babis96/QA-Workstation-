@@ -1,0 +1,85 @@
+name: First-client scoped engineering
+
+on:
+  push:
+    branches:
+      - implementation/first-client-completion-20261231
+
+permissions:
+  contents: read
+
+concurrency:
+  group: first-client-scoped-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  engineering:
+    # Standard runners in public repositories only.
+    if: github.event.repository.private == false && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/implementation/first-client-completion-20261231'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --ipc=host
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install PDF tools and Python when missing
+        shell: bash
+        run: |
+          set -euo pipefail
+          missing=0
+          for tool in python3 pdfinfo pdftotext pdftoppm pdffonts pdfimages pdfdetach fc-match; do
+            command -v "$tool" >/dev/null || missing=1
+          done
+          if [[ "$missing" == 1 ]]; then
+            apt-get update -qq
+            apt-get install -y --no-install-recommends python3 poppler-utils fonts-noto-core fontconfig
+          fi
+      - name: Install locked Node dependencies
+        shell: bash
+        run: bash scripts/qa-ci-setup.sh npm
+      - name: Observe scoped engineering checks
+        timeout-minutes: 90
+        shell: bash
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          # Firefox requires an owned home and runtime directory in the container.
+          export HOME="$(mktemp -d "$RUNNER_TEMP/qa-home.XXXXXX")"
+          export XDG_RUNTIME_DIR="$HOME/runtime"
+          mkdir -m 700 "$XDG_RUNTIME_DIR"
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0="$GITHUB_WORKSPACE"
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git -C "$GITHUB_WORKSPACE" rev-parse --show-toplevel >/dev/null
+          # Use Playwright's default lookup with the browsers in the pinned image.
+          unset PLAYWRIGHT_BROWSERS_PATH
+          cache_root="${XDG_CACHE_HOME:-$HOME/.cache}"
+          mkdir -p "$cache_root"
+          if [[ ! -e "$cache_root/ms-playwright" ]]; then
+            ln -s /ms-playwright "$cache_root/ms-playwright"
+          fi
+          node - <<'NODE'
+          const fs = require('node:fs');
+          const pw = require('playwright');
+          if (process.versions.node.split('.')[0] !== '24' || require('playwright/package.json').version !== '1.66.1') process.exit(1);
+          for (const name of ['chromium', 'firefox', 'webkit']) {
+            if (!fs.realpathSync(pw[name].executablePath()).startsWith('/ms-playwright/')) process.exit(1);
+          }
+          NODE
+          set +e
+          python3 scripts/verify-first-client-engineering.py --output "$RUNNER_TEMP/qa-engineering.json"
+          status=$?
+          set -e
+          if [[ -f "$RUNNER_TEMP/qa-engineering.json" ]]; then
+            printf 'QA_ENGINEERING_REPORT_BASE64 '
+            base64 -w0 "$RUNNER_TEMP/qa-engineering.json"
+            printf '\n'
+          fi
+          exit "$status"

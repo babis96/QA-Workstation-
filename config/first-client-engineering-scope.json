@@ -1,0 +1,525 @@
+{
+  "schema": 1,
+  "packages": {
+    "QA-0502": {
+      "checks": [
+        "node:scripts/verify-p0.mjs",
+        "node:tests/private-export-bundle-recovery.test.mjs",
+        "node:tests/private-visual-permissions.test.mjs",
+        "node:tests/qa-repair-webkit.test.mjs",
+        "node:tests/qa-runtime-cache.test.mjs",
+        "node:tests/qa-wsl-evidence.test.mjs",
+        "node:tests/qbe-migration-retry.test.cjs",
+        "node:tests/qbe-recovery-drill.test.mjs",
+        "node:tests/runtime-preflight.test.mjs",
+        "node:tests/sqlite-recovery.test.mjs",
+        "node:tests/windows-private-comparison.test.cjs",
+        "python:test_ci_setup.py",
+        "python:test_qa_closeout_wsl.py",
+        "python:test_qa_workflow_automation.py",
+        "python:test_wsl_observation_validation.py"
+      ],
+      "external": [
+        "Authenticity of a particular user host and native platform certification"
+      ],
+      "originalUnmatched": []
+    },
+    "QA-0503": {
+      "checks": [
+        "node:tests/first-client-journey-evidence.test.mjs",
+        "node:tests/first-client-review-desk.test.mjs",
+        "node:tests/first-client-trace.test.mjs",
+        "node:tests/implementation-trace.test.mjs",
+        "node:tests/premium-journey-projection.test.mjs",
+        "node:tests/premium-priority-projection.test.mjs",
+        "node:tests/premium-structured-findings.test.mjs",
+        "node:tests/product-gate-safe-diagnostics.test.mjs",
+        "node:tests/product-gate-verifier.test.mjs",
+        "node:tests/qbe-product-gate-diagnostics.test.mjs",
+        "python:test_backlog_prompter_integration.py",
+        "python:test_executed_test_evidence.py",
+        "python:test_fix_completion_audit.py",
+        "python:test_independent_ci.py",
+        "python:test_product_traceability.py",
+        "python:test_scoped_ci_proofs.py",
+        "python:test_supplemental_evidence.py"
+      ],
+      "external": [
+        "Independent original acceptance decisions"
+      ],
+      "originalUnmatched": []
+    },
+    "QA-0504": {
+      "checks": [
+        "node:tests/comparison-proof.test.mjs",
+        "node:tests/first-client-failure-cause.test.mjs",
+        "node:tests/first-client-review-desk.test.mjs",
+        "node:tests/fixture-stop-monitor.test.mjs",
+        "node:tests/private-signed-package-trust.test.mjs",
+        "node:tests/product-gate-attestation.test.mjs",
+        "node:tests/product-gate-safe-diagnostics.test.mjs",
+        "node:tests/product-gate-verifier.test.mjs",
+        "node:tests/qbe-delivery-boundaries.test.cjs",
+        "node:tests/qbe-finding-review-identity.test.mjs",
+        "node:tests/qbe-recurring-guard.test.mjs",
+        "node:tests/qbe-review-auth-cli.test.mjs",
+        "node:tests/qbe-review-identity.test.cjs",
+        "node:tests/qbe-review-oidc.test.cjs",
+        "python:test_backlog_prompter_compiler.py",
+        "python:test_backlog_prompter_feedback.py",
+        "python:test_backlog_prompter_integration.py",
+        "python:test_backlog_prompter_profiles.py",
+        "python:test_backlog_protocol.py",
+        "python:test_first_client_engineering.py",
+        "python:test_first_client_review.py",
+        "python:test_first_client_review_packets.py",
+        "python:test_independent_ci.py",
+        "python:test_qa_review_batch.py",
+        "python:test_qa_verification_handoff.py"
+      ],
+      "external": [
+        "Enrollment and signed independent decisions for original phase and FIX contracts"
+      ],
+      "originalUnmatched": [
+        "QA-0201",
+        "QA-0202",
+        "QA-0203",
+        "QA-0204",
+        "QA-0205",
+        "QA-0206",
+        "QA-0207",
+        "QA-0208"
+      ]
+    },
+    "QA-0505": {
+      "checks": [
+        "node:scripts/check-phase-b-d.integration.test.mjs",
+        "node:tests/aster-private-output.test.mjs",
+        "node:tests/client-artifact-privacy.test.mjs",
+        "node:tests/client-render-environment.test.mjs",
+        "node:tests/client-report-diagnostics.test.mjs",
+        "node:tests/client-report-draft.test.mjs",
+        "node:tests/dashboard-command-privacy.test.mjs",
+        "node:tests/dashboard-local-boundary.test.mjs",
+        "node:tests/dashboard-private-routes.test.mjs",
+        "node:tests/ecja-local-boundary.test.mjs",
+        "node:tests/evidence-pruning.test.cjs",
+        "node:tests/first-client-output-witnesses.test.mjs",
+        "node:tests/first-client-rehearsal.test.mjs",
+        "node:tests/legacy-scheduler-boundary.test.mjs",
+        "node:tests/legacy-test-plans.test.mjs",
+        "node:tests/manual-qa-privacy.test.mjs",
+        "node:tests/notification-boundary.test.mjs",
+        "node:tests/privacy-boundary.test.mjs",
+        "node:tests/private-client-delivery-review.test.mjs",
+        "node:tests/private-export-transaction.test.mjs",
+        "node:tests/private-fixture-export.test.mjs",
+        "node:tests/product-gate-safe-diagnostics.test.mjs",
+        "node:tests/qa-hub-private.test.mjs",
+        "node:tests/qa-pdf-privacy-structure.test.mjs",
+        "node:tests/qa-runtime-cache.test.mjs",
+        "node:tests/qbe-authorized-staging.test.cjs",
+        "node:tests/qbe-exporter-live.test.cjs",
+        "node:tests/qbe-intake-session-files.test.mjs",
+        "node:tests/qbe-output-privacy.test.mjs",
+        "node:tests/scoped-evidence.test.mjs",
+        "node:tests/staging-secret-store.test.cjs",
+        "node:tests/windows-private-comparison.test.cjs",
+        "python:test_export_inventory_audit.py",
+        "python:test_independent_product_audit.py",
+        "python:test_legacy_implementation_audit.py",
+        "python:test_legacy_resolution.py",
+        "python:test_order_receipt_records.py",
+        "python:test_qa_storefront_diagnostics.py"
+      ],
+      "external": [
+        "Independent approval of original export reviews"
+      ],
+      "originalUnmatched": []
+    },
+    "QA-0506": {
+      "checks": [
+        "node:tests/ecja-batches.test.mjs",
+        "node:tests/first-client-network-safety.test.mjs",
+        "node:tests/first-client-preflight.test.mjs",
+        "node:tests/fixture-authorization.test.mjs",
+        "node:tests/fixture-policy-matrix.test.mjs",
+        "node:tests/fixture-resource-grants.test.mjs",
+        "node:tests/fixture-stop-monitor.test.mjs",
+        "node:tests/intake-client-scope.test.mjs",
+        "node:tests/product-local-workflows.test.mjs",
+        "node:tests/qbe-active-stop.test.mjs",
+        "node:tests/qbe-authorized-staging.test.cjs",
+        "node:tests/qbe-browser-stop.test.mjs",
+        "node:tests/qbe-cli-preflight-stop.test.mjs",
+        "node:tests/qbe-client-summary-fields.test.mjs",
+        "node:tests/qbe-discovery-admission.test.cjs",
+        "node:tests/qbe-discovery-quality.test.cjs",
+        "node:tests/qbe-ecja-safety-cases.test.mjs",
+        "node:tests/qbe-environment-boundary.test.mjs",
+        "node:tests/qbe-evidence-scope-boundary.test.cjs",
+        "node:tests/qbe-execution-stop.test.cjs",
+        "node:tests/qbe-host-stop-browser.test.mjs",
+        "node:tests/qbe-host-stop.test.mjs",
+        "node:tests/qbe-http-stop.test.mjs",
+        "node:tests/qbe-multiprocess-stop.test.mjs",
+        "node:tests/qbe-order-scope.test.mjs",
+        "node:tests/qbe-owned-cart-lab.test.mjs",
+        "node:tests/qbe-preflight-reservation.test.mjs",
+        "node:tests/qbe-preflight-sqlite.test.mjs",
+        "node:tests/staging-secret-store.test.cjs"
+      ],
+      "external": [
+        "Actual staging authorization and production approval"
+      ],
+      "originalUnmatched": []
+    },
+    "QA-0507": {
+      "checks": [
+        "node:tests/first-client-commercial.test.cjs",
+        "node:tests/qbe-intake-draft.test.mjs",
+        "node:tests/qbe-intake-preparation.test.cjs",
+        "node:tests/qbe-intake-server.test.mjs",
+        "node:tests/qbe-offer-draft.test.cjs",
+        "node:tests/qbe-product-contract.test.cjs"
+      ],
+      "external": [
+        "Owner and adviser approval of terms, tax, publication and payment"
+      ],
+      "originalUnmatched": []
+    },
+    "QA-0508": {
+      "checks": [
+        "node:tests/browser/customer-onboarding.ui.mjs",
+        "node:tests/domain-control.test.cjs",
+        "node:tests/node/customer-onboarding.node.mjs",
+        "node:tests/private-signed-package-trust.test.mjs",
+        "node:tests/qbe-domain-intelligence.test.cjs",
+        "node:tests/qbe-intake-draft.test.mjs",
+        "node:tests/qbe-intake-history.test.cjs"
+      ],
+      "external": [
+        "Actual merchant domain control and representative consent"
+      ],
+      "originalUnmatched": []
+    },
+    "QA-0509": {
+      "checks": [
+        "node:tests/discovery-family-corpus-browser.test.mjs",
+        "node:tests/fixture-activation-concurrency.test.mjs",
+        "node:tests/fixture-policy-binding.test.mjs",
+        "node:tests/fixture-rule-confirmation.test.mjs",
+        "node:tests/fixture-selector-preflight.test.mjs",
+        "node:tests/legacy-onboarding-boundary.test.mjs",
+        "node:tests/qbe-discovery-admission.test.cjs",
+        "node:tests/qbe-discovery-quality.test.cjs",
+        "node:tests/qbe-discovery-wiring.test.mjs",
+        "node:tests/qbe-intake-preparation.test.cjs",
+        "node:tests/qbe-onboarding-discovery.test.mjs",
+        "node:tests/qbe-onboarding-live.test.mjs",
+        "node:tests/qbe-onboarding.test.cjs",
+        "node:tests/qbe-product-contract.test.cjs"
+      ],
+      "external": [
+        "Independent installation and merchant authorization"
+      ],
+      "originalUnmatched": []
+    },
+    "QA-0510": {
+      "checks": [
+        "node:tests/ecja-applicability.test.mjs",
+        "node:tests/ecja-batches.test.mjs",
+        "node:tests/ecja-execution-plan.test.mjs",
+        "node:tests/ecja-local-boundary.test.mjs",
+        "node:tests/ecja-local-checkout-runner.test.mjs",
+        "node:tests/ecja-local-coverage.test.mjs",
+        "node:tests/ecja-local-financial-runner.test.mjs",
+        "node:tests/ecja-local-journey.test.mjs",
+        "node:tests/ecja-local-ledger.test.mjs",
+        "node:tests/ecja-local-payment.test.mjs",
+        "node:tests/ecja-local-storefront-runner.test.mjs",
+        "node:tests/ecja-local-transport.test.mjs",
+        "node:tests/ecja-local-visual.test.mjs",
+        "node:tests/ecja-review-evidence.test.mjs",
+        "node:tests/ecja-specifications.test.mjs",
+        "node:tests/ecja-t013.test.mjs",
+        "node:tests/first-client-engineering-contracts.test.mjs",
+        "node:tests/qbe-order-scope.test.mjs",
+        "node:tests/qbe-owned-cart-lab.test.mjs",
+        "python:test_ci_setup.py",
+        "python:test_scoped_ci_proofs.py"
+      ],
+      "external": [
+        "Authorized private merchant staging and visual acceptance"
+      ],
+      "originalUnmatched": [
+        "FIX-004-04",
+        "FIX-005-01",
+        "FIX-007-14"
+      ]
+    },
+    "QA-0511": {
+      "checks": [
+        "node:tests/ecja-api-sandbox-boundaries.test.mjs",
+        "node:tests/ecja-financial-mutation-boundaries.test.mjs",
+        "node:tests/ecja-local-financial-runner.test.mjs",
+        "node:tests/fixture-business-oracle.test.mjs",
+        "node:tests/phase-eh.test.mjs",
+        "node:tests/qbe-ecja-api-fixture.test.mjs"
+      ],
+      "external": [
+        "Approved merchant financial rules and source observations"
+      ],
+      "originalUnmatched": [
+        "FIX-007-17",
+        "FIX-007-18",
+        "FIX-007-19"
+      ]
+    },
+    "QA-0512": {
+      "checks": [
+        "node:tests/comparison-proof.test.mjs",
+        "node:tests/ecja-local-ledger.test.mjs",
+        "node:tests/first-client-browser-evidence.test.mjs",
+        "node:tests/first-client-browser-runtime.test.mjs",
+        "node:tests/first-client-failure-cause.test.mjs",
+        "node:tests/first-client-legacy-evidence.test.mjs",
+        "node:tests/first-client-network-safety.test.mjs",
+        "node:tests/first-client-preflight.test.mjs",
+        "node:tests/first-client-review-desk.test.mjs",
+        "node:tests/phase-eh.test.mjs",
+        "node:tests/product-gate-attestation.test.mjs",
+        "node:tests/product-gate-safe-diagnostics.test.mjs",
+        "node:tests/product-gate-verifier.test.mjs",
+        "node:tests/product-local-workflows.test.mjs",
+        "node:tests/qbe-evidence-provenance.test.cjs",
+        "node:tests/qbe-evidence-rendering.test.mjs",
+        "node:tests/qbe-evidence-sanitization.test.cjs",
+        "node:tests/qbe-evidence-scope-boundary.test.cjs",
+        "node:tests/qbe-fixture-evidence.test.cjs",
+        "node:tests/scoped-evidence.test.mjs",
+        "python:test_integrated_git_verifier.py"
+      ],
+      "external": [
+        "Independent original evidence contract review"
+      ],
+      "originalUnmatched": [
+        "FIX-007-01"
+      ]
+    },
+    "QA-0513": {
+      "checks": [
+        "node:tests/comparison-proof.test.mjs",
+        "node:tests/first-client-failure-cause.test.mjs",
+        "node:tests/first-client-finding-rubric.test.mjs",
+        "node:tests/first-client-journey-evidence.test.mjs",
+        "node:tests/first-client-review-desk.test.mjs",
+        "node:tests/first-client-trace.test.mjs",
+        "node:tests/implementation-trace.test.mjs",
+        "node:tests/premium-journey-projection.test.mjs",
+        "node:tests/premium-priority-projection.test.mjs",
+        "node:tests/premium-structured-findings.test.mjs",
+        "node:tests/product-gate-attestation.test.mjs",
+        "node:tests/product-gate-safe-diagnostics.test.mjs",
+        "node:tests/product-gate-verifier.test.mjs",
+        "node:tests/qbe-finding-clusters.test.cjs",
+        "node:tests/qbe-finding-review-identity.test.mjs",
+        "node:tests/qbe-fixture-findings.test.mjs",
+        "node:tests/qbe-review-identity.test.cjs",
+        "node:tests/qbe-review-oidc.test.cjs",
+        "node:tests/qbe-workflow-triage.test.mjs"
+      ],
+      "external": [
+        "Actual enrolled human finding decisions"
+      ],
+      "originalUnmatched": []
+    },
+    "QA-0514": {
+      "checks": [
+        "node:tests/client-report-premium-render.test.mjs",
+        "node:tests/first-client-engineering-contracts.test.mjs",
+        "node:tests/first-client-journey-evidence.test.mjs",
+        "node:tests/first-client-review-desk.test.mjs",
+        "node:tests/first-client-trace.test.mjs",
+        "node:tests/implementation-trace.test.mjs",
+        "node:tests/pdf-visual-boundary.test.mjs",
+        "node:tests/pdf-visual-empty-state.test.mjs",
+        "node:tests/premium-design-lock.test.mjs",
+        "node:tests/premium-editorial-layout.test.mjs",
+        "node:tests/premium-financial-report.test.mjs",
+        "node:tests/premium-journey-projection.test.mjs",
+        "node:tests/premium-localization-projection.test.mjs",
+        "node:tests/premium-priority-projection.test.mjs",
+        "node:tests/premium-reference-comparison.test.mjs",
+        "node:tests/premium-structured-findings.test.mjs",
+        "node:tests/premium-v4-physical.test.mjs"
+      ],
+      "external": [
+        "Owner visual acceptance and real-client privacy review"
+      ],
+      "originalUnmatched": []
+    },
+    "QA-0515": {
+      "checks": [
+        "node:tests/private-client-reports.test.mjs",
+        "node:tests/private-fixture-export.test.mjs",
+        "node:tests/private-report-pdf.test.mjs",
+        "node:tests/qbe-delivery-boundaries.test.cjs",
+        "node:tests/qbe-delivery.test.cjs",
+        "node:tests/qbe-evidence-retention.test.cjs"
+      ],
+      "external": [
+        "Actual recipient acknowledgement, revocation and deletion"
+      ],
+      "originalUnmatched": []
+    },
+    "QA-0516": {
+      "checks": [
+        "node:tests/dashboard-retest-proof.test.mjs",
+        "node:tests/fixture-retest-chromium.test.mjs",
+        "node:tests/fixture-retest-findings.test.mjs",
+        "node:tests/fixture-retest-recovery.test.mjs",
+        "node:tests/private-retest-revisions.test.mjs"
+      ],
+      "external": [
+        "Actual developer reproduction and authorized clean retest"
+      ],
+      "originalUnmatched": []
+    },
+    "QA-0517": {
+      "checks": [
+        "node:tests/dashboard-command-privacy.test.mjs",
+        "node:tests/dashboard-ledger-ui.test.mjs",
+        "node:tests/dashboard-local-boundary.test.mjs",
+        "node:tests/dashboard-private-routes.test.mjs",
+        "node:tests/first-client-engineering-contracts.test.mjs",
+        "node:tests/phase-eh-browser.test.mjs",
+        "node:tests/product-dashboard-gates.test.mjs",
+        "node:tests/qbe-live-screen.test.cjs",
+        "node:tests/qbe-work-time.test.cjs"
+      ],
+      "external": [
+        "Real operator time and independent full rehearsal review"
+      ],
+      "originalUnmatched": [
+        "FIX-008-01"
+      ]
+    },
+    "QA-0518": {
+      "checks": [
+        "node:tests/aster-arena.unit.mjs",
+        "node:tests/ecja-blind-benchmark.test.mjs",
+        "node:tests/first-client-engineering-contracts.test.mjs",
+        "node:tests/fixture-activation-concurrency.test.mjs",
+        "node:tests/fixture-order-scenarios.test.mjs",
+        "node:tests/fixture-stop-monitor.test.mjs",
+        "node:tests/local-resource-budget.test.mjs",
+        "node:tests/phase-eh-browser.test.mjs",
+        "node:tests/product-local-workflows.test.mjs",
+        "node:tests/qbe-order-fixture.test.cjs"
+      ],
+      "external": [
+        "Actual recipient acknowledgement and human approval"
+      ],
+      "originalUnmatched": [
+        "QA-0011",
+        "RIE-040"
+      ]
+    },
+    "QA-0519": {
+      "checks": [
+        "node:tests/first-client-preflight.test.mjs",
+        "node:tests/first-client-rehearsal.test.mjs",
+        "node:tests/first-client-unit-economics.test.cjs",
+        "node:tests/qbe-work-time.test.cjs",
+        "node:tests/runtime-preflight.test.mjs",
+        "python:test_first_client_external_evidence.py",
+        "python:test_first_client_readiness.py"
+      ],
+      "external": [
+        "Verified external prerequisites and owner approval"
+      ],
+      "originalUnmatched": [
+        "ECJA-021"
+      ]
+    }
+  },
+  "witnesses": {
+    "QA-0201": {
+      "check": "python:test_first_client_engineering.py",
+      "name": "test_review_contracts_are_complete_for_all_groups"
+    },
+    "QA-0202": {
+      "check": "python:test_first_client_engineering.py",
+      "name": "test_review_contracts_are_complete_for_all_groups"
+    },
+    "QA-0203": {
+      "check": "python:test_first_client_engineering.py",
+      "name": "test_review_contracts_are_complete_for_all_groups"
+    },
+    "QA-0204": {
+      "check": "python:test_first_client_engineering.py",
+      "name": "test_review_contracts_are_complete_for_all_groups"
+    },
+    "QA-0205": {
+      "check": "python:test_first_client_engineering.py",
+      "name": "test_review_contracts_are_complete_for_all_groups"
+    },
+    "QA-0206": {
+      "check": "python:test_first_client_engineering.py",
+      "name": "test_review_contracts_are_complete_for_all_groups"
+    },
+    "QA-0207": {
+      "check": "python:test_first_client_engineering.py",
+      "name": "test_review_contracts_are_complete_for_all_groups"
+    },
+    "QA-0208": {
+      "check": "python:test_first_client_engineering.py",
+      "name": "test_review_contracts_are_complete_for_all_groups"
+    },
+    "FIX-004-04": {
+      "check": "node:tests/ecja-t013.test.mjs",
+      "name": "T013 verifies title and EUR24, reports missing price and denies unapproved access"
+    },
+    "FIX-005-01": {
+      "check": "node:tests/qbe-owned-cart-lab.test.mjs",
+      "name": "owned cart verifies exact quantity and checkout preview, then removes only its line"
+    },
+    "FIX-007-14": {
+      "check": "node:tests/first-client-engineering-contracts.test.mjs",
+      "name": "tenant queue bounds retries and never repeats an uncertain operation"
+    },
+    "FIX-007-17": {
+      "check": "node:tests/phase-eh.test.mjs",
+      "name": "G-02 coupons and discount bounds are enforced"
+    },
+    "FIX-007-18": {
+      "check": "node:tests/phase-eh.test.mjs",
+      "name": "G-03 tax rounding and shipping tax use explicit policies"
+    },
+    "FIX-007-19": {
+      "check": "node:tests/phase-eh.test.mjs",
+      "name": "G-04 shipping boundaries cover below, at and above threshold"
+    },
+    "FIX-008-01": {
+      "check": "mandatory-product-gates",
+      "name": "Local gate decision GO. Release authorization remains separate."
+    },
+    "ECJA-021": {
+      "check": "mandatory-product-gates",
+      "name": "Local gate decision GO. Release authorization remains separate."
+    },
+    "QA-0011": {
+      "check": "node:tests/aster-arena.unit.mjs",
+      "name": "checkout discovery blockers are explicit and unknown failures remain failures"
+    },
+    "RIE-040": {
+      "check": "node:tests/first-client-engineering-contracts.test.mjs",
+      "name": "premium report handles empty and large synthetic finding sets without inventing evidence"
+    },
+    "FIX-007-01": {
+      "check": "python:test_integrated_git_verifier.py",
+      "name": "test_forged_manifest_with_matching_digest_still_fails_object_comparison"
+    }
+  }
+}

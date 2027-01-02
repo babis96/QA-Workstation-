@@ -1,0 +1,6 @@
+Source b04a2e1c8c0c1109a4f26a11273c059da8f3e21e
+GitHub job https://github.com/babis96/QA-Workstation-/actions/runs/53142025691/job/164561736221
+node scripts/windows-private-storage-probe.cjs
+WINDOWS_PRIVATE_PROBE {"platform":"win32","sqliteLockBlocked":true,"sqliteLockReleased":true,"directoryMode":438,"fileMode":438,"hasPosixUid":false,"acl":{"before":{"protected":false,"ownerIsCurrent":false,"otherAllowRules":2},"after":{"protected":true,"ownerIsCurrent":true,"otherAllowRules":0},"aclChanged":true,"ownerChanged":true}}
+node --test tests/windows-private-comparison.test.cjs
+✔ Windows private comparison enforces DACL and recovers a terminated writer

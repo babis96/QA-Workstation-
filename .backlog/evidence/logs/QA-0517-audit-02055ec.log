@@ -1,0 +1,28 @@
+✔ dashboard streams lifecycle only when output contains split secrets
+✔ dashboard reports failure without exposing command or spawn errors
+✔ clipboard accepts only projected statuses and bounded retest commands
+✔ dashboard routes and clipboard use the reviewed boundaries
+✔ dashboard serves the clipboard boundary as a local JavaScript module
+✔ dashboard rejects nonlocal, cross-origin and unconfirmed actions
+✔ drafts and plans bind tenants, reject private data and preserve manifest hashes
+✔ private paths and contaminated historical records fail closed
+✔ concurrent plan updates serialize and clean interrupted temporary files
+✔ dashboard enforces same-origin requests and saves only unapproved drafts
+✔ private onboarding and handoff routes accept valid scoped drafts only
+✔ the dashboard uses the shared mandatory gate decision and rejects untrusted evidence
+✔ live screen separates failures and skipped steps and clears stale data
+✔ late polling cannot overwrite a newer stop result
+✔ operator pauses exclude idle time and machine time is reported separately
+✔ overlap, stale revisions, wrong actors and wrong scopes fail closed
+✔ interrupted intervals remain incomplete after a clock change
+✔ machine failure is recorded and original error survives
+✔ SQLite persists transitions and prevents event updates or deletes
+✔ schema 28 migrates to 29 without losing existing records
+✔ concurrent processes cannot start overlapping operator sessions
+✔ a killed process leaves an active session that can only be abandoned or closed with a comparable clock
+✔ private CLI records operator transitions and rejects unsafe input
+✔ authorized fixture failures record machine time and rejected requests record nothing
+ℹ tests 24
+ℹ pass 24
+ℹ fail 0
+ℹ skipped 0

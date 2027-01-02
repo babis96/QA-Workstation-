@@ -20,7 +20,7 @@
     "fixtures/commerce-sandbox.mjs": "a668c4d7d3c25b3257728109c04a5d9e939524d230d616346dfaf5b98d319484",
     "fixtures/ecja-financial-cases.mjs": "78bc305c69a46d7ed10d23efd46d6278cf288ec8573408dd870a4ee3949edc38",
     "lib/api-contract.cjs": "218f72eb01c7383d26fdea8e7eb9b40f6d670f4f855c868c2bdedf5c7fc4041c",
-    "lib/competitive-accessibility.mjs": "d5816db188efab983caabe48751746cb8853c8d93d8f32259e97a52e103ba905",
+    "lib/competitive-accessibility.mjs": "69223b80cc9f0f99ccc07b1ac761494f92383d228c59bb6f452acbbee79b07fd",
     "lib/competitive-adapters.mjs": "6f1ef5cad3abe8060156d22821c6d64d8c6ef4743c87b9b0cd2fbe1c442fa641",
     "lib/competitive-finance.mjs": "f8699d1f2270002ed5cd35ee51fa8dc7ee2661ff4e4b40048e1f7402fe1ab106",
     "lib/competitive-localization.mjs": "3082bfb59a0c930fd8d40e477c7b3a300399fc2e24491bd0bc7d04f30894827c",
@@ -41,11 +41,11 @@
     "lib/qbe-store.cjs": "b29d41295b44f2299a7914f7d0a86afafc9a3c3279225936080817d5e931ca5e",
     "lib/scoped-evidence.mjs": "dd9fb5369d519485b3910ce4c9dfd6ce1eec633fa063230a9887db87868d52ba",
     "tests/accessibility.spec.ts": "dfb5cfece8b9d7ce45f80719116ef374e914e16c2f5765bf55a591f98d8f72f0",
-    "tests/checkout-contract.ts": "efaa7e7d04c06f96ad1c067428b6e0518e5a6276de6d25f15387da43cf2cfa2b",
-    "tests/checkout.spec.ts": "342d72c5e3775d8aa42ab0ccedb57368502ab1795ad9cad7820ac9ff817fac55",
+    "tests/checkout-contract.ts": "6d49369effc8a833e97261874e446c44710cb7d0afd5580bca0765565e0182c2",
+    "tests/checkout.spec.ts": "872abb9a2a20e230991578a936f390f4e5ce48eb8c26a1765195e634cf342549",
     "tests/journey-a11y.spec.ts": "5a26ddd199fb3aa1bf542410cb4ff52bd8d4522fa5f5b7aab9776fc095aadc23",
     "tests/pages.spec.ts": "d67c1df61af19b9dfe994b6f3164176d8011524d4de18d2f1b3d4efbe98ca8b4",
-    "tests/performance.spec.ts": "17416c0501517aed9b7964b20956129fe06814fb06fb138c39f2fdd42a12a1f7",
+    "tests/performance.spec.ts": "945ddb9c870dd507e5b3a5f80b92b654e7c7e2f5ad230527b99ab50a33819452",
     "tests/responsive.spec.ts": "eb8c19affb604847d18039094c2bcb54cd4be478c698837d0de6f22a91c753b5",
     "tests/sandbox.spec.ts": "d3ee767f99e5582075ff047fd0689f426d0e7910ae3ff317157990843cd340b5",
     "tests/seo.spec.ts": "f8e2f409ae2dcb9245a1e9049e264dc9866bcdd598046395b0e6bf70ab88b3f9",
@@ -109,7 +109,7 @@
     },
     "checkout": {
       "path": "tests/checkout-contract.ts",
-      "line": 15,
+      "line": 16,
       "anchor": "export function registerCheckout",
       "role": "test-only"
     },
@@ -157,7 +157,7 @@
     },
     "a11y": {
       "path": "lib/competitive-accessibility.mjs",
-      "line": 2,
+      "line": 4,
       "anchor": "export async function auditAccessibility",
       "role": "component"
     },
@@ -271,7 +271,7 @@
     },
     "perfTest": {
       "path": "tests/performance.spec.ts",
-      "line": 33,
+      "line": 41,
       "anchor": "type: 'largest-contentful-paint'",
       "role": "test-only"
     },
@@ -1570,18 +1570,39 @@
       "reason": "Stop browser execution immediately on redirects before reading response bodies."
     },
     {
-      "path": "tests/performance.spec.ts",
-      "baseCommit": "c17f012085cf9fbe59afebe525ce54af31b4609b",
-      "previousSha256": "8ca3e68a0937f6c6fa6223275362d222ea9a33b71758c259b57c2eb09c8fd6bc",
-      "sha256": "17416c0501517aed9b7964b20956129fe06814fb06fb138c39f2fdd42a12a1f7",
-      "reason": "Preserve authorized browser storage state when measuring the scoped performance journey."
-    },
-    {
       "path": "tests/seo.spec.ts",
       "baseCommit": "c17f012085cf9fbe59afebe525ce54af31b4609b",
       "previousSha256": "7483f3b7cea01b3f10c03fe305e4257e8a63933ef0aed5b2e4a8f6964b9dfd86",
       "sha256": "f8e2f409ae2dcb9245a1e9049e264dc9866bcdd598046395b0e6bf70ab88b3f9",
       "reason": "Wait for the client-rendered heading and network quiescence before inspecting SEO evidence."
+    },
+    {
+      "path": "lib/competitive-accessibility.mjs",
+      "baseCommit": "d973a8ceddbddf3797d97f368c0c86acf465a3fc",
+      "previousSha256": "d5816db188efab983caabe48751746cb8853c8d93d8f32259e97a52e103ba905",
+      "sha256": "69223b80cc9f0f99ccc07b1ac761494f92383d228c59bb6f452acbbee79b07fd",
+      "reason": "Preserve privacy-safe affected element identities and document unresolved accessibility review boundaries."
+    },
+    {
+      "path": "tests/checkout-contract.ts",
+      "baseCommit": "d973a8ceddbddf3797d97f368c0c86acf465a3fc",
+      "previousSha256": "efaa7e7d04c06f96ad1c067428b6e0518e5a6276de6d25f15387da43cf2cfa2b",
+      "sha256": "6d49369effc8a833e97261874e446c44710cb7d0afd5580bca0765565e0182c2",
+      "reason": "Record the actual browser and page context for each authorized checkout contract."
+    },
+    {
+      "path": "tests/checkout.spec.ts",
+      "baseCommit": "d973a8ceddbddf3797d97f368c0c86acf465a3fc",
+      "previousSha256": "342d72c5e3775d8aa42ab0ccedb57368502ab1795ad9cad7820ac9ff817fac55",
+      "sha256": "872abb9a2a20e230991578a936f390f4e5ce48eb8c26a1765195e634cf342549",
+      "reason": "Record the actual browser and page context for the exploratory checkout observation."
+    },
+    {
+      "path": "tests/performance.spec.ts",
+      "baseCommit": "d973a8ceddbddf3797d97f368c0c86acf465a3fc",
+      "previousSha256": "17416c0501517aed9b7964b20956129fe06814fb06fb138c39f2fdd42a12a1f7",
+      "sha256": "945ddb9c870dd507e5b3a5f80b92b654e7c7e2f5ad230527b99ab50a33819452",
+      "reason": "Bind measurements to the actual browser and authenticated context without exposing credentials."
     }
   ]
 }

@@ -50,6 +50,8 @@ function listClients() {
       const rows = (report?.contract.checks || []).map(c=>({...c,level:c.severity,ms:c.latencyMs,details:c.observation}));
       return {
         slug, name:cfg?.name || slug, baseUrl:cfg?.baseUrl || '',
+        hasReport:!!report,
+        bugCount:report?rows.filter(c=>c.status==='FAIL'||c.status==='WARN'||c.severity==='BLOCKER'||c.severity==='CONDITION').length:null,
         decision:report?.contract.policyDecision || 'NO DATA / BLOCKED',
         blockers:rows.filter(c=>c.severity==='BLOCKER'||c.status==='FAIL').length,
         conditions:rows.filter(c=>c.severity==='CONDITION'||c.status==='WARN').length,

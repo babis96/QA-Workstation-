@@ -1,5 +1,10 @@
 import resultModelChecks from './lib/qa-result-model.cjs';
 import legacyModel from './lib/legacy-result-model.cjs';
+import legacyJson from './lib/legacy-json-ingestion.cjs';
+import browserEvidence from './lib/browser-evidence.cjs';
+import accessibilityEvidence from './lib/accessibility-evidence.cjs';
+import labComparison from './lib/lab-comparison.cjs';
+import {buildLegacyJourneyEvidence} from './dashboard/journey-evidence.mjs';
 import {saveRevision,loadRevision,compareRevisions} from './lib/competitive-retest.mjs';
 import path from 'node:path';
 import {randomUUID} from 'node:crypto';
@@ -18,21 +23,33 @@ const client=process.env.QA_REPORT_SITE;
 if(typeof client!=='string'||!client.trim()||client.length>200||/[\r\n\0]/.test(client))
   throw Error('DASHBOARD_SITE_REQUIRED');
 const resultBytes=readPrivateBytes(path.resolve('results.json'),50000000);
-const r=JSON.parse(resultBytes.toString('utf8'));
+function parsePrivateJson(bytes){
+ try{return JSON.parse(bytes.toString('utf8'));}catch{throw Error('INVALID_PRIVATE_JSON');}
+}
+function readPrivateJsonFile(file){return parsePrivateJson(readPrivateBytes(path.resolve(file),50000000));}
+const r=parsePrivateJson(resultBytes);
 const strip = s => String(s || '').replace(/\u001b\[[0-9;]*m/g, '');
 const runKey=createHash('sha256').update(resultBytes).digest('hex');
 const failures = [], warns = [], perf = {}, crawl = {}, slow = {};
-const coverage = [], pricing = [], performance = [], legacyRows=[],renderScopes=[];
+const coverage = [], pricing = [], performance = [], legacyRows=[],renderScopes=[],quarantinedAnnotations=[];
+function optionalAnnotation(kind,description,validate=x=>x){
+ const result=legacyJson.ingestLegacyObject(kind,description);
+ if(!result.ok){quarantinedAnnotations.push(result.quarantine);return null;}
+ try{return validate(result.value);}catch{
+  const sha256=createHash('sha256').update(description||'').digest('hex');
+  quarantinedAnnotations.push({kind,sha256,reason:'INVALID_SCHEMA'});return null;
+ }
+}
 const passed = new Set();
 const walk = (s, path) => {
   const p = s.title && !s.title.endsWith('.ts') ? s.title : path;
   for (const sp of s.specs || []) for (const t of sp.tests) {
     const last = t.results[t.results.length - 1] || {};
     const annotation = (t.annotations || []).find(a => a.type === 'checkout-scope');
-    const scope = annotation && JSON.parse(annotation.description);
+    const scope = annotation && legacyJson.requireLegacyObject('checkout-scope',annotation.description);
     const fixture = process.env.QA_SYNTHETIC_DEMO==='1' &&
       (t.annotations || []).find(a=>a.type==='fixture-render-scope');
-    renderScopes.push(scope || (fixture && JSON.parse(fixture.description)) || null);
+    renderScopes.push(scope || (fixture && legacyJson.requireLegacyObject('fixture-render-scope',fixture.description)) || null);
     const identity = scope && JSON.stringify([scope.client, scope.environment, scope.origin, scope.id, scope.variant, t.projectName]);
     const name = `${p} › ${sp.title} (${t.projectName})`;
     const legacyRow={identity:identity||null,name,specId:sp.id??null,project:t.projectName??null,
@@ -43,7 +60,11 @@ const walk = (s, path) => {
     const legacyBase=legacyModel.legacyCase(legacyRow);
     const resultRefs=Array.from({length:Math.max(1,t.results.length)},(_,i)=>({...legacyBase,attempt:i+1}));
     const reason = (t.annotations || []).find(a => a.type === 'skip' || a.type === 'fixme')?.description;
-    coverage.push({ resultRefs,scope, identity, site: p.split(' · ')[0], project: t.projectName, name, status: t.status, reason, attempts: t.results.length });
+    const browserAnnotation=(t.annotations||[]).find(a=>a.type==='browser-evidence');
+    const observedBrowser=browserAnnotation?optionalAnnotation('browser-evidence',browserAnnotation.description,browserEvidence.normalizeBrowserEvidence):null;
+    coverage.push({ resultRefs,scope, identity, site: p.split(' · ')[0], project: t.projectName, name, status: t.status, reason, attempts: t.results.length, browserEvidence:observedBrowser,
+      browserStatus:t.expectedStatus==='failed'&&last.status==='failed'?'expected-failure':last.status??'untested',
+      browserCaseKey:scope?JSON.stringify([scope.client,scope.environment,scope.origin,scope.id,scope.variant]):JSON.stringify([p,sp.id??sp.title]) });
     if (t.status === 'expected' && last.status === 'passed') passed.add(identity || name);
     if (t.status === 'unexpected' || t.status === 'flaky') {
       const attempt = t.results.findLast(result => result.error || result.errors?.length) || last;
@@ -58,13 +79,16 @@ const walk = (s, path) => {
         if (m) perf[`${site} (${t.projectName})`] = { lcp: +m[1], cls: +m[2], ttfb: +m[3] };
       }
       if (a.type === 'performance-samples') {
-        const sample = JSON.parse(a.description);
-        const conditions = { site, client: sample.client, environment: sample.environment, origin: sample.origin, target: sample.target, browser: sample.browser, project: sample.project, config: sample.config, n: sample.n, thresholds: sample.thresholds };
-        const key = createHash('sha256').update(JSON.stringify(conditions)).digest('hex');
-        performance.push({ key, ...conditions, runs: sample.runs, medians: sample.medians, status: t.status });
+        const sample=optionalAnnotation('performance-samples',a.description,v=>labComparison.normalizeLabSample({...v,site}));
+        if(sample)performance.push({...sample,status:t.status});
       }
-      if (a.type === 'pricing') pricing.push({ ...JSON.parse(a.description), site, project:t.projectName });
-      if (a.type === 'slow') { try { slow[site] = JSON.parse(a.description); } catch {} }
+      if (a.type === 'pricing') {
+        const value=optionalAnnotation('pricing',a.description);
+        if(value)pricing.push({...value,site,project:t.projectName});
+      }
+      if (a.type === 'slow') {
+        const value=optionalAnnotation('slow',a.description);if(value)slow[site]=value;
+      }
       if (a.type === 'crawl') { const m = /(\d+)/.exec(a.description || ''); if (m) crawl[site] = +m[1]; }
     }
   }
@@ -91,7 +115,8 @@ if(!privateReport){
 
 const run = { schemaVersion: 2, runKey, t: new Date(st.startTime ?? Date.now()).toISOString(), sha: (process.env.GITHUB_SHA || '').slice(0, 7),
   passed: st.expected || 0, failed: st.unexpected || 0, flaky: st.flaky || 0, skipped: st.skipped || 0,
-  warns: new Set(warns).size, perf, performance, crawl, slow };
+  warns: new Set(warns).size, perf, performance, crawl, slow, quarantinedAnnotations,
+ browserMatrix:browserEvidence.summarizeObservedBrowsers(coverage.map(c=>({caseKey:c.browserCaseKey,evidence:c.browserEvidence,status:c.browserStatus}))) };
 let hist = [];
 if (!privateReport && fs.existsSync('docs/history.json'))
   hist = JSON.parse(readPrivateBytes(path.resolve('docs/history.json'),50000000).toString('utf8'));
@@ -102,7 +127,8 @@ const previous = hist.at(-1);
 for (const sample of performance) {
   const prior = (previous?.performance || []).find(p => p.key === sample.key);
   const changed = (previous?.performance || []).some(p => p.site === sample.site && p.target === sample.target && p.project === sample.project);
-  sample.comparison = prior && prior.status === 'expected' && sample.status === 'expected' ? { delta: Object.fromEntries(Object.keys(sample.medians).map(k => [k, sample.medians[k] - prior.medians[k]])) } : { reason: changed ? 'Άλλαξαν οι συνθήκες ή δεν υπάρχει έγκυρη επιτυχής μέτρηση' : 'Δεν υπάρχει συγκρίσιμη προηγούμενη μέτρηση' };
+  sample.comparison=labComparison.compareLabSamples(prior,sample);
+  if(sample.comparison.reason)sample.comparison.reason=changed?'Άλλαξαν οι συνθήκες ή δεν υπάρχει έγκυρη επιτυχής μέτρηση':'Δεν υπάρχει συγκρίσιμη προηγούμενη μέτρηση';
 }
 run.scopes = [...new Map(coverage.filter(c => c.scope).map(c => [c.identity, c.scope])).entries()];
 const currentScopes = new Map(run.scopes);
@@ -125,7 +151,7 @@ run.openFindings = [...new Set([...hard, ...run.pending])];
 hist = [...hist, run].slice(-200);
 let manual = [];
 if (process.env.QA_MANUAL_FILE) {
-  const notes = JSON.parse(fs.readFileSync(process.env.QA_MANUAL_FILE, 'utf8'));
+  const notes = legacyJson.requireLegacyObject('manual-notes',readPrivateBytes(path.resolve(process.env.QA_MANUAL_FILE),50000000));
   if (!client || notes.version !== 1 || notes.site !== client || notes.run !== runKey || !Array.isArray(notes.bugs))
     throw Error('MANUAL_SCOPE_MISMATCH');
   for (const bug of notes.bugs) {
@@ -204,14 +230,14 @@ const roadmap = [
 ];
 let competitiveCoverage = null;
 if (process.env.QA_APPROVED_COVERAGE_FILE) {
-  const approved = JSON.parse(fs.readFileSync(process.env.QA_APPROVED_COVERAGE_FILE,'utf8'));
+  const approved = readPrivateJsonFile(process.env.QA_APPROVED_COVERAGE_FILE);
   if (!client || approved.site !== client || approved.runKey !== runKey || !Array.isArray(approved.requirements)) throw Error('COVERAGE_SCOPE_MISMATCH');
   const observations = coverage.filter(c => c.identity).map(c => ({id:c.identity,project:c.project,status:c.status === 'unexpected' || c.status === 'flaky' ? 'failed' : c.status === 'expected' && passed.has(c.identity) ? 'passed' : c.status === 'skipped' ? 'skipped' : 'blocked'}));
   competitiveCoverage = coverageLedger(approved.requirements, observations);
 }
 let financialDiscrepancies = null;
 if(process.env.QA_FINANCIAL_FILE){
- const evidence=JSON.parse(fs.readFileSync(process.env.QA_FINANCIAL_FILE,'utf8'));
+ const evidence=readPrivateJsonFile(process.env.QA_FINANCIAL_FILE);
  if(!client||evidence.site!==client||evidence.runKey!==runKey||!Array.isArray(evidence.rows))throw Error('FINANCIAL_SCOPE_MISMATCH');
  financialDiscrepancies=evidence.rows.map(row=>{
  if(!['ui','api'].includes(row.source)||!['subtotalMinor','discountMinor','shippingMinor','taxMinor','totalMinor'].includes(row.field)||!Number.isSafeInteger(row.expected)||!Number.isSafeInteger(row.actual)||row.expected<0||row.actual<0||row.expected===row.actual)throw Error('INVALID_FINANCIAL_EVIDENCE');
@@ -220,7 +246,7 @@ if(process.env.QA_FINANCIAL_FILE){
 }
 let evidenceMetadata=null;
 if(process.env.QA_EVIDENCE_FILE){
- const manifest=JSON.parse(fs.readFileSync(process.env.QA_EVIDENCE_FILE,'utf8'));
+ const manifest=readPrivateJsonFile(process.env.QA_EVIDENCE_FILE);
  if(!client||manifest.version!==1||manifest.site!==client||manifest.runKey!==runKey||!Array.isArray(manifest.items))throw Error('EVIDENCE_SCOPE_MISMATCH');
  const ids=new Set();
  evidenceMetadata=manifest.items.map(e=>{
@@ -231,16 +257,16 @@ if(process.env.QA_EVIDENCE_FILE){
 }
 let accessibilityAudits=null;
 if(process.env.QA_ACCESSIBILITY_FILE){
- const a=JSON.parse(fs.readFileSync(process.env.QA_ACCESSIBILITY_FILE,'utf8'));
+ const a=readPrivateJsonFile(process.env.QA_ACCESSIBILITY_FILE);
  if(!client||a.site!==client||a.runKey!==runKey||!Array.isArray(a.audits)||a.audits.length>30)throw Error('ACCESSIBILITY_SCOPE_MISMATCH');
  accessibilityAudits=a.audits.map(x=>{
  if(!['search','filters','product','checkout','account'].includes(x.route)||x.audit?.complianceCertified!==false||!Array.isArray(x.audit.violations)||!Array.isArray(x.audit.keyboard))throw Error('INVALID_ACCESSIBILITY_AUDIT');
- return {route:x.route,violations:x.audit.violations.map(v=>{if(!/^[a-z0-9-]{1,100}$/.test(v.id)||![null,'minor','moderate','serious','critical'].includes(v.impact)||!Number.isSafeInteger(v.count)||v.count<1)throw Error('INVALID_ACCESSIBILITY_VIOLATION');return {id:v.id,impact:v.impact,count:v.count};}),keyboardFailures:x.audit.keyboard.filter(k=>k.status==='failed').length,keyboardChecks:x.audit.keyboard.length};
+ return {route:x.route,violations:x.audit.violations.map(v=>{if(!/^[a-z0-9-]{1,100}$/.test(v.id)||![null,'minor','moderate','serious','critical'].includes(v.impact)||!Number.isSafeInteger(v.count)||v.count<1)throw Error('INVALID_ACCESSIBILITY_VIOLATION');return accessibilityEvidence.normalizeViolations([v])[0];}),keyboardFailures:x.audit.keyboard.filter(k=>k.status==='failed').length,keyboardChecks:x.audit.keyboard.length};
  });
 }
 let performanceLab=null;
 if(process.env.QA_PERFORMANCE_LAB_FILE){
- const a=JSON.parse(fs.readFileSync(process.env.QA_PERFORMANCE_LAB_FILE,'utf8'));
+ const a=readPrivateJsonFile(process.env.QA_PERFORMANCE_LAB_FILE);
  if(!client||a.site!==client||a.runKey!==runKey||!Array.isArray(a.audits)||a.audits.length>30)throw Error('PERFORMANCE_SCOPE_MISMATCH');
  performanceLab=a.audits.map(({route,lab})=>{
  if(!['search','filters','product'].includes(route)||lab?.measurementType!=='lab'||lab.fieldData!==false||!['baseline','slow'].includes(lab.profile)||lab.contextMode!=='reused-cache-disabled'||![3,5,7].includes(lab.sampleCount)||!Array.isArray(lab.runs)||lab.runs.length!==lab.sampleCount)throw Error('INVALID_LAB_AUDIT');
@@ -251,7 +277,7 @@ if(process.env.QA_PERFORMANCE_LAB_FILE){
 }
 let visualAudits=null;
 if(process.env.QA_VISUAL_FILE){
- const a=JSON.parse(fs.readFileSync(process.env.QA_VISUAL_FILE,'utf8'));
+ const a=readPrivateJsonFile(process.env.QA_VISUAL_FILE);
  if(!client||a.site!==client||a.runKey!==runKey||!Array.isArray(a.audits)||a.audits.length>30)throw Error('VISUAL_SCOPE_MISMATCH');
  visualAudits=a.audits.map(({route,device,result:r})=>{
  if(!['search','filters','product'].includes(route)||!['desktop','mobile'].includes(device)||r?.baselineAccepted!==false||r.comparison!=='exact-rgba-pixels'||!Number.isSafeInteger(r.changedPixels)||r.changedPixels<0||r.totalPixels!==(device==='desktop'?1280*800:390*844)||r.changedPixels>r.totalPixels||!Number.isFinite(r.tolerance)||r.tolerance<0||r.tolerance>0.02)throw Error('INVALID_VISUAL_AUDIT');
@@ -260,7 +286,7 @@ if(process.env.QA_VISUAL_FILE){
 }
 let localizationAudits=null;
 if(process.env.QA_LOCALIZATION_FILE){
- const a=JSON.parse(fs.readFileSync(process.env.QA_LOCALIZATION_FILE,'utf8'));
+ const a=readPrivateJsonFile(process.env.QA_LOCALIZATION_FILE);
  if(!client||a.site!==client||a.runKey!==runKey||!Array.isArray(a.audits)||a.audits.length>30)throw Error('LOCALIZATION_SCOPE_MISMATCH');
  localizationAudits=a.audits.map(({route,audit:r})=>{
  if(!['search','filters','product'].includes(route)||typeof r?.locale!=='string'||r.locale.length>64||Intl.getCanonicalLocales(r.locale)[0]!==r.locale||!['ltr','rtl'].includes(r.direction)||r.translationQuality!=='manual-review-required'||!Array.isArray(r.findings)||r.findings.length>53)throw Error('INVALID_LOCALIZATION_AUDIT');
@@ -284,9 +310,9 @@ if(process.env.QA_RETEST_ROOT){
  if(!privateReport||!client||!process.env.QA_EXPLORATORY_ORDER)throw Error('RETEST_PRIVATE_SCOPE_REQUIRED');
  const scope={tenantId:client,orderId:process.env.QA_EXPLORATORY_ORDER};
  const rows=coverage.filter(c=>c.identity).map(c=>{
- const browser=['desktop','mobile'].includes(c.project)?'chromium':/firefox/i.test(c.project)?'firefox':/webkit/i.test(c.project)?'webkit':/chromium|chrome/i.test(c.project)?'chromium':null;
+ const browser=c.browserEvidence?.engine;
  if(!browser)throw Error('RETEST_UNKNOWN_BROWSER');
- return {caseId:createHash('sha256').update(c.identity).digest('hex'),browser,status:c.status==='unexpected'?'failed':c.status==='expected'&&passed.has(c.identity)?'passed':c.status==='skipped'?'skipped':'blocked'};
+ return {caseId:createHash('sha256').update(JSON.stringify([c.identity,c.browserEvidence])).digest('hex'),browser,status:c.status==='unexpected'?'failed':c.status==='expected'&&passed.has(c.identity)?'passed':c.status==='skipped'?'skipped':'blocked'};
  });
  if(!rows.length)throw Error('RETEST_NO_SCOPED_RESULTS');
  const prior=process.env.QA_RETEST_BASELINE?loadRevision(process.env.QA_RETEST_ROOT,scope,process.env.QA_RETEST_BASELINE):null;
@@ -295,7 +321,8 @@ if(process.env.QA_RETEST_ROOT){
 }
 const resultModel=legacyModel.legacyResultModel(manualScopeDigest??runKey,legacyRows,manual,{plan:manualPlan,records:exploratoryFindings??[]});
 resultModelChecks.assertResultView(resultModel,coverage);
-const data = { resultModel, retestComparison, exploratoryFindings, localizationAudits, visualAudits, performanceLab, accessibilityAudits, evidenceMetadata, triageGroups:groupFailures(failures), financialDiscrepancies, competitiveCoverage, schemaVersion: 2, pricing, roadmap: client ? undefined : roadmap, roadmapEvidence: client ? undefined : {commit:'86898411ed69f3494ab2f3f213dedaa76eee570f', run:50445828075, crm:'Τοπικό sandbox CRM και read-only API: επαληθευμένα fixtures, όχι πραγματικός πάροχος'}, runKey, manual, client, coverage, errors: (r.errors || []).map(e => strip(e.message || e.stack || '').slice(0, 500)), history: hist, failures, warns: [...new Set(warns)], repo: process.env.GITHUB_REPOSITORY || '' };
+const journeyEvidence=buildLegacyJourneyEvidence(coverage,failures);
+const data = { resultModel, journeyEvidence, retestComparison, exploratoryFindings, localizationAudits, visualAudits, performanceLab, accessibilityAudits, evidenceMetadata, triageGroups:groupFailures(failures), financialDiscrepancies, competitiveCoverage, schemaVersion: 2, pricing, roadmap: client ? undefined : roadmap, roadmapEvidence: client ? undefined : {commit:'86898411ed69f3494ab2f3f213dedaa76eee570f', run:50445828075, crm:'Τοπικό sandbox CRM και read-only API: επαληθευμένα fixtures, όχι πραγματικός πάροχος'}, runKey, manual, client, coverage, errors: (r.errors || []).map(e => strip(e.message || e.stack || '').slice(0, 500)), history: hist, failures, warns: [...new Set(warns)], repo: process.env.GITHUB_REPOSITORY || '' };
 import {scrub} from './lib/phase-privacy.mjs';
 import {renderLocalizedPremium as renderPremium} from './dashboard/render-localized-premium.mjs';
 const safe=scrub(data);

@@ -1,0 +1,32 @@
+✔ local boundary worker observes all fixed API and safety contracts without external authority
+✔ owned boundary worker scrubs canaries and rejects invalid case selection
+✔ staging commands refuse missing authority without creating output
+✔ offline reinstall checks isolated cleanup and rejects divergent trees
+✔ local rehearsal checkpoints reject modification, wrong source and reordered stages
+✔ rehearsal refuses a dirty checkout before running any suite
+✔ rehearsal rejects relative or worktree output paths
+✔ gate diagnostics expose only pinned names and fixed categories
+✔ gate diagnostics allow only fixed source locations and error codes
+✔ gate diagnostics classify PDF privacy failures without exposing document data
+✔ cache verifies pinned bytes and detects file, mode and manifest changes
+✔ cache refuses escaping links and hardlinked files
+✔ existing installation lock is never removed by a failed claimant
+✔ public DNS excludes private, special, mapped and mixed answers
+✔ signed staging grant is scope-bound and expires
+✔ one-use grant rejects replay and preserves private observations
+✔ grant issuance requires an enrolled matching approver and bounded limits
+✔ private DNS and denied responses stop remaining requests
+✔ revoked approver is checked again after DNS
+✔ byte overflow and transport failures cannot become successful observations
+✔ access denial stops the run and redirects are never followed
+✔ domain verification and representative acceptance require distinct identities and keys
+✔ a concurrent stop and resume fences an in-flight staging request
+✔ staging cannot start without the durable stop store
+✔ the staging approver cannot reuse the representative identity or key
+✔ signed staging scope uses an encrypted, expiring credential without exporting it
+✔ staging credential scope expiry revocation and changed ciphertext deny transport
+✔ revoking a staging credential during a request discards its result
+ℹ tests 28
+ℹ pass 28
+ℹ fail 0
+ℹ skipped 0

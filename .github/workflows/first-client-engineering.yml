@@ -31,11 +31,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - name: Validate source links and diagnostics before browser execution
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          python3 -m unittest discover -s tests/python -p test_executed_test_evidence.py -v
+          python3 -m unittest discover -s tests/python -p test_supplemental_evidence.py -v
+          python3 -m unittest discover -s tests/python -p test_qa_storefront_diagnostics.py -v
+          node --test tests/product-gate-safe-diagnostics.test.mjs tests/qbe-product-gate-diagnostics.test.mjs
       - name: Install pinned dependencies
         run: |
           bash scripts/qa-ci-setup.sh npm
           bash scripts/qa-ci-setup.sh system
           bash scripts/qa-ci-setup.sh browsers
+      - name: Verify actual browser annotations across configured projects
+        run: npx playwright test tests/browser-evidence.spec.ts --project=desktop --project=Firefox --project=WebKit --project=mobile --reporter=line
       - name: Verify two offline reinstalls and repeated runtime recovery
         shell: bash
         run: |
@@ -80,6 +90,13 @@ jobs:
           receipt=$(sha256sum "$RUNNER_TEMP/qa-product-gates/receipt.json" | cut -d ' ' -f 1)
           tree=$(git rev-parse 'HEAD^{tree}')
           printf 'source=%s\nmanifest=%s\ntree=%s\nreceipt=%s\n' "$source" "$manifest" "$tree" "$receipt" >> "$GITHUB_OUTPUT"
+      - name: Verify additional first-client evidence contracts
+        run: |
+          node --test tests/first-client-legacy-evidence.test.mjs tests/first-client-browser-runtime.test.mjs tests/first-client-review-desk.test.mjs tests/first-client-journey-evidence.test.mjs tests/premium-journey-projection.test.mjs tests/premium-priority-projection.test.mjs tests/premium-structured-findings.test.mjs
+      - name: Verify signed deployment proofs and Git object provenance
+        run: |
+          node --test tests/comparison-proof.test.mjs tests/first-client-failure-cause.test.mjs tests/staging-secret-store.test.cjs tests/qbe-authorized-staging.test.cjs
+          python3 -m unittest discover -s tests/python -p test_integrated_git_verifier.py -v
       - name: Check first-client records and synthetic portal
         env:
           PYTHONDONTWRITEBYTECODE: '1'
@@ -92,6 +109,7 @@ jobs:
           node --test tests/client-render-environment.test.mjs tests/premium-reference-comparison.test.mjs
           node --test tests/first-client-finding-rubric.test.mjs
           node --test tests/first-client-browser-evidence.test.mjs
+          node --test tests/dashboard-ledger-ui.test.mjs
           node --test tests/local-resource-budget.test.mjs tests/qa-hub-private.test.mjs
           node --test tests/pdf-visual-empty-state.test.mjs tests/pdf-visual-boundary.test.mjs
           python3 scripts/audit_legacy_output_review.py
@@ -117,8 +135,14 @@ jobs:
           node scripts/ecja-local-checkout.mjs > "$RUNNER_TEMP/qa-checkout-observations.json"
           node -e "const r=require(process.env.RUNNER_TEMP+'/qa-checkout-observations.json'); if(!r.complete || r.independentlyCertified || r.releaseAuthorized) process.exit(1); console.log('LOCAL_CHECKOUT_CASES '+r.rows.length)"
       - name: Observe fixed owned storefront contracts in three browsers
+        shell: bash
         run: |
-          node scripts/ecja-local-storefront.mjs > "$RUNNER_TEMP/qa-storefront-observations.json"
+          set -euo pipefail
+          report="$RUNNER_TEMP/qa-storefront-observations.json"
+          node scripts/ecja-local-storefront.mjs > "$report" || {
+            python3 scripts/qa-storefront-diagnostics.py "$report"
+            exit 1
+          }
           node -e "const r=require(process.env.RUNNER_TEMP+'/qa-storefront-observations.json'); if(!r.complete || r.independentlyCertified || r.releaseAuthorized) process.exit(1); console.log('LOCAL_STOREFRONT_CASES '+r.rows.length)"
       - name: Observe fixed local API and safety boundaries
         run: |
@@ -176,9 +200,24 @@ jobs:
             exit 1
           }
           grep -E '^(LEGACY_OUTPUT_NAMED_TESTS|OUTPUT_EXECUTION_SHA256)' "$RUNNER_TEMP/output-witnesses.log"
+  windows-private-storage:
+    if: github.event.repository.private == false && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/implementation/first-client-completion-20261231'
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Diagnose native Windows private storage
+        run: node scripts/windows-private-storage-probe.cjs
+      - name: Verify Windows DACLs and terminated writer recovery
+        run: node --test tests/windows-private-comparison.test.cjs
   independent:
-    needs: verify
-    if: github.event.repository.private == false && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/implementation/first-client-completion-20261231' && needs.verify.result == 'success'
+    needs: [verify, windows-private-storage]
+    if: github.event.repository.private == false && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/implementation/first-client-completion-20261231' && needs.verify.result == 'success' && needs.windows-private-storage.result == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
@@ -198,6 +237,8 @@ jobs:
         run: node --test tests/first-client-finding-rubric.test.mjs
       - name: Verify cross-browser evidence confidence
         run: node --test tests/first-client-browser-evidence.test.mjs
+      - name: Recheck dashboard ledger states in three browsers
+        run: node --test tests/dashboard-ledger-ui.test.mjs
       - name: Independently verify the exact commit
         env:
           EXPECTED_COMMIT: ${{ github.sha }}

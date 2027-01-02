@@ -1,0 +1,49 @@
+name: First-client supplemental local witnesses
+on:
+  push:
+    branches:
+      - verification/first-client-supplemental-20270101
+    paths:
+      - scripts/verify-first-client-supplemental.py
+      - .github/workflows/first-client-supplemental.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.event.repository.private == false && github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --ipc=host
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install Python if needed
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v python3 >/dev/null; then
+            apt-get update -qq
+            apt-get install -y --no-install-recommends python3
+          fi
+      - name: Install locked dependencies
+        shell: bash
+        run: bash scripts/qa-ci-setup.sh npm
+      - name: Verify local witnesses
+        shell: bash
+        run: |
+          set -euo pipefail
+          export HOME="$(mktemp -d "$RUNNER_TEMP/qa-home.XXXXXX")"
+          export XDG_RUNTIME_DIR="$HOME/runtime"
+          mkdir -m 700 "$XDG_RUNTIME_DIR"
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0="$GITHUB_WORKSPACE"
+          unset PLAYWRIGHT_BROWSERS_PATH
+          mkdir -p "$HOME/.cache"
+          ln -s /ms-playwright "$HOME/.cache/ms-playwright"
+          python3 scripts/verify-first-client-supplemental.py

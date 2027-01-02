@@ -1,0 +1,34 @@
+✔ client artifact text rejects credentials and personal information (10.981154ms)
+✔ actual printed client PDFs are scanned before release (1747.763463ms)
+✔ real client rendering ignores inherited report paths, credentials and browser overrides (2.709214ms)
+✔ synthetic browser overrides require a complete matching loopback fixture (1.998636ms)
+✔ a real staging report rejects a synthetic override before creating delivery files (229.207514ms)
+✔ client export returns bounded distinct codes for foreign manual source and run (1364.375463ms)
+✔ private draft uses the reviewed report as its primary files (5700.815628ms)
+✔ owned boundary worker scrubs canaries and rejects invalid case selection (31.717121ms)
+✔ staging commands refuse missing authority without creating output (483.561237ms)
+✔ offline reinstall checks isolated cleanup and rejects divergent trees (2622.33662ms)
+✔ nested header names, encoded keys, personal data and unknown URL parameters are removed (8.934427ms)
+✔ text redacts tokens, credentials and private contact data (3688.375991ms)
+✔ fixture exports require an owned private root before work starts (979.938276ms)
+✔ fixture exports preserve collisions and reject private PDF content (888.69708ms)
+✔ invalid visual artifacts leave no partial export (714.943822ms)
+✔ visual exports are private, bound to the PDF and cannot replace existing output (3811.93854ms)
+✔ synthetic package export verifies scope and digests and preserves existing output (536.313449ms)
+✔ PDF metadata is checked beyond visible text (1502.614508ms)
+✔ PDF embedded files and JavaScript are refused before delivery (46.441874ms)
+✔ PDF name encodings and compressed object streams cannot hide actions (0.602316ms)
+✔ PDF page links reject private parameters and non-web actions (790.889286ms)
+✔ malformed PDF structures fail closed (27.281712ms)
+✔ PDF visible text rejects encoded and unknown URL parameters (2522.892527ms)
+✔ private trace, log and temporary outputs reject distinct canaries before writing (50.63806ms)
+✔ clipboard projection drops private lines and rejects unreviewed content (1.872626ms)
+✔ real PDF text and screenshot masks protect separate output formats (1761.928098ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 33263.916095

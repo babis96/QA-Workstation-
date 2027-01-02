@@ -17,3 +17,12 @@ test('gate diagnostics allow only fixed source locations and error codes',()=>{
  assert.deepEqual(result[0].codes,['FINDING_REVIEW_SIGNATURE_INVALID']);
  assert.doesNotMatch(JSON.stringify(result),/SECRET|private|unknown|runner/);
 });
+
+test('gate diagnostics classify PDF privacy failures without exposing document data',()=>{
+ const tap="not ok 7 - H-07 package\n  ---\n  error: CLIENT_ARTIFACT_PRIVACY_REVIEW_REQUIRED PDF_JAVASCRIPT private@example.org\n"+
+  "  stack: |-\n    at fn (file:///private/runner/lib/client-pdf-structure.mjs:5:25)\n  ...";
+ const result=safeGateFailure(tap,'',['H-07 package']);
+ assert.deepEqual(result[0].codes,['CLIENT_ARTIFACT_PRIVACY_REVIEW_REQUIRED','PDF_JAVASCRIPT']);
+ assert.deepEqual(result[0].locations,['lib/client-pdf-structure.mjs:5:25']);
+ assert.doesNotMatch(JSON.stringify(result),/private@|runner/);
+});

@@ -1,0 +1,100 @@
+name: First-client current engineering assessment
+
+on:
+  push:
+    branches:
+      - implementation/first-client-hardening-20270102
+
+permissions:
+  contents: read
+
+concurrency:
+  group: first-client-current-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  engineering:
+    if: github.event.repository.private == false && github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --ipc=host
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install PDF utilities and Python
+        shell: bash
+        run: |
+          set -euo pipefail
+          missing=0
+          for tool in python3 pdfinfo pdftotext pdftoppm pdffonts pdfimages pdfdetach fc-match; do
+            command -v "$tool" >/dev/null || missing=1
+          done
+          if [[ "$missing" == 1 ]]; then
+            apt-get update -qq
+            apt-get install -y --no-install-recommends python3 poppler-utils fonts-noto-core fontconfig
+          fi
+      - name: Install pinned dependencies
+        run: bash scripts/qa-ci-setup.sh npm
+      - name: Verify changed inventory and setup
+        shell: bash
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0="$GITHUB_WORKSPACE"
+          python3 .backlog/backlog.py --root . lint
+          python3 -m unittest discover -s tests/python -p test_ci_setup.py -v
+          python3 -m unittest discover -s tests/python -p test_export_inventory_audit.py -v
+          python3 scripts/independent_product_audit.py --check-export-inventory
+      - name: Observe current scoped engineering
+        timeout-minutes: 90
+        shell: bash
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          # The hosted container runs as root while this ephemeral home is
+          # owned by pwuser. Firefox requires the current user to own it.
+          chown "$(id -u):$(id -g)" /github/home
+          export QA_CI_ROOT="$(mktemp -d "$RUNNER_TEMP/qa-current-home.XXXXXX")"
+          export XDG_RUNTIME_DIR="$QA_CI_ROOT/runtime"
+          export XDG_CACHE_HOME="$QA_CI_ROOT/cache"
+          mkdir -m 700 "$XDG_RUNTIME_DIR"
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0="$GITHUB_WORKSPACE"
+          unset NODE_OPTIONS PLAYWRIGHT_BROWSERS_PATH
+          mkdir -p "$XDG_CACHE_HOME"
+          ln -s /ms-playwright "$XDG_CACHE_HOME/ms-playwright"
+          set +e
+          python3 scripts/verify-first-client-engineering.py --output "$RUNNER_TEMP/qa-current-engineering.json"
+          status=$?
+          set -e
+          if [[ -f "$RUNNER_TEMP/qa-current-engineering.json" ]]; then
+            printf 'QA_CURRENT_ENGINEERING_REPORT_BASE64 '
+            base64 -w0 "$RUNNER_TEMP/qa-current-engineering.json"
+            printf '\n'
+            set +e
+            python3 scripts/first-client-readiness.py --engineering-report "$RUNNER_TEMP/qa-current-engineering.json" --engineering-only > "$RUNNER_TEMP/qa-current-readiness.json"
+            readiness_status=$?
+            set -e
+            python3 - "$RUNNER_TEMP/qa-current-readiness.json" <<'PY'
+          import json, sys
+          result = json.load(open(sys.argv[1], encoding='utf-8'))
+          engineering = result.get('engineering', {})
+          print('QA_CURRENT_READINESS ' + json.dumps({
+              'gates': result.get('gates'),
+              'engineeringStatus': engineering.get('status'),
+              'reasons': engineering.get('reasons', []),
+              'invalidCandidates': engineering.get('invalidCandidates', []),
+              'failure': result.get('reason')
+          }, sort_keys=True))
+          PY
+            if [[ "$readiness_status" != 0 ]]; then status="$readiness_status"; fi
+          fi
+          exit "$status"

@@ -10,23 +10,43 @@ from lib.first_client_readiness import PACKAGE_IDS, candidate_integrity, evaluat
 
 class FirstClientReadinessTests(unittest.TestCase):
     def test_gate_order_and_unverified_approvals(self):
-        rows = [{"id": i, "effective": "done", "status": "done", "candidate": {"valid": True}}
+        rows = [{"id": i, "effective": "done", "status": "done",
+                 "candidate": {"valid": True, "engineeringComplete": True}}
                 for i in PACKAGE_IDS]
+        rows[0]["candidate"] = {"valid": True}
         self.assertEqual(evaluate_gates(rows, False, True, True, True)["G1"], "NO_GO")
         self.assertEqual(evaluate_gates(rows, True, False, True, True)["G2"], "NOT_VERIFIED")
         self.assertEqual(evaluate_gates(rows, True, True, True, False)["G3"], "NO_GO")
         self.assertEqual(evaluate_gates(rows, True, True, True, True)["G3"], "FULL_RELEASE")
         self.assertEqual(evaluate_gates(rows, True, True, True, True, False)["G1"], "NO_GO")
         self.assertEqual(evaluate_gates(rows, True, True, True, True, False)["G3"], "NO_GO")
-        rows[0] = {**rows[0], "effective": "awaiting_verification", "status": "awaiting_verification",
+        rows[1] = {**rows[1], "effective": "awaiting_verification", "status": "awaiting_verification",
                    "candidate": {"valid": True, "engineeringComplete": True}}
         self.assertEqual(evaluate_gates(rows, True, True, True, True)["G0"], "PREPARED")
         self.assertEqual(evaluate_gates(rows, True, True, True, True)["G1"], "NO_GO")
-        rows[0]["candidate"] = {"valid": True, "engineeringComplete": False}
+        rows[1]["candidate"] = {"valid": True, "engineeringComplete": False}
         self.assertEqual(evaluate_gates(rows, True, True, True, True)["G0"], "NO_GO")
-        rows[0]["candidate"] = {"valid": False}
+        rows[1]["candidate"] = {"valid": False}
         self.assertEqual(evaluate_gates(rows, True, True, True, True)["G0"], "NO_GO")
         rows[0] = rows[1]
+        self.assertEqual(evaluate_gates(rows, True, True, True, True)["G0"], "NO_GO")
+
+    def test_done_receipt_cannot_override_incomplete_or_stale_evidence(self):
+        rows = [{"id": i, "effective": "done", "status": "done",
+                 "candidate": {"valid": True, "engineeringComplete": True}}
+                for i in PACKAGE_IDS]
+        rows[0]["candidate"] = {"valid": True}
+        self.assertEqual(evaluate_gates(rows, True, True, True, True)["G3"], "FULL_RELEASE")
+        for candidate in ({"valid": False, "engineeringComplete": True},
+                          {"valid": True, "engineeringComplete": False},
+                          {"valid": True}):
+            with self.subTest(candidate=candidate):
+                rows[1]["candidate"] = candidate
+                gates = evaluate_gates(rows, True, True, True, True)
+                self.assertEqual(gates, {"G0": "NO_GO", "G1": "NO_GO",
+                                         "G2": "NOT_VERIFIED", "G3": "NO_GO"})
+        rows[1]["candidate"] = {"valid": True, "engineeringComplete": True}
+        rows[0]["status"] = rows[0]["effective"] = "awaiting_verification"
         self.assertEqual(evaluate_gates(rows, True, True, True, True)["G0"], "NO_GO")
 
     def test_candidate_rejects_changed_artifacts_logs_and_unobserved_names(self):
@@ -67,6 +87,9 @@ class FirstClientReadinessTests(unittest.TestCase):
             write("lib/code.mjs", "changed")
             self.assertFalse(check())
             write("lib/code.mjs", "export const ok = true;\n")
+            write("tests/example.test.mjs", "test('observed', () => { throw Error(); });\n")
+            self.assertFalse(check())
+            write("tests/example.test.mjs", "test('observed', () => {});\n")
             write(log, "✔ invented (1ms)\n")
             self.assertFalse(check())
             candidate["verification"][0]["log_sha256"] = sha(log)

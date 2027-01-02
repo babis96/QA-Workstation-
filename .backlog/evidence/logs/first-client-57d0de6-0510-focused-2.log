@@ -1,0 +1,7 @@
+Source 57d0de66a4f3af1e9d1371ca668b35001bb33345
+Command python3 -m unittest discover -s tests/python -p test_ci_setup.py -v
+Raw output SHA-256 d0b895e38ef3641b0cd718ec194783474d050c362548ef3e6553833a8d59af63
+✔ test_all_stages_use_expected_commands
+✔ test_failure_stops_the_stage
+✔ test_unknown_stage_does_not_run_tools
+✔ test_workflow_requires_all_stages

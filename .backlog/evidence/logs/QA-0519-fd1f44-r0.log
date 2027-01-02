@@ -1,0 +1,24 @@
+Source fd1f44a7862076ca339b75bf03421cfee76fa34a
+Command node --test --test-reporter=spec --test-concurrency=1 tests/first-client-preflight.test.mjs tests/first-client-rehearsal.test.mjs tests/first-client-unit-economics.test.cjs tests/qbe-work-time.test.cjs tests/runtime-preflight.test.mjs
+Raw output SHA-256 27dde0bc1c07354b0bfc52af349567d3351e2cbc752940ac8e6f2094a7ae5dca
+✔ readiness and HEAD preflight deny missing or foreign scope without contact
+✔ local rehearsal checkpoints reject modification, wrong source and reordered stages
+✔ rehearsal refuses a dirty checkout before running any suite
+✔ rehearsal rejects relative or worktree output paths
+✔ scenario economics use integer costs and never verify real revenue
+✔ incomplete time and invalid inputs never produce a profit estimate
+✔ loss scenarios and fractional costs round conservatively
+✔ operator pauses exclude idle time and machine time is reported separately
+✔ overlap, stale revisions, wrong actors and wrong scopes fail closed
+✔ interrupted intervals remain incomplete after a clock change
+✔ machine failure is recorded and original error survives
+✔ SQLite persists transitions and prevents event updates or deletes
+✔ schema 28 migrates to 29 without losing existing records
+✔ concurrent processes cannot start overlapping operator sessions
+✔ a killed process leaves an active session that can only be abandoned or closed with a comparable clock
+✔ private CLI records operator transitions and rejects unsafe input
+✔ authorized fixture failures record machine time and rejected requests record nothing
+✔ a clean shell resolves the newest existing Node 24 twice without installation
+✔ a persistent Node can run in a clean shell and a missing installation fails closed
+✔ runtime audit records lockfile tools and browser presence without claiming launches
+✔ runtime audit blocks mismatched versions missing tools browsers and fonts

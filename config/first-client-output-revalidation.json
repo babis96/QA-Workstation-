@@ -6,10 +6,10 @@
       "id": "OUT-001",
       "path": "dashboard.mjs",
       "historical_sha256": "9d6b739e5c74b5dedd8435a989b81a42a827e9771fbc6fd5e73554edf77e421f",
-      "current_sha256": "7fad6699fb293555e93e71f6ee4bad6e929dc601b786408d781e2e1032b2db4a",
+      "current_sha256": "7a531b562919c7aef8d2eb5763cd6a1449fcf4f5540669b29fe4b023a4dff01f",
       "source_change_commit": null,
-      "change_reference": "first-client engineering and V4 regression revalidation",
-      "reason": "Current source changed for scoped safety or V4 contract regression checks. Historical review remains pinned.",
+      "change_reference": "scoped legacy evidence and authenticated finding review desk",
+      "reason": "Revalidate source after scoped evidence and review changes. Historical acceptance stays pinned.",
       "test": {
         "path": "tests/dashboard-fixture-identities.test.mjs",
         "sha256": "b9a05ab2de70f76458198197b85657933fc07815dde8cb53b7f7036d7b4203f2",
@@ -51,10 +51,10 @@
       "id": "OUT-016",
       "path": "scripts/check-checkout.mjs",
       "historical_sha256": "772446075ee77dac79434b15c63c7e9b4819aa64e1749b1629aa8d25694bdbbd",
-      "current_sha256": "509cdfe0baaf027e69b9936398993b5b4d4ff7a040e76bd4bc40468f127b108b",
+      "current_sha256": "3a12b2f6e555e0d772f77b94099c16a8cb26faa5fb2cceb5735cb2b6b2543aac",
       "source_change_commit": null,
-      "change_reference": "first-client engineering and V4 regression revalidation",
-      "reason": "Current source changed for scoped safety or V4 contract regression checks. Historical review remains pinned.",
+      "change_reference": "isolated browser fixture evidence module dependencies",
+      "reason": "Isolated synthetic browser fixtures include the evidence modules used by current test specifications. Real client verification remains open.",
       "test": {
         "path": "tests/legacy-browser-fixture-commands.test.mjs",
         "sha256": "3f6df6e2e7f1fc33c449e5ee146a702897bbdf728e51ad7f18719652f28a37df",
@@ -96,10 +96,10 @@
       "id": "OUT-019",
       "path": "scripts/check-extra.mjs",
       "historical_sha256": "256bac136030c6cb13921de30e72abdec30df678ad36f9f99193b5b6c955ae22",
-      "current_sha256": "3798e3e966adc246f3d3822c8e76a60c2011b861b02ad660c2d4ae60ab099088",
+      "current_sha256": "178afc7f831ed20f9da2d58ce8b7d8e7f37ee2acc632a0885b2f136d1fc0ad5d",
       "source_change_commit": null,
-      "change_reference": "first-client engineering and V4 regression revalidation",
-      "reason": "Current source changed for scoped safety or V4 contract regression checks. Historical review remains pinned.",
+      "change_reference": "isolated browser fixture evidence module dependencies",
+      "reason": "Isolated synthetic browser fixtures include the evidence modules used by current test specifications. Real client verification remains open.",
       "test": {
         "path": "tests/legacy-browser-fixture-commands.test.mjs",
         "sha256": "3f6df6e2e7f1fc33c449e5ee146a702897bbdf728e51ad7f18719652f28a37df",
@@ -185,10 +185,10 @@
       "id": "OUT-029",
       "path": "scripts/check-pricing.mjs",
       "historical_sha256": "3cfb23867c81d3f1471084e2f6a0a3ee96ad9ed09ff23a4aaeb2e56039e71ba4",
-      "current_sha256": "0d03f8470762ef4815baa7a296194f1db2003d0e0f23c9947c1185761e7d654b",
+      "current_sha256": "9913baa16b9e723b1b9b7f4626fce424467a7b18fbfa268439607f386bbc59c8",
       "source_change_commit": null,
-      "change_reference": "first-client engineering and V4 regression revalidation",
-      "reason": "Current source changed for scoped safety or V4 contract regression checks. Historical review remains pinned.",
+      "change_reference": "isolated browser fixture evidence module dependencies",
+      "reason": "Isolated synthetic browser fixtures include the evidence modules used by current test specifications. Real client verification remains open.",
       "test": {
         "path": "tests/legacy-browser-fixture-commands.test.mjs",
         "sha256": "3f6df6e2e7f1fc33c449e5ee146a702897bbdf728e51ad7f18719652f28a37df",
@@ -240,6 +240,50 @@
         "name": "premium fixture checks complete and escaped evidence",
         "witness": "test-premium-v4.mjs"
       }
+    },
+    {
+      "id": "OUT-020",
+      "path": "scripts/check-history.mjs",
+      "historical_sha256": "faa304dda893ce9bfe431d2baa756a92a74475cbb2eeff1767d59ed97e43e29b",
+      "current_sha256": "f6b17400d5dea474e26b497eaff8a8a9dcd40072beb5d19e1ca093ed16c30efb",
+      "source_change_commit": null,
+      "change_reference": "lab comparison evidence schema",
+      "reason": "Revalidate historical identity and comparable lab checks with explicit runtime evidence.",
+      "test": {
+        "path": "tests/legacy-fixture-commands.test.mjs",
+        "sha256": "8cec086c2b09073ea76e2782e53cc59857731e77e98e1ab0da807dc6dabd90f3",
+        "name": "history checks preserve identities and isolation",
+        "witness": "check-history.mjs"
+      }
+    },
+    {
+      "id": "OUT-010",
+      "path": "lib/phase-eh-service.mjs",
+      "historical_sha256": "6476f1a3e3d2d683bf2c401b779168b8f259828ca0681f11f6c356e44ce8538e",
+      "source_change_commit": null,
+      "test": {
+        "path": "tests/fixture-policy-binding.test.mjs",
+        "sha256": "903bf1a7c6ffffe45204792d485551877478f6f6ca14196ab7dc29ddb33368c8",
+        "name": "fixture approval binds the database scope target and exact reservation policy",
+        "witness": "phase-eh-service.mjs"
+      },
+      "current_sha256": "fbdf9b53ad14de3b6b2f6d82ae5f043a8f992197c1adcfe6864f2fa85916f855",
+      "change_reference": "scoped evidence and authenticated finding review desk with V4 journey projection",
+      "reason": "Revalidate the guarded private output after the journey projection integration. Historical acceptance stays pinned and the new bilingual print tests are separately recorded."
+    },
+    {
+      "id": "OUT-003",
+      "path": "dashboard/server.mjs",
+      "historical_sha256": "e2b7059e691c8f311bb87a9868886ab774280ce30a214aad83af554c2ac5f4dc",
+      "source_change_commit": "02055ecfe0510c8069430b7de3d81c841ea957a4",
+      "test": {
+        "path": "tests/dashboard-private-routes.test.mjs",
+        "sha256": "a052fe0af3083e5a1222cb5122fcabc3699685102d3b2821d2dd64236719b5f5",
+        "name": "private onboarding and handoff routes accept valid scoped drafts only",
+        "witness": "dashboard/server.mjs"
+      },
+      "current_sha256": "aa4a10fbc35ede070951e62fa95f2c12ee275037a5727ccc46405e0191e6d593",
+      "reason": "The dashboard client projection adds report presence and bug counts. The existing private route witness still applies to its bounded scope. The separate dashboard ledger browser test covers the new display states. No additional output is approved."
     }
   ],
   "new_routes": [
