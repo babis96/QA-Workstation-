@@ -1,0 +1,46 @@
+name: Saved first-client readiness verification
+
+on:
+  push:
+    branches:
+      - verification/first-client-saved-readiness-20270102
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.event.repository.private == false && github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Evaluate the saved report on the exact target checkout
+        shell: bash
+        env:
+          QA_INSPECT_COMMIT: '5a7acaf5b7f2e9ef9685876215061ef8250e3c3e'
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          git checkout --detach "$QA_INSPECT_COMMIT"
+          test "$(git rev-parse HEAD)" = "$QA_INSPECT_COMMIT"
+          result="$RUNNER_TEMP/qa-saved-readiness.json"
+          set +e
+          python3 scripts/first-client-readiness.py --engineering-only > "$result"
+          status=$?
+          set -e
+          python3 - "$result" <<'PY'
+          import json, sys
+          result=json.load(open(sys.argv[1],encoding='utf-8'))
+          engineering=result.get('engineering',{})
+          print('SAVED_READINESS '+json.dumps({
+              'gates':result.get('gates'),
+              'engineeringStatus':engineering.get('status'),
+              'reasons':engineering.get('reasons',[]),
+              'invalidCandidates':engineering.get('invalidCandidates',[]),
+              'failure':result.get('reason')},sort_keys=True))
+          PY
+          exit "$status"
