@@ -1,0 +1,17 @@
+name: Inspect V4 rendering inputs
+on:
+  push:
+    branches: [verification/v4-layout-inventory-20270102]
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    if: github.event.repository.private == false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          git ls-files | grep -Ei 'premium|canva|report.*fixture|fixture.*report|report.*proof' || true
+          git grep -l 'renderPremium(' -- ':!dashboard/premium-report.mjs' || true
