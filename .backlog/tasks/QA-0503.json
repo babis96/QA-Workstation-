@@ -7,7 +7,7 @@
   "title": "Exhaustive traceability and mandatory gates",
   "outcome": "Exhaustive traceability and mandatory gates with scoped evidence and preserved original requirements.",
   "status": "awaiting_verification",
-  "revision": 43,
+  "revision": 47,
   "priority": 1,
   "required": true,
   "required_capability": 3,
@@ -73,7 +73,7 @@
   ],
   "limits": {
     "minutes": 120,
-    "attempts": 12,
+    "attempts": 13,
     "max_spend_minor": 0,
     "currency": "EUR"
   },
@@ -367,6 +367,30 @@
     },
     {
       "at": 1798863549,
+      "actor": "codex",
+      "action": "submit",
+      "detail": "Submitted for verification"
+    },
+    {
+      "at": 1798864399,
+      "actor": "codex",
+      "action": "reopen",
+      "detail": "Revalidate the updated completion inventory."
+    },
+    {
+      "at": 1798864399,
+      "actor": "codex",
+      "action": "amend",
+      "detail": "Allow one zero-cost revalidation of the corrected completion inventory. Acceptance and risk unchanged. | before=c71fd0ed93752878f906cef3d5a04d3e8c1afe898e5e861a097f99de9c7d469c after=28b46852fe89cd1674792c7926f7f229338d4da0957ef096ae92c3bcd5cf9a46"
+    },
+    {
+      "at": 1798864400,
+      "actor": "codex",
+      "action": "claim",
+      "detail": "Capability 3, actions read,edit,test, budget 0 EUR"
+    },
+    {
+      "at": 1798864400,
       "actor": "codex",
       "action": "submit",
       "detail": "Submitted for verification"
