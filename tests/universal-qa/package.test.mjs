@@ -35,5 +35,8 @@ test('deterministic package verifies, rejects tampering and runs from a clean di
     const receipt=JSON.parse(out);
     assert.equal(receipt.status,'PASS',JSON.stringify(receipt));
     assert.equal(receipt.sourceDigest,a.runtimeDigest);
+    const parsed=success(run(process.execPath,['--input-type=module','-e',
+      "import {parseSiteSource} from './lib/universal-qa/site-discovery.mjs'; console.log(JSON.stringify(parseSiteSource(Buffer.from('<a href=\"/about\">About</a>'),'html')));"],{cwd:dest}));
+    assert.deepEqual(JSON.parse(parsed).links,['/about']);
   }finally{rmSync(dir,{recursive:true,force:true});}
 });

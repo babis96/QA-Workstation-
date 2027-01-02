@@ -1,0 +1,133 @@
+{
+  "schema": "uqa-local-rehearsal/1",
+  "mode": "core",
+  "sourceDigest": "8d53641a8e9f3f028eb6990e54e21c48eae5e287e98d1f57f8da35cda8dc1d16",
+  "scope": "synthetic-local-only",
+  "status": "PASS",
+  "problem": null,
+  "results": [
+    {
+      "id": "api",
+      "expected": "PASS",
+      "actual": "PASS",
+      "reportDigest": "1bb536f23deb00e8cd6e14dbe5c99a66ecec82adba8777a163523328b015cc30",
+      "clean": true,
+      "checks": 1
+    },
+    {
+      "id": "api-negative",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "reportDigest": "3cc67f0401fae81ab43ca4fe79ba6f555d5ff811d25ecffb01d808123c5d2094",
+      "clean": true,
+      "checks": 1
+    },
+    {
+      "id": "crud",
+      "expected": "PASS",
+      "actual": "PASS",
+      "reportDigest": "eaf16437dff64a53093f2a7d8b6fa24c5bd3beb4584f97431f1d728a1a4056c2",
+      "clean": true,
+      "checks": 6
+    },
+    {
+      "id": "ticket",
+      "expected": "PASS",
+      "actual": "PASS",
+      "reportDigest": "4ba985f77906408e0166f70c961513948f3b94bc0082f8238868c215a4a4401d",
+      "clean": true,
+      "checks": 1
+    },
+    {
+      "id": "booking",
+      "expected": "PASS",
+      "actual": "PASS",
+      "reportDigest": "57abec0f289d3d4f9f06570ad3a4d80473b678b34a3602c4f43a7f06002cae8b",
+      "clean": true,
+      "checks": 1
+    },
+    {
+      "id": "cms",
+      "expected": "PASS",
+      "actual": "PASS",
+      "reportDigest": "8d0ab4f6de2e09f447a5c6d25cf61ab6c2ff6958971449951ca5fedfd65b3dd4",
+      "clean": true,
+      "checks": 1
+    },
+    {
+      "id": "lms",
+      "expected": "PASS",
+      "actual": "PASS",
+      "reportDigest": "bfebb4bb7aad502c4568c8b2890f29734deb209d8b7026407ea14d72d7382057",
+      "clean": true,
+      "checks": 1
+    },
+    {
+      "id": "lms-failed",
+      "expected": "PASS",
+      "actual": "PASS",
+      "reportDigest": "3898a45282c7e496fdb3f190ed24eba21c446d007e220fee56b51a8c50a84e52",
+      "clean": true,
+      "checks": 1
+    },
+    {
+      "id": "subscription",
+      "expected": "PASS",
+      "actual": "PASS",
+      "reportDigest": "8f622b9d43e4a66e5f863296797bcf074f1e98f50ef394581e06dfd495b354cb",
+      "clean": true,
+      "checks": 1
+    },
+    {
+      "id": "graphql",
+      "expected": "PASS",
+      "actual": "PASS",
+      "reportDigest": "be5d333bc34c60806518a6cdf50e414e487fdc72002bbb95f4107cd5f9a49241",
+      "clean": true,
+      "checks": 1
+    },
+    {
+      "id": "graphql-error",
+      "expected": "PASS",
+      "actual": "PASS",
+      "reportDigest": "a966447a1e640a3d05190adcbab0e93bc9abd3bd6c507c13b9ddb4a99c7d0279",
+      "clean": true,
+      "checks": 1
+    },
+    {
+      "id": "events",
+      "expected": "PASS",
+      "actual": "PASS",
+      "reportDigest": "bee7dbb7a2f364709405e4dcf9fa469ed2f57d91ea97fe0846b6b9cfbebd3e37",
+      "clean": true,
+      "checks": 1
+    },
+    {
+      "id": "ai",
+      "expected": "PASS",
+      "actual": "PASS",
+      "reportDigest": "22c04d89c7628ab960ce822be11efef3bcc901193ee0135a5eefc0a40a0fc05b",
+      "clean": true,
+      "checks": 1
+    },
+    {
+      "id": "ai-missing",
+      "expected": "INCONCLUSIVE",
+      "actual": "INCONCLUSIVE",
+      "reportDigest": "b7bb7b47ab261cc4ed7130a24ff3fa66086e6f7082755ddf2094410f1b3a8757",
+      "clean": true,
+      "checks": 1
+    }
+  ],
+  "checks": {
+    "roleSeparation": true,
+    "tenantIsolation": true,
+    "redaction": true,
+    "privateDelivery": true,
+    "exports": true,
+    "revocation": true,
+    "retest": true,
+    "audit": true,
+    "cleanup": true
+  }
+}

@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = "uqa-offline-package/1"
 VERIFY_SCHEMA = "uqa-offline-package-verification/1"
 SCRIPTS = ["uqa-workspace.mjs", "uqa-rehearse.mjs", "uqa-readiness.mjs",
-           "uqa-data-check.mjs", "uqa-engine-check.mjs", "uqa-file-check.py", "uqa-native-check.mjs", "uqa-studio-record.mjs"]
+           "uqa-data-check.mjs", "uqa-engine-check.mjs", "uqa-file-check.py", "uqa-html-source.py", "uqa-native-check.mjs", "uqa-studio-record.mjs"]
 MARKET = "docs/universal-qa/market/italy-public-research-20270101.json"
 EXTRAS = ["scripts/uqa-package.py", "docs/universal-qa/OFFLINE-RELEASE.md",
           "docs/universal-qa/LOCAL-READINESS.md", "docs/universal-qa/WORKSPACE.md", "docs/universal-qa/MANAGED-ENGAGEMENT.md",

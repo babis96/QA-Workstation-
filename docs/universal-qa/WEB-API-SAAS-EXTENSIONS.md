@@ -236,3 +236,16 @@ external worksheet references are rejected. PDF uses empty options and an
 array of page text. PDF extraction requires the optional Python pypdf package.
 The command returns content digests and a verdict without printing file content.
 It checks local content, not a browser upload, preview or download lifecycle.
+
+## Scoped site discovery
+
+Select Site discovery for the owned fixture, or Authorized staging discovery
+with a registered web-source grant. Set the exact allowed HTML paths, sitemap
+paths, expected canonical paths and page cap before saving the plan.
+The inert parser follows links and hreflang alternatives only within that
+explicit list. It accepts sitemap URL sets, records canonical aliases and
+rejects external URLs, query strings and duplicate visits. A missing page,
+unavailable sitemap or exhausted page cap makes the result inconclusive.
+Staging requests use the existing pinned HTTPS transport and durable
+per-path request reservations. No scripts or browser interactions are run.
+A real staging target has not been exercised by the local tests.

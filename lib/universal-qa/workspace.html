@@ -10,12 +10,12 @@
 <section><h2>Σχέδιο ελέγχου</h2><p>Τα πρότυπα αφορούν αποκλειστικά το ενσωματωμένο δοκιμαστικό περιβάλλον.</p>
 <label for="preset">Πρότυπο</label><select id="preset">
 <option value="web">Website</option><option value="api">API</option><option value="quality">Accessibility &amp; Performance</option>
-<option value="studio">Test Studio</option><option value="capacity">Local capacity</option><option value="localization">Localization snapshots</option><option value="forms">Form validation</option><option value="crud">SaaS CRUD</option>
+<option value="studio">Test Studio</option><option value="capacity">Local capacity</option><option value="localization">Localization snapshots</option><option value="discovery">Site discovery</option><option value="forms">Form validation</option><option value="crud">SaaS CRUD</option>
 <option value="stack">Full-stack reconciliation</option><option value="account">Account lifecycle</option><option value="roles">Role matrix</option><option value="responsive">Responsive layout</option><option value="data">Data integrity and layers</option><option value="business">Custom SaaS rules</option><option value="ticket">Helpdesk workflow</option><option value="booking">Booking workflow</option>
 <option value="cms">CMS workflow</option><option value="lms">LMS passed</option>
 <option value="lms-failed">LMS failed</option><option value="subscription">SaaS subscription</option>
 <option value="graphql">GraphQL</option><option value="graphql-error">GraphQL error</option>
-<option value="events">Webhook retries</option><option value="ai">AI evaluation</option><option value="ai-missing">AI without reference</option><option value="authorized-rest">Authorized staging API</option><option value="authorized-web">Authorized staging HTML</option></select>
+<option value="events">Webhook retries</option><option value="ai">AI evaluation</option><option value="ai-missing">AI without reference</option><option value="authorized-rest">Authorized staging API</option><option value="authorized-web">Authorized staging HTML</option><option value="authorized-discovery">Authorized staging discovery</option></select>
 <button id="template">Φόρτωση προτύπου</button>
 <label for="rest-grant">Εγκεκριμένο staging</label><select id="rest-grant"></select>
 <button id="rest-load">Φόρτωση εγκεκριμένων αδειών</button>
@@ -105,7 +105,7 @@
 <pre id="selector-output"></pre></section>
 <section><h2>Εκτελέσεις</h2><button id="refresh">Ανανέωση</button><div id="runs"></div>
 <label for="selected">Εκτέλεση</label><input id="selected">
-<label for="driver">Driver</label><select id="driver"><option>web</option><option>api</option><option>quality</option><option>forms</option><option>studio</option><option>responsive</option><option>identity</option><option>stack</option><option>data</option><option>capacity</option><option>localization</option><option>crud</option><option>workflow</option><option>business</option><option>graphql</option><option>events</option><option>ai</option><option>authorized-rest</option><option>authorized-web</option></select>
+<label for="driver">Driver</label><select id="driver"><option>web</option><option>api</option><option>quality</option><option>forms</option><option>studio</option><option>responsive</option><option>identity</option><option>stack</option><option>data</option><option>capacity</option><option>localization</option><option>discovery</option><option>crud</option><option>workflow</option><option>business</option><option>graphql</option><option>events</option><option>ai</option><option>authorized-rest</option><option>authorized-web</option><option>authorized-discovery</option></select>
 <button id="inspect">Προβολή</button> <button id="execute">Εκτέλεση</button> <button id="stop">Διακοπή</button> <button id="quarantine">Απομόνωση ληγμένης</button>
 <pre id="report"></pre></section>
 <section><h2>Έλεγχος και παράδοση</h2>
