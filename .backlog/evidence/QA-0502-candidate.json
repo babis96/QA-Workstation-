@@ -63,7 +63,7 @@
     },
     {
       "path": "tests/python/test_ci_setup.py",
-      "sha256": "e9886eeafa77e0a408933608fcfc4d72cd7e21433ede809cf2bd6ac74395bfab"
+      "sha256": "179b480a77821f66e415b5cbdf28cfc94df13829a5fd8529ff3537a8db96b91f"
     },
     {
       "path": "tests/python/test_qa_closeout_wsl.py",
@@ -679,6 +679,6 @@
   "source_reconciliation": {
     "previous_artifact_source_commit": "2a522a748739ef5cde54c5d34e4206b81ffc2c19",
     "artifact_source_commit": "7af0c087f48a2e2bfa968256df2181781ec49adb",
-    "reason": "Rebind only changed artifacts after the PDF parser and runtime changes. Existing historical run records retain their original scope; fresh scoped CI is tracked separately."
+    "reason": "Rebind only changed artifacts after the PDF parser and runtime changes. Existing historical run records retain their original scope; fresh scoped CI is tracked separately. The integrity check also identified and corrected the tests/python/test_ci_setup.py hash."
   }
 }

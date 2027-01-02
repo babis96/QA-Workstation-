@@ -78,3 +78,25 @@ jobs:
                       if e.get('namedCheck') is not None and e['namedCheck'] not in observed:
                           print('DIAG_WITNESS_NAME',ident,row['id'],path)
           PY
+      - name: Verify all source-bound first-client candidates
+        shell: bash
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          from pathlib import Path
+          from lib.first_client_readiness import candidate_integrity
+          root=Path.cwd()
+          mapping=json.loads((root/'config/first-client-completion.json').read_text())['mapping']
+          failed=[]
+          for n in range(501,520):
+              ident=f'QA-{n:04d}'
+              expected=None if n==501 else {r['id'] for r in mapping if r['package']==ident}
+              result=candidate_integrity(root,ident,expected)
+              print('CANDIDATE_INTEGRITY',ident,result['valid'],flush=True)
+              if not result['valid']:
+                  failed.append(ident)
+          print('CANDIDATE_INTEGRITY_SUMMARY',19-len(failed),'/',19,'failed',','.join(failed))
+          sys.exit(1 if failed else 0)
+          PY
