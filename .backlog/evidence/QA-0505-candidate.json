@@ -2,7 +2,7 @@
   "schema_version": 1,
   "package_id": "QA-0505",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "7af0c087f48a2e2bfa968256df2181781ec49adb",
+  "source_commit": "a7d381a10cb76d0b1c71914417533044372fbcb7",
   "engineering_complete": false,
   "artifacts": [
     {
@@ -1861,7 +1861,7 @@
   ],
   "source_reconciliation": {
     "previous_artifact_source_commit": "7af0c087f48a2e2bfa968256df2181781ec49adb",
-    "artifact_source_commit": "0567dcb14787081dfc264992be38180469105fa1",
-    "reason": "Rebound the modified synthetic proof renderer and its current export inventory and scoped review. Historical executions retain their original scope. The updated bindings are included in this change."
+    "artifact_source_commit": "a7d381a10cb76d0b1c71914417533044372fbcb7",
+    "reason": "All current artifact bytes are bound to the committed V4 source and export inventory. Historical execution records retain their original scope; fresh CI is assessed separately."
   }
 }
