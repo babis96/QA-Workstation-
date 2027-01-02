@@ -21,3 +21,11 @@ jobs:
           python3 -m unittest discover -s tests/python -p test_executed_test_evidence.py -v || status=1
           python3 -m unittest discover -s tests/python -p test_qa_verification_handoff.py -v || status=1
           exit "$status"
+      - name: Generate current handoff for review
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          python3 scripts/qa-verification-handoff.py
+          printf 'QA_HANDOFF_BASE64 '
+          base64 -w0 .backlog/verification-handoff.json
+          printf '\n'
