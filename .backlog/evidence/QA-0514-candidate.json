@@ -2,7 +2,7 @@
   "schema_version": 1,
   "package_id": "QA-0514",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "e594355b928b8464ad056af1bb6ac17c91869304",
+  "source_commit": "883de21ad093263d9c7662bb64a064dc77ca2ca8",
   "engineering_complete": false,
   "artifacts": [
     {
@@ -15,7 +15,7 @@
     },
     {
       "path": "dashboard/premium-report.mjs",
-      "sha256": "4210fe9a67ea5a6a6c3f71f978d7ef6650f67f7bcece7fbe030b827c9ddadfce"
+      "sha256": "c38fba92f46e9f297775b4eb748a2253003f160a9200ec88bde6fd2aa5fb5c92"
     },
     {
       "path": "dashboard/report-intelligence.mjs",
@@ -55,7 +55,7 @@
     },
     {
       "path": "tests/premium-design-lock.test.mjs",
-      "sha256": "031b33bd680701b4c0b76e2d4e304d6950846c9840ac199532805f799b19aeb9"
+      "sha256": "c29e7bae72f39140cb8f86ca8b5fd89fcd45b349d5975c00dec779f5b9551b3c"
     },
     {
       "path": "tests/premium-editorial-layout.test.mjs",
@@ -494,5 +494,10 @@
     "Independent native verification of all original acceptance criteria."
   ],
   "risk": "high",
-  "rollback": "Revert scoped changes on the implementation branch while retaining the audit trail."
+  "rollback": "Revert scoped changes on the implementation branch while retaining the audit trail.",
+  "source_reconciliation": {
+    "previous_artifact_source_commit": "e594355b928b8464ad056af1bb6ac17c91869304",
+    "artifact_source_commit": "883de21ad093263d9c7662bb64a064dc77ca2ca8",
+    "reason": "Rebound V4 renderer and lock test to the committed correction. Historical run evidence retains its original scope."
+  }
 }
