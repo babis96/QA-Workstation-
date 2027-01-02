@@ -2,7 +2,7 @@
   "schema_version": 1,
   "package_id": "QA-0503",
   "status": "CANDIDATE_EVIDENCE_READY",
-  "source_commit": "6a4b250f2ec8610740fb56b06213de09dd57bca8",
+  "source_commit": "22fa0775fcea9e7a70b47fd9d8ab9ac6cdd7c577",
   "engineering_complete": false,
   "artifacts": [
     {
@@ -11,7 +11,7 @@
     },
     {
       "path": "certifications/PRODUCT-FIX-COMPLETION-AUDIT.json",
-      "sha256": "0a9681c071e6a1e21bc207d381590b5bb69a9e2a5c7553a2add251c5e1e19381"
+      "sha256": "4c6985d89a48faab9255ba1b2d3c01d626dd17076207563213b669513d285796"
     },
     {
       "path": "config/product-ecja-reuse.json",
@@ -919,8 +919,8 @@
   "risk": "high",
   "rollback": "Revert scoped changes on the implementation branch while retaining the audit trail.",
   "source_reconciliation": {
-    "previous_artifact_source_commit": "9f9888a5047f45d5c691ab33d8409a130f4fe4a5",
-    "artifact_source_commit": "6a4b250f2ec8610740fb56b06213de09dd57bca8",
-    "reason": "Rebind the V4 source trace or verification handoff after the executed evidence and handoff tests passed. Historical run records retain their original scope; current CI is tracked separately."
+    "previous_artifact_source_commit": "6a4b250f2ec8610740fb56b06213de09dd57bca8",
+    "artifact_source_commit": "22fa0775fcea9e7a70b47fd9d8ab9ac6cdd7c577",
+    "reason": "Rebind the completion inventory after the trace digest changed and its canonical audit passed. Historical execution records retain their original scope."
   }
 }
