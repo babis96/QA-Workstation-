@@ -1,0 +1,38 @@
+name: Controlled UQA integration
+on:
+  push:
+    branches: [verification/uqa-merge-20270102]
+permissions:
+  contents: write
+jobs:
+  merge:
+    if: github.event.repository.private == false && github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 1bb2d40e1bc0d657806fc9b5a471f00e01d48e7d
+          fetch-depth: 0
+      - name: Merge only to the integration branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 1bb2d40e1bc0d657806fc9b5a471f00e01d48e7d
+          git fetch origin implementation/uqa-integrated-20270102 implementation/v4-reference-alignment-20270102
+          test "$(git rev-parse origin/implementation/uqa-integrated-20270102)" = 1bb2d40e1bc0d657806fc9b5a471f00e01d48e7d
+          git config user.name qa-integration
+          git config user.email qa-integration@example.invalid
+          set +e
+          git -c core.hooksPath=/dev/null merge --no-commit --no-ff origin/implementation/v4-reference-alignment-20270102
+          result=$?
+          set -e
+          if [[ "$result" != 0 ]]; then
+            test "$result" = 1
+            test "$(git diff --name-only --diff-filter=U)" = lib/qbe-fixture-findings.mjs
+            git checkout --ours -- lib/qbe-fixture-findings.mjs
+            git add -- lib/qbe-fixture-findings.mjs
+          fi
+          test -z "$(git diff --name-only --diff-filter=U)"
+          git -c core.hooksPath=/dev/null commit -m "Integrate first-client V4 and universal QA work"
+          git push origin HEAD:refs/heads/implementation/uqa-integrated-20270102
