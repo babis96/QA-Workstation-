@@ -340,19 +340,10 @@ export function renderPremium(data,lang='en'){
   P(L('Recorded stages are shown in purchase order. Unrecorded stages are not assumed to have passed.','Οι καταγεγραμμένες φάσεις εμφανίζονται με τη σειρά αγοράς. Δεν θεωρούνται επιτυχείς οι φάσεις χωρίς στοιχεία.'))+
   (journeyRows.length?table([L('Stage','Φάση'),L('Checks','Έλεγχοι'),L('Result','Αποτέλεσμα'),L('Profiles','Προφίλ')],journeyRows):empty())+
   (checkoutGroup&&checkoutGroup.profiles.length===profiles.length?P(L('Checkout entry failed on every tested profile. Review the cart and entry before retesting the form.','Η είσοδος checkout απέτυχε σε όλα τα προφίλ. Ελέγξτε το καλάθι και την είσοδο πριν τον επανέλεγχο της φόρμας.')):''));
- // Combine identical observations while keeping every contributing profile visible.
- const financialGroups=new Map();
- for(const f of intelligence.financial){
-  const difference=f.code==='CART-SUBTOTAL'?decimalDifference(f.actual,f.expected):
-   f.actual!=null&&f.expected!=null?(f.actual===f.expected?'0':L('Mismatch','Διαφορά')):null;
-  const fields=[f.code,f.scenario,f.expected,f.actual,difference,f.currency,status(f.status)];
-  const id=JSON.stringify(fields);
-  if(!financialGroups.has(id))financialGroups.set(id,{fields,profiles:[]});
-  const names=financialGroups.get(id).profiles;
-  if(!names.includes(shortProfile(f.profile)))names.push(shortProfile(f.profile));
- }
- const fin=[...financialGroups.values()].map(({fields:[code,scenario,expected,actual,difference,currency,result],profiles:names})=>
-  [code,scenario,names.join(', '),expected,actual,difference,currency,result]);
+ // Keep each recorded financial observation on its own row for review.
+ const fin=intelligence.financial.map(f=>[f.code,f.scenario,shortProfile(f.profile),f.expected,f.actual,
+  f.code==='CART-SUBTOTAL'?decimalDifference(f.actual,f.expected):f.actual!=null&&f.expected!=null?(f.actual===f.expected?'0':L('Mismatch','Διαφορά')):null,
+  f.currency,status(f.status)]);
  const pricingRows=(data.pricing||[]).flatMap(c=>{
   if(c.site!==data.client)throw Error('Foreign client pricing');
   return (c.rows||[]).map(r=>({id:c.id,project:profile(c.project),...r}));
