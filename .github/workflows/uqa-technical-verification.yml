@@ -39,7 +39,10 @@ jobs:
           PYTHONDONTWRITEBYTECODE: '1'
         run: |
           set -o pipefail
-          node --test --test-concurrency=1 tests/universal-qa/*.test.mjs tests/universal-qa/*.browser.mjs | tee uqa-test-results.log
+          node --test --test-reporter=spec --test-concurrency=1 tests/universal-qa/*.test.mjs tests/universal-qa/*.browser.mjs | tee uqa-test-results.log
+      - name: Verify source-bound technical crosswalk
+        shell: bash
+        run: python3 scripts/uqa-technical-crosswalk.py --check --execution-log uqa-test-results.log
       - name: Backlog lint
         env:
           PYTHONDONTWRITEBYTECODE: '1'
